@@ -188,6 +188,9 @@
               cargoExtraArgs = "--locked -p refl-server";
               doCheck = false;
               mainProgram = "refl-server";
+              # Compiled into refl_build_info. It changes only this package,
+              # not the shared dependency artifacts.
+              REFL_GIT_REV = self.shortRev or self.dirtyShortRev or "unknown";
             }
           );
           # The browser bridge plus the JS glue and the wasm-opt pass of

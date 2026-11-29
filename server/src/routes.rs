@@ -5,6 +5,7 @@ use std::fmt;
 use std::sync::Arc;
 
 use axum::extract::{Path, State};
+use axum::middleware;
 use axum::routing::{get, post};
 use axum::{Json, Router};
 use serde::Serialize;
@@ -119,6 +120,8 @@ pub fn router(state: AppState) -> Router {
         .route("/v1/profile", get(privacy::profile))
         .route("/v1/export", get(privacy::export))
         .route("/v1/erase", post(privacy::erase))
+        // The layer sees MatchedPath, so metrics carry the route template.
+        .route_layer(middleware::from_fn(crate::observability::track))
         .with_state(state)
 }
 

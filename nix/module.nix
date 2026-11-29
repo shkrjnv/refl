@@ -121,6 +121,21 @@ in
       description = "Whether new accounts need an invite (closed) or not (open).";
     };
 
+    logFormat = mkOption {
+      type = types.enum [
+        "text"
+        "json"
+      ];
+      default = "text";
+      description = "Server log format. JSON is for the pilot's log pipeline.";
+    };
+
+    metricsAddr = mkOption {
+      type = types.str;
+      default = "127.0.0.1:9464";
+      description = "Address of the Prometheus /metrics listener, separate from nginx.";
+    };
+
     bundle = mkOption {
       type = types.path;
       description = ''
@@ -213,6 +228,16 @@ in
       };
     };
 
+    monitoring = {
+      enable = mkEnableOption "Prometheus, Grafana and the node/PostgreSQL exporters";
+
+      grafanaPort = mkOption {
+        type = types.port;
+        default = 3001;
+        description = "Grafana HTTP port on 127.0.0.1; 3001 avoids the server's default :3000.";
+      };
+    };
+
     nginx.enable = mkOption {
       type = types.bool;
       default = true;
@@ -254,6 +279,13 @@ in
           !cfg.backup.s3.enable || (cfg.backup.s3.bucket != null && cfg.backup.s3.endpoint != null);
         message = ''
           services.refl.backup.s3 needs both bucket and endpoint.
+        '';
+      }
+      {
+        assertion = !cfg.monitoring.enable || cfg.database.createLocally;
+        message = ''
+          services.refl.monitoring uses the local PostgreSQL exporter and needs
+          services.refl.database.createLocally = true.
         '';
       }
     ];
@@ -454,6 +486,74 @@ in
       };
     };
 
+    services.prometheus = mkIf cfg.monitoring.enable {
+      enable = true;
+      listenAddress = "127.0.0.1";
+      port = 9090;
+      scrapeConfigs = [
+        {
+          job_name = "refl";
+          static_configs = [
+            {
+              targets = [ cfg.metricsAddr ];
+            }
+          ];
+        }
+        {
+          job_name = "node";
+          static_configs = [
+            {
+              targets = [ "127.0.0.1:${toString config.services.prometheus.exporters.node.port}" ];
+            }
+          ];
+        }
+        {
+          job_name = "postgres";
+          static_configs = [
+            {
+              targets = [
+                "127.0.0.1:${toString config.services.prometheus.exporters.postgres.port}"
+              ];
+            }
+          ];
+        }
+      ];
+      exporters.node.enable = true;
+      exporters.postgres = {
+        enable = true;
+        runAsLocalSuperUser = true;
+      };
+    };
+
+    services.grafana = mkIf cfg.monitoring.enable {
+      enable = true;
+      settings.server = {
+        http_addr = "127.0.0.1";
+        http_port = cfg.monitoring.grafanaPort;
+        domain = "localhost";
+      };
+      provision = {
+        enable = true;
+        datasources.settings.datasources = [
+          {
+            name = "Prometheus";
+            uid = "prometheus";
+            type = "prometheus";
+            access = "proxy";
+            url = "http://127.0.0.1:9090";
+            isDefault = true;
+          }
+        ];
+        dashboards.settings.providers = [
+          {
+            name = "refl";
+            type = "file";
+            options.path = ./grafana;
+          }
+        ];
+      };
+    };
+
     networking.firewall.allowedTCPPorts = mkIf (cfg.nginx.enable && cfg.openFirewall) [
       80
       443
@@ -467,6 +567,8 @@ in
       environment = {
         BIND_ADDR = cfg.bindAddr;
         REGISTRATION_MODE = cfg.registrationMode;
+        LOG_FORMAT = cfg.logFormat;
+        METRICS_ADDR = cfg.metricsAddr;
       }
       // optionalAttrs cfg.database.createLocally {
         DATABASE_URL = localDatabaseUrl;
