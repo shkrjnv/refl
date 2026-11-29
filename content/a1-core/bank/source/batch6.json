@@ -1,0 +1,1350 @@
+[
+ {
+  "topic": "en.gram.pronoun.object",
+  "group": "pronoun-object",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.pronoun.subject-as-object",
+    "title": {
+     "en": "Subject pronoun used after verb or preposition",
+     "ru": "Местоимение-подлежащее после глагола или предлога",
+     "uz": "Feʼl yoki predlogdan keyin ega olmoshi ishlatilgan"
+    },
+    "affects": [
+     "en.gram.pronoun.object"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.45
+    },
+    "micro": {
+     "en": "After a verb or preposition, use object pronouns (*me*, *him*, *her*, *us*, *them*), not subject pronouns (*I*, *he*, *she*, *we*, *they*).",
+     "ru": "После глагола или предлога ставятся объектные местоимения (*me*, *him*, *her*, *us*, *them*), а не местоимения-подлежащие (*I*, *he*, *she*, *we*, *they*).",
+     "uz": "Feʼl yoki predlogdan keyin ega olmoshlari (*I*, *he*, *she*, *we*, *they*) emas, toʻldiruvchi olmoshlar (*me*, *him*, *her*, *us*, *them*) ishlatiladi."
+    }
+   },
+   {
+    "id": "en.mis.pronoun.possessive-as-object",
+    "title": {
+     "en": "Possessive word used instead of object pronoun",
+     "ru": "Притяжательное местоимение вместо объектного",
+     "uz": "Toʻldiruvchi olmosh oʻrnida egalik olmoshi ishlatilgan"
+    },
+    "affects": [
+     "en.gram.pronoun.object"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "micro": {
+     "en": "Use an object pronoun (*me*, *us*, *them*) after a verb or preposition, not a possessive word (*my*, *our*, *their*) without a noun.",
+     "ru": "Без существительного после глагола или предлога нужно объектное местоимение (*me*, *us*, *them*), а не притяжательное (*my*, *our*, *their*).",
+     "uz": "Otsiz yolgʻiz kelganda feʼl yoki predlogdan keyin egalik olmoshi (*my*, *our*, *their*) emas, toʻldiruvchi olmosh (*me*, *us*, *them*) ishlatiladi."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "pronoun-object.after-verb",
+    "difficulty": 1,
+    "stimulus": "I am at the bus stop. Please call ___ now.",
+    "answer": "me",
+    "options": [
+     {
+      "text": "I",
+      "misconception": "en.mis.pronoun.subject-as-object"
+     },
+     {
+      "text": "my",
+      "misconception": "en.mis.pronoun.possessive-as-object"
+     },
+     {
+      "text": "mine",
+      "misconception": "en.mis.pronoun.possessive-as-object"
+     }
+    ],
+    "hint": {
+     "en": "Which form of I goes after a verb like call?",
+     "ru": "Какая форма I идёт после глагола вроде call?",
+     "uz": "*call* kabi feʼldan keyin *I* ning qaysi shakli keladi?"
+    },
+    "why": {
+     "en": "After the verb call, use the object pronoun me: Please call me now.",
+     "ru": "После глагола *call* ставится объектное местоимение *me*: *Please call me now.*",
+     "uz": "*call* feʼlidan keyin toʻldiruvchi olmosh *me* ishlatiladi: *Please call me now.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "pronoun-object.after-preposition",
+    "difficulty": 1,
+    "stimulus": "Timur is my friend, and I often play football with ___.",
+    "answer": "him",
+    "options": [
+     {
+      "text": "he",
+      "misconception": "en.mis.pronoun.subject-as-object"
+     },
+     {
+      "text": "her",
+      "misconception": "en.mis.pronoun.wrong-gender-number"
+     },
+     {
+      "text": "his",
+      "misconception": "en.mis.pronoun.possessive-as-object"
+     }
+    ],
+    "hint": {
+     "en": "Timur is male, and the blank comes after the preposition with.",
+     "ru": "Тимур — мужчина, а пропуск стоит после предлога with.",
+     "uz": "Timur — erkak kishi, boʻsh joy esa *with* predlogidan keyin turibdi."
+    },
+    "why": {
+     "en": "Timur is male, and after the preposition with use him: I often play football with him.",
+     "ru": "Тимур — мужчина, а после предлога *with* нужно *him*: *I often play football with him.*",
+     "uz": "Timur — erkak kishi, *with* predlogidan keyin esa *him* ishlatiladi: *I often play football with him.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "pronoun-object.after-preposition",
+    "difficulty": 2,
+    "stimulus": "Those red apples look fresh. Look at ___ on the table.",
+    "answer": "them",
+    "options": [
+     {
+      "text": "they",
+      "misconception": "en.mis.pronoun.subject-as-object"
+     },
+     {
+      "text": "it",
+      "misconception": "en.mis.pronoun.wrong-gender-number"
+     },
+     {
+      "text": "their",
+      "misconception": "en.mis.pronoun.possessive-as-object"
+     }
+    ],
+    "hint": {
+     "en": "Those red apples is plural, and the pronoun follows the preposition at.",
+     "ru": "Those red apples — множественное число, а местоимение стоит после предлога at.",
+     "uz": "*Those red apples* — koʻplikda, olmosh esa *at* predlogidan keyin kelgan."
+    },
+    "why": {
+     "en": "Those red apples is plural, and after the preposition at use them: Look at them on the table.",
+     "ru": "*Those red apples* — множественное число, поэтому после предлога *at* ставится *them*: *Look at them on the table.*",
+     "uz": "*Those red apples* — koʻplik, shuning uchun *at* predlogidan keyin *them* ishlatiladi: *Look at them on the table.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "pronoun-object.after-verb",
+    "difficulty": 2,
+    "stimulus": "We don't know this rule. Can the teacher help ___?",
+    "answer": "us",
+    "options": [
+     {
+      "text": "we",
+      "misconception": "en.mis.pronoun.subject-as-object"
+     },
+     {
+      "text": "our",
+      "misconception": "en.mis.pronoun.possessive-as-object"
+     },
+     {
+      "text": "ours",
+      "misconception": "en.mis.pronoun.possessive-as-object"
+     }
+    ],
+    "hint": {
+     "en": "Which form of we goes after a verb like help?",
+     "ru": "Какая форма we идёт после глагола вроде help?",
+     "uz": "*help* kabi feʼldan keyin *we* ning qaysi shakli keladi?"
+    },
+    "why": {
+     "en": "After the verb help, We becomes the object pronoun us: Can the teacher help us?",
+     "ru": "После глагола *help* местоимение *We* переходит в *us*: *Can the teacher help us?*",
+     "uz": "*help* feʼlidan keyin *We* olmoshi *us* ga oʻzgaradi: *Can the teacher help us?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "pronoun-object.mixed",
+    "difficulty": 3,
+    "stimulus": "My sister is outside, and I am waiting for ___.",
+    "answer": "her",
+    "options": [
+     {
+      "text": "she",
+      "misconception": "en.mis.pronoun.subject-as-object"
+     },
+     {
+      "text": "him",
+      "misconception": "en.mis.pronoun.wrong-gender-number"
+     },
+     {
+      "text": "hers",
+      "misconception": "en.mis.pronoun.possessive-as-object"
+     }
+    ],
+    "hint": {
+     "en": "My sister is female, and the blank comes after the preposition for.",
+     "ru": "My sister — женщина, а пропуск стоит после предлога for.",
+     "uz": "*My sister* — ayol kishi, boʻsh joy esa *for* predlogidan keyin kelgan."
+    },
+    "why": {
+     "en": "My sister is female, and after the preposition for use her: I am waiting for her.",
+     "ru": "*My sister* — женщина, поэтому после предлога *for* нужно *her*: *I am waiting for her.*",
+     "uz": "*My sister* — ayol kishi, shuning uchun *for* predlogidan keyin *her* ishlatiladi: *I am waiting for her.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "pronoun-object.mixed",
+    "difficulty": 3,
+    "stimulus": "This English book is nice, and I read ___ every evening.",
+    "answer": "it",
+    "options": [
+     {
+      "text": "them",
+      "misconception": "en.mis.pronoun.wrong-gender-number"
+     },
+     {
+      "text": "him",
+      "misconception": "en.mis.pronoun.wrong-gender-number"
+     },
+     {
+      "text": "its",
+      "misconception": "en.mis.pronoun.possessive-as-object"
+     }
+    ],
+    "hint": {
+     "en": "This English book is one object. Which object pronoun replaces a singular thing?",
+     "ru": "This English book — один предмет. Какое объектное местоимение заменяет неодушевлённый предмет в единственном числе?",
+     "uz": "*This English book* — bitta narsa. Birlikdagi jonsiz narsani qaysi toʻldiruvchi olmosh almashtiradi?"
+    },
+    "why": {
+     "en": "This English book is singular, so use it after read: I read it every evening.",
+     "ru": "*This English book* — предмет в единственном числе, поэтому после *read* ставится *it*: *I read it every evening.*",
+     "uz": "*This English book* — birlikdagi narsa, shuning uchun *read* dan keyin *it* ishlatiladi: *I read it every evening.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "pronoun-object.type",
+    "difficulty": 1,
+    "stimulus": "Lola is in the garden. Please call ___ (she) to dinner.",
+    "answer": "her",
+    "accepted": [
+     "her"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "she",
+      "misconception": "en.mis.pronoun.subject-as-object"
+     },
+     {
+      "pattern": "him",
+      "misconception": "en.mis.pronoun.wrong-gender-number"
+     }
+    ],
+    "hint": {
+     "en": "Use the object form of she after the verb call.",
+     "ru": "Поставьте объектную форму местоимения she после глагола call.",
+     "uz": "*call* feʼlidan keyin *she* olmoshining toʻldiruvchi shaklini yozing."
+    },
+    "why": {
+     "en": "After the verb call, she becomes her: Please call her to dinner.",
+     "ru": "После глагола *call* местоимение *she* меняется на *her*: *Please call her to dinner.*",
+     "uz": "*call* feʼlidan keyin *she* olmoshi *her* ga oʻzgaradi: *Please call her to dinner.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "pronoun-object.type",
+    "difficulty": 1,
+    "stimulus": "I am lost in Tashkent. Can you help ___ (I), please?",
+    "answer": "me",
+    "accepted": [
+     "me"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "I",
+      "misconception": "en.mis.pronoun.subject-as-object"
+     },
+     {
+      "pattern": "my",
+      "misconception": "en.mis.pronoun.possessive-as-object"
+     }
+    ],
+    "hint": {
+     "en": "Change I to its object form after the verb help.",
+     "ru": "Измените I на объектную форму после глагола help.",
+     "uz": "*help* feʼlidan keyin *I* ni toʻldiruvchi shakliga oʻzgartiring."
+    },
+    "why": {
+     "en": "After the verb help, I changes to me: Can you help me, please?",
+     "ru": "После глагола *help* местоимение *I* переходит в *me*: *Can you help me, please?*",
+     "uz": "*help* feʼlidan keyin *I* olmoshi *me* ga oʻzgaradi: *Can you help me, please?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "pronoun-object.after-preposition",
+    "difficulty": 2,
+    "stimulus": "My parents live in Samarkand, and we often visit ___ (they).",
+    "answer": "them",
+    "accepted": [
+     "them"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "they",
+      "misconception": "en.mis.pronoun.subject-as-object"
+     },
+     {
+      "pattern": "their",
+      "misconception": "en.mis.pronoun.possessive-as-object"
+     }
+    ],
+    "hint": {
+     "en": "Change they to the object pronoun after the verb visit.",
+     "ru": "Замените they на объектное местоимение после глагола visit.",
+     "uz": "*visit* feʼlidan keyin *they* ni toʻldiruvchi olmoshga oʻzgartiring."
+    },
+    "why": {
+     "en": "After the verb visit, they becomes them: we often visit them.",
+     "ru": "После глагола *visit* местоимение *they* меняется на *them*: *we often visit them.*",
+     "uz": "*visit* feʼlidan keyin *they* olmoshi *them* ga oʻzgaradi: *we often visit them.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "pronoun-object.after-preposition",
+    "difficulty": 2,
+    "stimulus": "Ali is my classmate, and I sit next to ___ (he).",
+    "answer": "him",
+    "accepted": [
+     "him"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "he",
+      "misconception": "en.mis.pronoun.subject-as-object"
+     },
+     {
+      "pattern": "his",
+      "misconception": "en.mis.pronoun.possessive-as-object"
+     }
+    ],
+    "hint": {
+     "en": "Use the object form of he after the preposition to.",
+     "ru": "Поставьте объектную форму местоимения he после предлога to.",
+     "uz": "*to* predlogidan keyin *he* olmoshining toʻldiruvchi shaklini yozing."
+    },
+    "why": {
+     "en": "After the preposition to, he becomes him: I sit next to him.",
+     "ru": "После предлога *to* местоимение *he* меняется на *him*: *I sit next to him.*",
+     "uz": "*to* predlogidan keyin *he* olmoshi *him* ga oʻzgaradi: *I sit next to him.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "pronoun-object.mixed",
+    "difficulty": 3,
+    "stimulus": "Our bus is leaving now, so please wait for ___ (we).",
+    "answer": "us",
+    "accepted": [
+     "us"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "we",
+      "misconception": "en.mis.pronoun.subject-as-object"
+     },
+     {
+      "pattern": "our",
+      "misconception": "en.mis.pronoun.possessive-as-object"
+     }
+    ],
+    "hint": {
+     "en": "After the preposition for, change we to its object pronoun.",
+     "ru": "После предлога for замените we на объектное местоимение.",
+     "uz": "*for* predlogidan keyin *we* ni toʻldiruvchi olmoshga oʻzgartiring."
+    },
+    "why": {
+     "en": "After the preposition for, we changes to us: please wait for us.",
+     "ru": "После предлога *for* местоимение *we* меняется на *us*: *please wait for us.*",
+     "uz": "*for* predlogidan keyin *we* olmoshi *us* ga oʻzgaradi: *please wait for us.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "pronoun-object.mixed",
+    "difficulty": 3,
+    "stimulus": "Your new blue pen is nice. I really like ___ (it).",
+    "answer": "it",
+    "accepted": [
+     "it"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "them",
+      "misconception": "en.mis.pronoun.wrong-gender-number"
+     },
+     {
+      "pattern": "its",
+      "misconception": "en.mis.pronoun.possessive-as-object"
+     }
+    ],
+    "hint": {
+     "en": "Does it change after a verb like like?",
+     "ru": "Меняется ли it после глагола вроде like?",
+     "uz": "*like* kabi feʼldan keyin *it* oʻzgaradimi?"
+    },
+    "why": {
+     "en": "For a singular thing (Your new blue pen), use it after like: I really like it.",
+     "ru": "Для одного предмета (*Your new blue pen*) после *like* используется *it*: *I really like it.*",
+     "uz": "Bitta narsa (*Your new blue pen*) uchun *like* dan keyin *it* ishlatiladi: *I really like it.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.possessive.adjectives",
+  "group": "possessive-adjectives",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.possessive.pronoun-before-noun",
+    "title": {
+     "en": "Personal pronoun used before a noun instead of possessive",
+     "ru": "Личное местоимение перед существительным вместо притяжательного",
+     "uz": "Otdan oldin egalik olmoshi oʻrnida kishilik olmoshi ishlatilgan"
+    },
+    "affects": [
+     "en.gram.possessive.adjectives"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.45
+    },
+    "micro": {
+     "en": "Before a noun, use a possessive adjective (*my*, *your*, *his*, *her*, *our*, *their*), not a subject or object pronoun (*I*, *me*, *he*, *they*, *them*).",
+     "ru": "Перед существительным ставится притяжательное местоимение (*my*, *your*, *his*, *her*, *our*, *their*), а не личное (*I*, *me*, *he*, *they*, *them*).",
+     "uz": "Otdan oldin kishilik olmoshi (*I*, *me*, *he*, *they*, *them*) emas, egalik olmoshi (*my*, *your*, *his*, *her*, *our*, *their*) qoʻyiladi."
+    }
+   },
+   {
+    "id": "en.mis.possessive.plural-s-on-adjective",
+    "title": {
+     "en": "Adding -s to possessive adjectives before plural nouns",
+     "ru": "Окончание -s у притяжательного местоимения перед множественным числом",
+     "uz": "Koʻplikdagi otdan oldin egalik olmoshiga -s qoʻshilgan"
+    },
+    "affects": [
+     "en.gram.possessive.adjectives"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "micro": {
+     "en": "Possessive adjectives (*my*, *our*, *your*, *their*) never add *-s* before plural nouns (*their books*, *our friends*, not *theirs books* or *ours friends*).",
+     "ru": "Притяжательные местоимения перед существительным не меняются по числам и не получают *-s* (*their books*, *our friends*, а не *theirs books* или *ours friends*).",
+     "uz": "Otdan oldin keladigan egalik olmoshlari koʻplikda oʻzgarmaydi va *-s* olmaydi (*theirs books* yoki *ours friends* emas, *their books*, *our friends*)."
+    }
+   },
+   {
+    "id": "en.mis.possessive.wrong-owner-gender",
+    "title": {
+     "en": "his and her confused by noun gender instead of owner",
+     "ru": "his и her перепутаны из-за рода предмета вместо пола владельца",
+     "uz": "his va her egasining jinsiga qarab emas, narsaga qarab tanlangan"
+    },
+    "affects": [
+     "en.gram.possessive.adjectives"
+    ],
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": false,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.5
+    },
+    "micro": {
+     "en": "Choose *his* or *her* by the owner, not the noun: *Ali and his sister* (owner is male), *Lola and her brother* (owner is female).",
+     "ru": "Выбор *his* или *her* зависит от владельца, а не от слова после него: *Ali and his sister* (владелец — мужчина), *Lola and her brother* (владелец — женщина).",
+     "uz": "*his* yoki *her* keyingi soʻzga emas, egasiga qarab tanlanadi: *Ali and his sister* (egasi erkak), *Lola and her brother* (egasi ayol)."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "possessive-adjectives.pick",
+    "difficulty": 1,
+    "stimulus": "I am a student, and this is ___ English notebook.",
+    "answer": "my",
+    "options": [
+     {
+      "text": "I",
+      "misconception": "en.mis.possessive.pronoun-before-noun"
+     },
+     {
+      "text": "me",
+      "misconception": "en.mis.possessive.pronoun-before-noun"
+     },
+     {
+      "text": "mine",
+      "misconception": "en.mis.possessive.plural-s-on-adjective"
+     }
+    ],
+    "hint": {
+     "en": "Choose the possessive word for I before English notebook.",
+     "ru": "Выберите притяжательное местоимение для I перед словами English notebook.",
+     "uz": "*English notebook* oldidan *I* uchun egalik olmoshini tanlang."
+    },
+    "why": {
+     "en": "Before the noun English notebook, use my for I: this is my English notebook.",
+     "ru": "Перед существительным *English notebook* для *I* используется *my*: *this is my English notebook.*",
+     "uz": "*English notebook* otidan oldin *I* uchun *my* ishlatiladi: *this is my English notebook.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "possessive-adjectives.owner-gender",
+    "difficulty": 1,
+    "stimulus": "Ali goes to school with ___ little sister every morning.",
+    "answer": "his",
+    "options": [
+     {
+      "text": "her",
+      "misconception": "en.mis.possessive.wrong-owner-gender"
+     },
+     {
+      "text": "he",
+      "misconception": "en.mis.possessive.pronoun-before-noun"
+     },
+     {
+      "text": "him",
+      "misconception": "en.mis.possessive.pronoun-before-noun"
+     }
+    ],
+    "hint": {
+     "en": "Look at the owner Ali (male), not the word sister.",
+     "ru": "Смотрите на владельца Ali (мужчина), а не на слово sister.",
+     "uz": "*sister* soʻziga emas, egasi *Ali* (erkak) ga qarang."
+    },
+    "why": {
+     "en": "The owner is Ali (male), so use his before sister: Ali goes to school with his little sister every morning.",
+     "ru": "Владелец — *Ali* (мужчина), поэтому перед *sister* ставится *his*: *Ali goes to school with his little sister every morning.*",
+     "uz": "Egasi *Ali* (erkak), shuning uchun *sister* dan oldin *his* ishlatiladi: *Ali goes to school with his little sister every morning.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "possessive-adjectives.owner-gender",
+    "difficulty": 2,
+    "stimulus": "Lola often plays chess with ___ older brother at home.",
+    "answer": "her",
+    "options": [
+     {
+      "text": "his",
+      "misconception": "en.mis.possessive.wrong-owner-gender"
+     },
+     {
+      "text": "she",
+      "misconception": "en.mis.possessive.pronoun-before-noun"
+     },
+     {
+      "text": "hers",
+      "misconception": "en.mis.possessive.plural-s-on-adjective"
+     }
+    ],
+    "hint": {
+     "en": "Whose brother is it? Look at the owner, not at the word brother.",
+     "ru": "Чей это брат? Смотрите на владельца, а не на слово brother.",
+     "uz": "Bu kimning akasi? *brother* soʻziga emas, egasiga qarang."
+    },
+    "why": {
+     "en": "The owner is Lola (female), so use her before brother: Lola often plays chess with her older brother at home.",
+     "ru": "Владелец — *Lola* (женщина), поэтому перед *brother* ставится *her*: *Lola often plays chess with her older brother at home.*",
+     "uz": "Egasi *Lola* (ayol), shuning uchun *brother* dan oldin *her* ishlatiladi: *Lola often plays chess with her older brother at home.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "possessive-adjectives.plural-noun",
+    "difficulty": 2,
+    "stimulus": "The students put ___ books on the desks before class.",
+    "answer": "their",
+    "options": [
+     {
+      "text": "theirs",
+      "misconception": "en.mis.possessive.plural-s-on-adjective"
+     },
+     {
+      "text": "they",
+      "misconception": "en.mis.possessive.pronoun-before-noun"
+     },
+     {
+      "text": "them",
+      "misconception": "en.mis.possessive.pronoun-before-noun"
+     }
+    ],
+    "hint": {
+     "en": "The students equals they. Do not add -s before the plural noun books.",
+     "ru": "The students — это they. Не добавляйте -s перед существительным books.",
+     "uz": "*The students* — bu *they*. *books* otidan oldin *-s* qoʻshmang."
+    },
+    "why": {
+     "en": "For The students (they), use their without -s before books: The students put their books on the desks before class.",
+     "ru": "Для *The students* (*they*) перед *books* ставится *their* без *-s*: *The students put their books on the desks before class.*",
+     "uz": "*The students* (*they*) uchun *books* dan oldin *-s* siz *their* ishlatiladi: *The students put their books on the desks before class.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "possessive-adjectives.plural-noun",
+    "difficulty": 3,
+    "stimulus": "We live in Tashkent, and ___ parents work at a university.",
+    "answer": "our",
+    "options": [
+     {
+      "text": "ours",
+      "misconception": "en.mis.possessive.plural-s-on-adjective"
+     },
+     {
+      "text": "we",
+      "misconception": "en.mis.possessive.pronoun-before-noun"
+     },
+     {
+      "text": "us",
+      "misconception": "en.mis.possessive.pronoun-before-noun"
+     }
+    ],
+    "hint": {
+     "en": "Which word shows that the parents belong to us?",
+     "ru": "Какое слово показывает, что parents — наши?",
+     "uz": "Qaysi soʻz *parents* bizniki ekanini koʻrsatadi?"
+    },
+    "why": {
+     "en": "For We, use our without -s before parents: our parents work at a university.",
+     "ru": "Для *We* перед *parents* ставится *our* без *-s*: *our parents work at a university.*",
+     "uz": "*We* uchun *parents* dan oldin *-s* siz *our* ishlatiladi: *our parents work at a university.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "possessive-adjectives.mixed",
+    "difficulty": 3,
+    "stimulus": "This old bus is slow, and ___ doors make a loud noise.",
+    "answer": "its",
+    "options": [
+     {
+      "text": "it",
+      "misconception": "en.mis.possessive.pronoun-before-noun"
+     },
+     {
+      "text": "his",
+      "misconception": "en.mis.possessive.wrong-owner-gender"
+     },
+     {
+      "text": "her",
+      "misconception": "en.mis.possessive.wrong-owner-gender"
+     }
+    ],
+    "hint": {
+     "en": "This old bus is a thing (it), not a person.",
+     "ru": "This old bus — неодушевлённый предмет (it), а не человек.",
+     "uz": "*This old bus* — odam emas, jonsiz narsa (*it*)."
+    },
+    "why": {
+     "en": "For a thing (This old bus), use its before doors: its doors make a loud noise.",
+     "ru": "Для неодушевлённого предмета (*This old bus*) перед *doors* ставится *its*: *its doors make a loud noise.*",
+     "uz": "Jonsiz narsa (*This old bus*) uchun *doors* dan oldin *its* ishlatiladi: *its doors make a loud noise.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "possessive-adjectives.type",
+    "difficulty": 1,
+    "stimulus": "You are a good student, and ___ (you) homework is neat.",
+    "answer": "your",
+    "accepted": [
+     "your"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "you",
+      "misconception": "en.mis.possessive.pronoun-before-noun"
+     },
+     {
+      "pattern": "yours",
+      "misconception": "en.mis.possessive.plural-s-on-adjective"
+     }
+    ],
+    "hint": {
+     "en": "Use the possessive form of you before the noun homework.",
+     "ru": "Поставьте притяжательную форму от you перед существительным homework.",
+     "uz": "*homework* otidan oldin *you* ning egalik shaklini yozing."
+    },
+    "why": {
+     "en": "Before homework, you changes to your: your homework is neat.",
+     "ru": "Перед словом *homework* местоимение *you* меняется на *your*: *your homework is neat.*",
+     "uz": "*homework* soʻzidan oldin *you* olmoshi *your* ga oʻzgaradi: *your homework is neat.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "possessive-adjectives.type",
+    "difficulty": 1,
+    "stimulus": "We love ___ (we) school because the teachers are kind.",
+    "answer": "our",
+    "accepted": [
+     "our"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "we",
+      "misconception": "en.mis.possessive.pronoun-before-noun"
+     },
+     {
+      "pattern": "us",
+      "misconception": "en.mis.possessive.pronoun-before-noun"
+     }
+    ],
+    "hint": {
+     "en": "Change we to the possessive word before school.",
+     "ru": "Замените we на притяжательное местоимение перед словом school.",
+     "uz": "*school* soʻzidan oldin *we* ni egalik olmoshiga oʻzgartiring."
+    },
+    "why": {
+     "en": "Before the noun school, we becomes our: We love our school because the teachers are kind.",
+     "ru": "Перед существительным *school* местоимение *we* переходит в *our*: *We love our school because the teachers are kind.*",
+     "uz": "*school* otidan oldin *we* olmoshi *our* ga oʻzgaradi: *We love our school because the teachers are kind.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "possessive-adjectives.owner-gender",
+    "difficulty": 2,
+    "stimulus": "Timur is at work, and ___ (he) blue car is outside.",
+    "answer": "his",
+    "accepted": [
+     "his"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "he",
+      "misconception": "en.mis.possessive.pronoun-before-noun"
+     },
+     {
+      "pattern": "him",
+      "misconception": "en.mis.possessive.pronoun-before-noun"
+     }
+    ],
+    "hint": {
+     "en": "Use the possessive form for he before blue car.",
+     "ru": "Используйте притяжательную форму для he перед словами blue car.",
+     "uz": "*blue car* oldidan *he* uchun egalik shaklini yozing."
+    },
+    "why": {
+     "en": "For he (Timur), use his before blue car: his blue car is outside.",
+     "ru": "Для *he* (*Timur*) перед *blue car* используется *his*: *his blue car is outside.*",
+     "uz": "*he* (*Timur*) uchun *blue car* dan oldin *his* ishlatiladi: *his blue car is outside.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "possessive-adjectives.owner-gender",
+    "difficulty": 2,
+    "stimulus": "Anna is in class, and ___ (she) bag is on the chair.",
+    "answer": "her",
+    "accepted": [
+     "her"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "she",
+      "misconception": "en.mis.possessive.pronoun-before-noun"
+     },
+     {
+      "pattern": "his",
+      "misconception": "en.mis.possessive.wrong-owner-gender"
+     }
+    ],
+    "hint": {
+     "en": "Anna is female. Write the matching possessive word before bag.",
+     "ru": "Анна — женщина. Напишите подходящее притяжательное местоимение перед словом bag.",
+     "uz": "Anna — ayol kishi. *bag* soʻzidan oldin mos egalik olmoshini yozing."
+    },
+    "why": {
+     "en": "For she (Anna), use her before bag: her bag is on the chair.",
+     "ru": "Для *she* (*Anna*) перед *bag* ставится *her*: *her bag is on the chair.*",
+     "uz": "*she* (*Anna*) uchun *bag* dan oldin *her* ishlatiladi: *her bag is on the chair.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "possessive-adjectives.plural-noun",
+    "difficulty": 3,
+    "stimulus": "My brothers play football, and ___ (they) boots are in the hall.",
+    "answer": "their",
+    "accepted": [
+     "their"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "theirs",
+      "misconception": "en.mis.possessive.plural-s-on-adjective"
+     },
+     {
+      "pattern": "they",
+      "misconception": "en.mis.possessive.pronoun-before-noun"
+     }
+    ],
+    "hint": {
+     "en": "Possessive words do not add -s before plural nouns like boots.",
+     "ru": "Притяжательные местоимения не получают -s перед существительными во множественном числе.",
+     "uz": "Koʻplikdagi otlardan oldin egalik olmoshlariga *-s* qoʻshilmaydi."
+    },
+    "why": {
+     "en": "For they (My brothers), use their without -s before boots: their boots are in the hall.",
+     "ru": "Для *they* (*My brothers*) перед *boots* ставится *their* без *-s*: *their boots are in the hall.*",
+     "uz": "*they* (*My brothers*) uchun *boots* dan oldin *-s* siz *their* ishlatiladi: *their boots are in the hall.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "possessive-adjectives.mixed",
+    "difficulty": 3,
+    "stimulus": "The cat is sleeping in ___ (it) basket near the window.",
+    "answer": "its",
+    "accepted": [
+     "its"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "it",
+      "misconception": "en.mis.possessive.pronoun-before-noun"
+     },
+     {
+      "pattern": "it's",
+      "misconception": "en.mis.possessive.pronoun-before-noun"
+     }
+    ],
+    "hint": {
+     "en": "Which form of it shows ownership? Careful: it's means it is.",
+     "ru": "Какая форма it показывает принадлежность? Осторожно: it's значит it is.",
+     "uz": "*it* ning qaysi shakli egalikni bildiradi? Ehtiyot boʻling: *it's* — bu *it is*."
+    },
+    "why": {
+     "en": "For an animal (The cat), use its before basket: sleeping in its basket near the window.",
+     "ru": "Для животного (*The cat*) перед *basket* используется *its*: *sleeping in its basket near the window.*",
+     "uz": "Hayvon (*The cat*) uchun *basket* dan oldin *its* ishlatiladi: *sleeping in its basket near the window.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.possessive.s",
+  "group": "possessive-s",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.possessive.missing-apostrophe",
+    "title": {
+     "en": "Missing apostrophe in possessive 's or s'",
+     "ru": "Пропущен апостроф в притяжательном падеже ('s или s')",
+     "uz": "Egalik qoʻshimchasida apostrof ('s yoki s') tushirib qoldirilgan"
+    },
+    "affects": [
+     "en.gram.possessive.s"
+    ],
+    "origin": "spelling-based",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.5,
+     "ru": 0.5
+    },
+    "micro": {
+     "en": "Always write an apostrophe for possession: *my sister's bag* for one owner, and *my parents' house* for plural owners ending in *-s*.",
+     "ru": "В притяжательном падеже обязателен апостроф: *my sister's bag* (один владелец) и *my parents' house* (множественное число на *-s*). ",
+     "uz": "Egalik shaklida apostrof shart: bitta ega uchun *my sister's bag*, *-s* bilan tugagan koʻplik uchun *my parents' house* yoziladi."
+    }
+   },
+   {
+    "id": "en.mis.possessive.plural-apostrophe-position",
+    "title": {
+     "en": "Wrong apostrophe position in plural possessive (s's instead of s')",
+     "ru": "Неверное место апострофа во множественном числе (s's вместо s')",
+     "uz": "Koʻplikdagi egalik shaklida apostrof notoʻgʻri qoʻyilgan (s' oʻrnida s's)"
+    },
+    "affects": [
+     "en.gram.possessive.s"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.45
+    },
+    "micro": {
+     "en": "For plural nouns ending in *-s*, add only an apostrophe after *-s* (*my parents' house*, *the boys' room*), not *-'s*.",
+     "ru": "Если слово во множественном числе уже оканчивается на *-s*, ставится только апостроф после *-s* (*my parents' house*, *the boys' room*), а не *-'s*.",
+     "uz": "Koʻplikdagi ot *-s* bilan tugasa, *-s* dan keyin faqat apostrof qoʻyiladi (*my parents' house*, *the boys' room*), *-'s* emas."
+    }
+   },
+   {
+    "id": "en.mis.possessive.of-for-people",
+    "title": {
+     "en": "Using of instead of 's for people or animals",
+     "ru": "Оборот с of вместо 's для людей и животных",
+     "uz": "Odamlar va hayvonlar uchun 's oʻrnida of ishlatilgan"
+    },
+    "affects": [
+     "en.gram.possessive.s"
+    ],
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": false,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.5
+    },
+    "micro": {
+     "en": "For people and animals, use *'s* or *s'* (*my sister's bag*, *the cat's bowl*), not *of* (*the bag of my sister*). ",
+     "ru": "Для людей и животных используется *'s* или *s'* (*my sister's bag*, *the cat's bowl*), а не конструкция с *of* (*the bag of my sister*). ",
+     "uz": "Odamlar va hayvonlar uchun *of* (*the bag of my sister*) emas, *'s* yoki *s'* (*my sister's bag*, *the cat's bowl*) ishlatiladi."
+    }
+   },
+   {
+    "id": "en.mis.possessive.s-for-things",
+    "title": {
+     "en": "Using 's instead of of for inanimate things",
+     "ru": "Использование 's вместо of для неодушевлённых предметов",
+     "uz": "Jonsiz narsalar uchun of oʻrnida 's ishlatilgan"
+    },
+    "affects": [
+     "en.gram.possessive.s"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "micro": {
+     "en": "For inanimate things, use *of* instead of *'s* (*the door of the car*, *the name of the street*). ",
+     "ru": "Для неодушевлённых предметов вместо *'s* используется предлог *of* (*the door of the car*, *the name of the street*). ",
+     "uz": "Jonsiz narsalar uchun *'s* oʻrnida *of* predlogi ishlatiladi (*the door of the car*, *the name of the street*)."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "possessive-s.singular-owner",
+    "difficulty": 1,
+    "stimulus": "___ is on the kitchen table.",
+    "answer": "My sister's bag",
+    "options": [
+     {
+      "text": "My sisters bag",
+      "misconception": "en.mis.possessive.missing-apostrophe"
+     },
+     {
+      "text": "The bag of my sister",
+      "misconception": "en.mis.possessive.of-for-people"
+     },
+     {
+      "text": "My sister bag",
+      "misconception": "en.mis.possessive.missing-apostrophe"
+     }
+    ],
+    "hint": {
+     "en": "The bag belongs to one person, my sister. How does English show that?",
+     "ru": "Это принадлежит одному человеку, сестре. Как это показывают в английском?",
+     "uz": "Bu bitta odamga, opamga tegishli. Ingliz tilida buni qanday koʻrsatiladi?"
+    },
+    "why": {
+     "en": "For one person (my sister), add 's before bag: My sister's bag is on the kitchen table.",
+     "ru": "Для одного человека (*my sister*) перед *bag* пишется *'s*: *My sister's bag is on the kitchen table.*",
+     "uz": "Bitta odam (*my sister*) uchun *bag* dan oldin *'s* qoʻshiladi: *My sister's bag is on the kitchen table.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "possessive-s.singular-owner",
+    "difficulty": 1,
+    "stimulus": "Please put fresh milk into ___.",
+    "answer": "the cat's bowl",
+    "options": [
+     {
+      "text": "the cats bowl",
+      "misconception": "en.mis.possessive.missing-apostrophe"
+     },
+     {
+      "text": "the bowl of the cat",
+      "misconception": "en.mis.possessive.of-for-people"
+     },
+     {
+      "text": "the bowl of cat",
+      "misconception": "en.mis.possessive.of-for-people"
+     }
+    ],
+    "hint": {
+     "en": "The bowl belongs to an animal. Does it take 's, like a person, or of, like a thing?",
+     "ru": "Миска принадлежит животному. С ним 's, как с человеком, или of, как с предметом?",
+     "uz": "Idish hayvonga tegishli. Unga odamdagidek *'s* qoʻyiladimi yoki narsadagidek *of*?"
+    },
+    "why": {
+     "en": "For an animal (the cat), use 's before bowl: Please put fresh milk into the cat's bowl.",
+     "ru": "Для животного (*the cat*) перед *bowl* используется *'s*: *Please put fresh milk into the cat's bowl.*",
+     "uz": "Hayvon (*the cat*) uchun *bowl* dan oldin *'s* ishlatiladi: *Please put fresh milk into the cat's bowl.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "possessive-s.plural-owner",
+    "difficulty": 2,
+    "stimulus": "___ is near the central park in Tashkent.",
+    "answer": "My parents' house",
+    "options": [
+     {
+      "text": "My parents's house",
+      "misconception": "en.mis.possessive.plural-apostrophe-position"
+     },
+     {
+      "text": "The house of my parents",
+      "misconception": "en.mis.possessive.of-for-people"
+     },
+     {
+      "text": "My parent house",
+      "misconception": "en.mis.possessive.missing-apostrophe"
+     }
+    ],
+    "hint": {
+     "en": "Parents is plural and already ends in -s. How do you show that it owns something?",
+     "ru": "Parents — множественное число и уже оканчивается на -s. Как показать, что ему что-то принадлежит?",
+     "uz": "*Parents* koʻplikda va *-s* bilan tugaydi. Unga biror narsa tegishli ekanini qanday koʻrsatiladi?"
+    },
+    "why": {
+     "en": "Because parents is plural ending in -s, add only an apostrophe: My parents' house is near the central park in Tashkent.",
+     "ru": "Слово *parents* во множественном числе оканчивается на *-s*, поэтому ставится только апостроф: *My parents' house is near the central park in Tashkent.*",
+     "uz": "*parents* koʻplikda *-s* bilan tugagani uchun faqat apostrof qoʻyiladi: *My parents' house is near the central park in Tashkent.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "possessive-s.inanimate-of",
+    "difficulty": 2,
+    "stimulus": "Write your name at ___.",
+    "answer": "the top of the page",
+    "options": [
+     {
+      "text": "the page's top",
+      "misconception": "en.mis.possessive.s-for-things"
+     },
+     {
+      "text": "the top of page",
+      "misconception": "en.mis.possessive.s-for-things"
+     },
+     {
+      "text": "the pages top",
+      "misconception": "en.mis.possessive.missing-apostrophe"
+     }
+    ],
+    "hint": {
+     "en": "A page is a thing, not a person. How do we name a part of a thing?",
+     "ru": "page — это предмет, а не человек. Как назвать часть предмета?",
+     "uz": "*page* — odam emas, narsa. Narsaning qismi qanday aytiladi?"
+    },
+    "why": {
+     "en": "For a part of a thing, English uses of: Write your name at the top of the page.",
+     "ru": "Для части предмета в английском нужен *of*: *Write your name at the top of the page.*",
+     "uz": "Narsaning qismi uchun inglizchada *of* ishlatiladi: *Write your name at the top of the page.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "possessive-s.plural-owner",
+    "difficulty": 3,
+    "stimulus": "The teacher is checking ___ on her desk.",
+    "answer": "the students' notebooks",
+    "options": [
+     {
+      "text": "the students's notebooks",
+      "misconception": "en.mis.possessive.plural-apostrophe-position"
+     },
+     {
+      "text": "the notebooks of the students",
+      "misconception": "en.mis.possessive.of-for-people"
+     },
+     {
+      "text": "the notebooks of students",
+      "misconception": "en.mis.possessive.of-for-people"
+     }
+    ],
+    "hint": {
+     "en": "Students is plural and already ends in -s. How do you show that it owns something?",
+     "ru": "Students — множественное число и уже оканчивается на -s. Как показать, что ему что-то принадлежит?",
+     "uz": "*Students* koʻplikda va *-s* bilan tugaydi. Unga biror narsa tegishli ekanini qanday koʻrsatiladi?"
+    },
+    "why": {
+     "en": "Students is plural ending in -s, so add only an apostrophe: The teacher is checking the students' notebooks on her desk.",
+     "ru": "*Students* — множественное число на *-s*, поэтому ставится только апостроф: *The teacher is checking the students' notebooks on her desk.*",
+     "uz": "*Students* koʻplikda *-s* bilan tugagani uchun faqat apostrof qoʻyiladi: *The teacher is checking the students' notebooks on her desk.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "possessive-s.inanimate-of",
+    "difficulty": 3,
+    "stimulus": "Don't stand in ___ — cars are coming!",
+    "answer": "the middle of the road",
+    "options": [
+     {
+      "text": "the road's middle",
+      "misconception": "en.mis.possessive.s-for-things"
+     },
+     {
+      "text": "the roads middle",
+      "misconception": "en.mis.possessive.missing-apostrophe"
+     },
+     {
+      "text": "the middle of road",
+      "misconception": "en.mis.possessive.s-for-things"
+     }
+    ],
+    "hint": {
+     "en": "A road is a thing, not a person. How do we name a part of a thing?",
+     "ru": "road — это предмет, а не человек. Как назвать часть предмета?",
+     "uz": "*road* — odam emas, narsa. Narsaning qismi qanday aytiladi?"
+    },
+    "why": {
+     "en": "For a part of a place or thing, use of: Don't stand in the middle of the road.",
+     "ru": "Для части места или предмета используется *of*: *Don't stand in the middle of the road.*",
+     "uz": "Joy yoki narsaning qismi uchun *of* ishlatiladi: *Don't stand in the middle of the road.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "possessive-s.type",
+    "difficulty": 1,
+    "stimulus": "This is ___ (Timur) new football.",
+    "answer": "Timur's",
+    "accepted": [
+     "Timur's"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Timurs",
+      "misconception": "en.mis.possessive.missing-apostrophe"
+     },
+     {
+      "pattern": "Timur",
+      "misconception": "en.mis.possessive.missing-apostrophe"
+     }
+    ],
+    "hint": {
+     "en": "The football belongs to Timur. How does English show that?",
+     "ru": "Это принадлежит Тимуру. Как это показывают в английском?",
+     "uz": "Bu Timurga tegishli. Ingliz tilida buni qanday koʻrsatiladi?"
+    },
+    "why": {
+     "en": "For a person's name (Timur), add 's: This is Timur's new football.",
+     "ru": "К имени человека (*Timur*) добавляется *'s*: *This is Timur's new football.*",
+     "uz": "Odam ismiga (*Timur*) *'s* qoʻshiladi: *This is Timur's new football.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "possessive-s.type",
+    "difficulty": 1,
+    "stimulus": "___ (Lola) mother works at a hospital in Tashkent.",
+    "answer": "Lola's",
+    "accepted": [
+     "Lola's"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Lolas",
+      "misconception": "en.mis.possessive.missing-apostrophe"
+     },
+     {
+      "pattern": "Lola",
+      "misconception": "en.mis.possessive.missing-apostrophe"
+     }
+    ],
+    "hint": {
+     "en": "Whose mother is it? How does English show who owns something?",
+     "ru": "Чья это мама? Как в английском показать, кому что-то принадлежит?",
+     "uz": "Bu kimning onasi? Ingliz tilida biror narsa kimga tegishli ekanini qanday koʻrsatiladi?"
+    },
+    "why": {
+     "en": "For a person (Lola), add 's before mother: Lola's mother works at a hospital in Tashkent.",
+     "ru": "Для человека (*Lola*) перед *mother* пишется *'s*: *Lola's mother works at a hospital in Tashkent.*",
+     "uz": "Odam (*Lola*) uchun *mother* dan oldin *'s* yoziladi: *Lola's mother works at a hospital in Tashkent.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "possessive-s.singular-owner",
+    "difficulty": 2,
+    "stimulus": "___ (The dog) house is in the corner of the yard.",
+    "answer": "The dog's",
+    "accepted": [
+     "The dog's",
+     "the dog's"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "The dogs",
+      "misconception": "en.mis.possessive.missing-apostrophe"
+     },
+     {
+      "pattern": "The dog",
+      "misconception": "en.mis.possessive.missing-apostrophe"
+     }
+    ],
+    "hint": {
+     "en": "The house belongs to one dog. How does English show that?",
+     "ru": "Это принадлежит одной собаке. Как это показывают в английском?",
+     "uz": "Bu bitta itga tegishli. Ingliz tilida buni qanday koʻrsatiladi?"
+    },
+    "why": {
+     "en": "For one animal (The dog), add 's: The dog's house is in the corner of the yard.",
+     "ru": "Для одного животного (*The dog*) добавляется *'s*: *The dog's house is in the corner of the yard.*",
+     "uz": "Bitta hayvon (*The dog*) uchun *'s* qoʻshiladi: *The dog's house is in the corner of the yard.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "possessive-s.plural-owner",
+    "difficulty": 2,
+    "stimulus": "The ___ (boys) football boots are dirty after the match.",
+    "answer": "boys'",
+    "accepted": [
+     "boys'"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "boys's",
+      "misconception": "en.mis.possessive.plural-apostrophe-position"
+     },
+     {
+      "pattern": "boy's",
+      "misconception": "en.mis.possessive.plural-apostrophe-position"
+     }
+    ],
+    "hint": {
+     "en": "Boys is plural and already ends in -s. How do you show that it owns something?",
+     "ru": "Boys — множественное число и уже оканчивается на -s. Как показать, что ему что-то принадлежит?",
+     "uz": "*Boys* koʻplikda va *-s* bilan tugaydi. Unga biror narsa tegishli ekanini qanday koʻrsatiladi?"
+    },
+    "why": {
+     "en": "Because boys is plural ending in -s, add only an apostrophe: The boys' football boots are dirty after the match.",
+     "ru": "Слово *boys* во множественном числе оканчивается на *-s*, поэтому ставится только апостроф: *The boys' football boots are dirty after the match.*",
+     "uz": "*boys* koʻplikda *-s* bilan tugagani uchun faqat apostrof qoʻyiladi: *The boys' football boots are dirty after the match.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "possessive-s.inanimate-of",
+    "difficulty": 3,
+    "stimulus": "My keys are at the bottom ___ (my bag).",
+    "answer": "of my bag",
+    "accepted": [
+     "of my bag"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "my bag's",
+      "misconception": "en.mis.possessive.s-for-things"
+     },
+     {
+      "pattern": "of bag",
+      "misconception": "en.mis.possessive.s-for-things"
+     }
+    ],
+    "hint": {
+     "en": "A bag is a thing, not a person. How do we name a part of a thing?",
+     "ru": "bag — это предмет, а не человек. Как назвать часть предмета?",
+     "uz": "*bag* — odam emas, narsa. Narsaning qismi qanday aytiladi?"
+    },
+    "why": {
+     "en": "For a part of a thing, use of: My keys are at the bottom of my bag.",
+     "ru": "Для части предмета используется *of*: *My keys are at the bottom of my bag.*",
+     "uz": "Narsaning qismi uchun *of* ishlatiladi: *My keys are at the bottom of my bag.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "possessive-s.plural-owner",
+    "difficulty": 3,
+    "stimulus": "The ___ (teachers) room is on the second floor.",
+    "answer": "teachers'",
+    "accepted": [
+     "teachers'"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "teachers's",
+      "misconception": "en.mis.possessive.plural-apostrophe-position"
+     },
+     {
+      "pattern": "teacher's",
+      "misconception": "en.mis.possessive.plural-apostrophe-position"
+     }
+    ],
+    "hint": {
+     "en": "Teachers is plural and already ends in -s. How do you show that it owns something?",
+     "ru": "Teachers — множественное число и уже оканчивается на -s. Как показать, что ему что-то принадлежит?",
+     "uz": "*Teachers* koʻplikda va *-s* bilan tugaydi. Unga biror narsa tegishli ekanini qanday koʻrsatiladi?"
+    },
+    "why": {
+     "en": "Because teachers is a plural noun ending in -s, add only an apostrophe: The teachers' room is on the second floor.",
+     "ru": "Слово *teachers* во множественном числе оканчивается на *-s*, поэтому добавляется только апостроф: *The teachers' room is on the second floor.*",
+     "uz": "*teachers* koʻplikda *-s* bilan tugagani uchun faqat apostrof qoʻshiladi: *The teachers' room is on the second floor.*"
+    }
+   }
+  ]
+ }
+]

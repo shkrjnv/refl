@@ -1,0 +1,1361 @@
+[
+ {
+  "topic": "en.gram.present-simple.affirmative",
+  "group": "present-affirmative",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.present.overuse-third-person-s",
+    "title": {
+     "en": "Unnecessary -s with I, you, we, or they",
+     "ru": "Лишнее окончание -s с I, you, we или they",
+     "uz": "I, you, we yoki they bilan ortiqcha -s qoʻshilgan"
+    },
+    "affects": [
+     "en.gram.present-simple.affirmative"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "micro": {
+     "en": "Add *-s* only with *he*, *she*, and *it*. With *I*, *you*, *we*, and *they*, use the base verb (*I work*, *they live*).",
+     "ru": "Окончание *-s* добавляется только с *he*, *she* и *it*. С *I*, *you*, *we* и *they* используется начальная форма (*I work*, *they live*).",
+     "uz": "*-s* qoʻshimchasi faqat *he*, *she* va *it* bilan qoʻshiladi. *I*, *you*, *we* va *they* bilan feʼlning asosiy shakli ishlatiladi (*I work*, *they live*)."
+    }
+   },
+   {
+    "id": "en.mis.present.simple-vs-continuous",
+    "title": {
+     "en": "Present continuous used for regular habits",
+     "ru": "Present Continuous вместо Present Simple для регулярных действий",
+     "uz": "Doimiy odatlar uchun Present Simple oʻrnida Present Continuous ishlatilgan"
+    },
+    "affects": [
+     "en.gram.present-simple.affirmative"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.45
+    },
+    "micro": {
+     "en": "For regular habits with words like *every day* or *usually*, use the base verb (*I go*, *they play*), not *am/is/are + -ing*.",
+     "ru": "Для регулярных действий со словами *every day* или *usually* нужна простая форма (*I go*, *they play*), а не *am/is/are + -ing*.",
+     "uz": "*every day* yoki *usually* kabi soʻzlar bilan muntazam harakatlar uchun *am/is/are + -ing* emas, oddiy shakl (*I go*, *they play*) ishlatiladi."
+    }
+   },
+   {
+    "id": "en.mis.present.bare-ing-without-be",
+    "title": {
+     "en": "Verb with -ing used alone as main verb",
+     "ru": "Форма на -ing без вспомогательного глагола",
+     "uz": "Yordamchi feʼlsiz -ing shakli asosiy feʼl sifatida ishlatilgan"
+    },
+    "affects": [
+     "en.gram.present-simple.affirmative",
+     "en.gram.present-simple.third-person-s"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "micro": {
+     "en": "A verb ending in *-ing* cannot stand alone after a subject. For facts and habits, use the simple present form (*we live*, *he works*).",
+     "ru": "Глагол с окончанием *-ing* не может сам по себе быть сказуемым. Для фактов и привычек нужна форма Present Simple (*we live*, *he works*).",
+     "uz": "*-ing* bilan tugagan feʼl egadan keyin yolgʻiz oʻzi kesim boʻla olmaydi. Fakt va odatlar uchun Present Simple shakli (*we live*, *he works*) ishlatiladi."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "present-affirmative.habit",
+    "difficulty": 1,
+    "stimulus": "I ___ to school by bus every day.",
+    "answer": "go",
+    "options": [
+     {
+      "text": "goes",
+      "misconception": "en.mis.present.overuse-third-person-s"
+     },
+     {
+      "text": "am going",
+      "misconception": "en.mis.present.simple-vs-continuous",
+      "confuses_with": "en.gram.present-continuous.affirmative"
+     },
+     {
+      "text": "going",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     }
+    ],
+    "hint": {
+     "en": "Look at the subject I and the habit marker every day.",
+     "ru": "Посмотрите на подлежащее I и указатель регулярности every day.",
+     "uz": "*I* egasiga va doimiylikni bildiruvchi *every day* soʻziga qarang."
+    },
+    "why": {
+     "en": "With I and the habit marker every day, use the base verb go: I go to school by bus every day.",
+     "ru": "С местоимением *I* для регулярного действия (*every day*) используется начальная форма *go*: *I go to school by bus every day.*",
+     "uz": "*I* olmoshi bilan doimiy harakat (*every day*) uchun feʼlning asosiy shakli *go* ishlatiladi: *I go to school by bus every day.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "present-affirmative.fact",
+    "difficulty": 1,
+    "stimulus": "We ___ in a small house near the park.",
+    "answer": "live",
+    "options": [
+     {
+      "text": "lives",
+      "misconception": "en.mis.present.overuse-third-person-s"
+     },
+     {
+      "text": "living",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     },
+     {
+      "text": "are live",
+      "misconception": "en.mis.be.am-agree"
+     }
+    ],
+    "hint": {
+     "en": "The subject is We. Does the verb take -s here?",
+     "ru": "Подлежащее — We. Нужна ли глаголу буква -s?",
+     "uz": "Ega — *We*. Bu yerda feʼlga *-s* qoʻshiladimi?"
+    },
+    "why": {
+     "en": "With we, use the base form live without -s: We live in a small house near the park.",
+     "ru": "С *we* ставится начальная форма *live* без *-s*: *We live in a small house near the park.*",
+     "uz": "*we* bilan *-s* qoʻshimchasisiz asosiy shakl *live* ishlatiladi: *We live in a small house near the park.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "present-affirmative.habit",
+    "difficulty": 2,
+    "stimulus": "They usually ___ football in the yard after school.",
+    "answer": "play",
+    "options": [
+     {
+      "text": "plays",
+      "misconception": "en.mis.present.overuse-third-person-s"
+     },
+     {
+      "text": "are playing",
+      "misconception": "en.mis.present.simple-vs-continuous",
+      "confuses_with": "en.gram.present-continuous.affirmative"
+     },
+     {
+      "text": "playing",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     }
+    ],
+    "hint": {
+     "en": "Usually marks a regular habit, and the subject is They.",
+     "ru": "Слово usually указывает на привычку, а подлежащее — They.",
+     "uz": "*usually* soʻzi odatni bildiradi, ega esa *They*."
+    },
+    "why": {
+     "en": "With They and usually, use the base verb play: They usually play football in the yard after school.",
+     "ru": "С *They* и наречием *usually* нужна начальная форма *play*: *They usually play football in the yard after school.*",
+     "uz": "*They* va *usually* bilan feʼlning asosiy shakli *play* ishlatiladi: *They usually play football in the yard after school.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "present-affirmative.fact",
+    "difficulty": 2,
+    "stimulus": "You ___ English and Uzbek very well.",
+    "answer": "speak",
+    "options": [
+     {
+      "text": "speaks",
+      "misconception": "en.mis.present.overuse-third-person-s"
+     },
+     {
+      "text": "are speak",
+      "misconception": "en.mis.be.am-agree"
+     },
+     {
+      "text": "speaking",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     }
+    ],
+    "hint": {
+     "en": "This is about what is always true. Which form of the verb goes with You?",
+     "ru": "Речь о том, что верно всегда. Какая форма глагола нужна после You?",
+     "uz": "Gap doim toʻgʻri boʻlgan narsa haqida. *You* bilan feʼlning qaysi shakli keladi?"
+    },
+    "why": {
+     "en": "With You, use the base verb speak: You speak English and Uzbek very well.",
+     "ru": "С местоимением *You* используется начальная форма *speak*: *You speak English and Uzbek very well.*",
+     "uz": "*You* olmoshi bilan feʼlning asosiy shakli *speak* ishlatiladi: *You speak English and Uzbek very well.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "present-affirmative.mixed",
+    "difficulty": 3,
+    "stimulus": "My parents ___ at a big hospital in Tashkent.",
+    "answer": "work",
+    "options": [
+     {
+      "text": "works",
+      "misconception": "en.mis.present.overuse-third-person-s"
+     },
+     {
+      "text": "working",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     },
+     {
+      "text": "are work",
+      "misconception": "en.mis.be.am-agree"
+     }
+    ],
+    "hint": {
+     "en": "My parents is plural (they). Choose the verb form for they.",
+     "ru": "My parents — множественное число (they). Выберите форму глагола для they.",
+     "uz": "*My parents* — koʻplikda (*they*). *they* uchun mos feʼl shaklini tanlang."
+    },
+    "why": {
+     "en": "My parents equals they, so use the base form work: My parents work at a big hospital in Tashkent.",
+     "ru": "*My parents* — это *they*, поэтому используется начальная форма *work*: *My parents work at a big hospital in Tashkent.*",
+     "uz": "*My parents* — bu *they*, shuning uchun asosiy shakl *work* ishlatiladi: *My parents work at a big hospital in Tashkent.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "present-affirmative.mixed",
+    "difficulty": 3,
+    "stimulus": "Ali and Timur ___ green tea every morning.",
+    "answer": "drink",
+    "options": [
+     {
+      "text": "drinks",
+      "misconception": "en.mis.present.overuse-third-person-s"
+     },
+     {
+      "text": "are drinking",
+      "misconception": "en.mis.present.simple-vs-continuous",
+      "confuses_with": "en.gram.present-continuous.affirmative"
+     },
+     {
+      "text": "drinking",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     }
+    ],
+    "hint": {
+     "en": "Ali and Timur are two people (they), and every morning shows a daily habit.",
+     "ru": "Ali and Timur — это два человека (they), а every morning указывает на ежедневную привычку.",
+     "uz": "*Ali and Timur* — ikki kishi (*they*), *every morning* esa har kungi odatni bildiradi."
+    },
+    "why": {
+     "en": "Ali and Timur equals they, and every morning marks a habit, so use drink: Ali and Timur drink green tea every morning.",
+     "ru": "*Ali and Timur* — это *they*, а *every morning* обозначает привычку, поэтому нужна форма *drink*: *Ali and Timur drink green tea every morning.*",
+     "uz": "*Ali and Timur* — bu *they*, *every morning* esa odatni bildiradi, shuning uchun *drink* ishlatiladi: *Ali and Timur drink green tea every morning.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-affirmative.type",
+    "difficulty": 1,
+    "stimulus": "I ___ (like) warm weather in spring.",
+    "answer": "like",
+    "accepted": [
+     "like"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "likes",
+      "misconception": "en.mis.present.overuse-third-person-s"
+     },
+     {
+      "pattern": "am like",
+      "misconception": "en.mis.be.am-agree"
+     }
+    ],
+    "hint": {
+     "en": "Does the verb change after I?",
+     "ru": "Меняется ли глагол после I?",
+     "uz": "*I* dan keyin feʼl oʻzgaradimi?"
+    },
+    "why": {
+     "en": "With I, use the base verb like: I like warm weather in spring.",
+     "ru": "С местоимением *I* используется начальная форма *like*: *I like warm weather in spring.*",
+     "uz": "*I* bilan feʼlning asosiy shakli *like* ishlatiladi: *I like warm weather in spring.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-affirmative.type",
+    "difficulty": 1,
+    "stimulus": "They ___ (read) English books at school every week.",
+    "answer": "read",
+    "accepted": [
+     "read"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "reads",
+      "misconception": "en.mis.present.overuse-third-person-s"
+     },
+     {
+      "pattern": "reading",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     }
+    ],
+    "hint": {
+     "en": "Check the subject They: do you add -s or keep the base verb?",
+     "ru": "Проверьте подлежащее They: нужно добавить -s или оставить начальную форму?",
+     "uz": "*They* egasini tekshiring: *-s* qoʻshiladimi yoki feʼlning asosiy shakli qoladimi?"
+    },
+    "why": {
+     "en": "With They, keep the base form read: They read English books at school every week.",
+     "ru": "С *They* сохраняется начальная форма *read*: *They read English books at school every week.*",
+     "uz": "*They* bilan asosiy shakl *read* qoladi: *They read English books at school every week.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-affirmative.habit",
+    "difficulty": 2,
+    "stimulus": "We ___ (walk) to the market on Mondays.",
+    "answer": "walk",
+    "accepted": [
+     "walk"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "walks",
+      "misconception": "en.mis.present.overuse-third-person-s"
+     },
+     {
+      "pattern": "are walking",
+      "misconception": "en.mis.present.simple-vs-continuous",
+      "confuses_with": "en.gram.present-continuous.affirmative"
+     }
+    ],
+    "hint": {
+     "en": "On Mondays shows a repeated habit, and the subject is We.",
+     "ru": "Слова on Mondays указывают на повторяющееся действие, а подлежащее — We.",
+     "uz": "*on Mondays* takrorlanuvchi odatni bildiradi, ega esa *We*."
+    },
+    "why": {
+     "en": "With We and on Mondays, use the base verb walk: We walk to the market on Mondays.",
+     "ru": "С *We* для регулярного действия (*on Mondays*) нужна начальная форма *walk*: *We walk to the market on Mondays.*",
+     "uz": "*We* bilan muntazam harakat (*on Mondays*) uchun *walk* asosiy shakli ishlatiladi: *We walk to the market on Mondays.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-affirmative.type",
+    "difficulty": 2,
+    "stimulus": "You ___ (know) my older brother from school.",
+    "answer": "know",
+    "accepted": [
+     "know"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "knows",
+      "misconception": "en.mis.present.overuse-third-person-s"
+     },
+     {
+      "pattern": "knowing",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     }
+    ],
+    "hint": {
+     "en": "Does the verb change after You?",
+     "ru": "Меняется ли глагол после You?",
+     "uz": "*You* dan keyin feʼl oʻzgaradimi?"
+    },
+    "why": {
+     "en": "With You, use the base form know: You know my older brother from school.",
+     "ru": "С *You* используется начальная форма *know*: *You know my older brother from school.*",
+     "uz": "*You* bilan asosiy shakl *know* ishlatiladi: *You know my older brother from school.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-affirmative.mixed",
+    "difficulty": 3,
+    "stimulus": "The students in our class ___ (study) every evening.",
+    "answer": "study",
+    "accepted": [
+     "study"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "studies",
+      "misconception": "en.mis.present.overuse-third-person-s"
+     },
+     {
+      "pattern": "are studying",
+      "misconception": "en.mis.present.simple-vs-continuous",
+      "confuses_with": "en.gram.present-continuous.affirmative"
+     }
+    ],
+    "hint": {
+     "en": "The students is plural (they), and every evening marks a routine.",
+     "ru": "The students — множественное число (they), а every evening указывает на регулярность.",
+     "uz": "*The students* — koʻplikda (*they*), *every evening* esa doimiylikni bildiradi."
+    },
+    "why": {
+     "en": "The students equals they, and every evening marks a habit, so use study: The students in our class study every evening.",
+     "ru": "*The students* — это *they*, а *every evening* указывает на привычку, поэтому ставится *study*: *The students in our class study every evening.*",
+     "uz": "*The students* — bu *they*, *every evening* esa odatni bildiradi, shuning uchun *study* ishlatiladi: *The students in our class study every evening.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-affirmative.mixed",
+    "difficulty": 3,
+    "stimulus": "Lola and Anna ___ (help) their mother at home on Sundays.",
+    "answer": "help",
+    "accepted": [
+     "help"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "helps",
+      "misconception": "en.mis.present.overuse-third-person-s"
+     },
+     {
+      "pattern": "helping",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     }
+    ],
+    "hint": {
+     "en": "Count how many people are in the subject Lola and Anna.",
+     "ru": "Посчитайте, сколько человек в подлежащем Lola and Anna.",
+     "uz": "*Lola and Anna* egasida nechta odam borligini sanang."
+    },
+    "why": {
+     "en": "Lola and Anna are two people (they), so use the base verb help: Lola and Anna help their mother at home on Sundays.",
+     "ru": "*Lola and Anna* — это два человека (*they*), поэтому используется начальная форма *help*: *Lola and Anna help their mother at home on Sundays.*",
+     "uz": "*Lola and Anna* — ikki kishi (*they*), shuning uchun feʼlning asosiy shakli *help* ishlatiladi: *Lola and Anna help their mother at home on Sundays.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.present-simple.third-person-s",
+  "group": "present-third-person",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.present.es-after-sibilant-or-o",
+    "title": {
+     "en": "Missing -es after o, s, x, ch, or sh",
+     "ru": "Окончание -s вместо -es после o, s, x, ch или sh",
+     "uz": "o, s, x, ch yoki sh dan keyin -es oʻrnida -s qoʻshilgan"
+    },
+    "affects": [
+     "en.gram.present-simple.third-person-s"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.45
+    },
+    "micro": {
+     "en": "With *he*, *she*, or *it*, add *-es* (not just *-s*) to verbs ending in *-o*, *-s*, *-x*, *-ch*, or *-sh* (*goes*, *watches*, *washes*).",
+     "ru": "С *he*, *she* и *it* к глаголам на *-o*, *-s*, *-x*, *-ch* и *-sh* добавляется *-es*, а не *-s* (*goes*, *watches*, *washes*).",
+     "uz": "*he*, *she* va *it* bilan *-o*, *-s*, *-x*, *-ch* va *-sh* bilan tugagan feʼllarga *-s* emas, *-es* qoʻshiladi (*goes*, *watches*, *washes*)."
+    }
+   },
+   {
+    "id": "en.mis.present.y-to-ies",
+    "title": {
+     "en": "Consonant + y not changed to -ies in verb",
+     "ru": "Буква y после согласной не заменена на -ies в глаголе",
+     "uz": "Feʼlda undoshdan keyingi y -ies ga oʻzgartirilmagan"
+    },
+    "affects": [
+     "en.gram.present-simple.third-person-s"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.5,
+     "ru": 0.5
+    },
+    "micro": {
+     "en": "When a verb ends in a consonant + *-y*, drop *-y* and add *-ies* with *he*, *she*, or *it* (*study* — *studies*, *fly* — *flies*).",
+     "ru": "Если в глаголе перед *-y* стоит согласная, с *he*, *she*, *it* буква *-y* меняется на *-ies* (*study* — *studies*, *fly* — *flies*).",
+     "uz": "Feʼlda *-y* dan oldin undosh harf kelsa, *he*, *she*, *it* bilan *-y* tushib *-ies* qoʻshiladi (*study* — *studies*, *fly* — *flies*)."
+    }
+   },
+   {
+    "id": "en.mis.present.vowel-y-to-ies",
+    "title": {
+     "en": "Vowel + y wrongly changed to -ies in verb",
+     "ru": "Буква y после гласной ошибочно заменена на -ies в глаголе",
+     "uz": "Feʼlda unlidan keyingi y xato ravishda -ies ga oʻzgartirilgan"
+    },
+    "affects": [
+     "en.gram.present-simple.third-person-s"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "micro": {
+     "en": "When a verb ends in a vowel + *-y*, keep *-y* and add only *-s* (*play* — *plays*, *stay* — *stays*).",
+     "ru": "Если перед *-y* стоит гласная, буква *-y* сохраняется и добавляется только *-s* (*play* — *plays*, *stay* — *stays*).",
+     "uz": "*-y* dan oldin unli harf kelsa, *-y* saqlanadi va faqat *-s* qoʻshiladi (*play* — *plays*, *stay* — *stays*)."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "present-third-person.add-s",
+    "difficulty": 1,
+    "stimulus": "He ___ in a bank in Tashkent.",
+    "answer": "works",
+    "options": [
+     {
+      "text": "work",
+      "misconception": "en.mis.present.third-person-s"
+     },
+     {
+      "text": "working",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     },
+     {
+      "text": "is work",
+      "misconception": "en.mis.be.am-agree"
+     }
+    ],
+    "hint": {
+     "en": "The subject is He. What ending does the verb need?",
+     "ru": "Подлежащее — He. Какое окончание нужно добавить к глаголу?",
+     "uz": "Ega — *He*. Feʼlga qanday qoʻshimcha qoʻshish kerak?"
+    },
+    "why": {
+     "en": "With He, add -s to work: He works in a bank in Tashkent.",
+     "ru": "С местоимением *He* к глаголу *work* добавляется *-s*: *He works in a bank in Tashkent.*",
+     "uz": "*He* olmoshi bilan *work* feʼliga *-s* qoʻshiladi: *He works in a bank in Tashkent.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "present-third-person.add-s",
+    "difficulty": 1,
+    "stimulus": "It often ___ in Tashkent in March.",
+    "answer": "rains",
+    "options": [
+     {
+      "text": "rain",
+      "misconception": "en.mis.present.third-person-s"
+     },
+     {
+      "text": "raining",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     },
+     {
+      "text": "is rain",
+      "misconception": "en.mis.be.am-agree"
+     }
+    ],
+    "hint": {
+     "en": "Check the subject It. What happens to the verb after he, she and it?",
+     "ru": "Посмотрите на подлежащее It. Что происходит с глаголом после he, she и it?",
+     "uz": "*It* egasiga qarang. *he*, *she* va *it* dan keyin feʼl qanday oʻzgaradi?"
+    },
+    "why": {
+     "en": "With It, add -s to rain: It often rains in Tashkent in March.",
+     "ru": "С местоимением *It* к глаголу *rain* добавляется *-s*: *It often rains in Tashkent in March.*",
+     "uz": "*It* olmoshi bilan *rain* feʼliga *-s* qoʻshiladi: *It often rains in Tashkent in March.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "present-third-person.add-es",
+    "difficulty": 2,
+    "stimulus": "She ___ to school by bus every morning.",
+    "answer": "goes",
+    "options": [
+     {
+      "text": "go",
+      "misconception": "en.mis.present.third-person-s"
+     },
+     {
+      "text": "gos",
+      "misconception": "en.mis.present.es-after-sibilant-or-o"
+     },
+     {
+      "text": "going",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     }
+    ],
+    "hint": {
+     "en": "The verb go ends in -o. Which ending follows -o with she?",
+     "ru": "Глагол go оканчивается на -o. Какое окончание пишется после -o с местоимением she?",
+     "uz": "*go* feʼli *-o* bilan tugaydi. *she* bilan *-o* dan keyin qanday qoʻshimcha yoziladi?"
+    },
+    "why": {
+     "en": "With she, verbs ending in -o take -es: She goes to school by bus every morning.",
+     "ru": "С *she* к глаголам на *-o* добавляется *-es*: *She goes to school by bus every morning.*",
+     "uz": "*she* bilan *-o* ga tugagan feʼllarga *-es* qoʻshiladi: *She goes to school by bus every morning.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "present-third-person.y-to-ies",
+    "difficulty": 2,
+    "stimulus": "My brother ___ English at home every evening.",
+    "answer": "studies",
+    "options": [
+     {
+      "text": "studys",
+      "misconception": "en.mis.present.y-to-ies"
+     },
+     {
+      "text": "study",
+      "misconception": "en.mis.present.third-person-s"
+     },
+     {
+      "text": "is study",
+      "misconception": "en.mis.be.am-agree"
+     }
+    ],
+    "hint": {
+     "en": "My brother is he, and study ends in consonant d + y.",
+     "ru": "My brother — это he, а глагол study оканчивается на согласную d + y.",
+     "uz": "*My brother* — bu *he*, *study* feʼli esa *d* undoshi + *y* bilan tugaydi."
+    },
+    "why": {
+     "en": "My brother is he, and study ends in consonant + y, so change -y to -ies: My brother studies English at home every evening.",
+     "ru": "*My brother* — это *he*, а в глаголе *study* перед *-y* стоит согласная, поэтому *-y* меняется на *-ies*: *My brother studies English at home every evening.*",
+     "uz": "*My brother* — bu *he*, *study* feʼlida *-y* dan oldin undosh kelgani uchun *-y* harfi *-ies* ga oʻzgaradi: *My brother studies English at home every evening.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "present-third-person.mixed",
+    "difficulty": 3,
+    "stimulus": "Our English teacher ___ new words on the board.",
+    "answer": "writes",
+    "options": [
+     {
+      "text": "write",
+      "misconception": "en.mis.present.third-person-s"
+     },
+     {
+      "text": "is write",
+      "misconception": "en.mis.be.am-agree"
+     },
+     {
+      "text": "writing",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     }
+    ],
+    "hint": {
+     "en": "Our English teacher is one person (he or she).",
+     "ru": "Our English teacher — один человек (he или she).",
+     "uz": "*Our English teacher* — bitta odam (*he* yoki *she*)."
+    },
+    "why": {
+     "en": "Our English teacher is singular (he/she), so add -s to write: Our English teacher writes new words on the board.",
+     "ru": "*Our English teacher* — единственное число (*he/she*), поэтому к *write* добавляется *-s*: *Our English teacher writes new words on the board.*",
+     "uz": "*Our English teacher* — birlikda (*he/she*), shuning uchun *write* feʼliga *-s* qoʻshiladi: *Our English teacher writes new words on the board.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "present-third-person.mixed",
+    "difficulty": 3,
+    "stimulus": "The blue bus ___ at our stop every morning.",
+    "answer": "stops",
+    "options": [
+     {
+      "text": "stop",
+      "misconception": "en.mis.present.third-person-s"
+     },
+     {
+      "text": "stopping",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     },
+     {
+      "text": "is stop",
+      "misconception": "en.mis.be.am-agree"
+     }
+    ],
+    "hint": {
+     "en": "The blue bus is singular (it), so the verb needs -s.",
+     "ru": "The blue bus — единственное число (it), поэтому глаголу нужно окончание -s.",
+     "uz": "*The blue bus* — birlikda (*it*), shuning uchun feʼlga *-s* qoʻshish kerak."
+    },
+    "why": {
+     "en": "The blue bus equals it, so add -s to stop: The blue bus stops at our stop every morning.",
+     "ru": "*The blue bus* — это *it*, поэтому к *stop* добавляется *-s*: *The blue bus stops at our stop every morning.*",
+     "uz": "*The blue bus* — bu *it*, shuning uchun *stop* feʼliga *-s* qoʻshiladi: *The blue bus stops at our stop every morning.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-third-person.add-s",
+    "difficulty": 1,
+    "stimulus": "She ___ (live) near the central market.",
+    "answer": "lives",
+    "accepted": [
+     "lives"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "live",
+      "misconception": "en.mis.present.third-person-s"
+     },
+     {
+      "pattern": "living",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     }
+    ],
+    "hint": {
+     "en": "The subject is She. What does the verb need?",
+     "ru": "Подлежащее — She. Что нужно глаголу?",
+     "uz": "Ega — *She*. Feʼlga nima kerak?"
+    },
+    "why": {
+     "en": "With She, add -s to live: She lives near the central market.",
+     "ru": "С местоимением *She* к *live* добавляется *-s*: *She lives near the central market.*",
+     "uz": "*She* olmoshi bilan *live* feʼliga *-s* qoʻshiladi: *She lives near the central market.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-third-person.add-s",
+    "difficulty": 1,
+    "stimulus": "Timur ___ (play) football after school on Fridays.",
+    "answer": "plays",
+    "accepted": [
+     "plays"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "play",
+      "misconception": "en.mis.present.third-person-s"
+     },
+     {
+      "pattern": "plaies",
+      "misconception": "en.mis.present.vowel-y-to-ies"
+     }
+    ],
+    "hint": {
+     "en": "Look at the letter before -y in play.",
+     "ru": "Посмотрите на букву перед -y в play.",
+     "uz": "*play* da *-y* dan oldingi harfga qarang."
+    },
+    "why": {
+     "en": "Timur is he, and play ends in vowel + y, so just add -s: Timur plays football after school on Fridays.",
+     "ru": "*Timur* — это *he*, а в глаголе *play* перед *-y* стоит гласная, поэтому добавляется только *-s*: *Timur plays football after school on Fridays.*",
+     "uz": "*Timur* — bu *he*, *play* feʼlida *-y* dan oldin unli harf kelgani uchun faqat *-s* qoʻshiladi: *Timur plays football after school on Fridays.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-third-person.add-es",
+    "difficulty": 2,
+    "stimulus": "My father ___ (watch) the news every evening.",
+    "answer": "watches",
+    "accepted": [
+     "watches"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "watchs",
+      "misconception": "en.mis.present.es-after-sibilant-or-o"
+     },
+     {
+      "pattern": "watch",
+      "misconception": "en.mis.present.third-person-s"
+     }
+    ],
+    "hint": {
+     "en": "Watch ends in -ch. Which ending follows -ch with he?",
+     "ru": "Watch оканчивается на -ch. Какое окончание идёт после -ch с he?",
+     "uz": "*watch* *-ch* bilan tugaydi. *he* bilan *-ch* dan keyin qaysi qoʻshimcha keladi?"
+    },
+    "why": {
+     "en": "My father is he, and watch ends in -ch, so add -es: My father watches the news every evening.",
+     "ru": "*My father* — это *he*, а глагол *watch* заканчивается на *-ch*, поэтому добавляется *-es*: *My father watches the news every evening.*",
+     "uz": "*My father* — bu *he*, *watch* feʼli *-ch* bilan tugagani uchun *-es* qoʻshiladi: *My father watches the news every evening.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-third-person.y-to-ies",
+    "difficulty": 2,
+    "stimulus": "A plane ___ (fly) over our house every day.",
+    "answer": "flies",
+    "accepted": [
+     "flies"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "flys",
+      "misconception": "en.mis.present.y-to-ies"
+     },
+     {
+      "pattern": "fly",
+      "misconception": "en.mis.present.third-person-s"
+     }
+    ],
+    "hint": {
+     "en": "A plane is it, and fly ends in consonant l + y.",
+     "ru": "A plane — это it, а глагол fly оканчивается на согласную l + y.",
+     "uz": "*A plane* — bu *it*, *fly* feʼli esa *l* undoshi + *y* bilan tugaydi."
+    },
+    "why": {
+     "en": "A plane is it, and fly ends in consonant + y, so change -y to -ies: A plane flies over our house every day.",
+     "ru": "*A plane* — это *it*, а в глаголе *fly* перед *-y* стоит согласная *l*, поэтому *-y* меняется на *-ies*: *A plane flies over our house every day.*",
+     "uz": "*A plane* — bu *it*, *fly* feʼlida *-y* dan oldin *l* undoshi kelgani uchun *-y* harfi *-ies* ga oʻzgaradi: *A plane flies over our house every day.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-third-person.mixed",
+    "difficulty": 3,
+    "stimulus": "My little sister always ___ (wash) her hands before dinner.",
+    "answer": "washes",
+    "accepted": [
+     "washes"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "washs",
+      "misconception": "en.mis.present.es-after-sibilant-or-o"
+     },
+     {
+      "pattern": "wash",
+      "misconception": "en.mis.present.third-person-s"
+     }
+    ],
+    "hint": {
+     "en": "My little sister is she, and wash ends in -sh.",
+     "ru": "My little sister — это she, а глагол wash оканчивается на -sh.",
+     "uz": "*My little sister* — bu *she*, *wash* feʼli esa *-sh* bilan tugaydi."
+    },
+    "why": {
+     "en": "My little sister is she, and wash ends in -sh, so add -es: My little sister always washes her hands before dinner.",
+     "ru": "*My little sister* — это *she*, а глагол *wash* заканчивается на *-sh*, поэтому добавляется *-es*: *My little sister always washes her hands before dinner.*",
+     "uz": "*My little sister* — bu *she*, *wash* feʼli *-sh* bilan tugagani uchun *-es* qoʻshiladi: *My little sister always washes her hands before dinner.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-third-person.mixed",
+    "difficulty": 3,
+    "stimulus": "Ali always ___ (try) to help his classmates.",
+    "answer": "tries",
+    "accepted": [
+     "tries"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "trys",
+      "misconception": "en.mis.present.y-to-ies"
+     },
+     {
+      "pattern": "try",
+      "misconception": "en.mis.present.third-person-s"
+     }
+    ],
+    "hint": {
+     "en": "Ali is he, and try ends in consonant r + y.",
+     "ru": "Ali — это he, а глагол try оканчивается на согласную r + y.",
+     "uz": "*Ali* — bu *he*, *try* feʼli esa *r* undoshi + *y* bilan tugaydi."
+    },
+    "why": {
+     "en": "Ali is he, and try ends in consonant + y, so change -y to -ies: Ali always tries to help his classmates.",
+     "ru": "*Ali* — это *he*, а в глаголе *try* перед *-y* стоит согласная *r*, поэтому *-y* меняется на *-ies*: *Ali always tries to help his classmates.*",
+     "uz": "*Ali* — bu *he*, *try* feʼlida *-y* dan oldin *r* undoshi kelgani uchun *-y* harfi *-ies* ga oʻzgaradi: *Ali always tries to help his classmates.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.present-simple.negative",
+  "group": "present-negative",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.present.dont-doesnt-person",
+    "title": {
+     "en": "don't and doesn't mixed up for subject",
+     "ru": "Перепутаны don't и doesn't для подлежащего",
+     "uz": "Ega uchun don't va doesn't adashtirilgan"
+    },
+    "affects": [
+     "en.gram.present-simple.negative"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.45
+    },
+    "micro": {
+     "en": "Use *don't* with *I*, *you*, *we*, and *they*, and *doesn't* with *he*, *she*, and *it* (*I don't*, *she doesn't*).",
+     "ru": "С *I*, *you*, *we* и *they* используется *don't*, а с *he*, *she* и *it* — *doesn't* (*I don't*, *she doesn't*).",
+     "uz": "*I*, *you*, *we* va *they* bilan *don't*, *he*, *she* va *it* bilan esa *doesn't* ishlatiladi (*I don't*, *she doesn't*)."
+    }
+   },
+   {
+    "id": "en.mis.present.s-after-doesnt",
+    "title": {
+     "en": "Verb keeps -s after doesn't",
+     "ru": "Глагол сохраняет -s после doesn't",
+     "uz": "doesn't dan keyin feʼlda -s saqlanib qolgan"
+    },
+    "affects": [
+     "en.gram.present-simple.negative"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.5,
+     "ru": 0.5
+    },
+    "micro": {
+     "en": "After *doesn't*, always use the base verb without *-s* (*he doesn't work*, not *he doesn't works*).",
+     "ru": "После *doesn't* всегда ставится начальная форма глагола без *-s* (*he doesn't work*, а не *he doesn't works*).",
+     "uz": "*doesn't* dan keyin har doim *-s* qoʻshimchasisiz feʼlning asosiy shakli keladi (*he doesn't works* emas, *he doesn't work*)."
+    }
+   },
+   {
+    "id": "en.mis.present.be-in-do-negative",
+    "title": {
+     "en": "Using am not / isn't / aren't before a base verb",
+     "ru": "Использование am not / isn't / aren't перед смысловым глаголом",
+     "uz": "Asosiy feʼldan oldin am not / isn't / aren't ishlatilgan"
+    },
+    "affects": [
+     "en.gram.present-simple.negative"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "micro": {
+     "en": "Make action verbs negative in the present simple with *don't* or *doesn't*, never with *am not*, *isn't*, or *aren't*.",
+     "ru": "Для отрицания с глаголами действия в Present Simple нужны *don't* или *doesn't*, а не *am not*, *isn't* или *aren't*.",
+     "uz": "Present Simple zamonida harakat feʼllarini inkor qilish uchun *am not*, *isn't* yoki *aren't* emas, *don't* yoki *doesn't* ishlatiladi."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "present-negative.dont",
+    "difficulty": 1,
+    "stimulus": "I ___ coffee in the evening.",
+    "answer": "don't drink",
+    "options": [
+     {
+      "text": "doesn't drink",
+      "misconception": "en.mis.present.dont-doesnt-person"
+     },
+     {
+      "text": "not drink",
+      "misconception": "en.mis.present.no-do"
+     },
+     {
+      "text": "am not drink",
+      "misconception": "en.mis.present.be-in-do-negative"
+     }
+    ],
+    "hint": {
+     "en": "Which negative helper goes with I before the verb drink?",
+     "ru": "Какой вспомогательный глагол с отрицанием ставится с местоимением I перед глаголом drink?",
+     "uz": "*drink* feʼlidan oldin *I* bilan qaysi inkor yordamchi feʼli keladi?"
+    },
+    "why": {
+     "en": "With I, use don't + base verb: I don't drink coffee in the evening.",
+     "ru": "С местоимением *I* используется *don't* + начальная форма глагола: *I don't drink coffee in the evening.*",
+     "uz": "*I* olmoshi bilan *don't* + feʼlning asosiy shakli ishlatiladi: *I don't drink coffee in the evening.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "present-negative.doesnt",
+    "difficulty": 1,
+    "stimulus": "He ___ in a shop.",
+    "answer": "doesn't work",
+    "options": [
+     {
+      "text": "doesn't works",
+      "misconception": "en.mis.present.s-after-doesnt"
+     },
+     {
+      "text": "don't work",
+      "misconception": "en.mis.present.dont-doesnt-person"
+     },
+     {
+      "text": "isn't work",
+      "misconception": "en.mis.present.be-in-do-negative"
+     }
+    ],
+    "hint": {
+     "en": "Which negative helper goes with He, and does the main verb keep -s after it?",
+     "ru": "Какой вспомогательный глагол нужен для отрицания с He и остаётся ли -s у основного глагола?",
+     "uz": "*He* bilan inkor uchun qaysi yordamchi feʼl kerak va asosiy feʼlda *-s* qoladimi?"
+    },
+    "why": {
+     "en": "With He, use doesn't + base verb without -s: He doesn't work in a shop.",
+     "ru": "С *He* ставится *doesn't*, а смысловой глагол стоит в начальной форме без *-s*: *He doesn't work in a shop.*",
+     "uz": "*He* bilan *doesn't* ishlatiladi va asosiy feʼl *-s* siz yoziladi: *He doesn't work in a shop.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "present-negative.dont",
+    "difficulty": 2,
+    "stimulus": "We ___ to school on Sundays.",
+    "answer": "don't go",
+    "options": [
+     {
+      "text": "doesn't go",
+      "misconception": "en.mis.present.dont-doesnt-person"
+     },
+     {
+      "text": "aren't go",
+      "misconception": "en.mis.present.be-in-do-negative"
+     },
+     {
+      "text": "not go",
+      "misconception": "en.mis.present.no-do"
+     }
+    ],
+    "hint": {
+     "en": "Go is an action verb, and the subject is We.",
+     "ru": "Go — глагол действия, а подлежащее — We.",
+     "uz": "*Go* — harakat feʼli, ega esa *We*."
+    },
+    "why": {
+     "en": "With We before the verb go, use don't: We don't go to school on Sundays.",
+     "ru": "С *We* перед глаголом *go* используется *don't*: *We don't go to school on Sundays.*",
+     "uz": "*We* bilan *go* feʼlidan oldin *don't* ishlatiladi: *We don't go to school on Sundays.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "present-negative.doesnt",
+    "difficulty": 2,
+    "stimulus": "She ___ meat or fish.",
+    "answer": "doesn't eat",
+    "options": [
+     {
+      "text": "doesn't eats",
+      "misconception": "en.mis.present.s-after-doesnt"
+     },
+     {
+      "text": "isn't eat",
+      "misconception": "en.mis.present.be-in-do-negative"
+     },
+     {
+      "text": "don't eat",
+      "misconception": "en.mis.present.dont-doesnt-person"
+     }
+    ],
+    "hint": {
+     "en": "Which negative helper goes with She, and does the main verb keep -s after it?",
+     "ru": "Какой вспомогательный глагол нужен для отрицания с She и остаётся ли -s у основного глагола?",
+     "uz": "*She* bilan inkor uchun qaysi yordamchi feʼl kerak va asosiy feʼlda *-s* qoladimi?"
+    },
+    "why": {
+     "en": "With She, use doesn't + base verb eat: She doesn't eat meat or fish.",
+     "ru": "С *She* ставится *doesn't* и начальная форма *eat*: *She doesn't eat meat or fish.*",
+     "uz": "*She* bilan *doesn't* va asosiy shakl *eat* ishlatiladi: *She doesn't eat meat or fish.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "present-negative.mixed",
+    "difficulty": 3,
+    "stimulus": "My older brother ___ football on cold days.",
+    "answer": "doesn't play",
+    "options": [
+     {
+      "text": "don't play",
+      "misconception": "en.mis.present.dont-doesnt-person"
+     },
+     {
+      "text": "doesn't plays",
+      "misconception": "en.mis.present.s-after-doesnt"
+     },
+     {
+      "text": "not play",
+      "misconception": "en.mis.present.no-do"
+     }
+    ],
+    "hint": {
+     "en": "Which negative helper goes with My older brother, and does the main verb keep -s after it?",
+     "ru": "Какой вспомогательный глагол нужен для отрицания с My older brother и остаётся ли -s у основного глагола?",
+     "uz": "*My older brother* bilan inkor uchun qaysi yordamchi feʼl kerak va asosiy feʼlda *-s* qoladimi?"
+    },
+    "why": {
+     "en": "My older brother is he, so use doesn't + base verb play: My older brother doesn't play football on cold days.",
+     "ru": "*My older brother* — это *he*, поэтому используется *doesn't* и начальная форма *play*: *My older brother doesn't play football on cold days.*",
+     "uz": "*My older brother* — bu *he*, shuning uchun *doesn't* va asosiy shakl *play* ishlatiladi: *My older brother doesn't play football on cold days.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "present-negative.mixed",
+    "difficulty": 3,
+    "stimulus": "The red buses ___ near our house.",
+    "answer": "don't stop",
+    "options": [
+     {
+      "text": "doesn't stop",
+      "misconception": "en.mis.present.dont-doesnt-person"
+     },
+     {
+      "text": "not stop",
+      "misconception": "en.mis.present.no-do"
+     },
+     {
+      "text": "aren't stop",
+      "misconception": "en.mis.present.be-in-do-negative"
+     }
+    ],
+    "hint": {
+     "en": "The red buses is plural (they). Choose the negative form for they.",
+     "ru": "The red buses — множественное число (they). Выберите отрицательную форму для they.",
+     "uz": "*The red buses* — koʻplikda (*they*). *they* uchun inkor shaklini tanlang."
+    },
+    "why": {
+     "en": "The red buses equals they, so use don't + stop: The red buses don't stop near our house.",
+     "ru": "*The red buses* — это *they*, поэтому используется *don't stop*: *The red buses don't stop near our house.*",
+     "uz": "*The red buses* — bu *they*, shuning uchun *don't stop* ishlatiladi: *The red buses don't stop near our house.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-negative.type",
+    "difficulty": 1,
+    "stimulus": "They ___ (not / live) in Samarkand.",
+    "answer": "don't live",
+    "accepted": [
+     "don't live",
+     "do not live"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "doesn't live",
+      "misconception": "en.mis.present.dont-doesnt-person"
+     },
+     {
+      "pattern": "not live",
+      "misconception": "en.mis.present.no-do"
+     }
+    ],
+    "hint": {
+     "en": "Which negative helper goes with They, and does the main verb keep -s after it?",
+     "ru": "Какой вспомогательный глагол нужен для отрицания с They и остаётся ли -s у основного глагола?",
+     "uz": "*They* bilan inkor uchun qaysi yordamchi feʼl kerak va asosiy feʼlda *-s* qoladimi?"
+    },
+    "why": {
+     "en": "With They, use don't + live: They don't live in Samarkand.",
+     "ru": "С местоимением *They* используется *don't live*: *They don't live in Samarkand.*",
+     "uz": "*They* bilan *don't live* ishlatiladi: *They don't live in Samarkand.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-negative.type",
+    "difficulty": 1,
+    "stimulus": "She ___ (not / like) cold weather.",
+    "answer": "doesn't like",
+    "accepted": [
+     "doesn't like",
+     "does not like"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "doesn't likes",
+      "misconception": "en.mis.present.s-after-doesnt"
+     },
+     {
+      "pattern": "don't like",
+      "misconception": "en.mis.present.dont-doesnt-person"
+     }
+    ],
+    "hint": {
+     "en": "Which negative helper goes with She, and does the main verb keep -s after it?",
+     "ru": "Какой вспомогательный глагол нужен для отрицания с She и остаётся ли -s у основного глагола?",
+     "uz": "*She* bilan inkor uchun qaysi yordamchi feʼl kerak va asosiy feʼlda *-s* qoladimi?"
+    },
+    "why": {
+     "en": "With She, use doesn't + base verb like: She doesn't like cold weather.",
+     "ru": "С *She* ставится *doesn't* и начальная форма *like*: *She doesn't like cold weather.*",
+     "uz": "*She* bilan *doesn't* va asosiy shakl *like* ishlatiladi: *She doesn't like cold weather.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-negative.dont",
+    "difficulty": 2,
+    "stimulus": "You ___ (not / need) an umbrella today.",
+    "answer": "don't need",
+    "accepted": [
+     "don't need",
+     "do not need"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "doesn't need",
+      "misconception": "en.mis.present.dont-doesnt-person"
+     },
+     {
+      "pattern": "not need",
+      "misconception": "en.mis.present.no-do"
+     }
+    ],
+    "hint": {
+     "en": "Which negative helper goes with You, and does the main verb keep -s after it?",
+     "ru": "Какой вспомогательный глагол нужен для отрицания с You и остаётся ли -s у основного глагола?",
+     "uz": "*You* bilan inkor uchun qaysi yordamchi feʼl kerak va asosiy feʼlda *-s* qoladimi?"
+    },
+    "why": {
+     "en": "With You, use don't + need: You don't need an umbrella today.",
+     "ru": "С местоимением *You* используется *don't need*: *You don't need an umbrella today.*",
+     "uz": "*You* bilan *don't need* ishlatiladi: *You don't need an umbrella today.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-negative.doesnt",
+    "difficulty": 2,
+    "stimulus": "It ___ (not / rain) much in summer here.",
+    "answer": "doesn't rain",
+    "accepted": [
+     "doesn't rain",
+     "does not rain"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "doesn't rains",
+      "misconception": "en.mis.present.s-after-doesnt"
+     },
+     {
+      "pattern": "isn't rain",
+      "misconception": "en.mis.present.be-in-do-negative"
+     }
+    ],
+    "hint": {
+     "en": "Rain is an action verb here, and the subject is It.",
+     "ru": "Здесь rain — глагол действия, а подлежащее — It.",
+     "uz": "Bu yerda *rain* — harakat feʼli, ega esa *It*."
+    },
+    "why": {
+     "en": "With It, use doesn't + base verb rain: It doesn't rain much in summer here.",
+     "ru": "С *It* ставится *doesn't* и начальная форма *rain*: *It doesn't rain much in summer here.*",
+     "uz": "*It* bilan *doesn't* va asosiy shakl *rain* ishlatiladi: *It doesn't rain much in summer here.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-negative.mixed",
+    "difficulty": 3,
+    "stimulus": "Lola ___ (not / watch) TV in the morning.",
+    "answer": "doesn't watch",
+    "accepted": [
+     "doesn't watch",
+     "does not watch"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "doesn't watches",
+      "misconception": "en.mis.present.s-after-doesnt"
+     },
+     {
+      "pattern": "don't watch",
+      "misconception": "en.mis.present.dont-doesnt-person"
+     }
+    ],
+    "hint": {
+     "en": "Which negative helper goes with Lola, and does the main verb keep -s after it?",
+     "ru": "Какой вспомогательный глагол нужен для отрицания с Lola и остаётся ли -s у основного глагола?",
+     "uz": "*Lola* bilan inkor uchun qaysi yordamchi feʼl kerak va asosiy feʼlda *-s* qoladimi?"
+    },
+    "why": {
+     "en": "Lola equals she, so use doesn't + base verb watch: Lola doesn't watch TV in the morning.",
+     "ru": "*Lola* — это *she*, поэтому используется *doesn't watch* без окончания *-es* у глагола: *Lola doesn't watch TV in the morning.*",
+     "uz": "*Lola* — bu *she*, shuning uchun feʼlga *-es* qoʻshmasdan *doesn't watch* ishlatiladi: *Lola doesn't watch TV in the morning.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-negative.mixed",
+    "difficulty": 3,
+    "stimulus": "My parents ___ (not / work) on Saturdays.",
+    "answer": "don't work",
+    "accepted": [
+     "don't work",
+     "do not work"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "doesn't work",
+      "misconception": "en.mis.present.dont-doesnt-person"
+     },
+     {
+      "pattern": "aren't work",
+      "misconception": "en.mis.present.be-in-do-negative"
+     }
+    ],
+    "hint": {
+     "en": "My parents is plural (they), and work is an action verb.",
+     "ru": "My parents — множественное число (they), а work — глагол действия.",
+     "uz": "*My parents* — koʻplikda (*they*), *work* esa harakat feʼli."
+    },
+    "why": {
+     "en": "My parents equals they, so use don't + work: My parents don't work on Saturdays.",
+     "ru": "*My parents* — это *they*, поэтому используется *don't work*: *My parents don't work on Saturdays.*",
+     "uz": "*My parents* — bu *they*, shuning uchun *don't work* ishlatiladi: *My parents don't work on Saturdays.*"
+    }
+   }
+  ]
+ }
+]

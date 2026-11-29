@@ -45,6 +45,51 @@ in
       },
     },
 
+  # The bank (content/a1-core/bank/): live tasks whose `why` and `hint`
+  # wait for a person's review, one review group per KC (`a1-<group>`).
+  # A task is shown only after its group is reviewed in ru and en
+  # (docs/02, «Вычитка и показ»). `r.family` is the family suffix,
+  # `r.n` the task's number in it; together they make the id.
+  bank_task = fun kind r =>
+    let slot_kcs =
+      [mk_primary r.kc]
+      @ (if std.record.has_field "secondary" r then std.array.map (fun id => { kc = id, role = "secondary" }) r.secondary else [])
+    in
+    let slot_base = {
+      kcs = slot_kcs,
+      answer = r.answer,
+      accepted = if std.record.has_field "accepted" r then r.accepted else [r.answer],
+      hint = r.hint,
+      why = r.why,
+    }
+    in
+    {
+      id = "a1.%{r.family}.%{std.to_string r.n}",
+      version = if std.record.has_field "version" r then r.version else 1,
+      subject = "en",
+      family = "en.a1.%{r.family}",
+      type = kind,
+      instruction =
+        if std.record.has_field "instruction" r then r.instruction
+        else if kind == "choice" then "instr.choose-option"
+        else "instr.gap-fill-form",
+      difficulty = r.difficulty,
+      expected_time =
+        if std.record.has_field "expected_time" r then r.expected_time
+        else if kind == "choice" then 10
+        else 20,
+      status = "live",
+      review = {},
+      review_group = "a1-%{r.group}",
+      stimulus = { text = r.stimulus },
+      slots = [
+        if kind == "choice" then
+          slot_base & { options = r.options }
+        else
+          slot_base & { expected_wrong = if std.record.has_field "expected_wrong" r then r.expected_wrong else [] }
+      ],
+    },
+
   # One production task: the learner types the form; the error patterns name
   # the misconception the wrong form reveals.
   gap_item = fun r =>

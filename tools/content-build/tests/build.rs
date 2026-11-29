@@ -602,15 +602,16 @@ fn a1_core_graph_is_compiled() {
     ] {
         assert!(misconceptions.contains(mis), "{mis}");
     }
-    assert_eq!(misconceptions.len(), 18);
-    assert_eq!(
+    // The starter set; the bank (content/a1-core/bank/) adds more.
+    assert!(misconceptions.len() >= 18, "{}", misconceptions.len());
+    assert!(
         bundle
             .content
             .misconceptions
             .iter()
             .filter(|m| m.origin == MisconceptionOrigin::L1Transfer)
-            .count(),
-        15
+            .count()
+            >= 15
     );
 }
 
