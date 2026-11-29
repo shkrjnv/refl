@@ -1,0 +1,1282 @@
+[
+ {
+  "topic": "en.gram.pronoun.subject",
+  "group": "pronoun-subject",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.pronoun.object-as-subject",
+    "title": {
+     "en": "Object pronoun used as subject",
+     "ru": "Объектное местоимение вместо подлежащего",
+     "uz": "Ega oʻrnida toʻldiruvchi olmosh ishlatilgan"
+    },
+    "affects": [
+     "en.gram.pronoun.subject"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "micro": {
+     "en": "Use subject pronouns (*I*, *he*, *she*, *we*, *they*) before the verb, not object forms (*me*, *him*, *her*, *us*, *them*).",
+     "ru": "Перед глаголом ставится местоимение в роли подлежащего (*I*, *he*, *she*, *we*, *they*), а не объектная форма (*me*, *him*, *her*, *us*, *them*).",
+     "uz": "Harakat soʻzidan oldin ega vazifasidagi olmosh (*I*, *he*, *she*, *we*, *they*) keladi, toʻldiruvchi shakli (*me*, *him*, *her*, *us*, *them*) emas."
+    }
+   },
+   {
+    "id": "en.mis.pronoun.wrong-gender-number",
+    "title": {
+     "en": "Wrong pronoun for gender or number",
+     "ru": "Неверный род или число местоимения",
+     "uz": "Jins yoki songa mos kelmaydigan olmosh"
+    },
+    "affects": [
+     "en.gram.pronoun.subject"
+    ],
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.5,
+     "ru": 0.45
+    },
+    "micro": {
+     "en": "Use *he* for a man or boy, *she* for a woman or girl, *it* for one thing or weather, and *they* for plural.",
+     "ru": "В английском *he* — только для мужчин, *she* — для женщин, *it* — для предметов и погоды, а *they* — для множественного числа.",
+     "uz": "Ingliz tilida erkaklar uchun *he*, ayollar uchun *she*, narsa va ob-havo uchun *it*, koʻplik uchun *they* ishlatiladi."
+    }
+   },
+   {
+    "id": "en.mis.pronoun.possessive-as-subject",
+    "title": {
+     "en": "Possessive determiner used as subject",
+     "ru": "Притяжательное местоимение вместо подлежащего",
+     "uz": "Ega oʻrnida egalik olmoshi ishlatilgan"
+    },
+    "affects": [
+     "en.gram.pronoun.subject"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.25,
+     "ru": 0.25
+    },
+    "micro": {
+     "en": "Use a subject pronoun (*he*, *she*, *they*) alone before a verb, not a possessive word (*his*, *her*, *their*) without a noun.",
+     "ru": "Без существительного перед глаголом нужно личное местоимение (*he*, *she*, *they*), а не притяжательное (*his*, *her*, *their*).",
+     "uz": "Otsiz yolgʻiz oʻzi kelganda harakat soʻzidan oldin kishilik olmoshi (*he*, *she*, *they*) ishlatiladi, egalik olmoshi (*his*, *her*, *their*) emas."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "pronoun-subject.weather-it",
+    "difficulty": 1,
+    "stimulus": "___ is very cold in Tashkent today.",
+    "answer": "It",
+    "options": [
+     {
+      "text": "—",
+      "misconception": "en.mis.pronoun.drop-subject"
+     },
+     {
+      "text": "They",
+      "misconception": "en.mis.pronoun.wrong-gender-number"
+     }
+    ],
+    "hint": {
+     "en": "Every English sentence needs a subject, even when talking about the weather.",
+     "ru": "В английском предложении всегда нужно подлежащее, даже если речь о погоде.",
+     "uz": "Ingliz tilida ob-havo haqida gapirganda ham gapda albatta ega boʻlishi kerak."
+    },
+    "why": {
+     "en": "Use It for weather: It is very cold in Tashkent today. English sentences cannot start directly with is here.",
+     "ru": "Для погоды нужно формальное подлежащее *It*: *It is very cold in Tashkent today.* В английском нельзя опустить подлежащее.",
+     "uz": "Ob-havo uchun *It* egasi qoʻllanadi: *It is very cold in Tashkent today.* Ingliz tilida egani tushirib qoldirib boʻlmaydi."
+    }
+   },
+   {
+    "type": "choice",
+    "family": "pronoun-subject.referent",
+    "difficulty": 1,
+    "stimulus": "My sister is a teacher, and ___ works at a school.",
+    "answer": "she",
+    "options": [
+     {
+      "text": "he",
+      "misconception": "en.mis.pronoun.wrong-gender-number"
+     },
+     {
+      "text": "her",
+      "misconception": "en.mis.pronoun.object-as-subject"
+     }
+    ],
+    "hint": {
+     "en": "Who does the second part talk about, and which pronoun goes before a verb?",
+     "ru": "О ком говорится во второй части и какое местоимение ставится перед глаголом?",
+     "uz": "Ikkinchi qismda kim haqida gap ketmoqda va harakat soʻzidan oldin qaysi olmosh keladi?"
+    },
+    "why": {
+     "en": "My sister is a woman, so use she: she works at a school. Place she before the verb works.",
+     "ru": "*My sister* — это женщина, поэтому нужно местоимение *she*: *she works at a school.* Перед глаголом ставится личное местоимение.",
+     "uz": "*My sister* — ayol kishi, shuning uchun *she* ishlatiladi: *she works at a school.* Harakat soʻzidan oldin kishilik olmoshi keladi."
+    }
+   },
+   {
+    "type": "choice",
+    "family": "pronoun-subject.sentence-start",
+    "difficulty": 2,
+    "stimulus": "___ play football in the park every Sunday.",
+    "answer": "They",
+    "options": [
+     {
+      "text": "Them",
+      "misconception": "en.mis.pronoun.object-as-subject"
+     },
+     {
+      "text": "Their",
+      "misconception": "en.mis.pronoun.possessive-as-subject"
+     }
+    ],
+    "hint": {
+     "en": "Choose the subject form that stands before the verb play.",
+     "ru": "Выберите форму подлежащего, которая стоит перед глаголом play.",
+     "uz": "*play* soʻzidan oldin ega boʻlib keladigan shaklni tanlang."
+    },
+    "why": {
+     "en": "They is the subject pronoun before play: They play football in the park every Sunday. Them and Their cannot be subjects alone.",
+     "ru": "Перед глаголом *play* нужно подлежащее *They*: *They play football in the park every Sunday.* Формы *Them* и *Their* не могут быть подлежащим.",
+     "uz": "*play* soʻzidan oldin *They* egasi keladi: *They play football in the park every Sunday.* *Them* va *Their* yolgʻiz ega boʻla olmaydi."
+    }
+   },
+   {
+    "type": "choice",
+    "family": "pronoun-subject.referent",
+    "difficulty": 2,
+    "stimulus": "The red bus is here, and ___ goes to the market.",
+    "answer": "it",
+    "options": [
+     {
+      "text": "he",
+      "misconception": "en.mis.pronoun.wrong-gender-number"
+     },
+     {
+      "text": "she",
+      "misconception": "en.mis.pronoun.wrong-gender-number"
+     }
+    ],
+    "hint": {
+     "en": "Is a bus a person or an object in English?",
+     "ru": "Автобус в английском — это человек или неодушевлённый предмет?",
+     "uz": "Ingliz tilida avtobus insonmi yoki jonsiz narsami?"
+    },
+    "why": {
+     "en": "A bus is a singular object, so use it: it goes to the market. English uses he and she only for people.",
+     "ru": "Автобус — неодушевлённый предмет в единственном числе, поэтому нужно *it*: *it goes to the market.* Местоимения *he* и *she* относятся только к людям.",
+     "uz": "Avtobus birlikdagi jonsiz narsa, shuning uchun *it* ishlatiladi: *it goes to the market.* *he* va *she* faqat odamlar uchun qoʻllanadi."
+    }
+   },
+   {
+    "type": "choice",
+    "family": "pronoun-subject.sentence-start",
+    "difficulty": 2,
+    "stimulus": "___ am tired after a long day at work.",
+    "answer": "I",
+    "options": [
+     {
+      "text": "—",
+      "misconception": "en.mis.pronoun.drop-subject"
+     },
+     {
+      "text": "Me",
+      "misconception": "en.mis.pronoun.object-as-subject"
+     }
+    ],
+    "hint": {
+     "en": "Which subject pronoun always goes with am?",
+     "ru": "Какое местоимение-подлежащее всегда используется с формой am?",
+     "uz": "*am* shakli bilan har doim qaysi ega olmoshi ishlatiladi?"
+    },
+    "why": {
+     "en": "Use the subject pronoun I with am: I am tired after a long day at work. English requires a subject before am.",
+     "ru": "С формой *am* всегда ставится подлежащее *I*: *I am tired after a long day at work.* Опускать *I* в английском нельзя.",
+     "uz": "*am* bilan har doim *I* egasi keladi: *I am tired after a long day at work.* Ingliz tilida *I* ni tushirib qoldirib boʻlmaydi."
+    }
+   },
+   {
+    "type": "choice",
+    "family": "pronoun-subject.mixed",
+    "difficulty": 3,
+    "stimulus": "Timur and Ali are brothers, and ___ live near our school.",
+    "answer": "they",
+    "options": [
+     {
+      "text": "he",
+      "misconception": "en.mis.pronoun.wrong-gender-number"
+     },
+     {
+      "text": "them",
+      "misconception": "en.mis.pronoun.object-as-subject"
+     }
+    ],
+    "hint": {
+     "en": "How many people are Timur and Ali, and which form stands before live?",
+     "ru": "Сколько человек названо в начале предложения и какая форма нужна перед live?",
+     "uz": "Gap boshida nechta odam aytilgan va *live* soʻzidan oldin qaysi shakl keladi?"
+    },
+    "why": {
+     "en": "Timur and Ali are two people, so use the plural subject pronoun they: they live near our school.",
+     "ru": "Тимур и Али — это два человека, поэтому нужно местоимение множественного числа *they*: *they live near our school.*",
+     "uz": "Timur va Ali — ikki kishi, shuning uchun koʻplikdagi *they* egasi ishlatiladi: *they live near our school.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "pronoun-subject.weather-it",
+    "difficulty": 1,
+    "stimulus": "Take your umbrella because ___ (the weather) is rainy today.",
+    "answer": "it",
+    "accepted": [
+     "it"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "he",
+      "misconception": "en.mis.pronoun.wrong-gender-number"
+     },
+     {
+      "pattern": "she",
+      "misconception": "en.mis.pronoun.wrong-gender-number"
+     }
+    ],
+    "hint": {
+     "en": "Which pronoun is used for weather in English?",
+     "ru": "Какое местоимение используется в английском языке для описания погоды?",
+     "uz": "Ingliz tilida ob-havoni tasvirlash uchun qaysi olmosh ishlatiladi?"
+    },
+    "why": {
+     "en": "Use it when talking about the weather: because it is rainy today.",
+     "ru": "Для погоды используется местоимение *it*: *because it is rainy today.*",
+     "uz": "Ob-havo haqida gapirganda *it* olmoshi qoʻllanadi: *because it is rainy today.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "pronoun-subject.referent",
+    "difficulty": 1,
+    "stimulus": "My brother is a student, and ___ (my brother) studies in Tashkent.",
+    "answer": "he",
+    "accepted": [
+     "he"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "him",
+      "misconception": "en.mis.pronoun.object-as-subject"
+     },
+     {
+      "pattern": "his",
+      "misconception": "en.mis.pronoun.possessive-as-subject"
+     }
+    ],
+    "hint": {
+     "en": "Replace my brother with a subject pronoun before the verb studies.",
+     "ru": "Замените my brother на личное местоимение перед глаголом studies.",
+     "uz": "*my brother* oʻrniga *studies* soʻzidan oldin keladigan kishilik olmoshini yozing."
+    },
+    "why": {
+     "en": "My brother is one male person, so use he before studies: he studies in Tashkent.",
+     "ru": "*My brother* — мужчина в единственном числе, поэтому перед глаголом нужно *he*: *he studies in Tashkent.*",
+     "uz": "*My brother* — birlikdagi erkak kishi, shuning uchun *studies* dan oldin *he* keladi: *he studies in Tashkent.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "pronoun-subject.sentence-start",
+    "difficulty": 2,
+    "stimulus": "___ (Anna and I) walk to the shop every morning.",
+    "answer": "We",
+    "accepted": [
+     "We",
+     "we"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Us",
+      "misconception": "en.mis.pronoun.object-as-subject"
+     },
+     {
+      "pattern": "They",
+      "misconception": "en.mis.pronoun.wrong-gender-number"
+     }
+    ],
+    "hint": {
+     "en": "Which subject pronoun replaces another person and I?",
+     "ru": "Какое местоимение-подлежащее заменяет другого человека и меня (Anna and I)?",
+     "uz": "Boshqa odam va men (*Anna and I*) oʻrnida qaysi ega olmoshi ishlatiladi?"
+    },
+    "why": {
+     "en": "Anna and I equals We: We walk to the shop every morning. Use the subject form We before the verb.",
+     "ru": "*Anna and I* — это «мы», поэтому нужно подлежащее *We*: *We walk to the shop every morning.*",
+     "uz": "*Anna and I* — bu «biz», shuning uchun *We* egasi ishlatiladi: *We walk to the shop every morning.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "pronoun-subject.referent",
+    "difficulty": 2,
+    "stimulus": "Lola works in a bank, and ___ (Lola) likes her job.",
+    "answer": "she",
+    "accepted": [
+     "she"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "her",
+      "misconception": "en.mis.pronoun.object-as-subject"
+     },
+     {
+      "pattern": "he",
+      "misconception": "en.mis.pronoun.wrong-gender-number"
+     }
+    ],
+    "hint": {
+     "en": "Use the subject pronoun for a woman before the verb likes.",
+     "ru": "Поставьте личное местоимение для женщины перед глаголом likes.",
+     "uz": "*likes* soʻzidan oldin ayol kishi uchun kishilik olmoshini yozing."
+    },
+    "why": {
+     "en": "Lola is a woman, so use the subject pronoun she before likes: she likes her job.",
+     "ru": "*Lola* — женское имя, поэтому перед глаголом *likes* нужно подлежащее *she*: *she likes her job.*",
+     "uz": "*Lola* — ayol kishi, shuning uchun *likes* dan oldin *she* egasi keladi: *she likes her job.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "pronoun-subject.mixed",
+    "difficulty": 3,
+    "stimulus": "Our school is big, and ___ (our school) has a football field.",
+    "answer": "it",
+    "accepted": [
+     "it"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "she",
+      "misconception": "en.mis.pronoun.wrong-gender-number"
+     },
+     {
+      "pattern": "he",
+      "misconception": "en.mis.pronoun.wrong-gender-number"
+     }
+    ],
+    "hint": {
+     "en": "In English, buildings and places take the pronoun for things, not people.",
+     "ru": "В английском здания и места заменяются местоимением для неодушевлённых предметов.",
+     "uz": "Ingliz tilida bino va joylar odamlar uchun emas, narsalar uchun ishlatiladigan olmosh bilan almashtiriladi."
+    },
+    "why": {
+     "en": "A school is a singular place, so replace it with it: it has a football field.",
+     "ru": "Школа — это неодушевлённый предмет в единственном числе, поэтому нужно *it*: *it has a football field.*",
+     "uz": "Maktab birlikdagi jonsiz narsa, shuning uchun *it* ishlatiladi: *it has a football field.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "pronoun-subject.mixed",
+    "difficulty": 3,
+    "stimulus": "My parents are teachers, and ___ (my parents) work together.",
+    "answer": "they",
+    "accepted": [
+     "they"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "them",
+      "misconception": "en.mis.pronoun.object-as-subject"
+     },
+     {
+      "pattern": "their",
+      "misconception": "en.mis.pronoun.possessive-as-subject"
+     }
+    ],
+    "hint": {
+     "en": "Choose the plural subject pronoun that stands before the verb work.",
+     "ru": "Выберите местоимение множественного числа в роли подлежащего перед глаголом work.",
+     "uz": "*work* soʻzidan oldin ega boʻlib keladigan koʻplikdagi kishilik olmoshini yozing."
+    },
+    "why": {
+     "en": "My parents is plural, so use the subject pronoun they before work: they work together.",
+     "ru": "*My parents* — множественное число, поэтому перед глаголом *work* нужно подлежащее *they*: *they work together.*",
+     "uz": "*My parents* — koʻplik, shuning uchun *work* dan oldin *they* egasi keladi: *they work together.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.be.present-affirmative",
+  "group": "be-affirmative",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.be.wrong-person",
+    "title": {
+     "en": "be does not match the subject",
+     "ru": "Форма be не по подлежащему",
+     "uz": "be ning shakli egaga mos emas"
+    },
+    "affects": [
+     "en.gram.be.present-affirmative"
+    ],
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.4
+    },
+    "micro": {
+     "en": "The form of be follows the subject: *I am*, *he is*, *they are*. Find the subject first, then choose the form.",
+     "ru": "Форма be зависит от подлежащего: *I am*, *he is*, *they are*. Сначала найдите подлежащее, потом выберите форму.",
+     "uz": "be ning shakli egaga bogʻliq: *I am*, *he is*, *they are*. Avval egani toping, keyin shaklni tanlang."
+    }
+   },
+   {
+    "id": "en.mis.be.uninflected-base",
+    "title": {
+     "en": "Base form be used instead of am/is/are",
+     "ru": "Начальная форма be вместо am, is или are",
+     "uz": "am, is yoki are oʻrnida be shakli ishlatilgan"
+    },
+    "affects": [
+     "en.gram.be.present-affirmative"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "micro": {
+     "en": "Do not leave *be* unchanged in the present. Use *am* with *I*, *is* with *he/she/it*, and *are* with *you/we/they*.",
+     "ru": "В настоящем времени глагол *be* меняется: с *I* ставится *am*, с *he/she/it* — *is*, с *you/we/they* — *are*.",
+     "uz": "Hozirgi zamonda *be* oʻzgaradi: *I* bilan *am*, *he/she/it* bilan *is*, *you/we/they* bilan *are* ishlatiladi."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "be-affirmative.pick",
+    "difficulty": 1,
+    "stimulus": "My brother ___ a doctor.",
+    "answer": "is",
+    "options": [
+     {
+      "text": "are",
+      "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "text": "—",
+      "misconception": "en.mis.be.drop-copula"
+     }
+    ],
+    "hint": {
+     "en": "Who is it about: I, he/she/it, or you/we/they?",
+     "ru": "О ком речь: I, he/she/it или you/we/they?",
+     "uz": "Kim haqida: I, he/she/it yoki you/we/they?"
+    },
+    "why": {
+     "en": "My brother is he, and he takes is: My brother is a doctor.",
+     "ru": "*My brother* — это *he*, а с *he* ставится *is*: *My brother is a doctor.*",
+     "uz": "*My brother* — bu *he*, *he* bilan *is* ishlatiladi: *My brother is a doctor.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "be-affirmative.pick",
+    "difficulty": 1,
+    "stimulus": "I ___ a student in Tashkent.",
+    "answer": "am",
+    "options": [
+     {
+      "text": "is",
+      "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "text": "—",
+      "misconception": "en.mis.be.drop-copula"
+     }
+    ],
+    "hint": {
+     "en": "Which form of be goes only with I?",
+     "ru": "Какая форма глагола be используется только с местоимением I?",
+     "uz": "*be* ning qaysi shakli faqat *I* bilan ishlatiladi?"
+    },
+    "why": {
+     "en": "With I, always use am: I am a student in Tashkent.",
+     "ru": "С местоимением *I* всегда используется *am*: *I am a student in Tashkent.*",
+     "uz": "*I* olmoshi bilan har doim *am* ishlatiladi: *I am a student in Tashkent.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "be-affirmative.pick",
+    "difficulty": 1,
+    "stimulus": "You ___ very good at football.",
+    "answer": "are",
+    "options": [
+     {
+      "text": "is",
+      "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "text": "am",
+      "misconception": "en.mis.be.wrong-person"
+     }
+    ],
+    "hint": {
+     "en": "Check the subject You: does it take am, is, or are?",
+     "ru": "Посмотрите на подлежащее You: с ним ставится am, is или are?",
+     "uz": "*You* egasiga qarang: u bilan *am*, *is* yoki *are* keladimi?"
+    },
+    "why": {
+     "en": "With you, always use are: You are very good at football.",
+     "ru": "С местоимением *you* всегда ставится *are*: *You are very good at football.*",
+     "uz": "*you* olmoshi bilan har doim *are* ishlatiladi: *You are very good at football.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "be-affirmative.noun-subject",
+    "difficulty": 2,
+    "stimulus": "The shop ___ open every day.",
+    "answer": "is",
+    "options": [
+     {
+      "text": "are",
+      "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "text": "—",
+      "misconception": "en.mis.be.drop-copula"
+     }
+    ],
+    "hint": {
+     "en": "Replace The shop with a pronoun: is it it or they?",
+     "ru": "Замените The shop на местоимение: это it или they?",
+     "uz": "*The shop* soʻzini olmosh bilan almashtiring: bu *it* mi yoki *they* mi?"
+    },
+    "why": {
+     "en": "The shop is singular (it), so use is: The shop is open every day.",
+     "ru": "*The shop* — единственное число (*it*), поэтому нужен глагол *is*: *The shop is open every day.*",
+     "uz": "*The shop* — birlikda (*it*), shuning uchun *is* ishlatiladi: *The shop is open every day.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "be-affirmative.noun-subject",
+    "difficulty": 2,
+    "stimulus": "These buses ___ always full in the morning.",
+    "answer": "are",
+    "options": [
+     {
+      "text": "is",
+      "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "text": "—",
+      "misconception": "en.mis.be.drop-copula"
+     }
+    ],
+    "hint": {
+     "en": "Look at the plural subject These buses.",
+     "ru": "Обратите внимание на множественное число подлежащего These buses.",
+     "uz": "Koʻplikdagi *These buses* egasiga eʼtibor bering."
+    },
+    "why": {
+     "en": "These buses is plural (they), so use are: These buses are always full in the morning.",
+     "ru": "*These buses* — множественное число (*they*), поэтому нужна форма *are*: *These buses are always full in the morning.*",
+     "uz": "*These buses* — koʻplik (*they*), shuning uchun *are* shakli ishlatiladi: *These buses are always full in the morning.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "be-affirmative.compound-subject",
+    "difficulty": 3,
+    "stimulus": "Ali and his sister ___ in the same class.",
+    "answer": "are",
+    "options": [
+     {
+      "text": "is",
+      "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "text": "am",
+      "misconception": "en.mis.be.wrong-person"
+     }
+    ],
+    "hint": {
+     "en": "Count how many people are in the subject: Ali and his sister.",
+     "ru": "Посчитайте, сколько человек в подлежащем Ali and his sister.",
+     "uz": "*Ali and his sister* egasida nechta odam borligini sanang."
+    },
+    "why": {
+     "en": "Ali and his sister are two people (they), so use are: Ali and his sister are in the same class.",
+     "ru": "*Ali and his sister* — это два человека (*they*), поэтому ставится *are*: *Ali and his sister are in the same class.*",
+     "uz": "*Ali and his sister* — ikki kishi (*they*), shuning uchun *are* ishlatiladi: *Ali and his sister are in the same class.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "be-affirmative.type",
+    "difficulty": 1,
+    "stimulus": "I ___ (be) at home now.",
+    "answer": "am",
+    "accepted": [
+     "am",
+     "'m"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "is",
+      "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "pattern": "be",
+      "misconception": "en.mis.be.uninflected-base"
+     }
+    ],
+    "hint": {
+     "en": "Change be to the present form that matches I.",
+     "ru": "Измените глагол be на форму настоящего времени для местоимения I.",
+     "uz": "*be* ni *I* ga mos keladigan hozirgi zamon shakliga oʻzgartiring."
+    },
+    "why": {
+     "en": "With I use am: I am at home now.",
+     "ru": "С местоимением *I* используется форма *am*: *I am at home now.*",
+     "uz": "*I* bilan *am* shakli ishlatiladi: *I am at home now.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "be-affirmative.type",
+    "difficulty": 1,
+    "stimulus": "She ___ (be) our English teacher.",
+    "answer": "is",
+    "accepted": [
+     "is",
+     "'s"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "are",
+      "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "pattern": "be",
+      "misconception": "en.mis.be.uninflected-base"
+     }
+    ],
+    "hint": {
+     "en": "Which present form of be goes with he, she, and it?",
+     "ru": "Какая форма глагола be в настоящем времени используется с he, she и it?",
+     "uz": "Hozirgi zamonda *he*, *she* va *it* bilan *be* ning qaysi shakli keladi?"
+    },
+    "why": {
+     "en": "With she use is: She is our English teacher.",
+     "ru": "С местоимением *she* ставится *is*: *She is our English teacher.*",
+     "uz": "*she* bilan *is* ishlatiladi: *She is our English teacher.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "be-affirmative.type",
+    "difficulty": 2,
+    "stimulus": "We ___ (be) late again.",
+    "answer": "are",
+    "accepted": [
+     "are",
+     "'re"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "is",
+      "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "pattern": "am",
+      "misconception": "en.mis.be.wrong-person"
+     }
+    ],
+    "hint": {
+     "en": "Who is it about: I, he/she/it, or you/we/they?",
+     "ru": "О ком речь: I, he/she/it или you/we/they?",
+     "uz": "Kim haqida: I, he/she/it yoki you/we/they?"
+    },
+    "why": {
+     "en": "With we use are: We are late again.",
+     "ru": "С *we* ставится *are*: *We are late again.*",
+     "uz": "*We* bilan *are* ishlatiladi: *We are late again.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "be-affirmative.noun-subject",
+    "difficulty": 2,
+    "stimulus": "The weather ___ (be) warm in spring.",
+    "answer": "is",
+    "accepted": [
+     "is",
+     "'s"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "are",
+      "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "pattern": "be",
+      "misconception": "en.mis.be.uninflected-base"
+     }
+    ],
+    "hint": {
+     "en": "The weather is singular (it). Choose the matching form of be.",
+     "ru": "Слово weather — единственное число (it). Выберите нужную форму be.",
+     "uz": "*The weather* birlikda (*it*). *be* ning mos shaklini tanlang."
+    },
+    "why": {
+     "en": "The weather equals it, which takes is: The weather is warm in spring.",
+     "ru": "*The weather* — это *it*, поэтому используется *is*: *The weather is warm in spring.*",
+     "uz": "*The weather* — bu *it*, shuning uchun *is* ishlatiladi: *The weather is warm in spring.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "be-affirmative.compound-subject",
+    "difficulty": 3,
+    "stimulus": "My mother and I ___ (be) in the supermarket now.",
+    "answer": "are",
+    "accepted": [
+     "are"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "am",
+      "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "pattern": "is",
+      "misconception": "en.mis.be.wrong-person"
+     }
+    ],
+    "hint": {
+     "en": "Look at the whole subject My mother and I, not just the word I.",
+     "ru": "Смотрите на всё подлежащее My mother and I, а не только на слово I.",
+     "uz": "Faqat *I* soʻziga emas, butun *My mother and I* egasiga qarang."
+    },
+    "why": {
+     "en": "My mother and I equals we, so use are: My mother and I are in the supermarket now.",
+     "ru": "*My mother and I* — это *we* («мы»), поэтому нужна форма *are*: *My mother and I are in the supermarket now.*",
+     "uz": "*My mother and I* — bu *we* («biz»), shuning uchun *are* ishlatiladi: *My mother and I are in the supermarket now.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "be-affirmative.compound-subject",
+    "difficulty": 3,
+    "stimulus": "The new teacher in our school ___ (be) from Tashkent.",
+    "answer": "is",
+    "accepted": [
+     "is"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "are",
+      "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "pattern": "be",
+      "misconception": "en.mis.be.uninflected-base"
+     }
+    ],
+    "hint": {
+     "en": "Find the main noun in the subject: is it singular or plural?",
+     "ru": "Найдите главное слово в подлежащем: оно в единственном или множественном числе?",
+     "uz": "Egadagi asosiy soʻzni toping: u birlikdami yoki koʻplikdami?"
+    },
+    "why": {
+     "en": "The main subject is The new teacher (singular, he/she), so use is: The new teacher in our school is from Tashkent.",
+     "ru": "Главное слово подлежащего — *The new teacher* (единственное число), поэтому ставится *is*: *The new teacher in our school is from Tashkent.*",
+     "uz": "Eganing asosiy soʻzi *The new teacher* (birlikda), shuning uchun *is* ishlatiladi: *The new teacher in our school is from Tashkent.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.noun.plural-regular",
+  "group": "plural-regular",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.plural.es-after-sibilant",
+    "title": {
+     "en": "Missing -es after s, x, ch, sh",
+     "ru": "Окончание -s вместо -es после s, x, ch, sh",
+     "uz": "s, x, ch, sh dan keyin -es oʻrnida -s qoʻshilgan"
+    },
+    "affects": [
+     "en.gram.noun.plural-regular"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.45
+    },
+    "micro": {
+     "en": "Add *-es* (not just *-s*) to nouns ending in *-s*, *-x*, *-ch*, or *-sh*, such as *buses* and *boxes*.",
+     "ru": "После *-s*, *-x*, *-ch* и *-sh* во множественном числе добавляется *-es*, а не *-s*: *buses*, *boxes*.",
+     "uz": "*-s*, *-x*, *-ch* va *-sh* bilan tugagan otlarga koʻplikda *-s* emas, *-es* qoʻshiladi: *buses*, *boxes*."
+    }
+   },
+   {
+    "id": "en.mis.plural.y-to-ies",
+    "title": {
+     "en": "Consonant + y not changed to -ies",
+     "ru": "Буква y после согласной не заменена на -ies",
+     "uz": "Undoshdan keyingi y -ies ga oʻzgartirilmagan"
+    },
+    "affects": [
+     "en.gram.noun.plural-regular"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.5,
+     "ru": 0.5
+    },
+    "micro": {
+     "en": "When a noun ends in a consonant + *-y*, drop *-y* and add *-ies*, as in *cities* and *families*.",
+     "ru": "Если перед *-y* стоит согласная, буква *-y* меняется на *-ies*: *city* — *cities*, *family* — *families*.",
+     "uz": "*-y* dan oldin undosh harf kelsa, *-y* tushib qoladi va *-ies* qoʻshiladi: *city* — *cities*."
+    }
+   },
+   {
+    "id": "en.mis.plural.vowel-y-to-ies",
+    "title": {
+     "en": "Vowel + y wrongly changed to -ies",
+     "ru": "Буква y после гласной ошибочно заменена на -ies",
+     "uz": "Unlidan keyingi y xato ravishda -ies ga oʻzgartirilgan"
+    },
+    "affects": [
+     "en.gram.noun.plural-regular"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "micro": {
+     "en": "When a noun ends in a vowel + *-y*, keep the *-y* and just add *-s*, as in *boys* and *days*.",
+     "ru": "Если перед *-y* стоит гласная, буква *-y* сохраняется и добавляется только *-s*: *boys*, *days*.",
+     "uz": "*-y* dan oldin unli harf kelsa, *-y* saqlanadi va faqat *-s* qoʻshiladi: *boys*, *days*."
+    }
+   },
+   {
+    "id": "en.mis.plural.unnecessary-es",
+    "title": {
+     "en": "Unnecessary -es added to regular noun",
+     "ru": "Лишнее окончание -es вместо -s",
+     "uz": "Oddiy otga -s oʻrnida ortiqcha -es qoʻshilgan"
+    },
+    "affects": [
+     "en.gram.noun.plural-regular"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "micro": {
+     "en": "Most nouns take only *-s* in the plural, such as *books* and *students*. Use *-es* only after *-s*, *-x*, *-ch*, or *-sh*.",
+     "ru": "К большинству слов добавляется только *-s* (*books*, *students*). Окончание *-es* нужно только после *-s*, *-x*, *-ch*, *-sh*.",
+     "uz": "Koʻpchilik otlarga faqat *-s* qoʻshiladi (*books*, *students*). *-es* faqat *-s*, *-x*, *-ch*, *-sh* dan keyin kerak."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "plural-regular.add-s",
+    "difficulty": 1,
+    "stimulus": "I have three English ___ in my school bag.",
+    "answer": "books",
+    "options": [
+     {
+      "text": "book",
+      "misconception": "en.mis.noun.singular-after-number"
+     },
+     {
+      "text": "bookes",
+      "misconception": "en.mis.plural.unnecessary-es"
+     }
+    ],
+    "hint": {
+     "en": "Look at the number three and check the last letter of book.",
+     "ru": "Посмотрите на число three и на последнюю букву слова book.",
+     "uz": "*three* soniga va *book* soʻzining oxirgi harfiga qarang."
+    },
+    "why": {
+     "en": "After three, use the plural books: I have three English books in my school bag. Add only -s after -k.",
+     "ru": "После числа *three* нужно множественное число *books*: *I have three English books in my school bag.* После *-k* добавляется только *-s*.",
+     "uz": "*three* sonidan keyin koʻplik shakli *books* ishlatiladi: *I have three English books in my school bag.* *-k* dan keyin faqat *-s* qoʻshiladi."
+    }
+   },
+   {
+    "type": "choice",
+    "family": "plural-regular.sibilant-es",
+    "difficulty": 1,
+    "stimulus": "Two red ___ stop near our school every morning.",
+    "answer": "buses",
+    "options": [
+     {
+      "text": "bus",
+      "misconception": "en.mis.noun.singular-after-number"
+     },
+     {
+      "text": "buss",
+      "misconception": "en.mis.plural.es-after-sibilant"
+     }
+    ],
+    "hint": {
+     "en": "The word bus ends in -s. What ending do you add for plural?",
+     "ru": "Слово bus заканчивается на -s. Какое окончание добавляется во множественном числе?",
+     "uz": "*bus* soʻzi *-s* bilan tugaydi. Koʻplik uchun qanday qoʻshimcha qoʻshiladi?"
+    },
+    "why": {
+     "en": "Nouns ending in -s take -es in the plural: Two red buses stop near our school every morning.",
+     "ru": "К словам на *-s* во множественном числе добавляется *-es*: *Two red buses stop near our school every morning.*",
+     "uz": "*-s* bilan tugagan otlarga koʻplikda *-es* qoʻshiladi: *Two red buses stop near our school every morning.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "plural-regular.y-ending",
+    "difficulty": 2,
+    "stimulus": "Uzbekistan has many big ___.",
+    "answer": "cities",
+    "options": [
+     {
+      "text": "citys",
+      "misconception": "en.mis.plural.y-to-ies"
+     },
+     {
+      "text": "city",
+      "misconception": "en.mis.noun.singular-after-number"
+     }
+    ],
+    "hint": {
+     "en": "Look at the letter before -y in city: is it a vowel or a consonant?",
+     "ru": "Посмотрите на букву перед -y в слове city: это гласная или согласная?",
+     "uz": "*city* soʻzidagi *-y* dan oldingi harfga qarang: u unlimi yoki undoshmi?"
+    },
+    "why": {
+     "en": "After many use the plural, and in city -y follows the consonant t, so it becomes -ies: Uzbekistan has many big cities.",
+     "ru": "После *many* нужно множественное число, а в *city* перед *-y* стоит согласная *t*, поэтому *-y* меняется на *-ies*: *Uzbekistan has many big cities.*",
+     "uz": "*many* dan keyin koʻplik kerak, *city* da *-y* dan oldin *t* undoshi bor, shuning uchun *-ies* boʻladi: *Uzbekistan has many big cities.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "plural-regular.sibilant-es",
+    "difficulty": 2,
+    "stimulus": "There are four heavy ___ on the office desk.",
+    "answer": "boxes",
+    "options": [
+     {
+      "text": "boxs",
+      "misconception": "en.mis.plural.es-after-sibilant"
+     },
+     {
+      "text": "box",
+      "misconception": "en.mis.noun.singular-after-number"
+     }
+    ],
+    "hint": {
+     "en": "Check the last letter of box: nouns ending in -x need an extra letter before -s.",
+     "ru": "Посмотрите на последнюю букву слова box: после -x перед -s нужна гласная.",
+     "uz": "*box* soʻzining oxirgi harfiga qarang: *-x* dan keyin koʻplikda *-es* qoʻshiladi."
+    },
+    "why": {
+     "en": "Box ends in -x, so add -es after four: four heavy boxes on the office desk.",
+     "ru": "Слово *box* оканчивается на *-x*, поэтому после *four* пишется *-es*: *four heavy boxes on the office desk.*",
+     "uz": "*box* soʻzi *-x* bilan tugaydi, shuning uchun *four* dan keyin *-es* qoʻshiladi: *four heavy boxes on the office desk.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "plural-regular.y-ending",
+    "difficulty": 2,
+    "stimulus": "Five ___ play football in the school yard after school.",
+    "answer": "boys",
+    "options": [
+     {
+      "text": "boies",
+      "misconception": "en.mis.plural.vowel-y-to-ies"
+     },
+     {
+      "text": "boy",
+      "misconception": "en.mis.noun.singular-after-number"
+     }
+    ],
+    "hint": {
+     "en": "In boy, the letter before -y is the vowel o. Keep -y or change it?",
+     "ru": "В слове boy перед -y стоит гласная o. Нужно сохранить -y или заменить?",
+     "uz": "*boy* soʻzida *-y* dan oldin *o* unlisi bor. *-y* saqlanadimi yoki oʻzgaradimi?"
+    },
+    "why": {
+     "en": "Because -y follows the vowel o in boy, just add -s: Five boys play football in the school yard after school.",
+     "ru": "В слове *boy* перед *-y* стоит гласная *o*, поэтому *-y* остаётся и добавляется *-s*: *Five boys play football in the school yard after school.*",
+     "uz": "*boy* soʻzida *-y* dan oldin *o* unlisi kelgani uchun *-y* saqlanadi va faqat *-s* qoʻshiladi: *Five boys play football in the school yard after school.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "plural-regular.mixed",
+    "difficulty": 3,
+    "stimulus": "My mother washes all the dirty ___ after family dinner.",
+    "answer": "dishes",
+    "options": [
+     {
+      "text": "dishs",
+      "misconception": "en.mis.plural.es-after-sibilant"
+     },
+     {
+      "text": "dish",
+      "misconception": "en.mis.noun.singular-after-number"
+     }
+    ],
+    "hint": {
+     "en": "All the dirty points to plural, and dish ends in -sh.",
+     "ru": "Слова all the dirty указывают на множественное число, а слово dish оканчивается на -sh.",
+     "uz": "*all the dirty* koʻplikni bildiradi, *dish* soʻzi esa *-sh* bilan tugaydi."
+    },
+    "why": {
+     "en": "Dish ends in -sh, so add -es for the plural: all the dirty dishes after family dinner.",
+     "ru": "Слово *dish* заканчивается на *-sh*, поэтому во множественном числе добавляется *-es*: *all the dirty dishes after family dinner.*",
+     "uz": "*dish* soʻzi *-sh* bilan tugagani uchun koʻplikda *-es* qoʻshiladi: *all the dirty dishes after family dinner.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "plural-regular.add-s",
+    "difficulty": 1,
+    "stimulus": "There are twenty ___ (student) in our English class.",
+    "answer": "students",
+    "accepted": [
+     "students"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "student",
+      "misconception": "en.mis.noun.singular-after-number"
+     },
+     {
+      "pattern": "studentes",
+      "misconception": "en.mis.plural.unnecessary-es"
+     }
+    ],
+    "hint": {
+     "en": "Write the plural form of student after twenty.",
+     "ru": "Напишите форму множественного числа от слова student после twenty.",
+     "uz": "*twenty* dan keyin *student* soʻzining koʻplik shaklini yozing."
+    },
+    "why": {
+     "en": "Add -s to student after twenty: There are twenty students in our English class.",
+     "ru": "После *twenty* к слову *student* добавляется *-s*: *There are twenty students in our English class.*",
+     "uz": "*twenty* sonidan keyin *student* soʻziga *-s* qoʻshiladi: *There are twenty students in our English class.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "plural-regular.sibilant-es",
+    "difficulty": 1,
+    "stimulus": "This small shop sells expensive ___ (watch).",
+    "answer": "watches",
+    "accepted": [
+     "watches"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "watchs",
+      "misconception": "en.mis.plural.es-after-sibilant"
+     },
+     {
+      "pattern": "watch",
+      "misconception": "en.mis.noun.singular-after-number"
+     }
+    ],
+    "hint": {
+     "en": "There is no article before expensive, so use plural. Watch ends in -ch.",
+     "ru": "Перед expensive нет артикля, значит нужно множественное число. Слово watch оканчивается на -ch.",
+     "uz": "*expensive* oldida artikl yoʻq, demak koʻplik kerak. *watch* soʻzi *-ch* bilan tugaydi."
+    },
+    "why": {
+     "en": "Watch ends in -ch, so add -es for the plural: sells expensive watches.",
+     "ru": "Слово *watch* заканчивается на *-ch*, поэтому во множественном числе добавляется *-es*: *sells expensive watches.*",
+     "uz": "*watch* soʻzi *-ch* bilan tugagani uchun koʻplikda *-es* qoʻshiladi: *sells expensive watches.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "plural-regular.y-ending",
+    "difficulty": 2,
+    "stimulus": "Three ___ (family) live in this new apartment building.",
+    "answer": "families",
+    "accepted": [
+     "families"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "familys",
+      "misconception": "en.mis.plural.y-to-ies"
+     },
+     {
+      "pattern": "family",
+      "misconception": "en.mis.noun.singular-after-number"
+     }
+    ],
+    "hint": {
+     "en": "In family, -y comes after the consonant l. Change the ending for plural.",
+     "ru": "В слове family буква -y стоит после согласной l. Измените окончание для множественного числа.",
+     "uz": "*family* soʻzida *-y* harfi *l* undoshidan keyin kelgan. Koʻplik uchun qoʻshimchani oʻzgartiring."
+    },
+    "why": {
+     "en": "Because -y follows the consonant l in family, change -y to -ies: Three families live in this new apartment building.",
+     "ru": "В слове *family* перед *-y* стоит согласная *l*, поэтому *-y* меняется на *-ies*: *Three families live in this new apartment building.*",
+     "uz": "*family* soʻzida *-y* dan oldin *l* undoshi kelgani uchun *-y* harfi *-ies* ga oʻzgaradi: *Three families live in this new apartment building.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "plural-regular.y-ending",
+    "difficulty": 2,
+    "stimulus": "We work five ___ (day) a week in this office.",
+    "answer": "days",
+    "accepted": [
+     "days"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "daies",
+      "misconception": "en.mis.plural.vowel-y-to-ies"
+     },
+     {
+      "pattern": "day",
+      "misconception": "en.mis.noun.singular-after-number"
+     }
+    ],
+    "hint": {
+     "en": "Check the letter before -y in day: a is a vowel.",
+     "ru": "Посмотрите на букву перед -y в слове day: a — это гласная.",
+     "uz": "*day* soʻzidagi *-y* dan oldingi harfga qarang: *a* — unli harf."
+    },
+    "why": {
+     "en": "In day, -y follows the vowel a, so keep -y and add -s: five days a week.",
+     "ru": "В слове *day* перед *-y* стоит гласная *a*, поэтому *-y* сохраняется и добавляется *-s*: *five days a week.*",
+     "uz": "*day* soʻzida *-y* dan oldin *a* unlisi bor, shuning uchun *-y* saqlanadi va faqat *-s* qoʻshiladi: *five days a week.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "plural-regular.sibilant-es",
+    "difficulty": 3,
+    "stimulus": "Please put two clean ___ (glass) on the kitchen table.",
+    "answer": "glasses",
+    "accepted": [
+     "glasses"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "glasss",
+      "misconception": "en.mis.plural.es-after-sibilant"
+     },
+     {
+      "pattern": "glass",
+      "misconception": "en.mis.noun.singular-after-number"
+     }
+    ],
+    "hint": {
+     "en": "Glass ends in -s. Add the plural ending used after s, x, ch, and sh.",
+     "ru": "Слово glass оканчивается на -s. Добавьте окончание множественного числа, которое пишется после s, x, ch и sh.",
+     "uz": "*glass* soʻzi *-s* bilan tugaydi. *s*, *x*, *ch* va *sh* dan keyin qoʻshiladigan koʻplik qoʻshimchasini yozing."
+    },
+    "why": {
+     "en": "Glass ends in -s, so add -es after two: two clean glasses on the kitchen table.",
+     "ru": "Слово *glass* заканчивается на *-s*, поэтому после *two* добавляется *-es*: *two clean glasses on the kitchen table.*",
+     "uz": "*glass* soʻzi *-s* bilan tugaydi, shuning uchun *two* dan keyin *-es* qoʻshiladi: *two clean glasses on the kitchen table.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "plural-regular.mixed",
+    "difficulty": 3,
+    "stimulus": "Our teacher tells two short ___ (story) at every lesson.",
+    "answer": "stories",
+    "accepted": [
+     "stories"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "storys",
+      "misconception": "en.mis.plural.y-to-ies"
+     },
+     {
+      "pattern": "story",
+      "misconception": "en.mis.noun.singular-after-number"
+     }
+    ],
+    "hint": {
+     "en": "Look at the letter before -y in story and apply the consonant + y rule.",
+     "ru": "Посмотрите на букву перед -y в слове story и примените правило для согласной + y.",
+     "uz": "*story* soʻzidagi *-y* dan oldingi harfga qarang va undosh + *y* qoidasini qoʻllang."
+    },
+    "why": {
+     "en": "In story, -y follows the consonant r, so change -y to -ies: two short stories at every lesson.",
+     "ru": "В слове *story* перед *-y* стоит согласная *r*, поэтому *-y* меняется на *-ies*: *two short stories at every lesson.*",
+     "uz": "*story* soʻzida *-y* dan oldin *r* undoshi kelgani uchun *-y* harfi *-ies* ga oʻzgaradi: *two short stories at every lesson.*"
+    }
+   }
+  ]
+ }
+]
