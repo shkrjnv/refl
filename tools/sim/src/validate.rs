@@ -100,6 +100,8 @@ impl Strategy {
     pub const ALL: [Self; 3] = [Self::Textbook, Self::Leitner, Self::Product];
     /// The extended measurement (`validate extended`): both textbooks.
     pub const EXTENDED: [Self; 4] = [Self::Textbook, Self::Course, Self::Leitner, Self::Product];
+    /// Quick exploration of the product against the ideal textbook only.
+    pub const QUICK: [Self; 2] = [Self::Textbook, Self::Product];
     /// The exploratory ablations next to their references.
     pub const ABLATIONS: [Self; 7] = [
         Self::Textbook,
@@ -887,6 +889,13 @@ pub struct LearnerRun {
     /// end of each study day, first reached each of [`LEVELS`]; `None` if
     /// it never did (extended measurement).
     pub to_level: [Option<usize>; 2],
+    /// Diagnostic at [`EARLY`] answers: topics started, topics passed by the
+    /// course rule (3 right in a row on the topic), answers on topics before
+    /// they passed, answers on topics already passed, answers on non-targets.
+    pub early: [f64; 5],
+    /// Diagnostic: answers on already passed targets in the first [`EARLY`]
+    /// answers, by the product planner's phase name.
+    pub early_phases: BTreeMap<String, f64>,
     /// Answers on a slot whose first primary KC is a target, by KC, per
     /// study day (diagnostic).
     pub kc_days: BTreeMap<KcId, Vec<u32>>,
@@ -908,6 +917,9 @@ pub const CHECKPOINTS: [usize; 2] = [400, 1000];
 
 /// Levels of mean true recall over the targets for "answers to level".
 pub const LEVELS: [f64; 2] = [0.5, 0.7];
+
+/// Answers after which [`LearnerRun::early`] is read.
+pub const EARLY: usize = 400;
 
 /// The time of answer `step`: 60–90 s apart, a new day every [`PER_DAY`].
 fn schedule(rng: &mut SplitMix64, clock: &mut i64, step: usize) -> Timestamp {
@@ -981,6 +993,18 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
     {
         params.review_share = v;
     }
+    if let Some(v) = std::env::var("REFL_VALIDATE_LEARN_MAX")
+        .ok()
+        .and_then(|v| v.parse().ok())
+    {
+        params.learn_max = v;
+    }
+    if let Some(v) = std::env::var("REFL_VALIDATE_MAX_RUN")
+        .ok()
+        .and_then(|v| v.parse().ok())
+    {
+        params.max_run = v;
+    }
     if std::env::var("REFL_VALIDATE_REVIEW_BY_VALUE").is_ok_and(|v| v == "1") {
         params.review_oldest_first = false;
     }
@@ -1010,6 +1034,9 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                 let mut textbook = Textbook::new(&order, &specs);
                 let mut course = Course::new(&order, &specs, spec.steps);
                 let mut to_level: [Option<usize>; 2] = [None, None];
+                let mut early = [0.0f64; 5];
+                let mut early_phases: BTreeMap<String, f64> = BTreeMap::new();
+                let mut streaks: BTreeMap<KcId, (u32, bool)> = BTreeMap::new();
                 let mut hybrid = Hybrid::new(&order, &by_kc, strategy);
                 let mut leitner = Leitner::new(&order, &specs);
                 let mut product = strategy.is_product().then(|| {
@@ -1182,6 +1209,31 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                     }
                     if let Some(kc) = slot.primary.first() {
                         *counts.entry(kc.clone()).or_default() += 1;
+                        if answered <= EARLY {
+                            if targets.contains(kc) {
+                                let e = streaks.entry(kc.clone()).or_insert((0, false));
+                                if e.1 {
+                                    early[3] += 1.0;
+                                    let phase = product
+                                        .as_ref()
+                                        .and_then(|p| p.last_phase)
+                                        .map_or("-".to_owned(), |ph| format!("{ph:?}"));
+                                    *early_phases.entry(phase).or_default() += 1.0;
+                                } else {
+                                    early[2] += 1.0;
+                                    e.0 = if correct { e.0 + 1 } else { 0 };
+                                    if e.0 >= 3 {
+                                        e.1 = true;
+                                    }
+                                }
+                            } else {
+                                early[4] += 1.0;
+                            }
+                            if answered == EARLY {
+                                early[0] = streaks.len() as f64;
+                                early[1] = streaks.values().filter(|v| v.1).count() as f64;
+                            }
+                        }
                     }
                     if strategy.oracle() {
                         for kc in &targets {
@@ -1243,6 +1295,8 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                     checkpoints,
                     long,
                     to_level,
+                    early,
+                    early_phases,
                     kc_days,
                     trace,
                 });
@@ -1913,7 +1967,41 @@ pub fn extended_report(cells: &[Cell], spec: Spec) -> String {
                 to(1),
             );
         }
+        let _ = writeln!(
+            out,
+            "\nAfter {EARLY} answers (diagnostic): | strategy | targets | started | passed | answers before pass | after pass | non-target |"
+        );
+        for &strategy in spec.strategies {
+            let c = cell(cells, truth, strategy);
+            let _ = writeln!(
+                out,
+                "| {} | {:.1} | {:.1} | {:.1} | {:.0} | {:.0} | {:.0} |",
+                strategy.name(),
+                mean_by(c, |x| x.targets as f64),
+                mean_by(c, |x| x.early[0]),
+                mean_by(c, |x| x.early[1]),
+                mean_by(c, |x| x.early[2]),
+                mean_by(c, |x| x.early[3]),
+                mean_by(c, |x| x.early[4]),
+            );
+        }
         let s4 = cell(cells, truth, Strategy::Product);
+        let mut phases: BTreeMap<String, f64> = BTreeMap::new();
+        let n = s4.runs.iter().filter(|r| r.targets > 0).count().max(1) as f64;
+        for r in s4.runs.iter().filter(|r| r.targets > 0) {
+            for (k, v) in &r.early_phases {
+                *phases.entry(k.clone()).or_default() += v / n;
+            }
+        }
+        let _ = writeln!(
+            out,
+            "\nS4 answers on passed targets in the first {EARLY}, by phase: {}",
+            phases
+                .iter()
+                .map(|(k, v)| format!("{k} {v:.0}"))
+                .collect::<Vec<_>>()
+                .join(", ")
+        );
         let _ = writeln!(out, "\nPaired differences, mean [95% CI]:\n");
         let _ = writeln!(out, "| | R30 | R90 | R180 |");
         let _ = writeln!(out, "|---|--:|--:|--:|");

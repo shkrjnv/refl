@@ -247,7 +247,7 @@ v6 is the current baseline. Difference in R30, S4 minus the other strategy (shar
 What this does and does not say:
 
 - Flashcards lose by a wide margin under every learner type; a textbook course is a strong baseline, and we beat it by a lot only under hetero, the learner with native-language misconceptions that our tasks target. Under the other three the gain is 1–2 points.
-- **Early weakness:** if study stopped after 400 answers, the textbook would be ahead under bkt (−0.130) and wrong-graph (−0.060), and under wrong-graph still after 1000 (−0.067). The textbook covers new topics faster at the start; where our prerequisite graph is wrong, routing by it costs us.
+- **Early weakness:** if study stopped after 400 answers, the textbook would be ahead under bkt (−0.130) and wrong-graph (−0.060), and under wrong-graph still after 1000 (−0.067). An exploration on a separate seed ([`fast-start`](tools/sim/bench/fast-start/README.md)) located the cause: once a session's one or two new topics have closed their blocks, the rest of the session goes to spare retrieval of every started topic, about a third of the first 400 answers. Turning it off makes the product fast under bkt and wrong-graph but costs much of the lasting gain under hetero and actr, so the planned fix is to open the next topic before spare retrieval.
 - **C4 fails 2/4:** under actr the model predicts worse than the naive predictor, under hetero its AUC is level with it (0.718 vs 0.723). The model uses the same forgetting for every learner; a per-learner memory model is the planned fix.
 - These are synthetic learners. No efficacy claim follows from them; they rule out obvious mistakes before the pilot.
 
