@@ -63,3 +63,30 @@ Reading fixed in advance:
   learner that did not forget, and the claim is narrowed to what passes.
   The truth is not changed again to recover it.
 - C4 is reported as it comes; the per-learner model is the task for it.
+
+---
+
+## Results, seed 6 (`report-seed6.txt`)
+
+| true learner | S4 − S1, R30 [95% CI] | S4 − S0, R30 [95% CI] | C1 | C2 | C3 | C4 |
+|---|--:|--:|:-:|:-:|:-:|:-:|
+| hetero | +0.139 [+0.133, +0.145] | +0.110 [+0.094, +0.126] | pass | pass | pass | FAIL |
+| bkt | +0.193 [+0.183, +0.203] | +0.019 [+0.014, +0.024] | pass | pass | pass | pass |
+| actr | +0.413 [+0.409, +0.416] | +0.007 [+0.006, +0.007] | pass | pass | pass | FAIL |
+| wrong-graph | +0.228 [+0.217, +0.238] | +0.009 [+0.003, +0.016] | pass | pass | pass | pass |
+
+**Verdict: C1 PASS (4/4), C2 PASS (4/4), C3 PASS (4/4), C4 FAIL (2/4).**
+
+- Sanity check passes: hetero now forgets under every strategy (R0 → R30:
+  S0 0.805 → 0.744, S1 0.740 → 0.714, S4 0.951 → 0.853).
+- By the reading fixed above, the v5 claim stands with forgetting in hetero,
+  bkt and actr. The hetero margin over the textbook shrinks a little
+  (v5 +0.124, now +0.110) and over Leitner more (v5 +0.232, now +0.139):
+  part of the old margin came from a learner that did not forget.
+- bkt, actr and wrong-graph repeat v5 within noise, as expected.
+- C4 unchanged: hetero AUC 0.718 vs naive 0.723 (Brier better), ACT-R worse
+  on both. Per-learner model is the task.
+- Secondary, unchanged weak spots and the baseline for the next planner
+  changes: after 400 answers the product trails the textbook under bkt
+  (−0.130) and wrong-graph (−0.060); under wrong-graph also after 1000
+  (−0.067). Under hetero and ACT-R it leads at every checkpoint.
