@@ -96,17 +96,8 @@
 
 /* W10 — mobile is a fixed reading stack, not an editable dashboard. */
 @media (max-width: 768px) {
-  .today-layout-actions,
-  .widget-edit-bar,
-  .widget-resize-handle,
-  .widget-ghost-target,
-  .widget-resize-badge {
+  .widget-resize-handle {
     display: none;
-  }
-
-  .today-dashboard {
-    grid-template-columns: 1fr;
-    grid-auto-rows: auto;
   }
 
   .dashboard-widget,

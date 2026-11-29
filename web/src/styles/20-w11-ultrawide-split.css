@@ -15,21 +15,12 @@
   gap: 10px;
 }
 
-.auth-brand-group {
-  gap: 8px;
-}
-
 .auth-brand {
   gap: 7px;
 }
 
 .auth-brand .brand-name {
   font-size: 18px;
-}
-
-.auth-panel-topbar .palette-toggle {
-  gap: 3px;
-  padding: 3px;
 }
 
 .auth-panel-topbar .palette-choice {
@@ -126,10 +117,5 @@
 }
 
 /* W11 — the compact rail keeps all five swatches visible on phones. */
-@media (max-width: 430px) {
-  .auth-panel-topbar .palette-toggle {
-    max-width: none;
-  }
-}
 
 

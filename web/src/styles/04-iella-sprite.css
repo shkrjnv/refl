@@ -25,10 +25,6 @@
   fill: var(--iella-eye);
 }
 
-.iella-bob {
-  animation: iella-bob 4s ease-in-out infinite;
-}
-
 @keyframes iella-bob {
   0%,
   100% {

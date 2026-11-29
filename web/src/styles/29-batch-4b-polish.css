@@ -418,14 +418,6 @@
 }
 
 /* Clean reader */
-.reader-screen {
-  max-width: 900px;
-  margin-inline: auto;
-}
-
-.reader-toolbar {
-  align-items: center;
-}
 
 .reader-hint {
   max-width: 48ch;
@@ -534,29 +526,6 @@
 .word-card.word-popover h3 {
   margin: 0;
   font-size: 1.2rem;
-}
-
-.reader-marks {
-  max-width: 65ch;
-  margin-inline: auto;
-}
-
-.reader-marks ul {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.reader-marks li {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-  border-top: 1px solid var(--border);
-  padding-top: 6px;
 }
 
 @media (max-width: 640px) {

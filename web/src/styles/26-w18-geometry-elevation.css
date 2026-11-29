@@ -12,14 +12,6 @@
   box-shadow: var(--shadow-button);
 }
 
-.route-copy .ui-button-primary {
-  box-shadow: var(--shadow-primary);
-}
-
-.auth-panel-topbar .palette-toggle {
-  box-shadow: none;
-}
-
 .auth-form input:not(.auth-code-slot) {
   box-shadow: none;
 }

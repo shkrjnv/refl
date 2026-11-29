@@ -31,20 +31,6 @@
   padding: 0 8px 24px;
 }
 
-.brand-mark {
-  display: grid;
-  width: 36px;
-  height: 36px;
-  flex: none;
-  place-items: center;
-  border-radius: 12px;
-  background: var(--blue);
-  box-shadow: var(--shadow-primary);
-  color: var(--bg);
-  font-size: 18px;
-  font-weight: 800;
-}
-
 .brand-name {
   font-family: var(--font-family);
   font-size: 22px;
@@ -82,17 +68,6 @@
   color: var(--bg);
 }
 
-.nav-glyph {
-  width: 19px;
-  height: 19px;
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.8;
-}
-
 .sidebar-spacer {
   flex: 1;
 }
@@ -115,14 +90,6 @@
 .iella-card span {
   color: var(--text-muted);
   font-size: 12px;
-}
-
-.learner-chip {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border-top: 1px solid var(--border);
-  padding: 14px 8px 0;
 }
 
 .learner-avatar {
@@ -171,15 +138,6 @@
   gap: 10px;
 }
 
-.segmented {
-  display: flex;
-  gap: 3px;
-  padding: 4px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-}
-
 .segment {
   min-height: var(--tap);
   border: 0;
@@ -194,18 +152,6 @@
 .segment.active {
   background: var(--blue);
   color: var(--bg);
-}
-
-.theme-toggle {
-  min-height: var(--tap);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 0 14px;
-  background: var(--surface);
-  box-shadow: var(--shadow-button);
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 700;
 }
 
 .studio-content {

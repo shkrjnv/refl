@@ -370,26 +370,6 @@
 }
 
 /* The authenticated top bar exposes every palette directly. */
-.topbar-actions .palette-toggle {
-  flex: none;
-}
-
-.appearance-popover-compact {
-  width: min(300px, calc(100vw - 32px));
-  max-width: 300px;
-}
-
-@media (max-width: 620px) {
-  .topbar-actions .palette-toggle {
-    padding: 2px;
-    gap: 1px;
-  }
-
-  .topbar-actions .palette-toggle .appearance-chip-swatch {
-    width: 16px;
-    height: 16px;
-  }
-}
 
 /* W14 visual QA refinements. */
 .today-hero-scrim {
@@ -452,13 +432,6 @@
 
 /* The old responsive rule hides every last-child span inside a palette choice,
    including the only swatch in the direct header picker. Restore it. */
-.palette-choice > span.appearance-chip-swatch:last-child {
-  display: block;
-}
-
-.palette-choice > span.appearance-chip-swatch > span:last-child {
-  display: block;
-}
 
 @media (max-width: 700px) {
   .today-hero-actions .today-hero-level {
