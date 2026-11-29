@@ -62,3 +62,43 @@ and Leitner for all four synthetic learners". If hetero fails C2 by a ceiling
 ahead on weak learners", and the checkpoints decide whether it is also faster.
 C4 is reported as it comes; per-learner forgetting remains the model task for
 it.
+
+---
+
+## Results, seed 5 (`report-seed5.txt`)
+
+| true learner | S4 − S1, R30 [95% CI] | S4 − S0, R30 [95% CI] | C1 | C2 | C3 | C4 |
+|---|--:|--:|:-:|:-:|:-:|:-:|
+| hetero | +0.232 [+0.225, +0.240] | +0.124 [+0.102, +0.146] | pass | pass | pass | FAIL |
+| bkt | +0.185 [+0.176, +0.194] | +0.022 [+0.017, +0.028] | pass | pass | pass | pass |
+| actr | +0.414 [+0.410, +0.417] | +0.006 [+0.006, +0.007] | pass | pass | pass | FAIL |
+| wrong-graph | +0.222 [+0.210, +0.232] | +0.009 [+0.002, +0.015] | pass | pass | pass | pass |
+
+**Verdict: C1 PASS (4/4), C2 PASS (4/4), C3 PASS (4/4), C4 FAIL (2/4).**
+
+- By the reading fixed above: the v4 loss to the textbook under hetero was the
+  simulator's bug. The product is now ahead of a textbook course and Leitner
+  for all four synthetic learners. Under hetero the margin is large
+  (+12 points of R30); for bkt, actr and wrong-graph (untouched by the fix,
+  numbers as in v4 within noise) it stays small, 0.6–2 points.
+- No ceiling at 500 learners: hetero S0 0.854, S4 0.978. The ceiling seen on
+  the exploratory seed was for the strong archetypes only; the weak ones
+  (Zero, Fossilized) carry the difference.
+- C4 still fails 2/4, as in v4. Hetero: Brier core 0.1751 vs naive 0.1832
+  (better), AUC 0.719 vs 0.721 (worse by 0.002). ACT-R: both worse. This is
+  the per-learner forgetting task, unchanged.
+- Secondary: under hetero the product is ahead at every checkpoint (+0.26
+  after 400 answers). Under ACT-R too. Under bkt it is behind after 400
+  answers (−0.13) and ahead from 1000 on; under wrong-graph behind until
+  the end (−0.06 after 400, −0.07 after 1000, +0.01 after 2000). The textbook
+  covers new topics faster early; where the graph is wrong, the product's
+  prerequisite routing costs it until late.
+
+### A limitation found on the way: hetero barely forgets
+
+Under hetero R0 = R7 = R30 (in v4 too). Each spaced practice (≥ 0.5 days
+after the last) multiplies stability by 1.6 with no cap, so a KC practised on
+many of the 99 study days is not forgotten in 30 days. Hetero therefore tests
+acquisition and misconceptions, not forgetting; forgetting is tested by bkt
+and actr. Not changed here: a truth is not tuned again right after a result.
+If it is changed, that is its own pre-registered run.
