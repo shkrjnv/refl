@@ -141,7 +141,7 @@ proptest! {
             prop_assert!(r.end.is_some(), "day {day}");
             let plan = r.plan.as_ref().unwrap();
             prop_assert_eq!(plan.end.map(End::code), r.end);
-            prop_assert!(plan.learn.len() <= 2, "day {day}");
+            prop_assert!(plan.learn.len() <= Params::default().learn_cap(), "day {day}");
             // The end is on the last session event, and only there.
             let session: Vec<_> =
                 r.issued.iter().filter(|e| e.scope == PlanScope::Session).collect();
@@ -2966,4 +2966,58 @@ fn the_course_takes_the_next_kc_in_graph_order_and_skips_passed_ones() {
     // comes first, having no prerequisites.
     assert!(plan.candidates.contains(&kc_id(1)), "{:?}", plan.candidates);
     assert_eq!(plan.learn[0].kc, kc_id(4));
+}
+
+/// P2 (session-prototype-7, docs/04 «Следующая тема раньше свободного
+/// времени»): in course mode a learner with started KCs, whose blocks close,
+/// gets the next course KCs in the same session instead of spare retrieval
+/// of the started ones; without the rule, partners hold the second KC back.
+#[test]
+fn the_next_course_kc_opens_before_spare_retrieval() {
+    let b = bundle(12, 12, &[]);
+    let log = synthetic_log(
+        &b,
+        LogSpec {
+            events: 120,
+            seed: 5,
+        },
+    );
+    let model = KnowledgeModel::default();
+    let p2 = Params::default();
+    assert!(p2.course && p2.open_next_first);
+    let old = Params {
+        open_next_first: false,
+        ..Params::default()
+    };
+    let start = event_time(&log) + DAY_MS;
+    let learns = |params: &Params| {
+        let mut most = 0;
+        let mut spare = 0;
+        for seed in 0..12 {
+            let mut track = Track::new(&model, &b, Timestamp(start), seed);
+            track.state = replay(&model, &profile(1), &b, &log);
+            track.history = History::from_log(&b, &log);
+            let mut learner = Learner::new(&b, seed);
+            let r = session_ours(&mut track, params, &mut learner, Budget::TwentyFive);
+            assert!(r.violations.is_empty(), "seed {seed}: {:?}", r.violations);
+            let plan = r.plan.expect("a plan");
+            assert!(plan.learn.len() <= params.learn_cap());
+            most = most.max(plan.learn.len());
+            let learning: Vec<&KcId> = plan.learn.iter().map(|l| &l.kc).collect();
+            spare += plan
+                .done
+                .iter()
+                .filter(|d| d.step.phase == Phase::Interleaved && !learning.contains(&&d.step.kc))
+                .count();
+        }
+        (most, spare)
+    };
+    let (most_p2, spare_p2) = learns(&p2);
+    let (most_old, spare_old) = learns(&old);
+    assert!(most_old <= 2);
+    assert!(most_p2 >= 3, "P2 opened at most {most_p2} learning KCs");
+    assert!(
+        spare_p2 < spare_old,
+        "steps on started KCs: P2 {spare_p2}, before {spare_old}"
+    );
 }

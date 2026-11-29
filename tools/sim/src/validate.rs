@@ -993,6 +993,21 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
     {
         params.review_share = v;
     }
+    if let Some(v) = std::env::var("REFL_VALIDATE_OPEN_NEXT_SPARE")
+        .ok()
+        .and_then(|v| v.parse().ok())
+    {
+        params.open_next_spare_share = v;
+    }
+    if let Some(v) = std::env::var("REFL_VALIDATE_COURSE_LEARN_MAX")
+        .ok()
+        .and_then(|v| v.parse().ok())
+    {
+        params.course_learn_max = v;
+    }
+    if std::env::var("REFL_VALIDATE_OPEN_NEXT").is_ok_and(|v| v == "0") {
+        params.open_next_first = false;
+    }
     if let Some(v) = std::env::var("REFL_VALIDATE_LEARN_MAX")
         .ok()
         .and_then(|v| v.parse().ok())

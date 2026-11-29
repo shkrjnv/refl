@@ -35,7 +35,7 @@ pub use validate::Violation;
 pub use values::{LearnValue, ReviewValue};
 
 /// Version of the session rules; part of every `plan_issued`.
-const PLANNER_NAME: &str = "session-prototype-6";
+const PLANNER_NAME: &str = "session-prototype-7";
 
 /// Parameters of the prototype session builder with their starting values
 /// (`docs/04-placement-planner.md`, «Сборка сессии в прототипе»). They are
@@ -113,6 +113,35 @@ pub struct Params {
     pub course: bool,
     /// Due reviews in order of the longest wait instead of by V^rev.
     pub review_oldest_first: bool,
+    /// Course mode, P2 (docs/04, «Следующая тема раньше свободного времени»):
+    /// once every learning KC of the session has closed its block (or is
+    /// learned or deferred) and no review is left, rule 6 opens the next
+    /// course KC even if started KCs could still get a step, up to
+    /// `course_learn_max` learning KCs; spare retrieval gets the time only
+    /// when nothing can be opened.
+    #[serde(default)]
+    pub open_next_first: bool,
+    /// The learning-KC cap of a session under `open_next_first`: an upper
+    /// bound the 25-minute budget rarely reaches; not tuned.
+    #[serde(default)]
+    pub course_learn_max: usize,
+    /// Under `open_next_first` the next KC waits while started KCs (not
+    /// learning KCs) have had less than this share of the budget in
+    /// interleaved steps this session and one can still get a spare
+    /// retrieval: spaced retrieval keeps a floor, new topics get the rest.
+    #[serde(default)]
+    pub open_next_spare_share: f64,
+}
+
+impl Params {
+    /// Learning KCs a session may have under these rules.
+    pub fn learn_cap(&self) -> usize {
+        if self.course && self.open_next_first {
+            self.course_learn_max.max(self.learn_max)
+        } else {
+            self.learn_max
+        }
+    }
 }
 
 impl Default for Params {
@@ -151,6 +180,9 @@ impl Default for Params {
             ready_theta: 0.5,
             course: true,
             review_oldest_first: true,
+            open_next_first: true,
+            course_learn_max: 8,
+            open_next_spare_share: 0.25,
         }
     }
 }
@@ -708,14 +740,17 @@ impl<'a> Planner<'a> {
     }
 }
 
-/// The seed of the second learning KC's draw: the second output of
-/// `SplitMix64(seed)`, 53 bits; the first one drew the first learning KC.
+/// The seed of the draw of the learning KC opened as number `k + 1` (k ≥ 1):
+/// output `k + 1` of `SplitMix64(seed)`, 53 bits; the first output drew the
+/// first learning KC, so `k = 1` is the second one's seed as before.
 ///
 /// # Panics
 /// Never: 53 bits are a valid seed.
-fn second_seed(seed: Seed) -> Seed {
+fn learn_seed(seed: Seed, k: usize) -> Seed {
     let mut rng = crate::rng::SplitMix64::new(seed.get());
-    rng.next_u64();
+    for _ in 0..k {
+        rng.next_u64();
+    }
     Seed::new(rng.next_u64() >> 11).expect("53 bits")
 }
 
