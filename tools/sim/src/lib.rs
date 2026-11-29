@@ -15,6 +15,7 @@ pub mod hetero;
 pub mod prereq;
 pub mod stress;
 pub mod termination;
+pub mod validate;
 
 use std::collections::BTreeMap;
 
