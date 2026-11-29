@@ -1550,34 +1550,72 @@ fn next_slot(
 /// (learner `index % 6` in `Archetype::ALL` order).
 pub fn archetype_report(cells: &[Cell], spec: Spec) -> String {
     use crate::hetero::Archetype;
-    let mut out = String::from("| archetype | n | S0 R30 | S4 R30 | S4 − S0 | S4 − S1 | S4 answered |\n|---|--:|--:|--:|--:|--:|--:|\n");
+    let mut out = String::from(
+        "| archetype | n | S0 R30 | S4 R30 | S4 − S0 | S4 − S1 | S4 answered |\n|---|--:|--:|--:|--:|--:|--:|\n",
+    );
     let s0 = cell(cells, Truth::Hetero, Strategy::Textbook);
     let s1 = cell(cells, Truth::Hetero, Strategy::Leitner);
     let s4 = cell(cells, Truth::Hetero, Strategy::Product);
     for (a, arch) in Archetype::ALL.iter().enumerate() {
-        let idx: Vec<usize> = (0..s4.runs.len()).filter(|i| i % Archetype::ALL.len() == a && s4.runs[*i].targets > 0).collect();
-        let mean = |c: &Cell| idx.iter().map(|&i| c.runs[i].retention[2]).sum::<f64>() / idx.len().max(1) as f64;
-        let d = |c: &Cell| -> Vec<f64> { idx.iter().map(|&i| s4.runs[i].retention[2] - c.runs[i].retention[2]).collect() };
-        let answered = idx.iter().map(|&i| s4.runs[i].answered as f64).sum::<f64>() / idx.len().max(1) as f64;
-        let _ = writeln!(out, "| {arch:?} | {} | {:.3} | {:.3} | {} | {} | {answered:.0} |", idx.len(), mean(s0), mean(s4),
+        let idx: Vec<usize> = (0..s4.runs.len())
+            .filter(|i| i % Archetype::ALL.len() == a && s4.runs[*i].targets > 0)
+            .collect();
+        let mean = |c: &Cell| {
+            idx.iter().map(|&i| c.runs[i].retention[2]).sum::<f64>() / idx.len().max(1) as f64
+        };
+        let d = |c: &Cell| -> Vec<f64> {
+            idx.iter()
+                .map(|&i| s4.runs[i].retention[2] - c.runs[i].retention[2])
+                .collect()
+        };
+        let answered =
+            idx.iter().map(|&i| s4.runs[i].answered as f64).sum::<f64>() / idx.len().max(1) as f64;
+        let _ = writeln!(
+            out,
+            "| {arch:?} | {} | {:.3} | {:.3} | {} | {} | {answered:.0} |",
+            idx.len(),
+            mean(s0),
+            mean(s4),
             interval(bootstrap_mean(&d(s0), spec.seed, BOOTSTRAP_RESAMPLES).as_ref()),
-            interval(bootstrap_mean(&d(s1), spec.seed, BOOTSTRAP_RESAMPLES).as_ref()));
+            interval(bootstrap_mean(&d(s1), spec.seed, BOOTSTRAP_RESAMPLES).as_ref())
+        );
     }
     // Per KC, strong archetypes (Spiky, Guesser, Steady): mean R30 and
     // answers under S0 and S4, the largest S0 − S4 gaps first.
     let strong: Vec<usize> = (0..s4.runs.len())
-        .filter(|i| matches!(Archetype::ALL[i % Archetype::ALL.len()], Archetype::Spiky | Archetype::Guesser | Archetype::Steady))
+        .filter(|i| {
+            matches!(
+                Archetype::ALL[i % Archetype::ALL.len()],
+                Archetype::Spiky | Archetype::Guesser | Archetype::Steady
+            )
+        })
         .collect();
     let mut per: BTreeMap<KcId, [f64; 7]> = BTreeMap::new();
     for &i in &strong {
         for (kc, r4) in &s4.runs[i].recall30 {
             let r0 = s0.runs[i].recall30.get(kc).copied().unwrap_or(0.0);
-            let n4 = s4.runs[i].kc_days.get(kc).map_or(0, |v| v.iter().sum::<u32>());
-            let n0 = s0.runs[i].kc_days.get(kc).map_or(0, |v| v.iter().sum::<u32>());
+            let n4 = s4.runs[i]
+                .kc_days
+                .get(kc)
+                .map_or(0, |v| v.iter().sum::<u32>());
+            let n0 = s0.runs[i]
+                .kc_days
+                .get(kc)
+                .map_or(0, |v| v.iter().sum::<u32>());
             let e = per.entry(kc.clone()).or_default();
-            let last = |v: Option<&Vec<u32>>| v.and_then(|v| v.iter().rposition(|&n| n > 0)).map_or(0.0, |d| d as f64);
-            let first = |v: Option<&Vec<u32>>| v.and_then(|v| v.iter().position(|&n| n > 0)).map_or(0.0, |d| d as f64);
-            e[0] += r0; e[1] += r4; e[2] += f64::from(n0); e[3] += f64::from(n4); e[4] += 1.0;
+            let last = |v: Option<&Vec<u32>>| {
+                v.and_then(|v| v.iter().rposition(|&n| n > 0))
+                    .map_or(0.0, |d| d as f64)
+            };
+            let first = |v: Option<&Vec<u32>>| {
+                v.and_then(|v| v.iter().position(|&n| n > 0))
+                    .map_or(0.0, |d| d as f64)
+            };
+            e[0] += r0;
+            e[1] += r4;
+            e[2] += f64::from(n0);
+            e[3] += f64::from(n4);
+            e[4] += 1.0;
             e[5] += last(s0.runs[i].kc_days.get(kc)) - first(s0.runs[i].kc_days.get(kc));
             e[6] += last(s4.runs[i].kc_days.get(kc)) - first(s4.runs[i].kc_days.get(kc));
             let _ = (first, last);
@@ -1585,10 +1623,23 @@ pub fn archetype_report(cells: &[Cell], spec: Spec) -> String {
     }
     let mut rows: Vec<_> = per.into_iter().collect();
     rows.sort_by(|a, b| ((b.1[0] - b.1[1]) / b.1[4]).total_cmp(&((a.1[0] - a.1[1]) / a.1[4])));
-    let _ = writeln!(out, "\n| KC (strong archetypes) | targets | S0 R30 | S4 R30 | S0 answers | S4 answers | S0 span d | S4 span d |\n|---|--:|--:|--:|--:|--:|--:|--:|");
+    let _ = writeln!(
+        out,
+        "\n| KC (strong archetypes) | targets | S0 R30 | S4 R30 | S0 answers | S4 answers | S0 span d | S4 span d |\n|---|--:|--:|--:|--:|--:|--:|--:|"
+    );
     for (kc, v) in rows.iter().take(14) {
         let n = v[4];
-        let _ = writeln!(out, "| {} | {n:.0} | {:.2} | {:.2} | {:.0} | {:.0} | {:.0} | {:.0} |", kc.as_str().rsplit('.').next().unwrap_or(""), v[0] / n, v[1] / n, v[2] / n, v[3] / n, v[5] / n, v[6] / n);
+        let _ = writeln!(
+            out,
+            "| {} | {n:.0} | {:.2} | {:.2} | {:.0} | {:.0} | {:.0} | {:.0} |",
+            kc.as_str().rsplit('.').next().unwrap_or(""),
+            v[0] / n,
+            v[1] / n,
+            v[2] / n,
+            v[3] / n,
+            v[5] / n,
+            v[6] / n
+        );
     }
     out
 }

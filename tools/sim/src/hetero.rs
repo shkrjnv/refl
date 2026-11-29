@@ -421,7 +421,9 @@ impl SimLearner {
                 ids.iter()
                     .filter_map(|id| self.active.get(id))
                     .copied()
-                    .fold(None, |acc: Option<f64>, s| Some(acc.map_or(s, |a| a.max(s))))
+                    .fold(None, |acc: Option<f64>, s| {
+                        Some(acc.map_or(s, |a| a.max(s)))
+                    })
             })
             .unwrap_or(0.0)
     }
@@ -1866,7 +1868,11 @@ mod tests {
         for _ in 0..10 {
             l.practise(&kc, at, 1.0);
         }
-        assert!((l.skill(&kc, at) - before).abs() < 1e-12, "{} vs {before}", l.skill(&kc, at));
+        assert!(
+            (l.skill(&kc, at) - before).abs() < 1e-12,
+            "{} vs {before}",
+            l.skill(&kc, at)
+        );
     }
 
     #[test]
