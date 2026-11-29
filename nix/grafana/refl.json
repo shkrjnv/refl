@@ -184,6 +184,78 @@
       ],
       "title": "PostgreSQL connections",
       "type": "timeseries"
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 40 },
+      "panels": [],
+      "title": "Pilot activity",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 41 },
+      "options": { "legend": { "displayMode": "table", "placement": "bottom" } },
+      "targets": [
+        {
+          "expr": "refl_learners_active",
+          "legendFormat": "{{window}}",
+          "refId": "A"
+        }
+      ],
+      "timeFrom": "30d",
+      "title": "Active learners",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 41 },
+      "options": { "legend": { "displayMode": "table", "placement": "bottom" } },
+      "targets": [
+        {
+          "expr": "refl_learners_regular",
+          "legendFormat": "regular",
+          "refId": "A"
+        }
+      ],
+      "timeFrom": "30d",
+      "title": "Regular learners (3+ days in 7)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "custom": { "thresholdsStyle": { "mode": "line" } },
+          "max": 100,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "red", "value": null },
+              { "color": "orange", "value": 30 },
+              { "color": "green", "value": 60 }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 41 },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" } },
+      "targets": [
+        {
+          "expr": "100 * refl_learners_regular / ignoring(window) refl_learners_active{window=\"28d\"}",
+          "legendFormat": "regular share",
+          "refId": "A"
+        }
+      ],
+      "timeFrom": "30d",
+      "title": "Regular share (success 60%, failure below 30%)",
+      "type": "timeseries"
     }
   ],
   "refresh": "30s",

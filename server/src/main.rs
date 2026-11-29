@@ -85,6 +85,9 @@ async fn serve() -> Result<(), Box<dyn Error>> {
         .max_connections(10)
         .connect(&database_url)
         .await?;
+    // Metrics are always on (METRICS_ADDR defaults to 127.0.0.1:9464), so the
+    // pilot activity gauges are refreshed every five minutes with them.
+    observability::spawn_activity(pool.clone());
     let http_gateway = match &telegram_bot_token {
         Some(token) => Some(Arc::new(HttpTelegramGateway::new(token.clone())?)),
         None => None,
