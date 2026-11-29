@@ -1013,7 +1013,7 @@ fn lexeme_bank_and_layout_are_compiled() {
         .collect();
     // How many KCs are live follows the review state of the content, which
     // an edit can reset; the checks below hold for whichever are.
-    assert!(!live.is_empty());
+    assert_ne!(live.len(), 0);
     for entry in &live {
         assert!(
             entry.layout_x <= 1000 && entry.layout_y <= 1000,
