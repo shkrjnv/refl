@@ -803,6 +803,8 @@ pub(crate) struct ProductPlanner<'a> {
     history: History,
     rng: SplitMix64,
     extra: u64,
+    /// Phase of the step behind the last chosen item (diagnostic).
+    pub(crate) last_phase: Option<refl_core::plan::Phase>,
 }
 
 impl<'a> ProductPlanner<'a> {
@@ -813,6 +815,7 @@ impl<'a> ProductPlanner<'a> {
             history: History::default(),
             rng: SplitMix64::new(seed),
             extra: 0,
+            last_phase: None,
         }
     }
 
@@ -892,6 +895,7 @@ impl<'a> ProductPlanner<'a> {
                     self.plan = Some(adapted.plan);
                 }
                 Next::Item(choice) => {
+                    self.last_phase = plan.steps.first().map(|s| s.phase);
                     return slot_index.get(&(choice.item.clone(), choice.slot)).copied();
                 }
             }

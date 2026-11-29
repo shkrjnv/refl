@@ -27,7 +27,9 @@ fn main() -> ExitCode {
         learners: arg(3, 500),
         steps: arg(4, 400),
         seed: arg(5, 1),
-        strategies: if mode == "extended" {
+        strategies: if mode == "quick" {
+            &Strategy::QUICK
+        } else if mode == "extended" {
             &Strategy::EXTENDED
         } else if mode == "ablate" {
             &Strategy::ABLATIONS
@@ -50,7 +52,7 @@ fn main() -> ExitCode {
     match mode.as_str() {
         "sanity" => print!("{}", sanity(&bundle, spec.learners, spec.steps, spec.seed)),
         "run" => print!("{}", report(&run(&bundle, spec), spec)),
-        "extended" => print!("{}", extended_report(&run(&bundle, spec), spec)),
+        "extended" | "quick" => print!("{}", extended_report(&run(&bundle, spec), spec)),
         "explore" | "explore-hybrid" => print!("{}", explore(&run(&bundle, spec))),
         "trace" => print!("{}", trace_report(&run(&bundle, spec), 2)),
         "archetypes" => print!("{}", archetype_report(&run(&bundle, spec), spec)),

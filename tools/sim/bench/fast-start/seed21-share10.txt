@@ -1,0 +1,55 @@
+Extended measurement: 100 learners per true learner, 2000 answers (20 per day), seed 21.
+
+R = mean true recall over the learner's target topics, right after the study (R0) and 30 / 90 / 180 days later without study. "Answers to 50% / 70%": median answers until that mean, read at the end of each day, first reached; > 2000 when fewer than half the learners reached it; in brackets the share of learners who reached it.
+
+## hetero
+
+| strategy | answered | R0 | R30 | R90 | R180 | answers to 50% | answers to 70% |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.812 | 0.747 | 0.609 | 0.465 | 40 (80%) | 620 (80%) |
+| S4 product | 1980 | 0.952 | 0.853 | 0.627 | 0.454 | 40 (100%) | 140 (100%) |
+
+Paired differences, mean [95% CI]:
+
+| | R30 | R90 | R180 |
+|---|--:|--:|--:|
+| S4 − S0 textbook | +0.106 [+0.071, +0.145] | +0.018 [+0.005, +0.032] | -0.011 [-0.025, +0.001] |
+
+## bkt
+
+| strategy | answered | R0 | R30 | R90 | R180 | answers to 50% | answers to 70% |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.694 | 0.392 | 0.159 | 0.058 | 220 (100%) | 320 (94%) |
+| S4 product | 1980 | 0.742 | 0.416 | 0.166 | 0.060 | 360 (100%) | 680 (89%) |
+
+Paired differences, mean [95% CI]:
+
+| | R30 | R90 | R180 |
+|---|--:|--:|--:|
+| S4 − S0 textbook | +0.024 [+0.013, +0.036] | +0.008 [+0.004, +0.012] | +0.002 [+0.001, +0.004] |
+
+## actr
+
+| strategy | answered | R0 | R30 | R90 | R180 | answers to 50% | answers to 70% |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.926 | 0.837 | 0.716 | 0.588 | 460 (100%) | 560 (100%) |
+| S4 product | 1980 | 0.928 | 0.842 | 0.723 | 0.595 | 280 (100%) | 500 (100%) |
+
+Paired differences, mean [95% CI]:
+
+| | R30 | R90 | R180 |
+|---|--:|--:|--:|
+| S4 − S0 textbook | +0.005 [+0.004, +0.006] | +0.007 [+0.005, +0.009] | +0.007 [+0.005, +0.009] |
+
+## wrong-graph
+
+| strategy | answered | R0 | R30 | R90 | R180 | answers to 50% | answers to 70% |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.669 | 0.369 | 0.143 | 0.051 | 540 (99%) | 940 (80%) |
+| S4 product | 1980 | 0.646 | 0.367 | 0.149 | 0.054 | 920 (83%) | 1640 (58%) |
+
+Paired differences, mean [95% CI]:
+
+| | R30 | R90 | R180 |
+|---|--:|--:|--:|
+| S4 − S0 textbook | -0.002 [-0.017, +0.013] | +0.005 [-0.000, +0.011] | +0.003 [+0.001, +0.006] |
