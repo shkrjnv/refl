@@ -12,7 +12,8 @@ const options = {
   url: process.env.REFL_URL ?? "http://127.0.0.1:5173",
   email: process.env.REFL_EMAIL ?? "test@example.com",
   out: process.env.REFL_VISUAL_OUT ?? resolve(here, "visual-output"),
-  beforeCss: resolve(here, "fixtures/app.css.orig"),
+  beforeCss: "",
+  beforeEmptyCardClass: "",
   executable: process.env.REFL_CHROMIUM ?? "",
   headed: false,
 };
@@ -34,6 +35,10 @@ for (let index = 2; index < process.argv.length; index += 1) {
       break;
     case "--before-css":
       options.beforeCss = resolve(process.cwd(), next);
+      index += 1;
+      break;
+    case "--before-empty-card-class":
+      options.beforeEmptyCardClass = next;
       index += 1;
       break;
     case "--executable":
@@ -72,6 +77,9 @@ const SCREENS = [
 ];
 
 function readFixture() {
+  if (!options.beforeCss) {
+    throw new Error("pass --before-css <path> with the reference stylesheet");
+  }
   try {
     return readFileSync(options.beforeCss, "utf8");
   } catch (error) {
@@ -139,17 +147,25 @@ async function installBaseline(page, css) {
 }
 
 async function useBaseline(page, baseline) {
-  await page.evaluate((enabled) => {
-    const app = document.querySelector(
-      'style[data-vite-dev-id$="/app.css"]',
-    );
-    const reference = document.getElementById("refl-baseline-app-css");
-    if (!app || !reference) {
-      throw new Error("cannot find the app.css or baseline style tag");
-    }
-    app.disabled = enabled;
-    reference.disabled = !enabled;
-  }, baseline);
+  await page.evaluate(
+    ({ enabled, legacyClass }) => {
+      const app = document.querySelector(
+        'style[data-vite-dev-id$="/app.css"]',
+      );
+      const reference = document.getElementById("refl-baseline-app-css");
+      if (!app || !reference) {
+        throw new Error("cannot find the app.css or baseline style tag");
+      }
+      app.disabled = enabled;
+      reference.disabled = !enabled;
+      if (legacyClass) {
+        for (const element of document.querySelectorAll(".empty-card")) {
+          element.classList.toggle(legacyClass, enabled);
+        }
+      }
+    },
+    { enabled: baseline, legacyClass: options.beforeEmptyCardClass },
+  );
 }
 
 async function compare(page, before, after) {
@@ -386,12 +402,18 @@ async function main() {
       localStorage.setItem(`refl.tip.${section}`, "seen");
     }
   });
+  // The Telegram widget and its iframe are third-party and arrive after the
+  // form; block them so the auth state is deterministic for both captures.
+  await context.route(/https:\/\/[^/]*telegram\.org\//, (route) =>
+    route.abort(),
+  );
   const page = await context.newPage();
   const report = [];
 
   try {
     await page.goto(options.url, { waitUntil: "domcontentloaded" });
     await waitForApp(page);
+    await page.waitForTimeout(600);
     await installBaseline(page, css);
 
     await captureScreen(page, "auth", report);
@@ -401,6 +423,23 @@ async function main() {
     for (const [screen, root] of SCREENS.slice(1, 7)) {
       await navigate(page, screen[0].toUpperCase() + screen.slice(1), root);
       await captureScreen(page, screen, report);
+      if (screen === "library") {
+        if ((await page.locator(".book-card").count()) !== 0) {
+          throw new Error("library-empty state expects an empty book shelf");
+        }
+        if ((await page.locator(".empty-card").count()) === 0) {
+          throw new Error("library-empty state has no empty-card");
+        }
+        await captureScreen(page, "library-empty", report);
+      }
+      if (screen === "graph") {
+        await page.locator(".graph-node").first().click();
+        await page.waitForSelector(".graph-drawer", { timeout: 30_000 });
+        await page.waitForTimeout(600);
+        await captureScreen(page, "graph-selected", report);
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(300);
+      }
     }
 
     // Profile, then its embedded Settings panel.
