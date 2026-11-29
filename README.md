@@ -6,7 +6,7 @@ English is the first subject. From day one the core is built with a boundary bet
 
 refl does not hand out points for activity. It builds a model of what the learner knows, what they are forgetting, what they do slowly and where they make systematic mistakes, and it assembles every session from that model. Every decision the system makes can be explained: "why this task" is not marketing, it is a formula.
 
-> **Status: Batch 4B.** The core, content compiler, server event log, WASM bridge and React PWA are built. The PWA includes entry/placement, Today, lesson, summary, progress, profile, settings, Vocabulary, Library with the offline book reader, the layered/web knowledge graph, private notes and bookmarks, and the Iella/Sendo companion registry. Five Articles KCs are live; 27 A1 KCs and their starter bank are draft pending review. Full placement stage 2, extended diagnostics and quality dashboard remain specification work. The implementation map is [docs/ARCHITECTURE_STATUS.md](docs/ARCHITECTURE_STATUS.md); everything below as a feature is the specification development follows, and what is built is listed under [Stages](#stages).
+> **Status (2026-11-29): prototype before the pilot.** The core, content compiler, server event log, WASM bridge and React PWA are built. The PWA includes entry/placement, Today, lesson, summary, progress, profile, settings, Vocabulary, Library with the offline book reader, the layered/web knowledge graph, private notes and bookmarks, and the Iella/Sendo companion registry. **37 grammar topics are live** (5 Articles + 32 A1), all reviewed in ru and en. The planner runs as a textbook-ordered course with model-driven reviews (`session-prototype-6`) and passes offline validation v6 against a textbook course and Leitner on four synthetic learner types ([Offline validation](#offline-validation)). The pilot server is a NixOS module with backups (local and encrypted S3), metrics and email sign-in, each covered by a VM test ([Running on a server](#running-on-a-server-nixos)). Not built yet: full placement, the per-learner memory model, extended diagnostics and the quality dashboard. The implementation map is [docs/ARCHITECTURE_STATUS.md](docs/ARCHITECTURE_STATUS.md); everything below as a feature is the specification development follows, and what is built is listed under [Stages](#stages).
 >
 > The specifications in [`docs/`](docs/README.md) are written in Russian and are the single source of truth. This README is their English overview.
 
@@ -205,6 +205,54 @@ This run is frozen as simulator benchmark v1 (`tools/sim/bench/v1/`, bundle in `
 
 **Why the model is slow to call a topic mastered** (measurement M1, [`tools/sim/m1/REPORT.md`](tools/sim/m1/REPORT.md), `just m1`). The model treats a learner's skill as fixed between answers, so an early error weighs as much as today's success. When a learner first gets 80% of a topic's tasks right, the model's estimate is still about two logits behind, and it calls the topic mastered only after a median of 54 answers. Replaying the v1 logs through variants of the update shows that letting the estimate drift (a variance increase before each answer, or a larger daily one) cuts this to 41–46 answers, keeps false mastery under 10% and predicts answers better. Lowering the thresholds saves answers only by moving the bar. **M2 results** (v1 against v1.1, `just m1` and `just m2`; 200 learners × 30 days; false mastery = share of mastered topics whose true correct rate 7 days later without reviews is below 0.7). Same logs, replayed: median answers to mastery for the topics v1 mastered 54 → 46 (seed 1) and 51 → 42 (seed 2); false mastery 3.2% → 5.1% and 1.2% → 5.3%; log loss 0.4953 → 0.4720 and 0.4819 → 0.4601. Learners following the v1.1 planner (on-policy): 1.24 → 3.75 mastered topics per learner (seed 2: 1.25 → 3.43), median 54 → 51 answers (51 → 50), false mastery 3.2% → 3.5% (1.2% → 3.5%). On-policy log loss is not comparable: v1.1 learners reach harder topics and the log loss rises (0.4953 → 0.4979; 0.4819 → 0.5025). These are the numbers of model 1.2 (q at the start of processing, the same σ² for prediction and update) with the planner before P1; the first M2 run, with q after the prediction, differed in the third digit. With the P1 planner the same runs (`just m1`, `just m2`, outputs as committed now) see about twice as many answers, and q = 0.02 then goes over the false-mastery cap on-policy: 13.4% (seed 1) and 10.4% (seed 2), against 5.1% and 5.8% for v1; off-policy 9.5% and 8.9%. q stays an expert prior to refit on pilot logs, but this is a warning about its value. The model still under-reports confidence where it says under 10% (the learner is above the bar 56–63% of the time under v1.1, 74–77% under v1). Seed 1 is the bench v1 cohort; seed 2 is a fresh one on the same frozen content; the numbers are the simulator's, not pilot results. The spec change (M2, knowledge model v1.1) is in docs/03: before each knowledge update, every topic of the answer gets extra variance q = 0.02 (an expert value, to be refitted on pilot logs); the p′ formula now uses the smoothed slope like the code; "15–25 answers" is replaced by "fewest answers with false mastery ≤ 10%, measured on held-out items 7 days later without reviews"; θ* = 1.5 and γ = 0.3 stay, with the measured trade-off recorded.
 
+### Offline validation
+
+**The question:** does our planner teach better than the simple alternatives? Without real learners yet, we answer it on simulated ones (`tools/sim`, `validate run`). A simulated learner has a hidden "true" knowledge that the planner cannot see; it answers tasks, learns and forgets by its own rules. Each strategy gets the same learners, 2000 answers at 20 a day, and then we measure what the learner really remembers right after the course (R0), 7 days later (R7) and 30 days later (R30). R30 is the main number: it is what is left a month later.
+
+Three strategies:
+
+- **S0, textbook**: topics in the course order, each until it is passed, no planned reviews;
+- **S1, Leitner**: flashcard boxes, the classic spaced-repetition baseline;
+- **S4, our product**: the course order for new topics plus reviews chosen by the learner model.
+
+Four kinds of simulated learner, each built on a different theory than our model, so that our model cannot simply "recognise itself": **hetero** (six archetypes: from zero, uneven, fossilised errors, fast but careless, guesser, steady; native-language misconceptions with a strength), **bkt** (knowledge tracing: a topic is known or not, can be learned and forgotten), **actr** (ACT-R memory: every practice leaves a trace that decays), **wrong-graph** (bkt, but the real prerequisites differ from our graph).
+
+Four criteria, fixed since v1 and never changed after a result. "Ahead" means the lower end of the 95% confidence interval (cluster bootstrap over learners, B = 2000) is above the bound:
+
+| | criterion | in plain words |
+| --- | --- | --- |
+| C1 (required) | S4 − S1 in R30 > −0.03 for all 4 learner types | we are never noticeably worse than flashcards |
+| C2 | S4 − S0 in R30 > 0 for at least 3 of 4 | we beat a textbook course |
+| C3 | S4 − S1 in R30 > 0 for at least 3 of 4 | we beat flashcards |
+| C4 | on S4 answers our model's Brier score is lower and AUC higher than a naive predictor's, for at least 3 of 4 | the model predicts the learner's answers better than "the learner's average so far" |
+
+**Protocol.** Every run is pre-registered: its README with the change, the criteria and a new seed is committed and pushed before the run; the results are a separate commit; a seed used for exploration is never used to confirm. Changing a simulated learner right after a result is not allowed; such a change is its own pre-registered run.
+
+| run | what changed | C1 | C2 | C3 | C4 |
+| --- | --- | :-: | :-: | :-: | :-: |
+| [v3](tools/sim/bench/validation-v3/README.md) | before the course mode | pass | fail (textbook ahead everywhere) | pass | 3/4 |
+| [v4](tools/sim/bench/validation-v4/README.md), seed 4 | course mode (`session-prototype-6`) | 4/4 | 3/4 | 4/4 | 2/4 |
+| [v5](tools/sim/bench/validation-v5/README.md), seed 5 | fixed a hetero bug that penalised practice under a misconception | 4/4 | 4/4 | 4/4 | 2/4 |
+| [v6](tools/sim/bench/validation-v6/README.md), seed 6 | hetero now forgets: memory stability saturates at 60 days instead of growing without a limit | 4/4 | 4/4 | 4/4 | 2/4 |
+
+v6 is the current baseline. Difference in R30, S4 minus the other strategy (share of topics remembered after 30 days, 95% CI):
+
+| learner | S4 − S0 (textbook) | S4 − S1 (Leitner) |
+| --- | --: | --: |
+| hetero | +0.110 [+0.094, +0.126] | +0.139 [+0.133, +0.145] |
+| bkt | +0.019 [+0.014, +0.024] | +0.193 [+0.183, +0.203] |
+| actr | +0.007 [+0.006, +0.007] | +0.413 [+0.409, +0.416] |
+| wrong-graph | +0.009 [+0.003, +0.016] | +0.228 [+0.217, +0.238] |
+
+What this does and does not say:
+
+- Flashcards lose by a wide margin under every learner type; a textbook course is a strong baseline, and we beat it by a lot only under hetero, the learner with native-language misconceptions that our tasks target. Under the other three the gain is 1–2 points.
+- **Early weakness:** if study stopped after 400 answers, the textbook would be ahead under bkt (−0.130) and wrong-graph (−0.060), and under wrong-graph still after 1000 (−0.067). The textbook covers new topics faster at the start; where our prerequisite graph is wrong, routing by it costs us.
+- **C4 fails 2/4:** under actr the model predicts worse than the naive predictor, under hetero its AUC is level with it (0.718 vs 0.723). The model uses the same forgetting for every learner; a per-learner memory model is the planned fix.
+- These are synthetic learners. No efficacy claim follows from them; they rule out obvious mistakes before the pilot.
+
+Reproduce: `cargo run --release -p refl-sim --bin validate -- run content/bench/v4/bundle.json 500 2000 6` (about 35 minutes on 2 cores). Other modes (`sanity`, `explore`, `ablate`, `trace`, `archetypes`) are for exploration on separate seeds.
+
 Metrics are computed per topic and per answer, not per learner, so they are meaningful even with a few learners; each is shown with a confidence interval. For pooled metrics it is a cluster bootstrap over learners (resample learners with replacement, B = 2000, 80% and 95% percentile intervals, fixed seed), because one learner's answers are not independent; the Wilson interval stays only for a single learner's own view. Model parameters live as expert priors that data shifts in proportion to its volume, and a fitted parameter is accepted only if it improves log-loss both on the last 20% by time and with each learner left out, with its interval from the learner bootstrap. The pilot is exploratory: its results guide the next stage and are not evidence of effectiveness for a population.
 
 **Pilot.** 6–15 learners give about 25,000 answers in three months: enough to calibrate the model and check retention at stage 1, but not to compare planners across learners (the simulator and micro-randomisation do that). Synthetic learners test code and thresholds, but parameters are never fitted on them. Success criteria are written down before launch; causal evidence in a small group comes from a multiple-baseline design: topics not yet being taught to the same learner serve as the control. No public efficacy claims before six months of data ([docs/11](docs/11-quality.md)).
@@ -393,8 +441,8 @@ A subject's methodology adapts through the subject's data (item kinds, input che
 | Writing | Hunspell, local LanguageTool |
 | Speaking | DSP in the core, whisper.cpp (whisper-rs), ONNX Runtime; the queue is a Postgres table |
 | i18n | Fluent (uz / ru / en, correct plural forms) |
-| Observability | tracing, Prometheus, Grafana; model quality metrics |
-| Backups | pgBackRest, WAL archiving, monthly restore drills |
+| Observability | tracing (`LOG_FORMAT=json` for machines), Prometheus `/metrics` on a separate address, Grafana dashboard; model quality metrics planned |
+| Backups | pgBackRest: WAL every ≤ 5 minutes, a weekly full and a daily differential backup, a local repository plus an optional S3 repository encrypted with AES-256; restore from both is tested in VM tests ([nix/BACKUP.md](nix/BACKUP.md)) |
 | Build and deploy | Nix flake (fenix + crane), NixOS module, systemd |
 
 ## Development
@@ -451,11 +499,39 @@ next `just dev`.
 | `just m2` | model v1.1 against v1 on a fresh cohort (seed 2) into `tools/sim/m2/output-seed2.txt`; the seed-1 comparison is in the «v1 against v1.1» section of `just m1` (about 1.5 minutes each) |
 | `just m1` | measurement M1: replay the v1 cohort through variants of the knowledge update and write `tools/sim/m1/output.txt` (about 1 minute) |
 | `just review` | write the review queue, the hashes and the tasks as a learner sees them to `target/review/` |
+| `just read` | read the topics waiting for review one by one and confirm them (y / n / s / q); pulls main first, commits and pushes `content/reviews.lock` at the end |
+| `just drop-stale-reviews` | after a reviewed text was edited, remove its stale lines from `content/reviews.lock` (the topic goes back to draft until re-read) |
+| `just missing` | what keeps each draft topic from going live, most valuable first |
 | `just mark-reviewed --by NAME --lang ru (--all \| RECORD…)` | mark records (or a `review_group`) reviewed: computes the hash of their text and writes status, name and hash to `content/reviews.lock` (commit it) |
 | `just content` | check `content/`, bundle into `target/bundle.json`; appends newly published task versions to `content/item-versions.lock` (commit it; CI runs with `--locked` and fails if the file is stale) |
 | `just bindings` | regenerate TS types after core type changes (the result is committed) |
 
 Server tests start a throwaway PostgreSQL cluster themselves (`initdb` in a temporary directory); no system database is needed.
+
+### Running on a server (NixOS)
+
+The flake exports `packages.refl-server`, `packages.refl-web` and `nixosModules.refl`; `nixosConfigurations.staging` is a build-only example. The module runs PostgreSQL locally (peer authentication; the first migration creates the `refl_app` and `refl_erasure` roles), the server under systemd with the bundle imported before start, and nginx with ACME. Secrets (`SMTP_URL`, `TELEGRAM_BOT_TOKEN`, S3 keys, the backup passphrase) come only from runtime `environmentFile`s and never enter the Nix store.
+
+| Option group | What it sets |
+| --- | --- |
+| `services.refl.{domain, bindAddr, registrationMode, bundle, environmentFile}` | the site, the API address, who may register, the content bundle, runtime secrets |
+| `services.refl.{logFormat, metricsAddr}` | `json` logs; `/metrics` on its own address |
+| `services.refl.backup.*` | pgBackRest: `repoPath`, `retentionFull`, `retentionDiff`, `environmentFile` |
+| `services.refl.backup.s3.*` | repo2 on S3-compatible storage: `bucket`, `endpoint`, `port`, `region`, `path`, `uriStyle`, `caFile`; always encrypted (`aes-256-cbc`, passphrase `PGBACKREST_REPO2_CIPHER_PASS`) |
+| `services.refl.monitoring.*` | Prometheus, node and PostgreSQL exporters, Grafana with the refl dashboard |
+
+Sign-in codes go by email when `SMTP_URL` and `SMTP_FROM` are set (lettre over rustls; letters in uz / ru / en). Email addresses are never written to logs.
+
+VM tests (`nix build .#checks.x86_64-linux.<name> --no-link -L`; each builds a NixOS VM, so run only the one you changed rather than the whole `nix flake check`):
+
+| Check | What it proves |
+| --- | --- |
+| `nixos-refl` | the whole deployment boots: local PostgreSQL, the imported bundle, the server behind nginx and the static web client |
+| `nixos-refl-restore` | a full backup to the local repository, `DROP DATABASE`, restore, the rows are back |
+| `nixos-refl-s3` | the same through S3 (MinIO with a self-signed TLS certificate, verification on): the objects in the bucket do not contain the row's plain text, the repository reports `aes-256-cbc`, the database is restored from S3 alone |
+| `nixos-refl-mail` | a sign-in code arrives by SMTP (mailpit) |
+
+`nixos-refl-s3` takes MinIO from a pinned `nixos-26.05` input (`nixpkgs-minio`), because nixos-unstable dropped the package; production can use any S3-compatible store.
 
 **How to add:**
 
@@ -480,12 +556,12 @@ Server tests start a throwaway PostgreSQL cluster themselves (`initdb` in a temp
 
 Every stage has a measurable exit criterion. Value starts after stage 1, not at the end.
 
-**Next milestone: reviewed vocabulary and reading content.** Batches 4A and 4B are implemented: the lexical layer, private notes/bookmarks, the offline library and reader, the hybrid knowledge graph, Sendo and the architecture map. The next content pass replaces the 13-word starter bank with a reviewed A1–A2 bank and promotes the 27 draft A1 KCs; server-side book delivery follows when the library grows.
+**Next milestone: the pilot.** Done for it: 37 live A1 grammar topics, the course planner validated offline (v6), the NixOS module with tested backups, metrics and email sign-in. Next, in order: close the early gap to the textbook (a short placement test and fewer reviews at the start of the course, validated against v6), then a per-learner memory model for C4. After the pilot starts: learning the prerequisite graph from data, the derived-events engine, a minimal social layer, mathematics. Batches 4A and 4B (lexical layer, notes and bookmarks, offline library and reader, knowledge graph, Sendo) are built; the reviewed vocabulary bank is still pending.
 
 | Stage | Scope | Status |
 | --- | --- | --- |
 | 0. Foundation | monorepo, Nix flake, CI; domain types; content-build with checks; DB schema and event log | in progress: 0.1–0.3 done, unknown events and schema-1 additions done |
-| 1. Learning core | item kinds, checking pipeline, learner model v1 + FSRS, lessons, offline PWA, sync, Telegram bot; grammar A1–A2 (~60 KCs) | in progress: learner model v1 and the prototype session builder done |
+| 1. Learning core | item kinds, checking pipeline, learner model v1 + FSRS, lessons, offline PWA, sync, Telegram bot; grammar A1–A2 (~60 KCs) | in progress: learner model v1.5, the course session builder (`session-prototype-6`), 37 live A1 topics, the pilot server module done |
 | 2. Placement and planner | adaptive placement, planner, knowledge map, "why this task", mentor, teams and friends, error notebook; up to B1 (~120 KCs) | — |
 | 3. Vocabulary, reading, library | vocabulary model, FSRS for words, texts, personal dictionary, notes graph, achievements, cosmetics, cards | in progress: lexical cards and passive credit, personal words, notes/bookmarks, graded reader, library, graph and Sendo registry done; reviewed bank, server book delivery, achievements and cosmetics pending |
 | 4. Listening | audio pipeline, player, dictation with error classification, shadowing | — |
