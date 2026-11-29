@@ -1,0 +1,151 @@
+/* ==========================================================================
+   Phone dock: five equal slots (Today, Vocabulary, Library, Notes, More).
+   Labels never ellipsize; the rest of the sections open in the More sheet.
+   ========================================================================== */
+
+.mobile-nav {
+  gap: 2px;
+  justify-content: stretch;
+  padding: 6px;
+}
+
+.mobile-nav-item {
+  min-width: 0;
+  flex: 1 1 0;
+  padding: 0 2px;
+  font-size: 11px;
+  letter-spacing: 0;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.mobile-nav-item > span:last-child {
+  max-width: none;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* On a wide bottom dock the popover floats over the page. A light theme
+   scrim keeps it visually above the content; the dock stays bright. */
+.more-scrim {
+  position: fixed;
+  z-index: 59;
+  inset: 0;
+  background: color-mix(in srgb, var(--auth-scrim) 26%, transparent);
+  animation: more-scrim-in 160ms ease-out;
+}
+
+.mobile-more-sheet {
+  position: fixed;
+  z-index: 70;
+  right: 12px;
+  bottom: calc(92px + env(safe-area-inset-bottom));
+  left: 12px;
+  display: flex;
+  width: auto;
+  max-height: min(60dvh, 420px);
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  padding: 8px;
+  transform-origin: bottom center;
+  animation: mobile-more-in 160ms ease-out;
+}
+
+.mobile-more-sheet > nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mobile-more-title {
+  margin: 4px 10px 6px;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mobile-more-item {
+  display: flex;
+  min-height: var(--tap);
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text);
+  padding: 0 12px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mobile-more-item:hover:not(:disabled) {
+  background: var(--surface-muted);
+}
+
+.mobile-more-item.active {
+  background: var(--info-surface);
+  color: var(--blue-deep);
+}
+
+.mobile-more-item:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+body.reader-focus .mobile-dock {
+  display: none;
+}
+
+@keyframes mobile-more-in {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+
+@keyframes more-scrim-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 820px) {
+  .more-scrim {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more-scrim {
+    animation: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .mobile-nav {
+    right: 8px;
+    left: 8px;
+    padding: 5px 4px;
+  }
+
+  .studio-shell[data-nav-position="bottom"] .mobile-nav {
+    width: calc(100vw - 16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-more-sheet {
+    animation: none;
+  }
+}
+

@@ -1,0 +1,83 @@
+/* Stats */
+
+.stats-screen {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.stat-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stat-card .ui-progress {
+  margin-top: 8px;
+}
+
+.stat-card .stat-value {
+  margin: 0;
+  font-size: 32px;
+}
+
+.kc-table {
+  margin-top: 18px;
+  padding: 20px;
+}
+
+.kc-table-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kc-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.kc-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.kc-row-title {
+  min-width: 210px;
+  flex: 1;
+}
+
+.kc-row-title strong,
+.kc-row-title span {
+  display: block;
+}
+
+.kc-row-title span {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.kc-row-progress {
+  display: flex;
+  min-width: 180px;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.kc-row-progress .ui-progress {
+  flex: 1;
+}
+

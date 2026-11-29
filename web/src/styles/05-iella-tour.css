@@ -1,0 +1,146 @@
+/* Iella tour — a compact card placed next to an exact target rect. */
+
+.iella-tour {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+}
+
+.iella-tour-blocker {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  background: var(--overlay);
+  animation: iella-tour-fade 160ms ease-out both;
+}
+
+.iella-tour-mask {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  animation: iella-tour-fade 160ms ease-out both;
+}
+
+.iella-tour-highlight-svg {
+  fill: none;
+  stroke: var(--sun);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+@keyframes iella-tour-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.iella-tour-card {
+  position: fixed;
+  z-index: 82;
+  width: min(320px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-hero);
+  padding: 16px;
+  animation: iella-tour-card-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes iella-tour-card-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.iella-tour-card-centered {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.iella-tour-sprite {
+  width: 48px;
+  margin-bottom: 6px;
+}
+
+.iella-tour-kicker {
+  margin: 0 0 4px;
+  color: var(--sun-deep);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.iella-tour-card h2 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.iella-tour-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.iella-tour-try {
+  margin-top: 12px;
+}
+
+.iella-tour-try-question {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.iella-tour-try-options {
+  display: flex;
+  gap: 8px;
+}
+
+.iella-tour-try-option {
+  min-width: 72px;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+}
+
+.iella-tour-try-option:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--surface-muted);
+}
+
+.iella-tour-try-option.selected {
+  border-color: var(--blue);
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+
+.iella-tour-try-feedback {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+
+.iella-tour-try-feedback.correct {
+  color: var(--green-deep);
+}
+
+.iella-tour-try-feedback.wrong {
+  color: var(--coral-deep);
+}
+

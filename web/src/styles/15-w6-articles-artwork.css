@@ -1,0 +1,294 @@
+/* ========================================================================== */
+/* W6 — richer Articles-in-context artwork                                   */
+/* ========================================================================== */
+
+.hero-atmos-top {
+  stop-color: color-mix(in srgb, var(--auth-panel) 88%, var(--bg));
+}
+
+.hero-atmos-mid {
+  stop-color: color-mix(in srgb, var(--auth-panel) 70%, var(--bg));
+}
+
+.hero-atmos-bottom {
+  stop-color: color-mix(in srgb, var(--auth-panel) 82%, var(--bg));
+}
+
+.hero-glow-core {
+  stop-color: var(--sun);
+  stop-opacity: 0.4;
+}
+
+.hero-glow-edge {
+  stop-color: var(--sun);
+  stop-opacity: 0;
+}
+
+.hero-celestial-glow {
+  opacity: 0.62;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-celestial-glow 8.5s ease-in-out infinite;
+}
+
+@keyframes hero-celestial-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.045);
+  }
+}
+
+.hero-contour {
+  fill: none;
+  stroke: color-mix(in srgb, var(--hero-text) 20%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 3 9;
+  animation: hero-contour-drift 34s linear infinite;
+}
+
+.hero-contour-b {
+  animation-delay: -8s;
+}
+
+.hero-contour-c {
+  animation-delay: -16s;
+}
+
+.hero-contour-d {
+  animation-delay: -24s;
+}
+
+@keyframes hero-contour-drift {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+.hero-layer {
+  fill-rule: evenodd;
+}
+
+.hero-layer-far {
+  fill: color-mix(in srgb, var(--blue) 30%, var(--auth-panel));
+  opacity: 0.34;
+}
+
+.hero-layer-mid {
+  fill: color-mix(in srgb, var(--sun) 26%, var(--auth-panel));
+  opacity: 0.36;
+}
+
+.hero-layer-near {
+  fill: color-mix(in srgb, var(--bg) 26%, var(--auth-panel));
+  opacity: 0.72;
+}
+
+.hero-ribbon {
+  fill: none;
+  stroke-linecap: round;
+  animation: hero-ribbon-drift 24s ease-in-out infinite alternate;
+}
+
+.hero-ribbon-a {
+  stroke: color-mix(in srgb, var(--sun) 64%, transparent);
+  stroke-width: 2;
+  opacity: 0.45;
+}
+
+.hero-ribbon-b {
+  stroke: color-mix(in srgb, var(--hero-text) 38%, transparent);
+  stroke-width: 1.4;
+  opacity: 0.32;
+  animation-delay: -9s;
+}
+
+@keyframes hero-ribbon-drift {
+  from {
+    transform: translateX(-8px) translateY(0);
+  }
+  to {
+    transform: translateX(10px) translateY(-4px);
+  }
+}
+
+.hero-route-line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--hero-text) 72%, transparent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 2 15;
+  animation: hero-route-dash 1.9s linear infinite;
+}
+
+@keyframes hero-route-dash {
+  to {
+    stroke-dashoffset: -34;
+  }
+}
+
+.hero-step {
+  transform-box: fill-box;
+}
+
+.hero-step-halo {
+  fill: color-mix(in srgb, var(--sun) 44%, transparent);
+  opacity: 0.22;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-step-breathe 4.2s ease-in-out infinite;
+}
+
+.hero-step-disc {
+  fill: color-mix(in srgb, var(--auth-panel) 72%, var(--surface));
+  stroke: color-mix(in srgb, var(--hero-text) 72%, transparent);
+  stroke-width: 1.4;
+}
+
+.hero-step-number {
+  fill: var(--hero-text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+}
+
+.hero-step-2 .hero-step-halo,
+.hero-step-5 .hero-step-halo {
+  fill: color-mix(in srgb, var(--blue) 48%, transparent);
+}
+
+.hero-step-3 .hero-step-halo,
+.hero-step-4 .hero-step-halo {
+  fill: color-mix(in srgb, var(--coral) 42%, transparent);
+}
+
+.hero-step-2 .hero-step-halo {
+  animation-delay: -0.8s;
+}
+
+.hero-step-3 .hero-step-halo {
+  animation-delay: -1.6s;
+}
+
+.hero-step-4 .hero-step-halo {
+  animation-delay: -2.4s;
+}
+
+.hero-step-5 .hero-step-halo {
+  animation-delay: -3.2s;
+}
+
+@keyframes hero-step-breathe {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(1.12);
+  }
+}
+
+.hero-cloud {
+  fill: color-mix(in srgb, var(--hero-text) 34%, transparent);
+  opacity: 0.22;
+}
+
+.hero-star {
+  fill: var(--sun);
+}
+
+.hero-cloud-a {
+  animation: hero-cloud-drift 26s ease-in-out infinite alternate;
+}
+
+.hero-cloud-b {
+  animation: hero-cloud-drift 32s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes hero-cloud-drift {
+  from {
+    transform: translateX(-7px);
+  }
+  to {
+    transform: translateX(10px);
+  }
+}
+
+.auth-success-mark {
+  animation: auth-success-settle 560ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+@keyframes auth-success-settle {
+  0% {
+    transform: scale(0.92);
+  }
+  68% {
+    transform: scale(1.025);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 1080px) {
+  .auth-screen {
+    grid-template-columns: 1fr;
+  }
+}
+
+.iella-sprite[data-mood="flying"] .iella-feet {
+  opacity: 0;
+}
+
+.iella-sprite[data-mood="perched"] .iella-wing-left {
+  animation: iella-wing-rustle 7.5s ease-in-out infinite;
+}
+
+.iella-sprite[data-mood="perched"] .iella-wing-right {
+  animation: iella-wing-rustle-right 7.5s ease-in-out infinite;
+}
+
+@keyframes iella-wing-rustle {
+  0%,
+  92%,
+  100% {
+    transform: rotate(0deg);
+  }
+  94% {
+    transform: rotate(-5deg);
+  }
+  97% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes iella-wing-rustle-right {
+  0%,
+  92%,
+  100% {
+    transform: rotate(0deg);
+  }
+  94% {
+    transform: rotate(5deg);
+  }
+  97% {
+    transform: rotate(-2deg);
+  }
+}
+
+.iella-sprite {
+  image-rendering: pixelated;
+}
+
+.auth-stage-code .auth-card-head {
+  animation: auth-form-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
