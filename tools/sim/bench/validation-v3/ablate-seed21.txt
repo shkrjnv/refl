@@ -1,0 +1,50 @@
+Ablations (exploratory): 6 learners, 1200 answers, seed 21. R30 and the paired difference to S1 Leitner, mean [95% CI].
+
+## hetero
+
+| strategy | answered | R30 | − S1 Leitner |
+|---|--:|--:|--:|
+| S0 textbook | 1180 | 0.538 | +0.087 [—, —] |
+| S1 Leitner | 1180 | 0.451 | — |
+| S4 product | 1180 | 0.457 | +0.006 [—, —] |
+| S4 + fill idle | 1180 | 0.457 | +0.006 [—, —] |
+| S4 + oracle review | 1180 | 0.449 | -0.001 [—, —] |
+| S4 + fair share | 1180 | 0.575 | +0.124 [—, —] |
+| S4 + all three | 1180 | 0.570 | +0.119 [—, —] |
+
+## bkt
+
+| strategy | answered | R30 | − S1 Leitner |
+|---|--:|--:|--:|
+| S0 textbook | 1180 | 0.404 | +0.199 [+0.102, +0.299] |
+| S1 Leitner | 1180 | 0.205 | — |
+| S4 product | 1180 | 0.257 | +0.053 [+0.026, +0.076] |
+| S4 + fill idle | 1180 | 0.257 | +0.053 [+0.026, +0.076] |
+| S4 + oracle review | 1180 | 0.255 | +0.050 [+0.030, +0.069] |
+| S4 + fair share | 1180 | 0.379 | +0.174 [+0.093, +0.261] |
+| S4 + all three | 1180 | 0.466 | +0.261 [+0.185, +0.344] |
+
+## actr
+
+| strategy | answered | R30 | − S1 Leitner |
+|---|--:|--:|--:|
+| S0 textbook | 1180 | 0.843 | +0.467 [+0.427, +0.499] |
+| S1 Leitner | 1180 | 0.376 | — |
+| S4 product | 1180 | 0.474 | +0.098 [+0.054, +0.138] |
+| S4 + fill idle | 1180 | 0.474 | +0.098 [+0.054, +0.138] |
+| S4 + oracle review | 1180 | 0.476 | +0.100 [+0.054, +0.144] |
+| S4 + fair share | 1180 | 0.784 | +0.408 [+0.363, +0.444] |
+| S4 + all three | 1180 | 0.810 | +0.434 [+0.409, +0.456] |
+
+## wrong-graph
+
+| strategy | answered | R30 | − S1 Leitner |
+|---|--:|--:|--:|
+| S0 textbook | 1180 | 0.459 | +0.286 [+0.217, +0.357] |
+| S1 Leitner | 1180 | 0.173 | — |
+| S4 product | 1180 | 0.240 | +0.067 [+0.027, +0.099] |
+| S4 + fill idle | 1180 | 0.240 | +0.067 [+0.027, +0.099] |
+| S4 + oracle review | 1180 | 0.228 | +0.055 [+0.022, +0.085] |
+| S4 + fair share | 1180 | 0.404 | +0.231 [+0.143, +0.318] |
+| S4 + all three | 1180 | 0.487 | +0.314 [+0.249, +0.379] |
+
