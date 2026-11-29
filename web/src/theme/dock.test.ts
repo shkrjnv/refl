@@ -1,8 +1,8 @@
-import { readFileSync } from "node:fs";
-
 import { describe, expect, it } from "vitest";
 
-const css = readFileSync(new URL("../app.css", import.meta.url), "utf8");
+import { readAppCss } from "../test/appCss";
+
+const css = readAppCss();
 
 describe("frosted bottom dock CSS", () => {
   it("keeps the dock translucent, frosted, and clear of the scroll content", () => {

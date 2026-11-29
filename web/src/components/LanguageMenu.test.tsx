@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 
-import { readFileSync } from "node:fs";
 
 import {
   cleanup,
@@ -11,6 +10,7 @@ import {
 import { afterEach, describe, expect, it } from "vitest";
 
 import { I18nProvider } from "../i18n";
+import { readAppCss } from "../test/appCss";
 import type { Locale } from "../i18n";
 import { LanguageMenu } from "./LanguageMenu";
 
@@ -18,7 +18,7 @@ afterEach(cleanup);
 
 describe("compact language switcher", () => {
   it("opens as an out-of-flow popover instead of widening the header", () => {
-    const css = readFileSync("src/app.css", "utf8");
+    const css = readAppCss();
     expect(css).not.toMatch(/\.language-menu:hover \.language-options/);
     expect(css).not.toMatch(/\.language-menu:focus-within \.language-options/);
     const options = css.slice(

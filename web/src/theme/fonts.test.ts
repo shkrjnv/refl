@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import * as fontkit from "fontkit";
 import { describe, expect, it } from "vitest";
 
+import { readAppCss } from "../test/appCss";
+
 function asset(path: string): string {
   return new URL(`../../public/${path}`, import.meta.url).pathname;
 }
@@ -57,7 +59,7 @@ describe("self-hosted fonts", () => {
   });
 
   it("keeps the brand wordmark in Geologica, not the pixel accent face", () => {
-    const css = readFileSync(new URL("../app.css", import.meta.url), "utf8");
+    const css = readAppCss();
     const brandRules = [...css.matchAll(/\.brand-name \{[^}]*\}/gs)]
       .map((match) => match[0])
       .filter((rule) => rule.includes("font-family"));

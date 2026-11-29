@@ -6,6 +6,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { I18nProvider } from "../i18n";
+import { readAppCss } from "../test/appCss";
 import { initialStatus } from "../prototype/status";
 import { activitySummary } from "../prototype/activity";
 import { TodayScreen } from "./TodayScreen";
@@ -50,7 +51,7 @@ describe("Iella onboarding", () => {
 
   it("tracks the target with a single SVG mask and no backdrop blur", () => {
     const source = readFileSync("src/components/IellaTour.tsx", "utf8");
-    const css = readFileSync("src/app.css", "utf8");
+    const css = readAppCss();
     expect(source).toContain("behavior: reduceMotion ? \"auto\" : \"smooth\"");
     expect(source).toContain("block: \"center\"");
     expect(source).toContain("new ResizeObserver");

@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 
-import { readFileSync } from "node:fs";
 
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { I18nProvider } from "../i18n";
+import { readAppCss } from "../test/appCss";
 import type { LessonRunner, LessonView } from "../prototype/lesson";
 import { LessonScreen } from "./LessonScreen";
 
@@ -52,7 +52,7 @@ describe("lesson confirmation check", () => {
     expect(check?.querySelector("path")).not.toBeNull();
     expect(document.querySelector(".pulse-confirm")).toBeNull();
 
-    const css = readFileSync("src/app.css", "utf8");
+    const css = readAppCss();
     const verdictStart = css.lastIndexOf(".feedback-verdict {");
     const verdictRule = css.slice(
       verdictStart,
