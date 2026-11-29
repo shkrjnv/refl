@@ -645,6 +645,10 @@ pub struct LearnerRun {
     pub predictions: Vec<(f64, f64, bool)>,
     /// Answers per study day (diagnostic, not a criterion).
     pub per_day: Vec<u32>,
+    /// Mean true recall over the targets 30 days after each of
+    /// [`CHECKPOINTS`] reached in this run, as if study stopped there
+    /// (secondary measure, not a criterion).
+    pub checkpoints: Vec<f64>,
     /// Answers on a slot whose first primary KC is a target, by KC, per
     /// study day (diagnostic).
     pub kc_days: BTreeMap<KcId, Vec<u32>>,
@@ -659,6 +663,10 @@ pub struct Cell {
     pub strategy: Strategy,
     pub runs: Vec<LearnerRun>,
 }
+
+/// Answer counts after which R30 is also measured, as if study stopped
+/// there: how fast each strategy gets to lasting recall.
+pub const CHECKPOINTS: [usize; 2] = [400, 1000];
 
 /// The time of answer `step`: 60–90 s apart, a new day every [`PER_DAY`].
 fn schedule(rng: &mut SplitMix64, clock: &mut i64, step: usize) -> Timestamp {
@@ -766,10 +774,21 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                 let mut peak: BTreeMap<KcId, f64> = BTreeMap::new();
                 let mut cursor: BTreeMap<KcId, usize> = BTreeMap::new();
                 let mut trace = Vec::new();
+                let mut checkpoints = Vec::new();
                 for step in 0..spec.steps {
                     let at = schedule(&mut time_rng, &mut clock, step);
                     if at.0 >= end.0 {
                         break;
+                    }
+                    if CHECKPOINTS.contains(&step) && !targets.is_empty() {
+                        let later = Timestamp(at.0 + 30 * DAY_MS);
+                        checkpoints.push(
+                            targets
+                                .iter()
+                                .map(|kc| learner.recall(bundle, &specs, kc, later))
+                                .sum::<f64>()
+                                / targets.len() as f64,
+                        );
                     }
                     if step % PER_DAY == PER_DAY - 1 && index < 3 {
                         trace.push(
@@ -928,6 +947,7 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                     retention,
                     predictions,
                     per_day,
+                    checkpoints,
                     kc_days,
                     trace,
                 });
@@ -1139,6 +1159,70 @@ pub fn report(cells: &[Cell], spec: Spec) -> String {
         "- C4 model informative, ≥3 of {n}: {c4}/{n} → {}",
         if c4 >= 3 { "PASS" } else { "FAIL" }
     );
+    out.push_str(&checkpoint_report(cells, spec));
+    out
+}
+
+/// Secondary measure: R30 as if study stopped after each checkpoint, and at
+/// the end; paired differences of S4 to the baselines. Not a criterion.
+fn checkpoint_report(cells: &[Cell], spec: Spec) -> String {
+    let mut out = String::new();
+    let points: Vec<usize> = CHECKPOINTS.iter().copied().filter(|&c| c < spec.steps).collect();
+    if points.is_empty() {
+        return out;
+    }
+    let value = |r: &LearnerRun, k: usize| -> Option<f64> {
+        if r.targets == 0 {
+            None
+        } else if k < points.len() {
+            r.checkpoints.get(k).copied()
+        } else {
+            Some(r.retention[2])
+        }
+    };
+    let mut header = String::from("| strategy |");
+    let mut rule = String::from("|---|");
+    for c in &points {
+        let _ = write!(header, " after {c} |");
+        rule.push_str("--:|");
+    }
+    let _ = write!(header, " after {} |", spec.steps);
+    rule.push_str("--:|");
+    let _ = writeln!(
+        out,
+        "\n## Secondary: R30 if study stopped after N answers (not a criterion)\n"
+    );
+    for truth in Truth::ALL {
+        let _ = writeln!(out, "### {}\n\n{header}\n{rule}", truth.name());
+        for strategy in Strategy::ALL {
+            let c = cell(cells, truth, strategy);
+            let mut row = format!("| {} |", strategy.name());
+            for k in 0..=points.len() {
+                let v: Vec<f64> = c.runs.iter().filter_map(|r| value(r, k)).collect();
+                let _ = write!(row, " {:.3} |", v.iter().sum::<f64>() / v.len().max(1) as f64);
+            }
+            let _ = writeln!(out, "{row}");
+        }
+        let product = cell(cells, truth, Strategy::Product);
+        for (label, other) in [
+            ("S4 − S1", cell(cells, truth, Strategy::Leitner)),
+            ("S4 − S0", cell(cells, truth, Strategy::Textbook)),
+        ] {
+            let mut row = format!("| {label} |");
+            for k in 0..=points.len() {
+                let d: Vec<f64> = product
+                    .runs
+                    .iter()
+                    .zip(&other.runs)
+                    .filter_map(|(a, b)| Some(value(a, k)? - value(b, k)?))
+                    .collect();
+                let b = bootstrap_mean(&d, spec.seed, BOOTSTRAP_RESAMPLES);
+                let _ = write!(row, " {} |", interval(b.as_ref()));
+            }
+            let _ = writeln!(out, "{row}");
+        }
+        out.push('\n');
+    }
     out
 }
 
