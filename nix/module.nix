@@ -18,6 +18,7 @@ let
     mkOption
     optional
     optionalAttrs
+    optionalString
     types
     ;
 
@@ -41,6 +42,34 @@ let
     echo "refl: import-bundle did not succeed within 60 seconds" >&2
     exit 1
   '';
+
+  # pgBackRest runs as the postgres user and must read the data directory and
+  # write only the repository, its log and its lock directory.
+  pgbackrestSandbox = {
+    User = "postgres";
+    Group = "postgres";
+    EnvironmentFile = optional (cfg.backup.environmentFile != null) cfg.backup.environmentFile;
+    ProtectSystem = "strict";
+    ProtectHome = true;
+    PrivateTmp = true;
+    PrivateDevices = true;
+    NoNewPrivileges = true;
+    CapabilityBoundingSet = "";
+    AmbientCapabilities = [ ];
+    ReadWritePaths = [
+      cfg.backup.repoPath
+      "/var/log/pgbackrest"
+      "/run/pgbackrest"
+    ];
+    RestrictAddressFamilies = [
+      "AF_UNIX"
+      "AF_INET"
+      "AF_INET6"
+    ];
+    UMask = "0077";
+  };
+
+  pgbackrest = "${pkgs.pgbackrest}/bin/pgbackrest --config=/etc/pgbackrest.conf --stanza=refl";
 in
 {
   options.services.refl = {
@@ -117,6 +146,73 @@ in
       '';
     };
 
+    backup = {
+      enable = mkEnableOption "pgBackRest backups";
+
+      repoPath = mkOption {
+        type = types.str;
+        default = "/var/lib/pgbackrest";
+        description = "Local pgBackRest repository path (created for the postgres user).";
+      };
+
+      retentionFull = mkOption {
+        type = types.ints.positive;
+        default = 2;
+        description = "Number of full backups kept in each repository.";
+      };
+
+      retentionDiff = mkOption {
+        type = types.ints.positive;
+        default = 6;
+        description = "Number of differential backups kept in each repository.";
+      };
+
+      environmentFile = mkOption {
+        type = types.nullOr types.str;
+        default = null;
+        example = "/run/secrets/pgbackrest.env";
+        description = ''
+          Runtime EnvironmentFile with S3 credentials
+          (`PGBACKREST_REPO2_S3_KEY`, `PGBACKREST_REPO2_S3_KEY_SECRET`,
+          optionally `PGBACKREST_REPO2_S3_TOKEN`). It is never copied into
+          the Nix store.
+        '';
+      };
+
+      s3 = {
+        enable = mkEnableOption "an S3-compatible second repository";
+
+        bucket = mkOption {
+          type = types.nullOr types.str;
+          default = null;
+          example = "refl-backups";
+          description = "S3 bucket name (repo2).";
+        };
+
+        endpoint = mkOption {
+          type = types.nullOr types.str;
+          default = null;
+          example = "s3.example.com";
+          description = "S3-compatible endpoint host (repo2).";
+        };
+
+        region = mkOption {
+          type = types.str;
+          default = "us-east-1";
+          description = "S3 region (repo2).";
+        };
+
+        uriStyle = mkOption {
+          type = types.enum [
+            "path"
+            "host"
+          ];
+          default = "path";
+          description = "S3 URI style: path for MinIO and most S3-compatible stores, host for AWS.";
+        };
+      };
+    };
+
     nginx.enable = mkOption {
       type = types.bool;
       default = true;
@@ -145,6 +241,21 @@ in
           come from services.refl.environmentFile.
         '';
       }
+      {
+        assertion = !cfg.backup.enable || cfg.database.createLocally;
+        message = ''
+          services.refl.backup.enable needs a local PostgreSQL
+          (services.refl.database.createLocally = true): pgBackRest has to know
+          the data directory.
+        '';
+      }
+      {
+        assertion =
+          !cfg.backup.s3.enable || (cfg.backup.s3.bucket != null && cfg.backup.s3.endpoint != null);
+        message = ''
+          services.refl.backup.s3 needs both bucket and endpoint.
+        '';
+      }
     ];
 
     users.users.refl = {
@@ -167,6 +278,138 @@ in
           };
         }
       ];
+      settings = mkIf cfg.backup.enable {
+        archive_mode = "on";
+        # Five minutes is the RPO from docs/13: a quiet cluster still switches
+        # and archives a WAL segment at least this often.
+        archive_timeout = 300;
+        archive_command = "${pkgs.pgbackrest}/bin/pgbackrest --config=/etc/pgbackrest.conf --stanza=refl archive-push %p";
+      };
+    };
+
+    # The archive command runs inside the PostgreSQL unit, which has
+    # ProtectSystem=strict; grant it the repository, log and lock directories.
+    systemd.services.postgresql.serviceConfig.ReadWritePaths = mkIf cfg.backup.enable [
+      cfg.backup.repoPath
+      "/var/log/pgbackrest"
+      "/run/pgbackrest"
+    ];
+
+    # archive_command runs inside the PostgreSQL unit, so it needs the S3
+    # credentials too when the second repository is configured.
+    systemd.services.postgresql.serviceConfig.EnvironmentFile = mkIf (
+      cfg.backup.enable && cfg.backup.s3.enable && cfg.backup.environmentFile != null
+    ) [ cfg.backup.environmentFile ];
+
+    # pgBackRest writes `restore_command = 'pgbackrest ... archive-get'` into
+    # postgresql.auto.conf during a restore. The PostgreSQL unit's PATH must
+    # contain the binary for a restored cluster to start.
+    systemd.services.postgresql.path = mkIf cfg.backup.enable [ pkgs.pgbackrest ];
+
+    systemd.tmpfiles.rules = mkIf cfg.backup.enable [
+      "d ${cfg.backup.repoPath} 0700 postgres postgres - -"
+      "d /var/log/pgbackrest 0750 postgres postgres - -"
+      "d /run/pgbackrest 0750 postgres postgres - -"
+    ];
+
+    environment.etc."pgbackrest.conf" = mkIf cfg.backup.enable {
+      mode = "0444";
+      text = ''
+        [global]
+        repo1-path = ${cfg.backup.repoPath}
+        repo1-retention-full = ${toString cfg.backup.retentionFull}
+        repo1-retention-diff = ${toString cfg.backup.retentionDiff}
+        lock-path = /run/pgbackrest
+        log-path = /var/log/pgbackrest
+        start-fast = y
+        ${optionalString cfg.backup.s3.enable ''
+          repo2-retention-full = ${toString cfg.backup.retentionFull}
+          repo2-retention-diff = ${toString cfg.backup.retentionDiff}
+          repo2-s3-bucket = ${cfg.backup.s3.bucket}
+          repo2-s3-endpoint = ${cfg.backup.s3.endpoint}
+          repo2-s3-region = ${cfg.backup.s3.region}
+          repo2-s3-uri-style = ${cfg.backup.s3.uriStyle}
+        ''}
+
+        [refl]
+        pg1-path = ${config.services.postgresql.dataDir}
+        pg1-port = ${toString config.services.postgresql.settings.port}
+        pg1-socket-path = /run/postgresql
+        pg1-user = postgres
+      '';
+    };
+
+    systemd.services.pgbackrest-stanza-create = mkIf cfg.backup.enable {
+      description = "Create the pgBackRest stanza for refl";
+      wantedBy = [ "multi-user.target" ];
+      after = [ "postgresql.service" ];
+      requires = [ "postgresql.service" ];
+      serviceConfig = pgbackrestSandbox // {
+        Type = "oneshot";
+        ExecStart = "${pgbackrest} stanza-create";
+      };
+    };
+
+    systemd.services.pgbackrest-full = mkIf cfg.backup.enable {
+      description = "pgBackRest full backup of refl";
+      after = [
+        "postgresql.service"
+        "pgbackrest-stanza-create.service"
+      ];
+      requires = [
+        "postgresql.service"
+        "pgbackrest-stanza-create.service"
+      ];
+      serviceConfig = pgbackrestSandbox // {
+        Type = "oneshot";
+        ExecStart = [
+          "${pgbackrest} --repo=1 --type=full backup"
+        ]
+        ++ optional cfg.backup.s3.enable "${pgbackrest} --repo=2 --type=full backup";
+      };
+    };
+
+    # auto: a differential once a full exists, a full otherwise. A fresh
+    # deployment must not fail its first daily backup because the weekly
+    # full has not run yet.
+    systemd.services.pgbackrest-diff = mkIf cfg.backup.enable {
+      description = "pgBackRest differential backup of refl";
+      after = [
+        "postgresql.service"
+        "pgbackrest-stanza-create.service"
+        "pgbackrest-full.service"
+      ];
+      requires = [
+        "postgresql.service"
+        "pgbackrest-stanza-create.service"
+      ];
+      serviceConfig = pgbackrestSandbox // {
+        Type = "oneshot";
+        ExecStart = [
+          "${pgbackrest} --repo=1 --type=auto backup"
+        ]
+        ++ optional cfg.backup.s3.enable "${pgbackrest} --repo=2 --type=auto backup";
+      };
+    };
+
+    systemd.timers = mkIf cfg.backup.enable {
+      pgbackrest-full = {
+        wantedBy = [ "timers.target" ];
+        timerConfig = {
+          OnCalendar = "Sun *-*-* 02:00:00";
+          Persistent = true;
+          RandomizedDelaySec = "30m";
+        };
+      };
+
+      pgbackrest-diff = {
+        wantedBy = [ "timers.target" ];
+        timerConfig = {
+          OnCalendar = "*-*-* 04:00:00";
+          Persistent = true;
+          RandomizedDelaySec = "30m";
+        };
+      };
     };
 
     services.nginx = mkIf cfg.nginx.enable {

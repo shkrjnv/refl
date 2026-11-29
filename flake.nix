@@ -349,6 +349,10 @@
             inherit pkgs self;
             content = artifacts.content;
           };
+          nixos-refl-restore = import ./nix/tests/restore.nix {
+            inherit pkgs self;
+            content = artifacts.content;
+          };
         }
       );
 

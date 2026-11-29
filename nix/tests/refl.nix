@@ -6,19 +6,8 @@
   content,
 }:
 let
-  lib = pkgs.lib;
-  benchBundle = ../../content/bench/v3/bundle.json;
-  bench = lib.importJSON benchBundle;
-  lexiconVersion = bench.content.lexicon.version;
-
-  # The bench bundles are stored without their SCOWL lexicon. The real content
-  # build produces the same lexicon version (both use the flake-locked SCOWL),
-  # so pair the small bench bundle with that file.
-  testBundle = pkgs.runCommand "refl-test-bundle" { } ''
-    mkdir -p $out
-    cp ${benchBundle} $out/bundle.json
-    cp ${content}/lexicon-${lexiconVersion}.txt $out/lexicon-${lexiconVersion}.txt
-  '';
+  testBundle = import ./test-bundle.nix { inherit pkgs content; };
+  bench = testBundle.bench;
 in
 pkgs.testers.nixosTest {
   name = "refl";
@@ -38,7 +27,7 @@ pkgs.testers.nixosTest {
         domain = "localhost";
         bindAddr = "127.0.0.1:3000";
         registrationMode = "closed";
-        bundle = testBundle + "/bundle.json";
+        bundle = testBundle.bundle + "/bundle.json";
         nginx.enableACME = false;
         nginx.forceSSL = false;
       };
