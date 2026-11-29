@@ -779,6 +779,50 @@ impl<'a> Planner<'a> {
         out
     }
 
+    /// Started live KCs for spare retrieval (docs/04, «Свободное время
+    /// сессии»): not a learning KC or pending review of the session, not
+    /// practised in it, Ready above the threshold, with an unseen item.
+    /// Mastered within `fresh_mastery_days` first (most recent first), then
+    /// ascending `R · M`, then id.
+    fn retrieval_pool(&self, s: &State, plan: &Plan, now: Timestamp) -> Vec<KcId> {
+        let p = self.params;
+        let pending: Vec<&KcId> = plan.pending_reviews().iter().map(|r| &r.kc).collect();
+        let mut pool: Vec<(bool, i64, f64, &KcId)> = self
+            .bundle
+            .content
+            .kcs
+            .iter()
+            .filter(|e| e.status == KcStatus::Live)
+            .map(|e| &e.kc.id)
+            .filter(|kc| self.progress(s, kc, now) != KcProgress::NotStarted)
+            .filter(|kc| !plan.is_learn(kc) && !pending.contains(kc))
+            .filter(|kc| plan.shown().all(|(st, _)| &st.kc != *kc))
+            .filter(|kc| self.ready(s, kc, now) >= p.ready_min)
+            .filter(|kc| self.has_unseen(plan, kc, false))
+            .map(|kc| {
+                let mastered = s.mastered_at.get(kc).copied();
+                let fresh = mastered.is_some_and(|t| days_between(t, now) <= p.fresh_mastery_days);
+                let strength = self
+                    .belief(s, kc, now)
+                    .map_or(0.0, |b| b.r * self.model.mastery_probability(b));
+                (fresh, mastered.map_or(0, |t| t.0), strength, kc)
+            })
+            .collect();
+        pool.sort_by(|a, b| {
+            b.0.cmp(&a.0)
+                .then_with(|| {
+                    if a.0 {
+                        b.1.cmp(&a.1)
+                    } else {
+                        core::cmp::Ordering::Equal
+                    }
+                })
+                .then_with(|| a.2.total_cmp(&b.2))
+                .then_with(|| a.3.cmp(b.3))
+        });
+        pool.into_iter().map(|(_, _, _, kc)| kc.clone()).collect()
+    }
+
     /// Nothing besides the learning KCs can get a step: no pending review
     /// with an unseen item and no partner with an unseen item.
     fn nothing_else(&self, s: &State, plan: &Plan, now: Timestamp) -> bool {
@@ -1010,6 +1054,27 @@ impl<'a> Planner<'a> {
                 let partners: Vec<&KcId> = partners.iter().collect();
                 let cap = alone.map(|l| p.alone_cap.saturating_sub(plan.interleaved_done(&l.kc)));
                 self.interleave(&mut out, &learning, &partners, &reviews, cap, &mut left);
+            }
+
+            // Spare time: one spaced retrieval per started KC not yet
+            // practised in the session, freshly mastered KCs first, then
+            // the weakest by the model. Optional filler: a step that does
+            // not fit is skipped, not a time failure.
+            if p.spare_retrieval {
+                for kc in self.retrieval_pool(s, plan, now) {
+                    let seconds = self.mean_seconds(&kc);
+                    if f64::from(seconds) > left {
+                        continue;
+                    }
+                    let step =
+                        Step::new(&kc, Phase::Interleaved, !out.has_production(&kc), seconds);
+                    if !out.available(&step) {
+                        continue;
+                    }
+                    if out.push(step) == PushResult::Added {
+                        left -= f64::from(seconds);
+                    }
+                }
             }
         }
 
