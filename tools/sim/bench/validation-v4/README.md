@@ -41,3 +41,32 @@ comparison mode decides on real learners.
 
 Secondary, not a criterion: R30 as if study stopped after 400 and 1000
 answers.
+
+---
+
+## Results, seed 4 (`report-seed4.txt`)
+
+| true learner | S4 − S1, R30 [95% CI] | S4 − S0, R30 [95% CI] | C1 | C2 | C3 | C4 |
+|---|--:|--:|:-:|:-:|:-:|:-:|
+| hetero | +0.088 [+0.074, +0.103] | −0.073 [−0.090, −0.057] | pass | FAIL | pass | FAIL |
+| bkt | +0.183 [+0.174, +0.192] | +0.020 [+0.014, +0.026] | pass | pass | pass | pass |
+| actr | +0.414 [+0.411, +0.418] | +0.006 [+0.005, +0.007] | pass | pass | pass | FAIL |
+| wrong-graph | +0.234 [+0.222, +0.245] | +0.012 [+0.006, +0.019] | pass | pass | pass | pass |
+
+**Verdict: C1 PASS (4/4), C2 PASS (3/4), C3 PASS (4/4), C4 FAIL (2/4).**
+
+- For the first time the product is ahead of the textbook course for three of
+  four true learners, as fixed in advance; the margins are small (0.6–2
+  points of 30-day recall). Against Leitner it is far ahead (9–41 points;
+  v3: 6–12).
+- Under hetero the textbook is still ahead by 7 points, as the exploration
+  predicted. By the reading fixed above: better than both for three true
+  learners, behind the textbook for the one with KC-specific difficulty.
+- C4 regressed (v3: 3/4): for hetero and ACT-R the core now predicts answers
+  worse than the naive running share. With the course a KC moves on after a
+  short streak, so more answers fall on KCs the model has little evidence
+  about. The next model task (forgetting and difficulty per learner) is where
+  this belongs.
+- Secondary: early on (after 400 answers) the product is behind the textbook
+  for bkt and wrong-graph and ahead for ACT-R; after 1000 answers it is ahead
+  for three of four.
