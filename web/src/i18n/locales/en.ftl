@@ -646,7 +646,7 @@ vocab-review-exit = Leave review
 
 library-eyebrow = Library
 library-title = Library
-library-note = Live rules, L1 traps, and graded books with your own coverage.
+library-note = Live rules, L1 traps, and your own books with your coverage.
 library-tabs-label = Library sections
 library-tab-books = Books
 library-tab-reference = Grammar
@@ -745,7 +745,11 @@ vocab-import-status-invalid = invalid
 vocab-import-status-too_large = over 4 KB
 vocab-import-more = { $count } more rows are not shown.
 
-library-shelf-note = { $count } books · your own covers, available offline.
+library-shelf-note = { $count } { $count ->
+    [one] book
+   *[other] books
+} · your own covers, available offline.
+library-shelf-empty = Your shelf · books stay on this device and work offline.
 library-upload = Upload book
 library-tab-notes = Notes
 library-change-cover = Change cover for { $title }
