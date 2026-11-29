@@ -61,3 +61,38 @@ Reading fixed in advance:
 - C4 is reported as it comes; the per-learner model is the task for it.
 - v6 numbers are on seed 6, these on seed 7; differences within about 0.01
   are noise between seeds.
+
+---
+
+## Results, seed 7 (`report-seed7.txt`, `extended-seed7.txt`)
+
+| true learner | S4 − S1, R30 [95% CI] | S4 − S0, R30 [95% CI] | C1 | C2 | C3 | C4 |
+|---|--:|--:|:-:|:-:|:-:|:-:|
+| hetero | +0.134 [+0.128, +0.141] | +0.104 [+0.088, +0.120] | pass | pass | pass | FAIL |
+| bkt | +0.180 [+0.171, +0.189] | +0.014 [+0.008, +0.020] | pass | pass | pass | pass |
+| actr | +0.413 [+0.409, +0.416] | +0.007 [+0.006, +0.007] | pass | pass | pass | FAIL |
+| wrong-graph | +0.227 [+0.215, +0.239] | +0.015 [+0.009, +0.021] | pass | pass | pass | pass |
+
+**Verdict: C1 PASS (4/4), C2 PASS (4/4), C3 PASS (4/4), C4 FAIL (2/4).**
+
+Secondary, against v6 / extended-v1 (seed 6):
+
+| learner | answers to 70%: v6 → v7 (S0 on seed 7) | S4 R30: v6 → v7 | S4 − S0 after 400 answers: v6 → v7 |
+|---|--:|--:|--:|
+| hetero | 140 → 140 (600) | 0.853 → 0.851 | +0.215 → +0.205 |
+| bkt | 720 → **560** (340) | 0.419 → 0.404 | −0.130 → **−0.059** |
+| actr | 480 → 480 (560) | 0.832 → 0.831 | +0.150 → +0.154 |
+| wrong-graph | 1480 → 1460 (1100) | 0.392 → 0.387 | −0.060 → −0.040 |
+
+By the reading fixed above **P2 is kept**: C1–C3 hold, bkt needs fewer
+answers to 70% (720 → 560) and its early gap to the textbook halves, hetero
+and actr need the same number, and their R30 is within 0.01 of v6.
+
+- What it does not fix: under bkt the ideal textbook is still faster (340 vs
+  560 on this seed), and under wrong-graph nothing changed. The wrong-graph
+  learner is slow because our prerequisite graph is wrong for it, not
+  because of the pace; that needs the softer prerequisites or a graph
+  learned from data.
+- bkt R30 is 0.015 lower than in v6 but still above the textbook here
+  (+0.014); the reading fixed above bounded only hetero and actr.
+- C4 unchanged; the per-learner model is the task.
