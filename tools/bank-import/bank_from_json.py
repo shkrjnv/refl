@@ -17,8 +17,8 @@ LANGS = ("en", "ru", "uz")
 
 
 def s(text: str) -> str:
-    """A Nickel string literal."""
-    text = text.replace("\\", "\\\\").replace('"', '\\"').replace("%{", "%\\{")
+    """A Nickel string literal, trimmed."""
+    text = text.strip().replace("\\", "\\\\").replace('"', '\\"').replace("%{", "%\\{")
     return f'"{text}"'
 
 
