@@ -9,7 +9,7 @@ use std::process::ExitCode;
 
 use refl_core::bundle::Bundle;
 use refl_sim::validate::{
-    Spec, Strategy, ablation_report, explore, report, run, sanity, trace_report,
+    Spec, Strategy, ablation_report, archetype_report, explore, report, run, sanity, trace_report,
 };
 
 fn arg<T: std::str::FromStr>(index: usize, default: T) -> T {
@@ -49,6 +49,7 @@ fn main() -> ExitCode {
         "run" => print!("{}", report(&run(&bundle, spec), spec)),
         "explore" | "explore-hybrid" => print!("{}", explore(&run(&bundle, spec))),
         "trace" => print!("{}", trace_report(&run(&bundle, spec), 2)),
+        "archetypes" => print!("{}", archetype_report(&run(&bundle, spec), spec)),
         "ablate" | "hybrid" => print!("{}", ablation_report(&run(&bundle, spec), spec)),
         other => {
             eprintln!("unknown mode `{other}`: run | sanity");
