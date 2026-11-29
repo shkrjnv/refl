@@ -29,7 +29,11 @@ functional forms. A result counts only if it holds across them.
 | `wrong-graph` | `bkt` with its true prerequisites **reassigned at random** (every graph edge points to a different, randomly chosen KC) | the content graph refl plans with is wrong |
 
 Per-learner parameters are drawn at random around literature-typical values
-(see `tools/sim/src/validate.rs`). A KC whose true recall at the start is
+(see `tools/sim/src/validate.rs`). Before the run, `validate sanity` checks
+each true learner alone, with every slot round-robin and no strategy, so a
+learner kind is neither saturated nor hopeless (pre-run output, 200
+learners, seed 7: retention after 30 days 0.44 hetero, 0.50 bkt, 0.70 actr,
+0.50 wrong-graph). A KC whose true recall at the start is
 already ≥ 0.85 isn't a target for that learner.
 
 ## Strategies
@@ -38,7 +42,12 @@ already ≥ 0.85 isn't a target for that learner.
   level, then id); the current KC is practised until three correct answers in
   a row (at most 40 attempts), then the next; after the last KC, round-robin
   review. The "ordinary course" baseline.
-- **S1 Leitner**: the existing W24 Leitner/linear queue.
+- **S1 Leitner**: classic Leitner by days, per item slot: boxes 1–5 with
+  intervals 1, 2, 4, 8, 16 days; a correct answer moves the card up a box, a
+  wrong one back to box 1; the most overdue card first, a new card in
+  curriculum order when nothing is due, otherwise the card due soonest.
+  *(Amended before the first run: the W24 queue counts intervals in answers,
+  not days, which is not the Leitner a learner would actually use.)*
 - **S4 product**: refl's planner, 25-minute sessions, lessons folded as
   `explanation_viewed`, every answer fed back through `adapt` (as in
   `v2-fair`).
