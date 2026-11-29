@@ -520,6 +520,8 @@ The flake exports `packages.refl-server`, `packages.refl-web` and `nixosModules.
 | `services.refl.backup.s3.*` | repo2 on S3-compatible storage: `bucket`, `endpoint`, `port`, `region`, `path`, `uriStyle`, `caFile`; always encrypted (`aes-256-cbc`, passphrase `PGBACKREST_REPO2_CIPHER_PASS`) |
 | `services.refl.monitoring.*` | Prometheus, node and PostgreSQL exporters, Grafana with the refl dashboard |
 
+**Pilot activity** (for the regularity criterion of [docs/11](docs/11-quality.md): success if at least 60% of learners study 3+ days a week after two months, failure below 30%). Every 5 minutes the server counts, from `answer` events of users with the `learner` role, and exports to `/metrics`: `refl_learners` (ever answered), `refl_learners_active{window="1d"|"7d"|"28d"}`, `refl_learners_regular` (answers on 3+ distinct days of the last 7) and `refl_answers{window="1d"|"7d"}`. A day is the answer's `client_ts` (when the learner studied, even offline) as a calendar day in Asia/Tashkent; an answer more than a day ahead of its `server_ts` is ignored as a wrong device clock. Only aggregate counts leave the database. The Grafana row "Pilot activity" shows them and the regular share, regular learners over all learners, with the 30% and 60% thresholds.
+
 Sign-in codes go by email when `SMTP_URL` and `SMTP_FROM` are set (lettre over rustls; letters in uz / ru / en). Email addresses are never written to logs.
 
 VM tests (`nix build .#checks.x86_64-linux.<name> --no-link -L`; each builds a NixOS VM, so run only the one you changed rather than the whole `nix flake check`):
