@@ -106,6 +106,9 @@ impl<'a> Planner<'a> {
 
     /// `P(μ_j > θ_ready) = Φ((μ_j − θ_ready)/σ_j)` of one prerequisite.
     fn prerequisite_known(&self, s: &State, kc: &KcId, now: Timestamp) -> f64 {
+        if self.passed(s, kc) {
+            return 1.0;
+        }
         self.belief(s, kc, now).map_or(0.0, |b| {
             math::phi((b.mu - self.params.ready_theta) / libm::sqrt(b.var))
         })
@@ -134,10 +137,41 @@ impl<'a> Planner<'a> {
     }
 
     fn unmastered(&self, s: &State, kc: &KcId, now: Timestamp) -> bool {
-        !matches!(
-            self.progress(s, kc, now),
-            KcProgress::Mastered | KcProgress::LongTerm
-        )
+        !self.learned(s, kc, now)
+    }
+
+    /// In course mode, the KC passed the course rule.
+    pub(super) fn passed(&self, s: &State, kc: &KcId) -> bool {
+        self.params.course && s.kcs.get(kc).is_some_and(|k| k.passed)
+    }
+
+    /// Learning is over for `kc`: mastered, or passed in course mode. It goes
+    /// on in review.
+    pub(super) fn learned(&self, s: &State, kc: &KcId, now: Timestamp) -> bool {
+        self.passed(s, kc)
+            || matches!(
+                self.progress(s, kc, now),
+                KcProgress::Mastered | KcProgress::LongTerm
+            )
+    }
+
+    /// Place of `kc` in the course: fewer prerequisites first, then the
+    /// level, then the id (docs/04, «Курс»).
+    pub(super) fn course_rank(&self, kc: &KcId) -> (usize, u16) {
+        let depth = self
+            .bundle
+            .content
+            .requires_closure
+            .get(kc)
+            .map_or(0, Vec::len);
+        let level = self
+            .bundle
+            .content
+            .kcs
+            .iter()
+            .find(|e| &e.kc.id == kc)
+            .map_or(u16::MAX, |e| e.level_rank);
+        (depth, level)
     }
 
     /// `U_k` of every KC: the summed importance of the live, not mastered

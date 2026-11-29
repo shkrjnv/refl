@@ -115,6 +115,10 @@ pub struct Params {
     pub mastery_theta: f64,
     /// Required `P(θ_eff > θ*)`.
     pub mastery_confidence: f64,
+    /// Course pass rule: correct answers in a row that pass a KC.
+    pub pass_streak: u32,
+    /// Course pass rule: answers after which a KC passes anyway.
+    pub pass_attempts: u32,
     /// Correct production answers on distinct items.
     pub production_needed: usize,
     /// Stability for «надолго», days.
@@ -180,6 +184,8 @@ impl Default for Params {
             misconception_cured_n: 8.0,
             mastery_theta: 1.5,
             mastery_confidence: 0.8,
+            pass_streak: 3,
+            pass_attempts: 40,
             production_needed: 2,
             long_term_stability: 21.0,
             forgetting_r: 0.8,
@@ -456,6 +462,9 @@ impl KnowledgeModel {
                     residuals: Vec::new(),
                     production: Vec::new(),
                     ever_mastered: false,
+                    streak: 0,
+                    attempts: 0,
+                    passed: false,
                 },
             );
         }
@@ -1285,6 +1294,15 @@ impl KnowledgeModel {
             {
                 k.production.push(a.item.id.clone());
             }
+            k.attempts = k.attempts.saturating_add(1);
+            k.streak = if correct {
+                k.streak.saturating_add(1)
+            } else {
+                0
+            };
+            if k.streak >= p.pass_streak || k.attempts >= p.pass_attempts {
+                k.passed = true;
+            }
         }
         // A counted answer also feeds vⱼ (typed, with a measurable typing
         // time) and, on known KCs, bⱼ.
@@ -1387,7 +1405,7 @@ impl LearnerModel for KnowledgeModel {
             let _ = write!(s, "{b:02x}");
             s
         });
-        format!("knowledge-v1.4+{short}")
+        format!("knowledge-v1.5+{short}")
     }
 
     fn init(&self, profile: &Profile) -> State {

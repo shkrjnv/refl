@@ -35,7 +35,7 @@ pub use validate::Violation;
 pub use values::{LearnValue, ReviewValue};
 
 /// Version of the session rules; part of every `plan_issued`.
-const PLANNER_NAME: &str = "session-prototype-5";
+const PLANNER_NAME: &str = "session-prototype-6";
 
 /// Parameters of the prototype session builder with their starting values
 /// (`docs/04-placement-planner.md`, «Сборка сессии в прототипе»). They are
@@ -107,6 +107,12 @@ pub struct Params {
     /// θ of Ready: a prerequisite counts as known when μ is above it
     /// (docs/04, «Вероятность освоения и готовность»).
     pub ready_theta: f64,
+    /// Course (docs/04, «Курс»): a new KC is the first ready one in graph
+    /// order, a KC that passed the course rule is learned (it goes on in
+    /// review), and a passed prerequisite counts as known.
+    pub course: bool,
+    /// Due reviews in order of the longest wait instead of by V^rev.
+    pub review_oldest_first: bool,
 }
 
 impl Default for Params {
@@ -143,6 +149,8 @@ impl Default for Params {
             spare_retrieval: true,
             fresh_mastery_days: 7.0,
             ready_theta: 0.5,
+            course: true,
+            review_oldest_first: true,
         }
     }
 }

@@ -6,3 +6,5 @@
 # everyone who runs the test benefits from these saved cases.
 cc d619835657ff99166b590ad6ca6a99c08a808dadc138e6dfea091b7f303f4dfb # shrinks to c = Case { kcs: 4, items_per_kc: 10, drafts: [], events: 519, log_seed: 462813389551604707, level: 0, days: 2, budget: Ten, seed: 5089768509700273848, impatient: false }
 cc 5b77f1c4f0adf47d61556cdd6e1a5d1627202df0934d64aa81c5ed7fde04bb1a # shrinks to c = Case { kcs: 5, items_per_kc: 9, drafts: [], events: 352, log_seed: 12507723021171852507, level: 0, days: 1, budget: Ten, seed: 0, impatient: false }
+cc 4bd865c1cc35ce4406314105c321cd9867d65ee38eba056c905ec3190e5a42c3 # shrinks to c = Case { kcs: 7, items_per_kc: 2, drafts: [], events: 1137, log_seed: 11485081479276483593, level: 0, days: 1, budget: Ten, seed: 79123969048984074, impatient: true }
+cc 0253befc6b74dc36a34a1785e61294da9304bb7fd4c6309d21354f11f6c69338 # shrinks to c = Case { kcs: 9, items_per_kc: 9, drafts: [1], events: 365, log_seed: 5621829219857308841, level: 0, days: 2, budget: Fifteen, seed: 821711792415797770, impatient: false }

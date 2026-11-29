@@ -286,7 +286,19 @@ impl<'a> Planner<'a> {
             .filter_map(|e| self.review_value(s, &e.kc.id, now))
             .filter(|r| r.seconds > 0)
             .collect();
-        due.sort_by(|a, b| b.value.total_cmp(&a.value).then_with(|| a.kc.cmp(&b.kc)));
+        if self.params.review_oldest_first {
+            // Below target, the one waiting longest first: by V^rev alone the
+            // same weak KCs come back while others fade (docs/04, «Курс»).
+            let last = |kc: &KcId| {
+                s.kcs
+                    .get(kc)
+                    .and_then(|k| k.card.as_ref())
+                    .map_or(i64::MIN, |c| c.last_review.0)
+            };
+            due.sort_by(|a, b| last(&a.kc).cmp(&last(&b.kc)).then_with(|| a.kc.cmp(&b.kc)));
+        } else {
+            due.sort_by(|a, b| b.value.total_cmp(&a.value).then_with(|| a.kc.cmp(&b.kc)));
+        }
         due
     }
 
@@ -319,12 +331,7 @@ impl<'a> Planner<'a> {
             .iter()
             .filter(|e| e.status == KcStatus::Live)
             .map(|e| &e.kc.id)
-            .filter(|kc| {
-                !matches!(
-                    self.progress(s, kc, now),
-                    KcProgress::Mastered | KcProgress::LongTerm
-                )
-            })
+            .filter(|kc| !self.learned(s, kc, now))
             .filter(|kc| {
                 history
                     .last_deferred(kc)
@@ -335,6 +342,16 @@ impl<'a> Planner<'a> {
             .filter(|kc| self.has_production(kc))
             .map(|kc| self.learn_value(s, kc, now, &unlocks))
             .collect();
+        if p.course {
+            // The course: the first ready KC in graph order, no draw.
+            learn.sort_by(|a, b| {
+                self.course_rank(&a.kc)
+                    .cmp(&self.course_rank(&b.kc))
+                    .then_with(|| a.kc.cmp(&b.kc))
+            });
+            let pick = (!learn.is_empty()).then_some((0, 1.0));
+            return Start { due, learn, pick };
+        }
         learn.sort_by(|a, b| b.value.total_cmp(&a.value).then_with(|| a.kc.cmp(&b.kc)));
         let pick = learn.first().map(|best| {
             let bar = p.tie_share * best.value;
@@ -523,12 +540,9 @@ impl<'a> Planner<'a> {
         opened
     }
 
-    /// The model counts `kc` mastered now.
+    /// Learning is over for `kc` now: mastered, or passed in course mode.
     fn is_mastered(&self, s: &State, kc: &KcId, now: Timestamp) -> bool {
-        matches!(
-            self.progress(s, kc, now),
-            KcProgress::Mastered | KcProgress::LongTerm
-        )
+        self.learned(s, kc, now)
     }
 
     /// The learning KCs that may still be given: not deferred, not blocked,
@@ -808,6 +822,19 @@ impl<'a> Planner<'a> {
                 (fresh, mastered.map_or(0, |t| t.0), strength, kc)
             })
             .collect();
+        if p.review_oldest_first {
+            // The KC whose last practice is oldest first: by strength alone a
+            // passed KC the model still doubts comes back every session while
+            // later ones get none (docs/04, «Курс»).
+            let last = |kc: &KcId| {
+                s.kcs
+                    .get(kc)
+                    .and_then(|k| k.card.as_ref())
+                    .map_or(i64::MIN, |c| c.last_review.0)
+            };
+            pool.sort_by(|a, b| last(a.3).cmp(&last(b.3)).then_with(|| a.3.cmp(b.3)));
+            return pool.into_iter().map(|(_, _, _, kc)| kc.clone()).collect();
+        }
         pool.sort_by(|a, b| {
             b.0.cmp(&a.0)
                 .then_with(|| {
@@ -894,12 +921,22 @@ impl<'a> Planner<'a> {
             .into_iter()
             .map(|kc| self.learn_value(s, kc, now, &unlocks))
             .collect();
-        values.sort_by(|a, b| b.value.total_cmp(&a.value).then_with(|| a.kc.cmp(&b.kc)));
-        let best = values.first()?;
-        let bar = p.tie_share * best.value;
-        let n = values.iter().take_while(|v| v.value >= bar).count();
         let seed = second_seed(plan.seed);
-        let (index, propensity) = draw(seed, n);
+        let (index, propensity) = if p.course {
+            values.sort_by(|a, b| {
+                self.course_rank(&a.kc)
+                    .cmp(&self.course_rank(&b.kc))
+                    .then_with(|| a.kc.cmp(&b.kc))
+            });
+            values.first()?;
+            (0, 1.0)
+        } else {
+            values.sort_by(|a, b| b.value.total_cmp(&a.value).then_with(|| a.kc.cmp(&b.kc)));
+            let best = values.first()?;
+            let bar = p.tie_share * best.value;
+            let n = values.iter().take_while(|v| v.value >= bar).count();
+            draw(seed, n)
+        };
         let learn = self.new_learn(s, &values[index].kc, now, &plan.reviews, plan.lang);
         Some(Opened {
             learn,

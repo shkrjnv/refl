@@ -211,12 +211,9 @@ impl Planner<'_> {
     /// that the run rule is checked, not restated.
     fn alone_kc<'p>(&self, plan: &'p Plan, s: &State, now: Timestamp) -> Option<&'p KcId> {
         let p = self.params;
-        let mastered = |kc: &KcId| {
-            matches!(
-                self.progress(s, kc, now),
-                KcProgress::Mastered | KcProgress::LongTerm
-            )
-        };
+        // Learning is over when the KC is mastered or, in course mode,
+        // passed (docs/04, «Курс»).
+        let mastered = |kc: &KcId| self.learned(s, kc, now);
         let given: Vec<&KcId> = plan
             .learn
             .iter()

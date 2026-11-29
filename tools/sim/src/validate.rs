@@ -619,6 +619,7 @@ impl Textbook {
 
 /// S5 (exploratory): the textbook's course with the core model choosing
 /// what to review. Uses only what the product knows: answers and the model.
+#[allow(clippy::struct_excessive_bools)] // one flag per hybrid variant
 struct Hybrid {
     order: Vec<KcId>,
     current: usize,
@@ -665,15 +666,29 @@ impl Hybrid {
         self.tries = 0;
     }
 
-    fn weakest(&self, model: &KnowledgeModel, state: &State, bundle: &Bundle, at: Timestamp) -> Option<KcId> {
+    fn weakest(
+        &self,
+        model: &KnowledgeModel,
+        state: &State,
+        bundle: &Bundle,
+        at: Timestamp,
+    ) -> Option<KcId> {
         if self.due {
             let waited = |kc: &KcId| self.last.get(kc).copied().unwrap_or(0);
             let below: Vec<&KcId> = self
                 .learned
                 .iter()
-                .filter(|kc| model.belief(state, bundle, kc, at).is_some_and(|b| b.r < 0.9))
+                .filter(|kc| {
+                    model
+                        .belief(state, bundle, kc, at)
+                        .is_some_and(|b| b.r < 0.9)
+                })
                 .collect();
-            let pool: Vec<&KcId> = if below.is_empty() { self.learned.iter().collect() } else { below };
+            let pool: Vec<&KcId> = if below.is_empty() {
+                self.learned.iter().collect()
+            } else {
+                below
+            };
             return pool
                 .into_iter()
                 .min_by(|a, b| waited(a).cmp(&waited(b)).then_with(|| a.cmp(b)))
@@ -706,7 +721,8 @@ impl Hybrid {
         }
         self.answers += 1;
         let in_course = self.current < self.order.len();
-        let review_now = !in_course || (self.interleave && self.answers % 4 == 0 && !self.learned.is_empty());
+        let review_now = !in_course
+            || (self.interleave && self.answers.is_multiple_of(4) && !self.learned.is_empty());
         let kc = if review_now {
             self.learning = false;
             self.weakest(model, state, bundle, at)?
@@ -886,6 +902,18 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
     if std::env::var("REFL_VALIDATE_SPARE").is_ok_and(|v| v == "1") {
         params.spare_retrieval = true;
     }
+    if std::env::var("REFL_VALIDATE_SPARE").is_ok_and(|v| v == "0") {
+        params.spare_retrieval = false;
+    }
+    if let Some(v) = std::env::var("REFL_VALIDATE_REVIEW_SHARE")
+        .ok()
+        .and_then(|v| v.parse().ok())
+    {
+        params.review_share = v;
+    }
+    if std::env::var("REFL_VALIDATE_REVIEW_BY_VALUE").is_ok_and(|v| v == "1") {
+        params.review_oldest_first = false;
+    }
     let reading_speed = ReadingSpeed::default();
     // Study ends at a fixed calendar time for every strategy, whether or not
     // it used every slot.
@@ -1000,9 +1028,9 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                     } else {
                         let pick = match strategy {
                             Strategy::Textbook => textbook.choose(),
-                            _ if strategy.is_hybrid() => hybrid.choose(
-                                &model, &state, bundle, at, &by_kc, &mut cursor,
-                            ),
+                            _ if strategy.is_hybrid() => {
+                                hybrid.choose(&model, &state, bundle, at, &by_kc, &mut cursor)
+                            }
                             Strategy::Leitner => leitner.choose(at),
                             _ => product.as_mut().and_then(|p| {
                                 p.choose(bundle, &mut state, &model, &ctx, &slot_index, at)
@@ -1521,7 +1549,10 @@ pub fn ablation_report(cells: &[Cell], spec: Spec) -> String {
     );
     for truth in Truth::ALL {
         let _ = writeln!(out, "## {}\n", truth.name());
-        let _ = writeln!(out, "| strategy | answered | R30 | − S1 Leitner | − S0 textbook |");
+        let _ = writeln!(
+            out,
+            "| strategy | answered | R30 | − S1 Leitner | − S0 textbook |"
+        );
         let _ = writeln!(out, "|---|--:|--:|--:|--:|");
         let leitner = cell(cells, truth, Strategy::Leitner);
         let textbook = cell(cells, truth, Strategy::Textbook);
