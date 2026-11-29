@@ -122,6 +122,7 @@ fn test_app(
             admin_email: None,
             admin_telegram_id: None,
             min_core_version: "0.0.0".into(),
+            smtp: None,
         },
         telegram: gateway,
     })
@@ -146,6 +147,7 @@ fn test_app_with_admin(
             admin_email: admin_email.map(str::to_owned),
             admin_telegram_id,
             min_core_version: "0.0.0".into(),
+            smtp: None,
         },
         telegram: gateway,
     })
