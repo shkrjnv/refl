@@ -874,6 +874,9 @@ pub struct LearnerRun {
     pub retention: [f64; 3],
     /// `(core predicted p, naive p, correct)` per genuine answer.
     pub predictions: Vec<(f64, f64, bool)>,
+    /// Per prediction: earlier genuine answers of this learner on the KC,
+    /// and days since the last one (diagnostic of C4).
+    pub prediction_context: Vec<(u32, f64)>,
     /// Answers per study day (diagnostic, not a criterion).
     pub per_day: Vec<u32>,
     /// True recall per target 30 days after the study (diagnostic).
@@ -1065,6 +1068,8 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                 let mut clock = T0.0;
                 let mut naive: BTreeMap<KcId, (f64, f64)> = BTreeMap::new();
                 let mut predictions = Vec::new();
+                let mut prediction_context = Vec::new();
+                let mut last_on: BTreeMap<KcId, Timestamp> = BTreeMap::new();
                 let mut answered = 0;
                 let mut per_day = vec![0u32; study_days as usize];
                 let mut kc_days: BTreeMap<KcId, Vec<u32>> = BTreeMap::new();
@@ -1201,6 +1206,11 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                                 (right + 0.5) / (seen + 1.0),
                                 correct,
                             ));
+                            let gap = last_on
+                                .get(kc)
+                                .map_or(-1.0, |t| (at.0 - t.0) as f64 / DAY_MS as f64);
+                            prediction_context.push((seen as u32, gap));
+                            last_on.insert(kc.clone(), at);
                             naive.insert(
                                 kc.clone(),
                                 (right + f64::from(u8::from(correct)), seen + 1.0),
@@ -1306,6 +1316,7 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                     answered,
                     retention,
                     predictions,
+                    prediction_context,
                     per_day,
                     checkpoints,
                     long,
@@ -2017,6 +2028,7 @@ pub fn extended_report(cells: &[Cell], spec: Spec) -> String {
                 .collect::<Vec<_>>()
                 .join(", ")
         );
+        out.push_str(&c4_breakdown(s4));
         let _ = writeln!(out, "\nPaired differences, mean [95% CI]:\n");
         let _ = writeln!(out, "| | R30 | R90 | R180 |");
         let _ = writeln!(out, "|---|--:|--:|--:|");
@@ -2039,6 +2051,117 @@ pub fn extended_report(cells: &[Cell], spec: Spec) -> String {
                 ci(&l(1)),
             );
         }
+    }
+    out
+}
+
+/// C4 diagnostic: Brier of the core and of the naive predictor on S4
+/// answers, by how many answers the learner had on the KC before and by the
+/// days since the last one, plus calibration of the core by predicted p.
+fn c4_breakdown(s4: &Cell) -> String {
+    let mut out = String::new();
+    let rows: Vec<((f64, f64, bool), (u32, f64))> = s4
+        .runs
+        .iter()
+        .flat_map(|r| {
+            r.predictions
+                .iter()
+                .copied()
+                .zip(r.prediction_context.iter().copied())
+        })
+        .collect();
+    let brier_of = |v: &[&((f64, f64, bool), (u32, f64))], core: bool| {
+        v.iter()
+            .map(|((c, n, y), _)| {
+                let p = if core { *c } else { *n };
+                let y = f64::from(u8::from(*y));
+                (p - y) * (p - y)
+            })
+            .sum::<f64>()
+            / v.len().max(1) as f64
+    };
+    let _ = writeln!(
+        out,
+        "\nC4 by earlier answers on the KC: | earlier | answers | Brier core | Brier naive | mean p core | correct |"
+    );
+    for (label, lo, hi) in [
+        ("0", 0, 0),
+        ("1-2", 1, 2),
+        ("3-5", 3, 5),
+        ("6-10", 6, 10),
+        ("11-30", 11, 30),
+        ("31+", 31, u32::MAX),
+    ] {
+        let v: Vec<_> = rows
+            .iter()
+            .filter(|(_, (n, _))| *n >= lo && *n <= hi)
+            .collect();
+        if v.is_empty() {
+            continue;
+        }
+        let mp = v.iter().map(|((c, _, _), _)| c).sum::<f64>() / v.len() as f64;
+        let acc = v.iter().filter(|((_, _, y), _)| *y).count() as f64 / v.len() as f64;
+        let _ = writeln!(
+            out,
+            "| {label} | {} | {:.4} | {:.4} | {:.3} | {:.3} |",
+            v.len(),
+            brier_of(&v, true),
+            brier_of(&v, false),
+            mp,
+            acc
+        );
+    }
+    let _ = writeln!(
+        out,
+        "\nC4 by days since the last answer on the KC: | gap | answers | Brier core | Brier naive | mean p core | correct |"
+    );
+    for (label, lo, hi) in [
+        ("same session (<0.1 d)", 0.0, 0.1),
+        ("0.1-1 d", 0.1, 1.0),
+        ("1-3 d", 1.0, 3.0),
+        ("3-10 d", 3.0, 10.0),
+        ("10+ d", 10.0, f64::MAX),
+    ] {
+        let v: Vec<_> = rows
+            .iter()
+            .filter(|(_, (_, g))| *g >= lo && *g < hi)
+            .collect();
+        if v.is_empty() {
+            continue;
+        }
+        let mp = v.iter().map(|((c, _, _), _)| c).sum::<f64>() / v.len() as f64;
+        let acc = v.iter().filter(|((_, _, y), _)| *y).count() as f64 / v.len() as f64;
+        let _ = writeln!(
+            out,
+            "| {label} | {} | {:.4} | {:.4} | {:.3} | {:.3} |",
+            v.len(),
+            brier_of(&v, true),
+            brier_of(&v, false),
+            mp,
+            acc
+        );
+    }
+    let _ = writeln!(
+        out,
+        "\nCore calibration: | predicted p | answers | mean p | correct |"
+    );
+    for b in 0..10 {
+        let lo = f64::from(b) / 10.0;
+        let hi = lo + 0.1;
+        let v: Vec<_> = rows
+            .iter()
+            .filter(|((c, _, _), _)| *c >= lo && (*c < hi || (b == 9 && *c <= 1.0)))
+            .collect();
+        if v.is_empty() {
+            continue;
+        }
+        let mp = v.iter().map(|((c, _, _), _)| c).sum::<f64>() / v.len() as f64;
+        let acc = v.iter().filter(|((_, _, y), _)| *y).count() as f64 / v.len() as f64;
+        let _ = writeln!(
+            out,
+            "| {lo:.1}-{hi:.1} | {} | {mp:.3} | {acc:.3} |",
+            v.len()
+        );
     }
     out
 }
