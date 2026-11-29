@@ -3,6 +3,9 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # nixos-unstable 26.11 removed the MinIO package and its NixOS module.
+    # The S3 backup test pins this older stable only for the minio/mc binaries.
+    nixpkgs-minio.url = "github:NixOS/nixpkgs/nixos-26.05";
     fenix = {
       url = "github:nix-community/fenix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -14,6 +17,7 @@
     {
       self,
       nixpkgs,
+      nixpkgs-minio,
       fenix,
       crane,
     }:
@@ -23,6 +27,16 @@
         "aarch64-linux"
       ];
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f system nixpkgs.legacyPackages.${system});
+
+      # The MinIO package in nixos-26.05 is marked insecure because upstream
+      # stopped maintaining it. Only the S3 backup test uses it; permit it in
+      # that package set alone.
+      minioPackages =
+        system:
+        import nixpkgs-minio.outPath {
+          inherit system;
+          config.permittedInsecurePackages = [ "minio-2025-10-15T17-29-55Z" ];
+        };
 
       # Rust version, components and targets come from rust-toolchain.toml.
       # sha256 pins the toolchain manifest; update it together with the channel.
@@ -358,6 +372,11 @@
           };
           nixos-refl-mail = import ./nix/tests/mail.nix {
             inherit pkgs self;
+            content = artifacts.content;
+          };
+          nixos-refl-s3 = import ./nix/tests/s3.nix {
+            inherit pkgs self;
+            minioPkgs = minioPackages system;
             content = artifacts.content;
           };
         }
