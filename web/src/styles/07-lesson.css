@@ -360,3 +360,32 @@
   gap: 8px;
 }
 
+
+/* Explanation markup (components/RichText): English fragments, the key part
+   of a form, and the wrong form of a contrast. */
+.rt-en {
+  color: var(--blue-deep);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.rt-key {
+  background: var(--warning-surface);
+  color: inherit;
+  border-radius: 4px;
+  padding: 0 2px;
+}
+
+.rt-wrong {
+  color: var(--text-muted);
+  font-weight: 500;
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--coral-deep);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.rt-wrong .rt-key {
+  background: var(--danger-surface);
+}
