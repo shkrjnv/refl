@@ -8,6 +8,20 @@ trap 'stty sane 2>/dev/null || true' EXIT
 
 by="${1:-Hara}"
 out=target/review
+remote=$(git remote -v | awk '/github\.com[:\/]shkrjnv\/refl/ {print $1; exit}')
+branch=$(git branch --show-current)
+
+# Fetch first, so the topics are the current ones and the push at the end
+# doesn't collide with changes merged in the meantime.
+sync() {
+    [ -n "$remote" ] && [ -n "$branch" ] || return 0
+    if ! git pull -q --rebase --autostash "$remote" "$branch"; then
+        git rebase --abort 2>/dev/null || true
+        echo "Не удалось подтянуть $remote/$branch (конфликт?). Пришли вывод git status." >&2
+        return 1
+    fi
+}
+sync || exit 1
 build=(cargo run --locked --quiet -p content-build --)
 
 "${build[@]}" report --review --out "$out" content >/dev/null
@@ -82,9 +96,8 @@ done
 if [ "${#done_list[@]}" -gt 0 ] && ! git diff --quiet -- content/reviews.lock; then
     git add content/reviews.lock
     git commit -q -m "review: ${done_list[*]}"
-    remote=$(git remote -v | awk '/github\.com[:\/]shkrjnv\/refl/ {print $1; exit}')
-    branch=$(git branch --show-current)
     if [ -n "$remote" ] && [ -n "$branch" ]; then
+        sync || { echo "Отметки закоммичены локально; отправь позже: git pull --rebase && git push" >&2; exit 1; }
         git push -q "$remote" "$branch"
         echo "Отмечено и отправлено: ${#done_list[@]} тем(ы)."
     else
