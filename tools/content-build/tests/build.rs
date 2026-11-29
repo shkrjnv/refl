@@ -579,10 +579,15 @@ fn a1_core_graph_is_compiled() {
         "en.gram.preposition.time",
         "en.gram.quantifier.some-any",
         "en.gram.quantifier.much-many",
+        "en.gram.have.possession",
+        "en.gram.question.short-answers",
+        "en.gram.imperative.lets",
+        "en.gram.verb.preposition",
+        "en.gram.question.whose",
     ] {
         assert!(ids.contains(kc), "{kc}");
     }
-    assert_eq!(ids.len(), 33, "32 learning KCs plus the spelling KC");
+    assert_eq!(ids.len(), 38, "37 learning KCs plus the spelling KC");
 
     let misconceptions: BTreeSet<&str> = bundle
         .content
