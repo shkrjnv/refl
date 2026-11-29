@@ -96,3 +96,63 @@ parameter ranges are our choice and nothing is fitted to real learners.
 Passing means "no model-specific artefact found", not "proven on people".
 The pilot (within-learner topic split, delayed checks on days 7/30/90)
 remains the test that counts.
+
+---
+
+## Results, seed 1 (`report-seed1.txt`)
+
+Reproduce: `cargo run --release -p refl-sim --bin validate -- run content/bench/v3/bundle.json 500 400 1`.
+
+| true learner | S4 − S1, R30 [95% CI] | S4 − S0, R30 [95% CI] | C1 | C2 | C3 | C4 |
+|---|--:|--:|:-:|:-:|:-:|:-:|
+| hetero | +0.066 [+0.035, +0.097] | +0.041 [+0.010, +0.071] | pass | pass | pass | FAIL |
+| bkt | −0.012 [−0.017, −0.006] | −0.007 [−0.013, −0.001] | pass | FAIL | FAIL | pass |
+| actr | −0.056 [−0.060, −0.052] | −0.131 [−0.136, −0.127] | **FAIL** | FAIL | FAIL | FAIL |
+| wrong-graph | −0.008 [−0.021, +0.004] | −0.041 [−0.053, −0.029] | pass | FAIL | FAIL | pass |
+
+**Verdict: C1 FAIL (3/4), C2 FAIL (1/4), C3 FAIL (1/4), C4 FAIL (2/4).**
+
+What this means:
+
+- refl's planner beats both baselines only against `hetero`, the learner
+  written together with refl's model. Against the three independent forms it
+  is at best level with Leitner, never better, and it loses clearly against
+  the ACT-R learner (−0.056 at 30 days) and to the textbook course everywhere
+  except `hetero`.
+- The core model predicts BKT-like and wrong-graph learners better than the
+  naive running share (Brier and AUC), but not the ACT-R learner (AUC 0.60 vs
+  0.61); against `hetero` its AUC is higher but its Brier is not lower.
+- So the earlier v2 lead was, at least partly, the shared-assumptions
+  artefact this bench was built to catch.
+
+## Exploratory, after the run (not criteria)
+
+`explore-seed1.txt` (`validate explore …`) shows where each strategy spends
+its answers. Two patterns explain most of the gap:
+
+1. **`a-an-sound` is starved.** S4 gives it 14–47 answers on 2–7 days.
+   S1 gives it ~113 answers and S0 ~80. The KC waits behind `first-mention`
+   (the `requires` edge plus the unlock rule), and once open, the planner
+   rarely returns to it.
+2. **Mastered KCs drop out of review too early.** `countability` is last
+   practised on day ~12–13 of 20 under the independent learners: refl's
+   model believes the memory holds much longer than these learners keep it.
+   Against `hetero` the opposite happens (274 answers on countability): the
+   planner over-drills the start of the graph.
+3. S4 also stops for the day when nothing is due (367–390 of 400 answers).
+   That saves the learner's time, but this protocol counts only retention
+   for a fixed calendar, not time saved.
+
+A sweep of `target_recall` (0.9, 0.95) and `ready_min` (0.5, 0.2) on a
+different seed (11, 150 learners) moves the numbers by about 0.01–0.02 and
+fixes neither the ACT-R failure nor C3. The causes are structural (what the
+planner chooses and how the model extrapolates forgetting), not one
+threshold.
+
+Limits that matter here: the live bundle has only 5 target KCs over 400
+answers, so the comparison is mostly about review timing on a small,
+heavily practised set. It can't show the planner's intended strength,
+choosing among many topics. A fair next protocol (`validation-v2`) needs the
+larger graph once its KCs are live, and a time-to-retention measure next to
+the fixed-calendar one. It gets new seeds and criteria fixed in advance,
+like this one.

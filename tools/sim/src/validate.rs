@@ -8,6 +8,7 @@
 
 #![allow(
     clippy::cast_possible_truncation,
+    clippy::cast_possible_wrap,
     clippy::cast_precision_loss,
     clippy::cast_sign_loss,
     clippy::too_many_lines
@@ -133,7 +134,11 @@ fn graph_prereqs(bundle: &Bundle) -> BTreeMap<KcId, Vec<KcId>> {
 /// Every edge of the graph re-pointed at a random other KC: the same number
 /// of prerequisites per KC, none of them the one the content claims (when
 /// another choice exists).
-fn wrong_prereqs(kcs: &[KcId], graph: &BTreeMap<KcId, Vec<KcId>>, rng: &mut SplitMix64) -> BTreeMap<KcId, Vec<KcId>> {
+fn wrong_prereqs(
+    kcs: &[KcId],
+    graph: &BTreeMap<KcId, Vec<KcId>>,
+    rng: &mut SplitMix64,
+) -> BTreeMap<KcId, Vec<KcId>> {
     let mut out = BTreeMap::new();
     for kc in kcs {
         let claimed = graph.get(kc).cloned().unwrap_or_default();
@@ -158,7 +163,10 @@ impl Synthetic {
         let mut rng = SplitMix64::new(
             seed ^ 0x5EED_0000_0000_0000 ^ (index as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15),
         );
-        let kcs: Vec<KcId> = learning_kcs(bundle).iter().map(|e| e.kc.id.clone()).collect();
+        let kcs: Vec<KcId> = learning_kcs(bundle)
+            .iter()
+            .map(|e| e.kc.id.clone())
+            .collect();
         let graph = graph_prereqs(bundle);
         let prereqs = if kind == Truth::WrongGraph {
             wrong_prereqs(&kcs, &graph, &mut rng)
@@ -323,7 +331,10 @@ impl Synthetic {
         let decay = self
             .activation(kc, at)
             .map_or(self.alpha, |m| self.c * libm::exp(m) + self.alpha);
-        self.traces.entry(kc.clone()).or_default().push(Trace { at, decay, weight });
+        self.traces
+            .entry(kc.clone())
+            .or_default()
+            .push(Trace { at, decay, weight });
     }
 }
 
@@ -370,7 +381,11 @@ fn answer_event(spec: &SlotSpec, correct: bool, rng: &mut SplitMix64) -> AnswerE
         misconception,
         latency_ms: latency,
         first_input_ms: Some(latency),
-        typing_ms: Some(if spec.typed { latency.saturating_sub(400) } else { 0 }),
+        typing_ms: Some(if spec.typed {
+            latency.saturating_sub(400)
+        } else {
+            0
+        }),
         chars_typed: Some(if spec.typed {
             u32::try_from(spec.answer.chars().count()).unwrap_or(0)
         } else {
@@ -560,7 +575,8 @@ impl Leitner {
         let current = self.cards.get(&index).map_or(0, |c| c.0);
         let next = if correct { (current + 1).min(5) } else { 1 };
         let days = [0i64, 1, 2, 4, 8, 16][usize::from(next)];
-        self.cards.insert(index, (next, Timestamp(now.0 + days * DAY_MS)));
+        self.cards
+            .insert(index, (next, Timestamp(now.0 + days * DAY_MS)));
     }
 }
 
@@ -584,6 +600,11 @@ pub struct LearnerRun {
     pub retention: [f64; 3],
     /// `(core predicted p, naive p, correct)` per genuine answer.
     pub predictions: Vec<(f64, f64, bool)>,
+    /// Answers per study day (diagnostic, not a criterion).
+    pub per_day: Vec<u32>,
+    /// Answers on a slot whose first primary KC is a target, by KC, per
+    /// study day (diagnostic).
+    pub kc_days: BTreeMap<KcId, Vec<u32>>,
 }
 
 #[derive(Debug, Clone)]
@@ -619,7 +640,20 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
     let model = KnowledgeModel::default();
     let families = Families::of(bundle);
     let ctx = FoldCtx::new(bundle, &families);
-    let params = Params::default();
+    // Exploratory overrides only; the pre-registered run uses the defaults.
+    let mut params = Params::default();
+    if let Some(v) = std::env::var("REFL_VALIDATE_TARGET_RECALL")
+        .ok()
+        .and_then(|v| v.parse().ok())
+    {
+        params.target_recall = v;
+    }
+    if let Some(v) = std::env::var("REFL_VALIDATE_READY_MIN")
+        .ok()
+        .and_then(|v| v.parse().ok())
+    {
+        params.ready_min = v;
+    }
     let reading_speed = ReadingSpeed::default();
     // Study ends at a fixed calendar time for every strategy, whether or not
     // it used every slot.
@@ -646,11 +680,14 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                         spec.seed ^ (index as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15),
                     )
                 });
-                let mut time_rng = SplitMix64::new(spec.seed ^ 0x71E5_0000_0000_0002 ^ index as u64);
+                let mut time_rng =
+                    SplitMix64::new(spec.seed ^ 0x71E5_0000_0000_0002 ^ index as u64);
                 let mut clock = T0.0;
                 let mut naive: BTreeMap<KcId, (f64, f64)> = BTreeMap::new();
                 let mut predictions = Vec::new();
                 let mut answered = 0;
+                let mut per_day = vec![0u32; study_days as usize];
+                let mut kc_days: BTreeMap<KcId, Vec<u32>> = BTreeMap::new();
                 for step in 0..spec.steps {
                     let at = schedule(&mut time_rng, &mut clock, step);
                     if at.0 >= end.0 {
@@ -659,9 +696,9 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                     let chosen = match strategy {
                         Strategy::Textbook => textbook.choose(),
                         Strategy::Leitner => leitner.choose(at),
-                        Strategy::Product => product
-                            .as_mut()
-                            .and_then(|p| p.choose(bundle, &mut state, &model, &ctx, &slot_index, at)),
+                        Strategy::Product => product.as_mut().and_then(|p| {
+                            p.choose(bundle, &mut state, &model, &ctx, &slot_index, at)
+                        }),
                     };
                     // Nothing to do now: the time passes unused.
                     let Some(i) = chosen else {
@@ -680,16 +717,36 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                         .apply(&mut state, &event, &ctx)
                         .expect("events are folded in order");
                     answered += 1;
+                    let day = ((at.0 - T0.0) / DAY_MS).clamp(0, study_days - 1) as usize;
+                    per_day[day] += 1;
+                    if let Some(kc) = slot.primary.first() {
+                        kc_days
+                            .entry(kc.clone())
+                            .or_insert_with(|| vec![0; study_days as usize])[day] += 1;
+                    }
                     if let Applied::Answer(outcome) = &applied {
                         if !outcome.rapid
                             && let Some(kc) = slot.primary.first()
                         {
                             let (right, seen) = naive.get(kc).copied().unwrap_or((0.0, 0.0));
-                            predictions.push((outcome.predicted, (right + 0.5) / (seen + 1.0), correct));
-                            naive.insert(kc.clone(), (right + f64::from(u8::from(correct)), seen + 1.0));
+                            predictions.push((
+                                outcome.predicted,
+                                (right + 0.5) / (seen + 1.0),
+                                correct,
+                            ));
+                            naive.insert(
+                                kc.clone(),
+                                (right + f64::from(u8::from(correct)), seen + 1.0),
+                            );
                         }
                         if let Some(p) = product.as_mut() {
-                            p.answered(bundle, &state, &event, &Answered::new(&answer_copy, outcome), at);
+                            p.answered(
+                                bundle,
+                                &state,
+                                &event,
+                                &Answered::new(&answer_copy, outcome),
+                                at,
+                            );
                         }
                     }
                     match strategy {
@@ -714,6 +771,8 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                     answered,
                     retention,
                     predictions,
+                    per_day,
+                    kc_days,
                 });
             }
             cells.push(Cell {
@@ -734,7 +793,10 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
 fn brier(predictions: &[(f64, bool)]) -> f64 {
     predictions
         .iter()
-        .map(|(p, y)| (p - f64::from(u8::from(*y))).powi(2))
+        .map(|(p, y)| {
+            let e = p - f64::from(u8::from(*y));
+            e * e
+        })
         .sum::<f64>()
         / predictions.len().max(1) as f64
 }
@@ -752,7 +814,7 @@ fn auc(predictions: &[(f64, bool)]) -> f64 {
     let mut i = 0;
     while i < sorted.len() {
         let mut j = i;
-        while j < sorted.len() && sorted[j].0 == sorted[i].0 {
+        while j < sorted.len() && sorted[j].0.total_cmp(&sorted[i].0).is_eq() {
             j += 1;
         }
         let average_rank = (i + 1 + j) as f64 / 2.0;
@@ -781,7 +843,12 @@ fn paired(a: &Cell, b: &Cell, k: usize) -> Vec<f64> {
 }
 
 fn mean_of(cell: &Cell, k: usize) -> f64 {
-    let v: Vec<f64> = cell.runs.iter().filter(|r| r.targets > 0).map(|r| r.retention[k]).collect();
+    let v: Vec<f64> = cell
+        .runs
+        .iter()
+        .filter(|r| r.targets > 0)
+        .map(|r| r.retention[k])
+        .collect();
     v.iter().sum::<f64>() / v.len().max(1) as f64
 }
 
@@ -814,8 +881,8 @@ pub fn report(cells: &[Cell], spec: Spec) -> String {
         let _ = writeln!(out, "|---|--:|--:|--:|--:|");
         for strategy in Strategy::ALL {
             let c = cell(cells, truth, strategy);
-            let answered =
-                c.runs.iter().map(|r| r.answered).sum::<usize>() as f64 / c.runs.len().max(1) as f64;
+            let answered = c.runs.iter().map(|r| r.answered).sum::<usize>() as f64
+                / c.runs.len().max(1) as f64;
             let _ = writeln!(
                 out,
                 "| {} | {:.0} | {:.3} | {:.3} | {:.3} |",
@@ -849,7 +916,11 @@ pub fn report(cells: &[Cell], spec: Spec) -> String {
             }
             let _ = writeln!(out, "{row}");
         }
-        let low = |b: &Option<BootstrapMean>| b.as_ref().and_then(|b| b.low95).unwrap_or(f64::NEG_INFINITY);
+        let low = |b: &Option<BootstrapMean>| {
+            b.as_ref()
+                .and_then(|b| b.low95)
+                .unwrap_or(f64::NEG_INFINITY)
+        };
         let pass1 = low(&vs_leitner_30) > -0.03;
         let pass2 = low(&vs_textbook_30) > 0.0;
         let pass3 = low(&vs_leitner_30) > 0.0;
@@ -863,7 +934,8 @@ pub fn report(cells: &[Cell], spec: Spec) -> String {
             .iter()
             .flat_map(|r| r.predictions.iter().map(|(_, p, y)| (*p, *y)))
             .collect();
-        let (b_core, b_naive, a_core, a_naive) = (brier(&core), brier(&naive), auc(&core), auc(&naive));
+        let (b_core, b_naive, a_core, a_naive) =
+            (brier(&core), brier(&naive), auc(&core), auc(&naive));
         let pass4 = b_core < b_naive && a_core > a_naive;
         let _ = writeln!(
             out,
@@ -890,10 +962,26 @@ pub fn report(cells: &[Cell], spec: Spec) -> String {
     }
     let n = Truth::ALL.len();
     let _ = writeln!(out, "## Verdict (criteria in README)\n");
-    let _ = writeln!(out, "- C1 non-inferiority to Leitner, all {n} required: {c1}/{n} → {}", if c1 == n { "PASS" } else { "FAIL" });
-    let _ = writeln!(out, "- C2 better than textbook, ≥3 of {n}: {c2}/{n} → {}", if c2 >= 3 { "PASS" } else { "FAIL" });
-    let _ = writeln!(out, "- C3 better than Leitner, ≥3 of {n}: {c3}/{n} → {}", if c3 >= 3 { "PASS" } else { "FAIL" });
-    let _ = writeln!(out, "- C4 model informative, ≥3 of {n}: {c4}/{n} → {}", if c4 >= 3 { "PASS" } else { "FAIL" });
+    let _ = writeln!(
+        out,
+        "- C1 non-inferiority to Leitner, all {n} required: {c1}/{n} → {}",
+        if c1 == n { "PASS" } else { "FAIL" }
+    );
+    let _ = writeln!(
+        out,
+        "- C2 better than textbook, ≥3 of {n}: {c2}/{n} → {}",
+        if c2 >= 3 { "PASS" } else { "FAIL" }
+    );
+    let _ = writeln!(
+        out,
+        "- C3 better than Leitner, ≥3 of {n}: {c3}/{n} → {}",
+        if c3 >= 3 { "PASS" } else { "FAIL" }
+    );
+    let _ = writeln!(
+        out,
+        "- C4 model informative, ≥3 of {n}: {c4}/{n} → {}",
+        if c4 >= 3 { "PASS" } else { "FAIL" }
+    );
     out
 }
 
@@ -902,7 +990,10 @@ pub fn report(cells: &[Cell], spec: Spec) -> String {
 /// a learner kind is neither saturated nor hopeless before the run.
 pub fn sanity(bundle: &Bundle, learners: usize, steps: usize, seed: u64) -> String {
     let specs = slots(bundle);
-    let kcs: Vec<KcId> = learning_kcs(bundle).iter().map(|e| e.kc.id.clone()).collect();
+    let kcs: Vec<KcId> = learning_kcs(bundle)
+        .iter()
+        .map(|e| e.kc.id.clone())
+        .collect();
     let study_days = steps.div_ceil(PER_DAY) as i64;
     let end = Timestamp(T0.0 + study_days * DAY_MS);
     let mut out = String::new();
@@ -912,7 +1003,11 @@ pub fn sanity(bundle: &Bundle, learners: usize, steps: usize, seed: u64) -> Stri
         let mut total = 0usize;
         for index in 0..learners {
             let mut learner = Learner::new(truth, bundle, &specs, index, seed);
-            sums[0] += kcs.iter().map(|kc| learner.recall(bundle, &specs, kc, T0)).sum::<f64>() / kcs.len() as f64;
+            sums[0] += kcs
+                .iter()
+                .map(|kc| learner.recall(bundle, &specs, kc, T0))
+                .sum::<f64>()
+                / kcs.len() as f64;
             let mut rng = SplitMix64::new(seed ^ index as u64);
             let mut clock = T0.0;
             for step in 0..steps {
@@ -923,7 +1018,11 @@ pub fn sanity(bundle: &Bundle, learners: usize, steps: usize, seed: u64) -> Stri
             }
             for (k, days) in [0i64, 7, 30].into_iter().enumerate() {
                 let at = Timestamp(end.0 + days * DAY_MS);
-                sums[k + 1] += kcs.iter().map(|kc| learner.recall(bundle, &specs, kc, at)).sum::<f64>() / kcs.len() as f64;
+                sums[k + 1] += kcs
+                    .iter()
+                    .map(|kc| learner.recall(bundle, &specs, kc, at))
+                    .sum::<f64>()
+                    / kcs.len() as f64;
             }
         }
         let n = learners as f64;
@@ -937,6 +1036,54 @@ pub fn sanity(bundle: &Bundle, learners: usize, steps: usize, seed: u64) -> Stri
             sums[3] / n,
             correct as f64 / total as f64
         );
+    }
+    out
+}
+
+/// Exploratory, not part of the pre-registered criteria: where each
+/// strategy spends its answers over the study days, and on which KCs.
+pub fn explore(cells: &[Cell]) -> String {
+    let mut out = String::new();
+    for c in cells {
+        let n = c.runs.len().max(1) as f64;
+        let days = c.runs.first().map_or(0, |r| r.per_day.len());
+        let mut per_day = vec![0.0; days];
+        let mut kc_total: BTreeMap<&KcId, f64> = BTreeMap::new();
+        let mut kc_active_days: BTreeMap<&KcId, f64> = BTreeMap::new();
+        let mut kc_last_day: BTreeMap<&KcId, f64> = BTreeMap::new();
+        for r in &c.runs {
+            for (d, v) in r.per_day.iter().enumerate() {
+                per_day[d] += f64::from(*v) / n;
+            }
+            for (kc, v) in &r.kc_days {
+                *kc_total.entry(kc).or_default() += f64::from(v.iter().sum::<u32>()) / n;
+                *kc_active_days.entry(kc).or_default() +=
+                    v.iter().filter(|x| **x > 0).count() as f64 / n;
+                let last = v
+                    .iter()
+                    .rposition(|x| *x > 0)
+                    .map_or(0.0, |d| d as f64 + 1.0);
+                *kc_last_day.entry(kc).or_default() += last / n;
+            }
+        }
+        let _ = writeln!(out, "{} / {}", c.truth.name(), c.strategy.name());
+        let _ = writeln!(
+            out,
+            "  answers per day: {}",
+            per_day
+                .iter()
+                .map(|v| format!("{v:.0}"))
+                .collect::<Vec<_>>()
+                .join(" ")
+        );
+        for (kc, total) in &kc_total {
+            let short = kc.as_str().rsplit('.').next().unwrap_or("");
+            let _ = writeln!(
+                out,
+                "  {short:16} answers {total:6.1}  days practised {:4.1}  last day {:4.1}",
+                kc_active_days[kc], kc_last_day[kc]
+            );
+        }
     }
     out
 }

@@ -7,7 +7,7 @@
 use std::process::ExitCode;
 
 use refl_core::bundle::Bundle;
-use refl_sim::validate::{Spec, report, run, sanity};
+use refl_sim::validate::{Spec, explore, report, run, sanity};
 
 fn arg<T: std::str::FromStr>(index: usize, default: T) -> T {
     std::env::args()
@@ -37,6 +37,7 @@ fn main() -> ExitCode {
     match mode.as_str() {
         "sanity" => print!("{}", sanity(&bundle, spec.learners, spec.steps, spec.seed)),
         "run" => print!("{}", report(&run(&bundle, spec), spec)),
+        "explore" => print!("{}", explore(&run(&bundle, spec))),
         other => {
             eprintln!("unknown mode `{other}`: run | sanity");
             return ExitCode::FAILURE;
