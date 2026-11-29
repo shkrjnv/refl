@@ -66,5 +66,11 @@ pkgs.testers.nixosTest {
     machine.succeed(
         "curl -fsS http://127.0.0.1:9464/metrics | grep -q 'route=\"/health\"'"
     )
+    # The periodic activity task runs once at startup and sets its gauges even
+    # on an empty database, so the pilot dashboard has data from day one.
+    machine.wait_until_succeeds(
+        "curl -fsS http://127.0.0.1:9464/metrics | grep -q 'refl_learners_regular'",
+        timeout=60,
+    )
   '';
 }
