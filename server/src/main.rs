@@ -11,6 +11,7 @@ use refl_server::access::{
     HttpTelegramGateway, NoopTelegramGateway, RegistrationMode, TelegramGateway,
 };
 use refl_server::content;
+use refl_server::observability;
 use refl_server::routes::{AppState, Config, DEFAULT_MIN_CORE_VERSION, router};
 use refl_server::telegram_bot;
 use sqlx::postgres::PgPoolOptions;
@@ -18,6 +19,8 @@ use tokio::net::TcpListener;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn Error>> {
+    let json_logs = env::var("LOG_FORMAT").is_ok_and(|value| value.eq_ignore_ascii_case("json"));
+    observability::init_logging(json_logs);
     let args: Vec<String> = env::args().skip(1).collect();
     match args.as_slice() {
         [] => serve().await,
@@ -41,6 +44,12 @@ async fn serve() -> Result<(), Box<dyn Error>> {
         Err(_) => "127.0.0.1:3000".into(),
     }
     .parse()?;
+    let metrics_addr: SocketAddr = match env::var("METRICS_ADDR") {
+        Ok(value) => value,
+        Err(_) => "127.0.0.1:9464".into(),
+    }
+    .parse()?;
+    observability::install(metrics_addr).await?;
     let allow_header_learner_id = env::var("ALLOW_HEADER_LEARNER_ID")
         .is_ok_and(|value| value == "1" || value.eq_ignore_ascii_case("true"));
     let dev_auth =
@@ -85,17 +94,19 @@ async fn serve() -> Result<(), Box<dyn Error>> {
     match (&http_gateway, admin_telegram_chat_id) {
         (Some(gateway), Some(chat_id)) => {
             telegram_bot::spawn(pool.clone(), Arc::clone(gateway), chat_id);
-            eprintln!("refl: Telegram bot enabled; approval chat {chat_id}");
+            tracing::info!(chat_id, "Telegram bot enabled");
         }
-        (Some(_), None) => eprintln!(
-            "refl: TELEGRAM_BOT_TOKEN is set but ADMIN_TELEGRAM_CHAT_ID is missing; approval notifications are disabled"
+        (Some(_), None) => tracing::warn!(
+            "TELEGRAM_BOT_TOKEN is set but ADMIN_TELEGRAM_CHAT_ID is missing; approval notifications are disabled"
         ),
-        (None, Some(_)) => eprintln!(
-            "refl: ADMIN_TELEGRAM_CHAT_ID is set but TELEGRAM_BOT_TOKEN is missing; Telegram login and notifications are disabled"
+        (None, Some(_)) => tracing::warn!(
+            "ADMIN_TELEGRAM_CHAT_ID is set but TELEGRAM_BOT_TOKEN is missing; Telegram login and notifications are disabled"
         ),
-        (None, None) => eprintln!(
-            "refl: Telegram is disabled; set TELEGRAM_BOT_TOKEN and ADMIN_TELEGRAM_CHAT_ID"
-        ),
+        (None, None) => {
+            tracing::info!(
+                "Telegram is disabled; set TELEGRAM_BOT_TOKEN and ADMIN_TELEGRAM_CHAT_ID"
+            );
+        }
     }
     let app = router(AppState {
         pool,
@@ -112,6 +123,7 @@ async fn serve() -> Result<(), Box<dyn Error>> {
         telegram,
     });
     let listener = TcpListener::bind(bind_addr).await?;
+    tracing::info!(%bind_addr, "refl-server listening");
     axum::serve(listener, app).await?;
     Ok(())
 }

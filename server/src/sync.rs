@@ -209,6 +209,7 @@ pub async fn sync(
     auth: AuthenticatedLearner,
     Json(request): Json<SyncRequest>,
 ) -> Result<Response, AppError> {
+    metrics::counter!("refl_sync_requests_total").increment(1);
     if auth.erased {
         return Ok(erased_response());
     }
@@ -240,6 +241,15 @@ pub async fn sync(
     let mut tx = state.pool.begin().await?;
     let (accepted, rejected) =
         push_batch(&mut tx, incoming, request.learner_id, now, future_limit).await?;
+    metrics::counter!("refl_sync_events_accepted_total")
+        .increment(u64::try_from(accepted.len()).unwrap_or(u64::MAX));
+    for event in &rejected {
+        metrics::counter!(
+            "refl_sync_events_rejected_total",
+            "reason" => event.reason.clone()
+        )
+        .increment(1);
+    }
     if let Some(session_id) = auth.session_id {
         sqlx::query(
             "UPDATE auth_sessions SET refresh_expires_at = now() + interval '90 days', \

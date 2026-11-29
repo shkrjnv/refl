@@ -52,5 +52,19 @@ pkgs.testers.nixosTest {
     machine.succeed(
         "curl -fsS http://127.0.0.1/v1/content/active | grep -q '${bench.content_version}'"
     )
+
+    # The metrics listener is separate from nginx and uses route templates.
+    machine.succeed(
+        "curl -fsS http://127.0.0.1:9464/metrics | grep -q 'refl_http_requests_total'"
+    )
+    machine.succeed(
+        "curl -fsS http://127.0.0.1:9464/metrics | grep -q 'refl_http_request_duration_seconds'"
+    )
+    machine.succeed(
+        "curl -fsS http://127.0.0.1:9464/metrics | grep -q 'refl_build_info'"
+    )
+    machine.succeed(
+        "curl -fsS http://127.0.0.1:9464/metrics | grep -q 'route=\"/health\"'"
+    )
   '';
 }
