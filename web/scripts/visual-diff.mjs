@@ -366,7 +366,7 @@ async function main() {
   const browser = await chromium.launch({
     headless: !options.headed,
     executablePath: options.executable || undefined,
-    args: options.executable ? ["--js-flags=--wasm-compact-imports"] : [],
+    args: ["--js-flags=--wasm-compact-imports"],
   });
   const context = await browser.newContext({
     viewport: { width: 360, height: 800 },
