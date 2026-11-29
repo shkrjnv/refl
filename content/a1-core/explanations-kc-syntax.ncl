@@ -18,60 +18,60 @@ in
       "I am reading now. She is cooking dinner. Use am/is/are + verb-ing for an action happening now."
       "They are playing outside." "It is raining.",
     expl ids.kc.continuous_affirmative "continuous-affirmative" "ru"
-      "Я сейчас читаю. Она готовит ужин. Для действия, которое происходит сейчас, нужно am/is/are + глагол с -ing."
-      "Они играют на улице." "Идёт дождь.",
+      "*I am reading now. She is cooking dinner.* Для действия, которое происходит сейчас, нужно am/is/are + глагол с -ing."
+      "They are playing outside." "It is raining.",
     expl ids.kc.continuous_affirmative "continuous-affirmative" "uz"
-      "Men hozir oʻqiyapman. U kechki ovqat tayyorlayapti. Hozir boʻlayotgan ish-harakat uchun am/is/are + feʼlning -ing shakli ishlatiladi."
-      "Ular tashqarida oʻynashyapti." "Yomgʻir yogʻyapti.",
+      "*I am reading now. She is cooking dinner.* Hozir boʻlayotgan ish-harakat uchun am/is/are + feʼlning -ing shakli ishlatiladi."
+      "They are playing outside." "It is raining.",
 
     expl ids.kc.continuous_questions "continuous-questions" "en"
       "Are you listening? Is he working? Put am/is/are before the subject and keep the -ing form."
       "Is she sleeping?" "Are they coming?",
     expl ids.kc.continuous_questions "continuous-questions" "ru"
-      "Ты слушаешь? Он работает? am/is/are ставится перед подлежащим, форма с -ing сохраняется."
-      "Она спит?" "Они придут?",
+      "*Are you listening? Is he working?* am/is/are ставится перед подлежащим, форма с -ing сохраняется."
+      "Is she sleeping?" "Are they coming?",
     expl ids.kc.continuous_questions "continuous-questions" "uz"
-      "Tinglayapsizmi? U ishlayaptimi? am/is/are egadan oldin turadi, -ing shakli saqlanadi."
-      "U uxlayaptimi?" "Ular kelyaptimi?",
+      "*Are you listening? Is he working?* am/is/are egadan oldin turadi, -ing shakli saqlanadi."
+      "Is she sleeping?" "Are they coming?",
 
     expl ids.kc.can_ability "can-ability" "en"
       "I can swim. She can speak English. Use can + base verb for every subject; no -s and no do."
       "They can help you." "He can drive.",
     expl ids.kc.can_ability "can-ability" "ru"
-      "Я умею плавать. Она говорит по-английски. can + глагол в начальной форме для всех лиц; без -s и без do."
-      "Они могут помочь." "Он умеет водить.",
+      "*I can swim. She can speak English.* can + глагол в начальной форме для всех лиц; без -s и без do."
+      "They can help you." "He can drive.",
     expl ids.kc.can_ability "can-ability" "uz"
-      "Men suzishni bilaman. U ingliz tilida gapira oladi. Barcha shaxslar uchun can + feʼlning asosiy shakli; -s ham, do ham yoʻq."
-      "Ular yordam bera oladi." "U mashina boshqara oladi.",
+      "*I can swim. She can speak English.* Barcha shaxslar uchun can + feʼlning asosiy shakli; -s ham, do ham yoʻq."
+      "They can help you." "He can drive.",
 
     expl ids.kc.can_requests "can-requests" "en"
       "Can I open the window? Can you help me? Use Can I/you + base verb to ask for something or permission."
       "Can I have some water?" "Can you repeat that?",
     expl ids.kc.can_requests "can-requests" "ru"
-      "Можно открыть окно? Ты можешь мне помочь? Can I/you + глагол в начальной форме — просьба или разрешение."
-      "Можно воды?" "Повтори, пожалуйста.",
+      "*Can I open the window? Can you help me?* Can I/you + глагол в начальной форме — просьба или разрешение."
+      "Can I have some water?" "Can you repeat that?",
     expl ids.kc.can_requests "can-requests" "uz"
-      "Derazani ochsam maylimi? Menga yordam bera olasizmi? Can I/you + feʼlning asosiy shakli iltimos yoki ruxsat uchun ishlatiladi."
-      "Suv olsam maylimi?" "Buni qayta aytib bera olasizmi?",
+      "*Can I open the window? Can you help me?* Can I/you + feʼlning asosiy shakli iltimos yoki ruxsat uchun ishlatiladi."
+      "Can I have some water?" "Can you repeat that?",
 
     expl ids.kc.imperative "imperative" "en"
       "Open the door. Please sit down. Use the base verb without a subject; for a negative, say Don't + verb."
       "Turn left." "Don't touch the wall.",
     expl ids.kc.imperative "imperative" "ru"
-      "Открой дверь. Садитесь, пожалуйста. Глагол в начальной форме без подлежащего; отрицание — Don't + глагол."
-      "Поверни налево." "Не трогай стену.",
+      "*Open the door. Please sit down.* Глагол в начальной форме без подлежащего; отрицание — Don't + глагол."
+      "Turn left." "Don't touch the wall.",
     expl ids.kc.imperative "imperative" "uz"
-      "Eshikni oching. Iltimos, oʻtiring. Ega qoʻshilmaydi, feʼlning asosiy shakli ishlatiladi; inkor uchun Don't + feʼl."
-      "Chapga buriling." "Devorga tegmang.",
+      "*Open the door. Please sit down.* Ega qoʻshilmaydi, feʼlning asosiy shakli ishlatiladi; inkor uchun Don't + feʼl."
+      "Turn left." "Don't touch the wall.",
 
     expl ids.kc.question_words "question-words" "en"
       "Where do you live? What is your name? The question word comes first and asks for the information you need."
       "When does the lesson start?" "Who is your teacher?",
     expl ids.kc.question_words "question-words" "ru"
-      "Где ты живёшь? Как тебя зовут? Вопросительное слово стоит первым и показывает, какая информация нужна."
-      "Когда начинается урок?" "Кто твой учитель?",
+      "*Where do you live? What is your name?* Вопросительное слово стоит первым и показывает, какая информация нужна."
+      "When does the lesson start?" "Who is your teacher?",
     expl ids.kc.question_words "question-words" "uz"
-      "Qayerda yashaysiz? Ismingiz nima? Savol soʻzi birinchi turadi va qanday maʼlumot kerakligini koʻrsatadi."
-      "Dars qachon boshlanadi?" "Sizning oʻqituvchingiz kim?",
+      "*Where do you live? What is your name?* Savol soʻzi birinchi turadi va qanday maʼlumot kerakligini koʻrsatadi."
+      "When does the lesson start?" "Who is your teacher?",
   ],
 } | s.File
