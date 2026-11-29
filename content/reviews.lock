@@ -56,6 +56,8 @@
 {"record":"explanation:expl.a1.mis.continuous-ing-spelling.short.ru","lang":"ru","by":"Hara","hash":"662f9143da8a974b81049c7e773177ffb5b0eabc3ade3a54efafd67d714bf7fc"}
 {"record":"explanation:expl.a1.mis.continuous-missing-ing.short.en","lang":"en","by":"Hara","hash":"fe5b1b72f39286bfea1f1b79a70841155fc09d2c4171df1cb4029af5ae98fd71"}
 {"record":"explanation:expl.a1.mis.continuous-missing-ing.short.ru","lang":"ru","by":"Hara","hash":"a002eee2efab110e97cc8b39e0f5e42433778a957cb3bb4c1756a93a603e1178"}
+{"record":"explanation:expl.a1.mis.continuous-simple-for-now.short.en","lang":"en","by":"Hara","hash":"e8425fa6f6ac55d9b66d144594a7b9cb517a35c60cf3315eeca8161cac7af697"}
+{"record":"explanation:expl.a1.mis.continuous-simple-for-now.short.ru","lang":"ru","by":"Hara","hash":"59da5676f10db4149a72b5444562c94812bb257e46a93a7994412970d9c1a677"}
 {"record":"explanation:expl.a1.mis.demonstrative-distance-mismatch.short.en","lang":"en","by":"Hara","hash":"09e75538d578fe8889102c82436019842d8e0680dc7abfeebf8b188864b87af6"}
 {"record":"explanation:expl.a1.mis.demonstrative-distance-mismatch.short.ru","lang":"ru","by":"Hara","hash":"1e2fc1e0a20b02b2802f659edfc09ba60d003a79fbaa024011fd58ef232824f4"}
 {"record":"explanation:expl.a1.mis.demonstrative-number-mismatch.short.en","lang":"en","by":"Hara","hash":"93829b38dcb55220f844497d22050c18b217fe5113fd1c46edc51d5c8f9f89db"}
@@ -253,6 +255,8 @@
 {"record":"group:a1-can-ability","lang":"en","by":"Hara","hash":"53ab7b0ac9d4db2260dcd0bcb8ff87c20847f0ccc8f78e528dd22383b703aad6"}
 {"record":"group:a1-can-requests","lang":"ru","by":"Hara","hash":"46a62e8908e32a4714a56cd4ac3fc05e78dce036ba9a70c56bb4a3e2a5d3d008"}
 {"record":"group:a1-can-requests","lang":"en","by":"Hara","hash":"0303f27aabcdbe46b986b3abfc76f1b975588c0a34a4a0d61fa0658bd70d8d24"}
+{"record":"group:a1-continuous-affirmative","lang":"ru","by":"Hara","hash":"0deefd27730d6d7b342e9ce2692384334aee3f20f5b917f8496c134ea4ae5035"}
+{"record":"group:a1-continuous-affirmative","lang":"en","by":"Hara","hash":"428fcac1e4980052d87b9e5266472f927447569df51e40331edba73a942cfaa6"}
 {"record":"group:a1-continuous-questions","lang":"ru","by":"Hara","hash":"566f9b2f87cad8826bcfc70e2591bde1b72139a88cf0b6c05ba921c2ca34b637"}
 {"record":"group:a1-continuous-questions","lang":"en","by":"Hara","hash":"5002ab211e025833da3a933b9225032759326065e606954b59d90271945a999c"}
 {"record":"group:a1-demonstratives","lang":"ru","by":"Hara","hash":"b8297fa9e65d17c5888cc7038aa1cd2ea333444f8bdfbcafdc4261eb2c7c0453"}
@@ -442,6 +446,8 @@
 {"record":"misconception:en.mis.continuous.ing-spelling","lang":"en","by":"Hara","hash":"0d424b239bee9d2def36fc11e3ff091b1e8546ee97201ba68ee40989eeaf5e59"}
 {"record":"misconception:en.mis.continuous.missing-ing","lang":"ru","by":"Hara","hash":"69b71f4f0b5ab0ebd6e05002514e3ec211ee30a173c7bdbd89587c87fdc37db3"}
 {"record":"misconception:en.mis.continuous.missing-ing","lang":"en","by":"Hara","hash":"44d5dd86ad086c62bd178f3fb4f720dc14db2127332ea213fd8f880be8018a8d"}
+{"record":"misconception:en.mis.continuous.simple-for-now","lang":"ru","by":"Hara","hash":"81dea7d6ad1012351cf8fe6fe79e64849f1e02c4b1d7ee63d97b6ce0b5fad576"}
+{"record":"misconception:en.mis.continuous.simple-for-now","lang":"en","by":"Hara","hash":"8084703299a2d10ba570eddb55f6dbf841c0b1c0719b47f519939c0a852aeb48"}
 {"record":"misconception:en.mis.demonstrative.distance-mismatch","lang":"ru","by":"Hara","hash":"cdd59c6537558736c09cbf6ae97291c2c66f1d647adceaf8ad5f51d3f62a72cd"}
 {"record":"misconception:en.mis.demonstrative.distance-mismatch","lang":"en","by":"Hara","hash":"547cd3928fba19b1edfd992d58085a622623ec2d82d0e003afbf8bbd67197b6d"}
 {"record":"misconception:en.mis.demonstrative.number-mismatch","lang":"ru","by":"Hara","hash":"7473edeb2312e5ba0a7cf2f4531a7ec6319db1a7b9dbc54b5b1ce0355934623f"}
