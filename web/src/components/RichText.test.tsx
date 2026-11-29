@@ -28,9 +28,9 @@ describe("RichText", () => {
 
   it("shows the form after «а не», «not» or before «emas» as wrong", () => {
     const ru = html("***some** advice*, а не *an advice*.");
-    const [right, wrong] = ru.querySelectorAll(".rt-en");
-    expect(right.classList.contains("rt-wrong")).toBe(false);
-    expect(wrong.classList.contains("rt-wrong")).toBe(true);
+    const [right, wrong] = Array.from(ru.querySelectorAll(".rt-en"));
+    expect(right!.classList.contains("rt-wrong")).toBe(false);
+    expect(wrong!.classList.contains("rt-wrong")).toBe(true);
     const en = html("*He goes*, not *He go*.");
     expect(en.querySelectorAll(".rt-wrong")).toHaveLength(1);
     expect(en.querySelector(".rt-wrong")!.textContent).toBe("He go");
