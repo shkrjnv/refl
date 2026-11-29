@@ -74,9 +74,9 @@
      "ru": 0.35
     },
     "micro": {
-     "en": "A verb ending in *-ing* cannot stand alone after a subject. For facts and habits, use the simple present form (*we live*, *he works*).",
-     "ru": "Глагол с окончанием *-ing* не может сам по себе быть сказуемым. Для фактов и привычек нужна форма Present Simple (*we live*, *he works*).",
-     "uz": "*-ing* bilan tugagan feʼl egadan keyin yolgʻiz oʻzi kesim boʻla olmaydi. Fakt va odatlar uchun Present Simple shakli (*we live*, *he works*) ishlatiladi."
+     "en": "A verb with -ing needs am, is or are before it: *Our teacher is speaking*, not *Our teacher speaking*. For a habit, use the simple form: *We live here*.",
+     "ru": "Глаголу с -ing нужен am, is или are: *Our teacher is speaking*, а не *Our teacher speaking*. Для привычки — простая форма: *We live here*.",
+     "uz": "-ing li feʼldan oldin am, is yoki are kerak: *Our teacher speaking* emas, *Our teacher is speaking*. Odatiy ish uchun oddiy shakl: *We live here*."
     }
    }
   ],
@@ -228,7 +228,7 @@
      }
     ],
     "hint": {
-     "en": "My parents is plural (they). Choose the verb form for they.",
+     "en": "The words *my parents* are plural (they). Choose the verb form for they.",
      "ru": "My parents — множественное число (they). Выберите форму глагола для they.",
      "uz": "*My parents* — koʻplikda (*they*). *they* uchun mos feʼl shaklini tanlang."
     },
@@ -412,7 +412,7 @@
      }
     ],
     "hint": {
-     "en": "The students is plural (they), and every evening marks a routine.",
+     "en": "The words *the students* are plural (they), and every evening marks a routine.",
      "ru": "The students — множественное число (they), а every evening указывает на регулярность.",
      "uz": "*The students* — koʻplikda (*they*), *every evening* esa doimiylikni bildiradi."
     },
@@ -1043,7 +1043,7 @@
     "why": {
      "en": "With He, use doesn't + base verb without -s: He doesn't work in a shop.",
      "ru": "С *He* ставится *doesn't*, а смысловой глагол стоит в начальной форме без *-s*: *He doesn't work in a shop.*",
-     "uz": "*He* bilan *doesn't* ishlatiladi va asosiy feʼl *-s* siz yoziladi: *He doesn't work in a shop.*"
+     "uz": "*He* bilan *doesn't* ishlatiladi va asosiy feʼl *-s*siz yoziladi: *He doesn't work in a shop.*"
     }
    },
    {
@@ -1160,7 +1160,7 @@
      }
     ],
     "hint": {
-     "en": "The red buses is plural (they). Choose the negative form for they.",
+     "en": "The words *the red buses* are plural (they). Choose the negative form for they.",
      "ru": "The red buses — множественное число (they). Выберите отрицательную форму для they.",
      "uz": "*The red buses* — koʻplikda (*they*). *they* uchun inkor shaklini tanlang."
     },
@@ -1191,9 +1191,9 @@
      }
     ],
     "hint": {
-     "en": "Which negative helper goes with They, and does the main verb keep -s after it?",
-     "ru": "Какой вспомогательный глагол нужен для отрицания с They и остаётся ли -s у основного глагола?",
-     "uz": "*They* bilan inkor uchun qaysi yordamchi feʼl kerak va asosiy feʼlda *-s* qoladimi?"
+     "en": "Which negative helper goes with They, and what form does the main verb take after it?",
+     "ru": "Какой вспомогательный глагол нужен для отрицания с They и в какой форме стоит смысловой глагол?",
+     "uz": "*They* bilan inkor uchun qaysi yordamchi feʼl kerak va asosiy feʼl qaysi shaklda keladi?"
     },
     "why": {
      "en": "With They, use don't + live: They don't live in Samarkand.",
@@ -1253,9 +1253,9 @@
      }
     ],
     "hint": {
-     "en": "Which negative helper goes with You, and does the main verb keep -s after it?",
-     "ru": "Какой вспомогательный глагол нужен для отрицания с You и остаётся ли -s у основного глагола?",
-     "uz": "*You* bilan inkor uchun qaysi yordamchi feʼl kerak va asosiy feʼlda *-s* qoladimi?"
+     "en": "Which negative helper goes with You, and what form does the main verb take after it?",
+     "ru": "Какой вспомогательный глагол нужен для отрицания с You и в какой форме стоит смысловой глагол?",
+     "uz": "*You* bilan inkor uchun qaysi yordamchi feʼl kerak va asosiy feʼl qaysi shaklda keladi?"
     },
     "why": {
      "en": "With You, use don't + need: You don't need an umbrella today.",
@@ -1346,7 +1346,7 @@
      }
     ],
     "hint": {
-     "en": "My parents is plural (they), and work is an action verb.",
+     "en": "The words *my parents* are plural (they), and work is an action verb.",
      "ru": "My parents — множественное число (they), а work — глагол действия.",
      "uz": "*My parents* — koʻplikda (*they*), *work* esa harakat feʼli."
     },

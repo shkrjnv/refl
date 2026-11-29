@@ -51,7 +51,7 @@ in
     micro "en.mis.pronoun.wrong-gender-number" "pronoun-wrong-gender-number" "uz" "Ingliz tilida erkaklar uchun *he*, ayollar uchun *she*, narsa va ob-havo uchun *it*, koʻplik uchun *they* ishlatiladi.",
     micro "en.mis.pronoun.possessive-as-subject" "pronoun-possessive-as-subject" "en" "Use a subject pronoun (*he*, *she*, *they*) alone before a verb, not a possessive word (*his*, *her*, *their*) without a noun.",
     micro "en.mis.pronoun.possessive-as-subject" "pronoun-possessive-as-subject" "ru" "Без существительного перед глаголом нужно личное местоимение (*he*, *she*, *they*), а не притяжательное (*his*, *her*, *their*).",
-    micro "en.mis.pronoun.possessive-as-subject" "pronoun-possessive-as-subject" "uz" "Otsiz yolgʻiz oʻzi kelganda harakat soʻzidan oldin kishilik olmoshi (*he*, *she*, *they*) ishlatiladi, egalik olmoshi (*his*, *her*, *their*) emas.",
+    micro "en.mis.pronoun.possessive-as-subject" "pronoun-possessive-as-subject" "uz" "Otsiz yolgʻiz oʻzi kelganda feʼldan oldin kishilik olmoshi (*he*, *she*, *they*) ishlatiladi, egalik olmoshi (*his*, *her*, *their*) emas.",
   ],
   items = [
     b.bank_task "choice" {
@@ -75,7 +75,7 @@ in
       stimulus = "My sister is a teacher, and ___ works at a school.",
       answer = "she",
       options = [{ text = "he", misconception = "en.mis.pronoun.wrong-gender-number" }, { text = "her", misconception = "en.mis.pronoun.object-as-subject" }, { text = "his", misconception = "en.mis.pronoun.possessive-as-subject" }],
-      hint = { en = "Who does the second part talk about, and which pronoun goes before a verb?", ru = "О ком говорится во второй части и какое местоимение ставится перед глаголом?", uz = "Ikkinchi qismda kim haqida gap ketmoqda va harakat soʻzidan oldin qaysi olmosh keladi?" },
+      hint = { en = "Who does the second part talk about, and which pronoun goes before a verb?", ru = "О ком говорится во второй части и какое местоимение ставится перед глаголом?", uz = "Ikkinchi qismda kim haqida gap ketmoqda va feʼldan oldin qaysi olmosh keladi?" },
       why = { en = "My sister is a woman, so use she: she works at a school. Place she before the verb works.", ru = "*My sister* — это женщина, поэтому нужно местоимение *she*: *she works at a school.* Перед глаголом ставится личное местоимение.", uz = "*My sister* — ayol kishi, shuning uchun *she* ishlatiladi: *she works at a school.* Harakat soʻzidan oldin kishilik olmoshi keladi." },
     },
     b.bank_task "choice" {
@@ -111,7 +111,7 @@ in
       stimulus = "___ am tired after a long day at work.",
       answer = "I",
       options = [{ text = "—", misconception = "en.mis.pronoun.drop-subject" }, { text = "Me", misconception = "en.mis.pronoun.object-as-subject" }, { text = "My", misconception = "en.mis.pronoun.possessive-as-subject" }],
-      hint = { en = "Which subject pronoun always goes with am?", ru = "Какое местоимение-подлежащее всегда используется с формой am?", uz = "*am* shakli bilan har doim qaysi ega olmoshi ishlatiladi?" },
+      hint = { en = "Am needs a subject before it. Which option can be a subject?", ru = "Перед am нужно подлежащее. Какой из вариантов может быть подлежащим?", uz = "*am* dan oldin ega kerak. Qaysi variant ega boʻla oladi?" },
       why = { en = "Use the subject pronoun I with am: I am tired after a long day at work. English requires a subject before am.", ru = "С формой *am* всегда ставится подлежащее *I*: *I am tired after a long day at work.* Опускать *I* в английском нельзя.", uz = "*am* bilan har doim *I* egasi keladi: *I am tired after a long day at work.* Ingliz tilida *I* ni tushirib qoldirib boʻlmaydi." },
     },
     b.bank_task "choice" {
@@ -189,7 +189,7 @@ in
       accepted = ["it"],
       expected_wrong = [{ pattern = "she", misconception = "en.mis.pronoun.wrong-gender-number" }, { pattern = "he", misconception = "en.mis.pronoun.wrong-gender-number" }],
       hint = { en = "In English, buildings and places take the pronoun for things, not people.", ru = "В английском здания и места заменяются местоимением для неодушевлённых предметов.", uz = "Ingliz tilida bino va joylar odamlar uchun emas, narsalar uchun ishlatiladigan olmosh bilan almashtiriladi." },
-      why = { en = "A school is a singular place, so replace it with it: it has a football field.", ru = "Школа — это неодушевлённый предмет в единственном числе, поэтому нужно *it*: *it has a football field.*", uz = "Maktab birlikdagi jonsiz narsa, shuning uchun *it* ishlatiladi: *it has a football field.*" },
+      why = { en = "A school is one place, a thing and not a person, so use it: Our school is big, and it has a football field.", ru = "Школа — это неодушевлённый предмет в единственном числе, поэтому нужно *it*: *it has a football field.*", uz = "Maktab birlikdagi jonsiz narsa, shuning uchun *it* ishlatiladi: *it has a football field.*" },
     },
     b.bank_task "gap_fill" {
       group = "pronoun-subject",
@@ -202,7 +202,7 @@ in
       accepted = ["they"],
       expected_wrong = [{ pattern = "them", misconception = "en.mis.pronoun.object-as-subject" }, { pattern = "their", misconception = "en.mis.pronoun.possessive-as-subject" }],
       hint = { en = "Choose the plural subject pronoun that stands before the verb work.", ru = "Выберите местоимение множественного числа в роли подлежащего перед глаголом work.", uz = "*work* soʻzidan oldin ega boʻlib keladigan koʻplikdagi kishilik olmoshini yozing." },
-      why = { en = "My parents is plural, so use the subject pronoun they before work: they work together.", ru = "*My parents* — множественное число, поэтому перед глаголом *work* нужно подлежащее *they*: *they work together.*", uz = "*My parents* — koʻplik, shuning uchun *work* dan oldin *they* egasi keladi: *they work together.*" },
+      why = { en = "The words *my parents* are plural, so use the subject pronoun they before work: they work together.", ru = "*My parents* — множественное число, поэтому перед глаголом *work* нужно подлежащее *they*: *they work together.*", uz = "*My parents* — koʻplik, shuning uchun *work* dan oldin *they* egasi keladi: *they work together.*" },
     },
   ],
 }

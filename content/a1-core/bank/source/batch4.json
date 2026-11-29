@@ -318,9 +318,9 @@
      }
     ],
     "hint": {
-     "en": "With he, use the third-person form of do at the start.",
-     "ru": "С местоимением he в начале вопроса ставится форма глагола do для 3-го лица.",
-     "uz": "*he* olmoshi bilan savol boshida *do* ning 3-shaxs shakli ishlatiladi."
+     "en": "Look at the subject he. Is the form the same as with I and you?",
+     "ru": "Посмотрите на подлежащее he. Та же ли здесь форма, что с I и you?",
+     "uz": "*he* egasiga qarang. *I* va *you* bilan ishlatiladigan shakl bu yerga ham mosmi?"
     },
     "why": {
      "en": "With he, start the question with Does: Does he play football on weekends?",
@@ -387,7 +387,7 @@
     "why": {
      "en": "Put Does before she and use the base verb read: Does she read English books every evening?",
      "ru": "Перед *she* ставится *Does*, а глагол *read* остаётся без *-s*: *Does she read English books every evening?*",
-     "uz": "*she* dan oldin *Does* qoʻyiladi va *read* feʼli *-s* siz keladi: *Does she read English books every evening?*"
+     "uz": "*she* dan oldin *Does* qoʻyiladi va *read* feʼli *-s*siz keladi: *Does she read English books every evening?*"
     }
    },
    {
@@ -507,6 +507,32 @@
      "ru": "Немая *-e* перед *-ing* убирается (*write* — *writing*), а одиночная согласная после краткой гласной удваивается (*sit* — *sitting*, *run* — *running*).",
      "uz": "*-ing* dan oldin talaffuz qilinmaydigan *-e* tushib qoladi (*write* — *writing*), qisqa unlidan keyingi bitta undosh esa ikkilanadi (*sit* — *sitting*, *run* — *running*)."
     }
+   },
+   {
+    "id": "en.mis.continuous.simple-for-now",
+    "title": {
+     "en": "Present simple used for an action happening now",
+     "ru": "Present Simple вместо действия, которое идёт сейчас",
+     "uz": "Hozir boʻlayotgan harakat uchun Present Simple ishlatilgan"
+    },
+    "affects": [
+     "en.gram.present-continuous.affirmative",
+     "en.gram.present-continuous.questions"
+    ],
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.5,
+     "ru": 0.5
+    },
+    "micro": {
+     "en": "For an action happening now (*now*, *at the moment*, *Look!*), use am/is/are + -ing: *It is raining*, not *It rains*.",
+     "ru": "Для действия, которое идёт сейчас (*now*, *at the moment*, *Look!*), нужно am/is/are + -ing: *It is raining*, а не *It rains*. В русском для этого нет отдельной формы.",
+     "uz": "Hozir boʻlayotgan harakat uchun (*now*, *at the moment*, *Look!*) am/is/are + -ing ishlatiladi: *It rains* emas, *It is raining*."
+    }
    }
   ],
   "tasks": [
@@ -523,7 +549,7 @@
      },
      {
       "text": "read",
-      "misconception": "en.mis.present.simple-vs-continuous",
+      "misconception": "en.mis.continuous.simple-for-now",
       "confuses_with": "en.gram.present-simple.affirmative"
      },
      {
@@ -540,26 +566,26 @@
      "en": "For an action happening right now with I, use am + verb-ing: I am reading an English book right now.",
      "ru": "Для действия, которое идёт *right now*, с *I* ставится *am* + глагол с *-ing*: *I am reading an English book right now.*",
      "uz": "*right now* sodir boʻlayotgan harakat uchun *I* bilan *am* + *-ing* shakli ishlatiladi: *I am reading an English book right now.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "choice",
     "family": "continuous-affirmative.pick",
     "difficulty": 1,
-    "stimulus": "Look! The red bus ___ at the stop now.",
-    "answer": "is stopping",
+    "stimulus": "Look! The red bus ___ to our stop now.",
+    "answer": "is coming",
     "options": [
      {
-      "text": "stops",
-      "misconception": "en.mis.present.simple-vs-continuous",
-      "confuses_with": "en.gram.present-simple.affirmative"
+      "text": "comes",
+      "misconception": "en.mis.continuous.simple-for-now"
      },
      {
-      "text": "stopping",
+      "text": "coming",
       "misconception": "en.mis.present.bare-ing-without-be"
      },
      {
-      "text": "is stop",
+      "text": "is come",
       "misconception": "en.mis.continuous.missing-ing"
      }
     ],
@@ -569,10 +595,11 @@
      "uz": "*Look!* va *now* harakat ayni paytda boʻlayotganini koʻrsatadi."
     },
     "why": {
-     "en": "The red bus is singular (it), and the action is happening now, so use is stopping: Look! The red bus is stopping at the stop now.",
-     "ru": "*The red bus* — единственное число (*it*), а действие происходит прямо сейчас (*now*), поэтому нужно *is stopping*: *Look! The red bus is stopping at the stop now.*",
-     "uz": "*The red bus* — birlikda (*it*), harakat esa hozir (*now*) sodir boʻlmoqda, shuning uchun *is stopping* ishlatiladi: *Look! The red bus is stopping at the stop now.*"
-    }
+     "en": "Look! and now show an action happening at this moment: is + coming. Look! The red bus is coming to our stop now.",
+     "ru": "Look! и now показывают действие прямо сейчас: *is* + *coming*. *Look! The red bus is coming to our stop now.*",
+     "uz": "*Look!* va *now* ayni paytdagi harakatni koʻrsatadi: *is* + *coming*. *Look! The red bus is coming to our stop now.*"
+    },
+    "version": 2
    },
    {
     "type": "choice",
@@ -614,7 +641,7 @@
     "options": [
      {
       "text": "play",
-      "misconception": "en.mis.present.simple-vs-continuous",
+      "misconception": "en.mis.continuous.simple-for-now",
       "confuses_with": "en.gram.present-simple.affirmative"
      },
      {
@@ -635,7 +662,8 @@
      "en": "With They and at the moment, use are + playing: They are playing football in the school yard at the moment.",
      "ru": "С *They* и словами *at the moment* используется *are playing*: *They are playing football in the school yard at the moment.*",
      "uz": "*They* va *at the moment* bilan *are playing* ishlatiladi: *They are playing football in the school yard at the moment.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "choice",
@@ -677,7 +705,7 @@
     "options": [
      {
       "text": "rains",
-      "misconception": "en.mis.present.simple-vs-continuous",
+      "misconception": "en.mis.continuous.simple-for-now",
       "confuses_with": "en.gram.present-simple.affirmative"
      },
      {
@@ -698,7 +726,8 @@
      "en": "With It and right now, use is + raining: Look! It is raining very hard in Tashkent right now.",
      "ru": "С *It* и *right now* используется *is raining*: *Look! It is raining very hard in Tashkent right now.*",
      "uz": "*It* va *right now* bilan *is raining* ishlatiladi: *Look! It is raining very hard in Tashkent right now.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -717,7 +746,7 @@
      },
      {
       "pattern": "walk",
-      "misconception": "en.mis.present.simple-vs-continuous",
+      "misconception": "en.mis.continuous.simple-for-now",
       "confuses_with": "en.gram.present-simple.affirmative"
      }
     ],
@@ -730,7 +759,8 @@
      "en": "With I and right now, use am walking: I am walking to the market right now.",
      "ru": "С *I* для действия *right now* ставится *am walking*: *I am walking to the market right now.*",
      "uz": "*I* bilan *right now* harakati uchun *am walking* ishlatiladi: *I am walking to the market right now.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -845,7 +875,7 @@
      }
     ],
     "hint": {
-     "en": "The boys is plural (they). Check the spelling: run ends in one vowel + n.",
+     "en": "The words *the boys* are plural (they). Check the spelling: run ends in one vowel + n.",
      "ru": "The boys — множественное число (they). Проверьте написание: run кончается на одну гласную и n.",
      "uz": "*The boys* — koʻplik (*they*). Imloga qarang: *run* bitta unli va *n* bilan tugaydi."
     },
@@ -868,7 +898,7 @@
     "expected_wrong": [
      {
       "pattern": "works",
-      "misconception": "en.mis.present.simple-vs-continuous",
+      "misconception": "en.mis.continuous.simple-for-now",
       "confuses_with": "en.gram.present-simple.affirmative"
      },
      {
@@ -885,7 +915,8 @@
      "en": "My father is he, and right now marks a current action, so use is working: My father is working in his office right now.",
      "ru": "*My father* — это *he*, а *right now* обозначает действие сейчас, поэтому нужно *is working*: *My father is working in his office right now.*",
      "uz": "*My father* — bu *he*, *right now* esa hozirgi harakatni bildiradi, shuning uchun *is working* ishlatiladi: *My father is working in his office right now.*"
-    }
+    },
+    "version": 2
    }
   ]
  },
@@ -1039,7 +1070,7 @@
      }
     ],
     "hint": {
-     "en": "Your parents is plural (they), and doing ends in -ing.",
+     "en": "The words *your parents* are plural (they), and doing ends in -ing.",
      "ru": "Your parents — множественное число (they), а глагол doing оканчивается на -ing.",
      "uz": "*Your parents* — koʻplikda (*they*), *doing* feʼli esa *-ing* bilan tugaydi."
     },
@@ -1163,9 +1194,9 @@
      }
     ],
     "hint": {
-     "en": "What starts the question with you, and which form does read take for an action now?",
-     "ru": "С чего начинается вопрос с you и какая форма read нужна для действия сейчас?",
-     "uz": "*you* bilan savol nima bilan boshlanadi va hozirgi harakat uchun *read* qaysi shaklda boʻladi?"
+     "en": "Which form of be starts a question with you, and which form does read take for an action now?",
+     "ru": "Какая форма be начинает вопрос с you и какая форма read нужна для действия сейчас?",
+     "uz": "*you* bilan savolni *be* ning qaysi shakli boshlaydi va hozirgi harakat uchun *read* qaysi shaklda boʻladi?"
     },
     "why": {
      "en": "Put Are before you and add -ing to read: Are you reading that new book right now?",

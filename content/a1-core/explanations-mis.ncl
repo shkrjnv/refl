@@ -18,7 +18,7 @@ in
     micro ids.mis.drop_copula "drop-copula" "en"
       "English needs be: not *He a student*, but *He is a student*. Russian and Uzbek can leave it out, English cannot.",
     micro ids.mis.drop_copula "drop-copula" "ru"
-      "В английском нужен be: не *He a student*, а *He is a student*. В русском глагол в настоящем времени опускается, в английском нет.",
+      "В английском нужен be: не *He a student*, а *He is a student*. В русском связка «быть» в настоящем времени опускается, в английском — нет.",
     micro ids.mis.drop_copula "drop-copula" "uz"
       "Inglizchada be kerak: *He a student* emas, *He is a student*. Oʻzbekchada feʼl tushib qolishi mumkin, inglizchada yoʻq.",
 
@@ -27,7 +27,7 @@ in
     micro ids.mis.am_agree "am-agree" "ru"
       "Agree — глагол, поэтому am не нужен: *I agree*, а не *I am agree*. По-русски «я согласен», по-английски — один глагол.",
     micro ids.mis.am_agree "am-agree" "uz"
-      "Agree — feʼl, shuning uchun am kerak emas: *I agree*, *I am agree* emas. Oʻzbekchada ham «men roziman» bitta feʼl bilan aytiladi.",
+      "Agree — feʼl, shuning uchun am kerak emas: *I agree*, *I am agree* emas. Oʻzbekchada «roziman» deymiz, lekin inglizchada *agree* feʼlining oʻzi yetarli.",
 
     micro ids.mis.drop_subject "drop-subject" "en"
       "English needs the subject pronoun: *She is my sister*, not *Is my sister*. The verb cannot stand alone like in Russian or Uzbek.",
@@ -37,32 +37,32 @@ in
       "Inglizchada ega olmoshi kerak: *She is my sister*, *Is my sister* emas. Oʻzbekchada ega tushib qolishi mumkin, inglizchada yoʻq.",
 
     micro ids.mis.third_person_s "third-person-s" "en"
-      "With he, she, it the verb takes -s: *He goes*, not *He go*. The -s is the only change in the present simple.",
+      "With *he*, *she*, *it* the verb takes *-s* (or *-es*): *He works*, not *He work*; *She goes*, not *She go*.",
     micro ids.mis.third_person_s "third-person-s" "ru"
-      "С he, she, it у глагола появляется -s: *He goes*, а не *He go*. В Present Simple это единственное изменение.",
+      "С *he*, *she*, *it* у глагола появляется *-s* (или *-es*): *He works*, а не *He work*; *She goes*, а не *She go*.",
     micro ids.mis.third_person_s "third-person-s" "uz"
-      "he, she, it bilan feʼlga -s qoʻshiladi: *He goes*, *He go* emas. Present Simple da faqat shu oʻzgaradi.",
+      "*he*, *she*, *it* bilan feʼlga *-s* (yoki *-es*) qoʻshiladi: *He work* emas, *He works*; *She go* emas, *She goes*.",
 
     micro ids.mis.no_do "no-do" "en"
-      "Questions and negatives need do/does: *Does he work?*, *He doesn't work*. Without do, English has no question or negative.",
+      "With action verbs in the present simple, questions and negatives need do/does: *Does he work?*, *He doesn't work*. Without do/does, these questions and negatives are wrong.",
     micro ids.mis.no_do "no-do" "ru"
-      "В вопросах и отрицаниях нужно do/does: *Does he work?*, *He doesn't work*. Без do английский вопрос и отрицание не строит.",
+      "С глаголами действия в Present Simple вопросы и отрицания строятся с do/does: *Does he work?*, *He doesn't work*. Без do/does такой вопрос или отрицание будет ошибкой.",
     micro ids.mis.no_do "no-do" "uz"
-      "Savol va inkorlarda do/does kerak: *Does he work?*, *He doesn't work*. do boʻlmasa, inglizchada savol va inkor qurilmaydi.",
+      "Present Simple zamonida harakat feʼllari bilan savol va inkor do/does yordamida tuziladi: *Does he work?*, *He doesn't work*. do/does boʻlmasa, bunday savol va inkor xato boʻladi.",
 
     micro ids.mis.word_order "word-order" "en"
-      "After a question word, put the auxiliary before the subject: *Where do you live?*, not *Where you live?*.",
+      "After a question word, the helper (do/does or am/is/are) goes before the subject: *Where do you live?*, *Where is your brother?*, not *Where you live?*, *Where your brother is?*.",
     micro ids.mis.word_order "word-order" "ru"
-      "После вопросительного слова вспомогательный глагол стоит перед подлежащим: *Where do you live?*, а не *Where you live?*.",
+      "После вопросительного слова вспомогательный глагол (do/does или am/is/are) стоит перед подлежащим: *Where do you live?*, *Where is your brother?*, а не *Where you live?*, *Where your brother is?*.",
     micro ids.mis.word_order "word-order" "uz"
-      "Savol soʻzidan keyin yordamchi feʼl egadan oldin turadi: *Where do you live?*, *Where you live?* emas.",
+      "Savol soʻzidan keyin yordamchi feʼl (*do/does* yoki *am/is/are*) egadan oldin turadi: *Where do you live?*, *Where is your brother?* — *Where you live?*, *Where your brother is?* emas.",
 
     micro ids.mis.time_preposition "time-preposition" "en"
-      "Use in for months and years, on for days, at for clock times: *in July*, *on Monday*, *at seven*.",
+      "Use in for months, years, seasons and parts of the day, on for days and dates, at for clock times and at night: *in July*, *in the morning*, *on Monday*, *at seven*.",
     micro ids.mis.time_preposition "time-preposition" "ru"
-      "In — месяцы и годы, on — дни, at — время на часах: *in July*, *on Monday*, *at seven*.",
+      "In — месяцы, годы, времена года и части дня, on — дни и даты, at — время на часах и *at night*: *in July*, *in the morning*, *on Monday*, *at seven*.",
     micro ids.mis.time_preposition "time-preposition" "uz"
-      "In — oylar va yillar, on — kunlar, at — soat vaqti: *in July*, *on Monday*, *at seven*.",
+      "In — oylar, yillar, fasllar va kun qismlari, on — kunlar va sanalar, at — soat vaqti va *at night*: *in July*, *in the morning*, *on Monday*, *at seven*.",
 
     micro ids.mis.much_many "much-many" "en"
       "Use many with countable plurals and much with uncountable nouns: *many books*, *much water*.",

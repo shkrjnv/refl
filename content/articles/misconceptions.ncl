@@ -97,7 +97,7 @@ let s = import "../lib/schema.ncl" in
       id = "en.mis.noun.singular-after-number",
       title = {
         uz = "Sondan keyin birlik",
-        ru = "Единственное число после числа",
+        ru = "Единственное число после числительного",
         en = "Singular after a number",
       },
       affects = ["en.gram.noun.countability"],

@@ -61,17 +61,17 @@ in
       "*I work in a school. They live in Samarkand.* С I/you/we/they у глагола нет окончания."
       "We play football on Sunday." "You speak English well.",
     expl ids.kc.present_affirmative "present-affirmative" "uz"
-      "*I work in a school. They live in Samarkand.* I/you/we/they bilan feʼl oxiri qoʻshimcha olmaydi."
+      "*I work in a school. They live in Samarkand.* I/you/we/they bilan feʼlga qoʻshimcha qoʻshilmaydi."
       "We play football on Sunday." "You speak English well.",
 
     expl ids.kc.present_third_person "present-third-person" "en"
-      "He works in a bank. She goes to school. With he/she/it add -s, or -es after ch, sh, s, x."
+      "He works in a bank. She goes to school. With he/she/it add -s, or -es after ch, sh, s, x and o."
       "My sister watches films." "It rains a lot here.",
     expl ids.kc.present_third_person "present-third-person" "ru"
-      "*He works in a bank. She goes to school.* С he/she/it к глаголу добавляется -s, а после ch, sh, s, x — -es."
+      "*He works in a bank. She goes to school.* С he/she/it к глаголу добавляется -s, а после ch, sh, s, x и o — -es."
       "My sister watches films." "It rains a lot here.",
     expl ids.kc.present_third_person "present-third-person" "uz"
-      "*He works in a bank. She goes to school.* he/she/it bilan feʼlga -s, ch, sh, s, x dan keyin -es qoʻshiladi."
+      "*He works in a bank. She goes to school.* he/she/it bilan feʼlga -s qoʻshiladi, ch, sh, s, x va o dan keyin esa -es qoʻshiladi."
       "My sister watches films." "It rains a lot here.",
 
     expl ids.kc.present_negative "present-negative" "en"

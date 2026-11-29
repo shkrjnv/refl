@@ -64,7 +64,7 @@ in
       answer = "use",
       options = [{ text = "to use", misconception = "en.mis.can.to-infinitive" }, { text = "using", misconception = "en.mis.can.ing-after-can" }, { text = "uses", misconception = "en.mis.can.third-person-s" }],
       hint = { en = "What form does the verb take after can?", ru = "Какая форма глагола идёт после can?", uz = "*can* dan keyin feʼl qaysi shaklda boʻladi?" },
-      why = { en = "After can I, use the base verb use without to or -ing: Excuse me, can I use your pen for a minute?", ru = "После *can I* нужна начальная форма *use* без *to* и *-ing*: *Excuse me, can I use your pen for a minute?*", uz = "*can I* dan keyin *to* va *-ing* siz asosiy shakl *use* ishlatiladi: *Excuse me, can I use your pen for a minute?*" },
+      why = { en = "After can I, use the base verb use without to or -ing: Excuse me, can I use your pen for a minute?", ru = "После *can I* нужна начальная форма *use* без *to* и *-ing*: *Excuse me, can I use your pen for a minute?*", uz = "*can I* dan keyin *to* va *-ing*siz asosiy shakl *use* ishlatiladi: *Excuse me, can I use your pen for a minute?*" },
     },
     b.bank_task "choice" {
       group = "can-requests",
@@ -126,7 +126,7 @@ in
       accepted = ["Can you close", "can you close"],
       expected_wrong = [{ pattern = "Can you to close", misconception = "en.mis.can.to-infinitive" }, { pattern = "You can close", misconception = "en.mis.question.word-order" }],
       hint = { en = "In a question, can comes before the subject. What form does the next verb take?", ru = "В вопросе can стоит перед подлежащим. Какая форма у следующего глагола?", uz = "Savolda *can* egadan oldin keladi. Keyingi feʼl qaysi shaklda boʻladi?" },
-      why = { en = "Put Can before you and use the base verb close: Can you close the classroom door, please?", ru = "В просьбе *Can* ставится перед *you*, а глагол *close* стоит без *to*: *Can you close the classroom door, please?*", uz = "Iltimosda *Can* shakli *you* dan oldin qoʻyiladi va *close* feʼli *to* siz keladi: *Can you close the classroom door, please?*" },
+      why = { en = "Put Can before you and use the base verb close: Can you close the classroom door, please?", ru = "В просьбе *Can* ставится перед *you*, а глагол *close* стоит без *to*: *Can you close the classroom door, please?*", uz = "Iltimosda *Can* shakli *you* dan oldin qoʻyiladi va *close* feʼli *to*siz keladi: *Can you close the classroom door, please?*" },
     },
     b.bank_task "gap_fill" {
       group = "can-requests",
@@ -152,7 +152,7 @@ in
       accepted = ["Can you help", "can you help"],
       expected_wrong = [{ pattern = "Do you can help", misconception = "en.mis.can.do-support" }, { pattern = "Can you to help", misconception = "en.mis.can.to-infinitive" }],
       hint = { en = "In a question, can comes before the subject. What form does the next verb take?", ru = "В вопросе can стоит перед подлежащим. Какая форма у следующего глагола?", uz = "Savolda *can* egadan oldin keladi. Keyingi feʼl qaysi shaklda boʻladi?" },
-      why = { en = "Use Can you + base verb help without do or to: Can you help me?", ru = "Просьба строится через *Can you help* без *do* и *to*: *Can you help me?*", uz = "Iltimos *do* va *to* siz *Can you help* orqali tuziladi: *Can you help me?*" },
+      why = { en = "Use Can you + base verb help without do or to: Can you help me?", ru = "Просьба строится через *Can you help* без *do* и *to*: *Can you help me?*", uz = "Iltimos *do* va *to*siz *Can you help* orqali tuziladi: *Can you help me?*" },
     },
     b.bank_task "gap_fill" {
       group = "can-requests",
@@ -165,7 +165,7 @@ in
       accepted = ["can we take", "Can we take"],
       expected_wrong = [{ pattern = "can we to take", misconception = "en.mis.can.to-infinitive" }, { pattern = "we can take", misconception = "en.mis.question.word-order" }],
       hint = { en = "In a question, can comes before the subject. What form does the next verb take?", ru = "В вопросе can стоит перед подлежащим. Какая форма у следующего глагола?", uz = "Savolda *can* egadan oldin keladi. Keyingi feʼl qaysi shaklda boʻladi?" },
-      why = { en = "Put can before we and use the base form take: Excuse me, can we take a photo near this building?", ru = "В вопросе *can* ставится перед *we*, а глагол *take* идёт без *to*: *Excuse me, can we take a photo near this building?*", uz = "Savolda *can* shakli *we* dan oldin qoʻyiladi va *take* feʼli *to* siz keladi: *Excuse me, can we take a photo near this building?*" },
+      why = { en = "Put can before we and use the base form take: Excuse me, can we take a photo near this building?", ru = "В вопросе *can* ставится перед *we*, а глагол *take* идёт без *to*: *Excuse me, can we take a photo near this building?*", uz = "Savolda *can* shakli *we* dan oldin qoʻyiladi va *take* feʼli *to*siz keladi: *Excuse me, can we take a photo near this building?*" },
     },
     b.bank_task "gap_fill" {
       group = "can-requests",

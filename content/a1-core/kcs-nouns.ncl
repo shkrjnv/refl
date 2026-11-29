@@ -38,7 +38,7 @@ let ids = import "lib/ids.ncl" in
       domain = "grammar",
       title = {
         uz = "Egalik olmoshlari",
-        ru = "Притяжательные прилагательные",
+        ru = "Притяжательные местоимения",
         en = "my, your, his, her, its, our, their",
       },
       level = "A1",
@@ -79,7 +79,7 @@ let ids = import "lib/ids.ncl" in
       subject = "en",
       domain = "grammar",
       title = {
-        uz = "Notoʻgʻri koʻplik",
+        uz = "Nomuntazam koʻplik shakllari",
         ru = "Неправильное множественное число",
         en = "Irregular plurals",
       },

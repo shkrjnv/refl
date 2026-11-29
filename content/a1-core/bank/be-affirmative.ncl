@@ -16,7 +16,7 @@ in
   misconceptions = [
     {
       id = "en.mis.be.wrong-person",
-      title = { en = "be does not match the subject", ru = "Форма be не по подлежащему", uz = "be ning shakli egaga mos emas" },
+      title = { en = "be does not match the subject", ru = "Форма be не согласована с подлежащим", uz = "be ning shakli egaga mos emas" },
       affects = ["en.gram.be.present-affirmative"],
       origin = "l1-transfer",
       l1 = { uz = true, ru = true },
@@ -100,7 +100,7 @@ in
       answer = "are",
       options = [{ text = "is", misconception = "en.mis.be.wrong-person" }, { text = "—", misconception = "en.mis.be.drop-copula" }, { text = "be", misconception = "en.mis.be.uninflected-base" }],
       hint = { en = "Look at the plural subject These buses.", ru = "Обратите внимание на множественное число подлежащего These buses.", uz = "Koʻplikdagi *These buses* egasiga eʼtibor bering." },
-      why = { en = "These buses is plural (they), so use are: These buses are always full in the morning.", ru = "*These buses* — множественное число (*they*), поэтому нужна форма *are*: *These buses are always full in the morning.*", uz = "*These buses* — koʻplik (*they*), shuning uchun *are* shakli ishlatiladi: *These buses are always full in the morning.*" },
+      why = { en = "The words *these buses* are plural (they), so use are: These buses are always full in the morning.", ru = "*These buses* — множественное число (*they*), поэтому нужна форма *are*: *These buses are always full in the morning.*", uz = "*These buses* — koʻplik (*they*), shuning uchun *are* shakli ishlatiladi: *These buses are always full in the morning.*" },
     },
     b.bank_task "choice" {
       group = "be-affirmative",

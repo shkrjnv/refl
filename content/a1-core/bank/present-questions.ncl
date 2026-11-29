@@ -149,7 +149,7 @@ in
       answer = "Does",
       accepted = ["Does", "does"],
       expected_wrong = [{ pattern = "Do", misconception = "en.mis.present.do-does-person" }, { pattern = "Is", misconception = "en.mis.present.be-in-do-question" }],
-      hint = { en = "With he, use the third-person form of do at the start.", ru = "С местоимением he в начале вопроса ставится форма глагола do для 3-го лица.", uz = "*he* olmoshi bilan savol boshida *do* ning 3-shaxs shakli ishlatiladi." },
+      hint = { en = "Look at the subject he. Is the form the same as with I and you?", ru = "Посмотрите на подлежащее he. Та же ли здесь форма, что с I и you?", uz = "*he* egasiga qarang. *I* va *you* bilan ishlatiladigan shakl bu yerga ham mosmi?" },
       why = { en = "With he, start the question with Does: Does he play football on weekends?", ru = "С местоимением *he* вопрос начинается с *Does*: *Does he play football on weekends?*", uz = "*he* bilan savol *Does* dan boshlanadi: *Does he play football on weekends?*" },
     },
     b.bank_task "gap_fill" {
@@ -176,7 +176,7 @@ in
       accepted = ["Does she read", "does she read"],
       expected_wrong = [{ pattern = "Does she reads", misconception = "en.mis.present.s-after-does" }, { pattern = "She reads", misconception = "en.mis.present.no-do" }],
       hint = { en = "Which helper starts the question with she, and what form does read take?", ru = "С какого вспомогательного глагола начинается вопрос с she и какая форма у read?", uz = "Savol boshida *she* bilan qaysi yordamchi feʼl keladi va *read* qaysi shaklda boʻladi?" },
-      why = { en = "Put Does before she and use the base verb read: Does she read English books every evening?", ru = "Перед *she* ставится *Does*, а глагол *read* остаётся без *-s*: *Does she read English books every evening?*", uz = "*she* dan oldin *Does* qoʻyiladi va *read* feʼli *-s* siz keladi: *Does she read English books every evening?*" },
+      why = { en = "Put Does before she and use the base verb read: Does she read English books every evening?", ru = "Перед *she* ставится *Does*, а глагол *read* остаётся без *-s*: *Does she read English books every evening?*", uz = "*she* dan oldin *Does* qoʻyiladi va *read* feʼli *-s*siz keladi: *Does she read English books every evening?*" },
     },
     b.bank_task "gap_fill" {
       group = "present-questions",

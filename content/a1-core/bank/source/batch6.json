@@ -138,12 +138,12 @@
      }
     ],
     "hint": {
-     "en": "Those red apples is plural, and the pronoun follows the preposition at.",
+     "en": "The words *those red apples* are plural, and the pronoun follows the preposition at.",
      "ru": "Those red apples — множественное число, а местоимение стоит после предлога at.",
      "uz": "*Those red apples* — koʻplikda, olmosh esa *at* predlogidan keyin kelgan."
     },
     "why": {
-     "en": "Those red apples is plural, and after the preposition at use them: Look at them on the table.",
+     "en": "The words *those red apples* are plural, and after the preposition at use them: Look at them on the table.",
      "ru": "*Those red apples* — множественное число, поэтому после предлога *at* ставится *them*: *Look at them on the table.*",
      "uz": "*Those red apples* — koʻplik, shuning uchun *at* predlogidan keyin *them* ishlatiladi: *Look at them on the table.*"
     }
@@ -351,14 +351,14 @@
      }
     ],
     "hint": {
-     "en": "Use the object form of he after the preposition to.",
-     "ru": "Поставьте объектную форму местоимения he после предлога to.",
-     "uz": "*to* predlogidan keyin *he* olmoshining toʻldiruvchi shaklini yozing."
+     "en": "Use the object form of he after next to.",
+     "ru": "После next to нужна объектная форма he.",
+     "uz": "*next to* dan keyin *he* ning obyekt shakli kerak."
     },
     "why": {
-     "en": "After the preposition to, he becomes him: I sit next to him.",
-     "ru": "После предлога *to* местоимение *he* меняется на *him*: *I sit next to him.*",
-     "uz": "*to* predlogidan keyin *he* olmoshi *him* ga oʻzgaradi: *I sit next to him.*"
+     "en": "After the preposition next to, he becomes him: I sit next to him.",
+     "ru": "После предлога *next to* местоимение *he* меняется на *him*: *I sit next to him.*",
+     "uz": "*next to* predlogidan keyin *he* olmoshi *him* ga oʻzgaradi: *I sit next to him.*"
     }
    },
    {
@@ -625,7 +625,7 @@
     "why": {
      "en": "For The students (they), use their without -s before books: The students put their books on the desks before class.",
      "ru": "Для *The students* (*they*) перед *books* ставится *their* без *-s*: *The students put their books on the desks before class.*",
-     "uz": "*The students* (*they*) uchun *books* dan oldin *-s* siz *their* ishlatiladi: *The students put their books on the desks before class.*"
+     "uz": "*The students* (*they*) uchun *books* dan oldin *-s*siz *their* ishlatiladi: *The students put their books on the desks before class.*"
     }
    },
    {
@@ -656,7 +656,7 @@
     "why": {
      "en": "For We, use our without -s before parents: our parents work at a university.",
      "ru": "Для *We* перед *parents* ставится *our* без *-s*: *our parents work at a university.*",
-     "uz": "*We* uchun *parents* dan oldin *-s* siz *our* ishlatiladi: *our parents work at a university.*"
+     "uz": "*We* uchun *parents* dan oldin *-s*siz *our* ishlatiladi: *our parents work at a university.*"
     }
    },
    {
@@ -837,7 +837,7 @@
     "why": {
      "en": "For they (My brothers), use their without -s before boots: their boots are in the hall.",
      "ru": "Для *they* (*My brothers*) перед *boots* ставится *their* без *-s*: *their boots are in the hall.*",
-     "uz": "*they* (*My brothers*) uchun *boots* dan oldin *-s* siz *their* ishlatiladi: *their boots are in the hall.*"
+     "uz": "*they* (*My brothers*) uchun *boots* dan oldin *-s*siz *their* ishlatiladi: *their boots are in the hall.*"
     }
    },
    {
@@ -1001,7 +1001,7 @@
     "hint": {
      "en": "The bag belongs to one person, my sister. How does English show that?",
      "ru": "Это принадлежит одному человеку, сестре. Как это показывают в английском?",
-     "uz": "Bu bitta odamga, opamga tegishli. Ingliz tilida buni qanday koʻrsatiladi?"
+     "uz": "Bu bitta odamga, opamga tegishli. Ingliz tilida bu qanday koʻrsatiladi?"
     },
     "why": {
      "en": "For one person (my sister), add 's before bag: My sister's bag is on the kitchen table.",
@@ -1044,32 +1044,33 @@
     "type": "choice",
     "family": "possessive-s.plural-owner",
     "difficulty": 2,
-    "stimulus": "___ is near the central park in Tashkent.",
-    "answer": "My parents' house",
+    "stimulus": "I visit ___ every Sunday: Mum and Dad live near the central park.",
+    "answer": "my parents' house",
     "options": [
      {
-      "text": "My parents's house",
+      "text": "my parent's house",
       "misconception": "en.mis.possessive.plural-apostrophe-position"
      },
      {
-      "text": "The house of my parents",
-      "misconception": "en.mis.possessive.of-for-people"
+      "text": "my parents's house",
+      "misconception": "en.mis.possessive.plural-apostrophe-position"
      },
      {
-      "text": "My parent house",
+      "text": "my parent house",
       "misconception": "en.mis.possessive.missing-apostrophe"
      }
     ],
     "hint": {
-     "en": "Parents is plural and already ends in -s. How do you show that it owns something?",
-     "ru": "Parents — множественное число и уже оканчивается на -s. Как показать, что ему что-то принадлежит?",
-     "uz": "*Parents* koʻplikda va *-s* bilan tugaydi. Unga biror narsa tegishli ekanini qanday koʻrsatiladi?"
+     "en": "The word *parents* is plural and already ends in -s. How do you show that it owns something?",
+     "ru": "Parents — множественное число и уже оканчивается на -s. Как показать, что им что-то принадлежит?",
+     "uz": "*Parents* koʻplikda va *-s* bilan tugaydi. Ularga biror narsa tegishli ekanini qanday koʻrsatasiz?"
     },
     "why": {
-     "en": "Because parents is plural ending in -s, add only an apostrophe: My parents' house is near the central park in Tashkent.",
-     "ru": "Слово *parents* во множественном числе оканчивается на *-s*, поэтому ставится только апостроф: *My parents' house is near the central park in Tashkent.*",
-     "uz": "*parents* koʻplikda *-s* bilan tugagani uchun faqat apostrof qoʻyiladi: *My parents' house is near the central park in Tashkent.*"
-    }
+     "en": "Two owners, Mum and Dad: parents already ends in -s, so add only an apostrophe: I visit my parents' house every Sunday.",
+     "ru": "Владельцев двое, мама и папа: *parents* уже оканчивается на -s, поэтому добавляется только апостроф: *I visit my parents' house every Sunday.*",
+     "uz": "Egalar ikkita — onam va dadam: *parents* allaqachon *-s* bilan tugaydi, shuning uchun faqat apostrof qoʻyiladi: *I visit my parents' house every Sunday.*"
+    },
+    "version": 2
    },
    {
     "type": "choice",
@@ -1106,32 +1107,33 @@
     "type": "choice",
     "family": "possessive-s.plural-owner",
     "difficulty": 3,
-    "stimulus": "The teacher is checking ___ on her desk.",
+    "stimulus": "All twenty students gave their notebooks to the teacher. Now she is checking ___.",
     "answer": "the students' notebooks",
     "options": [
+     {
+      "text": "the student's notebooks",
+      "misconception": "en.mis.possessive.plural-apostrophe-position"
+     },
      {
       "text": "the students's notebooks",
       "misconception": "en.mis.possessive.plural-apostrophe-position"
      },
      {
-      "text": "the notebooks of the students",
-      "misconception": "en.mis.possessive.of-for-people"
-     },
-     {
-      "text": "the notebooks of students",
-      "misconception": "en.mis.possessive.of-for-people"
+      "text": "the student notebook's",
+      "misconception": "en.mis.possessive.missing-apostrophe"
      }
     ],
     "hint": {
-     "en": "Students is plural and already ends in -s. How do you show that it owns something?",
-     "ru": "Students — множественное число и уже оканчивается на -s. Как показать, что ему что-то принадлежит?",
-     "uz": "*Students* koʻplikda va *-s* bilan tugaydi. Unga biror narsa tegishli ekanini qanday koʻrsatiladi?"
+     "en": "The word *students* is plural and already ends in -s. How do you show that it owns something?",
+     "ru": "Students — множественное число и уже оканчивается на -s. Как показать, что им что-то принадлежит?",
+     "uz": "*Students* koʻplikda va *-s* bilan tugaydi. Ularga biror narsa tegishli ekanini qanday koʻrsatasiz?"
     },
     "why": {
-     "en": "Students is plural ending in -s, so add only an apostrophe: The teacher is checking the students' notebooks on her desk.",
-     "ru": "*Students* — множественное число на *-s*, поэтому ставится только апостроф: *The teacher is checking the students' notebooks on her desk.*",
-     "uz": "*Students* koʻplikda *-s* bilan tugagani uchun faqat apostrof qoʻyiladi: *The teacher is checking the students' notebooks on her desk.*"
-    }
+     "en": "Twenty owners: students already ends in -s, so add only an apostrophe: Now she is checking the students' notebooks.",
+     "ru": "Владельцев двадцать: *students* уже оканчивается на -s, поэтому добавляется только апостроф: *Now she is checking the students' notebooks.*",
+     "uz": "Egalar yigirmata: *students* allaqachon *-s* bilan tugaydi, shuning uchun faqat apostrof qoʻyiladi: *Now she is checking the students' notebooks.*"
+    },
+    "version": 2
    },
    {
     "type": "choice",
@@ -1186,7 +1188,7 @@
     "hint": {
      "en": "The football belongs to Timur. How does English show that?",
      "ru": "Это принадлежит Тимуру. Как это показывают в английском?",
-     "uz": "Bu Timurga tegishli. Ingliz tilida buni qanday koʻrsatiladi?"
+     "uz": "Bu Timurga tegishli. Ingliz tilida bu qanday koʻrsatiladi?"
     },
     "why": {
      "en": "For a person's name (Timur), add 's: This is Timur's new football.",
@@ -1216,7 +1218,7 @@
     "hint": {
      "en": "Whose mother is it? How does English show who owns something?",
      "ru": "Чья это мама? Как в английском показать, кому что-то принадлежит?",
-     "uz": "Bu kimning onasi? Ingliz tilida biror narsa kimga tegishli ekanini qanday koʻrsatiladi?"
+     "uz": "Bu kimning onasi? Ingliz tilida biror narsa kimga tegishli ekanini qanday koʻrsatasiz?"
     },
     "why": {
      "en": "For a person (Lola), add 's before mother: Lola's mother works at a hospital in Tashkent.",
@@ -1247,7 +1249,7 @@
     "hint": {
      "en": "The house belongs to one dog. How does English show that?",
      "ru": "Это принадлежит одной собаке. Как это показывают в английском?",
-     "uz": "Bu bitta itga tegishli. Ingliz tilida buni qanday koʻrsatiladi?"
+     "uz": "Bu bitta itga tegishli. Ingliz tilida bu qanday koʻrsatiladi?"
     },
     "why": {
      "en": "For one animal (The dog), add 's: The dog's house is in the corner of the yard.",
@@ -1275,12 +1277,12 @@
      }
     ],
     "hint": {
-     "en": "Boys is plural and already ends in -s. How do you show that it owns something?",
-     "ru": "Boys — множественное число и уже оканчивается на -s. Как показать, что ему что-то принадлежит?",
-     "uz": "*Boys* koʻplikda va *-s* bilan tugaydi. Unga biror narsa tegishli ekanini qanday koʻrsatiladi?"
+     "en": "The word *boys* is plural and already ends in -s. How do you show that it owns something?",
+     "ru": "Boys — множественное число и уже оканчивается на -s. Как показать, что им что-то принадлежит?",
+     "uz": "*Boys* koʻplikda va *-s* bilan tugaydi. Ularga biror narsa tegishli ekanini qanday koʻrsatasiz?"
     },
     "why": {
-     "en": "Because boys is plural ending in -s, add only an apostrophe: The boys' football boots are dirty after the match.",
+     "en": "Because the word *boys* is plural ending in -s, add only an apostrophe: The boys' football boots are dirty after the match.",
      "ru": "Слово *boys* во множественном числе оканчивается на *-s*, поэтому ставится только апостроф: *The boys' football boots are dirty after the match.*",
      "uz": "*boys* koʻplikda *-s* bilan tugagani uchun faqat apostrof qoʻyiladi: *The boys' football boots are dirty after the match.*"
     }
@@ -1335,9 +1337,9 @@
      }
     ],
     "hint": {
-     "en": "Teachers is plural and already ends in -s. How do you show that it owns something?",
-     "ru": "Teachers — множественное число и уже оканчивается на -s. Как показать, что ему что-то принадлежит?",
-     "uz": "*Teachers* koʻplikda va *-s* bilan tugaydi. Unga biror narsa tegishli ekanini qanday koʻrsatiladi?"
+     "en": "The word *teachers* is plural and already ends in -s. How do you show that it owns something?",
+     "ru": "Teachers — множественное число и уже оканчивается на -s. Как показать, что им что-то принадлежит?",
+     "uz": "*Teachers* koʻplikda va *-s* bilan tugaydi. Ularga biror narsa tegishli ekanini qanday koʻrsatasiz?"
     },
     "why": {
      "en": "Because teachers is a plural noun ending in -s, add only an apostrophe: The teachers' room is on the second floor.",

@@ -36,7 +36,9 @@ let choice = fun fam level sound word frame =>
   let art = article_by sound in
   b.item "choice" {
     id = "art.aan.%{fam}.%{word}",
-    version = 1,
+    # Version 2 of the vowel words: `the` is also right with a known thing,
+    # so it is no longer an option.
+    version = if sound == "vowel" then 2 else 1,
     family = "en.art.aan.%{fam}",
     instruction = "instr.choose-option",
     difficulty = level,
@@ -50,8 +52,7 @@ let choice = fun fam level sound word frame =>
         [
           { text = other art, misconception = wrong_mis sound },
           { text = "—", misconception = b.mis.omission },
-        ]
-        @ (if sound == "vowel" then [{ text = "the", misconception = b.mis.the_for_new }] else []),
+        ],
       hint = sound_hint,
       why = why_of sound word,
     },
@@ -112,13 +113,13 @@ in
     choice "choice" 1 "vowel" "orange" "I need ___ orange for the cake.",
     choice "sound" 3 "silent-h" "hour" "We waited for ___ hour.",
     choice "sound" 3 "silent-h" "honest" "He is ___ honest man.",
-    choice "sound" 3 "yu" "university" "She studies at ___ university.",
-    choice "sound" 3 "yu" "uniform" "Students at this school wear ___ uniform.",
+    choice "sound" 3 "yu" "university" "There is ___ university in our town.",
+    choice "sound" 3 "yu" "uniform" "My sister has ___ uniform for her new school.",
     gap "gap" 2 "vowel" "elephant" "elephant" "Look! There is ___ (elephant) in the river.",
-    gap "gap" 2 "vowel" "island" "island" "We saw ___ (island) from the plane.",
+    gap "gap" 2 "vowel" "island" "island" "Look! There is ___ (island) in the sea.",
     gap "gap" 2 "vowel" "insect" "insect" "There is ___ (insect) on your arm.",
     gap "sound-gap" 4 "silent-h" "hour" "hour" "The film lasts ___ (hour).",
-    gap "sound-gap" 4 "yu" "university" "university" "My brother goes to ___ (university) in Tashkent.",
+    gap "sound-gap" 4 "yu" "university" "university" "Next to our house there is ___ (university).",
     gap "sound-gap" 4 "silent-h" "honest-girl" "honest girl" "She is ___ (honest girl).",
     # Version 2: nobody holding `an by letter` flags "a horse" (h is a
     # consonant letter and a consonant sound), so it has no diagnosis;

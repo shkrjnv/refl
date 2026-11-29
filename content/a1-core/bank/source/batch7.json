@@ -8,7 +8,7 @@
     "title": {
      "en": "Regular -s added to an irregular plural noun",
      "ru": "Окончание -s у существительного-исключения",
-     "uz": "Notoʻgʻri koʻplikdagi otga -s qoʻshilgan"
+     "uz": "Istisno otga oddiy -s qoʻshilgan"
     },
     "affects": [
      "en.gram.noun.plural-irregular"
@@ -83,7 +83,7 @@
     "why": {
      "en": "The irregular plural of child is children without -s: There are ten children in our school yard now.",
      "ru": "Множественное число от *child* — *children* без *-s*: *There are ten children in our school yard now.*",
-     "uz": "*child* soʻzining koʻplik shakli *-s* siz *children* boʻladi: *There are ten children in our school yard now.*"
+     "uz": "*child* soʻzining koʻplik shakli *-s*siz *children* boʻladi: *There are ten children in our school yard now.*"
     }
    },
    {
@@ -138,14 +138,14 @@
      }
     ],
     "hint": {
-     "en": "Tooth changes oo to ee in the plural without -s.",
-     "ru": "В слове tooth во множественном числе oo меняется на ee, а -s не добавляется.",
-     "uz": "*tooth* soʻzida koʻplikda *oo* harflari *ee* ga oʻzgaradi va *-s* qoʻshilmaydi."
+     "en": "Tooth has an irregular plural: you do not add -s or -es.",
+     "ru": "У tooth неправильное множественное число: -s или -es не добавляются.",
+     "uz": "*tooth* koʻplikda istisno shaklga ega: *-s* yoki *-es* qoʻshilmaydi."
     },
     "why": {
      "en": "The irregular plural of tooth is teeth without -s: My little brother brushes his teeth every morning.",
      "ru": "Множественное число от *tooth* — *teeth* без *-s*: *My little brother brushes his teeth every morning.*",
-     "uz": "*tooth* soʻzining koʻplik shakli *-s* siz *teeth*: *My little brother brushes his teeth every morning.*"
+     "uz": "*tooth* soʻzining koʻplik shakli *-s*siz *teeth*: *My little brother brushes his teeth every morning.*"
     }
    },
    {
@@ -171,12 +171,12 @@
     "hint": {
      "en": "After Many, use the irregular plural of person without -s.",
      "ru": "После Many нужно множественное число от слова person без окончания -s.",
-     "uz": "*Many* soʻzidan keyin *person* ning *-s* siz koʻplik shaklini tanlang."
+     "uz": "*Many* soʻzidan keyin *person* ning *-s*siz koʻplik shaklini tanlang."
     },
     "why": {
      "en": "The plural of person is people without -s: Many people visit the central market in Tashkent on Sundays.",
      "ru": "Множественное число от *person* — *people* без *-s*: *Many people visit the central market in Tashkent on Sundays.*",
-     "uz": "*person* soʻzining koʻplik shakli *-s* siz *people*: *Many people visit the central market in Tashkent on Sundays.*"
+     "uz": "*person* soʻzining koʻplik shakli *-s*siz *people*: *Many people visit the central market in Tashkent on Sundays.*"
     }
    },
    {
@@ -200,14 +200,14 @@
      }
     ],
     "hint": {
-     "en": "The verb are needs a plural noun. Foot changes oo to ee without -s.",
-     "ru": "Глагол are требует множественного числа. В слове foot буквы oo меняются на ee без -s.",
-     "uz": "*are* feʼli koʻplikni talab qiladi. *foot* soʻzida *oo* harflari *-s* siz *ee* ga oʻzgaradi."
+     "en": "The verb are needs a plural noun. Foot has an irregular plural: you do not add -s.",
+     "ru": "Глаголу are нужно существительное во множественном числе. У foot неправильное множественное число: -s не добавляется.",
+     "uz": "*are* feʼli koʻplikdagi otni talab qiladi. *foot* koʻplikda istisno shaklga ega: *-s* qoʻshilmaydi."
     },
     "why": {
      "en": "The irregular plural of foot is feet without -s: After a long walk in Tashkent, my feet are tired.",
      "ru": "Множественное число от *foot* — *feet* без *-s*: *After a long walk in Tashkent, my feet are tired.*",
-     "uz": "*foot* soʻzining koʻplik shakli *-s* siz *feet*: *After a long walk in Tashkent, my feet are tired.*"
+     "uz": "*foot* soʻzining koʻplik shakli *-s*siz *feet*: *After a long walk in Tashkent, my feet are tired.*"
     }
    },
    {
@@ -233,12 +233,12 @@
     "hint": {
      "en": "After Three, woman changes to its irregular plural without -s.",
      "ru": "После Three слово woman меняется на особую форму множественного числа без -s.",
-     "uz": "*Three* sonidan keyin *woman* soʻzi *-s* siz koʻplik shakliga oʻzgaradi."
+     "uz": "*Three* sonidan keyin *woman* soʻzi *-s*siz koʻplik shakliga oʻzgaradi."
     },
     "why": {
      "en": "The irregular plural of woman is women without -s: Three women from our street work at the same hospital.",
      "ru": "Множественное число от *woman* — *women* без *-s*: *Three women from our street work at the same hospital.*",
-     "uz": "*woman* soʻzining koʻplik shakli *-s* siz *women*: *Three women from our street work at the same hospital.*"
+     "uz": "*woman* soʻzining koʻplik shakli *-s*siz *women*: *Three women from our street work at the same hospital.*"
     }
    },
    {
@@ -301,7 +301,7 @@
     "hint": {
      "en": "Write the irregular plural of woman after Two without -s.",
      "ru": "Напишите форму множественного числа от woman после Two без окончания -s.",
-     "uz": "*Two* sonidan keyin *woman* soʻzining *-s* siz koʻplik shaklini yozing."
+     "uz": "*Two* sonidan keyin *woman* soʻzining *-s*siz koʻplik shaklini yozing."
     },
     "why": {
      "en": "After Two, woman changes to women: Two women are talking near the school gate.",
@@ -335,7 +335,7 @@
     "hint": {
      "en": "Mouse has an irregular plural form without -s after two.",
      "ru": "У слова mouse после two особая форма множественного числа без -s.",
-     "uz": "*two* sonidan keyin *mouse* soʻzining *-s* siz maxsus koʻplik shakli ishlatiladi."
+     "uz": "*two* sonidan keyin *mouse* soʻzining *-s*siz maxsus koʻplik shakli ishlatiladi."
     },
     "why": {
      "en": "The irregular plural of mouse is mice: There are two small white mice in the cage.",
@@ -365,7 +365,7 @@
     "hint": {
      "en": "Just like hands, use the plural form of foot without -s.",
      "ru": "Как и слово hands, поставьте foot во множественное число без -s.",
-     "uz": "*hands* kabi *foot* soʻzini ham *-s* siz koʻplik shaklida yozing."
+     "uz": "*hands* kabi *foot* soʻzini ham *-s*siz koʻplik shaklida yozing."
     },
     "why": {
      "en": "The irregular plural of foot is feet: Wash your hands and feet before you enter the room.",
@@ -582,12 +582,12 @@
      }
     ],
     "hint": {
-     "en": "Red apples is plural, and here on my desk shows they are near.",
+     "en": "The words *red apples* are plural, and here on my desk shows they are near.",
      "ru": "Red apples — множественное число, а слова here on my desk показывают, что они рядом.",
      "uz": "*red apples* — koʻplikda, *here on my desk* esa ular yaqinda ekanini bildiradi."
     },
     "why": {
-     "en": "Red apples is plural and here on my desk is near, so use These: These red apples here on my desk are very sweet.",
+     "en": "The words *red apples* are plural and here on my desk is near, so use These: These red apples here on my desk are very sweet.",
      "ru": "*Red apples* — множественное число, а *here on my desk* указывает на близость, поэтому ставится *These*: *These red apples here on my desk are very sweet.*",
      "uz": "*red apples* koʻplikda va *here on my desk* yaqinlikni bildiradi, shuning uchun *These* ishlatiladi: *These red apples here on my desk are very sweet.*"
     }
@@ -613,12 +613,12 @@
      }
     ],
     "hint": {
-     "en": "White houses is plural, and on that hill shows they are far away.",
+     "en": "The words *white houses* are plural, and on that hill shows they are far away.",
      "ru": "White houses — множественное число, а слова on that hill показывают, что дома далеко.",
      "uz": "*white houses* — koʻplikda, *on that hill* esa uylar uzoqda ekanini bildiradi."
     },
     "why": {
-     "en": "White houses is plural and on that hill is far, so use Those: Those white houses on that hill are very old.",
+     "en": "The words *white houses* are plural and on that hill is far, so use Those: Those white houses on that hill are very old.",
      "ru": "*White houses* — множественное число, а *on that hill* указывает на расстояние, поэтому ставится *Those*: *Those white houses on that hill are very old.*",
      "uz": "*white houses* koʻplikda va *on that hill* uzoqlikni bildiradi, shuning uchun *Those* ishlatiladi: *Those white houses on that hill are very old.*"
     }
@@ -627,7 +627,7 @@
     "type": "choice",
     "family": "demonstratives.mixed",
     "difficulty": 3,
-    "stimulus": "Please put ___ heavy boxes right here next to my chair.",
+    "stimulus": "___ heavy boxes right here next to my chair are full of books.",
     "answer": "these",
     "options": [
      {
@@ -644,14 +644,14 @@
      }
     ],
     "hint": {
-     "en": "Heavy boxes is plural, and right here next to my chair means near.",
+     "en": "The words *heavy boxes* are plural, and right here next to my chair means near.",
      "ru": "Heavy boxes — множественное число, а слова right here next to my chair означают «рядом».",
      "uz": "*heavy boxes* — koʻplikda, *right here next to my chair* esa «shu yerda, yonimda» degani."
     },
     "why": {
-     "en": "Heavy boxes is plural and right here is near, so use these: Please put these heavy boxes right here next to my chair.",
-     "ru": "*Heavy boxes* — множественное число, а *right here* указывает на близость, поэтому нужно *these*: *Please put these heavy boxes right here next to my chair.*",
-     "uz": "*heavy boxes* koʻplikda va *right here* yaqinlikni bildiradi, shuning uchun *these* ishlatiladi: *Please put these heavy boxes right here next to my chair.*"
+     "en": "More than one box, and right here means near: These heavy boxes right here next to my chair are full of books.",
+     "ru": "Коробок несколько, и right here значит рядом: *These heavy boxes right here next to my chair are full of books.*",
+     "uz": "Qutilar bir nechta, *right here* esa yaqinda degani: *These heavy boxes right here next to my chair are full of books.*"
     }
    },
    {
@@ -878,7 +878,7 @@
     "id": "en.mis.adjective.after-noun",
     "title": {
      "en": "Adjective placed after the noun instead of before it",
-     "ru": "Прилагательное поставлено после существительного вместо позиции перед ним",
+     "ru": "Прилагательное стоит после существительного, а не перед ним",
      "uz": "Sifat otdan oldin emas, otdan keyin qoʻyilgan"
     },
     "affects": [
@@ -985,7 +985,7 @@
     "why": {
      "en": "Place is before the adjective big without -s: Our new classroom is big.",
      "ru": "После подлежащего ставится *is* + прилагательное *big* без *-s*: *Our new classroom is big.*",
-     "uz": "Egadan keyin *is* + *-s* siz *big* sifati qoʻyiladi: *Our new classroom is big.*"
+     "uz": "Egadan keyin *is* + *-s*siz *big* sifati qoʻyiladi: *Our new classroom is big.*"
     }
    },
    {
@@ -1260,7 +1260,7 @@
     "why": {
      "en": "With All the students (plural), use are happy without -s: All the students in our class are happy today.",
      "ru": "С подлежащим *All the students* используется *are happy* без *-s*: *All the students in our class are happy today.*",
-     "uz": "*All the students* egasi bilan *-s* siz *are happy* ishlatiladi: *All the students in our class are happy today.*"
+     "uz": "*All the students* egasi bilan *-s*siz *are happy* ishlatiladi: *All the students in our class are happy today.*"
     }
    },
    {

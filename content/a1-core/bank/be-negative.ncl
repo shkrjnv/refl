@@ -35,8 +35,8 @@ in
   ],
   explanations = [
     micro "en.mis.be.do-support-negative" "be-do-support-negative" "en" "Use *am not*, *isn't*, or *aren't* before nouns, adjectives, and places, not *don't* or *doesn't*.",
-    micro "en.mis.be.do-support-negative" "be-do-support-negative" "ru" "С существительными, прилагательными и местом используется *am not*, *isn't* или *aren't*, а не *don't* или *doesn't*.",
-    micro "en.mis.be.do-support-negative" "be-do-support-negative" "uz" "Ot, sifat va joy nomlari bilan *don't* yoki *doesn't* emas, *am not*, *isn't* yoki *aren't* ishlatiladi.",
+    micro "en.mis.be.do-support-negative" "be-do-support-negative" "ru" "С существительными, прилагательными и указаниями места используется *am not*, *isn't* или *aren't*, а не *don't* или *doesn't*.",
+    micro "en.mis.be.do-support-negative" "be-do-support-negative" "uz" "Ot, sifat va joyni bildiruvchi soʻzlar bilan *don't* yoki *doesn't* emas, *am not*, *isn't* yoki *aren't* ishlatiladi.",
     micro "en.mis.be.not-before-be" "be-not-before-be" "en" "Place *not* after *am*, *is*, or *are* (*I am not*, *he is not*), never before the verb.",
     micro "en.mis.be.not-before-be" "be-not-before-be" "ru" "Частица *not* ставится после *am*, *is* или *are* (*I am not*, *he is not*), а не перед глаголом.",
     micro "en.mis.be.not-before-be" "be-not-before-be" "uz" "*not* yuklamasi feʼldan oldin emas, *am*, *is* yoki *are* dan keyin qoʻyiladi (*I am not*, *he is not*).",
@@ -75,7 +75,7 @@ in
       stimulus = "The buses ___ cheap in this city.",
       answer = "aren't",
       options = [{ text = "isn't", misconception = "en.mis.be.wrong-person" }, { text = "don't", misconception = "en.mis.be.do-support-negative" }, { text = "not", misconception = "en.mis.be.drop-copula" }],
-      hint = { en = "The buses is plural (they), and cheap is an adjective.", ru = "The buses — множественное число (they), а cheap — прилагательное.", uz = "*The buses* — koʻplik (*they*), *cheap* esa sifat." },
+      hint = { en = "The words *the buses* are plural (they), and cheap is an adjective.", ru = "The buses — множественное число (they), а cheap — прилагательное.", uz = "*The buses* — koʻplik (*they*), *cheap* esa sifat." },
       why = { en = "With plural subjects like The buses, use aren't: The buses aren't cheap in this city.", ru = "С подлежащим во множественном числе *The buses* ставится *aren't*: *The buses aren't cheap in this city.*", uz = "Koʻplikdagi *The buses* egasi bilan *aren't* ishlatiladi: *The buses aren't cheap in this city.*" },
     },
     b.bank_task "choice" {
@@ -177,7 +177,7 @@ in
       accepted = ["aren't", "are not"],
       expected_wrong = [{ pattern = "isn't", misconception = "en.mis.be.wrong-person" }, { pattern = "don't", misconception = "en.mis.be.do-support-negative" }],
       hint = { en = "Check the ending of lessons: is the subject singular or plural?", ru = "Посмотрите на окончание слова lessons: подлежащее в единственном или множественном числе?", uz = "*lessons* soʻzining oxiriga qarang: ega birlikdami yoki koʻplikdami?" },
-      why = { en = "Our English lessons is plural (they), so use aren't: Our English lessons aren't difficult.", ru = "*Our English lessons* — множественное число (*they*), поэтому ставится *aren't*: *Our English lessons aren't difficult.*", uz = "*Our English lessons* — koʻplik (*they*), shuning uchun *aren't* ishlatiladi: *Our English lessons aren't difficult.*" },
+      why = { en = "The words *our English lessons* are plural (they), so use aren't: Our English lessons aren't difficult.", ru = "*Our English lessons* — множественное число (*they*), поэтому ставится *aren't*: *Our English lessons aren't difficult.*", uz = "*Our English lessons* — koʻplik (*they*), shuning uchun *aren't* ishlatiladi: *Our English lessons aren't difficult.*" },
     },
     b.bank_task "gap_fill" {
       group = "be-negative",

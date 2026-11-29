@@ -49,9 +49,9 @@ in
     micro "en.mis.present.simple-vs-continuous" "present-simple-vs-continuous" "en" "For regular habits with words like *every day* or *usually*, use the base verb (*I go*, *they play*), not *am/is/are + -ing*.",
     micro "en.mis.present.simple-vs-continuous" "present-simple-vs-continuous" "ru" "Для регулярных действий со словами *every day* или *usually* нужна простая форма (*I go*, *they play*), а не *am/is/are + -ing*.",
     micro "en.mis.present.simple-vs-continuous" "present-simple-vs-continuous" "uz" "*every day* yoki *usually* kabi soʻzlar bilan muntazam harakatlar uchun *am/is/are + -ing* emas, oddiy shakl (*I go*, *they play*) ishlatiladi.",
-    micro "en.mis.present.bare-ing-without-be" "present-bare-ing-without-be" "en" "A verb ending in *-ing* cannot stand alone after a subject. For facts and habits, use the simple present form (*we live*, *he works*).",
-    micro "en.mis.present.bare-ing-without-be" "present-bare-ing-without-be" "ru" "Глагол с окончанием *-ing* не может сам по себе быть сказуемым. Для фактов и привычек нужна форма Present Simple (*we live*, *he works*).",
-    micro "en.mis.present.bare-ing-without-be" "present-bare-ing-without-be" "uz" "*-ing* bilan tugagan feʼl egadan keyin yolgʻiz oʻzi kesim boʻla olmaydi. Fakt va odatlar uchun Present Simple shakli (*we live*, *he works*) ishlatiladi.",
+    micro "en.mis.present.bare-ing-without-be" "present-bare-ing-without-be" "en" "A verb with -ing needs am, is or are before it: *Our teacher is speaking*, not *Our teacher speaking*. For a habit, use the simple form: *We live here*.",
+    micro "en.mis.present.bare-ing-without-be" "present-bare-ing-without-be" "ru" "Глаголу с -ing нужен am, is или are: *Our teacher is speaking*, а не *Our teacher speaking*. Для привычки — простая форма: *We live here*.",
+    micro "en.mis.present.bare-ing-without-be" "present-bare-ing-without-be" "uz" "-ing li feʼldan oldin am, is yoki are kerak: *Our teacher speaking* emas, *Our teacher is speaking*. Odatiy ish uchun oddiy shakl: *We live here*.",
   ],
   items = [
     b.bank_task "choice" {
@@ -111,7 +111,7 @@ in
       stimulus = "My parents ___ at a big hospital in Tashkent.",
       answer = "work",
       options = [{ text = "works", misconception = "en.mis.present.overuse-third-person-s" }, { text = "working", misconception = "en.mis.present.bare-ing-without-be" }, { text = "are work", misconception = "en.mis.be.am-agree" }],
-      hint = { en = "My parents is plural (they). Choose the verb form for they.", ru = "My parents — множественное число (they). Выберите форму глагола для they.", uz = "*My parents* — koʻplikda (*they*). *they* uchun mos feʼl shaklini tanlang." },
+      hint = { en = "The words *my parents* are plural (they). Choose the verb form for they.", ru = "My parents — множественное число (they). Выберите форму глагола для they.", uz = "*My parents* — koʻplikda (*they*). *they* uchun mos feʼl shaklini tanlang." },
       why = { en = "My parents equals they, so use the base form work: My parents work at a big hospital in Tashkent.", ru = "*My parents* — это *they*, поэтому используется начальная форма *work*: *My parents work at a big hospital in Tashkent.*", uz = "*My parents* — bu *they*, shuning uchun asosiy shakl *work* ishlatiladi: *My parents work at a big hospital in Tashkent.*" },
     },
     b.bank_task "choice" {
@@ -188,7 +188,7 @@ in
       answer = "study",
       accepted = ["study"],
       expected_wrong = [{ pattern = "studies", misconception = "en.mis.present.overuse-third-person-s" }, { pattern = "are studying", misconception = "en.mis.present.simple-vs-continuous", confuses_with = "en.gram.present-continuous.affirmative" }],
-      hint = { en = "The students is plural (they), and every evening marks a routine.", ru = "The students — множественное число (they), а every evening указывает на регулярность.", uz = "*The students* — koʻplikda (*they*), *every evening* esa doimiylikni bildiradi." },
+      hint = { en = "The words *the students* are plural (they), and every evening marks a routine.", ru = "The students — множественное число (they), а every evening указывает на регулярность.", uz = "*The students* — koʻplikda (*they*), *every evening* esa doimiylikni bildiradi." },
       why = { en = "The students equals they, and every evening marks a habit, so use study: The students in our class study every evening.", ru = "*The students* — это *they*, а *every evening* указывает на привычку, поэтому ставится *study*: *The students in our class study every evening.*", uz = "*The students* — bu *they*, *every evening* esa odatni bildiradi, shuning uchun *study* ishlatiladi: *The students in our class study every evening.*" },
     },
     b.bank_task "gap_fill" {
