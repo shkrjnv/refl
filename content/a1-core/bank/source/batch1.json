@@ -75,7 +75,7 @@
     "micro": {
      "en": "Use a subject pronoun (*he*, *she*, *they*) alone before a verb, not a possessive word (*his*, *her*, *their*) without a noun.",
      "ru": "Без существительного перед глаголом нужно личное местоимение (*he*, *she*, *they*), а не притяжательное (*his*, *her*, *their*).",
-     "uz": "Otsiz yolgʻiz oʻzi kelganda harakat soʻzidan oldin kishilik olmoshi (*he*, *she*, *they*) ishlatiladi, egalik olmoshi (*his*, *her*, *their*) emas."
+     "uz": "Otsiz yolgʻiz oʻzi kelganda feʼldan oldin kishilik olmoshi (*he*, *she*, *they*) ishlatiladi, egalik olmoshi (*his*, *her*, *their*) emas."
     }
    }
   ],
@@ -134,7 +134,7 @@
     "hint": {
      "en": "Who does the second part talk about, and which pronoun goes before a verb?",
      "ru": "О ком говорится во второй части и какое местоимение ставится перед глаголом?",
-     "uz": "Ikkinchi qismda kim haqida gap ketmoqda va harakat soʻzidan oldin qaysi olmosh keladi?"
+     "uz": "Ikkinchi qismda kim haqida gap ketmoqda va feʼldan oldin qaysi olmosh keladi?"
     },
     "why": {
      "en": "My sister is a woman, so use she: she works at a school. Place she before the verb works.",
@@ -225,9 +225,9 @@
      }
     ],
     "hint": {
-     "en": "Which subject pronoun always goes with am?",
-     "ru": "Какое местоимение-подлежащее всегда используется с формой am?",
-     "uz": "*am* shakli bilan har doim qaysi ega olmoshi ishlatiladi?"
+     "en": "Am needs a subject before it. Which option can be a subject?",
+     "ru": "Перед am нужно подлежащее. Какой из вариантов может быть подлежащим?",
+     "uz": "*am* dan oldin ega kerak. Qaysi variant ega boʻla oladi?"
     },
     "why": {
      "en": "Use the subject pronoun I with am: I am tired after a long day at work. English requires a subject before am.",
@@ -412,7 +412,7 @@
      "uz": "Ingliz tilida bino va joylar odamlar uchun emas, narsalar uchun ishlatiladigan olmosh bilan almashtiriladi."
     },
     "why": {
-     "en": "A school is a singular place, so replace it with it: it has a football field.",
+     "en": "A school is one place, a thing and not a person, so use it: Our school is big, and it has a football field.",
      "ru": "Школа — это неодушевлённый предмет в единственном числе, поэтому нужно *it*: *it has a football field.*",
      "uz": "Maktab birlikdagi jonsiz narsa, shuning uchun *it* ishlatiladi: *it has a football field.*"
     }
@@ -442,7 +442,7 @@
      "uz": "*work* soʻzidan oldin ega boʻlib keladigan koʻplikdagi kishilik olmoshini yozing."
     },
     "why": {
-     "en": "My parents is plural, so use the subject pronoun they before work: they work together.",
+     "en": "The words *my parents* are plural, so use the subject pronoun they before work: they work together.",
      "ru": "*My parents* — множественное число, поэтому перед глаголом *work* нужно подлежащее *they*: *they work together.*",
      "uz": "*My parents* — koʻplik, shuning uchun *work* dan oldin *they* egasi keladi: *they work together.*"
     }
@@ -457,7 +457,7 @@
     "id": "en.mis.be.wrong-person",
     "title": {
      "en": "be does not match the subject",
-     "ru": "Форма be не по подлежащему",
+     "ru": "Форма be не согласована с подлежащим",
      "uz": "be ning shakli egaga mos emas"
     },
     "affects": [
@@ -655,7 +655,7 @@
      "uz": "Koʻplikdagi *These buses* egasiga eʼtibor bering."
     },
     "why": {
-     "en": "These buses is plural (they), so use are: These buses are always full in the morning.",
+     "en": "The words *these buses* are plural (they), so use are: These buses are always full in the morning.",
      "ru": "*These buses* — множественное число (*they*), поэтому нужна форма *are*: *These buses are always full in the morning.*",
      "uz": "*These buses* — koʻplik (*they*), shuning uchun *are* shakli ishlatiladi: *These buses are always full in the morning.*"
     }
@@ -1099,7 +1099,7 @@
     "hint": {
      "en": "Check the last letter of box: nouns ending in -x need an extra letter before -s.",
      "ru": "Посмотрите на последнюю букву слова box: после -x перед -s нужна гласная.",
-     "uz": "*box* soʻzining oxirgi harfiga qarang: *-x* dan keyin koʻplikda *-es* qoʻshiladi."
+     "uz": "*box* soʻzining oxirgi harfiga qarang: *-x* bilan tugagan otlarga *-s* dan oldin yana bir harf kerak."
     },
     "why": {
      "en": "Box ends in -x, so add -es after four: four heavy boxes on the office desk.",
@@ -1219,9 +1219,9 @@
      }
     ],
     "hint": {
-     "en": "There is no article before expensive, so use plural. Watch ends in -ch.",
-     "ru": "Перед expensive нет артикля, значит нужно множественное число. Слово watch оканчивается на -ch.",
-     "uz": "*expensive* oldida artikl yoʻq, demak koʻplik kerak. *watch* soʻzi *-ch* bilan tugaydi."
+     "en": "A shop sells many of them, so use the plural. Watch ends in -ch.",
+     "ru": "Магазин продаёт много таких вещей, поэтому нужно множественное число. Watch оканчивается на -ch.",
+     "uz": "Doʻkon bunday narsalardan koʻp sotadi, shuning uchun koʻplik kerak. *watch* *-ch* bilan tugaydi."
     },
     "why": {
      "en": "Watch ends in -ch, so add -es for the plural: sells expensive watches.",
@@ -1323,7 +1323,7 @@
     "type": "gap_fill",
     "family": "plural-regular.mixed",
     "difficulty": 3,
-    "stimulus": "Our teacher tells two short ___ (story) at every lesson.",
+    "stimulus": "Our teacher tells two short ___ (story) in every lesson.",
     "answer": "stories",
     "accepted": [
      "stories"
@@ -1344,9 +1344,9 @@
      "uz": "*story* soʻzidagi *-y* dan oldingi harfga qarang va undosh + *y* qoidasini qoʻllang."
     },
     "why": {
-     "en": "In story, -y follows the consonant r, so change -y to -ies: two short stories at every lesson.",
-     "ru": "В слове *story* перед *-y* стоит согласная *r*, поэтому *-y* меняется на *-ies*: *two short stories at every lesson.*",
-     "uz": "*story* soʻzida *-y* dan oldin *r* undoshi kelgani uchun *-y* harfi *-ies* ga oʻzgaradi: *two short stories at every lesson.*"
+     "en": "In story, -y follows the consonant r, so change -y to -ies: two short stories in every lesson.",
+     "ru": "В слове *story* перед *-y* стоит согласная *r*, поэтому *-y* меняется на *-ies*: *two short stories in every lesson.*",
+     "uz": "*story* soʻzida *-y* dan oldin *r* undoshi kelgani uchun *-y* harfi *-ies* ga oʻzgaradi: *two short stories in every lesson.*"
     }
    }
   ]

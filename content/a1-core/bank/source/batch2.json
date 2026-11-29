@@ -24,8 +24,8 @@
     },
     "micro": {
      "en": "Use *am not*, *isn't*, or *aren't* before nouns, adjectives, and places, not *don't* or *doesn't*.",
-     "ru": "С существительными, прилагательными и местом используется *am not*, *isn't* или *aren't*, а не *don't* или *doesn't*.",
-     "uz": "Ot, sifat va joy nomlari bilan *don't* yoki *doesn't* emas, *am not*, *isn't* yoki *aren't* ishlatiladi."
+     "ru": "С существительными, прилагательными и указаниями места используется *am not*, *isn't* или *aren't*, а не *don't* или *doesn't*.",
+     "uz": "Ot, sifat va joyni bildiruvchi soʻzlar bilan *don't* yoki *doesn't* emas, *am not*, *isn't* yoki *aren't* ishlatiladi."
     }
    },
    {
@@ -138,7 +138,7 @@
      }
     ],
     "hint": {
-     "en": "The buses is plural (they), and cheap is an adjective.",
+     "en": "The words *the buses* are plural (they), and cheap is an adjective.",
      "ru": "The buses — множественное число (they), а cheap — прилагательное.",
      "uz": "*The buses* — koʻplik (*they*), *cheap* esa sifat."
     },
@@ -393,7 +393,7 @@
      "uz": "*lessons* soʻzining oxiriga qarang: ega birlikdami yoki koʻplikdami?"
     },
     "why": {
-     "en": "Our English lessons is plural (they), so use aren't: Our English lessons aren't difficult.",
+     "en": "The words *our English lessons* are plural (they), so use aren't: Our English lessons aren't difficult.",
      "ru": "*Our English lessons* — множественное число (*they*), поэтому ставится *aren't*: *Our English lessons aren't difficult.*",
      "uz": "*Our English lessons* — koʻplik (*they*), shuning uchun *aren't* ishlatiladi: *Our English lessons aren't difficult.*"
     }
@@ -455,9 +455,9 @@
      "ru": 0.45
     },
     "micro": {
-     "en": "Use *Am*, *Is*, or *Are* before the subject in questions with nouns, adjectives, and places, not *Do* or *Does*.",
-     "ru": "В вопросах с существительными, прилагательными и местом перед подлежащим ставится *Am*, *Is* или *Are*, а не *Do* или *Does*.",
-     "uz": "Ot, sifat va joy nomlari bilan savollarda egadan oldin *Do* yoki *Does* emas, *Am*, *Is* yoki *Are* qoʻyiladi."
+     "en": "Before a noun, an adjective, a place or an -ing verb, a question starts with Am, Is or Are, not Do or Does: *Is she at home?*, *Is he working?*",
+     "ru": "Перед существительным, прилагательным, указанием места или глаголом с -ing вопрос начинается с Am, Is или Are, а не с Do или Does: *Is she at home?*, *Is he working?*",
+     "uz": "Ot, sifat, joyni bildiruvchi soʻz yoki *-ing* li feʼl bilan savol *Do* yoki *Does* bilan emas, *Am*, *Is* yoki *Are* bilan boshlanadi: *Is she at home?*, *Is he working?*"
     }
    }
   ],
@@ -576,12 +576,12 @@
      }
     ],
     "hint": {
-     "en": "Look at the subject after the blank: your parents is plural (they).",
+     "en": "Look at the subject after the blank: the words *your parents* are plural (they).",
      "ru": "Посмотрите на подлежащее после пропуска: your parents — множественное число (they).",
      "uz": "Boʻsh joydan keyingi egaga qarang: *your parents* — koʻplik (*they*)."
     },
     "why": {
-     "en": "Your parents is plural (they), so use are before the subject: Where are your parents from?",
+     "en": "The words *your parents* are plural (they), so use are before the subject: Where are your parents from?",
      "ru": "*Your parents* — множественное число (*they*), поэтому перед подлежащим ставится *are*: *Where are your parents from?*",
      "uz": "*Your parents* — koʻplik (*they*), shuning uchun egadan oldin *are* qoʻyiladi: *Where are your parents from?*"
     }
@@ -607,7 +607,7 @@
      }
     ],
     "hint": {
-     "en": "Find the main noun in the subject: books is plural.",
+     "en": "Find the main noun in the subject: the word *books* is plural.",
      "ru": "Найдите главное слово в подлежащем: books — множественное число.",
      "uz": "Egadagi asosiy soʻzni toping: *books* — koʻplikda."
     },
@@ -822,7 +822,7 @@
      }
     ],
     "hint": {
-     "en": "Your brothers is plural (they), and the verb comes before the subject after Where.",
+     "en": "The words *your brothers* are plural (they), and the verb comes before the subject after Where.",
      "ru": "Your brothers — множественное число (they), а в вопросе после Where глагол ставится перед подлежащим.",
      "uz": "*Your brothers* — koʻplik (*they*), *Where* dan keyingi savolda esa feʼl egadan oldin turadi."
     },
@@ -967,12 +967,12 @@
      }
     ],
     "hint": {
-     "en": "Three apples is plural. Choose the phrase for plural nouns in a place.",
+     "en": "The words *three apples* are plural. Choose the phrase for plural nouns in a place.",
      "ru": "Three apples — множественное число. Выберите оборот для множественного числа.",
      "uz": "*Three apples* — koʻplik. Joyda koʻplikdagi narsalar borligini aytish uchun mos iborani tanlang."
     },
     "why": {
-     "en": "Three apples is plural, so use There are: There are three apples on the kitchen table.",
+     "en": "The words *three apples* are plural, so use There are: There are three apples on the kitchen table.",
      "ru": "*Three apples* — множественное число, поэтому ставится *There are*: *There are three apples on the kitchen table.*",
      "uz": "*Three apples* — koʻplik, shuning uchun *There are* ishlatiladi: *There are three apples on the kitchen table.*"
     }
@@ -1029,12 +1029,12 @@
      }
     ],
     "hint": {
-     "en": "Many shops is plural, and you must include the verb be after There.",
+     "en": "The words *many shops* are plural, and you must include the verb be after There.",
      "ru": "Many shops — множественное число, и после There обязательно нужен глагол be.",
      "uz": "*Many shops* — koʻplik, *There* dan keyin esa albatta *be* feʼli boʻlishi kerak."
     },
     "why": {
-     "en": "Many shops is plural, so use There are: There are many shops on this street in Tashkent.",
+     "en": "The words *many shops* are plural, so use There are: There are many shops on this street in Tashkent.",
      "ru": "*Many shops* — множественное число, поэтому ставится *There are*: *There are many shops on this street in Tashkent.*",
      "uz": "*Many shops* — koʻplik, shuning uchun *There are* ishlatiladi: *There are many shops on this street in Tashkent.*"
     }
@@ -1124,9 +1124,9 @@
      }
     ],
     "hint": {
-     "en": "A bank is singular. Use the singular form with there.",
-     "ru": "A bank — единственное число. Используйте форму единственного числа с there.",
-     "uz": "*A bank* — birlikda. *there* bilan birlik shaklini yozing."
+     "en": "Look at the noun after the gap: one thing or more than one?",
+     "ru": "Посмотрите на существительное после пропуска: один предмет или несколько?",
+     "uz": "Boʻsh joydan keyingi otga qarang: bitta narsami yoki bir nechtami?"
     },
     "why": {
      "en": "A bank is singular, so write There is: There is a bank next to the post office.",
@@ -1155,12 +1155,12 @@
      }
     ],
     "hint": {
-     "en": "Twelve desks is plural. Use the plural form with there.",
-     "ru": "Twelve desks — множественное число. Используйте форму множественного числа с there.",
-     "uz": "*Twelve desks* — koʻplik. *there* bilan koʻplik shaklini yozing."
+     "en": "Look at the noun after the gap: one thing or more than one?",
+     "ru": "Посмотрите на существительное после пропуска: один предмет или несколько?",
+     "uz": "Boʻsh joydan keyingi otga qarang: bitta narsami yoki bir nechtami?"
     },
     "why": {
-     "en": "Twelve desks is plural, so use There are: There are twelve desks in our classroom.",
+     "en": "The words *twelve desks* are plural, so use There are: There are twelve desks in our classroom.",
      "ru": "*Twelve desks* — множественное число, поэтому используется *There are*: *There are twelve desks in our classroom.*",
      "uz": "*Twelve desks* — koʻplik, shuning uchun *There are* ishlatiladi: *There are twelve desks in our classroom.*"
     }
@@ -1186,9 +1186,9 @@
      }
     ],
     "hint": {
-     "en": "A cat is one animal, so use the singular form of there + be.",
-     "ru": "A cat — одно животное, поэтому нужна форма единственного числа оборота there + be.",
-     "uz": "*A cat* — bitta hayvon, shuning uchun *there + be* ning birlik shaklini yozing."
+     "en": "Look at the noun after the gap: one thing or more than one?",
+     "ru": "Посмотрите на существительное после пропуска: один предмет или несколько?",
+     "uz": "Boʻsh joydan keyingi otga qarang: bitta narsami yoki bir nechtami?"
     },
     "why": {
      "en": "A cat is singular, so use there is: Look, there is a cat under that car.",
@@ -1216,12 +1216,12 @@
      }
     ],
     "hint": {
-     "en": "Many people is plural, so choose the plural form with there.",
-     "ru": "Many people — множественное число, поэтому выберите форму множественного числа с there.",
-     "uz": "*Many people* — koʻplik, shuning uchun *there* bilan koʻplik shaklini tanlang."
+     "en": "Look at the noun after the gap: one thing or more than one?",
+     "ru": "Посмотрите на существительное после пропуска: один предмет или несколько?",
+     "uz": "Boʻsh joydan keyingi otga qarang: bitta narsami yoki bir nechtami?"
     },
     "why": {
-     "en": "Many people is plural, so use there are: Today there are many people in the city park.",
+     "en": "The words *many people* are plural, so use there are: Today there are many people in the city park.",
      "ru": "*Many people* — множественное число, поэтому используется *there are*: *Today there are many people in the city park.*",
      "uz": "*Many people* — koʻplik, shuning uchun *there are* ishlatiladi: *Today there are many people in the city park.*"
     }
@@ -1277,12 +1277,12 @@
      }
     ],
     "hint": {
-     "en": "Four new apartment buildings is plural, so match there + be to it.",
+     "en": "The words *four new apartment buildings* are plural, so match there + be to it.",
      "ru": "Four new apartment buildings — множественное число, согласуйте с ним оборот there + be.",
      "uz": "*Four new apartment buildings* — koʻplik, *there + be* iborasini unga moslang."
     },
     "why": {
-     "en": "Four new apartment buildings is plural, so use there are: Near the station, there are four new apartment buildings.",
+     "en": "The words *four new apartment buildings* are plural, so use there are: Near the station, there are four new apartment buildings.",
      "ru": "*Four new apartment buildings* — множественное число, поэтому используется *there are*: *Near the station, there are four new apartment buildings.*",
      "uz": "*Four new apartment buildings* — koʻplik, shuning uchun *there are* ishlatiladi: *Near the station, there are four new apartment buildings.*"
     }

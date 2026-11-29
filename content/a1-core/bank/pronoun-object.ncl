@@ -75,8 +75,8 @@ in
       stimulus = "Those red apples look fresh. Look at ___ on the table.",
       answer = "them",
       options = [{ text = "they", misconception = "en.mis.pronoun.subject-as-object" }, { text = "it", misconception = "en.mis.pronoun.wrong-gender-number" }, { text = "their", misconception = "en.mis.pronoun.possessive-as-object" }],
-      hint = { en = "Those red apples is plural, and the pronoun follows the preposition at.", ru = "Those red apples — множественное число, а местоимение стоит после предлога at.", uz = "*Those red apples* — koʻplikda, olmosh esa *at* predlogidan keyin kelgan." },
-      why = { en = "Those red apples is plural, and after the preposition at use them: Look at them on the table.", ru = "*Those red apples* — множественное число, поэтому после предлога *at* ставится *them*: *Look at them on the table.*", uz = "*Those red apples* — koʻplik, shuning uchun *at* predlogidan keyin *them* ishlatiladi: *Look at them on the table.*" },
+      hint = { en = "The words *those red apples* are plural, and the pronoun follows the preposition at.", ru = "Those red apples — множественное число, а местоимение стоит после предлога at.", uz = "*Those red apples* — koʻplikda, olmosh esa *at* predlogidan keyin kelgan." },
+      why = { en = "The words *those red apples* are plural, and after the preposition at use them: Look at them on the table.", ru = "*Those red apples* — множественное число, поэтому после предлога *at* ставится *them*: *Look at them on the table.*", uz = "*Those red apples* — koʻplik, shuning uchun *at* predlogidan keyin *them* ishlatiladi: *Look at them on the table.*" },
     },
     b.bank_task "choice" {
       group = "pronoun-object",
@@ -163,8 +163,8 @@ in
       answer = "him",
       accepted = ["him"],
       expected_wrong = [{ pattern = "he", misconception = "en.mis.pronoun.subject-as-object" }, { pattern = "his", misconception = "en.mis.pronoun.possessive-as-object" }],
-      hint = { en = "Use the object form of he after the preposition to.", ru = "Поставьте объектную форму местоимения he после предлога to.", uz = "*to* predlogidan keyin *he* olmoshining toʻldiruvchi shaklini yozing." },
-      why = { en = "After the preposition to, he becomes him: I sit next to him.", ru = "После предлога *to* местоимение *he* меняется на *him*: *I sit next to him.*", uz = "*to* predlogidan keyin *he* olmoshi *him* ga oʻzgaradi: *I sit next to him.*" },
+      hint = { en = "Use the object form of he after next to.", ru = "После next to нужна объектная форма he.", uz = "*next to* dan keyin *he* ning obyekt shakli kerak." },
+      why = { en = "After the preposition next to, he becomes him: I sit next to him.", ru = "После предлога *next to* местоимение *he* меняется на *him*: *I sit next to him.*", uz = "*next to* predlogidan keyin *he* olmoshi *him* ga oʻzgaradi: *I sit next to him.*" },
     },
     b.bank_task "gap_fill" {
       group = "pronoun-object",

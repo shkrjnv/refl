@@ -75,8 +75,8 @@ in
       stimulus = "___ three apples on the kitchen table.",
       answer = "There are",
       options = [{ text = "There is", misconception = "en.mis.there.number-mismatch" }, { text = "It is", misconception = "en.mis.there.it-instead-of-there" }, { text = "Have", misconception = "en.mis.there.have-instead-of-there" }],
-      hint = { en = "Three apples is plural. Choose the phrase for plural nouns in a place.", ru = "Three apples — множественное число. Выберите оборот для множественного числа.", uz = "*Three apples* — koʻplik. Joyda koʻplikdagi narsalar borligini aytish uchun mos iborani tanlang." },
-      why = { en = "Three apples is plural, so use There are: There are three apples on the kitchen table.", ru = "*Three apples* — множественное число, поэтому ставится *There are*: *There are three apples on the kitchen table.*", uz = "*Three apples* — koʻplik, shuning uchun *There are* ishlatiladi: *There are three apples on the kitchen table.*" },
+      hint = { en = "The words *three apples* are plural. Choose the phrase for plural nouns in a place.", ru = "Three apples — множественное число. Выберите оборот для множественного числа.", uz = "*Three apples* — koʻplik. Joyda koʻplikdagi narsalar borligini aytish uchun mos iborani tanlang." },
+      why = { en = "The words *three apples* are plural, so use There are: There are three apples on the kitchen table.", ru = "*Three apples* — множественное число, поэтому ставится *There are*: *There are three apples on the kitchen table.*", uz = "*Three apples* — koʻplik, shuning uchun *There are* ishlatiladi: *There are three apples on the kitchen table.*" },
     },
     b.bank_task "choice" {
       group = "there-is-are",
@@ -99,8 +99,8 @@ in
       stimulus = "___ many shops on this street in Tashkent.",
       answer = "There are",
       options = [{ text = "There is", misconception = "en.mis.there.number-mismatch" }, { text = "There", misconception = "en.mis.be.drop-copula" }, { text = "It is", misconception = "en.mis.there.it-instead-of-there" }],
-      hint = { en = "Many shops is plural, and you must include the verb be after There.", ru = "Many shops — множественное число, и после There обязательно нужен глагол be.", uz = "*Many shops* — koʻplik, *There* dan keyin esa albatta *be* feʼli boʻlishi kerak." },
-      why = { en = "Many shops is plural, so use There are: There are many shops on this street in Tashkent.", ru = "*Many shops* — множественное число, поэтому ставится *There are*: *There are many shops on this street in Tashkent.*", uz = "*Many shops* — koʻplik, shuning uchun *There are* ishlatiladi: *There are many shops on this street in Tashkent.*" },
+      hint = { en = "The words *many shops* are plural, and you must include the verb be after There.", ru = "Many shops — множественное число, и после There обязательно нужен глагол be.", uz = "*Many shops* — koʻplik, *There* dan keyin esa albatta *be* feʼli boʻlishi kerak." },
+      why = { en = "The words *many shops* are plural, so use There are: There are many shops on this street in Tashkent.", ru = "*Many shops* — множественное число, поэтому ставится *There are*: *There are many shops on this street in Tashkent.*", uz = "*Many shops* — koʻplik, shuning uchun *There are* ishlatiladi: *There are many shops on this street in Tashkent.*" },
     },
     b.bank_task "choice" {
       group = "there-is-are",
@@ -136,7 +136,7 @@ in
       answer = "There is",
       accepted = ["There is", "There's", "there is", "there's"],
       expected_wrong = [{ pattern = "There are", misconception = "en.mis.there.number-mismatch" }, { pattern = "There", misconception = "en.mis.be.drop-copula" }],
-      hint = { en = "A bank is singular. Use the singular form with there.", ru = "A bank — единственное число. Используйте форму единственного числа с there.", uz = "*A bank* — birlikda. *there* bilan birlik shaklini yozing." },
+      hint = { en = "Look at the noun after the gap: one thing or more than one?", ru = "Посмотрите на существительное после пропуска: один предмет или несколько?", uz = "Boʻsh joydan keyingi otga qarang: bitta narsami yoki bir nechtami?" },
       why = { en = "A bank is singular, so write There is: There is a bank next to the post office.", ru = "*A bank* — единственное число, поэтому пишется *There is*: *There is a bank next to the post office.*", uz = "*A bank* — birlikda, shuning uchun *There is* yoziladi: *There is a bank next to the post office.*" },
     },
     b.bank_task "gap_fill" {
@@ -149,8 +149,8 @@ in
       answer = "There are",
       accepted = ["There are", "there are"],
       expected_wrong = [{ pattern = "There is", misconception = "en.mis.there.number-mismatch" }, { pattern = "There's", misconception = "en.mis.there.number-mismatch" }],
-      hint = { en = "Twelve desks is plural. Use the plural form with there.", ru = "Twelve desks — множественное число. Используйте форму множественного числа с there.", uz = "*Twelve desks* — koʻplik. *there* bilan koʻplik shaklini yozing." },
-      why = { en = "Twelve desks is plural, so use There are: There are twelve desks in our classroom.", ru = "*Twelve desks* — множественное число, поэтому используется *There are*: *There are twelve desks in our classroom.*", uz = "*Twelve desks* — koʻplik, shuning uchun *There are* ishlatiladi: *There are twelve desks in our classroom.*" },
+      hint = { en = "Look at the noun after the gap: one thing or more than one?", ru = "Посмотрите на существительное после пропуска: один предмет или несколько?", uz = "Boʻsh joydan keyingi otga qarang: bitta narsami yoki bir nechtami?" },
+      why = { en = "The words *twelve desks* are plural, so use There are: There are twelve desks in our classroom.", ru = "*Twelve desks* — множественное число, поэтому используется *There are*: *There are twelve desks in our classroom.*", uz = "*Twelve desks* — koʻplik, shuning uchun *There are* ishlatiladi: *There are twelve desks in our classroom.*" },
     },
     b.bank_task "gap_fill" {
       group = "there-is-are",
@@ -162,7 +162,7 @@ in
       answer = "there is",
       accepted = ["there is", "there's"],
       expected_wrong = [{ pattern = "there are", misconception = "en.mis.there.number-mismatch" }, { pattern = "they are", misconception = "en.mis.there.it-instead-of-there" }],
-      hint = { en = "A cat is one animal, so use the singular form of there + be.", ru = "A cat — одно животное, поэтому нужна форма единственного числа оборота there + be.", uz = "*A cat* — bitta hayvon, shuning uchun *there + be* ning birlik shaklini yozing." },
+      hint = { en = "Look at the noun after the gap: one thing or more than one?", ru = "Посмотрите на существительное после пропуска: один предмет или несколько?", uz = "Boʻsh joydan keyingi otga qarang: bitta narsami yoki bir nechtami?" },
       why = { en = "A cat is singular, so use there is: Look, there is a cat under that car.", ru = "*A cat* — единственное число, поэтому ставится *there is*: *Look, there is a cat under that car.*", uz = "*A cat* — birlikda, shuning uchun *there is* ishlatiladi: *Look, there is a cat under that car.*" },
     },
     b.bank_task "gap_fill" {
@@ -175,8 +175,8 @@ in
       answer = "there are",
       accepted = ["there are"],
       expected_wrong = [{ pattern = "there is", misconception = "en.mis.there.number-mismatch" }, { pattern = "it is", misconception = "en.mis.there.it-instead-of-there" }],
-      hint = { en = "Many people is plural, so choose the plural form with there.", ru = "Many people — множественное число, поэтому выберите форму множественного числа с there.", uz = "*Many people* — koʻplik, shuning uchun *there* bilan koʻplik shaklini tanlang." },
-      why = { en = "Many people is plural, so use there are: Today there are many people in the city park.", ru = "*Many people* — множественное число, поэтому используется *there are*: *Today there are many people in the city park.*", uz = "*Many people* — koʻplik, shuning uchun *there are* ishlatiladi: *Today there are many people in the city park.*" },
+      hint = { en = "Look at the noun after the gap: one thing or more than one?", ru = "Посмотрите на существительное после пропуска: один предмет или несколько?", uz = "Boʻsh joydan keyingi otga qarang: bitta narsami yoki bir nechtami?" },
+      why = { en = "The words *many people* are plural, so use there are: Today there are many people in the city park.", ru = "*Many people* — множественное число, поэтому используется *there are*: *Today there are many people in the city park.*", uz = "*Many people* — koʻplik, shuning uchun *there are* ishlatiladi: *Today there are many people in the city park.*" },
     },
     b.bank_task "gap_fill" {
       group = "there-is-are",
@@ -201,8 +201,8 @@ in
       answer = "there are",
       accepted = ["there are"],
       expected_wrong = [{ pattern = "there is", misconception = "en.mis.there.number-mismatch" }, { pattern = "there's", misconception = "en.mis.there.number-mismatch" }],
-      hint = { en = "Four new apartment buildings is plural, so match there + be to it.", ru = "Four new apartment buildings — множественное число, согласуйте с ним оборот there + be.", uz = "*Four new apartment buildings* — koʻplik, *there + be* iborasini unga moslang." },
-      why = { en = "Four new apartment buildings is plural, so use there are: Near the station, there are four new apartment buildings.", ru = "*Four new apartment buildings* — множественное число, поэтому используется *there are*: *Near the station, there are four new apartment buildings.*", uz = "*Four new apartment buildings* — koʻplik, shuning uchun *there are* ishlatiladi: *Near the station, there are four new apartment buildings.*" },
+      hint = { en = "The words *four new apartment buildings* are plural, so match there + be to it.", ru = "Four new apartment buildings — множественное число, согласуйте с ним оборот there + be.", uz = "*Four new apartment buildings* — koʻplik, *there + be* iborasini unga moslang." },
+      why = { en = "The words *four new apartment buildings* are plural, so use there are: Near the station, there are four new apartment buildings.", ru = "*Four new apartment buildings* — множественное число, поэтому используется *there are*: *Near the station, there are four new apartment buildings.*", uz = "*Four new apartment buildings* — koʻplik, shuning uchun *there are* ishlatiladi: *Near the station, there are four new apartment buildings.*" },
     },
   ],
 }

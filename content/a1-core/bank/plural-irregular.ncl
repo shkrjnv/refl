@@ -16,7 +16,7 @@ in
   misconceptions = [
     {
       id = "en.mis.plural.regular-s-on-irregular",
-      title = { en = "Regular -s added to an irregular plural noun", ru = "Окончание -s у существительного-исключения", uz = "Notoʻgʻri koʻplikdagi otga -s qoʻshilgan" },
+      title = { en = "Regular -s added to an irregular plural noun", ru = "Окончание -s у существительного-исключения", uz = "Istisno otga oddiy -s qoʻshilgan" },
       affects = ["en.gram.noun.plural-irregular"],
       origin = "overgeneralization",
       l1 = { uz = false, ru = false },
@@ -52,7 +52,7 @@ in
       answer = "children",
       options = [{ text = "childs", misconception = "en.mis.plural.regular-s-on-irregular" }, { text = "childrens", misconception = "en.mis.plural.double-plural-s" }, { text = "child", misconception = "en.mis.noun.singular-after-number" }],
       hint = { en = "Child has an irregular plural form without -s.", ru = "У слова child особая форма множественного числа без окончания -s.", uz = "*child* soʻzining *-s* qoʻshimchasisiz maxsus koʻplik shakli bor." },
-      why = { en = "The irregular plural of child is children without -s: There are ten children in our school yard now.", ru = "Множественное число от *child* — *children* без *-s*: *There are ten children in our school yard now.*", uz = "*child* soʻzining koʻplik shakli *-s* siz *children* boʻladi: *There are ten children in our school yard now.*" },
+      why = { en = "The irregular plural of child is children without -s: There are ten children in our school yard now.", ru = "Множественное число от *child* — *children* без *-s*: *There are ten children in our school yard now.*", uz = "*child* soʻzining koʻplik shakli *-s*siz *children* boʻladi: *There are ten children in our school yard now.*" },
     },
     b.bank_task "choice" {
       group = "plural-irregular",
@@ -75,8 +75,8 @@ in
       stimulus = "My little brother brushes his ___ every morning.",
       answer = "teeth",
       options = [{ text = "tooths", misconception = "en.mis.plural.regular-s-on-irregular" }, { text = "teeths", misconception = "en.mis.plural.double-plural-s" }, { text = "toothes", misconception = "en.mis.plural.regular-s-on-irregular" }],
-      hint = { en = "Tooth changes oo to ee in the plural without -s.", ru = "В слове tooth во множественном числе oo меняется на ee, а -s не добавляется.", uz = "*tooth* soʻzida koʻplikda *oo* harflari *ee* ga oʻzgaradi va *-s* qoʻshilmaydi." },
-      why = { en = "The irregular plural of tooth is teeth without -s: My little brother brushes his teeth every morning.", ru = "Множественное число от *tooth* — *teeth* без *-s*: *My little brother brushes his teeth every morning.*", uz = "*tooth* soʻzining koʻplik shakli *-s* siz *teeth*: *My little brother brushes his teeth every morning.*" },
+      hint = { en = "Tooth has an irregular plural: you do not add -s or -es.", ru = "У tooth неправильное множественное число: -s или -es не добавляются.", uz = "*tooth* koʻplikda istisno shaklga ega: *-s* yoki *-es* qoʻshilmaydi." },
+      why = { en = "The irregular plural of tooth is teeth without -s: My little brother brushes his teeth every morning.", ru = "Множественное число от *tooth* — *teeth* без *-s*: *My little brother brushes his teeth every morning.*", uz = "*tooth* soʻzining koʻplik shakli *-s*siz *teeth*: *My little brother brushes his teeth every morning.*" },
     },
     b.bank_task "choice" {
       group = "plural-irregular",
@@ -87,8 +87,8 @@ in
       stimulus = "Many ___ visit the central market in Tashkent on Sundays.",
       answer = "people",
       options = [{ text = "peoples", misconception = "en.mis.plural.double-plural-s" }, { text = "person", misconception = "en.mis.noun.singular-after-number" }, { text = "persones", misconception = "en.mis.plural.regular-s-on-irregular" }],
-      hint = { en = "After Many, use the irregular plural of person without -s.", ru = "После Many нужно множественное число от слова person без окончания -s.", uz = "*Many* soʻzidan keyin *person* ning *-s* siz koʻplik shaklini tanlang." },
-      why = { en = "The plural of person is people without -s: Many people visit the central market in Tashkent on Sundays.", ru = "Множественное число от *person* — *people* без *-s*: *Many people visit the central market in Tashkent on Sundays.*", uz = "*person* soʻzining koʻplik shakli *-s* siz *people*: *Many people visit the central market in Tashkent on Sundays.*" },
+      hint = { en = "After Many, use the irregular plural of person without -s.", ru = "После Many нужно множественное число от слова person без окончания -s.", uz = "*Many* soʻzidan keyin *person* ning *-s*siz koʻplik shaklini tanlang." },
+      why = { en = "The plural of person is people without -s: Many people visit the central market in Tashkent on Sundays.", ru = "Множественное число от *person* — *people* без *-s*: *Many people visit the central market in Tashkent on Sundays.*", uz = "*person* soʻzining koʻplik shakli *-s*siz *people*: *Many people visit the central market in Tashkent on Sundays.*" },
     },
     b.bank_task "choice" {
       group = "plural-irregular",
@@ -99,8 +99,8 @@ in
       stimulus = "After a long walk in Tashkent, my ___ are tired.",
       answer = "feet",
       options = [{ text = "foots", misconception = "en.mis.plural.regular-s-on-irregular" }, { text = "feets", misconception = "en.mis.plural.double-plural-s" }, { text = "foot", misconception = "en.mis.noun.singular-after-number" }],
-      hint = { en = "The verb are needs a plural noun. Foot changes oo to ee without -s.", ru = "Глагол are требует множественного числа. В слове foot буквы oo меняются на ee без -s.", uz = "*are* feʼli koʻplikni talab qiladi. *foot* soʻzida *oo* harflari *-s* siz *ee* ga oʻzgaradi." },
-      why = { en = "The irregular plural of foot is feet without -s: After a long walk in Tashkent, my feet are tired.", ru = "Множественное число от *foot* — *feet* без *-s*: *After a long walk in Tashkent, my feet are tired.*", uz = "*foot* soʻzining koʻplik shakli *-s* siz *feet*: *After a long walk in Tashkent, my feet are tired.*" },
+      hint = { en = "The verb are needs a plural noun. Foot has an irregular plural: you do not add -s.", ru = "Глаголу are нужно существительное во множественном числе. У foot неправильное множественное число: -s не добавляется.", uz = "*are* feʼli koʻplikdagi otni talab qiladi. *foot* koʻplikda istisno shaklga ega: *-s* qoʻshilmaydi." },
+      why = { en = "The irregular plural of foot is feet without -s: After a long walk in Tashkent, my feet are tired.", ru = "Множественное число от *foot* — *feet* без *-s*: *After a long walk in Tashkent, my feet are tired.*", uz = "*foot* soʻzining koʻplik shakli *-s*siz *feet*: *After a long walk in Tashkent, my feet are tired.*" },
     },
     b.bank_task "choice" {
       group = "plural-irregular",
@@ -111,8 +111,8 @@ in
       stimulus = "Three ___ from our street work at the same hospital.",
       answer = "women",
       options = [{ text = "womans", misconception = "en.mis.plural.regular-s-on-irregular" }, { text = "womens", misconception = "en.mis.plural.double-plural-s" }, { text = "woman", misconception = "en.mis.noun.singular-after-number" }],
-      hint = { en = "After Three, woman changes to its irregular plural without -s.", ru = "После Three слово woman меняется на особую форму множественного числа без -s.", uz = "*Three* sonidan keyin *woman* soʻzi *-s* siz koʻplik shakliga oʻzgaradi." },
-      why = { en = "The irregular plural of woman is women without -s: Three women from our street work at the same hospital.", ru = "Множественное число от *woman* — *women* без *-s*: *Three women from our street work at the same hospital.*", uz = "*woman* soʻzining koʻplik shakli *-s* siz *women*: *Three women from our street work at the same hospital.*" },
+      hint = { en = "After Three, woman changes to its irregular plural without -s.", ru = "После Three слово woman меняется на особую форму множественного числа без -s.", uz = "*Three* sonidan keyin *woman* soʻzi *-s*siz koʻplik shakliga oʻzgaradi." },
+      why = { en = "The irregular plural of woman is women without -s: Three women from our street work at the same hospital.", ru = "Множественное число от *woman* — *women* без *-s*: *Three women from our street work at the same hospital.*", uz = "*woman* soʻzining koʻplik shakli *-s*siz *women*: *Three women from our street work at the same hospital.*" },
     },
     b.bank_task "gap_fill" {
       group = "plural-irregular",
@@ -137,7 +137,7 @@ in
       answer = "women",
       accepted = ["women"],
       expected_wrong = [{ pattern = "womans", misconception = "en.mis.plural.regular-s-on-irregular" }, { pattern = "woman", misconception = "en.mis.noun.singular-after-number" }, { pattern = "womens", misconception = "en.mis.plural.double-plural-s" }],
-      hint = { en = "Write the irregular plural of woman after Two without -s.", ru = "Напишите форму множественного числа от woman после Two без окончания -s.", uz = "*Two* sonidan keyin *woman* soʻzining *-s* siz koʻplik shaklini yozing." },
+      hint = { en = "Write the irregular plural of woman after Two without -s.", ru = "Напишите форму множественного числа от woman после Two без окончания -s.", uz = "*Two* sonidan keyin *woman* soʻzining *-s*siz koʻplik shaklini yozing." },
       why = { en = "After Two, woman changes to women: Two women are talking near the school gate.", ru = "После *Two* слово *woman* меняется на *women*: *Two women are talking near the school gate.*", uz = "*Two* sonidan keyin *woman* soʻzi *women* ga oʻzgaradi: *Two women are talking near the school gate.*" },
     },
     b.bank_task "gap_fill" {
@@ -150,7 +150,7 @@ in
       answer = "mice",
       accepted = ["mice"],
       expected_wrong = [{ pattern = "mouses", misconception = "en.mis.plural.regular-s-on-irregular" }, { pattern = "mouse", misconception = "en.mis.noun.singular-after-number" }, { pattern = "mices", misconception = "en.mis.plural.double-plural-s" }],
-      hint = { en = "Mouse has an irregular plural form without -s after two.", ru = "У слова mouse после two особая форма множественного числа без -s.", uz = "*two* sonidan keyin *mouse* soʻzining *-s* siz maxsus koʻplik shakli ishlatiladi." },
+      hint = { en = "Mouse has an irregular plural form without -s after two.", ru = "У слова mouse после two особая форма множественного числа без -s.", uz = "*two* sonidan keyin *mouse* soʻzining *-s*siz maxsus koʻplik shakli ishlatiladi." },
       why = { en = "The irregular plural of mouse is mice: There are two small white mice in the cage.", ru = "Множественное число от *mouse* — *mice*: *There are two small white mice in the cage.*", uz = "*mouse* soʻzining koʻplik shakli *mice*: *There are two small white mice in the cage.*" },
     },
     b.bank_task "gap_fill" {
@@ -163,7 +163,7 @@ in
       answer = "feet",
       accepted = ["feet"],
       expected_wrong = [{ pattern = "foots", misconception = "en.mis.plural.regular-s-on-irregular" }, { pattern = "feets", misconception = "en.mis.plural.double-plural-s" }],
-      hint = { en = "Just like hands, use the plural form of foot without -s.", ru = "Как и слово hands, поставьте foot во множественное число без -s.", uz = "*hands* kabi *foot* soʻzini ham *-s* siz koʻplik shaklida yozing." },
+      hint = { en = "Just like hands, use the plural form of foot without -s.", ru = "Как и слово hands, поставьте foot во множественное число без -s.", uz = "*hands* kabi *foot* soʻzini ham *-s*siz koʻplik shaklida yozing." },
       why = { en = "The irregular plural of foot is feet: Wash your hands and feet before you enter the room.", ru = "Множественное число от *foot* — *feet*: *Wash your hands and feet before you enter the room.*", uz = "*foot* soʻzining koʻplik shakli *feet*: *Wash your hands and feet before you enter the room.*" },
     },
     b.bank_task "gap_fill" {

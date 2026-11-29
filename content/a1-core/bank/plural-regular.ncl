@@ -111,7 +111,7 @@ in
       stimulus = "There are four heavy ___ on the office desk.",
       answer = "boxes",
       options = [{ text = "boxs", misconception = "en.mis.plural.es-after-sibilant" }, { text = "box", misconception = "en.mis.noun.singular-after-number" }, { text = "box's", misconception = null }],
-      hint = { en = "Check the last letter of box: nouns ending in -x need an extra letter before -s.", ru = "Посмотрите на последнюю букву слова box: после -x перед -s нужна гласная.", uz = "*box* soʻzining oxirgi harfiga qarang: *-x* dan keyin koʻplikda *-es* qoʻshiladi." },
+      hint = { en = "Check the last letter of box: nouns ending in -x need an extra letter before -s.", ru = "Посмотрите на последнюю букву слова box: после -x перед -s нужна гласная.", uz = "*box* soʻzining oxirgi harfiga qarang: *-x* bilan tugagan otlarga *-s* dan oldin yana bir harf kerak." },
       why = { en = "Box ends in -x, so add -es after four: four heavy boxes on the office desk.", ru = "Слово *box* оканчивается на *-x*, поэтому после *four* пишется *-es*: *four heavy boxes on the office desk.*", uz = "*box* soʻzi *-x* bilan tugaydi, shuning uchun *four* dan keyin *-es* qoʻshiladi: *four heavy boxes on the office desk.*" },
     },
     b.bank_task "choice" {
@@ -161,7 +161,7 @@ in
       answer = "watches",
       accepted = ["watches"],
       expected_wrong = [{ pattern = "watchs", misconception = "en.mis.plural.es-after-sibilant" }, { pattern = "watch", misconception = "en.mis.noun.singular-after-number" }],
-      hint = { en = "There is no article before expensive, so use plural. Watch ends in -ch.", ru = "Перед expensive нет артикля, значит нужно множественное число. Слово watch оканчивается на -ch.", uz = "*expensive* oldida artikl yoʻq, demak koʻplik kerak. *watch* soʻzi *-ch* bilan tugaydi." },
+      hint = { en = "A shop sells many of them, so use the plural. Watch ends in -ch.", ru = "Магазин продаёт много таких вещей, поэтому нужно множественное число. Watch оканчивается на -ch.", uz = "Doʻkon bunday narsalardan koʻp sotadi, shuning uchun koʻplik kerak. *watch* *-ch* bilan tugaydi." },
       why = { en = "Watch ends in -ch, so add -es for the plural: sells expensive watches.", ru = "Слово *watch* заканчивается на *-ch*, поэтому во множественном числе добавляется *-es*: *sells expensive watches.*", uz = "*watch* soʻzi *-ch* bilan tugagani uchun koʻplikda *-es* qoʻshiladi: *sells expensive watches.*" },
     },
     b.bank_task "gap_fill" {
@@ -209,12 +209,12 @@ in
       n = 1,
       kc = "en.gram.noun.plural-regular",
       difficulty = 3,
-      stimulus = "Our teacher tells two short ___ (story) at every lesson.",
+      stimulus = "Our teacher tells two short ___ (story) in every lesson.",
       answer = "stories",
       accepted = ["stories"],
       expected_wrong = [{ pattern = "storys", misconception = "en.mis.plural.y-to-ies" }, { pattern = "story", misconception = "en.mis.noun.singular-after-number" }],
       hint = { en = "Look at the letter before -y in story and apply the consonant + y rule.", ru = "Посмотрите на букву перед -y в слове story и примените правило для согласной + y.", uz = "*story* soʻzidagi *-y* dan oldingi harfga qarang va undosh + *y* qoidasini qoʻllang." },
-      why = { en = "In story, -y follows the consonant r, so change -y to -ies: two short stories at every lesson.", ru = "В слове *story* перед *-y* стоит согласная *r*, поэтому *-y* меняется на *-ies*: *two short stories at every lesson.*", uz = "*story* soʻzida *-y* dan oldin *r* undoshi kelgani uchun *-y* harfi *-ies* ga oʻzgaradi: *two short stories at every lesson.*" },
+      why = { en = "In story, -y follows the consonant r, so change -y to -ies: two short stories in every lesson.", ru = "В слове *story* перед *-y* стоит согласная *r*, поэтому *-y* меняется на *-ies*: *two short stories in every lesson.*", uz = "*story* soʻzida *-y* dan oldin *r* undoshi kelgani uchun *-y* harfi *-ies* ga oʻzgaradi: *two short stories in every lesson.*" },
     },
   ],
 }

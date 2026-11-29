@@ -267,6 +267,10 @@ review:
 read name="Hara":
     tools/review-topics.sh {{name}}
 
+# Edited reviewed texts become draft again: drop their stale lines from content/reviews.lock
+drop-stale-reviews:
+    cargo run --locked --quiet -p content-build -- drop-stale-reviews
+
 # Mark records reviewed: just mark-reviewed --by Hara --lang ru topic:<kc>  (a whole topic file; or record ids, a review_group, --all)
 mark-reviewed *args:
     cargo run --locked --quiet -p content-build -- mark-reviewed {{args}}

@@ -39,7 +39,7 @@ in
       "This is my book. Her children are at school. The possessive adjective stands before the noun and stays the same with plural nouns."
       "Our house is small." "Their car is new.",
     expl ids.kc.possessive_adjectives "possessive-adjectives" "ru"
-      "*This is my book. Her children are at school.* Притяжательное прилагательное стоит перед существительным и не меняется при множественном числе."
+      "*This is my book. Her children are at school.* Притяжательное местоимение стоит перед существительным и не меняется при множественном числе."
       "Our house is small." "Their car is new.",
     expl ids.kc.possessive_adjectives "possessive-adjectives" "uz"
       "*This is my book. Her children are at school.* Egalik olmoshi ot oldida turadi va otning koʻplikda boʻlishi bilan oʻzgarmaydi."
@@ -76,13 +76,13 @@ in
       "my feet" "three people",
 
     expl ids.kc.demonstratives "demonstratives" "en"
-      "This book is new. These books are old. Use this/that with one thing and these/those with more than one."
+      "This book is new. These books are old. Use this/these for things near you and that/those for things far away; this/that with one thing, these/those with more than one."
       "That house is big." "Those apples are sweet.",
     expl ids.kc.demonstratives "demonstratives" "ru"
-      "*This book is new. These books are old.* This/that — с одним предметом, these/those — с несколькими."
+      "*This book is new. These books are old.* This/these — о том, что рядом, that/those — о том, что далеко; this/that — с одним предметом, these/those — с несколькими."
       "That house is big." "Those apples are sweet.",
     expl ids.kc.demonstratives "demonstratives" "uz"
-      "*This book is new. These books are old.* this/that bitta narsa bilan, these/those bir nechta narsa bilan ishlatiladi."
+      "*This book is new. These books are old.* this/these yaqindagi, that/those uzoqdagi narsalar uchun; this/that bitta narsa bilan, these/those bir nechta narsa bilan ishlatiladi."
       "That house is big." "Those apples are sweet.",
   ],
 } | s.File

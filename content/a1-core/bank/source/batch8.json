@@ -328,7 +328,7 @@
     "hint": {
      "en": "Home without the is a special case, like work and school.",
      "ru": "home без the — особый случай, как work и school.",
-     "uz": "*the* siz *home* — *work* va *school* kabi alohida holat."
+     "uz": "*the*siz *home* — *work* va *school* kabi alohida holat."
     },
     "why": {
      "en": "The fixed expression for being in your house is at home: My little sister is at home today.",
@@ -393,12 +393,12 @@
     "hint": {
      "en": "Work without the is a special case, like home and school.",
      "ru": "work без the — особый случай, как home и school.",
-     "uz": "*the* siz *work* — *home* va *school* kabi alohida holat."
+     "uz": "*the*siz *work* — *home* va *school* kabi alohida holat."
     },
     "why": {
      "en": "Use at with work, home and school without the: Timur is at work now; he finishes at six.",
      "ru": "С work, home и school без the ставится *at*: *Timur is at work now; he finishes at six.*",
-     "uz": "*the* siz *work*, *home* va *school* bilan *at* ishlatiladi: *Timur is at work now; he finishes at six.*"
+     "uz": "*the*siz *work*, *home* va *school* bilan *at* ishlatiladi: *Timur is at work now; he finishes at six.*"
     },
     "instruction": "instr.gap-fill-word"
    },
@@ -409,7 +409,8 @@
     "stimulus": "Please put the clean cups ___ the top shelf.",
     "answer": "on",
     "accepted": [
-     "on"
+     "on",
+     "onto"
     ],
     "expected_wrong": [
      {
@@ -831,7 +832,7 @@
     "id": "en.mis.adverb.frequency-before-be",
     "title": {
      "en": "Frequency adverb placed before be instead of after be",
-     "ru": "Наречие частотности поставлено перед глаголом be вместо позиции после него",
+     "ru": "Наречие частоты стоит перед be, а не после него",
      "uz": "Takroriylik ravishi be feʼlidan keyin emas, oldin qoʻyilgan"
     },
     "affects": [
@@ -994,7 +995,7 @@
     "why": {
      "en": "Use never directly before the main verb without don't: I never drink coffee because I prefer green tea.",
      "ru": "Наречие *never* ставится прямо перед смысловым глаголом без *don't*: *I never drink coffee because I prefer green tea.*",
-     "uz": "*never* ravishi *don't* siz toʻgʻridan-toʻgʻri asosiy feʼldan oldin keladi: *I never drink coffee because I prefer green tea.*"
+     "uz": "*never* ravishi *don't*siz toʻgʻridan-toʻgʻri asosiy feʼldan oldin keladi: *I never drink coffee because I prefer green tea.*"
     }
    },
    {
@@ -1056,7 +1057,7 @@
     "why": {
      "en": "Use never before goes without doesn't: My little sister never goes to bed after 10 o'clock.",
      "ru": "Слово *never* ставится перед *goes* без *doesn't*: *My little sister never goes to bed after 10 o'clock.*",
-     "uz": "*never* soʻzi *doesn't* siz *goes* dan oldin keladi: *My little sister never goes to bed after 10 o'clock.*"
+     "uz": "*never* soʻzi *doesn't*siz *goes* dan oldin keladi: *My little sister never goes to bed after 10 o'clock.*"
     }
    },
    {
@@ -1179,7 +1180,7 @@
     "why": {
      "en": "Put never before the main verb go without don't: I never go to the market on Monday.",
      "ru": "Наречие *never* ставится перед глаголом *go* без *don't*: *I never go to the market on Monday.*",
-     "uz": "*never* ravishi *don't* siz *go* feʼlidan oldin keladi: *I never go to the market on Monday.*"
+     "uz": "*never* ravishi *don't*siz *go* feʼlidan oldin keladi: *I never go to the market on Monday.*"
     }
    },
    {
@@ -1210,7 +1211,7 @@
     "why": {
      "en": "Place never after are without not: My parents are never late for work.",
      "ru": "Наречие *never* ставится после *are* без *not*: *My parents are never late for work.*",
-     "uz": "*never* ravishi *not* siz *are* dan keyin keladi: *My parents are never late for work.*"
+     "uz": "*never* ravishi *not*siz *are* dan keyin keladi: *My parents are never late for work.*"
     }
    },
    {
@@ -1244,7 +1245,7 @@
     "why": {
      "en": "Put never before eats without doesn't: Timur never eats fast food at school.",
      "ru": "Наречие *never* ставится перед *eats* без *doesn't*: *Timur never eats fast food at school.*",
-     "uz": "*never* ravishi *doesn't* siz *eats* dan oldin keladi: *Timur never eats fast food at school.*"
+     "uz": "*never* ravishi *doesn't*siz *eats* dan oldin keladi: *Timur never eats fast food at school.*"
     }
    },
    {

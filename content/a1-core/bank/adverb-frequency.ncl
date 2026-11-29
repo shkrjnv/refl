@@ -16,7 +16,7 @@ in
   misconceptions = [
     {
       id = "en.mis.adverb.frequency-before-be",
-      title = { en = "Frequency adverb placed before be instead of after be", ru = "Наречие частотности поставлено перед глаголом be вместо позиции после него", uz = "Takroriylik ravishi be feʼlidan keyin emas, oldin qoʻyilgan" },
+      title = { en = "Frequency adverb placed before be instead of after be", ru = "Наречие частоты стоит перед be, а не после него", uz = "Takroriylik ravishi be feʼlidan keyin emas, oldin qoʻyilgan" },
       affects = ["en.gram.adverb.frequency"],
       origin = "overgeneralization",
       l1 = { uz = false, ru = false },
@@ -88,7 +88,7 @@ in
       answer = "never drink",
       options = [{ text = "don't never drink", misconception = "en.mis.adverb.double-negative-with-never" }, { text = "drink never", misconception = "en.mis.adverb.frequency-wrong-verb-position" }, { text = "never drinks", misconception = "en.mis.present.overuse-third-person-s" }],
       hint = { en = "Never is already negative. Does it need don't?", ru = "Never уже отрицательное. Нужно ли с ним don't?", uz = "*never* allaqachon inkor maʼnosida. Unga *don't* kerakmi?" },
-      why = { en = "Use never directly before the main verb without don't: I never drink coffee because I prefer green tea.", ru = "Наречие *never* ставится прямо перед смысловым глаголом без *don't*: *I never drink coffee because I prefer green tea.*", uz = "*never* ravishi *don't* siz toʻgʻridan-toʻgʻri asosiy feʼldan oldin keladi: *I never drink coffee because I prefer green tea.*" },
+      why = { en = "Use never directly before the main verb without don't: I never drink coffee because I prefer green tea.", ru = "Наречие *never* ставится прямо перед смысловым глаголом без *don't*: *I never drink coffee because I prefer green tea.*", uz = "*never* ravishi *don't*siz toʻgʻridan-toʻgʻri asosiy feʼldan oldin keladi: *I never drink coffee because I prefer green tea.*" },
     },
     b.bank_task "choice" {
       group = "adverb-frequency",
@@ -112,7 +112,7 @@ in
       answer = "never goes",
       options = [{ text = "doesn't never go", misconception = "en.mis.adverb.double-negative-with-never" }, { text = "goes never", misconception = "en.mis.adverb.frequency-wrong-verb-position" }, { text = "never go", misconception = "en.mis.present.third-person-s" }],
       hint = { en = "Never is already negative. And what does the verb need after My little sister?", ru = "Never уже отрицательное. А что нужно глаголу после My little sister?", uz = "*never* allaqachon inkor maʼnosida. *My little sister* dan keyin feʼlga nima kerak?" },
-      why = { en = "Use never before goes without doesn't: My little sister never goes to bed after 10 o'clock.", ru = "Слово *never* ставится перед *goes* без *doesn't*: *My little sister never goes to bed after 10 o'clock.*", uz = "*never* soʻzi *doesn't* siz *goes* dan oldin keladi: *My little sister never goes to bed after 10 o'clock.*" },
+      why = { en = "Use never before goes without doesn't: My little sister never goes to bed after 10 o'clock.", ru = "Слово *never* ставится перед *goes* без *doesn't*: *My little sister never goes to bed after 10 o'clock.*", uz = "*never* soʻzi *doesn't*siz *goes* dan oldin keladi: *My little sister never goes to bed after 10 o'clock.*" },
     },
     b.bank_task "choice" {
       group = "adverb-frequency",
@@ -163,7 +163,7 @@ in
       accepted = ["never go"],
       expected_wrong = [{ pattern = "go never", misconception = "en.mis.adverb.frequency-wrong-verb-position" }, { pattern = "don't never go", misconception = "en.mis.adverb.double-negative-with-never" }],
       hint = { en = "Never is already negative. Does it need don't?", ru = "Never уже отрицательное. Нужно ли с ним don't?", uz = "*never* allaqachon inkor maʼnosida. Unga *don't* kerakmi?" },
-      why = { en = "Put never before the main verb go without don't: I never go to the market on Monday.", ru = "Наречие *never* ставится перед глаголом *go* без *don't*: *I never go to the market on Monday.*", uz = "*never* ravishi *don't* siz *go* feʼlidan oldin keladi: *I never go to the market on Monday.*" },
+      why = { en = "Put never before the main verb go without don't: I never go to the market on Monday.", ru = "Наречие *never* ставится перед глаголом *go* без *don't*: *I never go to the market on Monday.*", uz = "*never* ravishi *don't*siz *go* feʼlidan oldin keladi: *I never go to the market on Monday.*" },
     },
     b.bank_task "gap_fill" {
       group = "adverb-frequency",
@@ -176,7 +176,7 @@ in
       accepted = ["are never", "'re never"],
       expected_wrong = [{ pattern = "never are", misconception = "en.mis.adverb.frequency-before-be" }, { pattern = "aren't never", misconception = "en.mis.adverb.double-negative-with-never" }],
       hint = { en = "Find the verb be. Where do words like never stand with be?", ru = "Найдите глагол be. Где стоят слова вроде never рядом с be?", uz = "*be* feʼlini toping. *never* kabi soʻzlar *be* bilan qayerda turadi?" },
-      why = { en = "Place never after are without not: My parents are never late for work.", ru = "Наречие *never* ставится после *are* без *not*: *My parents are never late for work.*", uz = "*never* ravishi *not* siz *are* dan keyin keladi: *My parents are never late for work.*" },
+      why = { en = "Place never after are without not: My parents are never late for work.", ru = "Наречие *never* ставится после *are* без *not*: *My parents are never late for work.*", uz = "*never* ravishi *not*siz *are* dan keyin keladi: *My parents are never late for work.*" },
     },
     b.bank_task "gap_fill" {
       group = "adverb-frequency",
@@ -189,7 +189,7 @@ in
       accepted = ["never eats"],
       expected_wrong = [{ pattern = "eats never", misconception = "en.mis.adverb.frequency-wrong-verb-position" }, { pattern = "doesn't never eat", misconception = "en.mis.adverb.double-negative-with-never" }, { pattern = "never eat", misconception = "en.mis.present.third-person-s" }],
       hint = { en = "Never is already negative. What does the verb need after Timur?", ru = "Never уже отрицательное. Что нужно глаголу после Timur?", uz = "*never* allaqachon inkor maʼnosida. *Timur* dan keyin feʼlga nima kerak?" },
-      why = { en = "Put never before eats without doesn't: Timur never eats fast food at school.", ru = "Наречие *never* ставится перед *eats* без *doesn't*: *Timur never eats fast food at school.*", uz = "*never* ravishi *doesn't* siz *eats* dan oldin keladi: *Timur never eats fast food at school.*" },
+      why = { en = "Put never before eats without doesn't: Timur never eats fast food at school.", ru = "Наречие *never* ставится перед *eats* без *doesn't*: *Timur never eats fast food at school.*", uz = "*never* ravishi *doesn't*siz *eats* dan oldin keladi: *Timur never eats fast food at school.*" },
     },
     b.bank_task "gap_fill" {
       group = "adverb-frequency",

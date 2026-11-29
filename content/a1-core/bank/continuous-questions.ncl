@@ -75,7 +75,7 @@ in
       stimulus = "What ___ your parents doing in the garden now?",
       answer = "are",
       options = [{ text = "is", misconception = "en.mis.be.wrong-person" }, { text = "do", misconception = "en.mis.be.do-support-question" }, { text = "does", misconception = "en.mis.be.do-support-question" }],
-      hint = { en = "Your parents is plural (they), and doing ends in -ing.", ru = "Your parents — множественное число (they), а глагол doing оканчивается на -ing.", uz = "*Your parents* — koʻplikda (*they*), *doing* feʼli esa *-ing* bilan tugaydi." },
+      hint = { en = "The words *your parents* are plural (they), and doing ends in -ing.", ru = "Your parents — множественное число (they), а глагол doing оканчивается на -ing.", uz = "*Your parents* — koʻplikda (*they*), *doing* feʼli esa *-ing* bilan tugaydi." },
       why = { en = "Your parents equals they, so use are before the subject: What are your parents doing in the garden now?", ru = "*Your parents* — это *they*, поэтому перед подлежащим ставится *are*: *What are your parents doing in the garden now?*", uz = "*Your parents* — bu *they*, shuning uchun egadan oldin *are* qoʻyiladi: *What are your parents doing in the garden now?*" },
     },
     b.bank_task "choice" {
@@ -126,7 +126,7 @@ in
       answer = "Are you reading",
       accepted = ["Are you reading", "are you reading"],
       expected_wrong = [{ pattern = "You are reading", misconception = "en.mis.question.word-order" }, { pattern = "Is you reading", misconception = "en.mis.be.wrong-person" }],
-      hint = { en = "What starts the question with you, and which form does read take for an action now?", ru = "С чего начинается вопрос с you и какая форма read нужна для действия сейчас?", uz = "*you* bilan savol nima bilan boshlanadi va hozirgi harakat uchun *read* qaysi shaklda boʻladi?" },
+      hint = { en = "Which form of be starts a question with you, and which form does read take for an action now?", ru = "Какая форма be начинает вопрос с you и какая форма read нужна для действия сейчас?", uz = "*you* bilan savolni *be* ning qaysi shakli boshlaydi va hozirgi harakat uchun *read* qaysi shaklda boʻladi?" },
       why = { en = "Put Are before you and add -ing to read: Are you reading that new book right now?", ru = "В вопросе *Are* стоит перед *you*, а к *read* добавляется *-ing*: *Are you reading that new book right now?*", uz = "Savolda *Are* shakli *you* dan oldin turadi va *read* ga *-ing* qoʻshiladi: *Are you reading that new book right now?*" },
     },
     b.bank_task "gap_fill" {

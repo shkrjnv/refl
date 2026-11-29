@@ -48,7 +48,7 @@ let choice = fun ver noun =>
     instruction = "instr.choose-option",
     difficulty = 1,
     expected_time = 10,
-    stimulus = "I have ___ %{noun}.",
+    stimulus = "Guess what? I have ___ %{noun} at home.",
     slot = {
       kcs = kcs_of noun,
       answer = art,

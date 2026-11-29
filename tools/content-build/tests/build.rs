@@ -1011,7 +1011,9 @@ fn lexeme_bank_and_layout_are_compiled() {
         .iter()
         .filter(|entry| entry.status == KcStatus::Live)
         .collect();
-    assert!(live.len() >= 5);
+    // How many KCs are live follows the review state of the content, which
+    // an edit can reset; the checks below hold for whichever are.
+    assert_ne!(live.len(), 0);
     for entry in &live {
         assert!(
             entry.layout_x <= 1000 && entry.layout_y <= 1000,
@@ -1074,4 +1076,32 @@ fn marking_a_topic_makes_it_live() {
     assert!(content_build::review::topic(&content, id, Lang::Ru).done);
     assert!(!content_build::review::topic(&content, id, Lang::Uz).done);
     let _ = std::fs::remove_dir_all(&root);
+}
+
+/// When a reviewed text no longer matches its recorded hash (as after an
+/// edit), `drop-stale-reviews` removes exactly that entry: the build passes
+/// again, that record is draft, the others stay reviewed.
+#[test]
+fn dropping_stale_reviews_makes_edited_texts_draft() {
+    let marked = Marked::new("clean", &[]);
+    let opts = Options::new(marked.path());
+    assert!(!run(marked.path()).report.has_errors());
+    let mut entries = content_build::ledger::read(&opts.reviews).unwrap().unwrap();
+    let before = entries.len();
+    // The text "changed": its entry now holds the hash of another text.
+    entries[0].hash = "0".repeat(64);
+    let stale = entries[0].record.clone();
+    std::fs::write(&opts.reviews, content_build::ledger::render(&entries)).unwrap();
+    assert!(run(marked.path()).report.has_errors());
+    let (content, _) = content_build::load::load(&opts.content, &opts.nickel).unwrap();
+    let dropped = content_build::ledger::drop_stale(&content, &opts.reviews).unwrap();
+    assert_eq!(dropped.len(), 1, "{dropped:?}");
+    assert!(dropped[0].starts_with(&stale), "{dropped:?}");
+    let after = content_build::ledger::read(&opts.reviews)
+        .unwrap()
+        .unwrap()
+        .len();
+    assert_eq!(after, before - 1);
+    let out = run(marked.path());
+    assert!(!out.report.has_errors(), "{}", out.report);
 }

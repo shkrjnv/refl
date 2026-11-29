@@ -88,7 +88,9 @@ in
         else
           slot_base & { expected_wrong = if std.record.has_field "expected_wrong" r then r.expected_wrong else [] }
       ],
-    },
+    }
+    # Typed answers: don't and do not are the same answer.
+    & (if kind == "choice" then {} else { contractions = "equivalent" }),
 
   # One production task: the learner types the form; the error patterns name
   # the misconception the wrong form reveals.

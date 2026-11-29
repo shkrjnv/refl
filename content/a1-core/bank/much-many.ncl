@@ -63,7 +63,7 @@ in
       stimulus = "Hurry up! We don't have ___ before the lesson starts.",
       answer = "much time",
       options = [{ text = "many time", misconception = "en.mis.quantifier.much-many" }, { text = "much times", misconception = "en.mis.noun.plural-uncountable" }, { text = "a time", misconception = "en.mis.quantifier.a-instead-of-much-many" }],
-      hint = { en = "Here time means minutes in general. Can you count it like that?", ru = "Здесь time — время вообще. Можно ли его посчитать?", uz = "Bu yerda *time* — umuman vaqt. Uni sanash mumkinmi?" },
+      hint = { en = "Here time means time in general, not times (occasions). Can you count it in this meaning?", ru = "Здесь time — время вообще. Можно ли его посчитать?", uz = "Bu yerda *time* — umuman vaqt. Uni sanash mumkinmi?" },
       why = { en = "For uncountable time in a negative sentence, use much: We don't have much time before the lesson starts.", ru = "С неисчисляемым *time* в отрицании используется *much*: *We don't have much time before the lesson starts.*", uz = "Boʻlishsiz gapda sanalmaydigan *time* bilan *much* ishlatiladi: *We don't have much time before the lesson starts.*" },
     },
     b.bank_task "choice" {
@@ -84,11 +84,11 @@ in
       n = 3,
       kc = "en.gram.quantifier.much-many",
       difficulty = 3,
-      stimulus = "How ___ do you need for this English dictionary?",
+      stimulus = "How ___ do you need to buy this English dictionary?",
       answer = "much money",
       options = [{ text = "many money", misconception = "en.mis.quantifier.much-many" }, { text = "many moneys", misconception = "en.mis.noun.plural-uncountable" }, { text = "a money", misconception = "en.mis.quantifier.a-instead-of-much-many" }],
       hint = { en = "In English, can you say one money, two moneys?", ru = "Можно ли по-английски сказать one money, two moneys?", uz = "Inglizchada *one money, two moneys* deyish mumkinmi?" },
-      why = { en = "Because money is uncountable in English, use much: How much money do you need for this English dictionary?", ru = "Слово *money* в английском неисчисляемое, поэтому используется *much*: *How much money do you need for this English dictionary?*", uz = "Ingliz tilida *money* sanalmaydigan ot boʻlgani uchun *much* ishlatiladi: *How much money do you need for this English dictionary?*" },
+      why = { en = "Because money is uncountable in English, use much: How much money do you need to buy this English dictionary?", ru = "Слово *money* в английском неисчисляемое, поэтому используется *much*: *How much money do you need to buy this English dictionary?*", uz = "Ingliz tilida *money* sanalmaydigan ot boʻlgani uchun *much* ishlatiladi: *How much money do you need to buy this English dictionary?*" },
     },
     b.bank_task "choice" {
       group = "much-many",
@@ -184,7 +184,7 @@ in
       accepted = ["many"],
       expected_wrong = [{ pattern = "much", misconception = "en.mis.quantifier.much-many" }, { pattern = "a", misconception = "en.mis.quantifier.a-instead-of-much-many" }],
       hint = { en = "Can you count people?", ru = "Можно ли посчитать people?", uz = "*people* ni sanash mumkinmi?" },
-      why = { en = "Because people is plural countable, use many: How many people work at your father's office?", ru = "Слово *people* — исчисляемое во множественном числе, поэтому ставится *many*: *How many people work at your father's office?*", uz = "*people* koʻplikdagi sanaladigan ot boʻlgani uchun *many* ishlatiladi: *How many people work at your father's office?*" },
+      why = { en = "Because the word *people* is plural countable, use many: How many people work at your father's office?", ru = "Слово *people* — исчисляемое во множественном числе, поэтому ставится *many*: *How many people work at your father's office?*", uz = "*people* koʻplikdagi sanaladigan ot boʻlgani uchun *many* ishlatiladi: *How many people work at your father's office?*" },
     },
   ],
 }

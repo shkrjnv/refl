@@ -25,9 +25,9 @@ in
     },
   ],
   explanations = [
-    micro "en.mis.be.do-support-question" "be-do-support-question" "en" "Use *Am*, *Is*, or *Are* before the subject in questions with nouns, adjectives, and places, not *Do* or *Does*.",
-    micro "en.mis.be.do-support-question" "be-do-support-question" "ru" "В вопросах с существительными, прилагательными и местом перед подлежащим ставится *Am*, *Is* или *Are*, а не *Do* или *Does*.",
-    micro "en.mis.be.do-support-question" "be-do-support-question" "uz" "Ot, sifat va joy nomlari bilan savollarda egadan oldin *Do* yoki *Does* emas, *Am*, *Is* yoki *Are* qoʻyiladi.",
+    micro "en.mis.be.do-support-question" "be-do-support-question" "en" "Before a noun, an adjective, a place or an -ing verb, a question starts with Am, Is or Are, not Do or Does: *Is she at home?*, *Is he working?*",
+    micro "en.mis.be.do-support-question" "be-do-support-question" "ru" "Перед существительным, прилагательным, указанием места или глаголом с -ing вопрос начинается с Am, Is или Are, а не с Do или Does: *Is she at home?*, *Is he working?*",
+    micro "en.mis.be.do-support-question" "be-do-support-question" "uz" "Ot, sifat, joyni bildiruvchi soʻz yoki *-ing* li feʼl bilan savol *Do* yoki *Does* bilan emas, *Am*, *Is* yoki *Are* bilan boshlanadi: *Is she at home?*, *Is he working?*",
   ],
   items = [
     b.bank_task "choice" {
@@ -75,8 +75,8 @@ in
       stimulus = "Where ___ your parents from?",
       answer = "are",
       options = [{ text = "is", misconception = "en.mis.be.wrong-person" }, { text = "do", misconception = "en.mis.be.do-support-question" }, { text = "does", misconception = "en.mis.be.do-support-question" }],
-      hint = { en = "Look at the subject after the blank: your parents is plural (they).", ru = "Посмотрите на подлежащее после пропуска: your parents — множественное число (they).", uz = "Boʻsh joydan keyingi egaga qarang: *your parents* — koʻplik (*they*)." },
-      why = { en = "Your parents is plural (they), so use are before the subject: Where are your parents from?", ru = "*Your parents* — множественное число (*they*), поэтому перед подлежащим ставится *are*: *Where are your parents from?*", uz = "*Your parents* — koʻplik (*they*), shuning uchun egadan oldin *are* qoʻyiladi: *Where are your parents from?*" },
+      hint = { en = "Look at the subject after the blank: the words *your parents* are plural (they).", ru = "Посмотрите на подлежащее после пропуска: your parents — множественное число (they).", uz = "Boʻsh joydan keyingi egaga qarang: *your parents* — koʻplik (*they*)." },
+      why = { en = "The words *your parents* are plural (they), so use are before the subject: Where are your parents from?", ru = "*Your parents* — множественное число (*they*), поэтому перед подлежащим ставится *are*: *Where are your parents from?*", uz = "*Your parents* — koʻplik (*they*), shuning uchun egadan oldin *are* qoʻyiladi: *Where are your parents from?*" },
     },
     b.bank_task "choice" {
       group = "be-questions",
@@ -87,7 +87,7 @@ in
       stimulus = "___ the new English books on your desk?",
       answer = "Are",
       options = [{ text = "Is", misconception = "en.mis.be.wrong-person" }, { text = "Do", misconception = "en.mis.be.do-support-question" }, { text = "Does", misconception = "en.mis.be.do-support-question" }],
-      hint = { en = "Find the main noun in the subject: books is plural.", ru = "Найдите главное слово в подлежащем: books — множественное число.", uz = "Egadagi asosiy soʻzni toping: *books* — koʻplikda." },
+      hint = { en = "Find the main noun in the subject: the word *books* is plural.", ru = "Найдите главное слово в подлежащем: books — множественное число.", uz = "Egadagi asosiy soʻzni toping: *books* — koʻplikda." },
       why = { en = "The subject the new English books is plural (they), so start with Are: Are the new English books on your desk?", ru = "Подлежащее *the new English books* стоит во множественном числе (*they*), поэтому вопрос начинается с *Are*: *Are the new English books on your desk?*", uz = "*the new English books* egasi koʻplikda (*they*), shuning uchun savol *Are* bilan boshlanadi: *Are the new English books on your desk?*" },
     },
     b.bank_task "choice" {
@@ -177,7 +177,7 @@ in
       answer = "are your brothers",
       accepted = ["are your brothers"],
       expected_wrong = [{ pattern = "your brothers are", misconception = "en.mis.question.word-order" }, { pattern = "is your brothers", misconception = "en.mis.be.wrong-person" }],
-      hint = { en = "Your brothers is plural (they), and the verb comes before the subject after Where.", ru = "Your brothers — множественное число (they), а в вопросе после Where глагол ставится перед подлежащим.", uz = "*Your brothers* — koʻplik (*they*), *Where* dan keyingi savolda esa feʼl egadan oldin turadi." },
+      hint = { en = "The words *your brothers* are plural (they), and the verb comes before the subject after Where.", ru = "Your brothers — множественное число (they), а в вопросе после Where глагол ставится перед подлежащим.", uz = "*Your brothers* — koʻplik (*they*), *Where* dan keyingi savolda esa feʼl egadan oldin turadi." },
       why = { en = "Put are before the plural subject your brothers: Where are your brothers right now?", ru = "Перед подлежащим во множественном числе *your brothers* ставится *are*: *Where are your brothers right now?*", uz = "Koʻplikdagi *your brothers* egasidan oldin *are* qoʻyiladi: *Where are your brothers right now?*" },
     },
   ],

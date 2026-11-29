@@ -99,6 +99,8 @@ def topic_file(t: dict) -> str:
             f"stimulus = {s(task['stimulus'])}",
             f"answer = {s(task['answer'])}",
         ]
+        if task.get("version"):
+            fields.append(f"version = {task['version']}")
         if task.get("instruction"):
             fields.append(f"instruction = {s(task['instruction'])}")
         if task.get("secondary"):
