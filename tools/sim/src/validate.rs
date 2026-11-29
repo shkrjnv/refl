@@ -62,6 +62,10 @@ impl Truth {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Strategy {
     Textbook,
+    /// S0b: an ordinary fixed-pace course: topics in the course order, each
+    /// for an equal share of the answers whether or not it was learned, and
+    /// a review unit after every [`COURSE_REVIEW_EVERY`] topics.
+    Course,
     Leitner,
     Product,
     /// Ablation: when the planner has nothing, review the KC the core model
@@ -94,6 +98,8 @@ pub enum Strategy {
 
 impl Strategy {
     pub const ALL: [Self; 3] = [Self::Textbook, Self::Leitner, Self::Product];
+    /// The extended measurement (`validate extended`): both textbooks.
+    pub const EXTENDED: [Self; 4] = [Self::Textbook, Self::Course, Self::Leitner, Self::Product];
     /// The exploratory ablations next to their references.
     pub const ABLATIONS: [Self; 7] = [
         Self::Textbook,
@@ -148,6 +154,7 @@ impl Strategy {
     pub fn name(self) -> &'static str {
         match self {
             Self::Textbook => "S0 textbook",
+            Self::Course => "S0b fixed-pace course",
             Self::Leitner => "S1 Leitner",
             Self::Product => "S4 product",
             Self::ProductFill => "S4 + fill idle",
@@ -617,6 +624,57 @@ impl Textbook {
     }
 }
 
+/// Topics per unit of the fixed-pace course before a review unit, as in
+/// common coursebooks (a "Review" page every few units).
+pub const COURSE_REVIEW_EVERY: usize = 4;
+
+/// S0b: the ordinary course. The study's answers are split evenly over the
+/// units: every topic in the course order, and after each
+/// [`COURSE_REVIEW_EVERY`] topics a review unit that cycles through them.
+/// A unit's tasks repeat if it has fewer than its share. No mastery check,
+/// no review after the last unit beyond its own review.
+struct Course {
+    units: Vec<Vec<Vec<usize>>>,
+    per_unit: usize,
+    cursor: Vec<usize>,
+}
+
+impl Course {
+    fn new(order: &[KcId], specs: &[SlotSpec], steps: usize) -> Self {
+        let topics: Vec<Vec<usize>> = slots_by_kc(order, specs)
+            .into_iter()
+            .filter(|s| !s.is_empty())
+            .collect();
+        let mut units = Vec::new();
+        for chunk in topics.chunks(COURSE_REVIEW_EVERY) {
+            for t in chunk {
+                units.push(vec![t.clone()]);
+            }
+            units.push(chunk.to_vec());
+        }
+        let per_unit = steps.div_ceil(units.len().max(1)).max(1);
+        let n = units.len();
+        Self {
+            units,
+            per_unit,
+            cursor: vec![0; n],
+        }
+    }
+
+    fn choose(&mut self, step: usize) -> Option<usize> {
+        if self.units.is_empty() {
+            return None;
+        }
+        let u = (step / self.per_unit).min(self.units.len() - 1);
+        let unit = &self.units[u];
+        let c = self.cursor[u];
+        self.cursor[u] += 1;
+        // A review unit takes its topics in turn, each topic's tasks in turn.
+        let topic = &unit[c % unit.len()];
+        Some(topic[(c / unit.len()) % topic.len()])
+    }
+}
+
 /// S5 (exploratory): the textbook's course with the core model choosing
 /// what to review. Uses only what the product knows: answers and the model.
 #[allow(clippy::struct_excessive_bools)] // one flag per hybrid variant
@@ -822,6 +880,13 @@ pub struct LearnerRun {
     /// [`CHECKPOINTS`] reached in this run, as if study stopped there
     /// (secondary measure, not a criterion).
     pub checkpoints: Vec<f64>,
+    /// Mean true recall over the targets 90 and 180 days after the study
+    /// (extended measurement).
+    pub long: [f64; 2],
+    /// Answers given when the mean true recall over the targets, read at the
+    /// end of each study day, first reached each of [`LEVELS`]; `None` if
+    /// it never did (extended measurement).
+    pub to_level: [Option<usize>; 2],
     /// Answers on a slot whose first primary KC is a target, by KC, per
     /// study day (diagnostic).
     pub kc_days: BTreeMap<KcId, Vec<u32>>,
@@ -840,6 +905,9 @@ pub struct Cell {
 /// Answer counts after which R30 is also measured, as if study stopped
 /// there: how fast each strategy gets to lasting recall.
 pub const CHECKPOINTS: [usize; 2] = [400, 1000];
+
+/// Levels of mean true recall over the targets for "answers to level".
+pub const LEVELS: [f64; 2] = [0.5, 0.7];
 
 /// The time of answer `step`: 60–90 s apart, a new day every [`PER_DAY`].
 fn schedule(rng: &mut SplitMix64, clock: &mut i64, step: usize) -> Timestamp {
@@ -940,6 +1008,8 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                     .collect();
                 let mut state = model.init(&learner.profile());
                 let mut textbook = Textbook::new(&order, &specs);
+                let mut course = Course::new(&order, &specs, spec.steps);
+                let mut to_level: [Option<usize>; 2] = [None, None];
                 let mut hybrid = Hybrid::new(&order, &by_kc, strategy);
                 let mut leitner = Leitner::new(&order, &specs);
                 let mut product = strategy.is_product().then(|| {
@@ -1030,6 +1100,7 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                     } else {
                         let pick = match strategy {
                             Strategy::Textbook => textbook.choose(),
+                            Strategy::Course => course.choose(step),
                             _ if strategy.is_hybrid() => {
                                 hybrid.choose(&model, &state, bundle, at, &by_kc, &mut cursor)
                             }
@@ -1119,8 +1190,34 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                             *p = p.max(r);
                         }
                     }
+                    if step % PER_DAY == PER_DAY - 1
+                        && !targets.is_empty()
+                        && to_level.iter().any(Option::is_none)
+                    {
+                        let now = targets
+                            .iter()
+                            .map(|kc| learner.recall(bundle, &specs, kc, at))
+                            .sum::<f64>()
+                            / targets.len() as f64;
+                        for (k, level) in LEVELS.iter().enumerate() {
+                            if to_level[k].is_none() && now >= *level {
+                                to_level[k] = Some(answered);
+                            }
+                        }
+                    }
                 }
                 let retention = [0i64, 7, 30].map(|days| {
+                    let at = Timestamp(end.0 + days * DAY_MS);
+                    if targets.is_empty() {
+                        return f64::NAN;
+                    }
+                    targets
+                        .iter()
+                        .map(|kc| learner.recall(bundle, &specs, kc, at))
+                        .sum::<f64>()
+                        / targets.len() as f64
+                });
+                let long = [90i64, 180].map(|days| {
                     let at = Timestamp(end.0 + days * DAY_MS);
                     if targets.is_empty() {
                         return f64::NAN;
@@ -1144,6 +1241,8 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                     predictions,
                     per_day,
                     checkpoints,
+                    long,
+                    to_level,
                     kc_days,
                     trace,
                 });
@@ -1733,6 +1832,109 @@ pub fn trace_report(cells: &[Cell], learners: usize) -> String {
                 }
                 let _ = writeln!(out, "{line}");
             }
+        }
+    }
+    out
+}
+
+/// Median answers to a level, learners who never reached it counted as
+/// "more than the whole study"; `None` when the median itself is not reached.
+fn median_to_level(cell: &Cell, k: usize) -> Option<usize> {
+    let mut v: Vec<usize> = cell
+        .runs
+        .iter()
+        .filter(|r| r.targets > 0)
+        .map(|r| r.to_level[k].unwrap_or(usize::MAX))
+        .collect();
+    if v.is_empty() {
+        return None;
+    }
+    v.sort_unstable();
+    let m = v[(v.len() - 1) / 2];
+    (m != usize::MAX).then_some(m)
+}
+
+fn share_reached(cell: &Cell, k: usize) -> f64 {
+    let with: Vec<&LearnerRun> = cell.runs.iter().filter(|r| r.targets > 0).collect();
+    with.iter().filter(|r| r.to_level[k].is_some()).count() as f64 / with.len().max(1) as f64
+}
+
+/// Mean of a per-learner value over learners with targets.
+fn mean_by(cell: &Cell, f: impl Fn(&LearnerRun) -> f64) -> f64 {
+    let v: Vec<f64> = cell.runs.iter().filter(|r| r.targets > 0).map(f).collect();
+    v.iter().sum::<f64>() / v.len().max(1) as f64
+}
+
+/// Paired per-learner differences of a per-learner value.
+fn paired_by(a: &Cell, b: &Cell, f: impl Fn(&LearnerRun) -> f64) -> Vec<f64> {
+    a.runs
+        .iter()
+        .zip(&b.runs)
+        .filter(|(x, _)| x.targets > 0)
+        .map(|(x, y)| f(x) - f(y))
+        .collect()
+}
+
+/// Extended measurement (`validate extended`, `tools/sim/bench/extended-v1/`):
+/// both textbooks, retention up to 180 days after the study, and answers to
+/// a level. Descriptive; the pre-registered criteria stay in [`report`].
+pub fn extended_report(cells: &[Cell], spec: Spec) -> String {
+    let mut out = String::new();
+    let _ = writeln!(
+        out,
+        "Extended measurement: {} learners per true learner, {} answers ({} per day), seed {}.\n\nR = mean true recall over the learner's target topics, right after the study (R0) and 30 / 90 / 180 days later without study. \"Answers to 50% / 70%\": median answers until that mean, read at the end of each day, first reached; > {} when fewer than half the learners reached it; in brackets the share of learners who reached it.",
+        spec.learners, spec.steps, PER_DAY, spec.seed, spec.steps
+    );
+    let r = |k: usize| move |x: &LearnerRun| x.retention[k];
+    let l = |k: usize| move |x: &LearnerRun| x.long[k];
+    for truth in Truth::ALL {
+        let _ = writeln!(out, "\n## {}\n", truth.name());
+        let _ = writeln!(
+            out,
+            "| strategy | answered | R0 | R30 | R90 | R180 | answers to 50% | answers to 70% |"
+        );
+        let _ = writeln!(out, "|---|--:|--:|--:|--:|--:|--:|--:|");
+        for &strategy in spec.strategies {
+            let c = cell(cells, truth, strategy);
+            let to = |k: usize| {
+                median_to_level(c, k).map_or(format!("> {}", spec.steps), |m| m.to_string())
+                    + &format!(" ({:.0}%)", 100.0 * share_reached(c, k))
+            };
+            let _ = writeln!(
+                out,
+                "| {} | {:.0} | {:.3} | {:.3} | {:.3} | {:.3} | {} | {} |",
+                strategy.name(),
+                mean_by(c, |x| x.answered as f64),
+                mean_by(c, r(0)),
+                mean_by(c, r(2)),
+                mean_by(c, l(0)),
+                mean_by(c, l(1)),
+                to(0),
+                to(1),
+            );
+        }
+        let s4 = cell(cells, truth, Strategy::Product);
+        let _ = writeln!(out, "\nPaired differences, mean [95% CI]:\n");
+        let _ = writeln!(out, "| | R30 | R90 | R180 |");
+        let _ = writeln!(out, "|---|--:|--:|--:|");
+        for &other in spec.strategies {
+            if other == Strategy::Product {
+                continue;
+            }
+            let o = cell(cells, truth, other);
+            let ci = |f: &dyn Fn(&LearnerRun) -> f64| {
+                interval(
+                    bootstrap_mean(&paired_by(s4, o, f), spec.seed, BOOTSTRAP_RESAMPLES).as_ref(),
+                )
+            };
+            let _ = writeln!(
+                out,
+                "| S4 − {} | {} | {} | {} |",
+                other.name(),
+                ci(&r(2)),
+                ci(&l(0)),
+                ci(&l(1)),
+            );
         }
     }
     out

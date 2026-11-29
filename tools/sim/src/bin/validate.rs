@@ -9,7 +9,8 @@ use std::process::ExitCode;
 
 use refl_core::bundle::Bundle;
 use refl_sim::validate::{
-    Spec, Strategy, ablation_report, archetype_report, explore, report, run, sanity, trace_report,
+    Spec, Strategy, ablation_report, archetype_report, explore, extended_report, report, run,
+    sanity, trace_report,
 };
 
 fn arg<T: std::str::FromStr>(index: usize, default: T) -> T {
@@ -26,7 +27,9 @@ fn main() -> ExitCode {
         learners: arg(3, 500),
         steps: arg(4, 400),
         seed: arg(5, 1),
-        strategies: if mode == "ablate" {
+        strategies: if mode == "extended" {
+            &Strategy::EXTENDED
+        } else if mode == "ablate" {
             &Strategy::ABLATIONS
         } else if mode == "hybrid" || mode == "explore-hybrid" {
             &Strategy::HYBRIDS
@@ -47,6 +50,7 @@ fn main() -> ExitCode {
     match mode.as_str() {
         "sanity" => print!("{}", sanity(&bundle, spec.learners, spec.steps, spec.seed)),
         "run" => print!("{}", report(&run(&bundle, spec), spec)),
+        "extended" => print!("{}", extended_report(&run(&bundle, spec), spec)),
         "explore" | "explore-hybrid" => print!("{}", explore(&run(&bundle, spec))),
         "trace" => print!("{}", trace_report(&run(&bundle, spec), 2)),
         "archetypes" => print!("{}", archetype_report(&run(&bundle, spec), spec)),

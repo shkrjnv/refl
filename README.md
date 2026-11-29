@@ -251,6 +251,17 @@ What this does and does not say:
 - **C4 fails 2/4:** under actr the model predicts worse than the naive predictor, under hetero its AUC is level with it (0.718 vs 0.723). The model uses the same forgetting for every learner; a per-learner memory model is the planned fix.
 - These are synthetic learners. No efficacy claim follows from them; they rule out obvious mistakes before the pilot.
 
+**Extended measurement** ([`extended-v1`](tools/sim/bench/extended-v1/README.md), `validate extended`, same setup and seed as v6, descriptive). S0 above is an *ideal* textbook: it never moves on before three right answers in a row. It adds **S0b, an ordinary fixed-pace course**: the same topics and tasks, an equal share of the answers for each topic whether or not it was learned, and a review unit after every 4 topics. It also measures recall 90 and 180 days after the study and **answers to a level** (until the mean true recall over the learner's topics reaches 50% and 70%).
+
+| learner | R30: S0 ideal | S0b ordinary | S4 product | answers to 70%: S0 ideal | S4 product |
+| --- | --: | --: | --: | --: | --: |
+| hetero | 0.744 | 0.485 | 0.853 | 600 | 140 |
+| bkt | 0.400 | 0.240 | 0.419 | 320 | 720 |
+| actr | 0.825 | 0.294 | 0.832 | 560 | 480 |
+| wrong-graph | 0.383 | 0.215 | 0.392 | 1040 | 1480 |
+
+Against the ordinary course the product is ahead by 0.18–0.54 in R30 under every learner type. In speed it is about 4× faster than the ideal textbook under hetero and slightly faster under actr, but about twice as slow under bkt and wrong-graph: the early-stage weakness, measured directly. 180 days after the study, with no study in between, the differences to the ideal textbook vanish.
+
 Reproduce: `cargo run --release -p refl-sim --bin validate -- run content/bench/v4/bundle.json 500 2000 6` (about 35 minutes on 2 cores). Other modes (`sanity`, `explore`, `ablate`, `trace`, `archetypes`) are for exploration on separate seeds.
 
 Metrics are computed per topic and per answer, not per learner, so they are meaningful even with a few learners; each is shown with a confidence interval. For pooled metrics it is a cluster bootstrap over learners (resample learners with replacement, B = 2000, 80% and 95% percentile intervals, fixed seed), because one learner's answers are not independent; the Wilson interval stays only for a single learner's own view. Model parameters live as expert priors that data shifts in proportion to its volume, and a fitted parameter is accepted only if it improves log-loss both on the last 20% by time and with each learner left out, with its interval from the learner bootstrap. The pilot is exploratory: its results guide the next stage and are not evidence of effectiveness for a population.
