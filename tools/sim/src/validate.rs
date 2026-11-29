@@ -714,6 +714,15 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
     {
         params.ready_min = v;
     }
+    if let Some(v) = std::env::var("REFL_VALIDATE_READY_THETA")
+        .ok()
+        .and_then(|v| v.parse().ok())
+    {
+        params.ready_theta = v;
+    }
+    if std::env::var("REFL_VALIDATE_SPARE").is_ok_and(|v| v == "1") {
+        params.spare_retrieval = true;
+    }
     let reading_speed = ReadingSpeed::default();
     // Study ends at a fixed calendar time for every strategy, whether or not
     // it used every slot.

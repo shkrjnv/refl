@@ -593,7 +593,13 @@ fn first_session(b: &Bundle, params: &Params, seed: u64) -> (SessionReport, Stat
 fn a_kc_without_partners_goes_on_after_its_block() {
     // k1 requires k0, k2 requires k1, k3 requires k2.
     let b = bundle(4, 40, &[]);
-    let params = Params::default();
+    // The scenario needs k1 to stay blocked for the whole first session:
+    // the strict readiness of session-prototype-4 (θ_ready = θ* = 1.5).
+    // With the default θ_ready = 0.5, k1 can open mid-session.
+    let params = Params {
+        ready_theta: 1.5,
+        ..Params::default()
+    };
     let k0 = kc_id(0);
     let mut alone = 0;
     for seed in 0..20 {
@@ -2594,7 +2600,11 @@ fn multiple_prerequisites_rank_by_d_times_importance() {
         entry.kc.importance = UnitInterval::new(importance).expect("unit");
     }
     let model = KnowledgeModel::default();
-    let params = Params::default();
+    // The D values above are computed with θ_ready = 1.5.
+    let params = Params {
+        ready_theta: 1.5,
+        ..Params::default()
+    };
     let planner = planner(&model, &b, &params);
     let now = Timestamp(refl_sim::T0.0);
     let s = multi_prerequisite_state(now, &[(2, 1.37), (3, -0.15), (4, 0.66)]);
@@ -2769,4 +2779,81 @@ fn return_check_is_scheduled_first_after_a_break() {
             .any(|step| step.phase == Phase::ReturnCheck)
     );
     let _ = speed;
+}
+
+/// docs/04, «Свободное время сессии»: when the learning KC and the reviews
+/// leave time, started KCs get one spaced retrieval each, freshly mastered
+/// first; without the rule the same session is shorter. The plan stays
+/// valid either way.
+#[test]
+fn spare_time_goes_to_retrieval_of_started_kcs() {
+    let b = bundle(6, 40, &[]);
+    let model = KnowledgeModel::default();
+    let now = Timestamp(refl_sim::T0.0 + 30 * DAY_MS);
+    // k0..k3 mastered, fluent and not due; k4 is the one left to learn.
+    let mut s = multi_prerequisite_state(now, &[(0, 4.0), (1, 4.0), (2, 4.0), (3, 4.0)]);
+    for i in 0..4 {
+        let k = s.kcs.get_mut(&kc_id(i)).expect("inserted");
+        k.var = 0.05;
+        k.counted = 30;
+        k.tau = 10.0;
+        k.production = vec![item_ref(i, 0).id, item_ref(i, 1).id];
+        k.ever_mastered = true;
+        k.card = Some(Card {
+            stability: 60.0,
+            difficulty: 5.0,
+            last_review: Timestamp(now.0 - DAY_MS),
+        });
+        s.mastered_at
+            .insert(kc_id(i), Timestamp(now.0 - 20 * DAY_MS));
+    }
+    // k1 was mastered two days ago: it comes first.
+    s.mastered_at
+        .insert(kc_id(1), Timestamp(now.0 - 2 * DAY_MS));
+    let history = History::default();
+    let seed = Seed::new(7).expect("seed");
+    let steps_with = |spare: bool| {
+        let params = Params {
+            spare_retrieval: spare,
+            ..Params::default()
+        };
+        let planner = planner(&model, &b, &params);
+        let session = planner.build_session(&s, &history, now, Budget::TwentyFive, Lang::Ru, seed);
+        assert!(
+            planner.validate_plan(&session.plan, &s, now).is_empty(),
+            "spare {spare}: {:?}",
+            planner.validate_plan(&session.plan, &s, now)
+        );
+        session.plan
+    };
+    let off = steps_with(false);
+    let on = steps_with(true);
+    assert!(
+        on.steps.len() > off.steps.len(),
+        "{} vs {}",
+        on.steps.len(),
+        off.steps.len()
+    );
+    let learning: Vec<&KcId> = on.learn.iter().map(|l| &l.kc).collect();
+    let retrieved: Vec<&KcId> = on
+        .steps
+        .iter()
+        .filter(|st| st.phase == Phase::Interleaved && !learning.contains(&&st.kc))
+        .map(|st| &st.kc)
+        .collect();
+    // One retrieval per mastered KC, the freshly mastered one first.
+    assert_eq!(retrieved.first(), Some(&&kc_id(1)), "{retrieved:?}");
+    for i in 0..4 {
+        assert_eq!(
+            retrieved.iter().filter(|kc| ***kc == kc_id(i)).count(),
+            1,
+            "k{i}: {retrieved:?}"
+        );
+    }
+    assert!(
+        off.steps
+            .iter()
+            .all(|st| learning.contains(&&st.kc) || st.phase != Phase::Interleaved),
+        "without the rule mastered KCs get no interleaved step"
+    );
 }

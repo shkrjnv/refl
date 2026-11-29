@@ -35,7 +35,7 @@ pub use validate::Violation;
 pub use values::{LearnValue, ReviewValue};
 
 /// Version of the session rules; part of every `plan_issued`.
-const PLANNER_NAME: &str = "session-prototype-4";
+const PLANNER_NAME: &str = "session-prototype-5";
 
 /// Parameters of the prototype session builder with their starting values
 /// (`docs/04-placement-planner.md`, «Сборка сессии в прототипе»). They are
@@ -99,6 +99,14 @@ pub struct Params {
     pub rapid_streak: u32,
     /// At least this many next-item candidates go into `plan_issued`.
     pub logged_candidates: usize,
+    /// Spare time goes to spaced retrieval of started KCs instead of ending
+    /// the session (docs/04, «Свободное время сессии»).
+    pub spare_retrieval: bool,
+    /// A KC mastered within this many days comes first in spare retrieval.
+    pub fresh_mastery_days: f64,
+    /// θ of Ready: a prerequisite counts as known when μ is above it
+    /// (docs/04, «Вероятность освоения и готовность»).
+    pub ready_theta: f64,
 }
 
 impl Default for Params {
@@ -132,6 +140,9 @@ impl Default for Params {
             suspicion_min: 0.5,
             rapid_streak: 3,
             logged_candidates: 10,
+            spare_retrieval: true,
+            fresh_mastery_days: 7.0,
+            ready_theta: 0.5,
         }
     }
 }
