@@ -144,23 +144,6 @@
   color: var(--auth-panel-muted);
 }
 
-
-
-.auth-thermal {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  overflow: hidden;
-  background:
-    linear-gradient(
-      152deg,
-      color-mix(in srgb, var(--auth-panel) 82%, var(--bg)) 0%,
-      color-mix(in srgb, var(--auth-panel) 58%, var(--blue)) 46%,
-      color-mix(in srgb, var(--auth-panel) 38%, var(--sun)) 100%
-    );
-  isolation: isolate;
-}
-
 @keyframes thermal-drift {
   0% {
     transform: translate3d(-2%, 1%, 0) scale(0.96) rotate(-3deg);
@@ -242,25 +225,6 @@
 .learner-profile-button:hover {
   border-color: var(--border);
   background: var(--info-surface);
-}
-
-.learner-settings-button {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  flex: none;
-  place-items: center;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  color: var(--text-muted);
-}
-
-.learner-settings-button:hover,
-.learner-settings-button.active {
-  border-color: var(--blue);
-  background: var(--info-surface);
-  color: var(--blue-deep);
 }
 
 .iella-card-sprite {
@@ -583,8 +547,5 @@
   .milestone-grid {
     grid-template-columns: 1fr;
   }
-}
-.auth-panel-topbar .palette-choice > span:last-child {
-  display: none;
 }
 

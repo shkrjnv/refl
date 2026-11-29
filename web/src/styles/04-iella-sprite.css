@@ -5,12 +5,6 @@
   padding: 12px;
   font-size: 13px;
 }
-.iella-note {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 20px;
-}
 
 /* Iella sprite */
 
@@ -57,10 +51,6 @@
   background: transparent;
   cursor: pointer;
   pointer-events: auto;
-}
-
-.iella-note {
-  margin-top: 4px;
 }
 
 .iella-card {

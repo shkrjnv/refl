@@ -615,12 +615,6 @@ body.reader-focus .studio-content {
   color: var(--reader-text);
 }
 
-.reader-full .word-card.word-popover {
-  border-color: var(--reader-border);
-  background: var(--reader-panel);
-  color: var(--reader-text);
-}
-
 .reader-full .notes-panel {
   position: fixed;
   z-index: 230;

@@ -202,44 +202,8 @@
   text-transform: uppercase;
 }
 
-.today-route .hero-illustration {
-  z-index: 0;
-}
-
-.iella-note .iella-sprite-button {
-  flex: none;
-}
-
 /* Settings: appearance is the primary settings card; persistence diagnostics
    live only here, never in the Today header or status strip. */
-
-.skin-option {
-  display: flex;
-  min-height: 68px;
-  align-items: center;
-  gap: 11px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  color: var(--text);
-  padding: 10px;
-  text-align: left;
-  transition:
-    border-color 160ms ease,
-    box-shadow 160ms ease,
-    transform 160ms ease;
-}
-
-.skin-option:hover {
-  transform: translateY(-1px);
-  border-color: var(--border-strong);
-}
-
-.skin-option.selected {
-  border-color: var(--blue);
-  background: var(--info-surface);
-  box-shadow: inset 0 0 0 1px var(--blue);
-}
 
 .skin-option-copy {
   min-width: 0;

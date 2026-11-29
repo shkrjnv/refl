@@ -1,14 +1,4 @@
 
-.segment {
-  min-height: var(--tap);
-  border: 0;
-  border-radius: var(--radius-sm);
-  padding: 0 10px;
-  background: transparent;
-  color: var(--text-muted);
-  font-size: 12px;
-  font-weight: 700;
-}
 .answer-input {
   width: 100%;
   min-height: var(--tap);
@@ -240,13 +230,6 @@
 
 .feedback-answer {
   color: var(--text-muted);
-}
-
-@media (max-width: 460px) {
-  .segment {
-  flex: 1;
-  padding: 0 6px;
-}
 }
 
 @media (max-width: 460px) {

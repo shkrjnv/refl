@@ -118,11 +118,6 @@
   align-items: center;
 }
 
-.segment.active {
-  background: var(--blue);
-  color: var(--bg);
-}
-
 .studio-content {
   width: min(1112px, 100%);
   margin: 0 auto;

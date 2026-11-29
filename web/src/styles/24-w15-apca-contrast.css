@@ -133,7 +133,6 @@
 .sentence-token:active:not(:disabled),
 .nav-item:active:not(:disabled),
 .mobile-nav-item:active:not(:disabled),
-.palette-choice:active,
 .language-option:active {
   transform: scale(0.97);
 }
@@ -152,7 +151,6 @@
   .sentence-token,
   .nav-item,
   .mobile-nav-item,
-  .palette-choice,
   .language-option {
     transition: none;
   }
@@ -175,7 +173,6 @@
   .sentence-token:active:not(:disabled),
   .nav-item:active:not(:disabled),
   .mobile-nav-item:active:not(:disabled),
-  .palette-choice:active,
   .language-option:active {
     transform: none;
   }

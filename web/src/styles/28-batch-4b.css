@@ -83,7 +83,7 @@
   gap: 12px;
 }
 
-.vocab-card, .reference-card, .word-card, .notes-panel {
+.vocab-card, .reference-card, .notes-panel {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -182,35 +182,12 @@
   outline: 2px solid var(--blue);
 }
 
-.reader-sentence-action {
-  min-width: var(--tap);
-  min-height: var(--tap);
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text-muted);
-  font: inherit;
-  cursor: pointer;
-}
-
-.reader-sentence-action:hover {
-  background: var(--surface-muted);
-  color: var(--text);
-}
-
 .note-item {
   display: flex;
   flex-direction: column;
   gap: 6px;
   border-top: 1px solid var(--border);
   padding-top: 8px;
-}
-
-.word-card {
-  position: sticky;
-  bottom: 84px;
-  z-index: 20;
-  box-shadow: var(--shadow-card);
 }
 
 .note-input {
@@ -464,10 +441,6 @@
 @media (max-width: 820px) {
   .screen-head {
     flex-direction: column;
-  }
-
-  .word-card {
-    bottom: 88px;
   }
 }
 

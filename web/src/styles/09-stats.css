@@ -5,15 +5,6 @@
   margin: 0 auto;
 }
 
-.stat-card .ui-progress {
-  margin-top: 8px;
-}
-
-.stat-card .stat-value {
-  margin: 0;
-  font-size: 32px;
-}
-
 .kc-table {
   margin-top: 18px;
   padding: 20px;

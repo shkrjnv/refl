@@ -27,11 +27,6 @@
   color: var(--blue);
 }
 
-.palette-choice .palette-swatch {
-  width: 16px;
-  height: 16px;
-}
-
 /* Auth: a layered studio canvas on the left and a tactile card on the right. */
 
 @keyframes auth-card-lift {
@@ -68,7 +63,6 @@
   justify-content: center;
 }
 
-.auth-card .ui-button .studio-icon,
 .lesson-screen .ui-button .studio-icon {
   margin-right: 1px;
 }
@@ -82,10 +76,6 @@
   left: 0;
   pointer-events: none;
   will-change: transform;
-}
-
-.iella-companion.placed {
-  visibility: visible;
 }
 
 .iella-companion .iella-sprite-button {
@@ -197,29 +187,6 @@
 
 /* Today: a balanced masthead and a strict five-card route. */
 
-.streak-badge {
-  display: inline-flex;
-  min-height: 34px;
-  align-items: center;
-  gap: 6px;
-  border: 1px solid color-mix(in srgb, var(--micro-accent) 42%, var(--border));
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--micro-accent) 10%, var(--surface));
-  color: var(--text);
-  padding: 0 12px;
-  font-size: 12px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-
-.streak-badge .studio-icon {
-  color: var(--micro-accent);
-}
-
-.sync-cue .studio-icon {
-  opacity: 0.86;
-}
-
 /* Celestial layers of the Articles-in-context atmosphere. */
 
 @keyframes hero-celestial-breathe {
@@ -298,15 +265,7 @@
   text-transform: none;
 }
 
-.iella-companion:not(.placed) {
-  visibility: hidden;
-}
-
 .iella-companion {
   visibility: hidden;
-}
-
-.iella-companion.placed {
-  visibility: visible;
 }
 
