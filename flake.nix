@@ -46,14 +46,21 @@
               ./core/clippy.toml
               ./tools/content-build/clippy.toml
               ./tools/sim/clippy.toml
-              # content-build tests build the example content and the negative fixtures.
+              # content-build and book-build tests build the example content and
+              # their fixtures; book-build also verifies the committed web books.
               ./content
+              ./THIRD_PARTY.md
               ./tools/content-build/tests/fixtures
+              ./tools/book-build/tests/fixtures
               # sqlx::migrate! embeds the migrations at compile time.
               ./server/migrations
+              # content.rs embeds the SCOWL notice served with the lexicon.
+              ./licenses
               # Committed TS bindings: the ts_bindings test checks they are current.
               # Generated wasm glue is ignored and must not enter the Nix source.
               ./web/src/generated/core
+              # book-build's test compares the committed web books byte for byte.
+              ./web/src/generated/books
             ];
           };
           commonArgs = {
@@ -72,6 +79,22 @@
             REFL_SCOWL_DICT = "${pkgs.scowl}/share/dict";
           };
           cargoArtifacts = craneLib.buildDepsOnly commonArgs;
+          # The web client's sources. Generated wasm glue is not taken from
+          # the checkout: the build copies it in from the wasm-web derivation.
+          webSrc = lib.fileset.toSource {
+            root = ./web;
+            fileset = lib.fileset.unions [
+              ./web/package.json
+              ./web/pnpm-lock.yaml
+              ./web/pnpm-workspace.yaml
+              ./web/index.html
+              ./web/tsconfig.json
+              ./web/vite.config.ts
+              ./web/public
+              ./web/src
+              ./web/scripts
+            ];
+          };
           content-build = craneLib.buildPackage (
             commonArgs
             // {
@@ -82,7 +105,7 @@
             }
           );
         in
-        {
+        rec {
           fmt = craneLib.cargoFmt {
             inherit src;
             inherit (commonArgs) pname version;
@@ -157,6 +180,79 @@
               doInstallCargoArtifacts = false;
             }
           );
+          server = craneLib.buildPackage (
+            commonArgs
+            // {
+              inherit cargoArtifacts;
+              pname = "refl-server";
+              cargoExtraArgs = "--locked -p refl-server";
+              doCheck = false;
+              mainProgram = "refl-server";
+            }
+          );
+          # The browser bridge plus the JS glue and the wasm-opt pass of
+          # `just wasm`. `check-wasm.mjs` rejects encodings stock browsers do
+          # not support.
+          wasm-web = craneLib.mkCargoDerivation (
+            commonArgs
+            // {
+              pnameSuffix = "-wasm-web";
+              cargoArtifacts = null;
+              nativeBuildInputs = [
+                pkgs.wasm-bindgen-cli
+                pkgs.binaryen
+                pkgs.nodejs
+              ];
+              buildPhaseCargoCommand = "cargo build --locked --profile wasm-release -p refl-core-wasm --target wasm32-unknown-unknown";
+              installPhaseCommand = ''
+                mkdir -p $out
+                wasm-bindgen --target web --out-dir $out \
+                  target/wasm32-unknown-unknown/wasm-release/refl_core_wasm.wasm
+                wasm-opt --strip-debug --strip-producers --strip-target-features \
+                  --mvp-features --enable-sign-ext --enable-mutable-globals \
+                  --enable-nontrapping-float-to-int --enable-bulk-memory \
+                  --enable-reference-types --enable-multivalue -Oz \
+                  $out/refl_core_wasm_bg.wasm -o $out/refl_core_wasm_bg.opt.wasm
+                mv $out/refl_core_wasm_bg.opt.wasm $out/refl_core_wasm_bg.wasm
+                node ${./web/scripts/check-wasm.mjs} $out/refl_core_wasm_bg.wasm
+              '';
+              doInstallCargoArtifacts = false;
+            }
+          );
+          # Static build of web/ (`pnpm build`). The output is the dist
+          # directory served by nginx.
+          web = pkgs.stdenv.mkDerivation {
+            pname = "refl-web";
+            version = "0.0.0";
+            src = webSrc;
+            nativeBuildInputs = [
+              pkgs.nodejs
+              pkgs.pnpm
+              pkgs.pnpmConfigHook
+              pkgs.writableTmpDirAsHomeHook
+            ];
+            pnpmDeps = pkgs.fetchPnpmDeps {
+              pname = "refl-web";
+              version = "0.0.0";
+              src = webSrc;
+              pnpm = pkgs.pnpm;
+              fetcherVersion = 4;
+              hash = "sha256-kOoTK+0HeBdir4KSTeS7nbT4hN4ma/dxCgqrd6mFuU8=";
+            };
+            buildPhase = ''
+              runHook preBuild
+              rm -rf src/generated/wasm
+              mkdir -p src/generated/wasm
+              cp -r ${wasm-web}/. src/generated/wasm/
+              pnpm build
+              runHook postBuild
+            '';
+            installPhase = ''
+              runHook preInstall
+              cp -r dist $out
+              runHook postInstall
+            '';
+          };
         };
     in
     {
@@ -189,15 +285,70 @@
         }
       );
 
+      packages = forAllSystems (
+        system: pkgs:
+        let
+          artifacts = cargo system pkgs;
+        in
+        {
+          default = artifacts.server;
+          refl-server = artifacts.server;
+          refl-web = artifacts.web;
+        }
+      );
+
+      nixosModules = {
+        refl = import ./nix/module.nix { inherit self; };
+        default = self.nixosModules.refl;
+      };
+
+      nixosConfigurations.staging = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          self.nixosModules.refl
+          {
+            services.refl = {
+              enable = true;
+              domain = "staging.example";
+              bundle = (cargo "x86_64-linux" nixpkgs.legacyPackages.x86_64-linux).content + "/bundle.json";
+            };
+            security.acme.acceptTerms = true;
+            # Build-only example: a fixed disk and a boot loader make the
+            # toplevel evaluable; nothing here is meant to boot real hardware.
+            fileSystems."/" = {
+              device = "/dev/sda1";
+              fsType = "ext4";
+            };
+            boot.loader.grub = {
+              enable = true;
+              devices = [ "/dev/sda" ];
+            };
+            system.stateVersion = "26.05";
+          }
+        ];
+      };
+
       # Local CI: `nix flake check` runs fmt, clippy (-D warnings), all tests
       # (including the TS bindings freshness check), the wasm32 builds of the core and bridge,
-      # the native = WASM learner-state hash and content-build on content/. Database tests run against a throwaway
-      # PostgreSQL started inside the test check.
+      # the native = WASM learner-state hash, content-build on content/ and a
+      # NixOS VM test of the full deployment. Database tests run against a
+      # throwaway PostgreSQL started inside the test check.
       checks = forAllSystems (
         system: pkgs:
-        cargo system pkgs
+        let
+          artifacts = cargo system pkgs;
+        in
+        pkgs.lib.removeAttrs artifacts [
+          "server"
+          "wasm-web"
+          "web"
+        ]
         // {
           devShell = self.devShells.${system}.default;
+          nixos-refl = import ./nix/tests/refl.nix {
+            inherit pkgs self;
+            content = artifacts.content;
+          };
         }
       );
 
