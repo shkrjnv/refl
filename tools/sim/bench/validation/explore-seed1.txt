@@ -1,0 +1,84 @@
+hetero / S0 textbook
+  answers per day: 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20
+  a-an-sound       answers   76.5  days practised 15.2  last day 20.0
+  first-mention    answers   83.8  days practised 15.5  last day 20.0
+  second-mention   answers   78.1  days practised 14.9  last day 20.0
+  zero-general     answers   82.1  days practised 15.4  last day 20.0
+  countability     answers   79.4  days practised 15.1  last day 20.0
+hetero / S1 Leitner
+  answers per day: 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20
+  a-an-sound       answers   39.9  days practised  5.7  last day  8.2
+  first-mention    answers  113.1  days practised 19.3  last day 19.9
+  second-mention   answers   16.8  days practised  2.7  last day  6.0
+  zero-general     answers   27.3  days practised  5.9  last day  8.7
+  countability     answers  202.9  days practised 19.1  last day 19.9
+hetero / S4 product
+  answers per day: 20 20 20 20 20 20 20 20 20 20 20 20 20 19 19 19 18 18 18 17
+  a-an-sound       answers   14.1  days practised  2.2  last day  6.9
+  first-mention    answers   43.9  days practised  6.2  last day  9.2
+  second-mention   answers   24.5  days practised  3.4  last day  7.6
+  zero-general     answers   31.9  days practised  5.1  last day  9.2
+  countability     answers  274.2  days practised 16.5  last day 17.6
+bkt / S0 textbook
+  answers per day: 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20
+  a-an-sound       answers   80.8  days practised 18.7  last day 20.0
+  first-mention    answers   81.0  days practised 19.0  last day 20.0
+  second-mention   answers   79.5  days practised 18.2  last day 20.0
+  zero-general     answers   80.7  days practised 19.0  last day 20.0
+  countability     answers   78.0  days practised 18.5  last day 20.0
+bkt / S1 Leitner
+  answers per day: 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20
+  a-an-sound       answers  112.2  days practised 15.5  last day 20.0
+  first-mention    answers   69.9  days practised 16.5  last day 19.6
+  second-mention   answers   61.4  days practised  9.1  last day 19.9
+  zero-general     answers   66.6  days practised 12.7  last day 19.7
+  countability     answers   89.9  days practised 14.7  last day 19.6
+bkt / S4 product
+  answers per day: 20 20 20 20 20 20 20 20 20 20 20 19 19 19 18 17 16 16 15 15
+  a-an-sound       answers   46.6  days practised  6.5  last day 17.3
+  first-mention    answers   90.6  days practised 13.3  last day 17.7
+  second-mention   answers   71.5  days practised  9.9  last day 18.7
+  zero-general     answers   74.1  days practised 12.0  last day 18.3
+  countability     answers   90.7  days practised  9.3  last day 13.0
+actr / S0 textbook
+  answers per day: 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20
+  a-an-sound       answers   80.6  days practised 19.7  last day 20.0
+  first-mention    answers   80.2  days practised 19.9  last day 20.0
+  second-mention   answers   80.5  days practised 19.3  last day 20.0
+  zero-general     answers   80.0  days practised 19.9  last day 20.0
+  countability     answers   78.7  days practised 19.8  last day 20.0
+actr / S1 Leitner
+  answers per day: 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20
+  a-an-sound       answers  113.6  days practised 16.0  last day 20.0
+  first-mention    answers   67.4  days practised 17.2  last day 19.7
+  second-mention   answers   65.0  days practised  9.5  last day 20.0
+  zero-general     answers   66.1  days practised 13.4  last day 19.8
+  countability     answers   87.8  days practised 15.5  last day 19.5
+actr / S4 product
+  answers per day: 20 20 20 20 20 20 20 20 20 20 20 20 19 19 17 17 15 14 14 13
+  a-an-sound       answers   45.8  days practised  7.2  last day 17.5
+  first-mention    answers   89.5  days practised 14.3  last day 18.2
+  second-mention   answers   75.8  days practised 10.6  last day 18.8
+  zero-general     answers   74.4  days practised 12.6  last day 18.5
+  countability     answers   81.6  days practised  8.8  last day 12.0
+wrong-graph / S0 textbook
+  answers per day: 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20
+  a-an-sound       answers   79.7  days practised 17.5  last day 20.0
+  first-mention    answers   86.8  days practised 18.1  last day 20.0
+  second-mention   answers   76.2  days practised 16.8  last day 20.0
+  zero-general     answers   82.4  days practised 17.9  last day 20.0
+  countability     answers   74.9  days practised 17.2  last day 20.0
+wrong-graph / S1 Leitner
+  answers per day: 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20
+  a-an-sound       answers   97.6  days practised 13.6  last day 19.9
+  first-mention    answers   90.2  days practised 17.3  last day 19.7
+  second-mention   answers   38.6  days practised  6.0  last day 16.3
+  zero-general     answers   77.4  days practised 13.9  last day 19.8
+  countability     answers   96.2  days practised 14.9  last day 19.4
+wrong-graph / S4 product
+  answers per day: 20 20 20 20 20 20 20 20 20 20 20 20 20 20 19 19 19 18 18 18
+  a-an-sound       answers   33.8  days practised  4.7  last day 15.1
+  first-mention    answers  111.5  days practised 14.6  last day 18.7
+  second-mention   answers   60.9  days practised  7.8  last day 17.2
+  zero-general     answers   86.8  days practised 12.5  last day 18.9
+  countability     answers   96.8  days practised 10.1  last day 13.2
