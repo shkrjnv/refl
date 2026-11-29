@@ -20,7 +20,7 @@ use std::fmt::Write as _;
 use refl_core::bundle::Bundle;
 use refl_core::event::{AnswerContext, AnswerEvent, EventPayload, InputDevice, Response, Verdict};
 use refl_core::ids::{ItemRef, KcId, SubjectId};
-use refl_core::model::{Applied, Families, FoldCtx, KnowledgeModel, LearnerModel, Profile};
+use refl_core::model::{Applied, Families, FoldCtx, KnowledgeModel, LearnerModel, Profile, State};
 use refl_core::plan::{Answered, Params, Planner, ReadingSpeed};
 use refl_core::rng::SplitMix64;
 use refl_core::value::Timestamp;
@@ -76,6 +76,20 @@ pub enum Strategy {
     ProductShare,
     /// All three ablations together.
     ProductAll,
+    /// S5a, exploratory hybrid: the textbook's order and its pass rule
+    /// (three right in a row, at most 40 tries); after the course, review
+    /// the learned KC with the lowest model recall instead of round-robin.
+    HybridReview,
+    /// S5b: S5a, and during the course every fourth answer reviews the
+    /// learned KC with the lowest model recall.
+    HybridInterleave,
+    /// S5c: S5b, and a KC the model already holds as mastered when the
+    /// course reaches it is skipped.
+    HybridSkip,
+    /// S5d: S5a, but review takes the learned KCs the model holds below the
+    /// planner's target recall, the one waiting longest first; with none
+    /// below, the one waiting longest (round-robin).
+    HybridDue,
 }
 
 impl Strategy {
@@ -91,8 +105,32 @@ impl Strategy {
         Self::ProductAll,
     ];
 
+    /// The exploratory hybrids next to the references.
+    pub const HYBRIDS: [Self; 6] = [
+        Self::Textbook,
+        Self::Leitner,
+        Self::Product,
+        Self::HybridReview,
+        Self::HybridInterleave,
+        Self::HybridDue,
+    ];
+
     fn is_product(self) -> bool {
-        !matches!(self, Self::Textbook | Self::Leitner)
+        matches!(
+            self,
+            Self::Product
+                | Self::ProductFill
+                | Self::ProductOracle
+                | Self::ProductShare
+                | Self::ProductAll
+        )
+    }
+
+    fn is_hybrid(self) -> bool {
+        matches!(
+            self,
+            Self::HybridReview | Self::HybridInterleave | Self::HybridSkip | Self::HybridDue
+        )
     }
 
     fn fill(self) -> bool {
@@ -116,6 +154,10 @@ impl Strategy {
             Self::ProductOracle => "S4 + oracle review",
             Self::ProductShare => "S4 + fair share",
             Self::ProductAll => "S4 + all three",
+            Self::HybridReview => "S5a textbook + model review",
+            Self::HybridInterleave => "S5b + review in course",
+            Self::HybridSkip => "S5c + skip known",
+            Self::HybridDue => "S5d textbook + due review",
         }
     }
 }
@@ -575,6 +617,119 @@ impl Textbook {
     }
 }
 
+/// S5 (exploratory): the textbook's course with the core model choosing
+/// what to review. Uses only what the product knows: answers and the model.
+struct Hybrid {
+    order: Vec<KcId>,
+    current: usize,
+    streak: u32,
+    tries: u32,
+    learned: Vec<KcId>,
+    answers: usize,
+    interleave: bool,
+    skip: bool,
+    /// Whether the last chosen slot was learning (not review).
+    learning: bool,
+    due: bool,
+    /// Answer count at each learned KC's last practice.
+    last: BTreeMap<KcId, usize>,
+}
+
+impl Hybrid {
+    fn new(order: &[KcId], by_kc: &BTreeMap<KcId, Vec<usize>>, strategy: Strategy) -> Self {
+        Self {
+            order: order
+                .iter()
+                .filter(|kc| by_kc.get(*kc).is_some_and(|l| !l.is_empty()))
+                .cloned()
+                .collect(),
+            current: 0,
+            streak: 0,
+            tries: 0,
+            learned: Vec::new(),
+            answers: 0,
+            interleave: matches!(strategy, Strategy::HybridInterleave | Strategy::HybridSkip),
+            skip: matches!(strategy, Strategy::HybridSkip),
+            learning: false,
+            due: matches!(strategy, Strategy::HybridDue),
+            last: BTreeMap::new(),
+        }
+    }
+
+    fn advance(&mut self) {
+        if let Some(kc) = self.order.get(self.current) {
+            self.learned.push(kc.clone());
+        }
+        self.current += 1;
+        self.streak = 0;
+        self.tries = 0;
+    }
+
+    fn weakest(&self, model: &KnowledgeModel, state: &State, bundle: &Bundle, at: Timestamp) -> Option<KcId> {
+        if self.due {
+            let waited = |kc: &KcId| self.last.get(kc).copied().unwrap_or(0);
+            let below: Vec<&KcId> = self
+                .learned
+                .iter()
+                .filter(|kc| model.belief(state, bundle, kc, at).is_some_and(|b| b.r < 0.9))
+                .collect();
+            let pool: Vec<&KcId> = if below.is_empty() { self.learned.iter().collect() } else { below };
+            return pool
+                .into_iter()
+                .min_by(|a, b| waited(a).cmp(&waited(b)).then_with(|| a.cmp(b)))
+                .cloned();
+        }
+        self.learned
+            .iter()
+            .map(|kc| (kc, model.belief(state, bundle, kc, at).map_or(0.0, |b| b.r)))
+            .min_by(|a, b| a.1.total_cmp(&b.1).then_with(|| a.0.cmp(b.0)))
+            .map(|(kc, _)| kc.clone())
+    }
+
+    fn choose(
+        &mut self,
+        model: &KnowledgeModel,
+        state: &State,
+        bundle: &Bundle,
+        at: Timestamp,
+        by_kc: &BTreeMap<KcId, Vec<usize>>,
+        cursor: &mut BTreeMap<KcId, usize>,
+    ) -> Option<usize> {
+        if self.skip {
+            while let Some(kc) = self.order.get(self.current) {
+                if self.tries == 0 && model.is_mastered(state, bundle, kc, at) {
+                    self.advance();
+                } else {
+                    break;
+                }
+            }
+        }
+        self.answers += 1;
+        let in_course = self.current < self.order.len();
+        let review_now = !in_course || (self.interleave && self.answers % 4 == 0 && !self.learned.is_empty());
+        let kc = if review_now {
+            self.learning = false;
+            self.weakest(model, state, bundle, at)?
+        } else {
+            self.learning = true;
+            self.order[self.current].clone()
+        };
+        self.last.insert(kc.clone(), self.answers);
+        next_slot(by_kc, cursor, &kc)
+    }
+
+    fn record(&mut self, correct: bool) {
+        if !self.learning || self.current >= self.order.len() {
+            return;
+        }
+        self.tries += 1;
+        self.streak = if correct { self.streak + 1 } else { 0 };
+        if self.streak >= 3 || self.tries >= 40 {
+            self.advance();
+        }
+    }
+}
+
 /// S1: classic Leitner by days. Boxes 1–5 with intervals 1, 2, 4, 8, 16
 /// days; the most overdue card first, a new card (in curriculum order) when
 /// nothing is due, otherwise the card due soonest.
@@ -755,6 +910,7 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                     .collect();
                 let mut state = model.init(&learner.profile());
                 let mut textbook = Textbook::new(&order, &specs);
+                let mut hybrid = Hybrid::new(&order, &by_kc, strategy);
                 let mut leitner = Leitner::new(&order, &specs);
                 let mut product = strategy.is_product().then(|| {
                     ProductPlanner::new(
@@ -844,6 +1000,9 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                     } else {
                         let pick = match strategy {
                             Strategy::Textbook => textbook.choose(),
+                            _ if strategy.is_hybrid() => hybrid.choose(
+                                &model, &state, bundle, at, &by_kc, &mut cursor,
+                            ),
                             Strategy::Leitner => leitner.choose(at),
                             _ => product.as_mut().and_then(|p| {
                                 p.choose(bundle, &mut state, &model, &ctx, &slot_index, at)
@@ -916,6 +1075,7 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                     }
                     match strategy {
                         Strategy::Textbook => textbook.record(correct),
+                        _ if strategy.is_hybrid() => hybrid.record(correct),
                         Strategy::Leitner => leitner.record(i, correct, at),
                         _ => {}
                     }
@@ -1361,9 +1521,10 @@ pub fn ablation_report(cells: &[Cell], spec: Spec) -> String {
     );
     for truth in Truth::ALL {
         let _ = writeln!(out, "## {}\n", truth.name());
-        let _ = writeln!(out, "| strategy | answered | R30 | − S1 Leitner |");
-        let _ = writeln!(out, "|---|--:|--:|--:|");
+        let _ = writeln!(out, "| strategy | answered | R30 | − S1 Leitner | − S0 textbook |");
+        let _ = writeln!(out, "|---|--:|--:|--:|--:|");
         let leitner = cell(cells, truth, Strategy::Leitner);
+        let textbook = cell(cells, truth, Strategy::Textbook);
         for &strategy in spec.strategies {
             let c = cell(cells, truth, strategy);
             let answered = c.runs.iter().map(|r| r.answered).sum::<usize>() as f64
@@ -1375,13 +1536,22 @@ pub fn ablation_report(cells: &[Cell], spec: Spec) -> String {
                     bootstrap_mean(&paired(c, leitner, 2), spec.seed, BOOTSTRAP_RESAMPLES).as_ref(),
                 )
             };
+            let vs_textbook = if strategy == Strategy::Textbook {
+                "—".to_owned()
+            } else {
+                interval(
+                    bootstrap_mean(&paired(c, textbook, 2), spec.seed, BOOTSTRAP_RESAMPLES)
+                        .as_ref(),
+                )
+            };
             let _ = writeln!(
                 out,
-                "| {} | {:.0} | {:.3} | {} |",
+                "| {} | {:.0} | {:.3} | {} | {} |",
                 strategy.name(),
                 answered,
                 mean_of(c, 2),
-                diff
+                diff,
+                vs_textbook
             );
         }
         let _ = writeln!(out);
