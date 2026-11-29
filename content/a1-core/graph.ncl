@@ -38,6 +38,16 @@ let contrasts = fun src dst => { kind = "contrasts", from = src, to = dst } in
       requires k.preposition_time k.present_affirmative,
       requires k.some_any "en.gram.noun.countability",
       requires k.much_many k.some_any,
+      # Gaps found in Learner English (Swan & Smith) and Azar, Basic English
+      # Grammar, ch. 2 and 7.
+      requires k.have_has k.present_third_person,
+      requires k.short_answers k.be_questions,
+      requires k.short_answers k.present_questions,
+      requires k.lets k.imperative,
+      requires k.verb_preposition k.pronoun_object,
+      requires k.verb_preposition k.present_affirmative,
+      requires k.whose k.question_words,
+      requires k.whose k.possessive_s,
     ]
     @ [
       contrasts k.present_affirmative k.continuous_affirmative,

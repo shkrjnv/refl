@@ -29,6 +29,11 @@
     preposition_time = "en.gram.preposition.time",
     some_any = "en.gram.quantifier.some-any",
     much_many = "en.gram.quantifier.much-many",
+    have_has = "en.gram.have.possession",
+    short_answers = "en.gram.question.short-answers",
+    lets = "en.gram.imperative.lets",
+    verb_preposition = "en.gram.verb.preposition",
+    whose = "en.gram.question.whose",
   },
   mis = {
     drop_copula = "en.mis.be.drop-copula",
