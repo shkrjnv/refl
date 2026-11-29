@@ -1,0 +1,22 @@
+### actr / S4 product / learner 0
+d01 | a-an-sou  0 NotSt R1.00 M0.04 T0.00 | first-me  6 Learn R1.00 M0.05 T0.96 | second-m  0 NotSt R1.00 M0.04 T0.00 | zero-gen  0 NotSt R1.00 M0.00 T0.00 | countabi 14 Learn R1.00 M0.60 T0.98
+d02 | a-an-sou  0 NotSt R1.00 M0.04 T0.00 | first-me  7 Learn R1.00 M0.04 T0.97 | second-m  0 NotSt R1.00 M0.04 T0.00 | zero-gen  0 NotSt R1.00 M0.00 T0.00 | countabi 13 Learn R1.00 M0.83 T0.99
+d03 | a-an-sou  0 NotSt R1.00 M0.04 T0.00 | first-me 10 Learn R1.00 M0.10 T0.99 | second-m  0 NotSt R1.00 M0.04 T0.00 | zero-gen  0 NotSt R1.00 M0.00 T0.00 | countabi 10 Learn R1.00 M0.90 T0.99
+d04 | a-an-sou  0 NotSt R1.00 M0.04 T0.00 | first-me  5 Learn R1.00 M0.32 T0.98 | second-m  0 NotSt R1.00 M0.04 T0.00 | zero-gen  7 Learn R1.00 M0.06 T0.96 | countabi  8 Learn R1.00 M0.92 T0.99
+d05 | a-an-sou  0 NotSt R1.00 M0.04 T0.00 | first-me  3 Learn R1.00 M0.41 T0.97 | second-m  0 NotSt R1.00 M0.04 T0.00 | zero-gen 11 Learn R1.00 M0.21 T0.98 | countabi  6 Learn R1.00 M0.95 T0.99
+d06 | a-an-sou  0 NotSt R1.00 M0.04 T0.00 | first-me  6 Learn R1.00 M0.66 T0.99 | second-m  5 Learn R1.00 M0.03 T0.89 | zero-gen  0 Learn R0.91 M0.18 T0.89 | countabi  9 Learn R1.00 M0.93 T0.99
+d07 | a-an-sou  0 NotSt R1.00 M0.04 T0.00 | first-me 10 Learn R1.00 M0.77 T0.99 | second-m  7 Learn R1.00 M0.10 T0.95 | zero-gen  1 Learn R1.00 M0.25 T0.91 | countabi  2 Learn R1.00 M0.94 T0.99
+d08 | a-an-sou  1 NotSt R1.00 M0.04 T0.00 | first-me  3 Learn R1.00 M0.80 T0.98 | second-m  3 Learn R1.00 M0.09 T0.96 | zero-gen  0 Learn R0.97 M0.24 T0.85 | countabi 13 Learn R1.00 M0.97 T1.00
+d09 | a-an-sou 13 Learn R1.00 M0.04 T0.99 | first-me  0 Learn R0.99 M0.81 T0.99 | second-m  7 Learn R1.00 M0.09 T0.97 | zero-gen  0 Learn R0.95 M0.23 T0.82 | countabi  0 Learn R0.99 M0.97 T0.99
+d10 | a-an-sou  0 Learn R0.91 M0.05 T0.86 | first-me  0 Learn R0.98 M0.89 T0.97 | second-m 14 Learn R1.00 M0.29 T0.99 | zero-gen  6 Learn R1.00 M0.22 T0.98 | countabi  0 Learn R0.98 M0.96 T0.99
+d11 | a-an-sou  0 Learn R0.86 M0.05 T0.80 | first-me 10 Maste R1.00 M0.83 T0.99 | second-m  0 Learn R0.98 M0.29 T0.96 | zero-gen  5 Learn R1.00 M0.50 T0.97 | countabi  5 Learn R1.00 M0.94 T0.99
+d12 | a-an-sou 12 Learn R1.00 M0.40 T0.98 | first-me  1 Maste R0.93 M0.84 T0.98 | second-m  3 Learn R1.00 M0.39 T0.98 | zero-gen  0 Learn R0.94 M0.47 T0.94 | countabi  4 Maste R1.00 M0.97 T0.99
+d13 | a-an-sou  1 Learn R1.00 M0.43 T0.96 | first-me 10 Maste R1.00 M0.93 T0.99 | second-m  0 Learn R0.99 M0.39 T0.95 | zero-gen  9 Learn R1.00 M0.43 T0.99 | countabi  0 Maste R0.99 M0.96 T0.99
+d14 | a-an-sou 14 Learn R1.00 M0.60 T0.99 | first-me  0 Maste R0.97 M0.93 T0.99 | second-m  4 Learn R1.00 M0.59 T0.98 | zero-gen  2 Learn R1.00 M0.48 T0.97 | countabi  0 Maste R0.98 M0.97 T0.99
+d15 | a-an-sou  6 Learn R1.00 M0.61 T0.98 | first-me  3 Maste R1.00 M0.96 T0.99 | second-m 10 Learn R1.00 M0.57 T0.99 | zero-gen  1 Learn R0.98 M0.47 T0.95 | countabi  0 Maste R0.98 M0.96 T0.99
+d16 | a-an-sou  2 Learn R1.00 M0.75 T0.98 | first-me  8 Maste R1.00 M0.97 T0.99 | second-m  0 Learn R0.99 M0.56 T0.97 | zero-gen 10 Learn R1.00 M0.49 T0.99 | countabi  0 Maste R0.97 M0.96 T0.99
+d17 | a-an-sou  2 Maste R1.00 M0.82 T0.97 | first-me  0 Maste R0.98 M0.98 T0.98 | second-m 14 Learn R1.00 M0.67 T0.99 | zero-gen  4 Learn R1.00 M0.61 T0.98 | countabi  0 Maste R0.96 M0.96 T0.99
+d18 | a-an-sou  0 Maste R0.98 M0.81 T0.96 | first-me  0 Maste R0.97 M0.99 T0.98 | second-m 13 Learn R1.00 M0.61 T0.99 | zero-gen  7 Learn R1.00 M0.76 T0.99 | countabi  0 Maste R0.96 M0.96 T0.99
+d19 | a-an-sou  0 Maste R0.96 M0.81 T0.95 | first-me 11 Maste R1.00 M0.99 T0.99 | second-m  2 Learn R1.00 M0.74 T0.99 | zero-gen  7 Maste R1.00 M0.86 T0.99 | countabi  0 Maste R0.95 M0.97 T0.99
+d20 | a-an-sou  1 Maste R1.00 M0.83 T0.96 | first-me  0 Maste R0.99 M0.99 T0.98 | second-m  5 LongT R1.00 M0.81 T0.99 | zero-gen  4 Maste R1.00 M0.87 T0.99 | countabi  0 Maste R0.95 M0.97 T0.99
+### actr / S4 product / learner 1
