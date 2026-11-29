@@ -3,22 +3,6 @@
    Labels never ellipsize; the rest of the sections open in the More sheet.
    ========================================================================== */
 
-.mobile-nav {
-  gap: 2px;
-  justify-content: stretch;
-  padding: 6px;
-}
-
-.mobile-nav-item {
-  min-width: 0;
-  flex: 1 1 0;
-  padding: 0 2px;
-  font-size: 11px;
-  letter-spacing: 0;
-  line-height: 1.15;
-  white-space: nowrap;
-}
-
 .mobile-nav-item > span:last-child {
   max-width: none;
   overflow: visible;
@@ -128,18 +112,6 @@ body.reader-focus .mobile-dock {
 @media (prefers-reduced-motion: reduce) {
   .more-scrim {
     animation: none;
-  }
-}
-
-@media (max-width: 400px) {
-  .mobile-nav {
-    right: 8px;
-    left: 8px;
-    padding: 5px 4px;
-  }
-
-  .studio-shell[data-nav-position="bottom"] .mobile-nav {
-    width: calc(100vw - 16px);
   }
 }
 

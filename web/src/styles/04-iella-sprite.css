@@ -1,9 +1,12 @@
-/* Iella sprite */
 
-.iella-sprite {
-  display: block;
-  flex: none;
+.iella-card {
+  border-radius: var(--radius-lg);
+  background: var(--info-surface);
+  padding: 12px;
+  font-size: 13px;
 }
+
+/* Iella sprite */
 
 .iella-sprite .iella-ink {
   fill: var(--iella-ink);
@@ -25,10 +28,6 @@
   fill: var(--iella-eye);
 }
 
-.iella-bob {
-  animation: iella-bob 4s ease-in-out infinite;
-}
-
 @keyframes iella-bob {
   0%,
   100% {
@@ -37,5 +36,57 @@
   50% {
     transform: translateY(-3px);
   }
+}
+
+.iella-sprite {
+  display: block;
+  flex: none;
+  pointer-events: none;
+}
+
+.iella-sprite-button {
+  display: inline-grid;
+  border: 0;
+  place-items: center;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.iella-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.iella-card strong {
+  display: block;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iella-sprite {
+  overflow: hidden;
+  image-rendering: pixelated;
+  transform-origin: center bottom;
+  will-change: transform;
+  animation: iella-calm-breathe 5.6s steps(2, end) infinite;
+}
+
+.iella-sprite-button {
+  padding: 0;
+}
+
+.iella-sprite-button .iella-sprite {
+  transition: none;
+}
+
+.iella-sprite-button:hover .iella-sprite {
+  transform: none;
 }
 

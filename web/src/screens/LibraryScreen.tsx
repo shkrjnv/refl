@@ -367,7 +367,7 @@ export function LibraryScreen({
           {/* Outside the grid, so the message takes the full width. The
               padding class is shared with the vocabulary empty state. */}
           {allBooks.length === 0 ? (
-            <Card tone="plain" className="vocab-empty-card">
+            <Card tone="plain" className="empty-card">
               <p>{t("library-no-books")}</p>
             </Card>
           ) : null}

@@ -4,37 +4,6 @@
 
 /* Quiet skins use borders and surface shifts. These overrides neutralise the
    few hard-coded shadows that did not read from the skin tokens. */
-.ui-button-secondary {
-  border: 1px solid var(--border);
-}
-
-.ui-button-danger {
-  box-shadow: var(--shadow-button);
-}
-
-.route-copy .ui-button-primary {
-  box-shadow: var(--shadow-primary);
-}
-
-.auth-panel-topbar .palette-toggle {
-  box-shadow: none;
-}
-
-.auth-form input:not(.auth-code-slot) {
-  box-shadow: none;
-}
-
-.auth-card {
-  box-shadow: var(--shadow-card);
-}
-
-.auth-form-region .ui-button-primary:focus-visible {
-  box-shadow: var(--shadow-primary);
-}
-
-.auth-form-region .ui-button-secondary:focus-visible {
-  box-shadow: none;
-}
 
 .studio-shell[data-nav-position] .mobile-nav {
   box-shadow: none;
@@ -51,10 +20,6 @@
 }
 
 .iella-tour-highlight {
-  box-shadow: none;
-}
-
-.dashboard-widget[data-dragging="true"] {
   box-shadow: none;
 }
 

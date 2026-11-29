@@ -4,45 +4,6 @@
 /* ========================================================================== */
 
 /* Inline editorial metadata: no capsules, only text and a 6px status dot. */
-.status-meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--text-muted);
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.35;
-  white-space: nowrap;
-}
-
-.status-meta-dot::before {
-  width: 6px;
-  height: 6px;
-  flex: none;
-  border-radius: 50%;
-  background: currentColor;
-  content: "";
-}
-
-.status-meta-neutral {
-  color: var(--text-muted);
-}
-
-.status-meta-accent {
-  color: var(--blue-deep);
-}
-
-.status-meta-success {
-  color: var(--green-deep);
-}
-
-.status-meta-warning {
-  color: var(--sun-deep);
-}
-
-.status-meta-danger {
-  color: var(--coral-deep);
-}
 
 .meta-separator {
   color: var(--text-muted);
@@ -73,39 +34,12 @@
 
 /* The streak and the sync cues are separate rows: a long rejected-event
    message can never run into the streak string at any width or locale. */
-.today-masthead-side {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
-}
-
-.today-status {
-  display: flex;
-  min-width: 0;
-  max-width: 100%;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
-}
 
 .today-status .status-meta {
   max-width: 100%;
   font-size: 11px;
   overflow-wrap: break-word;
   white-space: normal;
-}
-
-@media (max-width: 820px) {
-  .today-masthead-side {
-    align-items: flex-start;
-  }
-
-  .today-status {
-    justify-content: flex-start;
-  }
 }
 
 .profile-review-meta {
@@ -203,36 +137,12 @@
   filter: drop-shadow(0 3px 6px color-mix(in srgb, var(--auth-scrim) 80%, transparent));
 }
 
-.today-hero-level {
-  color: var(--hero-muted);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
 .today-hero-level.status-meta-dot::before {
   background: currentColor;
 }
 
-.today-hero-copy {
-  max-width: 58ch;
-}
-
 .today-hero-copy .bento-kicker {
   color: var(--hero-muted);
-}
-
-.today-hero-copy h2 {
-  max-width: 17ch;
-  margin: 3px 0 0;
-  color: var(--hero-text);
-  font-size: clamp(30px, 4.8vw, 58px);
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 0.98;
-  text-wrap: balance;
-  text-shadow: 0 2px 22px color-mix(in srgb, var(--auth-scrim) 60%, transparent);
 }
 
 .today-hero-copy p {
@@ -242,13 +152,6 @@
   font-size: 13px;
   line-height: 1.5;
   text-shadow: 0 1px 12px color-mix(in srgb, var(--auth-scrim) 60%, transparent);
-}
-
-.today-hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
 }
 
 .today-hero-actions .duration-pills {
@@ -318,9 +221,6 @@
 }
 
 @media (max-width: 900px) {
-  .today-bento {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
 
   .today-bento .bento-level,
   .today-bento .bento-due,
@@ -333,9 +233,6 @@
 }
 
 @media (max-width: 700px) {
-  .today-bento {
-    grid-template-columns: minmax(0, 1fr);
-  }
 
   .today-hero-banner,
   .today-bento .bento-level,
@@ -350,14 +247,6 @@
   .today-hero-banner {
     padding: 18px;
   }
-
-  .today-hero-copy h2 {
-    font-size: 31px;
-  }
-
-  .today-hero-actions {
-    align-items: flex-start;
-  }
 }
 
 /* Solid editorial auth title. */
@@ -370,26 +259,6 @@
 }
 
 /* The authenticated top bar exposes every palette directly. */
-.topbar-actions .palette-toggle {
-  flex: none;
-}
-
-.appearance-popover-compact {
-  width: min(300px, calc(100vw - 32px));
-  max-width: 300px;
-}
-
-@media (max-width: 620px) {
-  .topbar-actions .palette-toggle {
-    padding: 2px;
-    gap: 1px;
-  }
-
-  .topbar-actions .palette-toggle .appearance-chip-swatch {
-    width: 16px;
-    height: 16px;
-  }
-}
 
 /* W14 visual QA refinements. */
 .today-hero-scrim {
@@ -437,28 +306,8 @@
   padding-left: 0;
 }
 
-.profile-avatar-large {
-  background: var(--blue-deep);
-  color: var(--hero-text);
-}
-
-.profile-visibility-options {
-  border-radius: 8px;
-}
-
-.profile-visibility-option {
-  border-radius: 6px;
-}
-
 /* The old responsive rule hides every last-child span inside a palette choice,
    including the only swatch in the direct header picker. Restore it. */
-.palette-choice > span.appearance-chip-swatch:last-child {
-  display: block;
-}
-
-.palette-choice > span.appearance-chip-swatch > span:last-child {
-  display: block;
-}
 
 @media (max-width: 700px) {
   .today-hero-actions .today-hero-level {
@@ -466,47 +315,8 @@
   }
 }
 
-.activity-best {
-  min-height: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--text-muted);
-  padding: 0;
-}
-
-.summary-kc-list {
-  display: block;
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.7;
-}
-
-.summary-kc-list span {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  padding: 0;
-  font: inherit;
-}
-
 .summary-kc-list span + span::before {
   color: var(--text-muted);
   content: " · ";
-}
-
-.update-banner {
-  display: flex;
-  min-height: 0;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 6px 10px;
-  border: 0;
-  border-left: 3px solid var(--sun);
-  border-radius: 0;
-  background: var(--warning-surface);
-  color: var(--text);
-  padding: 10px 12px;
 }
 

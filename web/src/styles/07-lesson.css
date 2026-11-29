@@ -1,3 +1,14 @@
+
+.answer-input {
+  width: 100%;
+  min-height: var(--tap);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  padding: 0 13px;
+}
+
 /* Lesson */
 
 .lesson-screen {
@@ -54,7 +65,6 @@
   border: 0;
   padding: 0 4px;
   background: transparent;
-  color: var(--blue);
   font-size: 13px;
   font-weight: 700;
 }
@@ -71,7 +81,6 @@
   border-left: 4px solid var(--sun);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   background: var(--warning-surface);
-  color: var(--sun-deep);
   padding: 10px 12px;
   font-size: 14px;
 }
@@ -101,7 +110,6 @@
 .choice-option.selected {
   border-color: var(--blue);
   background: var(--info-surface);
-  color: var(--blue-deep);
 }
 
 .choice-letter {
@@ -114,11 +122,6 @@
   background: var(--surface-muted);
   color: var(--text-muted);
   font-size: 12px;
-}
-
-.choice-option.selected .choice-letter {
-  background: var(--blue);
-  color: var(--bg);
 }
 
 .token-sentence {
@@ -212,14 +215,6 @@
   font-weight: 800;
 }
 
-.feedback-correct .feedback-verdict {
-  color: var(--green-deep);
-}
-
-.feedback-wrong .feedback-verdict {
-  color: var(--sun-deep);
-}
-
 .feedback-why,
 .feedback-misconception,
 .feedback-answer {
@@ -235,5 +230,133 @@
 
 .feedback-answer {
   color: var(--text-muted);
+}
+
+@media (max-width: 460px) {
+  .lesson-head {
+  align-items: flex-start;
+  flex-direction: column;
+}
+}
+
+.lesson-head {
+  position: relative;
+}
+
+.hint-toggle {
+  color: var(--action-ghost-text);
+}
+
+.choice-option.selected {
+  color: var(--text);
+}
+
+.choice-option.selected .choice-letter {
+  background: var(--action-primary-bg);
+  color: var(--action-primary-text);
+}
+
+.sentence-token:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.sentence-token.selected {
+  color: var(--text);
+}
+
+.item-hint {
+  color: var(--text);
+}
+
+.feedback-correct .feedback-verdict {
+  color: var(--text);
+}
+
+.feedback-wrong .feedback-verdict {
+  color: var(--text);
+}
+
+.crossfade-icon-state {
+  display: grid;
+  grid-area: 1 / 1;
+  place-items: center;
+  will-change: opacity, transform, filter;
+}
+
+.feedback-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.choice-option {
+  touch-action: pan-y;
+}
+
+.choice-option {
+  transition: transform 70ms ease,
+    background-color 70ms ease,
+    border-color 70ms ease,
+    color 70ms ease,
+    box-shadow 70ms ease;
+}
+
+.sentence-token {
+  transition: transform 70ms ease,
+    background-color 70ms ease,
+    border-color 70ms ease,
+    color 70ms ease,
+    box-shadow 70ms ease;
+}
+
+.explanation-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.crossfade-icon-state {
+  transition: opacity 140ms ease,
+    transform 140ms ease;
+}
+
+.crossfade-icon-state-from {
+  opacity: 1;
+  transform: scale(1);
+  filter: none;
+}
+
+.crossfade-icon-state-to {
+  opacity: 0;
+  transform: scale(0.94);
+  filter: none;
+}
+
+.crossfade-icon[data-active="true"] .crossfade-icon-state-from {
+  opacity: 0;
+  transform: scale(1.04);
+  filter: none;
+}
+
+.crossfade-icon[data-active="true"] .crossfade-icon-state-to {
+  opacity: 1;
+  transform: scale(1);
+  filter: none;
+}
+
+.choice-option.snapping {
+  transition: transform 140ms ease-out;
+}
+
+.choice-option {
+  transition-duration: 140ms;
+}
+
+.sentence-token {
+  transition-duration: 140ms;
+}
+
+.feedback-verdict {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
