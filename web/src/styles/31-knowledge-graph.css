@@ -1,0 +1,300 @@
+/* ==========================================================================
+   Knowledge graph: one pixel stage. Cards, SVG edges and the pan/zoom
+   transform share the coordinates computed in prototype/graphLayout.ts; the
+   card metrics arrive as --graph-* variables from the same constants.
+   ========================================================================== */
+
+.graph-mode {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.graph-canvas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: 12px;
+}
+
+.graph-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.graph-viewport:active {
+  cursor: grabbing;
+}
+
+.graph-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.graph-svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.graph-edge {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.graph-edge-supports {
+  stroke-dasharray: 8 6;
+}
+
+.graph-edge-contrasts {
+  stroke-dasharray: 1 6;
+  stroke-width: 2.5;
+}
+
+.graph-arrow-head {
+  fill: var(--border-strong);
+}
+
+.graph-edge-label {
+  fill: var(--text-muted);
+  font-family: var(--font-family);
+  font-size: 11px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--surface-muted);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.graph-edge-group {
+  transition: opacity 160ms ease;
+}
+
+.graph-edge-group.dim {
+  opacity: 0.16;
+}
+
+.graph-node {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--graph-row-gap);
+  overflow: hidden;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  border: var(--graph-border) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  padding: var(--graph-pad);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    opacity 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.graph-node-head {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: flex-start;
+  gap: var(--graph-dot-gap);
+}
+
+.graph-node-title {
+  min-width: 0;
+  flex: 1 1 auto;
+  font-size: var(--graph-title-size);
+  font-weight: var(--graph-title-weight);
+  line-height: var(--graph-title-line);
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+.graph-node-dot {
+  width: var(--graph-dot);
+  height: var(--graph-dot);
+  flex: 0 0 var(--graph-dot);
+  /* Centre the dot on the first title line. */
+  margin-top: calc((var(--graph-title-size) * var(--graph-title-line) - var(--graph-dot)) / 2);
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.graph-node-status {
+  color: var(--text-muted);
+  font-size: var(--graph-status-size);
+  font-weight: var(--graph-status-weight);
+  line-height: var(--graph-status-line);
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.graph-node-learning {
+  border-color: var(--blue);
+  background: var(--info-surface);
+}
+
+.graph-node-learning .graph-node-dot {
+  background: var(--blue);
+}
+
+.graph-node-mastered {
+  border-color: var(--green);
+  background: var(--success-surface);
+}
+
+.graph-node-mastered .graph-node-dot {
+  background: var(--green);
+}
+
+.graph-node-fading {
+  border-color: var(--sun);
+  background: var(--warning-surface);
+}
+
+.graph-node-fading .graph-node-dot {
+  background: var(--sun);
+}
+
+.graph-node-blocked {
+  border-style: dashed;
+}
+
+.graph-node.dim {
+  opacity: 0.32;
+}
+
+.graph-node.selected {
+  z-index: 2;
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.graph-node:focus-visible {
+  z-index: 2;
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.graph-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+}
+
+.graph-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  list-style: none;
+}
+
+.graph-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.graph-legend svg {
+  overflow: visible;
+}
+
+.graph-zoom {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.graph-zoom-button {
+  display: inline-grid;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0 12px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.graph-zoom-button:hover {
+  background: var(--surface-muted);
+}
+
+.graph-gesture-hint,
+.graph-note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.graph-back {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--blue-deep);
+  padding: 0;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+@media (max-width: 540px) {
+  .graph-canvas {
+    padding: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .graph-node,
+  .graph-edge-group {
+    transition: none;
+  }
+}
+

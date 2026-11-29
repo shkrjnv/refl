@@ -2,7 +2,6 @@
 
 import "fake-indexeddb/auto";
 
-import { readFileSync } from "node:fs";
 
 import {
   cleanup,
@@ -18,6 +17,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import type { AuthTokens, VerifyCodeResponse } from "../api/client";
 import { deleteLearnerStorage, LearnerStorage } from "../db/storage";
 import { I18nProvider } from "../i18n";
+import { readAppCss } from "../test/appCss";
 import { storeSessionOwner } from "../sync/session";
 import { applyTheme, storeTheme, type ThemeName } from "../theme/tokens";
 import { confirmationHoldMs, type AuthApi } from "./AuthScreen";
@@ -482,7 +482,7 @@ describe("auth and access flow", () => {
     expect(
       within(palette).getByRole("option", { name: "Sand & Forest" }),
     ).toBeTruthy();
-    const css = readFileSync("src/app.css", "utf8");
+    const css = readAppCss();
     expect(
       cssRule(css, ".auth-header-controls {"),
     ).toContain("margin-left: auto");
@@ -526,7 +526,7 @@ describe("auth and access flow", () => {
     expect(inputs[0]?.type).toBe("email");
     expect(inputs[0]?.getAttribute("style")).toBeNull();
 
-    const css = readFileSync("src/app.css", "utf8");
+    const css = readAppCss();
     const emailFocus = cssRule(
       css,
       ".auth-form input:not(.auth-code-slot):focus,\n.auth-form input:not(.auth-code-slot):focus-visible {",
@@ -622,7 +622,7 @@ describe("auth and access flow", () => {
     await waitFor(() => expect(authenticated).not.toBeNull(), { timeout: 2500 });
     expect(document.querySelector(".auth-success")).toBeNull();
 
-    const css = readFileSync("src/app.css", "utf8");
+    const css = readAppCss();
     expect(css).not.toContain(".auth-confirm-check");
     const innerStart = css.indexOf(".auth-form-inner-confirmed {");
     const innerRule = css.slice(

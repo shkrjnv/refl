@@ -8,3 +8,6 @@ result*
 CLAUDE.md
 .pgdata/
 .env.local
+
+# visual-diff.mjs output
+web/scripts/visual-output/

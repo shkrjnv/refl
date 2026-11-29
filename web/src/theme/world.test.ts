@@ -2,7 +2,9 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
-const appCss = readFileSync(new URL("../app.css", import.meta.url), "utf8");
+import { readAppCss } from "../test/appCss";
+
+const appCss = readAppCss();
 const tokensCss = readFileSync(new URL("./tokens.css", import.meta.url), "utf8");
 const tokensTs = readFileSync(new URL("./tokens.ts", import.meta.url), "utf8");
 const locales = ["en", "ru", "uz"].map((locale) =>

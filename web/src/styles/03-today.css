@@ -1,0 +1,226 @@
+/* Today */
+
+.today-hero {
+  position: relative;
+  min-height: 330px;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--blue);
+  box-shadow: var(--shadow-hero);
+  color: var(--bg);
+}
+
+.hero-picture {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-illustration {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-sky-top {
+  stop-color: var(--blue);
+}
+
+.hero-sky-mid {
+  stop-color: color-mix(in srgb, var(--blue) 62%, var(--bg));
+}
+
+.hero-sky-bottom {
+  stop-color: var(--sun);
+}
+
+.hero-sun {
+  fill: var(--sun);
+}
+
+.hero-sun-glow {
+  fill: var(--sun);
+  opacity: 0.3;
+}
+
+.hero-hill-back {
+  fill: var(--purp);
+  opacity: 0.72;
+}
+
+.hero-hill-front {
+  fill: var(--blue-deep);
+  opacity: 0.7;
+}
+
+.hero-route {
+  fill: none;
+  stroke: var(--bg);
+  stroke-dasharray: 2 14;
+  stroke-linecap: round;
+  stroke-width: 5;
+  opacity: 0.8;
+}
+
+.hero-route-dot rect {
+  fill: var(--green);
+  filter: drop-shadow(0 4px 0 var(--green-deep));
+}
+
+.hero-route-dot-b rect {
+  fill: var(--blue);
+  filter: drop-shadow(0 4px 0 var(--blue-deep));
+}
+
+.hero-route-dot-c rect {
+  fill: var(--surface);
+  filter: drop-shadow(0 4px 0 var(--border-strong));
+}
+
+.hero-route-dot path,
+.hero-route-dot circle {
+  fill: none;
+  stroke: var(--bg);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.hero-route-dot-b circle {
+  fill: var(--bg);
+  stroke: none;
+}
+
+.hero-cloud {
+  fill: var(--info-surface);
+  opacity: 0.55;
+}
+
+.hero-star {
+  fill: var(--sun);
+}
+
+.hero-star-b {
+  fill: var(--surface);
+}
+
+.today-hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+  padding: 28px;
+}
+
+.today-hero-copy .eyebrow {
+  color: var(--bg);
+  opacity: 0.78;
+}
+
+.today-hero-copy h2 {
+  margin: 0;
+  font-size: clamp(30px, 5vw, 54px);
+  font-weight: 800;
+  line-height: 1.02;
+}
+
+.today-hero-copy p:not(.eyebrow) {
+  max-width: 530px;
+  margin: 14px 0 0;
+  opacity: 0.9;
+}
+
+.today-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.route-time {
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.level-stamp {
+  position: absolute;
+  z-index: 3;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  min-height: 58px;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--bg) 38%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--bg) 16%, transparent);
+  padding: 8px 14px;
+  color: var(--bg);
+}
+
+.level-stamp span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.level-stamp strong {
+  font-size: 21px;
+  line-height: 1.1;
+}
+
+.kc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.kc-card {
+  padding: 18px;
+}
+
+.kc-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kc-card h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.kc-meta {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.kc-card .ui-progress {
+  margin-top: 16px;
+}
+
+.kc-note {
+  margin: 10px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.iella-note {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+  padding: 18px 20px;
+}
+
+.iella-note p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+

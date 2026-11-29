@@ -3,8 +3,7 @@
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { readFileSync } from "node:fs";
-
+import { readAppCss } from "../test/appCss";
 import { BrandLogo, CrossfadeIcon, StudioIcon } from "./StudioIcons";
 
 afterEach(cleanup);
@@ -82,7 +81,7 @@ describe("studio identity", () => {
       container.querySelector(".crossfade-icon")?.getAttribute("data-active"),
     ).toBe("true");
 
-    const css = readFileSync("src/app.css", "utf8");
+    const css = readAppCss();
     const crossfade = css.slice(css.lastIndexOf(".crossfade-icon-state {"));
     expect(crossfade).toContain("opacity 140ms ease");
     expect(crossfade).not.toContain("filter: blur(4px)");

@@ -1,0 +1,41 @@
+/* Iella sprite */
+
+.iella-sprite {
+  display: block;
+  flex: none;
+}
+
+.iella-sprite .iella-ink {
+  fill: var(--iella-ink);
+}
+
+.iella-sprite .iella-beak {
+  fill: var(--iella-beak);
+}
+
+.iella-sprite .iella-cream {
+  fill: var(--iella-cream);
+}
+
+.iella-sprite .iella-brown {
+  fill: var(--iella-brown);
+}
+
+.iella-sprite .iella-eye {
+  fill: var(--iella-eye);
+}
+
+.iella-bob {
+  animation: iella-bob 4s ease-in-out infinite;
+}
+
+@keyframes iella-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
