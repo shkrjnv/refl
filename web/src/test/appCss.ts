@@ -8,8 +8,8 @@ const entry = resolve(here, "../app.css");
 /** The ordered stylesheet as the browser sees it: app.css plus its imports. */
 export function readAppCss(): string {
   const source = readFileSync(entry, "utf8");
-  const imports = [...source.matchAll(/^@import\s+"(.+?)";/gm)].map(
-    (match) => match[1],
+  const imports = [...source.matchAll(/^@import\s+"(.+?)";/gm)].flatMap(
+    (match) => (match[1] ? [match[1]] : []),
   );
   if (imports.length === 0) {
     return source;
