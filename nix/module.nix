@@ -235,6 +235,22 @@ in
           description = "Path inside the bucket for the repository (repo2-path).";
         };
 
+        port = mkOption {
+          type = types.port;
+          default = 443;
+          description = "S3 storage port (repo2-storage-port): 443 for AWS, 9000 for MinIO.";
+        };
+
+        caFile = mkOption {
+          type = types.nullOr types.str;
+          default = null;
+          example = "/etc/ssl/certs/minio-ca.crt";
+          description = ''
+            CA certificate file for repo2 TLS (repo2-storage-ca-file). Null uses
+            the system trust store. TLS verification is always on.
+          '';
+        };
+
         uriStyle = mkOption {
           type = types.enum [
             "path"
@@ -389,6 +405,11 @@ in
           repo2-s3-endpoint = ${cfg.backup.s3.endpoint}
           repo2-s3-region = ${cfg.backup.s3.region}
           repo2-s3-uri-style = ${cfg.backup.s3.uriStyle}
+          repo2-storage-verify-tls = y
+          repo2-storage-port = ${toString cfg.backup.s3.port}
+          ${optionalString (cfg.backup.s3.caFile != null) ''
+            repo2-storage-ca-file = ${cfg.backup.s3.caFile}
+          ''}
         ''}
 
         [refl]
