@@ -152,7 +152,7 @@ impl CodeDelivery for SmtpDelivery {
             Ok(())
         };
         if let Err(error) = send() {
-            tracing::error!(%error, %email, "SMTP delivery failed");
+            tracing::error!(%error, "SMTP delivery failed");
         }
     }
 }
@@ -329,7 +329,7 @@ pub async fn request_code(
     {
         Ok(Ok(())) => {}
         Ok(Err(error)) => tracing::warn!(%error, "sign-in code delivery task failed"),
-        Err(_) => tracing::warn!(%email, "sign-in code delivery timed out"),
+        Err(_) => tracing::warn!("sign-in code delivery timed out"),
     }
     let dev_code = state.config.dev_auth.then_some(code);
     Ok(Json(RequestCodeResponse {
