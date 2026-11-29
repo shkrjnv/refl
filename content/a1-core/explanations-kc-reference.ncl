@@ -45,23 +45,23 @@ in
       "She is in the kitchen." "The book is on the desk.",
 
     expl ids.kc.preposition_time "preposition-time" "en"
-      "In July, on Monday, at seven o'clock. Use in for months and years, on for days and dates, at for clock times."
+      "In July, on Monday, at seven o'clock. Use in for months, years, seasons and parts of the day (in the morning); on for days and dates; at for clock times and at night."
       "We meet on Friday." "The film starts at 8.",
     expl ids.kc.preposition_time "preposition-time" "ru"
-      "*In July, on Monday, at seven o'clock.* In — месяцы и годы, on — дни и даты, at — время на часах."
+      "*In July, on Monday, at seven o'clock.* In — месяцы, годы, времена года и части дня (*in the morning*), on — дни и даты, at — время на часах и *at night*."
       "We meet on Friday." "The film starts at 8.",
     expl ids.kc.preposition_time "preposition-time" "uz"
-      "*In July, on Monday, at seven o'clock.* In — oylar va yillar, on — kunlar va sanalar, at — soat vaqti uchun."
+      "*In July, on Monday, at seven o'clock.* In — oylar, yillar, fasllar va kun qismlari (*in the morning*), on — kunlar va sanalar, at — soat vaqti va *at night* uchun."
       "We meet on Friday." "The film starts at 8.",
 
     expl ids.kc.some_any "some-any" "en"
-      "I have some apples. I don't have any milk. Do you have any questions? Some = positive, any = negative and questions."
+      "I have some apples. I don't have any milk. Do you have any questions? Some = positive sentences, offers and requests (Would you like some tea?); any = negatives and ordinary questions."
       "There is some bread." "She doesn't need any help.",
     expl ids.kc.some_any "some-any" "ru"
-      "*I have some apples. I don't have any milk. Do you have any questions?* Some — в утверждениях, any — в отрицаниях и вопросах."
+      "*I have some apples. I don't have any milk. Do you have any questions?* Some — в утверждениях, а также в предложениях-угощениях и просьбах (*Would you like some tea?*); any — в отрицаниях и обычных вопросах."
       "There is some bread." "She doesn't need any help.",
     expl ids.kc.some_any "some-any" "uz"
-      "*I have some apples. I don't have any milk. Do you have any questions?* Some — tasdiq gaplarda, any — inkor va savollarda."
+      "*I have some apples. I don't have any milk. Do you have any questions?* Some — tasdiq gaplarda hamda taklif va iltimoslarda (*Would you like some tea?*), any — inkor gaplarda va oddiy savollarda."
       "There is some bread." "She doesn't need any help.",
 
     expl ids.kc.much_many "much-many" "en"

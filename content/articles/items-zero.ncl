@@ -57,7 +57,8 @@ let gap = fun fam level kind noun frame =>
     stimulus = frame,
     slot = {
       kcs = kcs_zero,
-      answer = noun,
+      # A gap at the start of the sentence shows its answer capitalised.
+      answer = if std.string.substring 0 3 frame == "___" then capital noun else noun,
       accepted = [noun],
       expected_wrong = [
         { pattern = "the %{noun}", misconception = b.mis.the_for_general, confuses_with = b.kc.second },
@@ -73,7 +74,7 @@ let general = gap "general" 3 in
 {
   items = [
     choice "uncountable" true "water" "___ is important for life.",
-    choice "plural" false "dogs" "I love ___. They are so friendly.",
+    choice "plural" false "dogs" "I love ___. They are my favourite animals.",
     choice "uncountable" true "milk" "___ is good for your bones.",
     choice "plural" false "spiders" "My brother is afraid of ___.",
     likes "uncountable" "music" "I like ___ (music).",

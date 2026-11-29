@@ -16,7 +16,7 @@ in
   misconceptions = [
     {
       id = "en.mis.adjective.after-noun",
-      title = { en = "Adjective placed after the noun instead of before it", ru = "Прилагательное поставлено после существительного вместо позиции перед ним", uz = "Sifat otdan oldin emas, otdan keyin qoʻyilgan" },
+      title = { en = "Adjective placed after the noun instead of before it", ru = "Прилагательное стоит после существительного, а не перед ним", uz = "Sifat otdan oldin emas, otdan keyin qoʻyilgan" },
       affects = ["en.gram.adjective.position"],
       origin = "l1-transfer",
       l1 = { uz = false, ru = false },
@@ -64,7 +64,7 @@ in
       answer = "is big",
       options = [{ text = "big", misconception = "en.mis.be.drop-copula" }, { text = "is bigs", misconception = "en.mis.adjective.plural-s" }, { text = "big is", misconception = null }],
       hint = { en = "Does the sentence have a verb? And can an adjective take -s?", ru = "Есть ли в предложении глагол? И может ли прилагательное получить -s?", uz = "Gapda feʼl bormi? Sifatga *-s* qoʻshiladimi?" },
-      why = { en = "Place is before the adjective big without -s: Our new classroom is big.", ru = "После подлежащего ставится *is* + прилагательное *big* без *-s*: *Our new classroom is big.*", uz = "Egadan keyin *is* + *-s* siz *big* sifati qoʻyiladi: *Our new classroom is big.*" },
+      why = { en = "Place is before the adjective big without -s: Our new classroom is big.", ru = "После подлежащего ставится *is* + прилагательное *big* без *-s*: *Our new classroom is big.*", uz = "Egadan keyin *is* + *-s*siz *big* sifati qoʻyiladi: *Our new classroom is big.*" },
     },
     b.bank_task "choice" {
       group = "adjective-position",
@@ -177,7 +177,7 @@ in
       accepted = ["are happy"],
       expected_wrong = [{ pattern = "happy", misconception = "en.mis.be.drop-copula" }, { pattern = "are happys", misconception = "en.mis.adjective.plural-s" }],
       hint = { en = "Does the sentence have a verb? And can an adjective take -s?", ru = "Есть ли в предложении глагол? И может ли прилагательное получить -s?", uz = "Gapda feʼl bormi? Sifatga *-s* qoʻshiladimi?" },
-      why = { en = "With All the students (plural), use are happy without -s: All the students in our class are happy today.", ru = "С подлежащим *All the students* используется *are happy* без *-s*: *All the students in our class are happy today.*", uz = "*All the students* egasi bilan *-s* siz *are happy* ishlatiladi: *All the students in our class are happy today.*" },
+      why = { en = "With All the students (plural), use are happy without -s: All the students in our class are happy today.", ru = "С подлежащим *All the students* используется *are happy* без *-s*: *All the students in our class are happy today.*", uz = "*All the students* egasi bilan *-s*siz *are happy* ishlatiladi: *All the students in our class are happy today.*" },
     },
     b.bank_task "gap_fill" {
       group = "adjective-position",

@@ -76,7 +76,7 @@ in
       answer = "can swim",
       options = [{ text = "can swims", misconception = "en.mis.can.third-person-s" }, { text = "can to swim", misconception = "en.mis.can.to-infinitive" }, { text = "cans swim", misconception = "en.mis.can.third-person-s" }],
       hint = { en = "What form does the verb take after can?", ru = "Какая форма глагола идёт после can?", uz = "*can* dan keyin feʼl qaysi shaklda boʻladi?" },
-      why = { en = "After can, use the base form swim without -s or to: She can swim very fast in the school pool.", ru = "После *can* глагол стоит в начальной форме без *-s* и *to*: *She can swim very fast in the school pool.*", uz = "*can* dan keyin feʼl *-s* va *to* siz asosiy shaklda keladi: *She can swim very fast in the school pool.*" },
+      why = { en = "After can, use the base form swim without -s or to: She can swim very fast in the school pool.", ru = "После *can* глагол стоит в начальной форме без *-s* и *to*: *She can swim very fast in the school pool.*", uz = "*can* dan keyin feʼl *-s* va *to*siz asosiy shaklda keladi: *She can swim very fast in the school pool.*" },
     },
     b.bank_task "choice" {
       group = "can-ability",
@@ -88,7 +88,7 @@ in
       answer = "can't drive",
       options = [{ text = "don't can drive", misconception = "en.mis.can.do-support" }, { text = "can't to drive", misconception = "en.mis.can.to-infinitive" }, { text = "not can drive", misconception = "en.mis.can.not-before-can" }],
       hint = { en = "How does can make its negative? Does it need a helper like don't?", ru = "Как can образует отрицание? Нужен ли ему вспомогательный глагол вроде don't?", uz = "*can* inkor shaklini qanday yasaydi? Unga *don't* kabi yordamchi feʼl kerakmi?" },
-      why = { en = "Use can't + base verb drive without don't or to: I can't drive a car because I am twelve.", ru = "Для отрицания используется *can't* и начальная форма *drive* без *don't* и *to*: *I can't drive a car because I am twelve.*", uz = "Boʻlishsiz gapda *don't* va *to* siz *can't drive* ishlatiladi: *I can't drive a car because I am twelve.*" },
+      why = { en = "Use can't + base verb drive without don't or to: I can't drive a car because I am twelve.", ru = "Для отрицания используется *can't* и начальная форма *drive* без *don't* и *to*: *I can't drive a car because I am twelve.*", uz = "Boʻlishsiz gapda *don't* va *to*siz *can't drive* ishlatiladi: *I can't drive a car because I am twelve.*" },
     },
     b.bank_task "choice" {
       group = "can-ability",
@@ -112,7 +112,7 @@ in
       answer = "can't come",
       options = [{ text = "doesn't can come", misconception = "en.mis.can.do-support" }, { text = "can't comes", misconception = "en.mis.can.third-person-s" }, { text = "can't to come", misconception = "en.mis.can.to-infinitive" }],
       hint = { en = "How does can make its negative? Does it need a helper like don't?", ru = "Как can образует отрицание? Нужен ли ему вспомогательный глагол вроде don't?", uz = "*can* inkor shaklini qanday yasaydi? Unga *don't* kabi yordamchi feʼl kerakmi?" },
-      why = { en = "Use can't + base verb come without doesn't or -s: Timur can't come to football practice today because he is sick.", ru = "С *Timur* используется *can't* и начальная форма *come* без *doesn't* и *-s*: *Timur can't come to football practice today because he is sick.*", uz = "*Timur* bilan *doesn't* va *-s* siz *can't come* ishlatiladi: *Timur can't come to football practice today because he is sick.*" },
+      why = { en = "Use can't + base verb come without doesn't or -s: Timur can't come to football practice today because he is sick.", ru = "С *Timur* используется *can't* и начальная форма *come* без *doesn't* и *-s*: *Timur can't come to football practice today because he is sick.*", uz = "*Timur* bilan *doesn't* va *-s*siz *can't come* ishlatiladi: *Timur can't come to football practice today because he is sick.*" },
     },
     b.bank_task "choice" {
       group = "can-ability",
@@ -123,8 +123,8 @@ in
       stimulus = "___ your little sister ride a bicycle in the park?",
       answer = "Can",
       options = [{ text = "Does can", misconception = "en.mis.can.do-support" }, { text = "Cans", misconception = "en.mis.can.third-person-s" }, { text = "Do", misconception = "en.mis.present.do-does-person" }],
-      hint = { en = "The question asks if she is able to ride. Which word asks about ability, and does it change after she?", ru = "Вопрос о том, умеет ли она кататься. Какое слово спрашивает об умении и меняется ли оно после she?", uz = "Savol u ucha olish-olmasligi haqida. Qaysi soʻz qobiliyat haqida soʻraydi va u *she* dan keyin oʻzgaradimi?" },
-      why = { en = "Put Can directly before the subject without does or -s: Can your little sister ride a bicycle in the park?", ru = "В вопросе *Can* ставится перед подлежащим без *does* и *-s*: *Can your little sister ride a bicycle in the park?*", uz = "Savolda *Can* egadan oldin *does* va *-s* siz qoʻyiladi: *Can your little sister ride a bicycle in the park?*" },
+      hint = { en = "The question asks if she is able to ride a bicycle. Which word asks about ability, and does it change after she?", ru = "Вопрос о том, умеет ли она кататься на велосипеде. Какое слово спрашивает об умении и меняется ли оно после she?", uz = "Savol uning velosiped hayday olish-olmasligi haqida. Qaysi soʻz qobiliyat haqida soʻraydi va u *she* dan keyin oʻzgaradimi?" },
+      why = { en = "Put Can directly before the subject without does or -s: Can your little sister ride a bicycle in the park?", ru = "В вопросе *Can* ставится перед подлежащим без *does* и *-s*: *Can your little sister ride a bicycle in the park?*", uz = "Savolda *Can* egadan oldin *does* va *-s*siz qoʻyiladi: *Can your little sister ride a bicycle in the park?*" },
     },
     b.bank_task "choice" {
       group = "can-ability",
@@ -136,7 +136,7 @@ in
       answer = "can write",
       options = [{ text = "can to write", misconception = "en.mis.can.to-infinitive" }, { text = "can writes", misconception = "en.mis.can.third-person-s" }, { text = "cans write", misconception = "en.mis.can.third-person-s" }],
       hint = { en = "What form does the verb take after can?", ru = "Какая форма глагола идёт после can?", uz = "*can* dan keyin feʼl qaysi shaklda boʻladi?" },
-      why = { en = "Use can + base verb write without to or -s: Our new teacher can write very clearly on the whiteboard.", ru = "После *can* ставится начальная форма *write* без *to* и *-s*: *Our new teacher can write very clearly on the whiteboard.*", uz = "*can* dan keyin *to* va *-s* siz asosiy shakl *write* keladi: *Our new teacher can write very clearly on the whiteboard.*" },
+      why = { en = "Use can + base verb write without to or -s: Our new teacher can write very clearly on the whiteboard.", ru = "После *can* ставится начальная форма *write* без *to* и *-s*: *Our new teacher can write very clearly on the whiteboard.*", uz = "*can* dan keyin *to* va *-s*siz asosiy shakl *write* keladi: *Our new teacher can write very clearly on the whiteboard.*" },
     },
     b.bank_task "gap_fill" {
       group = "can-ability",
@@ -149,7 +149,7 @@ in
       accepted = ["can play"],
       expected_wrong = [{ pattern = "can plays", misconception = "en.mis.can.third-person-s" }, { pattern = "can to play", misconception = "en.mis.can.to-infinitive" }],
       hint = { en = "What form does the verb take after can?", ru = "Какая форма глагола идёт после can?", uz = "*can* dan keyin feʼl qaysi shaklda boʻladi?" },
-      why = { en = "With He, use can + base verb play without -s: He can play football very well.", ru = "С местоимением *He* пишется *can play* без *-s*: *He can play football very well.*", uz = "*He* olmoshi bilan *-s* siz *can play* yoziladi: *He can play football very well.*" },
+      why = { en = "With He, use can + base verb play without -s: He can play football very well.", ru = "С местоимением *He* пишется *can play* без *-s*: *He can play football very well.*", uz = "*He* olmoshi bilan *-s*siz *can play* yoziladi: *He can play football very well.*" },
     },
     b.bank_task "gap_fill" {
       group = "can-ability",
@@ -162,7 +162,7 @@ in
       accepted = ["can't see", "cannot see", "can not see"],
       expected_wrong = [{ pattern = "don't can see", misconception = "en.mis.can.do-support" }, { pattern = "can't to see", misconception = "en.mis.can.to-infinitive" }],
       hint = { en = "How does can make its negative? Does it need a helper like don't?", ru = "Как can образует отрицание? Нужен ли ему вспомогательный глагол вроде don't?", uz = "*can* inkor shaklini qanday yasaydi? Unga *don't* kabi yordamchi feʼl kerakmi?" },
-      why = { en = "Use can't + base verb see without don't or to: We can't see the mountains today because it is cloudy.", ru = "Для отрицания используется *can't see* без *don't* и *to*: *We can't see the mountains today because it is cloudy.*", uz = "Boʻlishsiz gapda *don't* va *to* siz *can't see* ishlatiladi: *We can't see the mountains today because it is cloudy.*" },
+      why = { en = "Use can't + base verb see without don't or to: We can't see the mountains today because it is cloudy.", ru = "Для отрицания используется *can't see* без *don't* и *to*: *We can't see the mountains today because it is cloudy.*", uz = "Boʻlishsiz gapda *don't* va *to*siz *can't see* ishlatiladi: *We can't see the mountains today because it is cloudy.*" },
     },
     b.bank_task "gap_fill" {
       group = "can-ability",
@@ -175,7 +175,7 @@ in
       accepted = ["can cook"],
       expected_wrong = [{ pattern = "cans cook", misconception = "en.mis.can.third-person-s" }, { pattern = "can cooks", misconception = "en.mis.can.third-person-s" }],
       hint = { en = "Lola is she. Do can and cook change after she?", ru = "Lola — это she. Меняются ли can и cook после she?", uz = "*Lola* — *she*. *she* dan keyin *can* va *cook* oʻzgaradimi?" },
-      why = { en = "With Lola, can and cook stay without -s: Lola can cook delicious plov for the whole family.", ru = "После *Lola* глаголы *can* и *cook* пишутся без *-s*: *Lola can cook delicious plov for the whole family.*", uz = "*Lola* dan keyin *can* va *cook* *-s* siz yoziladi: *Lola can cook delicious plov for the whole family.*" },
+      why = { en = "With Lola, can and cook stay without -s: Lola can cook delicious plov for the whole family.", ru = "После *Lola* глаголы *can* и *cook* пишутся без *-s*: *Lola can cook delicious plov for the whole family.*", uz = "*Lola* dan keyin *can* va *cook* *-s*siz yoziladi: *Lola can cook delicious plov for the whole family.*" },
     },
     b.bank_task "gap_fill" {
       group = "can-ability",
@@ -201,7 +201,7 @@ in
       accepted = ["Can you hear", "can you hear"],
       expected_wrong = [{ pattern = "Do you can hear", misconception = "en.mis.can.do-support" }, { pattern = "You can hear", misconception = "en.mis.question.word-order" }],
       hint = { en = "In a question, can comes before the subject. What form does the next verb take?", ru = "В вопросе can стоит перед подлежащим. Какая форма у следующего глагола?", uz = "Savolda *can* egadan oldin keladi. Keyingi feʼl qaysi shaklda boʻladi?" },
-      why = { en = "Form the question with Can + you + hear without do: Can you hear the teacher from the back desk?", ru = "Вопрос строится по схеме *Can* + *you* + *hear* без *do*: *Can you hear the teacher from the back desk?*", uz = "Savol *do* siz *Can* + *you* + *hear* tartibida tuziladi: *Can you hear the teacher from the back desk?*" },
+      why = { en = "Form the question with Can + you + hear without do: Can you hear the teacher from the back desk?", ru = "Вопрос строится по схеме *Can* + *you* + *hear* без *do*: *Can you hear the teacher from the back desk?*", uz = "Savol *do*siz *Can* + *you* + *hear* tartibida tuziladi: *Can you hear the teacher from the back desk?*" },
     },
     b.bank_task "gap_fill" {
       group = "can-ability",
@@ -214,7 +214,7 @@ in
       accepted = ["can't stop", "cannot stop", "can not stop"],
       expected_wrong = [{ pattern = "doesn't can stop", misconception = "en.mis.can.do-support" }, { pattern = "can't to stop", misconception = "en.mis.can.to-infinitive" }],
       hint = { en = "How does can make its negative? Does it need a helper like don't?", ru = "Как can образует отрицание? Нужен ли ему вспомогательный глагол вроде don't?", uz = "*can* inkor shaklini qanday yasaydi? Unga *don't* kabi yordamchi feʼl kerakmi?" },
-      why = { en = "Use can't + base verb stop: The red bus can't stop here because the road is narrow.", ru = "С подлежащим *The red bus* используется *can't stop* без *doesn't* и *to*: *The red bus can't stop here because the road is narrow.*", uz = "*The red bus* egasi bilan *doesn't* va *to* siz *can't stop* ishlatiladi: *The red bus can't stop here because the road is narrow.*" },
+      why = { en = "Use can't + base verb stop: The red bus can't stop here because the road is narrow.", ru = "С подлежащим *The red bus* используется *can't stop* без *doesn't* и *to*: *The red bus can't stop here because the road is narrow.*", uz = "*The red bus* egasi bilan *doesn't* va *to*siz *can't stop* ishlatiladi: *The red bus can't stop here because the road is narrow.*" },
     },
   ],
 }

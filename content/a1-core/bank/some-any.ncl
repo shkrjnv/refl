@@ -84,11 +84,11 @@ in
       n = 1,
       kc = "en.gram.quantifier.some-any",
       difficulty = 2,
-      stimulus = "Are there ___ eggs in the fridge for breakfast?",
+      stimulus = "Are there ___ eggs in the fridge, or do we need to buy some?",
       answer = "any",
       options = [{ text = "some", misconception = "en.mis.quantifier.some-in-negative-or-question" }, { text = "an", misconception = "en.mis.quantifier.a-instead-of-some-any" }, { text = "much", misconception = "en.mis.quantifier.much-many" }],
       hint = { en = "Is this an ordinary question or an offer?", ru = "Это обычный вопрос или предложение-угощение?", uz = "Bu oddiy savolmi yoki taklifmi?" },
-      why = { en = "In an ordinary question (Are there...?), use any: Are there any eggs in the fridge for breakfast?", ru = "В обычном вопросе (*Are there...?*) ставится *any*: *Are there any eggs in the fridge for breakfast?*", uz = "Oddiy savolda (*Are there...?*) *any* qoʻyiladi: *Are there any eggs in the fridge for breakfast?*" },
+      why = { en = "This is an ordinary question: we don't know if there are eggs. Use any: Are there any eggs in the fridge, or do we need to buy some?", ru = "Это обычный вопрос: мы не знаем, есть ли яйца. Нужно *any*: *Are there any eggs in the fridge, or do we need to buy some?*", uz = "Bu oddiy savol: tuxum bor-yoʻqligini bilmaymiz. *any* kerak: *Are there any eggs in the fridge, or do we need to buy some?*" },
     },
     b.bank_task "choice" {
       group = "some-any",
@@ -112,7 +112,7 @@ in
       answer = "some",
       options = [{ text = "any", misconception = "en.mis.quantifier.any-in-affirmative-or-offer" }, { text = "a", misconception = "en.mis.quantifier.a-instead-of-some-any" }, { text = "many", misconception = "en.mis.quantifier.much-many" }],
       hint = { en = "Can I have...? is a request, not an ordinary question.", ru = "Can I have...? — это просьба, а не обычный вопрос.", uz = "*Can I have...?* — oddiy savol emas, iltimos." },
-      why = { en = "In a polite request (Can I have...?), use some: Excuse me, can I have some warm bread with my soup?", ru = "В вежливой просьбе (*Can I have...?*) ставится *some*: *Excuse me, can I have some warm bread with my soup?*", uz = "Iltimos gapida (*Can I have...?*) *some* qoʻyiladi: *Excuse me, can I have some warm bread with my soup?*" },
+      why = { en = "In a polite request (Can I have...?), use some: Excuse me, can I have some warm bread with my soup?", ru = "В вежливой просьбе (*Can I have...?*) ставится *some*: *Excuse me, can I have some warm bread with my soup?*", uz = "Iltimos maʼnosidagi gapida (*Can I have...?*) *some* qoʻyiladi: *Excuse me, can I have some warm bread with my soup?*" },
     },
     b.bank_task "choice" {
       group = "some-any",

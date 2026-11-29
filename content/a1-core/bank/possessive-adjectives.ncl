@@ -100,7 +100,7 @@ in
       answer = "their",
       options = [{ text = "theirs", misconception = "en.mis.possessive.plural-s-on-adjective" }, { text = "they", misconception = "en.mis.possessive.pronoun-before-noun" }, { text = "them", misconception = "en.mis.possessive.pronoun-before-noun" }],
       hint = { en = "The students equals they. Do not add -s before the plural noun books.", ru = "The students — это they. Не добавляйте -s перед существительным books.", uz = "*The students* — bu *they*. *books* otidan oldin *-s* qoʻshmang." },
-      why = { en = "For The students (they), use their without -s before books: The students put their books on the desks before class.", ru = "Для *The students* (*they*) перед *books* ставится *their* без *-s*: *The students put their books on the desks before class.*", uz = "*The students* (*they*) uchun *books* dan oldin *-s* siz *their* ishlatiladi: *The students put their books on the desks before class.*" },
+      why = { en = "For The students (they), use their without -s before books: The students put their books on the desks before class.", ru = "Для *The students* (*they*) перед *books* ставится *their* без *-s*: *The students put their books on the desks before class.*", uz = "*The students* (*they*) uchun *books* dan oldin *-s*siz *their* ishlatiladi: *The students put their books on the desks before class.*" },
     },
     b.bank_task "choice" {
       group = "possessive-adjectives",
@@ -112,7 +112,7 @@ in
       answer = "our",
       options = [{ text = "ours", misconception = "en.mis.possessive.plural-s-on-adjective" }, { text = "we", misconception = "en.mis.possessive.pronoun-before-noun" }, { text = "us", misconception = "en.mis.possessive.pronoun-before-noun" }],
       hint = { en = "Which word shows that the parents belong to us?", ru = "Какое слово показывает, что parents — наши?", uz = "Qaysi soʻz *parents* bizniki ekanini koʻrsatadi?" },
-      why = { en = "For We, use our without -s before parents: our parents work at a university.", ru = "Для *We* перед *parents* ставится *our* без *-s*: *our parents work at a university.*", uz = "*We* uchun *parents* dan oldin *-s* siz *our* ishlatiladi: *our parents work at a university.*" },
+      why = { en = "For We, use our without -s before parents: our parents work at a university.", ru = "Для *We* перед *parents* ставится *our* без *-s*: *our parents work at a university.*", uz = "*We* uchun *parents* dan oldin *-s*siz *our* ishlatiladi: *our parents work at a university.*" },
     },
     b.bank_task "choice" {
       group = "possessive-adjectives",
@@ -189,7 +189,7 @@ in
       accepted = ["their"],
       expected_wrong = [{ pattern = "theirs", misconception = "en.mis.possessive.plural-s-on-adjective" }, { pattern = "they", misconception = "en.mis.possessive.pronoun-before-noun" }],
       hint = { en = "Possessive words do not add -s before plural nouns like boots.", ru = "Притяжательные местоимения не получают -s перед существительными во множественном числе.", uz = "Koʻplikdagi otlardan oldin egalik olmoshlariga *-s* qoʻshilmaydi." },
-      why = { en = "For they (My brothers), use their without -s before boots: their boots are in the hall.", ru = "Для *they* (*My brothers*) перед *boots* ставится *their* без *-s*: *their boots are in the hall.*", uz = "*they* (*My brothers*) uchun *boots* dan oldin *-s* siz *their* ishlatiladi: *their boots are in the hall.*" },
+      why = { en = "For they (My brothers), use their without -s before boots: their boots are in the hall.", ru = "Для *they* (*My brothers*) перед *boots* ставится *their* без *-s*: *their boots are in the hall.*", uz = "*they* (*My brothers*) uchun *boots* dan oldin *-s*siz *their* ishlatiladi: *their boots are in the hall.*" },
     },
     b.bank_task "gap_fill" {
       group = "possessive-adjectives",

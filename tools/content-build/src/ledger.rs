@@ -247,3 +247,36 @@ pub fn mark_reviewed(
     keys.dedup();
     Ok(keys)
 }
+
+/// Removes the entries whose text changed since they were written: the hash
+/// of the current text differs. Those records become draft again, which is
+/// what an edit of a reviewed text means (docs/02, «Вычитка и показ»); they
+/// are marked again after a person rereads them. Entries of records that no
+/// longer exist are left for `orphan-review`. Returns the keys removed, as
+/// `record (lang)`.
+///
+/// # Errors
+/// The ledger cannot be read or written.
+pub fn drop_stale(content: &Content, ledger: &Path) -> Result<Vec<String>, String> {
+    let current: std::collections::BTreeMap<(String, Lang), String> =
+        crate::review::covered(content)
+            .into_iter()
+            .map(|c| ((c.key, c.lang), c.hash))
+            .collect();
+    let mut entries = read(ledger)
+        .map_err(|e| format!("cannot read {}: {e}", ledger.display()))?
+        .map_err(|why| format!("{}: {why}", ledger.display()))?;
+    let mut dropped = Vec::new();
+    entries.retain(|e| match current.get(&(e.record.clone(), e.lang)) {
+        Some(hash) if hash != &e.hash => {
+            dropped.push(format!("{} ({:?})", e.record, e.lang));
+            false
+        }
+        _ => true,
+    });
+    if !dropped.is_empty() {
+        std::fs::write(ledger, render(&entries))
+            .map_err(|e| format!("cannot write {}: {e}", ledger.display()))?;
+    }
+    Ok(dropped)
+}

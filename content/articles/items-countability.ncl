@@ -9,9 +9,9 @@ let count_hint = {
   en = "Can you count it: one, two, three?",
 } in
 let uncountable_why = fun noun => {
-  uz = "*%{noun}* sanalmaydi: *a/an* ham, *-s* ham qoʻshilmaydi, *some %{noun}* deyiladi.",
-  ru = "*%{noun}* не считается: без *a/an* и без *-s*, говорят *some %{noun}*.",
-  en = "You can't count *%{noun}*: no *a/an*, no *-s*. Say *some %{noun}*.",
+  uz = "*%{noun}* sanalmaydi: *a/an* ham, *-s* ham qoʻshilmaydi, *%{noun}* yoki *some %{noun}* deyiladi.",
+  ru = "*%{noun}* — неисчисляемое: без *a/an* и без *-s*, говорят *%{noun}* или *some %{noun}*.",
+  en = "You can't count *%{noun}*: no *a/an*, no *-s*. Say *%{noun}* or *some %{noun}*.",
 } in
 
 # Choice among noun phrases: an uncountable noun takes some, not a/an or -s.
@@ -122,7 +122,7 @@ let find = fun noun r =>
 in
 {
   items = [
-    choice "water" "Can I have ___, please? I'm thirsty.",
+    choice "water" "There is ___ in the bottle.",
     choice "advice" "My teacher gave me ___ about the exam.",
     choice "furniture" "We bought ___ for the new flat.",
     choice "information" "I need ___ about the bus times.",
@@ -163,7 +163,7 @@ in
       ],
       why = {
         uz = "*Advice* sanalmaydi: *an advice* emas, *some advice*.",
-        ru = "*Advice* не считается: *some advice*, а не *an advice*.",
+        ru = "*Advice* — неисчисляемое: *some advice*, а не *an advice*.",
         en = "*Advice* can't be counted: *some advice*, not *an advice*.",
       },
     },
@@ -177,7 +177,7 @@ in
       ],
       why = {
         uz = "*Bread* sanalmaydi: *a bread* emas, *some bread*.",
-        ru = "*Bread* не считается: *some bread*, а не *a bread*.",
+        ru = "*Bread* — неисчисляемое: *some bread*, а не *a bread*.",
         en = "*Bread* can't be counted: *some bread*, not *a bread*.",
       },
     },

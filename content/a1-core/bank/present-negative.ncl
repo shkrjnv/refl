@@ -76,7 +76,7 @@ in
       answer = "doesn't work",
       options = [{ text = "doesn't works", misconception = "en.mis.present.s-after-doesnt" }, { text = "don't work", misconception = "en.mis.present.dont-doesnt-person" }, { text = "isn't work", misconception = "en.mis.present.be-in-do-negative" }],
       hint = { en = "Which negative helper goes with He, and does the main verb keep -s after it?", ru = "Какой вспомогательный глагол нужен для отрицания с He и остаётся ли -s у основного глагола?", uz = "*He* bilan inkor uchun qaysi yordamchi feʼl kerak va asosiy feʼlda *-s* qoladimi?" },
-      why = { en = "With He, use doesn't + base verb without -s: He doesn't work in a shop.", ru = "С *He* ставится *doesn't*, а смысловой глагол стоит в начальной форме без *-s*: *He doesn't work in a shop.*", uz = "*He* bilan *doesn't* ishlatiladi va asosiy feʼl *-s* siz yoziladi: *He doesn't work in a shop.*" },
+      why = { en = "With He, use doesn't + base verb without -s: He doesn't work in a shop.", ru = "С *He* ставится *doesn't*, а смысловой глагол стоит в начальной форме без *-s*: *He doesn't work in a shop.*", uz = "*He* bilan *doesn't* ishlatiladi va asosiy feʼl *-s*siz yoziladi: *He doesn't work in a shop.*" },
     },
     b.bank_task "choice" {
       group = "present-negative",
@@ -123,7 +123,7 @@ in
       stimulus = "The red buses ___ near our house.",
       answer = "don't stop",
       options = [{ text = "doesn't stop", misconception = "en.mis.present.dont-doesnt-person" }, { text = "not stop", misconception = "en.mis.present.no-do" }, { text = "aren't stop", misconception = "en.mis.present.be-in-do-negative" }],
-      hint = { en = "The red buses is plural (they). Choose the negative form for they.", ru = "The red buses — множественное число (they). Выберите отрицательную форму для they.", uz = "*The red buses* — koʻplikda (*they*). *they* uchun inkor shaklini tanlang." },
+      hint = { en = "The words *the red buses* are plural (they). Choose the negative form for they.", ru = "The red buses — множественное число (they). Выберите отрицательную форму для they.", uz = "*The red buses* — koʻplikda (*they*). *they* uchun inkor shaklini tanlang." },
       why = { en = "The red buses equals they, so use don't + stop: The red buses don't stop near our house.", ru = "*The red buses* — это *they*, поэтому используется *don't stop*: *The red buses don't stop near our house.*", uz = "*The red buses* — bu *they*, shuning uchun *don't stop* ishlatiladi: *The red buses don't stop near our house.*" },
     },
     b.bank_task "gap_fill" {
@@ -136,7 +136,7 @@ in
       answer = "don't live",
       accepted = ["don't live", "do not live"],
       expected_wrong = [{ pattern = "doesn't live", misconception = "en.mis.present.dont-doesnt-person" }, { pattern = "not live", misconception = "en.mis.present.no-do" }],
-      hint = { en = "Which negative helper goes with They, and does the main verb keep -s after it?", ru = "Какой вспомогательный глагол нужен для отрицания с They и остаётся ли -s у основного глагола?", uz = "*They* bilan inkor uchun qaysi yordamchi feʼl kerak va asosiy feʼlda *-s* qoladimi?" },
+      hint = { en = "Which negative helper goes with They, and what form does the main verb take after it?", ru = "Какой вспомогательный глагол нужен для отрицания с They и в какой форме стоит смысловой глагол?", uz = "*They* bilan inkor uchun qaysi yordamchi feʼl kerak va asosiy feʼl qaysi shaklda keladi?" },
       why = { en = "With They, use don't + live: They don't live in Samarkand.", ru = "С местоимением *They* используется *don't live*: *They don't live in Samarkand.*", uz = "*They* bilan *don't live* ishlatiladi: *They don't live in Samarkand.*" },
     },
     b.bank_task "gap_fill" {
@@ -162,7 +162,7 @@ in
       answer = "don't need",
       accepted = ["don't need", "do not need"],
       expected_wrong = [{ pattern = "doesn't need", misconception = "en.mis.present.dont-doesnt-person" }, { pattern = "not need", misconception = "en.mis.present.no-do" }],
-      hint = { en = "Which negative helper goes with You, and does the main verb keep -s after it?", ru = "Какой вспомогательный глагол нужен для отрицания с You и остаётся ли -s у основного глагола?", uz = "*You* bilan inkor uchun qaysi yordamchi feʼl kerak va asosiy feʼlda *-s* qoladimi?" },
+      hint = { en = "Which negative helper goes with You, and what form does the main verb take after it?", ru = "Какой вспомогательный глагол нужен для отрицания с You и в какой форме стоит смысловой глагол?", uz = "*You* bilan inkor uchun qaysi yordamchi feʼl kerak va asosiy feʼl qaysi shaklda keladi?" },
       why = { en = "With You, use don't + need: You don't need an umbrella today.", ru = "С местоимением *You* используется *don't need*: *You don't need an umbrella today.*", uz = "*You* bilan *don't need* ishlatiladi: *You don't need an umbrella today.*" },
     },
     b.bank_task "gap_fill" {
@@ -201,7 +201,7 @@ in
       answer = "don't work",
       accepted = ["don't work", "do not work"],
       expected_wrong = [{ pattern = "doesn't work", misconception = "en.mis.present.dont-doesnt-person" }, { pattern = "aren't work", misconception = "en.mis.present.be-in-do-negative" }],
-      hint = { en = "My parents is plural (they), and work is an action verb.", ru = "My parents — множественное число (they), а work — глагол действия.", uz = "*My parents* — koʻplikda (*they*), *work* esa harakat feʼli." },
+      hint = { en = "The words *my parents* are plural (they), and work is an action verb.", ru = "My parents — множественное число (they), а work — глагол действия.", uz = "*My parents* — koʻplikda (*they*), *work* esa harakat feʼli." },
       why = { en = "My parents equals they, so use don't + work: My parents don't work on Saturdays.", ru = "*My parents* — это *they*, поэтому используется *don't work*: *My parents don't work on Saturdays.*", uz = "*My parents* — bu *they*, shuning uchun *don't work* ishlatiladi: *My parents don't work on Saturdays.*" },
     },
   ],
