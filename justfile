@@ -263,7 +263,7 @@ m2:
 review:
     cargo run --locked --quiet -p content-build -- report --review --out target/review content
 
-# Mark records reviewed: just mark-reviewed --by Hara --lang ru --all  (or record ids, a review_group)
+# Mark records reviewed: just mark-reviewed --by Hara --lang ru topic:<kc>  (a whole topic file; or record ids, a review_group, --all)
 mark-reviewed *args:
     cargo run --locked --quiet -p content-build -- mark-reviewed {{args}}
 
