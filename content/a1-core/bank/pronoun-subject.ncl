@@ -29,7 +29,7 @@ in
       affects = ["en.gram.pronoun.subject"],
       origin = "l1-transfer",
       l1 = { uz = true, ru = true },
-      prior = { uz = 0.5, ru = 0.45 },
+      prior = { uz = 0.6, ru = 0.45 },
       remedy = "en.gram.pronoun.subject",
     },
     {

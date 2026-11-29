@@ -489,11 +489,11 @@
     ],
     "origin": "l1-transfer",
     "l1": {
-     "uz": false,
+     "uz": true,
      "ru": true
     },
     "prior": {
-     "uz": 0.35,
+     "uz": 0.55,
      "ru": 0.5
     },
     "micro": {
