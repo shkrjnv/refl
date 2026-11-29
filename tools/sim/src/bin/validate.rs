@@ -28,6 +28,8 @@ fn main() -> ExitCode {
         seed: arg(5, 1),
         strategies: if mode == "ablate" {
             &Strategy::ABLATIONS
+        } else if mode == "hybrid" || mode == "explore-hybrid" {
+            &Strategy::HYBRIDS
         } else {
             &Strategy::ALL
         },
@@ -45,9 +47,9 @@ fn main() -> ExitCode {
     match mode.as_str() {
         "sanity" => print!("{}", sanity(&bundle, spec.learners, spec.steps, spec.seed)),
         "run" => print!("{}", report(&run(&bundle, spec), spec)),
-        "explore" => print!("{}", explore(&run(&bundle, spec))),
+        "explore" | "explore-hybrid" => print!("{}", explore(&run(&bundle, spec))),
         "trace" => print!("{}", trace_report(&run(&bundle, spec), 2)),
-        "ablate" => print!("{}", ablation_report(&run(&bundle, spec), spec)),
+        "ablate" | "hybrid" => print!("{}", ablation_report(&run(&bundle, spec), spec)),
         other => {
             eprintln!("unknown mode `{other}`: run | sanity");
             return ExitCode::FAILURE;

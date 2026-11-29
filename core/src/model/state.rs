@@ -187,6 +187,16 @@ pub struct KcState {
     pub production: Vec<ItemId>,
     /// The mastery criterion held at some event.
     pub ever_mastered: bool,
+    /// Correct answers in a row where the KC is primary, up to the last one.
+    #[serde(default)]
+    pub streak: u32,
+    /// Answers where the KC is primary.
+    #[serde(default)]
+    pub attempts: u32,
+    /// The course pass rule held at some answer: `streak ≥ pass_streak` or
+    /// `attempts ≥ pass_attempts` (docs/04, «Курс»). Never reset.
+    #[serde(default)]
+    pub passed: bool,
 }
 
 /// Beta belief about one misconception.

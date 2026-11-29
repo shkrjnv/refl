@@ -73,6 +73,13 @@ impl Planner<'_> {
             if issued.is_empty() {
                 issued.extend(self.issue_replan(s, &next, None, now));
             }
+            // A session with nothing to learn or review left (spare
+            // retrieval only) has no candidate for an end event; once a
+            // break was suggested in it, the end goes on the break again, so
+            // the session's last event carries its end.
+            if issued.is_empty() && next.break_suggested {
+                issued.extend(self.issue_replan(s, &next, Some(&Rule::RapidGuesses), now));
+            }
             let last = issued.len().saturating_sub(1);
             for ev in &mut issued[..last] {
                 ev.end = None;

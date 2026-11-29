@@ -536,6 +536,9 @@ fn level_counts_empty_lower_levels_as_covered() {
                 residuals: vec![0.0],
                 production: Vec::new(),
                 ever_mastered: true,
+                streak: 0,
+                attempts: 0,
+                passed: false,
             },
         );
     }
@@ -725,7 +728,7 @@ fn process_noise_widens_the_belief_before_the_update_and_changes_the_version() {
         },
     };
     let v11 = KnowledgeModel::default();
-    assert!(v11.version().starts_with("knowledge-v1.4+"));
+    assert!(v11.version().starts_with("knowledge-v1.5+"));
     assert_ne!(v1.version(), v11.version());
     let first = ev(at(0, 0), 1, chosen(0, 0));
     let shown = Timestamp(at(0, 0).0 - 8_000);

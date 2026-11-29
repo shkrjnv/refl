@@ -216,7 +216,12 @@ fn a_replayed_state_and_history_build_the_same_plan() {
 fn a_closed_block_without_partners_opens_a_second_kc() {
     let b = bundle(6, 12, &[]);
     let model = KnowledgeModel::default();
-    let params = Params::default();
+    let params = Params {
+        // Value-based choice of the learning KC (session-prototype-5).
+        course: false,
+        review_oldest_first: false,
+        ..Params::default()
+    };
     let mut opened = 0;
     for seed in 0..20 {
         let mut track = Track::new(&model, &b, refl_sim::T0, seed);
@@ -597,6 +602,9 @@ fn a_kc_without_partners_goes_on_after_its_block() {
     // the strict readiness of session-prototype-4 (θ_ready = θ* = 1.5).
     // With the default θ_ready = 0.5, k1 can open mid-session.
     let params = Params {
+        // Value-based choice of the learning KC (session-prototype-5).
+        course: false,
+        review_oldest_first: false,
         ready_theta: 1.5,
         ..Params::default()
     };
@@ -735,7 +743,12 @@ fn a_rapid_streak_replans_to_a_break() {
 #[test]
 fn a_candidate_ready_mid_run_opens_the_second_kc() {
     let b = bundle(4, 40, &[]);
-    let params = Params::default();
+    let params = Params {
+        // Value-based choice of the learning KC (session-prototype-5).
+        course: false,
+        review_oldest_first: false,
+        ..Params::default()
+    };
     let model = KnowledgeModel::default();
     let planner = planner(&model, &b, &params);
     let (k0, k1) = (kc_id(0), kc_id(1));
@@ -829,7 +842,12 @@ fn a_candidate_ready_mid_run_opens_the_second_kc() {
 #[test]
 fn a_child_made_ready_in_the_session_opens() {
     let b = bundle(4, 40, &[]);
-    let params = Params::default();
+    let params = Params {
+        // Value-based choice of the learning KC (session-prototype-5).
+        course: false,
+        review_oldest_first: false,
+        ..Params::default()
+    };
     let model = KnowledgeModel::default();
     let (k0, k1) = (kc_id(0), kc_id(1));
     let mut opened = 0;
@@ -982,6 +1000,9 @@ fn a_due_review_that_cannot_fit_ends_budget_not_nothing_due() {
             residuals: Vec::new(),
             production: Vec::new(),
             ever_mastered: false,
+            streak: 0,
+            attempts: 0,
+            passed: false,
         },
     );
     let session = planner.build_session(
@@ -1008,6 +1029,9 @@ fn micro_randomisation_is_seeded_and_records_the_propensity() {
     }
     let model = KnowledgeModel::default();
     let params = Params {
+        // Value-based choice of the learning KC (session-prototype-5).
+        course: false,
+        review_oldest_first: false,
         zeta: 0.0,
         ..Params::default()
     };
@@ -1028,6 +1052,9 @@ fn micro_randomisation_is_seeded_and_records_the_propensity() {
                 residuals: Vec::new(),
                 production: Vec::new(),
                 ever_mastered: false,
+                streak: 0,
+                attempts: 0,
+                passed: false,
             },
         );
     }
@@ -1125,6 +1152,9 @@ fn reviews_done_when_no_learning_kc_is_left() {
             residuals: Vec::new(),
             production: Vec::new(),
             ever_mastered: false,
+            streak: 0,
+            attempts: 0,
+            passed: false,
         },
     );
     let session = planner.build_session(
@@ -1177,6 +1207,9 @@ fn mastered_state(bundle: &Bundle, now: Timestamp) -> State {
             residuals: vec![0.0; 6],
             production: vec![item_ref(0, 1).id, item_ref(0, 3).id],
             ever_mastered: true,
+            streak: 0,
+            attempts: 0,
+            passed: false,
         },
     );
     s
@@ -1456,6 +1489,9 @@ fn mastered_kc_state(index: usize, now: Timestamp) -> KcState {
         residuals: vec![0.0; 6],
         production: vec![item_ref(index, 1).id, item_ref(index, 3).id],
         ever_mastered: true,
+        streak: 0,
+        attempts: 0,
+        passed: false,
     }
 }
 
@@ -2047,6 +2083,9 @@ fn another_learning_kc_is_a_valid_alternative_to_a_run_limit() {
             residuals: Vec::new(),
             production: Vec::new(),
             ever_mastered: false,
+            streak: 0,
+            attempts: 0,
+            passed: false,
         },
     );
     let adapted = start_run_limit(&planner, &s, &plan, now);
@@ -2090,6 +2129,9 @@ fn run_limit_is_cleared_by_a_later_accepted_step_removed_by_starvation() {
             residuals: Vec::new(),
             production: Vec::new(),
             ever_mastered: false,
+            streak: 0,
+            attempts: 0,
+            passed: false,
         },
     );
     let adapted = start_run_limit(&planner, &s, &plan, now);
@@ -2529,6 +2571,9 @@ fn multi_prerequisite_state(now: Timestamp, values: &[(usize, f64)]) -> State {
                 residuals: Vec::new(),
                 production: Vec::new(),
                 ever_mastered: false,
+                streak: 0,
+                attempts: 0,
+                passed: false,
             },
         );
     }
@@ -2814,6 +2859,9 @@ fn spare_time_goes_to_retrieval_of_started_kcs() {
     let seed = Seed::new(7).expect("seed");
     let steps_with = |spare: bool| {
         let params = Params {
+            // Value-based choice of the learning KC (session-prototype-5).
+            course: false,
+            review_oldest_first: false,
             spare_retrieval: spare,
             ..Params::default()
         };
@@ -2856,4 +2904,66 @@ fn spare_time_goes_to_retrieval_of_started_kcs() {
             .all(|st| learning.contains(&&st.kc) || st.phase != Phase::Interleaved),
         "without the rule mastered KCs get no interleaved step"
     );
+}
+
+/// Course mode (session-prototype-6, docs/04 «Курс»): the learning KC is the
+/// first ready one in graph order, with no draw; a KC that passed the course
+/// rule is not learned again, and as a prerequisite it counts as known.
+#[test]
+fn the_course_takes_the_next_kc_in_graph_order_and_skips_passed_ones() {
+    let b = bundle(8, 8, &[]);
+    let model = KnowledgeModel::default();
+    let params = Params::default();
+    assert!(params.course);
+    let planner = planner(&model, &b, &params);
+    let now = Timestamp(refl_sim::T0.0);
+    let build = |s: &State| {
+        planner
+            .build_session(
+                s,
+                &History::default(),
+                now,
+                Budget::TwentyFive,
+                Lang::Ru,
+                Seed::new(7).unwrap(),
+            )
+            .plan
+    };
+    // Fresh: k0, the root with the lowest level.
+    let s = State::new(Profile::default());
+    assert_eq!(build(&s).learn[0].kc, kc_id(0));
+    // k0 passed (three right in a row), not mastered by the model.
+    let mut s = State::new(Profile::default());
+    s.kcs.insert(
+        kc_id(0),
+        KcState {
+            mu: 0.0,
+            var: 2.25,
+            var_at: now,
+            observations: 3,
+            card: Some(Card {
+                stability: 5.0,
+                difficulty: 5.0,
+                last_review: now,
+            }),
+            tau: 0.0,
+            counted: 0,
+            residuals: Vec::new(),
+            production: Vec::new(),
+            ever_mastered: false,
+            streak: 3,
+            attempts: 3,
+            passed: true,
+        },
+    );
+    let plan = build(&s);
+    assert!(
+        !plan.candidates.contains(&kc_id(0)),
+        "{:?}",
+        plan.candidates
+    );
+    // k1 requires the passed k0, so it is ready; the next root k4 still
+    // comes first, having no prerequisites.
+    assert!(plan.candidates.contains(&kc_id(1)), "{:?}", plan.candidates);
+    assert_eq!(plan.learn[0].kc, kc_id(4));
 }

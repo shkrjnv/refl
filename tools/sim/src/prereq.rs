@@ -51,6 +51,9 @@ fn learning_state(now: Timestamp) -> State {
                 residuals: Vec::new(),
                 production: Vec::new(),
                 ever_mastered: false,
+                streak: 0,
+                attempts: 0,
+                passed: false,
             },
         );
     }
