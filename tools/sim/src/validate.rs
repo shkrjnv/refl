@@ -993,11 +993,11 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
     {
         params.review_share = v;
     }
-    if let Some(v) = std::env::var("REFL_VALIDATE_OPEN_NEXT_SPARE")
+    if let Some(v) = std::env::var("REFL_VALIDATE_PACE_RECALL")
         .ok()
         .and_then(|v| v.parse().ok())
     {
-        params.open_next_spare_share = v;
+        params.pace_recall = v;
     }
     if let Some(v) = std::env::var("REFL_VALIDATE_COURSE_LEARN_MAX")
         .ok()

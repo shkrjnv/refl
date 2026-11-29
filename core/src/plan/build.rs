@@ -850,13 +850,29 @@ impl<'a> Planner<'a> {
         pool.into_iter().map(|(_, _, _, kc)| kc.clone()).collect()
     }
 
-    /// Seconds of interleaved steps shown on KCs that are not learning KCs
-    /// of the session: its spaced retrieval of started KCs so far.
-    fn spare_seconds(&self, plan: &Plan) -> f64 {
-        plan.shown()
-            .filter(|(st, _)| st.phase == Phase::Interleaved && !plan.is_learn(&st.kc))
-            .map(|(_, sh)| f64::from(sh.seconds))
-            .sum()
+    /// Adaptive pace (P2, docs/04 «Темп по удержанию»): in course mode with
+    /// `open_next_first`, a learner whose spaced retrievals of passed KCs
+    /// in the log are correct at r* or more opens the next course KC before
+    /// spare retrieval; any other learner keeps rule 6 as before.
+    pub(super) fn fast_pace(&self, plan: &Plan) -> bool {
+        let p = self.params;
+        if !(p.course && p.open_next_first) {
+            return false;
+        }
+        let mp = &self.model.params;
+        let (ok, n) =
+            plan.history
+                .spaced_retrievals(mp.pass_streak, mp.pass_attempts, p.pace_window);
+        n >= p.pace_min_retrievals && f64::from(ok) >= p.pace_recall * f64::from(n)
+    }
+
+    /// Learning KCs this session may have.
+    pub(super) fn learn_cap(&self, plan: &Plan) -> usize {
+        if self.fast_pace(plan) {
+            self.params.course_learn_max.max(self.params.learn_max)
+        } else {
+            self.params.learn_max
+        }
     }
 
     /// Nothing besides the learning KCs can get a step: no pending review
@@ -903,7 +919,7 @@ impl<'a> Planner<'a> {
         let [only] = self.active_learns(s, plan, now)[..] else {
             return None;
         };
-        let may_open = plan.learn.len() < self.params.learn_cap()
+        let may_open = plan.learn.len() < self.learn_cap(plan)
             && !self.second_candidates(s, plan, now).is_empty();
         (self.nothing_else(s, plan, now) && !may_open).then_some(only)
     }
@@ -917,13 +933,13 @@ impl<'a> Planner<'a> {
     /// partners or not, up to `learn_cap`; its seed is the next output.
     fn second_learn(&self, s: &State, plan: &Plan, now: Timestamp) -> Option<Opened> {
         let p = self.params;
-        if p.course && p.open_next_first {
+        if self.fast_pace(plan) {
             // P2: the next course KC opens as soon as every learning KC still
             // given (not learned, deferred or blocked) has closed its block,
             // and no review is left; started KCs that could still get a step
             // do not hold it back.
             if plan.learn.is_empty()
-                || plan.learn.len() >= p.learn_cap()
+                || plan.learn.len() >= self.learn_cap(plan)
                 || self
                     .active_learns(s, plan, now)
                     .iter()
@@ -932,9 +948,6 @@ impl<'a> Planner<'a> {
                     .pending_reviews()
                     .iter()
                     .any(|r| self.has_unseen(plan, &r.kc, false))
-                || (self.spare_seconds(plan)
-                    < p.open_next_spare_share * f64::from(plan.budget.seconds())
-                    && !self.retrieval_pool(s, plan, now).is_empty())
             {
                 return None;
             }

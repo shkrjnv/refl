@@ -100,7 +100,8 @@ impl Planner<'_> {
                 && !plan.is_learn(&st.kc)
                 && self.progress(s, &st.kc, now) == KcProgress::NotStarted
         });
-        if plan.learn.len() > p.learn_cap() || block_kcs.len() > p.learn_cap() || new_interleaved {
+        let cap = self.learn_cap(plan);
+        if plan.learn.len() > cap || block_kcs.len() > cap || new_interleaved {
             out.push(Violation::NewKcs);
         }
 
@@ -246,7 +247,7 @@ impl Planner<'_> {
         // A second learning KC rule 6 could still open: any live KC, not
         // mastered, ready, not deferred today or in the session, not a
         // learning KC or review here, with an unseen production item.
-        let may_open = plan.learn.len() < p.learn_cap()
+        let may_open = plan.learn.len() < self.learn_cap(plan)
             && self.bundle.content.kcs.iter().any(|e| {
                 let kc = &e.kc.id;
                 e.status == KcStatus::Live
