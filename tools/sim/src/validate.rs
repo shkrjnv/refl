@@ -64,16 +64,58 @@ pub enum Strategy {
     Textbook,
     Leitner,
     Product,
+    /// Ablation: when the planner has nothing, review the KC the core model
+    /// thinks is weakest (uses only what the product knows).
+    ProductFill,
+    /// Ablation: a KC the learner had learned (true recall ≥ 0.9) and is now
+    /// truly forgetting (< 0.85) is reviewed at once. Uses the truth: it
+    /// shows what perfect review timing would be worth.
+    ProductOracle,
+    /// Ablation: a target KC far behind its fair share of answers (under half
+    /// of an even split) gets the next answer (uses only answer counts).
+    ProductShare,
+    /// All three ablations together.
+    ProductAll,
 }
 
 impl Strategy {
     pub const ALL: [Self; 3] = [Self::Textbook, Self::Leitner, Self::Product];
+    /// The exploratory ablations next to their references.
+    pub const ABLATIONS: [Self; 7] = [
+        Self::Textbook,
+        Self::Leitner,
+        Self::Product,
+        Self::ProductFill,
+        Self::ProductOracle,
+        Self::ProductShare,
+        Self::ProductAll,
+    ];
+
+    fn is_product(self) -> bool {
+        !matches!(self, Self::Textbook | Self::Leitner)
+    }
+
+    fn fill(self) -> bool {
+        matches!(self, Self::ProductFill | Self::ProductAll)
+    }
+
+    fn oracle(self) -> bool {
+        matches!(self, Self::ProductOracle | Self::ProductAll)
+    }
+
+    fn share(self) -> bool {
+        matches!(self, Self::ProductShare | Self::ProductAll)
+    }
 
     pub fn name(self) -> &'static str {
         match self {
             Self::Textbook => "S0 textbook",
             Self::Leitner => "S1 Leitner",
             Self::Product => "S4 product",
+            Self::ProductFill => "S4 + fill idle",
+            Self::ProductOracle => "S4 + oracle review",
+            Self::ProductShare => "S4 + fair share",
+            Self::ProductAll => "S4 + all three",
         }
     }
 }
@@ -589,6 +631,7 @@ pub struct Spec {
     pub learners: usize,
     pub steps: usize,
     pub seed: u64,
+    pub strategies: &'static [Strategy],
 }
 
 /// One learner under one strategy.
@@ -605,6 +648,9 @@ pub struct LearnerRun {
     /// Answers on a slot whose first primary KC is a target, by KC, per
     /// study day (diagnostic).
     pub kc_days: BTreeMap<KcId, Vec<u32>>,
+    /// End of each study day, per target KC: (model progress, model R,
+    /// model mastery probability, true recall). Diagnostic.
+    pub trace: Vec<BTreeMap<KcId, (String, f64, f64, f64)>>,
 }
 
 #[derive(Debug, Clone)]
@@ -637,7 +683,21 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
         .enumerate()
         .map(|(i, s)| ((s.item.clone(), s.slot), i))
         .collect();
-    let model = KnowledgeModel::default();
+    let mut model = KnowledgeModel::default();
+    // Exploratory overrides of the model's mastery rule; defaults otherwise.
+    if let Some(v) = std::env::var("REFL_VALIDATE_MASTERY_THETA")
+        .ok()
+        .and_then(|v| v.parse().ok())
+    {
+        model.params.mastery_theta = v;
+    }
+    if let Some(v) = std::env::var("REFL_VALIDATE_MASTERY_CONFIDENCE")
+        .ok()
+        .and_then(|v| v.parse().ok())
+    {
+        model.params.mastery_confidence = v;
+    }
+    let model = model;
     let families = Families::of(bundle);
     let ctx = FoldCtx::new(bundle, &families);
     // Exploratory overrides only; the pre-registered run uses the defaults.
@@ -660,9 +720,14 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
     let study_days = spec.steps.div_ceil(PER_DAY) as i64;
     let end = Timestamp(T0.0 + study_days * DAY_MS);
 
+    let by_kc: BTreeMap<KcId, Vec<usize>> = order
+        .iter()
+        .cloned()
+        .zip(slots_by_kc(&order, &specs))
+        .collect();
     let mut cells = Vec::new();
     for truth in Truth::ALL {
-        for strategy in Strategy::ALL {
+        for &strategy in spec.strategies {
             let mut runs = Vec::new();
             for index in 0..spec.learners {
                 let mut learner = Learner::new(truth, bundle, &specs, index, spec.seed);
@@ -674,7 +739,7 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                 let mut state = model.init(&learner.profile());
                 let mut textbook = Textbook::new(&order, &specs);
                 let mut leitner = Leitner::new(&order, &specs);
-                let mut product = (strategy == Strategy::Product).then(|| {
+                let mut product = strategy.is_product().then(|| {
                     ProductPlanner::new(
                         Planner::new(&model, bundle, &params, &reading_speed),
                         spec.seed ^ (index as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15),
@@ -688,17 +753,89 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                 let mut answered = 0;
                 let mut per_day = vec![0u32; study_days as usize];
                 let mut kc_days: BTreeMap<KcId, Vec<u32>> = BTreeMap::new();
+                let mut counts: BTreeMap<KcId, usize> = BTreeMap::new();
+                let mut peak: BTreeMap<KcId, f64> = BTreeMap::new();
+                let mut cursor: BTreeMap<KcId, usize> = BTreeMap::new();
+                let mut trace = Vec::new();
                 for step in 0..spec.steps {
                     let at = schedule(&mut time_rng, &mut clock, step);
                     if at.0 >= end.0 {
                         break;
                     }
-                    let chosen = match strategy {
-                        Strategy::Textbook => textbook.choose(),
-                        Strategy::Leitner => leitner.choose(at),
-                        Strategy::Product => product.as_mut().and_then(|p| {
-                            p.choose(bundle, &mut state, &model, &ctx, &slot_index, at)
-                        }),
+                    if step % PER_DAY == PER_DAY - 1 && index < 3 {
+                        trace.push(
+                            targets
+                                .iter()
+                                .map(|kc| {
+                                    let (r, m) = model
+                                        .belief(&state, bundle, kc, at)
+                                        .map_or((0.0, 0.0), |b| {
+                                            (b.r, model.mastery_probability(b))
+                                        });
+                                    (
+                                        kc.clone(),
+                                        (
+                                            format!("{:?}", model.progress(&state, bundle, kc, at)),
+                                            r,
+                                            m,
+                                            learner.recall(bundle, &specs, kc, at),
+                                        ),
+                                    )
+                                })
+                                .collect(),
+                        );
+                    }
+                    // Ablation overrides, before the planner is asked.
+                    let mut forced: Option<&KcId> = None;
+                    if strategy.oracle() {
+                        forced = targets
+                            .iter()
+                            .map(|kc| (kc, learner.recall(bundle, &specs, kc, at)))
+                            .filter(|(kc, r)| {
+                                peak.get(*kc).copied().unwrap_or(0.0) >= 0.9 && *r < 0.85
+                            })
+                            .min_by(|a, b| a.1.total_cmp(&b.1).then_with(|| a.0.cmp(b.0)))
+                            .map(|(kc, _)| kc);
+                    }
+                    if forced.is_none()
+                        && strategy.share()
+                        && answered >= PER_DAY
+                        && !targets.is_empty()
+                    {
+                        let fair = answered as f64 / targets.len() as f64;
+                        forced = targets
+                            .iter()
+                            .map(|kc| (kc, counts.get(kc).copied().unwrap_or(0)))
+                            .filter(|(_, n)| (*n as f64) < 0.5 * fair)
+                            .min_by(|a, b| a.1.cmp(&b.1).then_with(|| a.0.cmp(b.0)))
+                            .map(|(kc, _)| kc);
+                    }
+                    let mut planned = false;
+                    let chosen = if let Some(kc) = forced {
+                        next_slot(&by_kc, &mut cursor, kc)
+                    } else {
+                        let pick = match strategy {
+                            Strategy::Textbook => textbook.choose(),
+                            Strategy::Leitner => leitner.choose(at),
+                            _ => product.as_mut().and_then(|p| {
+                                p.choose(bundle, &mut state, &model, &ctx, &slot_index, at)
+                            }),
+                        };
+                        planned = pick.is_some();
+                        if pick.is_none() && strategy.fill() {
+                            // The KC the core model thinks is weakest now.
+                            targets_all
+                                .iter()
+                                .filter_map(|kc| {
+                                    model
+                                        .belief(&state, bundle, kc, at)
+                                        .map(|b| (kc, b.r * model.mastery_probability(b)))
+                                })
+                                .min_by(|a, b| a.1.total_cmp(&b.1).then_with(|| a.0.cmp(b.0)))
+                                .and_then(|(kc, _)| next_slot(&by_kc, &mut cursor, kc))
+                        } else {
+                            pick
+                        }
                     };
                     // Nothing to do now: the time passes unused.
                     let Some(i) = chosen else {
@@ -739,7 +876,7 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                                 (right + f64::from(u8::from(correct)), seen + 1.0),
                             );
                         }
-                        if let Some(p) = product.as_mut() {
+                        if planned && let Some(p) = product.as_mut() {
                             p.answered(
                                 bundle,
                                 &state,
@@ -752,7 +889,17 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                     match strategy {
                         Strategy::Textbook => textbook.record(correct),
                         Strategy::Leitner => leitner.record(i, correct, at),
-                        Strategy::Product => {}
+                        _ => {}
+                    }
+                    if let Some(kc) = slot.primary.first() {
+                        *counts.entry(kc.clone()).or_default() += 1;
+                    }
+                    if strategy.oracle() {
+                        for kc in &targets {
+                            let r = learner.recall(bundle, &specs, kc, at);
+                            let p = peak.entry(kc.clone()).or_insert(0.0);
+                            *p = p.max(r);
+                        }
                     }
                 }
                 let retention = [0i64, 7, 30].map(|days| {
@@ -773,6 +920,7 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                     predictions,
                     per_day,
                     kc_days,
+                    trace,
                 });
             }
             cells.push(Cell {
@@ -1083,6 +1231,100 @@ pub fn explore(cells: &[Cell]) -> String {
                 "  {short:16} answers {total:6.1}  days practised {:4.1}  last day {:4.1}",
                 kc_active_days[kc], kc_last_day[kc]
             );
+        }
+    }
+    out
+}
+
+/// The next slot of `kc`, round-robin.
+fn next_slot(
+    by_kc: &BTreeMap<KcId, Vec<usize>>,
+    cursor: &mut BTreeMap<KcId, usize>,
+    kc: &KcId,
+) -> Option<usize> {
+    let list = by_kc.get(kc).filter(|l| !l.is_empty())?;
+    let c = cursor.entry(kc.clone()).or_insert(0);
+    let i = list[*c % list.len()];
+    *c += 1;
+    Some(i)
+}
+
+/// Exploratory ablation table: retention at +30 days and each strategy's
+/// paired difference against S1 Leitner, per true learner.
+pub fn ablation_report(cells: &[Cell], spec: Spec) -> String {
+    let mut out = String::new();
+    let _ = writeln!(
+        out,
+        "Ablations (exploratory): {} learners, {} answers, seed {}. R30 and the paired difference to S1 Leitner, mean [95% CI].\n",
+        spec.learners, spec.steps, spec.seed
+    );
+    for truth in Truth::ALL {
+        let _ = writeln!(out, "## {}\n", truth.name());
+        let _ = writeln!(out, "| strategy | answered | R30 | − S1 Leitner |");
+        let _ = writeln!(out, "|---|--:|--:|--:|");
+        let leitner = cell(cells, truth, Strategy::Leitner);
+        for &strategy in spec.strategies {
+            let c = cell(cells, truth, strategy);
+            let answered = c.runs.iter().map(|r| r.answered).sum::<usize>() as f64
+                / c.runs.len().max(1) as f64;
+            let diff = if strategy == Strategy::Leitner {
+                "—".to_owned()
+            } else {
+                interval(
+                    bootstrap_mean(&paired(c, leitner, 2), spec.seed, BOOTSTRAP_RESAMPLES).as_ref(),
+                )
+            };
+            let _ = writeln!(
+                out,
+                "| {} | {:.0} | {:.3} | {} |",
+                strategy.name(),
+                answered,
+                mean_of(c, 2),
+                diff
+            );
+        }
+        let _ = writeln!(out);
+    }
+    out
+}
+
+/// Day-by-day view of the first learners under each strategy: answers per
+/// KC that day, the core's progress / R / mastery and the true recall.
+pub fn trace_report(cells: &[Cell], learners: usize) -> String {
+    let mut out = String::new();
+    for c in cells {
+        for (index, r) in c.runs.iter().take(learners).enumerate() {
+            let _ = writeln!(
+                out,
+                "### {} / {} / learner {index}",
+                c.truth.name(),
+                c.strategy.name()
+            );
+            for (day, snapshot) in r.trace.iter().enumerate() {
+                let mut line = format!("d{:02}", day + 1);
+                for (kc, (progress, rr, m, truth)) in snapshot {
+                    let short: String = kc
+                        .as_str()
+                        .rsplit('.')
+                        .next()
+                        .unwrap_or("")
+                        .chars()
+                        .take(8)
+                        .collect();
+                    let n = r
+                        .kc_days
+                        .get(kc)
+                        .and_then(|v| v.get(day))
+                        .copied()
+                        .unwrap_or(0);
+                    let p: String = progress.chars().take(5).collect();
+                    let _ = write!(
+                        line,
+                        " | {short:8} {n:2} {p:5} R{rr:.2} M{m:.2} T{truth:.2}"
+                    );
+                }
+                let _ = writeln!(out, "{line}");
+            }
         }
     }
     out
