@@ -654,7 +654,7 @@ vocab-review-exit = Выйти из повторения
 
 library-eyebrow = Библиотека
 library-title = Библиотека
-library-note = Живые правила, ловушки L1 и книги с вашим покрытием.
+library-note = Живые правила, ловушки L1 и ваши книги с вашим покрытием.
 library-tabs-label = Разделы библиотеки
 library-tab-books = Книги
 library-tab-reference = Грамматика
@@ -753,7 +753,12 @@ vocab-import-status-invalid = ошибка
 vocab-import-status-too_large = больше 4 КБ
 vocab-import-more = Ещё { $count } строк не показаны.
 
-library-shelf-note = { $count } книг · свои обложки, всё офлайн.
+library-shelf-note = { $count } { $count ->
+    [one] книга
+    [few] книги
+   *[many] книг
+} · свои обложки, всё офлайн.
+library-shelf-empty = Ваша полка · книги хранятся на этом устройстве и работают офлайн.
 library-upload = Загрузить книгу
 library-tab-notes = Заметки
 library-change-cover = Сменить обложку «{ $title }»

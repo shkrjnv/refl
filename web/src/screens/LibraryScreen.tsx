@@ -291,7 +291,9 @@ export function LibraryScreen({
         <>
           <div className="library-shelf-head">
             <p className="bento-note">
-              {t("library-shelf-note", { count: allBooks.length })}
+              {allBooks.length > 0
+                ? t("library-shelf-note", { count: allBooks.length })
+                : t("library-shelf-empty")}
             </p>
             <Button
               type="button"
@@ -361,12 +363,14 @@ export function LibraryScreen({
                 </article>
               );
             })}
-            {allBooks.length === 0 ? (
-              <Card tone="plain">
-                <p>{t("library-no-books")}</p>
-              </Card>
-            ) : null}
           </div>
+          {/* Outside the grid, so the message takes the full width. The
+              padding class is shared with the vocabulary empty state. */}
+          {allBooks.length === 0 ? (
+            <Card tone="plain" className="vocab-empty-card">
+              <p>{t("library-no-books")}</p>
+            </Card>
+          ) : null}
         </>
       ) : null}
       {tab === "reference" ? (

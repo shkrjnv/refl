@@ -640,7 +640,7 @@ vocab-review-exit = Takrordan chiqish
 
 library-eyebrow = Kutubxona
 library-title = Kutubxona
-library-note = Jonli qoidalar, L1 tuzoqlari va qamrovingiz bilan kitoblar.
+library-note = Jonli qoidalar, L1 tuzoqlari va qamrovingiz bilan oʻz kitoblaringiz.
 library-tabs-label = Kutubxona boʻlimlari
 library-tab-books = Kitoblar
 library-tab-reference = Grammatika
@@ -740,6 +740,7 @@ vocab-import-status-too_large = 4 KB dan katta
 vocab-import-more = Yana { $count } qator koʻrsatilmadi.
 
 library-shelf-note = { $count } kitob · oʻz muqovalaringiz, oflayn.
+library-shelf-empty = Javoningiz · kitoblar shu qurilmada saqlanadi va oflayn ishlaydi.
 library-upload = Kitob yuklash
 library-tab-notes = Eslatmalar
 library-change-cover = «{ $title }» muqovasini almashtirish
