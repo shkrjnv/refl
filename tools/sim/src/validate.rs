@@ -1167,7 +1167,11 @@ pub fn report(cells: &[Cell], spec: Spec) -> String {
 /// the end; paired differences of S4 to the baselines. Not a criterion.
 fn checkpoint_report(cells: &[Cell], spec: Spec) -> String {
     let mut out = String::new();
-    let points: Vec<usize> = CHECKPOINTS.iter().copied().filter(|&c| c < spec.steps).collect();
+    let points: Vec<usize> = CHECKPOINTS
+        .iter()
+        .copied()
+        .filter(|&c| c < spec.steps)
+        .collect();
     if points.is_empty() {
         return out;
     }
@@ -1199,7 +1203,11 @@ fn checkpoint_report(cells: &[Cell], spec: Spec) -> String {
             let mut row = format!("| {} |", strategy.name());
             for k in 0..=points.len() {
                 let v: Vec<f64> = c.runs.iter().filter_map(|r| value(r, k)).collect();
-                let _ = write!(row, " {:.3} |", v.iter().sum::<f64>() / v.len().max(1) as f64);
+                let _ = write!(
+                    row,
+                    " {:.3} |",
+                    v.iter().sum::<f64>() / v.len().max(1) as f64
+                );
             }
             let _ = writeln!(out, "{row}");
         }
