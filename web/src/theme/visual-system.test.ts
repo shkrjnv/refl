@@ -16,6 +16,19 @@ function block(css: string, selector: string, from = 0): string {
   return css.slice(open + 1, close);
 }
 
+function finalBlock(css: string, selector: string): string {
+  let start = css.lastIndexOf(selector);
+  while (start >= 0) {
+    const lineStart = css.lastIndexOf("\n", start - 1) + 1;
+    if (lineStart === start) break;
+    start = css.lastIndexOf(selector, start - 1);
+  }
+  expect(start, selector).toBeGreaterThanOrEqual(0);
+  const open = css.indexOf("{", start);
+  const close = css.indexOf("}", open);
+  return css.slice(open + 1, close);
+}
+
 describe("visual system geometry", () => {
   it("keeps quiet skins flat and gives Neo-brutalism only crisp 1:1 offsets", () => {
     const rootFallback = block(tokensCss, ":root {", tokensCss.indexOf("/* W18"));
@@ -55,28 +68,25 @@ describe("visual system geometry", () => {
   });
 
   it("uses borders, not shadows, for secondary actions and navigation", () => {
-    const secondary = block(appCss, ".ui-button-secondary {", w18Start);
+    const secondary = finalBlock(appCss, ".ui-button-secondary {");
     expect(secondary).toContain("border: 1px solid var(--border)");
-    const danger = block(appCss, ".ui-button-danger {", w18Start);
+    const danger = finalBlock(appCss, ".ui-button-danger {");
     expect(danger).toContain("box-shadow: var(--shadow-button)");
-    const mobileNav = block(
+    const mobileNav = finalBlock(
       appCss,
       ".studio-shell[data-nav-position] .mobile-nav {",
-      w18Start,
     );
     expect(mobileNav).toContain("box-shadow: none");
-    const tour = block(appCss, ".iella-tour-highlight {", w18Start);
+    const tour = finalBlock(appCss, ".iella-tour-highlight {");
     expect(tour).toContain("box-shadow: none");
-    const primaryFocus = block(
+    const primaryFocus = finalBlock(
       appCss,
       ".auth-form-region .ui-button-primary:focus-visible {",
-      w18Start,
     );
     expect(primaryFocus).toContain("box-shadow: var(--shadow-primary)");
-    const secondaryFocus = block(
+    const secondaryFocus = finalBlock(
       appCss,
       ".auth-form-region .ui-button-secondary:focus-visible {",
-      w18Start,
     );
     expect(secondaryFocus).toContain("box-shadow: none");
   });

@@ -25,14 +25,6 @@
   gap: 12px;
 }
 
-.kc-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  border-top: 1px solid var(--border);
-  padding-top: 12px;
-}
-
 .kc-row:first-child {
   border-top: 0;
   padding-top: 0;
@@ -53,18 +45,94 @@
   font-size: 12px;
 }
 
-.kc-row-progress {
-  display: flex;
-  min-width: 180px;
-  flex: 1;
-  align-items: center;
-  gap: 10px;
-  color: var(--text-muted);
-  font-size: 12px;
-  font-weight: 700;
-}
-
 .kc-row-progress .ui-progress {
   flex: 1;
+}
+
+.chart-area {
+  fill: color-mix(in srgb, var(--blue) 13%, transparent);
+}
+
+.chart-curve {
+  fill: none;
+  stroke: var(--blue);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+}
+
+.curve-control {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+@media (max-width: 620px) {
+  .curve-control {
+  align-items: stretch;
+  flex-direction: column;
+}
+}
+
+.curve-control {
+  position: relative;
+  z-index: 1;
+}
+
+.iso-tier {
+  cursor: pointer;
+  outline: none;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.iso-body {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.chart-curve {
+  animation-delay: 70ms;
+}
+
+.curve-range.snapping {
+  transition: transform 140ms ease-out;
+}
+
+.iso-tier {
+  transition: transform 140ms ease;
+}
+
+.iso-tier:hover {
+  transform: translateY(-2px);
+}
+
+.iso-tier:focus-visible {
+  transform: translateY(-2px);
+}
+
+.iso-tier.hovered {
+  transform: translateY(-2px);
+}
+
+.chart-area {
+  animation: none;
+  clip-path: none;
+  opacity: 1;
+}
+
+.chart-curve {
+  animation: none;
+  clip-path: none;
+  opacity: 1;
+}
+
+.iso-body {
+  animation: none;
+  clip-path: none;
+  opacity: 1;
 }
 

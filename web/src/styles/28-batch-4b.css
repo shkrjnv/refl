@@ -38,22 +38,9 @@
   font-size: 1rem;
 }
 
-.bento-note,
-.bento-kicker {
-  color: var(--text-muted);
-  font-size: 0.82rem;
-}
-
 .vocab-tools {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 12px;
-}
-
-.vocab-search {
-  min-width: min(100%, 300px);
-  flex: 1 1 260px;
 }
 
 .vocab-filters,
@@ -90,22 +77,13 @@
   color: var(--bg);
 }
 
-.vocab-list,
-.library-tabs,
-.reference-list,
-.book-grid,
-.graph-canvas,
-.notes-panel {
+.vocab-list, .library-tabs, .reference-list, .book-grid, .notes-panel {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.vocab-card,
-.reference-card,
-.reader-paper,
-.word-card,
-.notes-panel {
+.vocab-card, .reference-card, .word-card, .notes-panel {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -124,11 +102,7 @@
   gap: 12px;
 }
 
-.vocab-card h2,
-.reference-card h2,
-.book-card h2,
-.reader-paper h2,
-.graph-drawer h2 {
+.vocab-card h2, .reference-card h2, .book-card h2, .graph-drawer h2 {
   margin: 0;
   font-size: 1.25rem;
 }
@@ -187,11 +161,6 @@
   flex-wrap: wrap;
 }
 
-.book-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-}
-
 .book-card {
   display: flex;
   flex-direction: column;
@@ -206,42 +175,6 @@
 .explanation-depths summary {
   cursor: pointer;
   font-weight: 600;
-}
-
-.reader-paper {
-  font-size: 1.12rem;
-  line-height: 1.9;
-}
-
-.reader-paragraph {
-  margin: 0 0 1.1em;
-}
-
-.reader-sentence {
-  position: relative;
-}
-
-.reader-token {
-  display: inline;
-  min-height: var(--tap);
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  line-height: inherit;
-  padding: 2px 1px;
-  cursor: pointer;
-}
-
-.reader-token:hover,
-.reader-token:focus-visible {
-  background: var(--surface-muted);
-}
-
-.reader-token.highlighted {
-  background: var(--warning-surface);
-  box-shadow: inset 0 -2px 0 var(--sun);
 }
 
 .reader-token.selected {
@@ -263,15 +196,6 @@
 .reader-sentence-action:hover {
   background: var(--surface-muted);
   color: var(--text);
-}
-
-.notes-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 .note-item {
@@ -302,20 +226,6 @@
 
 .note-count.over {
   color: var(--danger, var(--coral));
-}
-
-.note-markdown p,
-.note-markdown ul,
-.note-markdown h3,
-.note-markdown h4,
-.note-markdown blockquote {
-  margin: 4px 0;
-}
-
-.note-markdown blockquote {
-  border-left: 3px solid var(--border-strong);
-  padding-left: 10px;
-  color: var(--text-muted);
 }
 
 .today-private-notes summary {
@@ -556,13 +466,6 @@
     flex-direction: column;
   }
 
-  .mobile-nav-item {
-    min-width: 0;
-    flex: 1 1 0;
-    padding: 0 2px;
-    font-size: 0.66rem;
-  }
-
   .word-card {
     bottom: 88px;
   }
@@ -609,13 +512,10 @@
 .vocab-io {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
-  gap: 12px;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
-  padding: 10px 12px;
 }
 
 .vocab-io-label {
@@ -697,5 +597,80 @@
 
 .vocab-import-row.status-too_large {
   color: var(--danger, var(--coral));
+}
+
+.vocab-tools {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.vocab-search {
+  width: 100%;
+  min-width: 0;
+  flex: 0 0 auto;
+}
+
+.vocab-filters {
+  flex-wrap: nowrap;
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+}
+
+.vocab-filter {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.vocab-io {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 14px 16px;
+}
+
+.book-card {
+  min-height: 100%;
+  padding: 16px 18px;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(176px, 220px));
+  justify-content: start;
+  gap: 22px 20px;
+  align-items: stretch;
+}
+
+.library-screen .book-card h2 {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.25;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+@media (max-width: 640px) {
+  .book-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 12px;
+}
+}
+
+@media (max-width: 560px) {
+  .vocab-form-head {
+  flex-direction: column;
+  align-items: stretch;
+}
+}
+
+@media (max-width: 560px) {
+  .vocab-form-head > .ui-button {
+  align-self: flex-start;
+}
 }
 

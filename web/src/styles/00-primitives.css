@@ -69,14 +69,12 @@ h3 {
   border: 1px solid var(--warning-border);
   border-radius: var(--radius-md);
   background: var(--warning-surface);
-  color: var(--sun-deep);
   font-size: 14px;
 }
 
 .inline-alert.danger {
   border-color: var(--danger-border);
   background: var(--danger-surface);
-  color: var(--coral-deep);
 }
 
 .empty-note {
@@ -97,9 +95,6 @@ h3 {
   padding: 0 18px;
   font-size: 14px;
   font-weight: 700;
-  transition:
-    transform 140ms ease,
-    box-shadow 140ms ease;
 }
 
 .ui-button:focus-visible,
@@ -124,9 +119,7 @@ input:focus-visible {
 }
 
 .ui-button-primary {
-  background: var(--blue);
   box-shadow: var(--shadow-primary);
-  color: var(--bg);
 }
 
 .ui-button-secondary {
@@ -138,13 +131,6 @@ input:focus-visible {
 .ui-button-ghost {
   background: transparent;
   box-shadow: none;
-  color: var(--blue);
-}
-
-.ui-button-danger {
-  background: var(--coral);
-  box-shadow: 0 4px 0 var(--coral-deep);
-  color: var(--bg);
 }
 
 .ui-button-sm {
@@ -180,10 +166,7 @@ input:focus-visible {
 }
 
 .ui-card-hero {
-  background: var(--blue);
-  border-color: var(--blue-deep);
   box-shadow: var(--shadow-hero);
-  color: var(--bg);
 }
 
 .ui-card-quiet {
@@ -244,7 +227,6 @@ input:focus-visible {
   border: 0;
   padding: 0;
   background: transparent;
-  color: var(--blue);
   font-size: 13px;
   font-weight: 700;
   text-align: left;
@@ -262,7 +244,6 @@ input:focus-visible {
 }
 
 .ui-disclosure-body {
-  padding: 8px 0 2px;
   color: var(--text-muted);
   font-size: 14px;
 }
@@ -315,5 +296,73 @@ input:focus-visible {
   background: var(--surface);
   color: var(--text);
   font-size: 24px;
+}
+
+.ui-card-hero {
+  background: var(--auth-panel);
+  border-color: var(--auth-panel);
+  color: var(--hero-text);
+}
+
+.ui-button-primary {
+  background: var(--action-primary-bg);
+  color: var(--action-primary-text);
+}
+
+.ui-button-danger {
+  background: var(--action-danger-bg);
+  color: var(--action-danger-text);
+}
+
+.ui-button-ghost {
+  color: var(--action-ghost-text);
+}
+
+.ui-disclosure-toggle {
+  color: var(--action-ghost-text);
+}
+
+.inline-alert {
+  color: var(--text);
+}
+
+.inline-alert.danger {
+  color: var(--text);
+}
+
+.ui-disclosure-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  padding: 0;
+  opacity: 0;
+}
+
+.ui-button {
+  transition: transform 70ms ease,
+    background-color 70ms ease,
+    border-color 70ms ease,
+    color 70ms ease,
+    box-shadow 70ms ease;
+}
+
+.ui-disclosure-body {
+  transition: grid-template-rows 140ms ease,
+    opacity 120ms ease;
+}
+
+.ui-button {
+  transition-duration: 140ms;
+}
+
+.ui-progress-fill {
+  transition-duration: 140ms;
+}
+
+.ui-button-secondary {
+  border: 1px solid var(--border);
+}
+
+.ui-button-danger {
+  box-shadow: var(--shadow-button);
 }
 

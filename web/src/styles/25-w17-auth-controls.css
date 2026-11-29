@@ -3,40 +3,15 @@
 /* ========================================================================== */
 
 /* One border, one inset focus ring. No offset outline or extra glow. */
-.auth-form input:not(.auth-code-slot) {
-  border: 1px solid var(--border-strong);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 4%, transparent);
-  transition:
-    border-color 140ms ease,
-    box-shadow 140ms ease;
-}
 
-.auth-form input:not(.auth-code-slot):focus,
-.auth-form input:not(.auth-code-slot):focus-visible {
+.auth-form input:not(.auth-code-slot):focus {
   border-color: var(--focus-ring);
   outline: none;
   box-shadow: inset 0 0 0 1px var(--focus-ring);
-}
-
-.auth-code-slot {
-  border: 1px solid var(--border-strong);
-  box-shadow: none;
-  transition:
-    border-color 140ms ease,
-    box-shadow 140ms ease;
-}
-
-.auth-code-slot:focus,
-.auth-code-slot:focus-visible {
-  border-color: var(--focus-ring);
-  outline: none;
-  box-shadow: inset 0 0 0 1px var(--focus-ring);
-  transform: none;
 }
 
 /* Five even swatches, one quiet active ring, and room between every choice. */
 
-.auth-panel-topbar .palette-choice,
 .auth-panel-topbar .palette-choice.active {
   display: inline-grid;
   width: 28px;
@@ -60,7 +35,6 @@
 
 @media (max-width: 620px) {
 
-  .auth-panel-topbar .palette-choice,
   .auth-panel-topbar .palette-choice.active {
     width: 24px;
     min-height: 24px;
@@ -68,41 +42,6 @@
 }
 
 /* Auth controls answer once: no hover lift, spring, or blurring label. */
-.auth-form-region .ui-button {
-  transition:
-    transform 140ms ease,
-    box-shadow 140ms ease,
-    background-color 140ms ease,
-    color 140ms ease;
-}
-
-.auth-form-region .ui-button:hover:not(:disabled) {
-  transform: none;
-}
-
-.auth-form-region .ui-button:active:not(:disabled) {
-  transform: scale(0.985);
-  transition-duration: 120ms;
-}
-
-.auth-submit-label {
-  transition: none;
-}
-
-.auth-form-region .ui-button:hover:not(:disabled) .auth-submit-label {
-  letter-spacing: 0;
-  transform: none;
-}
-
-.auth-form-region .ui-button[aria-busy="true"],
-.auth-form-region .ui-button[aria-busy="true"] .auth-submit-label {
-  animation: none;
-}
-
-.auth-form-code,
-.auth-stage-code .auth-card-head {
-  animation: auth-form-in 140ms ease-out both;
-}
 
 @keyframes auth-form-in {
   from {
@@ -115,14 +54,6 @@
   }
 }
 
-.auth-form-region {
-  transition: height 140ms ease;
-}
-
-.studio-main {
-  animation: studio-enter 140ms ease-out both;
-}
-
 @keyframes studio-enter {
   from {
     transform: translateY(2px);
@@ -133,82 +64,8 @@
 }
 
 /* Icons and disclosures crossfade in a single crisp step. */
-.crossfade-icon-state {
-  transition:
-    opacity 140ms ease,
-    transform 140ms ease;
-}
-
-.crossfade-icon-state-from {
-  opacity: 1;
-  transform: scale(1);
-  filter: none;
-}
-
-.crossfade-icon-state-to {
-  opacity: 0;
-  transform: scale(0.94);
-  filter: none;
-}
-
-.crossfade-icon[data-active="true"] .crossfade-icon-state-from {
-  opacity: 0;
-  transform: scale(1.04);
-  filter: none;
-}
-
-.crossfade-icon[data-active="true"] .crossfade-icon-state-to {
-  opacity: 1;
-  transform: scale(1);
-  filter: none;
-}
-
-.ui-disclosure-body,
-.mastery-detail {
-  transition:
-    grid-template-rows 140ms ease,
-    opacity 120ms ease;
-}
-
-.choice-option.snapping,
-.curve-range.snapping {
-  transition: transform 140ms ease-out;
-}
-
-.ui-button,
-.duration-pill,
-.choice-option,
-.sentence-token,
-.nav-item,
-.mobile-nav-item,
-.palette-choice,
-.language-option {
-  transition-duration: 140ms;
-}
-
-.ui-progress-fill {
-  transition-duration: 140ms;
-}
-
-.iso-tier {
-  transition: transform 140ms ease;
-}
-
-.iso-tier:hover,
-.iso-tier:focus-visible,
-.iso-tier.hovered {
-  transform: translateY(-2px);
-}
 
 /* Reveals are immediate; content should never be hidden for effect. */
-.chart-area,
-.chart-curve,
-.iso-body,
-.mastery-row-bar .ui-progress-fill {
-  animation: none;
-  clip-path: none;
-  opacity: 1;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .auth-form input:not(.auth-code-slot),

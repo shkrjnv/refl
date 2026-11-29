@@ -33,8 +33,12 @@ afterEach(() => {
 });
 
 function cssRule(css: string, selector: string): string {
-  const marker = css.indexOf("/* W17");
-  const start = css.indexOf(selector, marker >= 0 ? marker : 0);
+  let start = css.lastIndexOf(selector);
+  while (start >= 0) {
+    const lineStart = css.lastIndexOf("\n", start - 1) + 1;
+    if (lineStart === start) break;
+    start = css.lastIndexOf(selector, start - 1);
+  }
   expect(start, selector).toBeGreaterThanOrEqual(0);
   const open = css.indexOf("{", start);
   const close = css.indexOf("}", open);
@@ -527,10 +531,9 @@ describe("auth and access flow", () => {
     expect(inputs[0]?.getAttribute("style")).toBeNull();
 
     const css = readAppCss();
-    const emailFocus = cssRule(
-      css,
-      ".auth-form input:not(.auth-code-slot):focus,\n.auth-form input:not(.auth-code-slot):focus-visible {",
-    );
+    const emailFocus =
+      cssRule(css, ".auth-form input:not(.auth-code-slot):focus {") +
+      cssRule(css, ".auth-form input:not(.auth-code-slot):focus-visible {");
     expect(emailFocus).toContain("outline: none");
     expect(emailFocus).toContain(
       "box-shadow: inset 0 0 0 1px var(--focus-ring)",
@@ -540,10 +543,9 @@ describe("auth and access flow", () => {
 
     const otpBase = cssRule(css, ".auth-code-slot {");
     expect(otpBase).toContain("box-shadow: none");
-    const otpFocus = cssRule(
-      css,
-      ".auth-code-slot:focus,\n.auth-code-slot:focus-visible {",
-    );
+    const otpFocus =
+      cssRule(css, ".auth-code-slot:focus {") +
+      cssRule(css, ".auth-code-slot:focus-visible {");
     expect(otpFocus).toContain("outline: none");
     expect(otpFocus).toContain(
       "box-shadow: inset 0 0 0 1px var(--focus-ring)",

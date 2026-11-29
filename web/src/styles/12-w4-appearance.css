@@ -2,36 +2,8 @@
 /* W4 appearance, live Iella, Today hierarchy, and Telegram return polish     */
 /* ========================================================================== */
 
-.studio-shell {
-  background: transparent;
-}
-
 /* Iella: a padded canvas plus idle life. The padding keeps feet, beak, and
    the bob/sway animation inside the SVG instead of clipping at the edge. */
-.iella-sprite {
-  display: block;
-  flex: none;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.iella-sprite-button {
-  display: inline-grid;
-  border: 0;
-  padding: 0;
-  place-items: center;
-  background: transparent;
-  cursor: pointer;
-  pointer-events: auto;
-}
-
-.iella-sprite-button .iella-sprite {
-  transition: none;
-}
-
-.iella-sprite-button:hover .iella-sprite {
-  transform: none;
-}
 
 .iella-body {
   transform-box: fill-box;
@@ -196,43 +168,6 @@
 /* Auth: a dedicated panel palette keeps the left copy legible on every skin
    and in both light and dark modes. The scrim also removes any trace of the
    illustration competing with the headline. */
-.auth-visual {
-  background: var(--auth-panel);
-  color: var(--auth-panel-text);
-}
-
-.auth-visual::after {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    color-mix(in srgb, var(--auth-scrim) 45%, transparent) 48%,
-    var(--auth-scrim) 100%
-  );
-  content: "";
-  pointer-events: none;
-}
-
-.auth-visual-copy {
-  z-index: 2;
-}
-
-.auth-visual-copy .eyebrow {
-  color: var(--auth-panel-muted);
-  opacity: 1;
-}
-
-.auth-visual-copy h1 {
-  color: var(--auth-panel-text);
-  text-shadow: 0 2px 0 color-mix(in srgb, var(--auth-scrim) 80%, transparent);
-}
-
-.auth-visual-copy p:not(.eyebrow) {
-  color: var(--auth-panel-text);
-  opacity: 0.94;
-}
 
 @keyframes iella-arrival {
   0%,
@@ -252,19 +187,6 @@
   gap: 18px;
 }
 
-.today-masthead {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.today-identity {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
 .today-avatar {
   display: grid;
   width: 42px;
@@ -280,106 +202,8 @@
   text-transform: uppercase;
 }
 
-.today-masthead h1 {
-  margin: 0;
-  font-size: clamp(22px, 3vw, 30px);
-  font-weight: 800;
-  line-height: 1.08;
-}
-
-.today-status {
-  display: flex;
-  max-width: 55%;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 6px;
-}
-
-.sync-cue {
-  display: inline-flex;
-  min-height: 30px;
-  align-items: center;
-  gap: 7px;
-  border: 1px solid var(--warning-border);
-  border-radius: 999px;
-  background: var(--warning-surface);
-  color: var(--sun-deep);
-  padding: 0 11px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.today-route {
-  position: relative;
-  min-height: 420px;
-  overflow: hidden;
-  border-radius: var(--radius-xl);
-  background: var(--blue);
-  box-shadow: var(--shadow-hero);
-  color: var(--hero-text);
-  isolation: isolate;
-}
-
-.today-route::after {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    transparent 22%,
-    color-mix(in srgb, var(--auth-panel) 72%, transparent) 100%
-  );
-  content: "";
-  pointer-events: none;
-}
-
 .today-route .hero-illustration {
   z-index: 0;
-}
-
-.articles-count {
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-}
-
-.kc-card {
-  display: flex;
-  min-height: 168px;
-  grid-column: span 3;
-  flex-direction: column;
-  padding: 16px 18px;
-}
-
-.kc-card:nth-child(1),
-.kc-card:nth-child(2) {
-  grid-column: span 6;
-  min-height: 178px;
-}
-
-.kc-card:nth-child(3),
-.kc-card:nth-child(4),
-.kc-card:nth-child(5) {
-  grid-column: span 4;
-}
-
-.kc-card h3 {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.18;
-}
-
-.kc-card .ui-progress {
-  margin-top: auto;
-}
-
-.iella-note {
-  margin-top: 4px;
 }
 
 .iella-note .iella-sprite-button {
@@ -445,19 +269,6 @@
   padding: 9px 11px;
   color: var(--text-muted);
   font-size: 13px;
-}
-
-.storage-granted {
-  border-color: var(--success-border);
-  background: var(--success-surface);
-  color: var(--green-deep);
-}
-
-.storage-denied,
-.storage-unsupported {
-  border-color: var(--warning-border);
-  background: var(--warning-surface);
-  color: var(--sun-deep);
 }
 
 /* Skin structure: palette is in tokens.css; these rules change geometry and
@@ -570,71 +381,8 @@
 }
 
 /* Hero surfaces should stay legible on every palette. */
-.ui-card-hero,
-.summary-hero {
-  background: var(--auth-panel);
-  border-color: var(--auth-panel);
-  color: var(--hero-text);
-}
-
-.summary-copy .eyebrow {
-  color: var(--hero-muted);
-  opacity: 1;
-}
-
-.summary-copy p:not(.eyebrow) {
-  color: var(--hero-text);
-  opacity: 0.92;
-}
-
-.profile-avatar {
-  background: color-mix(in srgb, var(--hero-text) 14%, transparent);
-}
-
-@media (max-width: 1080px) {
-
-  .kc-card,
-  .kc-card:nth-child(1),
-  .kc-card:nth-child(2),
-  .kc-card:nth-child(3),
-  .kc-card:nth-child(4),
-  .kc-card:nth-child(5) {
-    grid-column: auto;
-    min-height: 160px;
-  }
-}
-
-@media (max-width: 820px) {
-  .today-masthead {
-    align-items: flex-start;
-  }
-
-  .today-status {
-    max-width: 100%;
-    justify-content: flex-start;
-  }
-
-  .today-masthead {
-    flex-direction: column;
-  }
-
-  .today-route {
-    min-height: 440px;
-  }
-}
-
-@media (max-width: 620px) {
-
-  .topbar-actions {
-    flex-wrap: wrap;
-  }
-}
 
 @media (max-width: 460px) {
-
-  .today-route {
-    min-height: 470px;
-  }
 
   .today-avatar {
     width: 38px;

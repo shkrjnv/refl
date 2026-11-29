@@ -84,10 +84,6 @@
   widows: 2;
 }
 
-.reader-footer {
-  gap: 10px;
-}
-
 .reader-turn {
   display: inline-grid;
   width: 44px;
@@ -289,10 +285,6 @@
 
 /* Scroll layout: resolve the measure in the reading font once, on the
    column, so the chapter heading and the prose share one left edge. */
-.reader-reading {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: var(--reader-font-size, 18px);
-}
 
 .reader-reading > .reader-chapter-head,
 .reader-reading > .reader-paper,
@@ -303,7 +295,6 @@
   margin-left: 0;
 }
 
-.reader-chapter-head,
 .reader-next-chapter > span {
   font-family: var(--font-family);
 }

@@ -68,12 +68,6 @@
   }
 }
 
-@media (max-width: 1080px) {
-  .auth-screen {
-    grid-template-columns: 1fr;
-  }
-}
-
 .iella-sprite[data-mood="flying"] .iella-feet {
   opacity: 0;
 }
@@ -108,13 +102,5 @@
   97% {
     transform: rotate(-2deg);
   }
-}
-
-.iella-sprite {
-  image-rendering: pixelated;
-}
-
-.auth-stage-code .auth-card-head {
-  animation: auth-form-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
