@@ -4,6 +4,7 @@
 # writes remarks on n to target/review/notes.txt, and at the end commits
 # content/reviews.lock and pushes it.
 set -euo pipefail
+trap 'stty sane 2>/dev/null || true' EXIT
 
 by="${1:-Hara}"
 out=target/review
@@ -51,6 +52,8 @@ for kc in "${todo[@]}"; do
         cat "$out/topics/en/$kc.md"
     } >"$page"
     show "$page"
+    # glow can leave the terminal raw (Enter arrives as ^M): restore it.
+    stty sane 2>/dev/null || true
     echo
     echo "[$n/${#todo[@]}] $kc"
     echo "  y — всё верно, отметить   n — есть ошибка   s — пропустить   q — закончить"
