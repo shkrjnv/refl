@@ -200,8 +200,9 @@ in
         description = ''
           Runtime EnvironmentFile with S3 credentials
           (`PGBACKREST_REPO2_S3_KEY`, `PGBACKREST_REPO2_S3_KEY_SECRET`,
-          optionally `PGBACKREST_REPO2_S3_TOKEN`). It is never copied into
-          the Nix store.
+          optionally `PGBACKREST_REPO2_S3_TOKEN`) and the encryption
+          passphrase `PGBACKREST_REPO2_CIPHER_PASS`: repo2 leaves the server,
+          so it is always encrypted. It is never copied into the Nix store.
         '';
       };
 
@@ -226,6 +227,12 @@ in
           type = types.str;
           default = "us-east-1";
           description = "S3 region (repo2).";
+        };
+
+        path = mkOption {
+          type = types.str;
+          default = "/refl";
+          description = "Path inside the bucket for the repository (repo2-path).";
         };
 
         uriStyle = mkOption {
@@ -290,6 +297,13 @@ in
           !cfg.backup.s3.enable || (cfg.backup.s3.bucket != null && cfg.backup.s3.endpoint != null);
         message = ''
           services.refl.backup.s3 needs both bucket and endpoint.
+        '';
+      }
+      {
+        assertion = !cfg.backup.s3.enable || cfg.backup.environmentFile != null;
+        message = ''
+          services.refl.backup.s3 needs services.refl.backup.environmentFile
+          with the S3 keys and PGBACKREST_REPO2_CIPHER_PASS (repo2 is encrypted).
         '';
       }
       {
@@ -366,6 +380,9 @@ in
         log-path = /var/log/pgbackrest
         start-fast = y
         ${optionalString cfg.backup.s3.enable ''
+          repo2-type = s3
+          repo2-path = ${cfg.backup.s3.path}
+          repo2-cipher-type = aes-256-cbc
           repo2-retention-full = ${toString cfg.backup.retentionFull}
           repo2-retention-diff = ${toString cfg.backup.retentionDiff}
           repo2-s3-bucket = ${cfg.backup.s3.bucket}
