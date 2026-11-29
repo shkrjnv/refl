@@ -1,3 +1,13 @@
+{"record":"explanation:expl.a1.mis.drop-subject.short.en","lang":"en","by":"Hara","hash":"1458c8b6afa9055ebe0d77fedd56118cba4fb15d3e47c66a86e4f20325a36568"}
+{"record":"explanation:expl.a1.mis.drop-subject.short.ru","lang":"ru","by":"Hara","hash":"7241fee600567142125af5ee32be77e44e2eba69fb88354856ac62447aea6ca8"}
+{"record":"explanation:expl.a1.mis.pronoun-object-as-subject.short.en","lang":"en","by":"Hara","hash":"0804cd27779c0136cf87b047127fe859beb910edc6f338975387ce030120b130"}
+{"record":"explanation:expl.a1.mis.pronoun-object-as-subject.short.ru","lang":"ru","by":"Hara","hash":"0359b812c77dd9588666ae774adcbae324a191c7c58e7ab462b073ff43151734"}
+{"record":"explanation:expl.a1.mis.pronoun-possessive-as-subject.short.en","lang":"en","by":"Hara","hash":"95c7d6149213915e07146aa90057d4c137d8a8de50f323a674e9b34317e71407"}
+{"record":"explanation:expl.a1.mis.pronoun-possessive-as-subject.short.ru","lang":"ru","by":"Hara","hash":"aa4ddc854f93d425f53b3848ffc0332b5fddfd48d5fa1af1682a967816a37055"}
+{"record":"explanation:expl.a1.mis.pronoun-wrong-gender-number.short.en","lang":"en","by":"Hara","hash":"6484f368833fbd5cacc3a4658e90785a341ca750c7843ce4c8f94e8f1bb359e2"}
+{"record":"explanation:expl.a1.mis.pronoun-wrong-gender-number.short.ru","lang":"ru","by":"Hara","hash":"67132568b565a8f608a771d554adf6c12f950c8a06ea9a42c952fc6f6a99899d"}
+{"record":"explanation:expl.a1.pronoun-subject.short.en","lang":"en","by":"Hara","hash":"b71b5391a9dcfcbdcde1ce62ed2b198d3d85c04268af58882206fc3380a442af"}
+{"record":"explanation:expl.a1.pronoun-subject.short.ru","lang":"ru","by":"Hara","hash":"fc4b9d6a3e240e02c91f6ba8756ef19e0fbc8ff66a1a1b03a3019cfee38cea39"}
 {"record":"explanation:expl.article.a-an-sound.short.en","lang":"en","by":"Hara","hash":"7558348b0b8f236aa11d20a58928f940cb9542d209cfe7798d144aa6c1036b56"}
 {"record":"explanation:expl.article.a-an-sound.short.ru","lang":"ru","by":"Hara","hash":"0bb3ba85dd92071f04f145091c8051ff7ea3e3f458e4d75c57f2e5f4ea298f91"}
 {"record":"explanation:expl.article.a-an-sound.short.uz","lang":"uz","by":"Hara","hash":"f7463b64cb3ebdb455bbd0ee48c0b522461dc63ebf805d953540a17383841f84"}
@@ -43,6 +53,8 @@
 {"record":"explanation:expl.noun.countability.short.en","lang":"en","by":"Hara","hash":"cf620661908cdb429676627a41512d5b11357a376a28847f6bae6acaeb02532f"}
 {"record":"explanation:expl.noun.countability.short.ru","lang":"ru","by":"Hara","hash":"a81ef8cb12f3c8121e917fd5b9be646de1f56779d0e19e655bb2a7197b11d1a2"}
 {"record":"explanation:expl.noun.countability.short.uz","lang":"uz","by":"Hara","hash":"78112e9cfa896aac90c2f76156282f3b431c29c1ed0cb49499099eb99abd98e0"}
+{"record":"group:a1-pronoun-subject","lang":"ru","by":"Hara","hash":"d2be11683f1beab281cacc211681eb7156bddf8623cf90cdcecd8875935dc2dc"}
+{"record":"group:a1-pronoun-subject","lang":"en","by":"Hara","hash":"f84eba60242875bd4ea391d4452bf21e4d7fa9930b8f4f9ea233df5d381ddb58"}
 {"record":"group:articles","lang":"uz","by":"Hara","hash":"49563bd7812813d76e2163a967999e71bc3176b14e8e2c8fa8c77df13179e414"}
 {"record":"group:articles","lang":"ru","by":"Hara","hash":"b588a322e766b03a92bfc14e1d4c1d1cb646330ff56982be8078be7acad8d7d6"}
 {"record":"group:articles","lang":"en","by":"Hara","hash":"3a26dc179dae892e58068bcd07c9e01ef5c22b05747c35385ec83a6e275e0634"}
@@ -79,6 +91,8 @@
 {"record":"kc:en.gram.noun.countability","lang":"uz","by":"Hara","hash":"0fd68fbe9f5ca8c136b40cf1cb3a7df5ca829f254485578e368801476f543a69"}
 {"record":"kc:en.gram.noun.countability","lang":"ru","by":"Hara","hash":"4a74228c4decbcdc60a0bcadb22a5a922dc4d44f80af9ba3313044d20da04138"}
 {"record":"kc:en.gram.noun.countability","lang":"en","by":"Hara","hash":"426ba03bd38bf822cac9b82c21938318ea1292d1c2e9003a34486bef5cca45ef"}
+{"record":"kc:en.gram.pronoun.subject","lang":"ru","by":"Hara","hash":"d735fd161f2edbace3301f340736432e85dfda151ff92f6e80bda1651fe2c342"}
+{"record":"kc:en.gram.pronoun.subject","lang":"en","by":"Hara","hash":"0a55af9096fa225bdc5826612187851c9564977a242109e82005e31cef9a4932"}
 {"record":"kc:en.orth.spelling","lang":"uz","by":"Hara","hash":"6c5ec8ba5bc30b21f5efe679e99156d146c8846b47cc5ac4073d92aaa75a4f16"}
 {"record":"misconception:en.mis.article.a-always","lang":"uz","by":"Hara","hash":"c907537ddc95108da3ec8e3691641f9a4212e7bbbdf4276ad7ad686544bc2b53"}
 {"record":"misconception:en.mis.article.a-always","lang":"ru","by":"Hara","hash":"d4a554ba50d13531051fef2b00dcf44cbbe3e725796bc9cbd8b797d050d69b44"}
@@ -110,3 +124,11 @@
 {"record":"misconception:en.mis.noun.singular-after-number","lang":"uz","by":"Hara","hash":"5a8fb662cef1751d8d4283b42d9283ecd1dcd33b2ce179a298ff15d0a575fc30"}
 {"record":"misconception:en.mis.noun.singular-after-number","lang":"ru","by":"Hara","hash":"c26e90a17117fc0ac1a99064ef47e7a56c49c99c65177cafa42855dfdaf2860c"}
 {"record":"misconception:en.mis.noun.singular-after-number","lang":"en","by":"Hara","hash":"1b53df781ae9bfb0f8707797580015d43d8593749fc50411b443040e16bf1c92"}
+{"record":"misconception:en.mis.pronoun.drop-subject","lang":"ru","by":"Hara","hash":"53b95bf7531f42c49d0f8b6c80a93bde40cdae2486d4ff30fa9036ba38938d96"}
+{"record":"misconception:en.mis.pronoun.drop-subject","lang":"en","by":"Hara","hash":"eb32f08b4109735197508be5a79465b59b533527cd0278f1fd2fb00ab1ed0924"}
+{"record":"misconception:en.mis.pronoun.object-as-subject","lang":"ru","by":"Hara","hash":"be52128ff0fe64d840083df4384afba675dd191c568a870e4b76275878ea71ab"}
+{"record":"misconception:en.mis.pronoun.object-as-subject","lang":"en","by":"Hara","hash":"050e0eb457d7ee355a511700af8f1bef61e4211de3eb4a2ddf8930e10a0b1be8"}
+{"record":"misconception:en.mis.pronoun.possessive-as-subject","lang":"ru","by":"Hara","hash":"bdf9ff8329e90c25f58a2960840755f690f663a0a24fd3092b1a1ed7cc563ff0"}
+{"record":"misconception:en.mis.pronoun.possessive-as-subject","lang":"en","by":"Hara","hash":"20c0c3120f8c3b9545bcdfae6dc4611fa1d89a50b6a4aa94ff836e0d50f5983d"}
+{"record":"misconception:en.mis.pronoun.wrong-gender-number","lang":"ru","by":"Hara","hash":"4681a6f50471baf6c1dbe77f1811c54de1c131918138fbb44fc0a7b84919ab49"}
+{"record":"misconception:en.mis.pronoun.wrong-gender-number","lang":"en","by":"Hara","hash":"9b1bed3df4529ee4b216f56bfd1b45bde2442ea1796804d57d9cf243dd3337f2"}
