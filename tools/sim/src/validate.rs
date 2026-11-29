@@ -2058,9 +2058,13 @@ pub fn extended_report(cells: &[Cell], spec: Spec) -> String {
 /// C4 diagnostic: Brier of the core and of the naive predictor on S4
 /// answers, by how many answers the learner had on the KC before and by the
 /// days since the last one, plus calibration of the core by predicted p.
+/// One genuine S4 answer: (core p, naive p, correct) and (earlier answers
+/// on the KC, days since the last one).
+type C4Row = ((f64, f64, bool), (u32, f64));
+
 fn c4_breakdown(s4: &Cell) -> String {
     let mut out = String::new();
-    let rows: Vec<((f64, f64, bool), (u32, f64))> = s4
+    let rows: Vec<C4Row> = s4
         .runs
         .iter()
         .flat_map(|r| {
@@ -2070,7 +2074,7 @@ fn c4_breakdown(s4: &Cell) -> String {
                 .zip(r.prediction_context.iter().copied())
         })
         .collect();
-    let brier_of = |v: &[&((f64, f64, bool), (u32, f64))], core: bool| {
+    let brier_of = |v: &[&C4Row], core: bool| {
         v.iter()
             .map(|((c, n, y), _)| {
                 let p = if core { *c } else { *n };
