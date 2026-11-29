@@ -593,7 +593,7 @@ export function VocabularyScreen({
       {error ? <p className="inline-alert danger">{error}</p> : null}
       <div className="vocab-list">
         {filtered.length === 0 ? (
-          <Card tone="plain" className="vocab-empty-card">
+          <Card tone="plain" className="empty-card">
             <p>{t("vocab-empty")}</p>
           </Card>
         ) : (

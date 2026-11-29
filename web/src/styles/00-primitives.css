@@ -191,6 +191,10 @@ input:focus-visible {
   box-shadow: none;
 }
 
+.empty-card {
+  padding: 14px 18px;
+}
+
 .ui-progress {
   position: relative;
   height: 10px;

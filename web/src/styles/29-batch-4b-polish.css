@@ -31,10 +31,6 @@
   white-space: nowrap;
 }
 
-.vocab-empty-card {
-  padding: 14px 18px;
-}
-
 .vocab-io {
   flex-direction: column;
   align-items: stretch;
