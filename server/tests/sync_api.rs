@@ -150,6 +150,7 @@ fn test_app(pool: PgPool) -> Router {
             admin_email: None,
             admin_telegram_id: None,
             min_core_version: "0.0.0".into(),
+            smtp: None,
         },
         telegram: Arc::new(MockTelegramGateway::default()),
     })
@@ -410,6 +411,7 @@ async fn old_core_is_rejected(c: &Cluster) {
             admin_email: None,
             admin_telegram_id: None,
             min_core_version: "1.0.0".into(),
+            smtp: None,
         },
         telegram: Arc::new(MockTelegramGateway::default()),
     });

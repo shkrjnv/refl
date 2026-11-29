@@ -38,6 +38,8 @@ pub struct Config {
     /// Bootstrap Telegram user id; matching logins become active admins.
     pub admin_telegram_id: Option<i64>,
     pub min_core_version: String,
+    /// SMTP delivery for sign-in codes; `None` keeps the development behavior.
+    pub smtp: Option<crate::auth::SmtpConfig>,
 }
 
 impl Default for Config {
@@ -51,6 +53,7 @@ impl Default for Config {
             admin_email: None,
             admin_telegram_id: None,
             min_core_version: DEFAULT_MIN_CORE_VERSION.into(),
+            smtp: None,
         }
     }
 }

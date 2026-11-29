@@ -10,6 +10,7 @@ use refl_server::MIGRATOR;
 use refl_server::access::{
     HttpTelegramGateway, NoopTelegramGateway, RegistrationMode, TelegramGateway,
 };
+use refl_server::auth::SmtpConfig;
 use refl_server::content;
 use refl_server::observability;
 use refl_server::routes::{AppState, Config, DEFAULT_MIN_CORE_VERSION, router};
@@ -78,6 +79,7 @@ async fn serve() -> Result<(), Box<dyn Error>> {
         Ok(value) => value,
         Err(_) => DEFAULT_MIN_CORE_VERSION.into(),
     };
+    let smtp = SmtpConfig::from_env()?;
 
     let pool = PgPoolOptions::new()
         .max_connections(10)
@@ -119,6 +121,7 @@ async fn serve() -> Result<(), Box<dyn Error>> {
             admin_email,
             admin_telegram_id,
             min_core_version,
+            smtp,
         },
         telegram,
     });

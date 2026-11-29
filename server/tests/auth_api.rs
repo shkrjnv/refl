@@ -112,6 +112,7 @@ fn test_app(pool: PgPool, dev_auth: bool) -> Router {
             admin_email: None,
             admin_telegram_id: None,
             min_core_version: "0.0.0".into(),
+            smtp: None,
         },
         telegram: Arc::new(MockTelegramGateway::default()),
     })

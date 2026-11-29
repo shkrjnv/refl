@@ -130,6 +130,17 @@ in
       description = "Server log format. JSON is for the pilot's log pipeline.";
     };
 
+    smtp.from = mkOption {
+      type = types.nullOr types.str;
+      default = null;
+      example = "refl@example.com";
+      description = ''
+        Sender address (`SMTP_FROM`). `SMTP_URL`, which carries the credentials,
+        comes from `environmentFile`; without `SMTP_URL`, sign-in codes go to
+        stderr in dev mode and nowhere otherwise.
+      '';
+    };
+
     metricsAddr = mkOption {
       type = types.str;
       default = "127.0.0.1:9464";
@@ -572,6 +583,9 @@ in
       }
       // optionalAttrs cfg.database.createLocally {
         DATABASE_URL = localDatabaseUrl;
+      }
+      // optionalAttrs (cfg.smtp.from != null) {
+        SMTP_FROM = cfg.smtp.from;
       };
       serviceConfig = {
         User = "refl";

@@ -1,6 +1,7 @@
 //! Email-code authentication and opaque bearer sessions (`docs/13`,
 //! «Вход и токены»).
 
+use std::fmt;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use axum::Json;
@@ -9,6 +10,10 @@ use axum::http::StatusCode;
 use axum::http::header::AUTHORIZATION;
 use axum::http::request::Parts;
 use axum::response::{IntoResponse, Response};
+use lettre::message::Mailbox;
+use lettre::message::header::ContentType;
+use lettre::transport::smtp::SmtpTransport;
+use lettre::{Message, Transport};
 use refl_core::ids::LearnerId;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -23,36 +28,132 @@ const CODE_TTL_SECONDS: i64 = 10 * 60;
 const ACCESS_TTL_SECONDS: i64 = 15 * 60;
 const MAX_CODE_ATTEMPTS: i32 = 5;
 
-/// Delivery is deliberately a trait: production can replace the no-op stub
-/// with an SMTP implementation without changing the handlers.
+/// Language of the sign-in email; unknown or missing values fall back to
+/// English.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum EmailLang {
+    Ru,
+    Uz,
+    En,
+}
+
+impl EmailLang {
+    fn from_request(value: Option<&str>) -> Self {
+        match value
+            .and_then(|value| value.split(['-', '_']).next())
+            .map(str::to_ascii_lowercase)
+            .as_deref()
+        {
+            Some("ru") => Self::Ru,
+            Some("uz") => Self::Uz,
+            _ => Self::En,
+        }
+    }
+}
+
+fn login_email(lang: EmailLang, code: &str) -> (String, String) {
+    match lang {
+        EmailLang::Ru => (
+            "Код для входа в refl".to_owned(),
+            format!("Ваш код: {code}. Он действует 10 минут."),
+        ),
+        EmailLang::Uz => (
+            "refl tizimiga kirish kodi".to_owned(),
+            format!("Kodingiz: {code}. Amal qilish muddati 10 daqiqa."),
+        ),
+        EmailLang::En => (
+            "Your refl sign-in code".to_owned(),
+            format!("Your code is {code}. It expires in 10 minutes."),
+        ),
+    }
+}
+
+/// Delivery is deliberately a trait: tests and the development mode replace
+/// the SMTP transport without changing the handlers.
 pub trait CodeDelivery: Send + Sync {
-    fn deliver(&self, email: &str, code: &str);
+    fn deliver(&self, email: &str, code: &str, lang: EmailLang);
 }
 
 #[derive(Debug, Default)]
 pub struct DevLogDelivery;
 
 impl CodeDelivery for DevLogDelivery {
-    fn deliver(&self, email: &str, code: &str) {
+    fn deliver(&self, email: &str, code: &str, _lang: EmailLang) {
         eprintln!("refl dev auth code for {email}: {code}");
     }
 }
 
 #[derive(Debug, Default)]
-pub struct NoopOrSmtpStubDelivery;
+pub struct NoopDelivery;
 
-impl CodeDelivery for NoopOrSmtpStubDelivery {
-    fn deliver(&self, _email: &str, _code: &str) {}
+impl CodeDelivery for NoopDelivery {
+    fn deliver(&self, _email: &str, _code: &str, _lang: EmailLang) {}
 }
 
-static DEV_LOG_DELIVERY: DevLogDelivery = DevLogDelivery;
-static NOOP_DELIVERY: NoopOrSmtpStubDelivery = NoopOrSmtpStubDelivery;
+/// SMTP settings from `SMTP_URL` and `SMTP_FROM`. The URL can contain
+/// credentials, so its Debug output is redacted.
+#[derive(Clone)]
+pub struct SmtpConfig {
+    pub url: String,
+    pub from: String,
+}
 
-fn delivery(dev_auth: bool) -> &'static dyn CodeDelivery {
-    if dev_auth {
-        &DEV_LOG_DELIVERY
-    } else {
-        &NOOP_DELIVERY
+impl fmt::Debug for SmtpConfig {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("SmtpConfig")
+            .field("url", &"<redacted>")
+            .field("from", &self.from)
+            .finish()
+    }
+}
+
+impl SmtpConfig {
+    /// `None` keeps the development behavior when `SMTP_URL` is unset.
+    ///
+    /// # Errors
+    /// `SMTP_URL` is set without `SMTP_FROM`, or either value is malformed.
+    pub fn from_env() -> Result<Option<Self>, Box<dyn std::error::Error>> {
+        let Some(url) = std::env::var("SMTP_URL")
+            .ok()
+            .filter(|value| !value.trim().is_empty())
+        else {
+            return Ok(None);
+        };
+        let from = std::env::var("SMTP_FROM").map_err(|_| {
+            std::io::Error::new(
+                std::io::ErrorKind::InvalidInput,
+                "SMTP_URL is set but SMTP_FROM is missing",
+            )
+        })?;
+        let _ = SmtpTransport::from_url(&url)?;
+        let _: Mailbox = from.parse()?;
+        Ok(Some(Self { url, from }))
+    }
+}
+
+#[derive(Clone)]
+struct SmtpDelivery {
+    url: String,
+    from: String,
+}
+
+impl CodeDelivery for SmtpDelivery {
+    fn deliver(&self, email: &str, code: &str, lang: EmailLang) {
+        let (subject, body) = login_email(lang, code);
+        let send = || -> Result<(), Box<dyn std::error::Error>> {
+            let transport = SmtpTransport::from_url(&self.url)?.build();
+            let message = Message::builder()
+                .from(self.from.parse()?)
+                .to(email.parse()?)
+                .subject(subject)
+                .header(ContentType::TEXT_PLAIN)
+                .body(body)?;
+            transport.send(&message)?;
+            Ok(())
+        };
+        if let Err(error) = send() {
+            tracing::error!(%error, %email, "SMTP delivery failed");
+        }
     }
 }
 
@@ -106,6 +207,9 @@ fn new_public_code() -> String {
 #[derive(Debug, Deserialize)]
 pub struct RequestCode {
     pub email: String,
+    /// Email language (`ru`, `uz`, `en`); unknown values fall back to English.
+    #[serde(default, alias = "language")]
+    pub lang: Option<String>,
 }
 
 #[derive(Debug, Serialize)]
@@ -202,7 +306,31 @@ pub async fn request_code(
     .await?;
     tx.commit().await?;
 
-    delivery(state.config.dev_auth).deliver(&email, &code);
+    let lang = EmailLang::from_request(payload.lang.as_deref());
+    let delivery: Box<dyn CodeDelivery> = if let Some(smtp) = &state.config.smtp {
+        Box::new(SmtpDelivery {
+            url: smtp.url.clone(),
+            from: smtp.from.clone(),
+        })
+    } else if state.config.dev_auth {
+        Box::new(DevLogDelivery)
+    } else {
+        Box::new(NoopDelivery)
+    };
+    let email_for_delivery = email.clone();
+    let code_for_delivery = code.clone();
+    match tokio::time::timeout(
+        std::time::Duration::from_secs(10),
+        tokio::task::spawn_blocking(move || {
+            delivery.deliver(&email_for_delivery, &code_for_delivery, lang);
+        }),
+    )
+    .await
+    {
+        Ok(Ok(())) => {}
+        Ok(Err(error)) => tracing::warn!(%error, "sign-in code delivery task failed"),
+        Err(_) => tracing::warn!(%email, "sign-in code delivery timed out"),
+    }
     let dev_code = state.config.dev_auth.then_some(code);
     Ok(Json(RequestCodeResponse {
         sent: true,
@@ -968,5 +1096,36 @@ impl FromRequestParts<AppState> for AuthenticatedLearner {
             }
         }
         Err(AppError::Unauthorized)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn sign_in_email_is_localized() {
+        let (subject, body) = login_email(EmailLang::En, "123456");
+        assert!(subject.contains("refl"));
+        assert!(body.contains("123456"));
+        assert!(body.contains("10 minutes"));
+
+        let (subject, body) = login_email(EmailLang::Ru, "654321");
+        assert!(subject.contains("refl"));
+        assert!(body.contains("654321"));
+        assert!(body.contains("10 минут"));
+
+        let (subject, body) = login_email(EmailLang::Uz, "000111");
+        assert!(subject.contains("refl"));
+        assert!(body.contains("000111"));
+        assert!(body.contains("10 daqiqa"));
+    }
+
+    #[test]
+    fn request_language_falls_back_to_english() {
+        assert_eq!(EmailLang::from_request(Some("ru-RU")), EmailLang::Ru);
+        assert_eq!(EmailLang::from_request(Some("uz_UZ")), EmailLang::Uz);
+        assert_eq!(EmailLang::from_request(Some("de")), EmailLang::En);
+        assert_eq!(EmailLang::from_request(None), EmailLang::En);
     }
 }

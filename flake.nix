@@ -356,6 +356,10 @@
             inherit pkgs self;
             content = artifacts.content;
           };
+          nixos-refl-mail = import ./nix/tests/mail.nix {
+            inherit pkgs self;
+            content = artifacts.content;
+          };
         }
       );
 
