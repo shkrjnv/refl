@@ -1,1196 +1,1268 @@
 [
-{
-"topic": "en.gram.present-simple.questions",
-"group": "present-questions",
-"new_misconceptions": [
-{
-"id": "en.mis.present.do-does-person",
-"title": {
-"en": "do and does mixed up for subject",
-"ru": "Перепутаны do и does для подлежащего",
-"uz": "Ega uchun do va does adashtirilgan"
-},
-"affects": [
-"en.gram.present-simple.questions"
-],
-"origin": "form-confusion",
-"l1": {
-"uz": false,
-"ru": false
-},
-"prior": {
-"uz": 0.45,
-"ru": 0.45
-},
-"micro": {
-"en": "Use *do* with *I*, *you*, *we*, and *they*, and *does* with *he*, *she*, and *it* (*Do you work?*, *Does she live?*).",
-"ru": "С *I*, *you*, *we* и *they* в вопросе ставится *do*, а с *he*, *she* и *it* — *does* (*Do you work?*, *Does she live?*).",
-"uz": "Savolda *I*, *you*, *we* va *they* bilan *do*, *he*, *she* va *it* bilan esa *does* ishlatiladi (*Do you work?*, *Does she live?*)."
-}
-},
-{
-"id": "en.mis.present.s-after-does",
-"title": {
-"en": "Verb keeps -s after does in a question",
-"ru": "Глагол сохраняет -s в вопросе с does",
-"uz": "does bilan savolda feʼlda -s saqlanib qolgan"
-},
-"affects": [
-"en.gram.present-simple.questions"
-],
-"origin": "overgeneralization",
-"l1": {
-"uz": false,
-"ru": false
-},
-"prior": {
-"uz": 0.5,
-"ru": 0.5
-},
-"micro": {
-"en": "In questions with *does*, use the base verb without *-s* (*Does she work?*, not *Does she works?*).",
-"ru": "В вопросе с *does* смысловой глагол стоит в начальной форме без *-s* (*Does she work?*, а не *Does she works?*).",
-"uz": "*does* qatnashgan savolda asosiy feʼl *-s* qoʻshimchasisiz keladi (*Does she works?* emas, *Does she work?*)."
-}
-},
-{
-"id": "en.mis.present.be-in-do-question",
-"title": {
-"en": "Using am/is/are instead of do/does with an action verb",
-"ru": "Использование am/is/are вместо do/does со смысловым глаголом",
-"uz": "Harakat feʼli bilan do/does oʻrnida am/is/are ishlatilgan"
-},
-"affects": [
-"en.gram.present-simple.questions"
-],
-"origin": "form-confusion",
-"l1": {
-"uz": false,
-"ru": false
-},
-"prior": {
-"uz": 0.35,
-"ru": 0.35
-},
-"micro": {
-"en": "Form questions with action verbs using *do* or *does* + base verb, not *am*, *is*, or *are*.",
-"ru": "Вопросы со смысловыми глаголами строятся через *do* или *does*, а не через *am*, *is* или *are*.",
-"uz": "Harakat feʼllari bilan savol *am*, *is* yoki *are* orqali emas, *do* yoki *does* yordamida tuziladi."
-}
-}
-],
-"tasks": [
-{
-"type": "choice",
-"family": "present-questions.do",
-"difficulty": 1,
-"stimulus": "___ you walk to school every day?",
-"answer": "Do",
-"options": [
-{
-"text": "Does",
-"misconception": "en.mis.present.do-does-person"
-},
-{
-"text": "Are",
-"misconception": "en.mis.present.be-in-do-question"
-}
-],
-"hint": {
-"en": "Check the subject you and the action verb walk.",
-"ru": "Посмотрите на подлежащее you и глагол действия walk.",
-"uz": "*you* egasiga va *walk* harakat feʼliga qarang."
-},
-"why": {
-"en": "With you before the action verb walk, start the question with Do: Do you walk to school every day?",
-"ru": "С местоимением *you* перед глаголом действия *walk* вопрос начинается с *Do*: *Do you walk to school every day?*",
-"uz": "*you* olmoshi va *walk* harakat feʼli bilan savol *Do* dan boshlanadi: *Do you walk to school every day?*"
-}
-},
-{
-"type": "choice",
-"family": "present-questions.does",
-"difficulty": 1,
-"stimulus": "___ she study English at school every day?",
-"answer": "Does",
-"options": [
-{
-"text": "Do",
-"misconception": "en.mis.present.do-does-person"
-},
-{
-"text": "Is",
-"misconception": "en.mis.present.be-in-do-question"
-}
-],
-"hint": {
-"en": "Which auxiliary starts a present simple question with she?",
-"ru": "Какой вспомогательный глагол начинает вопрос в Present Simple с местоимением she?",
-"uz": "*she* olmoshi bilan Present Simple savoli qaysi yordamchi feʼl bilan boshlanadi?"
-},
-"why": {
-"en": "With she before study, use Does: Does she study English at school every day?",
-"ru": "С местоимением *she* перед глаголом *study* ставится *Does*: *Does she study English at school every day?*",
-"uz": "*she* olmoshi va *study* feʼli bilan savol boshida *Does* ishlatiladi: *Does she study English at school every day?*"
-}
-},
-{
-"type": "choice",
-"family": "present-questions.does",
-"difficulty": 2,
-"stimulus": "Does your father ___ to work by bus every morning?",
-"answer": "go",
-"options": [
-{
-"text": "goes",
-"misconception": "en.mis.present.s-after-does"
-},
-{
-"text": "going",
-"misconception": "en.mis.present.bare-ing-without-be"
-}
-],
-"hint": {
-"en": "The question already has Does at the start. What form does the main verb take?",
-"ru": "В начале вопроса уже есть Does. В какой форме должен стоять смысловой глагол?",
-"uz": "Savol boshida *Does* allaqachon bor. Asosiy feʼl qaysi shaklda keladi?"
-},
-"why": {
-"en": "After Does, use the base form go without -es: Does your father go to work by bus every morning?",
-"ru": "После *Does* используется начальная форма *go* без *-es*: *Does your father go to work by bus every morning?*",
-"uz": "*Does* dan keyin *-es* qoʻshimchasisiz feʼlning asosiy shakli *go* keladi: *Does your father go to work by bus every morning?*"
-}
-},
-{
-"type": "choice",
-"family": "present-questions.wh-word",
-"difficulty": 2,
-"stimulus": "Where ___ they usually play football on Sundays?",
-"answer": "do",
-"options": [
-{
-"text": "does",
-"misconception": "en.mis.present.do-does-person"
-},
-{
-"text": "are",
-"misconception": "en.mis.present.be-in-do-question"
-}
-],
-"hint": {
-"en": "Look at the subject they and the base verb play.",
-"ru": "Посмотрите на подлежащее they и начальную форму глагола play.",
-"uz": "*they* egasiga va *play* asosiy feʼliga qarang."
-},
-"why": {
-"en": "With they before the action verb play, use do after Where: Where do they usually play football on Sundays?",
-"ru": "С местоимением *they* перед глаголом *play* после *Where* ставится *do*: *Where do they usually play football on Sundays?*",
-"uz": "*they* olmoshi va *play* feʼli bilan *Where* dan keyin *do* keladi: *Where do they usually play football on Sundays?*"
-}
-},
-{
-"type": "choice",
-"family": "present-questions.mixed",
-"difficulty": 3,
-"stimulus": "What time ___ the first bus leave every morning?",
-"answer": "does",
-"options": [
-{
-"text": "do",
-"misconception": "en.mis.present.do-does-person"
-},
-{
-"text": "is",
-"misconception": "en.mis.present.be-in-do-question"
-}
-],
-"hint": {
-"en": "The subject is the first bus (singular, it), and the main verb is leave.",
-"ru": "Подлежащее — the first bus (единственное число, it), а смысловой глагол — leave.",
-"uz": "Ega — *the first bus* (birlikda, *it*), asosiy feʼl esa *leave*."
-},
-"why": {
-"en": "The first bus is singular (it), so use does before the subject: What time does the first bus leave every morning?",
-"ru": "*The first bus* — единственное число (*it*), поэтому перед подлежащим ставится *does*: *What time does the first bus leave every morning?*",
-"uz": "*The first bus* — birlikda (*it*), shuning uchun egadan oldin *does* qoʻyiladi: *What time does the first bus leave every morning?*"
-}
-},
-{
-"type": "choice",
-"family": "present-questions.mixed",
-"difficulty": 3,
-"stimulus": "___ Timur and Ali always walk home after school?",
-"answer": "Do",
-"options": [
-{
-"text": "Does",
-"misconception": "en.mis.present.do-does-person"
-},
-{
-"text": "Are",
-"misconception": "en.mis.present.be-in-do-question"
-}
-],
-"hint": {
-"en": "Timur and Ali are two people (they), and walk is an action verb.",
-"ru": "Timur and Ali — два человека (they), а walk — глагол действия.",
-"uz": "*Timur and Ali* — ikki kishi (*they*), *walk* esa harakat feʼli."
-},
-"why": {
-"en": "Timur and Ali equals they, so start the question with Do: Do Timur and Ali always walk home after school?",
-"ru": "*Timur and Ali* — это *they*, поэтому вопрос начинается с *Do*: *Do Timur and Ali always walk home after school?*",
-"uz": "*Timur and Ali* — bu *they*, shuning uchun savol *Do* dan boshlanadi: *Do Timur and Ali always walk home after school?*"
-}
-},
-{
-"type": "gap_fill",
-"family": "present-questions.do",
-"difficulty": 1,
-"stimulus": "___ (do) you drink green tea every morning?",
-"answer": "Do",
-"accepted": [
-"Do",
-"do"
-],
-"expected_wrong": [
-{
-"pattern": "Does",
-"misconception": "en.mis.present.do-does-person"
-},
-{
-"pattern": "Are",
-"misconception": "en.mis.present.be-in-do-question"
-}
-],
-"hint": {
-"en": "Choose Do or Does to match the subject you.",
-"ru": "Выберите Do или Does для подлежащего you.",
-"uz": "*you* egasiga mos ravishda *Do* yoki *Does* ni tanlang."
-},
-"why": {
-"en": "With you, start the question with Do: Do you drink green tea every morning?",
-"ru": "С местоимением *you* вопрос начинается с *Do*: *Do you drink green tea every morning?*",
-"uz": "*you* bilan savol *Do* dan boshlanadi: *Do you drink green tea every morning?*"
-}
-},
-{
-"type": "gap_fill",
-"family": "present-questions.does",
-"difficulty": 1,
-"stimulus": "___ (do) he play football on weekends?",
-"answer": "Does",
-"accepted": [
-"Does",
-"does"
-],
-"expected_wrong": [
-{
-"pattern": "Do",
-"misconception": "en.mis.present.do-does-person"
-},
-{
-"pattern": "Is",
-"misconception": "en.mis.present.be-in-do-question"
-}
-],
-"hint": {
-"en": "With he, use the third-person form of do at the start.",
-"ru": "С местоимением he в начале вопроса ставится форма глагола do для 3-го лица.",
-"uz": "*he* olmoshi bilan savol boshida *do* ning 3-shaxs shakli ishlatiladi."
-},
-"why": {
-"en": "With he, start the question with Does: Does he play football on weekends?",
-"ru": "С местоимением *he* вопрос начинается с *Does*: *Does he play football on weekends?*",
-"uz": "*he* bilan savol *Does* dan boshlanadi: *Does he play football on weekends?*"
-}
-},
-{
-"type": "gap_fill",
-"family": "present-questions.word-order",
-"difficulty": 2,
-"stimulus": "___ (you / work) in this supermarket every day?",
-"answer": "Do you work",
-"accepted": [
-"Do you work",
-"do you work"
-],
-"expected_wrong": [
-{
-"pattern": "You work",
-"misconception": "en.mis.present.no-do"
-},
-{
-"pattern": "Does you work",
-"misconception": "en.mis.present.do-does-person"
-}
-],
-"hint": {
-"en": "Put Do before the subject you and keep work in its base form.",
-"ru": "Поставьте Do перед подлежащим you, а глагол work оставьте в начальной форме.",
-"uz": "*Do* ni *you* egasidan oldin qoʻying, *work* feʼlini esa asosiy shaklda qoldiring."
-},
-"why": {
-"en": "Form the question with Do + you + work: Do you work in this supermarket every day?",
-"ru": "Вопрос строится по схеме *Do* + *you* + *work*: *Do you work in this supermarket every day?*",
-"uz": "Savol *Do* + *you* + *work* tartibida tuziladi: *Do you work in this supermarket every day?*"
-}
-},
-{
-"type": "gap_fill",
-"family": "present-questions.word-order",
-"difficulty": 2,
-"stimulus": "___ (she / read) English books every evening?",
-"answer": "Does she read",
-"accepted": [
-"Does she read",
-"does she read"
-],
-"expected_wrong": [
-{
-"pattern": "Does she reads",
-"misconception": "en.mis.present.s-after-does"
-},
-{
-"pattern": "She reads",
-"misconception": "en.mis.present.no-do"
-}
-],
-"hint": {
-"en": "Start with Does before she and drop -s from read.",
-"ru": "Начните с Does перед she и не добавляйте -s к глаголу read.",
-"uz": "*she* dan oldin *Does* qoʻying va *read* feʼliga *-s* qoʻshmang."
-},
-"why": {
-"en": "Put Does before she and use the base verb read: Does she read English books every evening?",
-"ru": "Перед *she* ставится *Does*, а глагол *read* остаётся без *-s*: *Does she read English books every evening?*",
-"uz": "*she* dan oldin *Does* qoʻyiladi va *read* feʼli *-s* siz keladi: *Does she read English books every evening?*"
-}
-},
-{
-"type": "gap_fill",
-"family": "present-questions.wh-word",
-"difficulty": 3,
-"stimulus": "Where ___ (your parents / shop) on Saturdays?",
-"answer": "do your parents shop",
-"accepted": [
-"do your parents shop"
-],
-"expected_wrong": [
-{
-"pattern": "your parents shop",
-"misconception": "en.mis.question.word-order"
-},
-{
-"pattern": "does your parents shop",
-"misconception": "en.mis.present.do-does-person"
-}
-],
-"hint": {
-"en": "Your parents is plural (they). Put do before the subject after Where.",
-"ru": "Your parents — множественное число (they). Поставьте do перед подлежащим после Where.",
-"uz": "*Your parents* — koʻplikda (*they*). *Where* dan keyin *do* ni egadan oldin qoʻying."
-},
-"why": {
-"en": "With the plural subject your parents, put do before the subject: Where do your parents shop on Saturdays?",
-"ru": "С подлежащим во множественном числе *your parents* перед ним ставится *do*: *Where do your parents shop on Saturdays?*",
-"uz": "Koʻplikdagi *your parents* egasidan oldin *do* qoʻyiladi: *Where do your parents shop on Saturdays?*"
-}
-},
-{
-"type": "gap_fill",
-"family": "present-questions.mixed",
-"difficulty": 3,
-"stimulus": "What ___ (your brother / eat) for breakfast every day?",
-"answer": "does your brother eat",
-"accepted": [
-"does your brother eat"
-],
-"expected_wrong": [
-{
-"pattern": "does your brother eats",
-"misconception": "en.mis.present.s-after-does"
-},
-{
-"pattern": "your brother eats",
-"misconception": "en.mis.question.word-order"
-}
-],
-"hint": {
-"en": "Your brother is he. Use does before the subject and keep eat in the base form.",
-"ru": "Your brother — это he. Поставьте does перед подлежащим, а глагол eat оставьте в начальной форме.",
-"uz": "*Your brother* — bu *he*. Egadan oldin *does* qoʻying va *eat* feʼlini asosiy shaklda qoldiring."
-},
-"why": {
-"en": "Put does before your brother and use the base verb eat: What does your brother eat for breakfast every day?",
-"ru": "Перед *your brother* ставится *does*, а глагол *eat* стоит в начальной форме: *What does your brother eat for breakfast every day?*",
-"uz": "*your brother* dan oldin *does* qoʻyiladi va *eat* feʼli asosiy shaklda keladi: *What does your brother eat for breakfast every day?*"
-}
-}
-]
-},
-{
-"topic": "en.gram.present-continuous.affirmative",
-"group": "continuous-affirmative",
-"new_misconceptions": [
-{
-"id": "en.mis.continuous.missing-ing",
-"title": {
-"en": "Missing -ing on main verb after am/is/are",
-"ru": "Нет окончания -ing у глагола после am/is/are",
-"uz": "am/is/are dan keyin feʼlda -ing qoʻshimchasi yoʻq"
-},
-"affects": [
-"en.gram.present-continuous.affirmative",
-"en.gram.present-continuous.questions"
-],
-"origin": "form-confusion",
-"l1": {
-"uz": false,
-"ru": false
-},
-"prior": {
-"uz": 0.4,
-"ru": 0.4
-},
-"micro": {
-"en": "After *am*, *is*, or *are* in the present continuous, add *-ing* to the main verb (*I am reading*, not *I am read*).",
-"ru": "В Present Continuous после *am*, *is* или *are* к глаголу добавляется *-ing* (*I am reading*, а не *I am read*). ",
-"uz": "Present Continuous zamonida *am*, *is* yoki *are* dan keyin feʼlga *-ing* qoʻshiladi (*I am read* emas, *I am reading*)."
-}
-},
-{
-"id": "en.mis.continuous.ing-spelling",
-"title": {
-"en": "Spelling error when adding -ing",
-"ru": "Ошибка в правописании при добавлении -ing",
-"uz": "-ing qoʻshilganda imlo xatosi"
-},
-"affects": [
-"en.gram.present-continuous.affirmative",
-"en.gram.present-continuous.questions"
-],
-"origin": "spelling-based",
-"l1": {
-"uz": false,
-"ru": false
-},
-"prior": {
-"uz": 0.4,
-"ru": 0.4
-},
-"micro": {
-"en": "Drop silent *-e* before *-ing* (*write* — *writing*) and double a single final consonant after one short vowel (*sit* — *sitting*, *run* — *running*). ",
-"ru": "Немая *-e* перед *-ing* убирается (*write* — *writing*), а одиночная согласная после краткой гласной удваивается (*sit* — *sitting*, *run* — *running*).",
-"uz": "*-ing* dan oldin talaffuz qilinmaydigan *-e* tushib qoladi (*write* — *writing*), qisqa unlidan keyingi bitta undosh esa ikkilanadi (*sit* — *sitting*, *run* — *running*)."
-}
-}
-],
-"tasks": [
-{
-"type": "choice",
-"family": "continuous-affirmative.pick",
-"difficulty": 1,
-"stimulus": "I ___ an English book right now.",
-"answer": "am reading",
-"options": [
-{
-"text": "reading",
-"misconception": "en.mis.present.bare-ing-without-be"
-},
-{
-"text": "read",
-"misconception": "en.mis.present.simple-vs-continuous",
-"confuses_with": "en.gram.present-simple.affirmative"
-}
-],
-"hint": {
-"en": "Right now marks an action happening at this moment, and I needs am before the -ing verb.",
-"ru": "Слова right now указывают на действие прямо сейчас, а перед глаголом на -ing для I нужен am.",
-"uz": "*right now* ayni damdagi harakatni bildiradi, *I* dan keyin esa *-ing* li feʼldan oldin *am* kerak."
-},
-"why": {
-"en": "For an action happening right now with I, use am + verb-ing: I am reading an English book right now.",
-"ru": "Для действия, которое идёт *right now*, с *I* ставится *am* + глагол с *-ing*: *I am reading an English book right now.*",
-"uz": "*right now* sodir boʻlayotgan harakat uchun *I* bilan *am* + *-ing* shakli ishlatiladi: *I am reading an English book right now.*"
-}
-},
-{
-"type": "choice",
-"family": "continuous-affirmative.pick",
-"difficulty": 1,
-"stimulus": "Look! The red bus ___ at the stop now.",
-"answer": "is stopping",
-"options": [
-{
-"text": "stops",
-"misconception": "en.mis.present.simple-vs-continuous",
-"confuses_with": "en.gram.present-simple.affirmative"
-},
-{
-"text": "stopping",
-"misconception": "en.mis.present.bare-ing-without-be"
-}
-],
-"hint": {
-"en": "Look! and now show the bus is stopping at this moment.",
-"ru": "Слова Look! и now показывают, что автобус останавливается прямо сейчас.",
-"uz": "*Look!* va *now* soʻzlari avtobus ayni damda toʻxtayotganini koʻrsatadi."
-},
-"why": {
-"en": "The red bus is singular (it), and the action is happening now, so use is stopping: Look! The red bus is stopping at the stop now.",
-"ru": "*The red bus* — единственное число (*it*), а действие происходит прямо сейчас (*now*), поэтому нужно *is stopping*: *Look! The red bus is stopping at the stop now.*",
-"uz": "*The red bus* — birlikda (*it*), harakat esa hozir (*now*) sodir boʻlmoqda, shuning uchun *is stopping* ishlatiladi: *Look! The red bus is stopping at the stop now.*"
-}
-},
-{
-"type": "choice",
-"family": "continuous-affirmative.context",
-"difficulty": 2,
-"stimulus": "Listen! Our English teacher ___ to the class now.",
-"answer": "is speaking",
-"options": [
-{
-"text": "are speaking",
-"misconception": "en.mis.be.wrong-person"
-},
-{
-"text": "is speak",
-"misconception": "en.mis.continuous.missing-ing"
-}
-],
-"hint": {
-"en": "Our English teacher is singular (he/she), and the main verb needs -ing.",
-"ru": "Our English teacher — единственное число (he/she), а смысловому глаголу нужно окончание -ing.",
-"uz": "*Our English teacher* — birlikda (*he/she*), asosiy feʼlga esa *-ing* qoʻshimchasi kerak."
-},
-"why": {
-"en": "Our English teacher is singular (he/she), so use is + speaking: Listen! Our English teacher is speaking to the class now.",
-"ru": "*Our English teacher* — единственное число (*he/she*), поэтому ставится *is speaking*: *Listen! Our English teacher is speaking to the class now.*",
-"uz": "*Our English teacher* — birlikda (*he/she*), shuning uchun *is speaking* ishlatiladi: *Listen! Our English teacher is speaking to the class now.*"
-}
-},
-{
-"type": "choice",
-"family": "continuous-affirmative.context",
-"difficulty": 2,
-"stimulus": "They ___ football in the school yard at the moment.",
-"answer": "are playing",
-"options": [
-{
-"text": "play",
-"misconception": "en.mis.present.simple-vs-continuous",
-"confuses_with": "en.gram.present-simple.affirmative"
-},
-{
-"text": "playing",
-"misconception": "en.mis.present.bare-ing-without-be"
-}
-],
-"hint": {
-"en": "At the moment marks an action in progress now, and They needs are.",
-"ru": "Слова at the moment указывают на действие сейчас, а с They нужен глагол are.",
-"uz": "*at the moment* hozir davom etayotgan harakatni bildiradi, *They* bilan esa *are* kerak."
-},
-"why": {
-"en": "With They and at the moment, use are + playing: They are playing football in the school yard at the moment.",
-"ru": "С *They* и словами *at the moment* используется *are playing*: *They are playing football in the school yard at the moment.*",
-"uz": "*They* va *at the moment* bilan *are playing* ishlatiladi: *They are playing football in the school yard at the moment.*"
-}
-},
-{
-"type": "choice",
-"family": "continuous-affirmative.mixed",
-"difficulty": 3,
-"stimulus": "My mother and sister ___ dinner in the kitchen now.",
-"answer": "are cooking",
-"options": [
-{
-"text": "is cooking",
-"misconception": "en.mis.be.wrong-person"
-},
-{
-"text": "are cook",
-"misconception": "en.mis.continuous.missing-ing"
-}
-],
-"hint": {
-"en": "My mother and sister are two people (they), so use are + verb-ing.",
-"ru": "My mother and sister — это два человека (they), поэтому нужно are + глагол с -ing.",
-"uz": "*My mother and sister* — ikki kishi (*they*), shuning uchun *are* + *-ing* li feʼl kerak."
-},
-"why": {
-"en": "My mother and sister equals they, so use are cooking: My mother and sister are cooking dinner in the kitchen now.",
-"ru": "*My mother and sister* — это *they*, поэтому ставится *are cooking*: *My mother and sister are cooking dinner in the kitchen now.*",
-"uz": "*My mother and sister* — bu *they*, shuning uchun *are cooking* ishlatiladi: *My mother and sister are cooking dinner in the kitchen now.*"
-}
-},
-{
-"type": "choice",
-"family": "continuous-affirmative.mixed",
-"difficulty": 3,
-"stimulus": "Look! It ___ very hard in Tashkent right now.",
-"answer": "is raining",
-"options": [
-{
-"text": "rains",
-"misconception": "en.mis.present.simple-vs-continuous",
-"confuses_with": "en.gram.present-simple.affirmative"
-},
-{
-"text": "is rain",
-"misconception": "en.mis.continuous.missing-ing"
-}
-],
-"hint": {
-"en": "Look! and right now show the rain is falling at this moment.",
-"ru": "Слова Look! и right now показывают, что дождь идёт прямо сейчас.",
-"uz": "*Look!* va *right now* soʻzlari yomgʻir ayni damda yogʻayotganini bildiradi."
-},
-"why": {
-"en": "With It and right now, use is + raining: Look! It is raining very hard in Tashkent right now.",
-"ru": "С *It* и *right now* используется *is raining*: *Look! It is raining very hard in Tashkent right now.*",
-"uz": "*It* va *right now* bilan *is raining* ishlatiladi: *Look! It is raining very hard in Tashkent right now.*"
-}
-},
-{
-"type": "gap_fill",
-"family": "continuous-affirmative.type",
-"difficulty": 1,
-"stimulus": "I ___ (walk) to the market right now.",
-"answer": "am walking",
-"accepted": [
-"am walking",
-"'m walking"
-],
-"expected_wrong": [
-{
-"pattern": "walking",
-"misconception": "en.mis.present.bare-ing-without-be"
-},
-{
-"pattern": "walk",
-"misconception": "en.mis.present.simple-vs-continuous",
-"confuses_with": "en.gram.present-simple.affirmative"
-}
-],
-"hint": {
-"en": "Include am for I and add -ing to walk for an action happening right now.",
-"ru": "Поставьте am для I и добавьте -ing к глаголу walk для действия прямо сейчас.",
-"uz": "*I* uchun *am* qoʻying va *right now* harakati uchun *walk* feʼliga *-ing* qoʻshing."
-},
-"why": {
-"en": "With I and right now, use am walking: I am walking to the market right now.",
-"ru": "С *I* для действия *right now* ставится *am walking*: *I am walking to the market right now.*",
-"uz": "*I* bilan *right now* harakati uchun *am walking* ishlatiladi: *I am walking to the market right now.*"
-}
-},
-{
-"type": "gap_fill",
-"family": "continuous-affirmative.type",
-"difficulty": 1,
-"stimulus": "She ___ (drink) hot green tea at the moment.",
-"answer": "is drinking",
-"accepted": [
-"is drinking",
-"'s drinking"
-],
-"expected_wrong": [
-{
-"pattern": "drinking",
-"misconception": "en.mis.present.bare-ing-without-be"
-},
-{
-"pattern": "are drinking",
-"misconception": "en.mis.be.wrong-person"
-}
-],
-"hint": {
-"en": "Use is for She and add -ing to drink.",
-"ru": "Поставьте is для She и добавьте -ing к глаголу drink.",
-"uz": "*She* uchun *is* qoʻying va *drink* feʼliga *-ing* qoʻshing."
-},
-"why": {
-"en": "With She and at the moment, use is drinking: She is drinking hot green tea at the moment.",
-"ru": "С *She* и словами *at the moment* используется *is drinking*: *She is drinking hot green tea at the moment.*",
-"uz": "*She* va *at the moment* bilan *is drinking* ishlatiladi: *She is drinking hot green tea at the moment.*"
-}
-},
-{
-"type": "gap_fill",
-"family": "continuous-affirmative.spelling",
-"difficulty": 2,
-"stimulus": "We ___ (sit) on the blue bus now.",
-"answer": "are sitting",
-"accepted": [
-"are sitting",
-"'re sitting"
-],
-"expected_wrong": [
-{
-"pattern": "are siting",
-"misconception": "en.mis.continuous.ing-spelling"
-},
-{
-"pattern": "sitting",
-"misconception": "en.mis.present.bare-ing-without-be"
-}
-],
-"hint": {
-"en": "Use are for We, and double the final t in sit before -ing.",
-"ru": "Поставьте are для We, а в слове sit удвойте согласную t перед -ing.",
-"uz": "*We* uchun *are* qoʻying, *sit* soʻzida esa *-ing* dan oldin *t* harfini ikkilantiring."
-},
-"why": {
-"en": "With We, use are, and double t in sit before -ing: We are sitting on the blue bus now.",
-"ru": "С *We* ставится *are*, а в *sit* перед *-ing* удваивается *t*: *We are sitting on the blue bus now.*",
-"uz": "*We* bilan *are* ishlatiladi, *sit* da esa *-ing* dan oldin *t* ikkilanadi: *We are sitting on the blue bus now.*"
-}
-},
-{
-"type": "gap_fill",
-"family": "continuous-affirmative.spelling",
-"difficulty": 2,
-"stimulus": "He ___ (write) new English words in his notebook now.",
-"answer": "is writing",
-"accepted": [
-"is writing",
-"'s writing"
-],
-"expected_wrong": [
-{
-"pattern": "is writeing",
-"misconception": "en.mis.continuous.ing-spelling"
-},
-{
-"pattern": "is write",
-"misconception": "en.mis.continuous.missing-ing"
-}
-],
-"hint": {
-"en": "Use is for He, and drop the final -e of write before -ing.",
-"ru": "Поставьте is для He, а немую букву -e в конце write уберите перед -ing.",
-"uz": "*He* uchun *is* qoʻying va *write* oxiridagi *-e* harfini *-ing* dan oldin tushirib qoldiring."
-},
-"why": {
-"en": "With He, use is, and drop -e in write before -ing: He is writing new English words in his notebook now.",
-"ru": "С *He* ставится *is*, а буква *-e* в *write* убирается перед *-ing*: *He is writing new English words in his notebook now.*",
-"uz": "*He* bilan *is* ishlatiladi, *write* dagi *-e* esa *-ing* dan oldin tushib qoladi: *He is writing new English words in his notebook now.*"
-}
-},
-{
-"type": "gap_fill",
-"family": "continuous-affirmative.mixed",
-"difficulty": 3,
-"stimulus": "Look! The boys ___ (run) across the football field now.",
-"answer": "are running",
-"accepted": [
-"are running"
-],
-"expected_wrong": [
-{
-"pattern": "are runing",
-"misconception": "en.mis.continuous.ing-spelling"
-},
-{
-"pattern": "is running",
-"misconception": "en.mis.be.wrong-person"
-}
-],
-"hint": {
-"en": "The boys is plural (they), and run doubles its final n before -ing.",
-"ru": "The boys — множественное число (they), а в глаголе run перед -ing удваивается согласная n.",
-"uz": "*The boys* — koʻplikda (*they*), *run* feʼlida esa *-ing* dan oldin *n* undoshi ikkilanadi."
-},
-"why": {
-"en": "The boys equals they, so use are, and double n in run: Look! The boys are running across the football field now.",
-"ru": "*The boys* — это *they*, поэтому ставится *are*, а в *run* удваивается *n*: *Look! The boys are running across the football field now.*",
-"uz": "*The boys* — bu *they*, shuning uchun *are* ishlatiladi va *run* da *n* ikkilanadi: *Look! The boys are running across the football field now.*"
-}
-},
-{
-"type": "gap_fill",
-"family": "continuous-affirmative.mixed",
-"difficulty": 3,
-"stimulus": "My father ___ (work) in his office right now.",
-"answer": "is working",
-"accepted": [
-"is working",
-"'s working"
-],
-"expected_wrong": [
-{
-"pattern": "works",
-"misconception": "en.mis.present.simple-vs-continuous",
-"confuses_with": "en.gram.present-simple.affirmative"
-},
-{
-"pattern": "working",
-"misconception": "en.mis.present.bare-ing-without-be"
-}
-],
-"hint": {
-"en": "My father is he, and right now points to an action happening now.",
-"ru": "My father — это he, а слова right now указывают на действие в момент речи.",
-"uz": "*My father* — bu *he*, *right now* esa nutq paytidagi harakatni bildiradi."
-},
-"why": {
-"en": "My father is he, and right now marks a current action, so use is working: My father is working in his office right now.",
-"ru": "*My father* — это *he*, а *right now* обозначает действие сейчас, поэтому нужно *is working*: *My father is working in his office right now.*",
-"uz": "*My father* — bu *he*, *right now* esa hozirgi harakatni bildiradi, shuning uchun *is working* ishlatiladi: *My father is working in his office right now.*"
-}
-}
-]
-},
-{
-"topic": "en.gram.present-continuous.questions",
-"group": "continuous-questions",
-"new_misconceptions": [],
-"tasks": [
-{
-"type": "choice",
-"family": "continuous-questions.yes-no",
-"difficulty": 1,
-"stimulus": "___ you listening to the teacher right now?",
-"answer": "Are",
-"options": [
-{
-"text": "Is",
-"misconception": "en.mis.be.wrong-person"
-},
-{
-"text": "Do",
-"misconception": "en.mis.be.do-support-question"
-}
-],
-"hint": {
-"en": "Notice the -ing verb listening and the subject you.",
-"ru": "Обратите внимание на глагол с -ing (listening) и подлежащее you.",
-"uz": "*-ing* li *listening* feʼliga va *you* egasiga eʼtibor bering."
-},
-"why": {
-"en": "With you before an -ing verb, start the question with Are: Are you listening to the teacher right now?",
-"ru": "С местоимением *you* перед глаголом на *-ing* вопрос начинается с *Are*: *Are you listening to the teacher right now?*",
-"uz": "*you* olmoshi va *-ing* li feʼl bilan savol *Are* dan boshlanadi: *Are you listening to the teacher right now?*"
-}
-},
-{
-"type": "choice",
-"family": "continuous-questions.yes-no",
-"difficulty": 1,
-"stimulus": "___ he working in the office now?",
-"answer": "Is",
-"options": [
-{
-"text": "Are",
-"misconception": "en.mis.be.wrong-person"
-},
-{
-"text": "Does",
-"misconception": "en.mis.be.do-support-question"
-}
-],
-"hint": {
-"en": "Working ends in -ing, and the subject is he.",
-"ru": "Глагол working оканчивается на -ing, а подлежащее — he.",
-"uz": "*working* feʼli *-ing* bilan tugaydi, ega esa *he*."
-},
-"why": {
-"en": "With he before working, start the question with Is: Is he working in the office now?",
-"ru": "С местоимением *he* перед *working* ставится *Is*: *Is he working in the office now?*",
-"uz": "*he* olmoshi va *working* bilan savol boshida *Is* ishlatiladi: *Is he working in the office now?*"
-}
-},
-{
-"type": "choice",
-"family": "continuous-questions.verb-form",
-"difficulty": 2,
-"stimulus": "Are they ___ football in the park at the moment?",
-"answer": "playing",
-"options": [
-{
-"text": "play",
-"misconception": "en.mis.continuous.missing-ing"
-},
-{
-"text": "plays",
-"misconception": "en.mis.continuous.missing-ing"
-}
-],
-"hint": {
-"en": "The question starts with Are and asks about at the moment. Add -ing to the main verb.",
-"ru": "Вопрос начинается с Are и относится к моменту речи (at the moment). Добавьте -ing к смысловому глаголу.",
-"uz": "Savol *Are* bilan boshlangan va *at the moment* ga tegishli. Asosiy feʼlga *-ing* qoʻshing."
-},
-"why": {
-"en": "In a present continuous question with Are, the main verb takes -ing: Are they playing football in the park at the moment?",
-"ru": "В вопросе Present Continuous с *Are* смысловой глагол получает *-ing*: *Are they playing football in the park at the moment?*",
-"uz": "*Are* qatnashgan Present Continuous savolida asosiy feʼlga *-ing* qoʻshiladi: *Are they playing football in the park at the moment?*"
-}
-},
-{
-"type": "choice",
-"family": "continuous-questions.wh-word",
-"difficulty": 2,
-"stimulus": "Where ___ your sister going right now?",
-"answer": "is",
-"options": [
-{
-"text": "are",
-"misconception": "en.mis.be.wrong-person"
-},
-{
-"text": "does",
-"misconception": "en.mis.be.do-support-question"
-}
-],
-"hint": {
-"en": "Your sister is singular (she), and going has -ing.",
-"ru": "Your sister — единственное число (she), а у глагола going есть окончание -ing.",
-"uz": "*Your sister* — birlikda (*she*), *going* feʼlida esa *-ing* bor."
-},
-"why": {
-"en": "Your sister equals she, so use is before the subject: Where is your sister going right now?",
-"ru": "*Your sister* — это *she*, поэтому перед подлежащим ставится *is*: *Where is your sister going right now?*",
-"uz": "*Your sister* — bu *she*, shuning uchun egadan oldin *is* qoʻyiladi: *Where is your sister going right now?*"
-}
-},
-{
-"type": "choice",
-"family": "continuous-questions.mixed",
-"difficulty": 3,
-"stimulus": "What ___ your parents doing in the garden now?",
-"answer": "are",
-"options": [
-{
-"text": "is",
-"misconception": "en.mis.be.wrong-person"
-},
-{
-"text": "do",
-"misconception": "en.mis.be.do-support-question"
-}
-],
-"hint": {
-"en": "Your parents is plural (they), and doing ends in -ing.",
-"ru": "Your parents — множественное число (they), а глагол doing оканчивается на -ing.",
-"uz": "*Your parents* — koʻplikda (*they*), *doing* feʼli esa *-ing* bilan tugaydi."
-},
-"why": {
-"en": "Your parents equals they, so use are before the subject: What are your parents doing in the garden now?",
-"ru": "*Your parents* — это *they*, поэтому перед подлежащим ставится *are*: *What are your parents doing in the garden now?*",
-"uz": "*Your parents* — bu *they*, shuning uchun egadan oldin *are* qoʻyiladi: *What are your parents doing in the garden now?*"
-}
-},
-{
-"type": "choice",
-"family": "continuous-questions.mixed",
-"difficulty": 3,
-"stimulus": "Look! ___ the red bus coming down the street now?",
-"answer": "Is",
-"options": [
-{
-"text": "Are",
-"misconception": "en.mis.be.wrong-person"
-},
-{
-"text": "Does",
-"misconception": "en.mis.be.do-support-question"
-}
-],
-"hint": {
-"en": "The red bus is singular (it), and coming has -ing.",
-"ru": "The red bus — единственное число (it), а у глагола coming есть -ing.",
-"uz": "*The red bus* — birlikda (*it*), *coming* feʼlida esa *-ing* bor."
-},
-"why": {
-"en": "The red bus equals it, so start the question with Is: Look! Is the red bus coming down the street now?",
-"ru": "*The red bus* — это *it*, поэтому перед подлежащим ставится *Is*: *Look! Is the red bus coming down the street now?*",
-"uz": "*The red bus* — bu *it*, shuning uchun egadan oldin *Is* qoʻyiladi: *Look! Is the red bus coming down the street now?*"
-}
-},
-{
-"type": "gap_fill",
-"family": "continuous-questions.yes-no",
-"difficulty": 1,
-"stimulus": "___ (be) I sitting in your seat right now?",
-"answer": "Am",
-"accepted": [
-"Am",
-"am"
-],
-"expected_wrong": [
-{
-"pattern": "Is",
-"misconception": "en.mis.be.wrong-person"
-},
-{
-"pattern": "Do",
-"misconception": "en.mis.be.do-support-question"
-}
-],
-"hint": {
-"en": "Put the present form of be for I before the subject.",
-"ru": "Поставьте форму глагола be для I перед подлежащим.",
-"uz": "*I* uchun *be* shaklini egadan oldin qoʻying."
-},
-"why": {
-"en": "With I, start the question with Am: Am I sitting in your seat right now?",
-"ru": "С местоимением *I* вопрос начинается с *Am*: *Am I sitting in your seat right now?*",
-"uz": "*I* bilan savol *Am* dan boshlanadi: *Am I sitting in your seat right now?*"
-}
-},
-{
-"type": "gap_fill",
-"family": "continuous-questions.yes-no",
-"difficulty": 1,
-"stimulus": "___ (be) it raining in Tashkent at the moment?",
-"answer": "Is",
-"accepted": [
-"Is",
-"is"
-],
-"expected_wrong": [
-{
-"pattern": "Are",
-"misconception": "en.mis.be.wrong-person"
-},
-{
-"pattern": "Does",
-"misconception": "en.mis.be.do-support-question"
-}
-],
-"hint": {
-"en": "Use the form of be for it before the subject.",
-"ru": "Поставьте перед подлежащим форму глагола be для it.",
-"uz": "Egadan oldin *it* uchun *be* shaklini qoʻying."
-},
-"why": {
-"en": "With it, start the question with Is: Is it raining in Tashkent at the moment?",
-"ru": "С местоимением *it* вопрос начинается с *Is*: *Is it raining in Tashkent at the moment?*",
-"uz": "*it* bilan savol *Is* dan boshlanadi: *Is it raining in Tashkent at the moment?*"
-}
-},
-{
-"type": "gap_fill",
-"family": "continuous-questions.word-order",
-"difficulty": 2,
-"stimulus": "___ (you / read) that new book right now?",
-"answer": "Are you reading",
-"accepted": [
-"Are you reading",
-"are you reading"
-],
-"expected_wrong": [
-{
-"pattern": "You are reading",
-"misconception": "en.mis.question.word-order"
-},
-{
-"pattern": "Is you reading",
-"misconception": "en.mis.be.wrong-person"
-}
-],
-"hint": {
-"en": "Put Are before you and add -ing to read.",
-"ru": "Поставьте Are перед you и добавьте -ing к глаголу read.",
-"uz": "*Are* ni *you* dan oldin qoʻying va *read* feʼliga *-ing* qoʻshing."
-},
-"why": {
-"en": "Put Are before you and add -ing to read: Are you reading that new book right now?",
-"ru": "В вопросе *Are* стоит перед *you*, а к *read* добавляется *-ing*: *Are you reading that new book right now?*",
-"uz": "Savolda *Are* shakli *you* dan oldin turadi va *read* ga *-ing* qoʻshiladi: *Are you reading that new book right now?*"
-}
-},
-{
-"type": "gap_fill",
-"family": "continuous-questions.verb-form",
-"difficulty": 2,
-"stimulus": "Is she ___ (write) an email to her teacher now?",
-"answer": "writing",
-"accepted": [
-"writing"
-],
-"expected_wrong": [
-{
-"pattern": "writeing",
-"misconception": "en.mis.continuous.ing-spelling"
-},
-{
-"pattern": "write",
-"misconception": "en.mis.continuous.missing-ing"
-}
-],
-"hint": {
-"en": "Drop the final -e of write before adding -ing.",
-"ru": "Уберите немую -e в конце write перед тем, как добавить -ing.",
-"uz": "*-ing* qoʻshishdan oldin *write* oxiridagi *-e* harfini tushirib qoldiring."
-},
-"why": {
-"en": "Drop -e in write and add -ing after Is she: Is she writing an email to her teacher now?",
-"ru": "В глаголе *write* убирается *-e* перед *-ing*: *Is she writing an email to her teacher now?*",
-"uz": "*write* feʼlida *-ing* dan oldin *-e* tushib qoladi: *Is she writing an email to her teacher now?*"
-}
-},
-{
-"type": "gap_fill",
-"family": "continuous-questions.wh-word",
-"difficulty": 3,
-"stimulus": "Where ___ (Timur and Ali / run) right now?",
-"answer": "are Timur and Ali running",
-"accepted": [
-"are Timur and Ali running"
-],
-"expected_wrong": [
-{
-"pattern": "Timur and Ali are running",
-"misconception": "en.mis.question.word-order"
-},
-{
-"pattern": "is Timur and Ali running",
-"misconception": "en.mis.be.wrong-person"
-}
-],
-"hint": {
-"en": "Timur and Ali are two people (they). Put are before the subject and double n in run.",
-"ru": "Timur and Ali — два человека (they). Поставьте are перед подлежащим и удвойте n в глаголе run.",
-"uz": "*Timur and Ali* — ikki kishi (*they*). Egadan oldin *are* qoʻying va *run* da *n* harfini ikkilantiring."
-},
-"why": {
-"en": "Put are before the plural subject Timur and Ali and write running: Where are Timur and Ali running right now?",
-"ru": "Перед подлежащим *Timur and Ali* ставится *are*, а *run* пишется с удвоенной *n*: *Where are Timur and Ali running right now?*",
-"uz": "*Timur and Ali* egasidan oldin *are* qoʻyiladi va *run* da *n* ikkilanadi: *Where are Timur and Ali running right now?*"
-}
-},
-{
-"type": "gap_fill",
-"family": "continuous-questions.mixed",
-"difficulty": 3,
-"stimulus": "Why ___ (your little brother / cry) at the moment?",
-"answer": "is your little brother crying",
-"accepted": [
-"is your little brother crying"
-],
-"expected_wrong": [
-{
-"pattern": "your little brother is crying",
-"misconception": "en.mis.question.word-order"
-},
-{
-"pattern": "are your little brother crying",
-"misconception": "en.mis.be.wrong-person"
-}
-],
-"hint": {
-"en": "Your little brother is he. Put is before the subject and keep -y in crying.",
-"ru": "Your little brother — это he. Поставьте is перед подлежащим и сохраните -y в слове crying.",
-"uz": "*Your little brother* — bu *he*. Egadan oldin *is* qoʻying va *crying* soʻzida *-y* ni saqlab qoling."
-},
-"why": {
-"en": "Put is before your little brother and add -ing to cry: Why is your little brother crying at the moment?",
-"ru": "Перед *your little brother* ставится *is*, а к *cry* добавляется *-ing*: *Why is your little brother crying at the moment?*",
-"uz": "*your little brother* dan oldin *is* qoʻyiladi va *cry* ga *-ing* qoʻshiladi: *Why is your little brother crying at the moment?*"
-}
-}
-]
-}
+ {
+  "topic": "en.gram.present-simple.questions",
+  "group": "present-questions",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.present.do-does-person",
+    "title": {
+     "en": "do and does mixed up for subject",
+     "ru": "Перепутаны do и does для подлежащего",
+     "uz": "Ega uchun do va does adashtirilgan"
+    },
+    "affects": [
+     "en.gram.present-simple.questions"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.45
+    },
+    "micro": {
+     "en": "Use *do* with *I*, *you*, *we*, and *they*, and *does* with *he*, *she*, and *it* (*Do you work?*, *Does she live?*).",
+     "ru": "С *I*, *you*, *we* и *they* в вопросе ставится *do*, а с *he*, *she* и *it* — *does* (*Do you work?*, *Does she live?*).",
+     "uz": "Savolda *I*, *you*, *we* va *they* bilan *do*, *he*, *she* va *it* bilan esa *does* ishlatiladi (*Do you work?*, *Does she live?*)."
+    }
+   },
+   {
+    "id": "en.mis.present.s-after-does",
+    "title": {
+     "en": "Verb keeps -s after does in a question",
+     "ru": "Глагол сохраняет -s в вопросе с does",
+     "uz": "does bilan savolda feʼlda -s saqlanib qolgan"
+    },
+    "affects": [
+     "en.gram.present-simple.questions"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.5,
+     "ru": 0.5
+    },
+    "micro": {
+     "en": "In questions with *does*, use the base verb without *-s* (*Does she work?*, not *Does she works?*).",
+     "ru": "В вопросе с *does* смысловой глагол стоит в начальной форме без *-s* (*Does she work?*, а не *Does she works?*).",
+     "uz": "*does* qatnashgan savolda asosiy feʼl *-s* qoʻshimchasisiz keladi (*Does she works?* emas, *Does she work?*)."
+    }
+   },
+   {
+    "id": "en.mis.present.be-in-do-question",
+    "title": {
+     "en": "Using am/is/are instead of do/does with an action verb",
+     "ru": "Использование am/is/are вместо do/does со смысловым глаголом",
+     "uz": "Harakat feʼli bilan do/does oʻrnida am/is/are ishlatilgan"
+    },
+    "affects": [
+     "en.gram.present-simple.questions"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "micro": {
+     "en": "Form questions with action verbs using *do* or *does* + base verb, not *am*, *is*, or *are*.",
+     "ru": "Вопросы со смысловыми глаголами строятся через *do* или *does*, а не через *am*, *is* или *are*.",
+     "uz": "Harakat feʼllari bilan savol *am*, *is* yoki *are* orqali emas, *do* yoki *does* yordamida tuziladi."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "present-questions.do",
+    "difficulty": 1,
+    "stimulus": "___ you walk to school every day?",
+    "answer": "Do",
+    "options": [
+     {
+      "text": "Does",
+      "misconception": "en.mis.present.do-does-person"
+     },
+     {
+      "text": "Are",
+      "misconception": "en.mis.present.be-in-do-question"
+     },
+     {
+      "text": "Is",
+      "misconception": "en.mis.present.be-in-do-question"
+     }
+    ],
+    "hint": {
+     "en": "Check the subject you and the action verb walk.",
+     "ru": "Посмотрите на подлежащее you и глагол действия walk.",
+     "uz": "*you* egasiga va *walk* harakat feʼliga qarang."
+    },
+    "why": {
+     "en": "With you before the action verb walk, start the question with Do: Do you walk to school every day?",
+     "ru": "С местоимением *you* перед глаголом действия *walk* вопрос начинается с *Do*: *Do you walk to school every day?*",
+     "uz": "*you* olmoshi va *walk* harakat feʼli bilan savol *Do* dan boshlanadi: *Do you walk to school every day?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "present-questions.does",
+    "difficulty": 1,
+    "stimulus": "___ she study English at school every day?",
+    "answer": "Does",
+    "options": [
+     {
+      "text": "Do",
+      "misconception": "en.mis.present.do-does-person"
+     },
+     {
+      "text": "Is",
+      "misconception": "en.mis.present.be-in-do-question"
+     },
+     {
+      "text": "Are",
+      "misconception": "en.mis.present.be-in-do-question"
+     }
+    ],
+    "hint": {
+     "en": "Which auxiliary starts a present simple question with she?",
+     "ru": "Какой вспомогательный глагол начинает вопрос в Present Simple с местоимением she?",
+     "uz": "*she* olmoshi bilan Present Simple savoli qaysi yordamchi feʼl bilan boshlanadi?"
+    },
+    "why": {
+     "en": "With she before study, use Does: Does she study English at school every day?",
+     "ru": "С местоимением *she* перед глаголом *study* ставится *Does*: *Does she study English at school every day?*",
+     "uz": "*she* olmoshi va *study* feʼli bilan savol boshida *Does* ishlatiladi: *Does she study English at school every day?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "present-questions.does",
+    "difficulty": 2,
+    "stimulus": "Does your father ___ to work by bus every morning?",
+    "answer": "go",
+    "options": [
+     {
+      "text": "goes",
+      "misconception": "en.mis.present.s-after-does"
+     },
+     {
+      "text": "going",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     },
+     {
+      "text": "to go",
+      "misconception": null
+     }
+    ],
+    "hint": {
+     "en": "The question already has Does at the start. What form does the main verb take?",
+     "ru": "В начале вопроса уже есть Does. В какой форме должен стоять смысловой глагол?",
+     "uz": "Savol boshida *Does* allaqachon bor. Asosiy feʼl qaysi shaklda keladi?"
+    },
+    "why": {
+     "en": "After Does, use the base form go without -es: Does your father go to work by bus every morning?",
+     "ru": "После *Does* используется начальная форма *go* без *-es*: *Does your father go to work by bus every morning?*",
+     "uz": "*Does* dan keyin *-es* qoʻshimchasisiz feʼlning asosiy shakli *go* keladi: *Does your father go to work by bus every morning?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "present-questions.wh-word",
+    "difficulty": 2,
+    "stimulus": "Where ___ they usually play football on Sundays?",
+    "answer": "do",
+    "options": [
+     {
+      "text": "does",
+      "misconception": "en.mis.present.do-does-person"
+     },
+     {
+      "text": "are",
+      "misconception": "en.mis.present.be-in-do-question"
+     },
+     {
+      "text": "is",
+      "misconception": "en.mis.present.be-in-do-question"
+     }
+    ],
+    "hint": {
+     "en": "Look at the subject they and the base verb play.",
+     "ru": "Посмотрите на подлежащее they и начальную форму глагола play.",
+     "uz": "*they* egasiga va *play* asosiy feʼliga qarang."
+    },
+    "why": {
+     "en": "With they before the action verb play, use do after Where: Where do they usually play football on Sundays?",
+     "ru": "С местоимением *they* перед глаголом *play* после *Where* ставится *do*: *Where do they usually play football on Sundays?*",
+     "uz": "*they* olmoshi va *play* feʼli bilan *Where* dan keyin *do* keladi: *Where do they usually play football on Sundays?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "present-questions.mixed",
+    "difficulty": 3,
+    "stimulus": "What time ___ the first bus leave every morning?",
+    "answer": "does",
+    "options": [
+     {
+      "text": "do",
+      "misconception": "en.mis.present.do-does-person"
+     },
+     {
+      "text": "is",
+      "misconception": "en.mis.present.be-in-do-question"
+     },
+     {
+      "text": "are",
+      "misconception": "en.mis.present.be-in-do-question"
+     }
+    ],
+    "hint": {
+     "en": "The subject is the first bus (singular, it), and the main verb is leave.",
+     "ru": "Подлежащее — the first bus (единственное число, it), а смысловой глагол — leave.",
+     "uz": "Ega — *the first bus* (birlikda, *it*), asosiy feʼl esa *leave*."
+    },
+    "why": {
+     "en": "The first bus is singular (it), so use does before the subject: What time does the first bus leave every morning?",
+     "ru": "*The first bus* — единственное число (*it*), поэтому перед подлежащим ставится *does*: *What time does the first bus leave every morning?*",
+     "uz": "*The first bus* — birlikda (*it*), shuning uchun egadan oldin *does* qoʻyiladi: *What time does the first bus leave every morning?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "present-questions.mixed",
+    "difficulty": 3,
+    "stimulus": "___ Timur and Ali always walk home after school?",
+    "answer": "Do",
+    "options": [
+     {
+      "text": "Does",
+      "misconception": "en.mis.present.do-does-person"
+     },
+     {
+      "text": "Are",
+      "misconception": "en.mis.present.be-in-do-question"
+     },
+     {
+      "text": "Is",
+      "misconception": "en.mis.present.be-in-do-question"
+     }
+    ],
+    "hint": {
+     "en": "Timur and Ali are two people (they), and walk is an action verb.",
+     "ru": "Timur and Ali — два человека (they), а walk — глагол действия.",
+     "uz": "*Timur and Ali* — ikki kishi (*they*), *walk* esa harakat feʼli."
+    },
+    "why": {
+     "en": "Timur and Ali equals they, so start the question with Do: Do Timur and Ali always walk home after school?",
+     "ru": "*Timur and Ali* — это *they*, поэтому вопрос начинается с *Do*: *Do Timur and Ali always walk home after school?*",
+     "uz": "*Timur and Ali* — bu *they*, shuning uchun savol *Do* dan boshlanadi: *Do Timur and Ali always walk home after school?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-questions.do",
+    "difficulty": 1,
+    "stimulus": "___ (do) you drink green tea every morning?",
+    "answer": "Do",
+    "accepted": [
+     "Do",
+     "do"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Does",
+      "misconception": "en.mis.present.do-does-person"
+     },
+     {
+      "pattern": "Are",
+      "misconception": "en.mis.present.be-in-do-question"
+     }
+    ],
+    "hint": {
+     "en": "Choose Do or Does to match the subject you.",
+     "ru": "Выберите Do или Does для подлежащего you.",
+     "uz": "*you* egasiga mos ravishda *Do* yoki *Does* ni tanlang."
+    },
+    "why": {
+     "en": "With you, start the question with Do: Do you drink green tea every morning?",
+     "ru": "С местоимением *you* вопрос начинается с *Do*: *Do you drink green tea every morning?*",
+     "uz": "*you* bilan savol *Do* dan boshlanadi: *Do you drink green tea every morning?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-questions.does",
+    "difficulty": 1,
+    "stimulus": "___ (do) he play football on weekends?",
+    "answer": "Does",
+    "accepted": [
+     "Does",
+     "does"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Do",
+      "misconception": "en.mis.present.do-does-person"
+     },
+     {
+      "pattern": "Is",
+      "misconception": "en.mis.present.be-in-do-question"
+     }
+    ],
+    "hint": {
+     "en": "With he, use the third-person form of do at the start.",
+     "ru": "С местоимением he в начале вопроса ставится форма глагола do для 3-го лица.",
+     "uz": "*he* olmoshi bilan savol boshida *do* ning 3-shaxs shakli ishlatiladi."
+    },
+    "why": {
+     "en": "With he, start the question with Does: Does he play football on weekends?",
+     "ru": "С местоимением *he* вопрос начинается с *Does*: *Does he play football on weekends?*",
+     "uz": "*he* bilan savol *Does* dan boshlanadi: *Does he play football on weekends?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-questions.word-order",
+    "difficulty": 2,
+    "stimulus": "___ (you / work) in this supermarket every day?",
+    "answer": "Do you work",
+    "accepted": [
+     "Do you work",
+     "do you work"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "You work",
+      "misconception": "en.mis.present.no-do"
+     },
+     {
+      "pattern": "Does you work",
+      "misconception": "en.mis.present.do-does-person"
+     }
+    ],
+    "hint": {
+     "en": "Which helper starts the question with you, and what form does work take?",
+     "ru": "С какого вспомогательного глагола начинается вопрос с you и какая форма у work?",
+     "uz": "Savol boshida *you* bilan qaysi yordamchi feʼl keladi va *work* qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Form the question with Do + you + work: Do you work in this supermarket every day?",
+     "ru": "Вопрос строится по схеме *Do* + *you* + *work*: *Do you work in this supermarket every day?*",
+     "uz": "Savol *Do* + *you* + *work* tartibida tuziladi: *Do you work in this supermarket every day?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-questions.word-order",
+    "difficulty": 2,
+    "stimulus": "___ (she / read) English books every evening?",
+    "answer": "Does she read",
+    "accepted": [
+     "Does she read",
+     "does she read"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Does she reads",
+      "misconception": "en.mis.present.s-after-does"
+     },
+     {
+      "pattern": "She reads",
+      "misconception": "en.mis.present.no-do"
+     }
+    ],
+    "hint": {
+     "en": "Which helper starts the question with she, and what form does read take?",
+     "ru": "С какого вспомогательного глагола начинается вопрос с she и какая форма у read?",
+     "uz": "Savol boshida *she* bilan qaysi yordamchi feʼl keladi va *read* qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Put Does before she and use the base verb read: Does she read English books every evening?",
+     "ru": "Перед *she* ставится *Does*, а глагол *read* остаётся без *-s*: *Does she read English books every evening?*",
+     "uz": "*she* dan oldin *Does* qoʻyiladi va *read* feʼli *-s* siz keladi: *Does she read English books every evening?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-questions.wh-word",
+    "difficulty": 3,
+    "stimulus": "Where ___ (your parents / shop) on Saturdays?",
+    "answer": "do your parents shop",
+    "accepted": [
+     "do your parents shop"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "your parents shop",
+      "misconception": "en.mis.question.word-order"
+     },
+     {
+      "pattern": "does your parents shop",
+      "misconception": "en.mis.present.do-does-person"
+     }
+    ],
+    "hint": {
+     "en": "Which helper goes after Where with your parents, and what form does shop take?",
+     "ru": "Какой вспомогательный глагол идёт после Where с your parents и какая форма у shop?",
+     "uz": "*Where* dan keyin *your parents* bilan qaysi yordamchi feʼl keladi va *shop* qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "With the plural subject your parents, put do before the subject: Where do your parents shop on Saturdays?",
+     "ru": "С подлежащим во множественном числе *your parents* перед ним ставится *do*: *Where do your parents shop on Saturdays?*",
+     "uz": "Koʻplikdagi *your parents* egasidan oldin *do* qoʻyiladi: *Where do your parents shop on Saturdays?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "present-questions.mixed",
+    "difficulty": 3,
+    "stimulus": "What ___ (your brother / eat) for breakfast every day?",
+    "answer": "does your brother eat",
+    "accepted": [
+     "does your brother eat"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "does your brother eats",
+      "misconception": "en.mis.present.s-after-does"
+     },
+     {
+      "pattern": "your brother eats",
+      "misconception": "en.mis.question.word-order"
+     }
+    ],
+    "hint": {
+     "en": "Which helper goes after What with your brother, and what form does eat take?",
+     "ru": "Какой вспомогательный глагол идёт после What с your brother и какая форма у eat?",
+     "uz": "*What* dan keyin *your brother* bilan qaysi yordamchi feʼl keladi va *eat* qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Put does before your brother and use the base verb eat: What does your brother eat for breakfast every day?",
+     "ru": "Перед *your brother* ставится *does*, а глагол *eat* стоит в начальной форме: *What does your brother eat for breakfast every day?*",
+     "uz": "*your brother* dan oldin *does* qoʻyiladi va *eat* feʼli asosiy shaklda keladi: *What does your brother eat for breakfast every day?*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.present-continuous.affirmative",
+  "group": "continuous-affirmative",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.continuous.missing-ing",
+    "title": {
+     "en": "Missing -ing on main verb after am/is/are",
+     "ru": "Нет окончания -ing у глагола после am/is/are",
+     "uz": "am/is/are dan keyin feʼlda -ing qoʻshimchasi yoʻq"
+    },
+    "affects": [
+     "en.gram.present-continuous.affirmative",
+     "en.gram.present-continuous.questions"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "micro": {
+     "en": "After *am*, *is*, or *are* in the present continuous, add *-ing* to the main verb (*I am reading*, not *I am read*).",
+     "ru": "В Present Continuous после *am*, *is* или *are* к глаголу добавляется *-ing* (*I am reading*, а не *I am read*). ",
+     "uz": "Present Continuous zamonida *am*, *is* yoki *are* dan keyin feʼlga *-ing* qoʻshiladi (*I am read* emas, *I am reading*)."
+    }
+   },
+   {
+    "id": "en.mis.continuous.ing-spelling",
+    "title": {
+     "en": "Spelling error when adding -ing",
+     "ru": "Ошибка в правописании при добавлении -ing",
+     "uz": "-ing qoʻshilganda imlo xatosi"
+    },
+    "affects": [
+     "en.gram.present-continuous.affirmative",
+     "en.gram.present-continuous.questions"
+    ],
+    "origin": "spelling-based",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "micro": {
+     "en": "Drop silent *-e* before *-ing* (*write* — *writing*) and double a single final consonant after one short vowel (*sit* — *sitting*, *run* — *running*). ",
+     "ru": "Немая *-e* перед *-ing* убирается (*write* — *writing*), а одиночная согласная после краткой гласной удваивается (*sit* — *sitting*, *run* — *running*).",
+     "uz": "*-ing* dan oldin talaffuz qilinmaydigan *-e* tushib qoladi (*write* — *writing*), qisqa unlidan keyingi bitta undosh esa ikkilanadi (*sit* — *sitting*, *run* — *running*)."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "continuous-affirmative.pick",
+    "difficulty": 1,
+    "stimulus": "I ___ an English book right now.",
+    "answer": "am reading",
+    "options": [
+     {
+      "text": "reading",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     },
+     {
+      "text": "read",
+      "misconception": "en.mis.present.simple-vs-continuous",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "text": "is reading",
+      "misconception": "en.mis.be.wrong-person"
+     }
+    ],
+    "hint": {
+     "en": "Right now marks an action happening at this moment, and I needs am before the -ing verb.",
+     "ru": "Слова right now указывают на действие прямо сейчас, а перед глаголом на -ing для I нужен am.",
+     "uz": "*right now* ayni damdagi harakatni bildiradi, *I* dan keyin esa *-ing* li feʼldan oldin *am* kerak."
+    },
+    "why": {
+     "en": "For an action happening right now with I, use am + verb-ing: I am reading an English book right now.",
+     "ru": "Для действия, которое идёт *right now*, с *I* ставится *am* + глагол с *-ing*: *I am reading an English book right now.*",
+     "uz": "*right now* sodir boʻlayotgan harakat uchun *I* bilan *am* + *-ing* shakli ishlatiladi: *I am reading an English book right now.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "continuous-affirmative.pick",
+    "difficulty": 1,
+    "stimulus": "Look! The red bus ___ at the stop now.",
+    "answer": "is stopping",
+    "options": [
+     {
+      "text": "stops",
+      "misconception": "en.mis.present.simple-vs-continuous",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "text": "stopping",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     },
+     {
+      "text": "is stop",
+      "misconception": "en.mis.continuous.missing-ing"
+     }
+    ],
+    "hint": {
+     "en": "Look! and now show that the action is happening at this moment.",
+     "ru": "Look! и now показывают, что действие происходит прямо сейчас.",
+     "uz": "*Look!* va *now* harakat ayni paytda boʻlayotganini koʻrsatadi."
+    },
+    "why": {
+     "en": "The red bus is singular (it), and the action is happening now, so use is stopping: Look! The red bus is stopping at the stop now.",
+     "ru": "*The red bus* — единственное число (*it*), а действие происходит прямо сейчас (*now*), поэтому нужно *is stopping*: *Look! The red bus is stopping at the stop now.*",
+     "uz": "*The red bus* — birlikda (*it*), harakat esa hozir (*now*) sodir boʻlmoqda, shuning uchun *is stopping* ishlatiladi: *Look! The red bus is stopping at the stop now.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "continuous-affirmative.context",
+    "difficulty": 2,
+    "stimulus": "Listen! Our English teacher ___ to the class now.",
+    "answer": "is speaking",
+    "options": [
+     {
+      "text": "are speaking",
+      "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "text": "is speak",
+      "misconception": "en.mis.continuous.missing-ing"
+     },
+     {
+      "text": "speaking",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     }
+    ],
+    "hint": {
+     "en": "Our English teacher is singular (he/she), and the main verb needs -ing.",
+     "ru": "Our English teacher — единственное число (he/she), а смысловому глаголу нужно окончание -ing.",
+     "uz": "*Our English teacher* — birlikda (*he/she*), asosiy feʼlga esa *-ing* qoʻshimchasi kerak."
+    },
+    "why": {
+     "en": "Our English teacher is singular (he/she), so use is + speaking: Listen! Our English teacher is speaking to the class now.",
+     "ru": "*Our English teacher* — единственное число (*he/she*), поэтому ставится *is speaking*: *Listen! Our English teacher is speaking to the class now.*",
+     "uz": "*Our English teacher* — birlikda (*he/she*), shuning uchun *is speaking* ishlatiladi: *Listen! Our English teacher is speaking to the class now.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "continuous-affirmative.context",
+    "difficulty": 2,
+    "stimulus": "They ___ football in the school yard at the moment.",
+    "answer": "are playing",
+    "options": [
+     {
+      "text": "play",
+      "misconception": "en.mis.present.simple-vs-continuous",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "text": "playing",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     },
+     {
+      "text": "are play",
+      "misconception": "en.mis.continuous.missing-ing"
+     }
+    ],
+    "hint": {
+     "en": "At the moment marks an action in progress now, and They needs are.",
+     "ru": "Слова at the moment указывают на действие сейчас, а с They нужен глагол are.",
+     "uz": "*at the moment* hozir davom etayotgan harakatni bildiradi, *They* bilan esa *are* kerak."
+    },
+    "why": {
+     "en": "With They and at the moment, use are + playing: They are playing football in the school yard at the moment.",
+     "ru": "С *They* и словами *at the moment* используется *are playing*: *They are playing football in the school yard at the moment.*",
+     "uz": "*They* va *at the moment* bilan *are playing* ishlatiladi: *They are playing football in the school yard at the moment.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "continuous-affirmative.mixed",
+    "difficulty": 3,
+    "stimulus": "My mother and sister ___ dinner in the kitchen now.",
+    "answer": "are cooking",
+    "options": [
+     {
+      "text": "is cooking",
+      "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "text": "are cook",
+      "misconception": "en.mis.continuous.missing-ing"
+     },
+     {
+      "text": "cooking",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     }
+    ],
+    "hint": {
+     "en": "My mother and sister are two people (they). What does the verb need for an action happening now?",
+     "ru": "My mother and sister — два человека (they). Что нужно глаголу для действия, которое идёт сейчас?",
+     "uz": "*My mother and sister* — ikki kishi (*they*). Hozir boʻlayotgan harakat uchun feʼlga nima kerak?"
+    },
+    "why": {
+     "en": "My mother and sister equals they, so use are cooking: My mother and sister are cooking dinner in the kitchen now.",
+     "ru": "*My mother and sister* — это *they*, поэтому ставится *are cooking*: *My mother and sister are cooking dinner in the kitchen now.*",
+     "uz": "*My mother and sister* — bu *they*, shuning uchun *are cooking* ishlatiladi: *My mother and sister are cooking dinner in the kitchen now.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "continuous-affirmative.mixed",
+    "difficulty": 3,
+    "stimulus": "Look! It ___ very hard in Tashkent right now.",
+    "answer": "is raining",
+    "options": [
+     {
+      "text": "rains",
+      "misconception": "en.mis.present.simple-vs-continuous",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "text": "is rain",
+      "misconception": "en.mis.continuous.missing-ing"
+     },
+     {
+      "text": "raining",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     }
+    ],
+    "hint": {
+     "en": "Look! and right now show the rain is falling at this moment.",
+     "ru": "Слова Look! и right now показывают, что дождь идёт прямо сейчас.",
+     "uz": "*Look!* va *right now* soʻzlari yomgʻir ayni damda yogʻayotganini bildiradi."
+    },
+    "why": {
+     "en": "With It and right now, use is + raining: Look! It is raining very hard in Tashkent right now.",
+     "ru": "С *It* и *right now* используется *is raining*: *Look! It is raining very hard in Tashkent right now.*",
+     "uz": "*It* va *right now* bilan *is raining* ishlatiladi: *Look! It is raining very hard in Tashkent right now.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "continuous-affirmative.type",
+    "difficulty": 1,
+    "stimulus": "I ___ (walk) to the market right now.",
+    "answer": "am walking",
+    "accepted": [
+     "am walking",
+     "'m walking"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "walking",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     },
+     {
+      "pattern": "walk",
+      "misconception": "en.mis.present.simple-vs-continuous",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     }
+    ],
+    "hint": {
+     "en": "Right now shows an action in progress. Which two parts does the verb need with I?",
+     "ru": "Right now — действие идёт сейчас. Из каких двух частей состоит глагол с I?",
+     "uz": "*Right now* — harakat hozir davom etmoqda. *I* bilan feʼl qaysi ikki qismdan iborat?"
+    },
+    "why": {
+     "en": "With I and right now, use am walking: I am walking to the market right now.",
+     "ru": "С *I* для действия *right now* ставится *am walking*: *I am walking to the market right now.*",
+     "uz": "*I* bilan *right now* harakati uchun *am walking* ishlatiladi: *I am walking to the market right now.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "continuous-affirmative.type",
+    "difficulty": 1,
+    "stimulus": "She ___ (drink) hot green tea at the moment.",
+    "answer": "is drinking",
+    "accepted": [
+     "is drinking",
+     "'s drinking"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "drinking",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     },
+     {
+      "pattern": "are drinking",
+      "misconception": "en.mis.be.wrong-person"
+     }
+    ],
+    "hint": {
+     "en": "At the moment shows an action in progress. Which two parts does the verb need with She?",
+     "ru": "At the moment — действие идёт сейчас. Из каких двух частей состоит глагол с She?",
+     "uz": "*At the moment* — harakat hozir davom etmoqda. *She* bilan feʼl qaysi ikki qismdan iborat?"
+    },
+    "why": {
+     "en": "With She and at the moment, use is drinking: She is drinking hot green tea at the moment.",
+     "ru": "С *She* и словами *at the moment* используется *is drinking*: *She is drinking hot green tea at the moment.*",
+     "uz": "*She* va *at the moment* bilan *is drinking* ishlatiladi: *She is drinking hot green tea at the moment.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "continuous-affirmative.spelling",
+    "difficulty": 2,
+    "stimulus": "We ___ (sit) on the blue bus now.",
+    "answer": "are sitting",
+    "accepted": [
+     "are sitting",
+     "'re sitting"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "are siting",
+      "misconception": "en.mis.continuous.ing-spelling"
+     },
+     {
+      "pattern": "sitting",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     }
+    ],
+    "hint": {
+     "en": "Which two parts does the verb need with We? Check the spelling: sit ends in one vowel + t.",
+     "ru": "Из каких двух частей состоит глагол с We? Проверьте написание: sit кончается на одну гласную и t.",
+     "uz": "*We* bilan feʼl qaysi ikki qismdan iborat? Imloga qarang: *sit* bitta unli va *t* bilan tugaydi."
+    },
+    "why": {
+     "en": "With We, use are, and double t in sit before -ing: We are sitting on the blue bus now.",
+     "ru": "С *We* ставится *are*, а в *sit* перед *-ing* удваивается *t*: *We are sitting on the blue bus now.*",
+     "uz": "*We* bilan *are* ishlatiladi, *sit* da esa *-ing* dan oldin *t* ikkilanadi: *We are sitting on the blue bus now.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "continuous-affirmative.spelling",
+    "difficulty": 2,
+    "stimulus": "He ___ (write) new English words in his notebook now.",
+    "answer": "is writing",
+    "accepted": [
+     "is writing",
+     "'s writing"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "is writeing",
+      "misconception": "en.mis.continuous.ing-spelling"
+     },
+     {
+      "pattern": "is write",
+      "misconception": "en.mis.continuous.missing-ing"
+     }
+    ],
+    "hint": {
+     "en": "Which two parts does the verb need with He? Check what happens to the final -e of write.",
+     "ru": "Из каких двух частей состоит глагол с He? Проверьте, что происходит с -e на конце write.",
+     "uz": "*He* bilan feʼl qaysi ikki qismdan iborat? *write* oxiridagi *-e* ga nima boʻlishini tekshiring."
+    },
+    "why": {
+     "en": "With He, use is, and drop -e in write before -ing: He is writing new English words in his notebook now.",
+     "ru": "С *He* ставится *is*, а буква *-e* в *write* убирается перед *-ing*: *He is writing new English words in his notebook now.*",
+     "uz": "*He* bilan *is* ishlatiladi, *write* dagi *-e* esa *-ing* dan oldin tushib qoladi: *He is writing new English words in his notebook now.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "continuous-affirmative.mixed",
+    "difficulty": 3,
+    "stimulus": "Look! The boys ___ (run) across the football field now.",
+    "answer": "are running",
+    "accepted": [
+     "are running"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "are runing",
+      "misconception": "en.mis.continuous.ing-spelling"
+     },
+     {
+      "pattern": "is running",
+      "misconception": "en.mis.be.wrong-person"
+     }
+    ],
+    "hint": {
+     "en": "The boys is plural (they). Check the spelling: run ends in one vowel + n.",
+     "ru": "The boys — множественное число (they). Проверьте написание: run кончается на одну гласную и n.",
+     "uz": "*The boys* — koʻplik (*they*). Imloga qarang: *run* bitta unli va *n* bilan tugaydi."
+    },
+    "why": {
+     "en": "The boys equals they, so use are, and double n in run: Look! The boys are running across the football field now.",
+     "ru": "*The boys* — это *they*, поэтому ставится *are*, а в *run* удваивается *n*: *Look! The boys are running across the football field now.*",
+     "uz": "*The boys* — bu *they*, shuning uchun *are* ishlatiladi va *run* da *n* ikkilanadi: *Look! The boys are running across the football field now.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "continuous-affirmative.mixed",
+    "difficulty": 3,
+    "stimulus": "My father ___ (work) in his office right now.",
+    "answer": "is working",
+    "accepted": [
+     "is working",
+     "'s working"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "works",
+      "misconception": "en.mis.present.simple-vs-continuous",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "pattern": "working",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     }
+    ],
+    "hint": {
+     "en": "My father is he, and right now points to an action happening now.",
+     "ru": "My father — это he, а слова right now указывают на действие в момент речи.",
+     "uz": "*My father* — bu *he*, *right now* esa nutq paytidagi harakatni bildiradi."
+    },
+    "why": {
+     "en": "My father is he, and right now marks a current action, so use is working: My father is working in his office right now.",
+     "ru": "*My father* — это *he*, а *right now* обозначает действие сейчас, поэтому нужно *is working*: *My father is working in his office right now.*",
+     "uz": "*My father* — bu *he*, *right now* esa hozirgi harakatni bildiradi, shuning uchun *is working* ishlatiladi: *My father is working in his office right now.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.present-continuous.questions",
+  "group": "continuous-questions",
+  "new_misconceptions": [],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "continuous-questions.yes-no",
+    "difficulty": 1,
+    "stimulus": "___ you listening to the teacher right now?",
+    "answer": "Are",
+    "options": [
+     {
+      "text": "Is",
+      "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "text": "Do",
+      "misconception": "en.mis.be.do-support-question"
+     },
+     {
+      "text": "Am",
+      "misconception": "en.mis.be.wrong-person"
+     }
+    ],
+    "hint": {
+     "en": "Notice the -ing verb listening and the subject you.",
+     "ru": "Обратите внимание на глагол с -ing (listening) и подлежащее you.",
+     "uz": "*-ing* li *listening* feʼliga va *you* egasiga eʼtibor bering."
+    },
+    "why": {
+     "en": "With you before an -ing verb, start the question with Are: Are you listening to the teacher right now?",
+     "ru": "С местоимением *you* перед глаголом на *-ing* вопрос начинается с *Are*: *Are you listening to the teacher right now?*",
+     "uz": "*you* olmoshi va *-ing* li feʼl bilan savol *Are* dan boshlanadi: *Are you listening to the teacher right now?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "continuous-questions.yes-no",
+    "difficulty": 1,
+    "stimulus": "___ he working in the office now?",
+    "answer": "Is",
+    "options": [
+     {
+      "text": "Are",
+      "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "text": "Does",
+      "misconception": "en.mis.be.do-support-question"
+     },
+     {
+      "text": "Do",
+      "misconception": "en.mis.be.do-support-question"
+     }
+    ],
+    "hint": {
+     "en": "Working ends in -ing, and the subject is he.",
+     "ru": "Глагол working оканчивается на -ing, а подлежащее — he.",
+     "uz": "*working* feʼli *-ing* bilan tugaydi, ega esa *he*."
+    },
+    "why": {
+     "en": "With he before working, start the question with Is: Is he working in the office now?",
+     "ru": "С местоимением *he* перед *working* ставится *Is*: *Is he working in the office now?*",
+     "uz": "*he* olmoshi va *working* bilan savol boshida *Is* ishlatiladi: *Is he working in the office now?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "continuous-questions.verb-form",
+    "difficulty": 2,
+    "stimulus": "Are they ___ football in the park at the moment?",
+    "answer": "playing",
+    "options": [
+     {
+      "text": "play",
+      "misconception": "en.mis.continuous.missing-ing"
+     },
+     {
+      "text": "plays",
+      "misconception": "en.mis.continuous.missing-ing"
+     },
+     {
+      "text": "plaing",
+      "misconception": "en.mis.continuous.ing-spelling"
+     }
+    ],
+    "hint": {
+     "en": "The question starts with Are and asks about this moment. Which form of the verb follows the subject?",
+     "ru": "Вопрос начинается с Are и спрашивает о том, что идёт сейчас. Какая форма глагола после подлежащего?",
+     "uz": "Savol *Are* bilan boshlanadi va hozirgi payt haqida. Egadan keyin feʼlning qaysi shakli keladi?"
+    },
+    "why": {
+     "en": "In a present continuous question with Are, the main verb takes -ing: Are they playing football in the park at the moment?",
+     "ru": "В вопросе Present Continuous с *Are* смысловой глагол получает *-ing*: *Are they playing football in the park at the moment?*",
+     "uz": "*Are* qatnashgan Present Continuous savolida asosiy feʼlga *-ing* qoʻshiladi: *Are they playing football in the park at the moment?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "continuous-questions.wh-word",
+    "difficulty": 2,
+    "stimulus": "Where ___ your sister going right now?",
+    "answer": "is",
+    "options": [
+     {
+      "text": "are",
+      "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "text": "does",
+      "misconception": "en.mis.be.do-support-question"
+     },
+     {
+      "text": "do",
+      "misconception": "en.mis.be.do-support-question"
+     }
+    ],
+    "hint": {
+     "en": "Your sister is singular (she), and going has -ing.",
+     "ru": "Your sister — единственное число (she), а у глагола going есть окончание -ing.",
+     "uz": "*Your sister* — birlikda (*she*), *going* feʼlida esa *-ing* bor."
+    },
+    "why": {
+     "en": "Your sister equals she, so use is before the subject: Where is your sister going right now?",
+     "ru": "*Your sister* — это *she*, поэтому перед подлежащим ставится *is*: *Where is your sister going right now?*",
+     "uz": "*Your sister* — bu *she*, shuning uchun egadan oldin *is* qoʻyiladi: *Where is your sister going right now?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "continuous-questions.mixed",
+    "difficulty": 3,
+    "stimulus": "What ___ your parents doing in the garden now?",
+    "answer": "are",
+    "options": [
+     {
+      "text": "is",
+      "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "text": "do",
+      "misconception": "en.mis.be.do-support-question"
+     },
+     {
+      "text": "does",
+      "misconception": "en.mis.be.do-support-question"
+     }
+    ],
+    "hint": {
+     "en": "Your parents is plural (they), and doing ends in -ing.",
+     "ru": "Your parents — множественное число (they), а глагол doing оканчивается на -ing.",
+     "uz": "*Your parents* — koʻplikda (*they*), *doing* feʼli esa *-ing* bilan tugaydi."
+    },
+    "why": {
+     "en": "Your parents equals they, so use are before the subject: What are your parents doing in the garden now?",
+     "ru": "*Your parents* — это *they*, поэтому перед подлежащим ставится *are*: *What are your parents doing in the garden now?*",
+     "uz": "*Your parents* — bu *they*, shuning uchun egadan oldin *are* qoʻyiladi: *What are your parents doing in the garden now?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "continuous-questions.mixed",
+    "difficulty": 3,
+    "stimulus": "Look! ___ the red bus coming down the street now?",
+    "answer": "Is",
+    "options": [
+     {
+      "text": "Are",
+      "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "text": "Does",
+      "misconception": "en.mis.be.do-support-question"
+     },
+     {
+      "text": "Do",
+      "misconception": "en.mis.be.do-support-question"
+     }
+    ],
+    "hint": {
+     "en": "The red bus is singular (it), and coming has -ing.",
+     "ru": "The red bus — единственное число (it), а у глагола coming есть -ing.",
+     "uz": "*The red bus* — birlikda (*it*), *coming* feʼlida esa *-ing* bor."
+    },
+    "why": {
+     "en": "The red bus equals it, so start the question with Is: Look! Is the red bus coming down the street now?",
+     "ru": "*The red bus* — это *it*, поэтому перед подлежащим ставится *Is*: *Look! Is the red bus coming down the street now?*",
+     "uz": "*The red bus* — bu *it*, shuning uchun egadan oldin *Is* qoʻyiladi: *Look! Is the red bus coming down the street now?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "continuous-questions.yes-no",
+    "difficulty": 1,
+    "stimulus": "___ (be) I sitting in your seat right now?",
+    "answer": "Am",
+    "accepted": [
+     "Am",
+     "am"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Is",
+      "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "pattern": "Do",
+      "misconception": "en.mis.be.do-support-question"
+     }
+    ],
+    "hint": {
+     "en": "Put the present form of be for I before the subject.",
+     "ru": "Поставьте форму глагола be для I перед подлежащим.",
+     "uz": "*I* uchun *be* shaklini egadan oldin qoʻying."
+    },
+    "why": {
+     "en": "With I, start the question with Am: Am I sitting in your seat right now?",
+     "ru": "С местоимением *I* вопрос начинается с *Am*: *Am I sitting in your seat right now?*",
+     "uz": "*I* bilan savol *Am* dan boshlanadi: *Am I sitting in your seat right now?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "continuous-questions.yes-no",
+    "difficulty": 1,
+    "stimulus": "___ (be) it raining in Tashkent at the moment?",
+    "answer": "Is",
+    "accepted": [
+     "Is",
+     "is"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Are",
+      "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "pattern": "Does",
+      "misconception": "en.mis.be.do-support-question"
+     }
+    ],
+    "hint": {
+     "en": "Use the form of be for it before the subject.",
+     "ru": "Поставьте перед подлежащим форму глагола be для it.",
+     "uz": "Egadan oldin *it* uchun *be* shaklini qoʻying."
+    },
+    "why": {
+     "en": "With it, start the question with Is: Is it raining in Tashkent at the moment?",
+     "ru": "С местоимением *it* вопрос начинается с *Is*: *Is it raining in Tashkent at the moment?*",
+     "uz": "*it* bilan savol *Is* dan boshlanadi: *Is it raining in Tashkent at the moment?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "continuous-questions.word-order",
+    "difficulty": 2,
+    "stimulus": "___ (you / read) that new book right now?",
+    "answer": "Are you reading",
+    "accepted": [
+     "Are you reading",
+     "are you reading"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "You are reading",
+      "misconception": "en.mis.question.word-order"
+     },
+     {
+      "pattern": "Is you reading",
+      "misconception": "en.mis.be.wrong-person"
+     }
+    ],
+    "hint": {
+     "en": "What starts the question with you, and which form does read take for an action now?",
+     "ru": "С чего начинается вопрос с you и какая форма read нужна для действия сейчас?",
+     "uz": "*you* bilan savol nima bilan boshlanadi va hozirgi harakat uchun *read* qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Put Are before you and add -ing to read: Are you reading that new book right now?",
+     "ru": "В вопросе *Are* стоит перед *you*, а к *read* добавляется *-ing*: *Are you reading that new book right now?*",
+     "uz": "Savolda *Are* shakli *you* dan oldin turadi va *read* ga *-ing* qoʻshiladi: *Are you reading that new book right now?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "continuous-questions.verb-form",
+    "difficulty": 2,
+    "stimulus": "Is she ___ (write) an email to her teacher now?",
+    "answer": "writing",
+    "accepted": [
+     "writing"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "writeing",
+      "misconception": "en.mis.continuous.ing-spelling"
+     },
+     {
+      "pattern": "write",
+      "misconception": "en.mis.continuous.missing-ing"
+     }
+    ],
+    "hint": {
+     "en": "Check the spelling: what happens to the final -e of write?",
+     "ru": "Проверьте написание: что происходит с -e на конце write?",
+     "uz": "Imloga qarang: *write* oxiridagi *-e* ga nima boʻladi?"
+    },
+    "why": {
+     "en": "Drop -e in write and add -ing after Is she: Is she writing an email to her teacher now?",
+     "ru": "В глаголе *write* убирается *-e* перед *-ing*: *Is she writing an email to her teacher now?*",
+     "uz": "*write* feʼlida *-ing* dan oldin *-e* tushib qoladi: *Is she writing an email to her teacher now?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "continuous-questions.wh-word",
+    "difficulty": 3,
+    "stimulus": "Where ___ (Timur and Ali / run) right now?",
+    "answer": "are Timur and Ali running",
+    "accepted": [
+     "are Timur and Ali running"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Timur and Ali are running",
+      "misconception": "en.mis.question.word-order"
+     },
+     {
+      "pattern": "is Timur and Ali running",
+      "misconception": "en.mis.be.wrong-person"
+     }
+    ],
+    "hint": {
+     "en": "Timur and Ali are two people (they). Which form of be comes after Where? Check the spelling of run.",
+     "ru": "Timur and Ali — два человека (they). Какая форма be идёт после Where? Проверьте написание run.",
+     "uz": "*Timur and Ali* — ikki kishi (*they*). *Where* dan keyin *be* ning qaysi shakli keladi? *run* imlosini tekshiring."
+    },
+    "why": {
+     "en": "Put are before the plural subject Timur and Ali and write running: Where are Timur and Ali running right now?",
+     "ru": "Перед подлежащим *Timur and Ali* ставится *are*, а *run* пишется с удвоенной *n*: *Where are Timur and Ali running right now?*",
+     "uz": "*Timur and Ali* egasidan oldin *are* qoʻyiladi va *run* da *n* ikkilanadi: *Where are Timur and Ali running right now?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "continuous-questions.mixed",
+    "difficulty": 3,
+    "stimulus": "Why ___ (your little brother / cry) at the moment?",
+    "answer": "is your little brother crying",
+    "accepted": [
+     "is your little brother crying"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "your little brother is crying",
+      "misconception": "en.mis.question.word-order"
+     },
+     {
+      "pattern": "are your little brother crying",
+      "misconception": "en.mis.be.wrong-person"
+     }
+    ],
+    "hint": {
+     "en": "Your little brother is he. Which form of be comes after Why, and where does the subject go?",
+     "ru": "Your little brother — это he. Какая форма be идёт после Why и где стоит подлежащее?",
+     "uz": "*Your little brother* — *he*. *Why* dan keyin *be* ning qaysi shakli keladi va ega qayerda turadi?"
+    },
+    "why": {
+     "en": "Put is before your little brother and add -ing to cry: Why is your little brother crying at the moment?",
+     "ru": "Перед *your little brother* ставится *is*, а к *cry* добавляется *-ing*: *Why is your little brother crying at the moment?*",
+     "uz": "*your little brother* dan oldin *is* qoʻyiladi va *cry* ga *-ing* qoʻshiladi: *Why is your little brother crying at the moment?*"
+    }
+   }
+  ]
+ }
 ]

@@ -1,1303 +1,1375 @@
 [
-{
-"topic": "en.gram.can.ability",
-"group": "can-ability",
-"new_misconceptions": [
-{
-"id": "en.mis.can.to-infinitive",
-"title": {
-"en": "Using to after can or can't",
-"ru": "Частица to после can или can't",
-"uz": "can yoki can't dan keyin to ishlatilgan"
-},
-"affects": [
-"en.gram.can.ability",
-"en.gram.can.requests"
-],
-"origin": "overgeneralization",
-"l1": {
-"uz": false,
-"ru": false
-},
-"prior": {
-"uz": 0.45,
-"ru": 0.45
-},
-"micro": {
-"en": "Use the base verb directly after *can* or *can't* without *to* (*She can swim*, not *She can to swim*).",
-"ru": "После *can* и *can't* сразу ставится начальная форма глагола без *to* (*She can swim*, а не *She can to swim*).",
-"uz": "*can* va *can't* dan keyin *to* qoʻymasdan toʻgʻridan-toʻgʻri feʼlning asosiy shakli keladi (*She can to swim* emas, *She can swim*)."
-}
-},
-{
-"id": "en.mis.can.third-person-s",
-"title": {
-"en": "Adding -s to can or the verb after can",
-"ru": "Окончание -s у can или у глагола после can",
-"uz": "can ga yoki can dan keyingi feʼlga -s qoʻshilgan"
-},
-"affects": [
-"en.gram.can.ability"
-],
-"origin": "overgeneralization",
-"l1": {
-"uz": false,
-"ru": false
-},
-"prior": {
-"uz": 0.45,
-"ru": 0.45
-},
-"micro": {
-"en": "Never add *-s* to *can* or to the verb after *can* (*He can swim*, not *He cans swim* or *He can swims*).",
-"ru": "Ни к *can*, ни к глаголу после *can* не добавляется *-s* (*He can swim*, а не *He cans swim* или *He can swims*).",
-"uz": "*can* ga ham, *can* dan keyingi feʼlga ham *-s* qoʻshilmaydi (*He cans swim* yoki *He can swims* emas, *He can swim*)."
-}
-},
-{
-"id": "en.mis.can.do-support",
-"title": {
-"en": "Using do/does/don't/doesn't with can",
-"ru": "Использование do/does/don't/doesn't вместе с can",
-"uz": "can bilan birga do/does/don't/doesn't ishlatilgan"
-},
-"affects": [
-"en.gram.can.ability",
-"en.gram.can.requests"
-],
-"origin": "overgeneralization",
-"l1": {
-"uz": false,
-"ru": false
-},
-"prior": {
-"uz": 0.4,
-"ru": 0.4
-},
-"micro": {
-"en": "Do not use *do*, *does*, *don't*, or *doesn't* with *can*. Use *can't* for negatives and put *Can* first in questions.",
-"ru": "С глаголом *can* не используются *do*, *does*, *don't* и *doesn't*. Для отрицания нужно *can't*, а в вопросе *Can* ставится в начало.",
-"uz": "*can* bilan *do*, *does*, *don't* va *doesn't* ishlatilmaydi. Inkor uchun *can't*, savolda esa *Can* gap boshiga qoʻyiladi."
-}
-},
-{
-"id": "en.mis.can.not-before-can",
-"title": {
-"en": "not placed before can",
-"ru": "Частица not поставлена перед can",
-"uz": "not yuklamasi can dan oldin qoʻyilgan"
-},
-"affects": [
-"en.gram.can.ability"
-],
-"origin": "l1-transfer",
-"l1": {
-"uz": false,
-"ru": true
-},
-"prior": {
-"uz": 0.25,
-"ru": 0.35
-},
-"micro": {
-"en": "Put *not* after *can* (*can't* or *cannot*), never before *can* (*I can't drive*, not *I not can drive*).",
-"ru": "Отрицание ставится после *can* (*can't* или *cannot*), а не перед ним (*I can't drive*, а не *I not can drive*).",
-"uz": "Inkor qoʻshimchasi *can* dan oldin emas, keyin qoʻyiladi (*I not can drive* emas, *I can't drive*)."
-}
-}
-],
-"tasks": [
-{
-"type": "choice",
-"family": "can-ability.affirmative",
-"difficulty": 1,
-"stimulus": "She ___ very fast in the school pool.",
-"answer": "can swim",
-"options": [
-{
-"text": "can swims",
-"misconception": "en.mis.can.third-person-s"
-},
-{
-"text": "can to swim",
-"misconception": "en.mis.can.to-infinitive"
-}
-],
-"hint": {
-"en": "After can, use the base verb without -s and without to.",
-"ru": "После can ставится начальная форма глагола без -s и без to.",
-"uz": "*can* dan keyin *-s* va *to* qoʻshimchalarisiz feʼlning asosiy shakli keladi."
-},
-"why": {
-"en": "After can, use the base form swim without -s or to: She can swim very fast in the school pool.",
-"ru": "После *can* глагол стоит в начальной форме без *-s* и *to*: *She can swim very fast in the school pool.*",
-"uz": "*can* dan keyin feʼl *-s* va *to* siz asosiy shaklda keladi: *She can swim very fast in the school pool.*"
-}
-},
-{
-"type": "choice",
-"family": "can-ability.negative",
-"difficulty": 1,
-"stimulus": "I ___ a car because I am sixteen.",
-"answer": "can't drive",
-"options": [
-{
-"text": "don't can drive",
-"misconception": "en.mis.can.do-support"
-},
-{
-"text": "can't to drive",
-"misconception": "en.mis.can.to-infinitive"
-}
-],
-"hint": {
-"en": "Make can negative directly with can't, followed by the base verb without to.",
-"ru": "Отрицание образуется напрямую через can't, а после него ставится глагол без to.",
-"uz": "Boʻlishsiz shakl toʻgʻridan-toʻgʻri *can't* bilan yasaladi va undan keyin *to* siz feʼl keladi."
-},
-"why": {
-"en": "Use can't + base verb drive without don't or to: I can't drive a car because I am sixteen.",
-"ru": "Для отрицания используется *can't* и начальная форма *drive* без *don't* и *to*: *I can't drive a car because I am sixteen.*",
-"uz": "Boʻlishsiz gapda *don't* va *to* siz *can't drive* ishlatiladi: *I can't drive a car because I am sixteen.*"
-}
-},
-{
-"type": "choice",
-"family": "can-ability.affirmative",
-"difficulty": 2,
-"stimulus": "My brother ___ English and Russian very well.",
-"answer": "can speak",
-"options": [
-{
-"text": "cans speak",
-"misconception": "en.mis.can.third-person-s"
-},
-{
-"text": "can speaks",
-"misconception": "en.mis.can.third-person-s"
-}
-],
-"hint": {
-"en": "Can never takes -s, and the verb after can stays in the base form.",
-"ru": "Глагол can никогда не получает -s, а следующий глагол остаётся в начальной форме.",
-"uz": "*can* ga hech qachon *-s* qoʻshilmaydi, undan keyingi feʼl ham asosiy shaklda qoladi."
-},
-"why": {
-"en": "Neither can nor speak takes -s with My brother: My brother can speak English and Russian very well.",
-"ru": "Ни *can*, ни *speak* не получают *-s* с подлежащим *My brother*: *My brother can speak English and Russian very well.*",
-"uz": "*My brother* egasi bilan *can* ga ham, *speak* ga ham *-s* qoʻshilmaydi: *My brother can speak English and Russian very well.*"
-}
-},
-{
-"type": "choice",
-"family": "can-ability.negative",
-"difficulty": 2,
-"stimulus": "Timur ___ to football practice today because he is sick.",
-"answer": "can't come",
-"options": [
-{
-"text": "doesn't can come",
-"misconception": "en.mis.can.do-support"
-},
-{
-"text": "can't comes",
-"misconception": "en.mis.can.third-person-s"
-}
-],
-"hint": {
-"en": "Do not use doesn't with can, and keep come in its base form.",
-"ru": "Не используйте doesn't вместе с can, а глагол come оставьте в начальной форме.",
-"uz": "*can* bilan *doesn't* ishlatmang va *come* feʼlini asosiy shaklda qoldiring."
-},
-"why": {
-"en": "Use can't + base verb come without doesn't or -s: Timur can't come to football practice today because he is sick.",
-"ru": "С *Timur* используется *can't* и начальная форма *come* без *doesn't* и *-s*: *Timur can't come to football practice today because he is sick.*",
-"uz": "*Timur* bilan *doesn't* va *-s* siz *can't come* ishlatiladi: *Timur can't come to football practice today because he is sick.*"
-}
-},
-{
-"type": "choice",
-"family": "can-ability.question",
-"difficulty": 3,
-"stimulus": "___ your little sister ride a bicycle in the park?",
-"answer": "Can",
-"options": [
-{
-"text": "Does can",
-"misconception": "en.mis.can.do-support"
-},
-{
-"text": "Cans",
-"misconception": "en.mis.can.third-person-s"
-}
-],
-"hint": {
-"en": "Start the question directly with Can without does and without -s.",
-"ru": "Начните вопрос сразу со слова Can без does и без окончания -s.",
-"uz": "Savolni *does* va *-s* siz toʻgʻridan-toʻgʻri *Can* bilan boshlang."
-},
-"why": {
-"en": "Put Can directly before the subject without does or -s: Can your little sister ride a bicycle in the park?",
-"ru": "В вопросе *Can* ставится перед подлежащим без *does* и *-s*: *Can your little sister ride a bicycle in the park?*",
-"uz": "Savolda *Can* egadan oldin *does* va *-s* siz qoʻyiladi: *Can your little sister ride a bicycle in the park?*"
-}
-},
-{
-"type": "choice",
-"family": "can-ability.mixed",
-"difficulty": 3,
-"stimulus": "Our new teacher ___ very clearly on the whiteboard.",
-"answer": "can write",
-"options": [
-{
-"text": "can to write",
-"misconception": "en.mis.can.to-infinitive"
-},
-{
-"text": "can writes",
-"misconception": "en.mis.can.third-person-s"
-}
-],
-"hint": {
-"en": "Use can + the base verb write without to and without -s.",
-"ru": "Используйте can + начальную форму write без частицы to и без -s.",
-"uz": "*can* + *write* ning asosiy shaklini *to* va *-s* siz yozing."
-},
-"why": {
-"en": "Use can + base verb write without to or -s: Our new teacher can write very clearly on the whiteboard.",
-"ru": "После *can* ставится начальная форма *write* без *to* и *-s*: *Our new teacher can write very clearly on the whiteboard.*",
-"uz": "*can* dan keyin *to* va *-s* siz asosiy shakl *write* keladi: *Our new teacher can write very clearly on the whiteboard.*"
-}
-},
-{
-"type": "gap_fill",
-"family": "can-ability.affirmative",
-"difficulty": 1,
-"stimulus": "He ___ (can / play) football very well.",
-"answer": "can play",
-"accepted": [
-"can play"
-],
-"expected_wrong": [
-{
-"pattern": "can plays",
-"misconception": "en.mis.can.third-person-s"
-},
-{
-"pattern": "can to play",
-"misconception": "en.mis.can.to-infinitive"
-}
-],
-"hint": {
-"en": "Write can + base verb play without -s and without to.",
-"ru": "Напишите can + начальную форму play без -s и без to.",
-"uz": "*can* + *play* asosiy shaklini *-s* va *to* siz yozing."
-},
-"why": {
-"en": "With He, use can + base verb play without -s: He can play football very well.",
-"ru": "С местоимением *He* пишется *can play* без *-s*: *He can play football very well.*",
-"uz": "*He* olmoshi bilan *-s* siz *can play* yoziladi: *He can play football very well.*"
-}
-},
-{
-"type": "gap_fill",
-"family": "can-ability.negative",
-"difficulty": 1,
-"stimulus": "We ___ (can't / see) the mountains today because it is cloudy.",
-"answer": "can't see",
-"accepted": [
-"can't see",
-"cannot see",
-"can not see"
-],
-"expected_wrong": [
-{
-"pattern": "don't can see",
-"misconception": "en.mis.can.do-support"
-},
-{
-"pattern": "can't to see",
-"misconception": "en.mis.can.to-infinitive"
-}
-],
-"hint": {
-"en": "Put can't directly before the base verb see.",
-"ru": "Поставьте can't сразу перед начальной формой глагола see.",
-"uz": "*can't* ni *see* asosiy feʼlidan oldin qoʻying."
-},
-"why": {
-"en": "Use can't + base verb see without don't or to: We can't see the mountains today because it is cloudy.",
-"ru": "Для отрицания используется *can't see* без *don't* и *to*: *We can't see the mountains today because it is cloudy.*",
-"uz": "Boʻlishsiz gapda *don't* va *to* siz *can't see* ishlatiladi: *We can't see the mountains today because it is cloudy.*"
-}
-},
-{
-"type": "gap_fill",
-"family": "can-ability.affirmative",
-"difficulty": 2,
-"stimulus": "Lola ___ (can / cook) delicious plov for the whole family.",
-"answer": "can cook",
-"accepted": [
-"can cook"
-],
-"expected_wrong": [
-{
-"pattern": "cans cook",
-"misconception": "en.mis.can.third-person-s"
-},
-{
-"pattern": "can cooks",
-"misconception": "en.mis.can.third-person-s"
-}
-],
-"hint": {
-"en": "Do not add -s to can or cook after Lola.",
-"ru": "Не добавляйте -s ни к can, ни к cook после имени Lola.",
-"uz": "*Lola* nomidan keyin *can* ga ham, *cook* ga ham *-s* qoʻshmang."
-},
-"why": {
-"en": "With Lola, can and cook stay without -s: Lola can cook delicious plov for the whole family.",
-"ru": "После *Lola* глаголы *can* и *cook* пишутся без *-s*: *Lola can cook delicious plov for the whole family.*",
-"uz": "*Lola* dan keyin *can* va *cook* *-s* siz yoziladi: *Lola can cook delicious plov for the whole family.*"
-}
-},
-{
-"type": "gap_fill",
-"family": "can-ability.negative",
-"difficulty": 2,
-"stimulus": "My grandmother ___ (can't / read) small letters without glasses.",
-"answer": "can't read",
-"accepted": [
-"can't read",
-"cannot read",
-"can not read"
-],
-"expected_wrong": [
-{
-"pattern": "not can read",
-"misconception": "en.mis.can.not-before-can"
-},
-{
-"pattern": "can't reads",
-"misconception": "en.mis.can.third-person-s"
-}
-],
-"hint": {
-"en": "Put not after can (can't) and keep read in its base form.",
-"ru": "Отрицание ставится после can (can't), а глагол read остаётся в начальной форме.",
-"uz": "Inkor *can* dan keyin (*can't*) qoʻyiladi, *read* esa asosiy shaklda qoladi."
-},
-"why": {
-"en": "Use can't + base verb read: My grandmother can't read small letters without glasses.",
-"ru": "Используется форма *can't* и начальная форма *read*: *My grandmother can't read small letters without glasses.*",
-"uz": "*can't* shakli va asosiy shakl *read* ishlatiladi: *My grandmother can't read small letters without glasses.*"
-}
-},
-{
-"type": "gap_fill",
-"family": "can-ability.question",
-"difficulty": 3,
-"stimulus": "___ (can / you / hear) the teacher from the back desk?",
-"answer": "Can you hear",
-"accepted": [
-"Can you hear",
-"can you hear"
-],
-"expected_wrong": [
-{
-"pattern": "Do you can hear",
-"misconception": "en.mis.can.do-support"
-},
-{
-"pattern": "You can hear",
-"misconception": "en.mis.question.word-order"
-}
-],
-"hint": {
-"en": "Put Can before the subject you, followed by the base verb hear.",
-"ru": "Поставьте Can перед подлежащим you, а затем начальную форму hear.",
-"uz": "*Can* ni *you* egasidan oldin qoʻying, keyin esa *hear* asosiy shaklini yozing."
-},
-"why": {
-"en": "Form the question with Can + you + hear without do: Can you hear the teacher from the back desk?",
-"ru": "Вопрос строится по схеме *Can* + *you* + *hear* без *do*: *Can you hear the teacher from the back desk?*",
-"uz": "Savol *do* siz *Can* + *you* + *hear* tartibida tuziladi: *Can you hear the teacher from the back desk?*"
-}
-},
-{
-"type": "gap_fill",
-"family": "can-ability.mixed",
-"difficulty": 3,
-"stimulus": "The red bus ___ (can't / stop) here because the road is narrow.",
-"answer": "can't stop",
-"accepted": [
-"can't stop",
-"cannot stop",
-"can not stop"
-],
-"expected_wrong": [
-{
-"pattern": "doesn't can stop",
-"misconception": "en.mis.can.do-support"
-},
-{
-"pattern": "can't to stop",
-"misconception": "en.mis.can.to-infinitive"
-}
-],
-"hint": {
-"en": "Use can't + base verb stop without doesn't and without to.",
-"ru": "Используйте can't + начальную форму stop без doesn't и без to.",
-"uz": "*doesn't* va *to* siz *can't* + *stop* asosiy shaklini yozing."
-},
-"why": {
-"en": "Use can't + base verb stop: The red bus can't stop here because the road is narrow.",
-"ru": "С подлежащим *The red bus* используется *can't stop* без *doesn't* и *to*: *The red bus can't stop here because the road is narrow.*",
-"uz": "*The red bus* egasi bilan *doesn't* va *to* siz *can't stop* ishlatiladi: *The red bus can't stop here because the road is narrow.*"
-}
-}
-]
-},
-{
-"topic": "en.gram.can.requests",
-"group": "can-requests",
-"new_misconceptions": [
-{
-"id": "en.mis.can.ing-after-can",
-"title": {
-"en": "Using -ing verb after Can I / Can you",
-"ru": "Окончание -ing у глагола после Can I / Can you",
-"uz": "Can I / Can you dan keyin feʼlga -ing qoʻshilgan"
-},
-"affects": [
-"en.gram.can.requests",
-"en.gram.can.ability"
-],
-"origin": "form-confusion",
-"l1": {
-"uz": false,
-"ru": false
-},
-"prior": {
-"uz": 0.3,
-"ru": 0.3
-},
-"micro": {
-"en": "After *Can I* or *Can you*, use the base verb without *-ing* (*Can you help me?*, not *Can you helping me?*).",
-"ru": "После *Can I* и *Can you* ставится начальная форма глагола без *-ing* (*Can you help me?*, а не *Can you helping me?*).",
-"uz": "*Can I* va *Can you* dan keyin *-ing* qoʻshimchasisiz feʼlning asosiy shakli keladi (*Can you helping me?* emas, *Can you help me?*)."
-}
-}
-],
-"tasks": [
-{
-"type": "choice",
-"family": "can-requests.permission",
-"difficulty": 1,
-"stimulus": "It is very hot in class. ___ open the window, please?",
-"answer": "Can I",
-"options": [
-{
-"text": "Do I can",
-"misconception": "en.mis.can.do-support"
-},
-{
-"text": "I can",
-"misconception": "en.mis.question.word-order"
-}
-],
-"hint": {
-"en": "To ask permission in a question, put Can before I without do.",
-"ru": "Чтобы вежливо спросить разрешения, поставьте Can перед I без глагола do.",
-"uz": "Ruxsat soʻrash uchun *do* siz *Can* ni *I* dan oldin qoʻying."
-},
-"why": {
-"en": "Ask for permission with Can I at the start of the question: Can I open the window, please?",
-"ru": "Для просьбы о разрешении вопрос начинается с *Can I*: *Can I open the window, please?*",
-"uz": "Ruxsat soʻrashda savol *Can I* bilan boshlanadi: *Can I open the window, please?*"
-}
-},
-{
-"type": "choice",
-"family": "can-requests.favor",
-"difficulty": 1,
-"stimulus": "This bag is very heavy. ___ help me carry it, please?",
-"answer": "Can you",
-"options": [
-{
-"text": "Do you can",
-"misconception": "en.mis.can.do-support"
-},
-{
-"text": "You can",
-"misconception": "en.mis.question.word-order"
-}
-],
-"hint": {
-"en": "Start a polite request question with Can before you.",
-"ru": "Начните вежливую просьбу со слова Can перед you.",
-"uz": "Muloyim iltimosni *you* dan oldin *Can* qoʻyib boshlang."
-},
-"why": {
-"en": "Make a polite request with Can you before help: Can you help me carry it, please?",
-"ru": "Вежливая просьба строится с *Can you* перед глаголом *help*: *Can you help me carry it, please?*",
-"uz": "Muloyim iltimos *help* feʼlidan oldin *Can you* qoʻyib tuziladi: *Can you help me carry it, please?*"
-}
-},
-{
-"type": "choice",
-"family": "can-requests.verb-form",
-"difficulty": 2,
-"stimulus": "Excuse me, can I ___ your pen for a minute?",
-"answer": "use",
-"options": [
-{
-"text": "to use",
-"misconception": "en.mis.can.to-infinitive"
-},
-{
-"text": "using",
-"misconception": "en.mis.can.ing-after-can"
-}
-],
-"hint": {
-"en": "After can I, use the bare base verb without to and without -ing.",
-"ru": "После can I ставится начальная форма глагола без to и без -ing.",
-"uz": "*can I* dan keyin *to* va *-ing* siz feʼlning asosiy shakli keladi."
-},
-"why": {
-"en": "After can I, use the base verb use without to or -ing: Excuse me, can I use your pen for a minute?",
-"ru": "После *can I* нужна начальная форма *use* без *to* и *-ing*: *Excuse me, can I use your pen for a minute?*",
-"uz": "*can I* dan keyin *to* va *-ing* siz asosiy shakl *use* ishlatiladi: *Excuse me, can I use your pen for a minute?*"
-}
-},
-{
-"type": "choice",
-"family": "can-requests.verb-form",
-"difficulty": 2,
-"stimulus": "Please speak slowly. Can you ___ that word again?",
-"answer": "say",
-"options": [
-{
-"text": "to say",
-"misconception": "en.mis.can.to-infinitive"
-},
-{
-"text": "saying",
-"misconception": "en.mis.can.ing-after-can"
-}
-],
-"hint": {
-"en": "Choose the base verb form after Can you.",
-"ru": "Выберите начальную форму глагола после Can you.",
-"uz": "*Can you* dan keyin feʼlning asosiy shaklini tanlang."
-},
-"why": {
-"en": "Use the base verb say after Can you: Can you say that word again?",
-"ru": "После *Can you* ставится начальная форма *say*: *Can you say that word again?*",
-"uz": "*Can you* dan keyin feʼlning asosiy shakli *say* ishlatiladi: *Can you say that word again?*"
-}
-},
-{
-"type": "choice",
-"family": "can-requests.permission",
-"difficulty": 3,
-"stimulus": "Teacher, I finished my test. ___ go outside now?",
-"answer": "Can I",
-"options": [
-{
-"text": "Am I",
-"misconception": "en.mis.be.am-agree"
-},
-{
-"text": "Do I can",
-"misconception": "en.mis.can.do-support"
-}
-],
-"hint": {
-"en": "Go is a base verb, and the student is asking permission from the teacher.",
-"ru": "Go — начальная форма глагола, а ученик спрашивает разрешения у учителя.",
-"uz": "*Go* — feʼlning asosiy shakli, oʻquvchi esa oʻqituvchidan ruxsat soʻramoqda."
-},
-"why": {
-"en": "Use Can I before go to ask permission: Can I go outside now?",
-"ru": "Чтобы спросить разрешения перед *go*, используется *Can I*: *Can I go outside now?*",
-"uz": "Ruxsat soʻrash uchun *go* dan oldin *Can I* ishlatiladi: *Can I go outside now?*"
-}
-},
-{
-"type": "choice",
-"family": "can-requests.mixed",
-"difficulty": 3,
-"stimulus": "We are lost in Tashkent. Can you ___ us the station?",
-"answer": "show",
-"options": [
-{
-"text": "to show",
-"misconception": "en.mis.can.to-infinitive"
-},
-{
-"text": "showing",
-"misconception": "en.mis.can.ing-after-can"
-}
-],
-"hint": {
-"en": "After Can you, put the base verb directly without to or -ing.",
-"ru": "После Can you ставится начальная форма глагола без to и -ing.",
-"uz": "*Can you* dan keyin *to* va *-ing* siz feʼlning asosiy shakli qoʻyiladi."
-},
-"why": {
-"en": "After Can you, use the base form show: Can you show us the station?",
-"ru": "После *Can you* используется начальная форма *show*: *Can you show us the station?*",
-"uz": "*Can you* dan keyin asosiy shakl *show* ishlatiladi: *Can you show us the station?*"
-}
-},
-{
-"type": "gap_fill",
-"family": "can-requests.permission",
-"difficulty": 1,
-"stimulus": "___ (can / I / sit) next to you on the bus?",
-"answer": "Can I sit",
-"accepted": [
-"Can I sit",
-"can I sit"
-],
-"expected_wrong": [
-{
-"pattern": "Can I to sit",
-"misconception": "en.mis.can.to-infinitive"
-},
-{
-"pattern": "Do I can sit",
-"misconception": "en.mis.can.do-support"
-}
-],
-"hint": {
-"en": "Put Can before I, then the base verb sit without to.",
-"ru": "Поставьте Can перед I, а затем начальную форму sit без to.",
-"uz": "*Can* ni *I* dan oldin qoʻying, keyin esa *to* siz *sit* asosiy shaklini yozing."
-},
-"why": {
-"en": "Form the permission question with Can + I + sit: Can I sit next to you on the bus?",
-"ru": "Вопрос-просьба строится по схеме *Can* + *I* + *sit*: *Can I sit next to you on the bus?*",
-"uz": "Ruxsat savoli *Can* + *I* + *sit* tartibida tuziladi: *Can I sit next to you on the bus?*"
-}
-},
-{
-"type": "gap_fill",
-"family": "can-requests.favor",
-"difficulty": 1,
-"stimulus": "___ (can / you / close) the classroom door, please?",
-"answer": "Can you close",
-"accepted": [
-"Can you close",
-"can you close"
-],
-"expected_wrong": [
-{
-"pattern": "Can you to close",
-"misconception": "en.mis.can.to-infinitive"
-},
-{
-"pattern": "You can close",
-"misconception": "en.mis.question.word-order"
-}
-],
-"hint": {
-"en": "Start with Can before you, followed by the base form close.",
-"ru": "Начните с Can перед you, затем поставьте начальную форму close.",
-"uz": "*you* dan oldin *Can* qoʻyib boshlang, keyin *close* asosiy shaklini yozing."
-},
-"why": {
-"en": "Put Can before you and use the base verb close: Can you close the classroom door, please?",
-"ru": "В просьбе *Can* ставится перед *you*, а глагол *close* стоит без *to*: *Can you close the classroom door, please?*",
-"uz": "Iltimosda *Can* shakli *you* dan oldin qoʻyiladi va *close* feʼli *to* siz keladi: *Can you close the classroom door, please?*"
-}
-},
-{
-"type": "gap_fill",
-"family": "can-requests.permission",
-"difficulty": 2,
-"stimulus": "I forgot my water bottle. ___ (can / I / drink) some water?",
-"answer": "Can I drink",
-"accepted": [
-"Can I drink",
-"can I drink"
-],
-"expected_wrong": [
-{
-"pattern": "Can I drinking",
-"misconception": "en.mis.can.ing-after-can"
-},
-{
-"pattern": "I can drink",
-"misconception": "en.mis.question.word-order"
-}
-],
-"hint": {
-"en": "Use question word order Can I + base verb drink.",
-"ru": "Используйте вопросительный порядок слов Can I + начальная форма drink.",
-"uz": "Savol soʻz tartibida *Can I* + *drink* asosiy shaklini yozing."
-},
-"why": {
-"en": "Put Can before I and keep drink in the base form: Can I drink some water?",
-"ru": "В вопросе *Can* стоит перед *I*, а глагол *drink* используется в начальной форме: *Can I drink some water?*",
-"uz": "Savolda *Can* shakli *I* dan oldin turadi va *drink* feʼli asosiy shaklda keladi: *Can I drink some water?*"
-}
-},
-{
-"type": "gap_fill",
-"family": "can-requests.favor",
-"difficulty": 2,
-"stimulus": "I don't understand this rule. ___ (can / you / help) me?",
-"answer": "Can you help",
-"accepted": [
-"Can you help",
-"can you help"
-],
-"expected_wrong": [
-{
-"pattern": "Do you can help",
-"misconception": "en.mis.can.do-support"
-},
-{
-"pattern": "Can you to help",
-"misconception": "en.mis.can.to-infinitive"
-}
-],
-"hint": {
-"en": "Ask for help with Can you + base verb help without do or to.",
-"ru": "Попросите о помощи с помощью Can you + начальная форма help без do и to.",
-"uz": "*do* va *to* siz *Can you* + *help* asosiy shakli bilan yordam soʻrang."
-},
-"why": {
-"en": "Use Can you + base verb help without do or to: Can you help me?",
-"ru": "Просьба строится через *Can you help* без *do* и *to*: *Can you help me?*",
-"uz": "Iltimos *do* va *to* siz *Can you help* orqali tuziladi: *Can you help me?*"
-}
-},
-{
-"type": "gap_fill",
-"family": "can-requests.mixed",
-"difficulty": 3,
-"stimulus": "Excuse me, ___ (can / we / take) a photo near this building?",
-"answer": "can we take",
-"accepted": [
-"can we take",
-"Can we take"
-],
-"expected_wrong": [
-{
-"pattern": "can we to take",
-"misconception": "en.mis.can.to-infinitive"
-},
-{
-"pattern": "we can take",
-"misconception": "en.mis.question.word-order"
-}
-],
-"hint": {
-"en": "Put can before we in the question, followed by take without to.",
-"ru": "В вопросе поставьте can перед we, а затем глагол take без to.",
-"uz": "Savolda *can* ni *we* dan oldin qoʻying, keyin *to* siz *take* feʼlini yozing."
-},
-"why": {
-"en": "Put can before we and use the base form take: Excuse me, can we take a photo near this building?",
-"ru": "В вопросе *can* ставится перед *we*, а глагол *take* идёт без *to*: *Excuse me, can we take a photo near this building?*",
-"uz": "Savolda *can* shakli *we* dan oldin qoʻyiladi va *take* feʼli *to* siz keladi: *Excuse me, can we take a photo near this building?*"
-}
-},
-{
-"type": "gap_fill",
-"family": "can-requests.mixed",
-"difficulty": 3,
-"stimulus": "The shop is busy. ___ (can / you / wait) five minutes, please?",
-"answer": "Can you wait",
-"accepted": [
-"Can you wait",
-"can you wait"
-],
-"expected_wrong": [
-{
-"pattern": "Can you waiting",
-"misconception": "en.mis.can.ing-after-can"
-},
-{
-"pattern": "Do you can wait",
-"misconception": "en.mis.can.do-support"
-}
-],
-"hint": {
-"en": "Form the request with Can you + the base verb wait.",
-"ru": "Образуйте просьбу с помощью Can you + начальная форма глагола wait.",
-"uz": "Iltimosni *Can you* + *wait* feʼlining asosiy shakli bilan tuzing."
-},
-"why": {
-"en": "Use Can you + base verb wait: Can you wait five minutes, please?",
-"ru": "Используется *Can you* и начальная форма *wait*: *Can you wait five minutes, please?*",
-"uz": "*Can you* va asosiy shakl *wait* ishlatiladi: *Can you wait five minutes, please?*"
-}
-}
-]
-},
-{
-"topic": "en.gram.imperative",
-"group": "imperative",
-"new_misconceptions": [
-{
-"id": "en.mis.imperative.include-subject",
-"title": {
-"en": "Adding you before an imperative verb",
-"ru": "Подлежащее you в повелительном наклонении",
-"uz": "Buyruq gapda feʼldan oldin you egasi qoʻshilgan"
-},
-"affects": [
-"en.gram.imperative"
-],
-"origin": "l1-transfer",
-"l1": {
-"uz": false,
-"ru": true
-},
-"prior": {
-"uz": 0.3,
-"ru": 0.4
-},
-"micro": {
-"en": "In commands and instructions, start directly with the base verb without *you* (*Open the door*, not *You open the door*).",
-"ru": "В просьбах и инструкциях предложение начинается сразу с глагола без *you* (*Open the door*, а не *You open the door*).",
-"uz": "Buyruq va koʻrsatmalarda gap *you* siz, toʻgʻridan-toʻgʻri feʼl bilan boshlanadi (*You open the door* emas, *Open the door*)."
-}
-},
-{
-"id": "en.mis.imperative.no-dont",
-"title": {
-"en": "Using not without don't in negative imperatives",
-"ru": "Отрицание not без don't в повелительном наклонении",
-"uz": "Boʻlishsiz buyruq gapda don't oʻrnida faqat not ishlatilgan"
-},
-"affects": [
-"en.gram.imperative"
-],
-"origin": "l1-transfer",
-"l1": {
-"uz": true,
-"ru": true
-},
-"prior": {
-"uz": 0.45,
-"ru": 0.45
-},
-"micro": {
-"en": "For negative commands and warnings, put *Don't* before the base verb (*Don't run*, not *Not run*).",
-"ru": "Для запрета и предупреждения перед глаголом ставится *Don't*, а не просто *Not* (*Don't run*, а не *Not run*).",
-"uz": "Taqiq va ogohlantirish uchun feʼldan oldin shunchaki *Not* emas, *Don't* qoʻyiladi (*Not run* emas, *Don't run*)."
-}
-},
-{
-"id": "en.mis.imperative.to-infinitive",
-"title": {
-"en": "Using to before an imperative verb",
-"ru": "Частица to в повелительном наклонении",
-"uz": "Buyruq gapda feʼldan oldin to ishlatilgan"
-},
-"affects": [
-"en.gram.imperative"
-],
-"origin": "overgeneralization",
-"l1": {
-"uz": false,
-"ru": false
-},
-"prior": {
-"uz": 0.35,
-"ru": 0.35
-},
-"micro": {
-"en": "Use the bare base verb without *to* in imperatives (*Open your book*, *Don't run*, not *To open* or *Don't to run*).",
-"ru": "В повелительном наклонении глагол используется без частицы *to* (*Open your book*, *Don't run*, а не *To open* или *Don't to run*).",
-"uz": "Buyruq maylida feʼl *to* yuklamasisiz ishlatiladi (*To open* yoki *Don't to run* emas, *Open your book*, *Don't run*)."
-}
-},
-{
-"id": "en.mis.imperative.doesnt-instead-of-dont",
-"title": {
-"en": "Using doesn't instead of don't in negative imperatives",
-"ru": "Использование doesn't вместо don't в запрете",
-"uz": "Boʻlishsiz buyruq gapda don't oʻrnida doesn't ishlatilgan"
-},
-"affects": [
-"en.gram.imperative"
-],
-"origin": "form-confusion",
-"l1": {
-"uz": false,
-"ru": false
-},
-"prior": {
-"uz": 0.3,
-"ru": 0.3
-},
-"micro": {
-"en": "Negative imperatives always begin with *Don't*, never *Doesn't* (*Don't touch*, not *Doesn't touch*).",
-"ru": "Отрицательное повелительное наклонение всегда начинается с *Don't*, а не с *Doesn't* (*Don't touch*, а не *Doesn't touch*).",
-"uz": "Boʻlishsiz buyruq gap har doim *Doesn't* emas, *Don't* bilan boshlanadi (*Doesn't touch* emas, *Don't touch*)."
-}
-}
-],
-"tasks": [
-{
-"type": "choice",
-"family": "imperative.affirmative",
-"difficulty": 1,
-"stimulus": "___ the door, please — it is cold in the room.",
-"answer": "Close",
-"options": [
-{
-"text": "You close",
-"misconception": "en.mis.imperative.include-subject"
-},
-{
-"text": "To close",
-"misconception": "en.mis.imperative.to-infinitive"
-}
-],
-"hint": {
-"en": "Start a request or instruction directly with the base verb without you and without to.",
-"ru": "Начните просьбу или инструкцию сразу с глагола без you и без частицы to.",
-"uz": "Iltimos yoki koʻrsatmani *you* va *to* siz toʻgʻridan-toʻgʻri feʼl bilan boshlang."
-},
-"why": {
-"en": "Use the bare base verb Close without you or to: Close the door, please — it is cold in the room.",
-"ru": "В просьбе предложение начинается сразу с начальной формы *Close* без *you* и *to*: *Close the door, please — it is cold in the room.*",
-"uz": "Iltimos gap *you* va *to* siz feʼlning asosiy shakli *Close* bilan boshlanadi: *Close the door, please — it is cold in the room.*"
-}
-},
-{
-"type": "choice",
-"family": "imperative.negative",
-"difficulty": 1,
-"stimulus": "___ in the school corridor — walk slowly.",
-"answer": "Don't run",
-"options": [
-{
-"text": "Not run",
-"misconception": "en.mis.imperative.no-dont"
-},
-{
-"text": "Doesn't run",
-"misconception": "en.mis.imperative.doesnt-instead-of-dont"
-}
-],
-"hint": {
-"en": "Negative instructions always start with Don't + base verb.",
-"ru": "Запреты и предупреждения всегда начинаются с Don't + начальная форма глагола.",
-"uz": "Taqiq va ogohlantirishlar har doim *Don't* + feʼlning asosiy shakli bilan boshlanadi."
-},
-"why": {
-"en": "Form a negative imperative with Don't + base verb run: Don't run in the school corridor — walk slowly.",
-"ru": "Отрицательное повелительное наклонение строится через *Don't* + *run*: *Don't run in the school corridor — walk slowly.*",
-"uz": "Boʻlishsiz buyruq gap *Don't* + *run* orqali tuziladi: *Don't run in the school corridor — walk slowly.*"
-}
-},
-{
-"type": "choice",
-"family": "imperative.affirmative",
-"difficulty": 2,
-"stimulus": "___ your English books on page ten, please.",
-"answer": "Open",
-"options": [
-{
-"text": "To open",
-"misconception": "en.mis.imperative.to-infinitive"
-},
-{
-"text": "Opening",
-"misconception": "en.mis.present.bare-ing-without-be"
-}
-],
-"hint": {
-"en": "Give an instruction with the base form of open.",
-"ru": "Для инструкции используется начальная форма глагола open.",
-"uz": "Koʻrsatma berish uchun *open* feʼlining asosiy shaklini tanlang."
-},
-"why": {
-"en": "Start the instruction with the base verb Open: Open your English books on page ten, please.",
-"ru": "Инструкция начинается с начальной формы *Open*: *Open your English books on page ten, please.*",
-"uz": "Koʻrsatma feʼlning asosiy shakli *Open* bilan boshlanadi: *Open your English books on page ten, please.*"
-}
-},
-{
-"type": "choice",
-"family": "imperative.negative",
-"difficulty": 2,
-"stimulus": "___ that hot cup of tea on the table!",
-"answer": "Don't touch",
-"options": [
-{
-"text": "Don't to touch",
-"misconception": "en.mis.imperative.to-infinitive"
-},
-{
-"text": "Not touch",
-"misconception": "en.mis.imperative.no-dont"
-}
-],
-"hint": {
-"en": "Put Don't before touch and do not add to.",
-"ru": "Поставьте Don't перед глаголом touch и не добавляйте частицу to.",
-"uz": "*touch* feʼlidan oldin *Don't* qoʻying va *to* yuklamasini qoʻshmang."
-},
-"why": {
-"en": "Use Don't + bare base verb touch without to: Don't touch that hot cup of tea on the table!",
-"ru": "После *Don't* глагол *touch* ставится без *to*: *Don't touch that hot cup of tea on the table!*",
-"uz": "*Don't* dan keyin *touch* feʼli *to* siz ishlatiladi: *Don't touch that hot cup of tea on the table!*"
-}
-},
-{
-"type": "choice",
-"family": "imperative.with-be",
-"difficulty": 3,
-"stimulus": "The bus leaves at eight, so ___ late tomorrow.",
-"answer": "don't be",
-"options": [
-{
-"text": "don't",
-"misconception": "en.mis.be.drop-copula"
-},
-{
-"text": "not be",
-"misconception": "en.mis.imperative.no-dont"
-}
-],
-"hint": {
-"en": "Late is an adjective, so you need don't + the base verb be.",
-"ru": "Late — прилагательное, поэтому здесь нужно don't + начальная форма be.",
-"uz": "*Late* — sifat, shuning uchun bu yerda *don't* + *be* asosiy shakli kerak."
-},
-"why": {
-"en": "With the adjective late, use don't be: The bus leaves at eight, so don't be late tomorrow.",
-"ru": "Перед прилагательным *late* используется *don't be*: *The bus leaves at eight, so don't be late tomorrow.*",
-"uz": "*late* sifatidan oldin *don't be* ishlatiladi: *The bus leaves at eight, so don't be late tomorrow.*"
-}
-},
-{
-"type": "choice",
-"family": "imperative.mixed",
-"difficulty": 3,
-"stimulus": "Please ___ carefully when the teacher explains the rule.",
-"answer": "listen",
-"options": [
-{
-"text": "to listen",
-"misconception": "en.mis.imperative.to-infinitive"
-},
-{
-"text": "listens",
-"misconception": "en.mis.present.overuse-third-person-s"
-}
-],
-"hint": {
-"en": "After Please in an instruction, use the bare base verb without to and without -s.",
-"ru": "После Please в инструкции ставится начальная форма глагола без to и без -s.",
-"uz": "Koʻrsatmada *Please* dan keyin *to* va *-s* siz feʼlning asosiy shakli keladi."
-},
-"why": {
-"en": "Use the bare base verb listen in an imperative: Please listen carefully when the teacher explains the rule.",
-"ru": "В повелительном наклонении используется начальная форма *listen*: *Please listen carefully when the teacher explains the rule.*",
-"uz": "Buyruq maylida feʼlning asosiy shakli *listen* ishlatiladi: *Please listen carefully when the teacher explains the rule.*"
-}
-},
-{
-"type": "gap_fill",
-"family": "imperative.affirmative",
-"difficulty": 1,
-"stimulus": "___ (sit) down at your desk, please.",
-"answer": "Sit",
-"accepted": [
-"Sit",
-"sit"
-],
-"expected_wrong": [
-{
-"pattern": "You sit",
-"misconception": "en.mis.imperative.include-subject"
-},
-{
-"pattern": "To sit",
-"misconception": "en.mis.imperative.to-infinitive"
-}
-],
-"hint": {
-"en": "Write only the base form of sit at the start of the instruction.",
-"ru": "Напишите только начальную форму глагола sit в начале инструкции.",
-"uz": "Koʻrsatma boshida faqat *sit* feʼlining asosiy shaklini yozing."
-},
-"why": {
-"en": "Start the instruction with the base form Sit: Sit down at your desk, please.",
-"ru": "Инструкция начинается с начальной формы *Sit*: *Sit down at your desk, please.*",
-"uz": "Koʻrsatma feʼlning asosiy shakli *Sit* bilan boshlanadi: *Sit down at your desk, please.*"
-}
-},
-{
-"type": "gap_fill",
-"family": "imperative.negative",
-"difficulty": 1,
-"stimulus": "___ (not / talk) during the English test.",
-"answer": "Don't talk",
-"accepted": [
-"Don't talk",
-"Do not talk",
-"don't talk",
-"do not talk"
-],
-"expected_wrong": [
-{
-"pattern": "Not talk",
-"misconception": "en.mis.imperative.no-dont"
-},
-{
-"pattern": "Doesn't talk",
-"misconception": "en.mis.imperative.doesnt-instead-of-dont"
-}
-],
-"hint": {
-"en": "Use Don't + base verb talk to forbid talking.",
-"ru": "Для запрета используйте Don't + начальную форму talk.",
-"uz": "Taqiqlash uchun *Don't* + *talk* asosiy shaklini yozing."
-},
-"why": {
-"en": "Form the negative imperative with Don't + talk: Don't talk during the English test.",
-"ru": "Запрет строится через *Don't talk*: *Don't talk during the English test.*",
-"uz": "Taqiq *Don't talk* orqali tuziladi: *Don't talk during the English test.*"
-}
-},
-{
-"type": "gap_fill",
-"family": "imperative.affirmative",
-"difficulty": 2,
-"stimulus": "___ (write) your name at the top of the page.",
-"answer": "Write",
-"accepted": [
-"Write",
-"write"
-],
-"expected_wrong": [
-{
-"pattern": "To write",
-"misconception": "en.mis.imperative.to-infinitive"
-},
-{
-"pattern": "You write",
-"misconception": "en.mis.imperative.include-subject"
-}
-],
-"hint": {
-"en": "Begin the instruction directly with the base verb write.",
-"ru": "Начните инструкцию сразу с начальной формы глагола write.",
-"uz": "Koʻrsatmani toʻgʻridan-toʻgʻri *write* feʼlining asosiy shakli bilan boshlang."
-},
-"why": {
-"en": "Start the instruction with the bare base verb Write: Write your name at the top of the page.",
-"ru": "Инструкция начинается с начальной формы *Write* без *you* и *to*: *Write your name at the top of the page.*",
-"uz": "Koʻrsatma *you* va *to* siz asosiy shakl *Write* bilan boshlanadi: *Write your name at the top of the page.*"
-}
-},
-{
-"type": "gap_fill",
-"family": "imperative.negative",
-"difficulty": 2,
-"stimulus": "___ (not / forget) your umbrella because it is rainy.",
-"answer": "Don't forget",
-"accepted": [
-"Don't forget",
-"Do not forget",
-"don't forget",
-"do not forget"
-],
-"expected_wrong": [
-{
-"pattern": "Don't to forget",
-"misconception": "en.mis.imperative.to-infinitive"
-},
-{
-"pattern": "Not forget",
-"misconception": "en.mis.imperative.no-dont"
-}
-],
-"hint": {
-"en": "Put Don't before forget without adding to.",
-"ru": "Поставьте Don't перед глаголом forget без частицы to.",
-"uz": "*forget* feʼlidan oldin *to* qoʻshmasdan *Don't* yozing."
-},
-"why": {
-"en": "Use Don't + base verb forget without to: Don't forget your umbrella because it is rainy.",
-"ru": "Используется *Don't* и начальная форма *forget* без *to*: *Don't forget your umbrella because it is rainy.*",
-"uz": "*to* siz *Don't* va asosiy shakl *forget* ishlatiladi: *Don't forget your umbrella because it is rainy.*"
-}
-},
-{
-"type": "gap_fill",
-"family": "imperative.with-be",
-"difficulty": 3,
-"stimulus": "___ (be) quiet in the library, please.",
-"answer": "Be",
-"accepted": [
-"Be",
-"be"
-],
-"expected_wrong": [
-{
-"pattern": "Are",
-"misconception": "en.mis.be.wrong-person"
-},
-{
-"pattern": "To be",
-"misconception": "en.mis.imperative.to-infinitive"
-}
-],
-"hint": {
-"en": "In an imperative, keep be in its base form instead of am, is, or are.",
-"ru": "В повелительном наклонении глагол be остаётся в начальной форме, а не меняется на am, is или are.",
-"uz": "Buyruq maylida *be* feʼli *am*, *is* yoki *are* ga oʻzgarmay, asosiy shaklda qoladi."
-},
-"why": {
-"en": "Use the base form Be to start an imperative with an adjective: Be quiet in the library, please.",
-"ru": "Повелительное наклонение с прилагательным начинается с начальной формы *Be*: *Be quiet in the library, please.*",
-"uz": "Sifatli buyruq gap feʼlning asosiy shakli *Be* bilan boshlanadi: *Be quiet in the library, please.*"
-}
-},
-{
-"type": "gap_fill",
-"family": "imperative.mixed",
-"difficulty": 3,
-"stimulus": "Cross at the green light and ___ (not / walk) on the road.",
-"answer": "don't walk",
-"accepted": [
-"don't walk",
-"do not walk"
-],
-"expected_wrong": [
-{
-"pattern": "not walk",
-"misconception": "en.mis.imperative.no-dont"
-},
-{
-"pattern": "doesn't walk",
-"misconception": "en.mis.imperative.doesnt-instead-of-dont"
-}
-],
-"hint": {
-"en": "Make the second imperative negative with don't + base verb walk.",
-"ru": "Сделайте вторую часть инструкции отрицательной с помощью don't + начальная форма walk.",
-"uz": "Koʻrsatmaning ikkinchi qismini *don't* + *walk* asosiy shakli bilan boʻlishsiz qiling."
-},
-"why": {
-"en": "Use don't + base verb walk in a negative imperative: Cross at the green light and don't walk on the road.",
-"ru": "В отрицательном повелительном наклонении ставится *don't walk*: *Cross at the green light and don't walk on the road.*",
-"uz": "Boʻlishsiz buyruq gapda *don't walk* ishlatiladi: *Cross at the green light and don't walk on the road.*"
-}
-}
-]
-}
+ {
+  "topic": "en.gram.can.ability",
+  "group": "can-ability",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.can.to-infinitive",
+    "title": {
+     "en": "Using to after can or can't",
+     "ru": "Частица to после can или can't",
+     "uz": "can yoki can't dan keyin to ishlatilgan"
+    },
+    "affects": [
+     "en.gram.can.ability",
+     "en.gram.can.requests"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.45
+    },
+    "micro": {
+     "en": "Use the base verb directly after *can* or *can't* without *to* (*She can swim*, not *She can to swim*).",
+     "ru": "После *can* и *can't* сразу ставится начальная форма глагола без *to* (*She can swim*, а не *She can to swim*).",
+     "uz": "*can* va *can't* dan keyin *to* qoʻymasdan toʻgʻridan-toʻgʻri feʼlning asosiy shakli keladi (*She can to swim* emas, *She can swim*)."
+    }
+   },
+   {
+    "id": "en.mis.can.third-person-s",
+    "title": {
+     "en": "Adding -s to can or the verb after can",
+     "ru": "Окончание -s у can или у глагола после can",
+     "uz": "can ga yoki can dan keyingi feʼlga -s qoʻshilgan"
+    },
+    "affects": [
+     "en.gram.can.ability"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.45
+    },
+    "micro": {
+     "en": "Never add *-s* to *can* or to the verb after *can* (*He can swim*, not *He cans swim* or *He can swims*).",
+     "ru": "Ни к *can*, ни к глаголу после *can* не добавляется *-s* (*He can swim*, а не *He cans swim* или *He can swims*).",
+     "uz": "*can* ga ham, *can* dan keyingi feʼlga ham *-s* qoʻshilmaydi (*He cans swim* yoki *He can swims* emas, *He can swim*)."
+    }
+   },
+   {
+    "id": "en.mis.can.do-support",
+    "title": {
+     "en": "Using do/does/don't/doesn't with can",
+     "ru": "Использование do/does/don't/doesn't вместе с can",
+     "uz": "can bilan birga do/does/don't/doesn't ishlatilgan"
+    },
+    "affects": [
+     "en.gram.can.ability",
+     "en.gram.can.requests"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "micro": {
+     "en": "Do not use *do*, *does*, *don't*, or *doesn't* with *can*. Use *can't* for negatives and put *Can* first in questions.",
+     "ru": "С глаголом *can* не используются *do*, *does*, *don't* и *doesn't*. Для отрицания нужно *can't*, а в вопросе *Can* ставится в начало.",
+     "uz": "*can* bilan *do*, *does*, *don't* va *doesn't* ishlatilmaydi. Inkor uchun *can't*, savolda esa *Can* gap boshiga qoʻyiladi."
+    }
+   },
+   {
+    "id": "en.mis.can.not-before-can",
+    "title": {
+     "en": "not placed before can",
+     "ru": "Частица not поставлена перед can",
+     "uz": "not yuklamasi can dan oldin qoʻyilgan"
+    },
+    "affects": [
+     "en.gram.can.ability"
+    ],
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": false,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.25,
+     "ru": 0.35
+    },
+    "micro": {
+     "en": "Put *not* after *can* (*can't* or *cannot*), never before *can* (*I can't drive*, not *I not can drive*).",
+     "ru": "Отрицание ставится после *can* (*can't* или *cannot*), а не перед ним (*I can't drive*, а не *I not can drive*).",
+     "uz": "Inkor qoʻshimchasi *can* dan oldin emas, keyin qoʻyiladi (*I not can drive* emas, *I can't drive*)."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "can-ability.affirmative",
+    "difficulty": 1,
+    "stimulus": "She ___ very fast in the school pool.",
+    "answer": "can swim",
+    "options": [
+     {
+      "text": "can swims",
+      "misconception": "en.mis.can.third-person-s"
+     },
+     {
+      "text": "can to swim",
+      "misconception": "en.mis.can.to-infinitive"
+     },
+     {
+      "text": "cans swim",
+      "misconception": "en.mis.can.third-person-s"
+     }
+    ],
+    "hint": {
+     "en": "What form does the verb take after can?",
+     "ru": "Какая форма глагола идёт после can?",
+     "uz": "*can* dan keyin feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "After can, use the base form swim without -s or to: She can swim very fast in the school pool.",
+     "ru": "После *can* глагол стоит в начальной форме без *-s* и *to*: *She can swim very fast in the school pool.*",
+     "uz": "*can* dan keyin feʼl *-s* va *to* siz asosiy shaklda keladi: *She can swim very fast in the school pool.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "can-ability.negative",
+    "difficulty": 1,
+    "stimulus": "I ___ a car because I am twelve.",
+    "answer": "can't drive",
+    "options": [
+     {
+      "text": "don't can drive",
+      "misconception": "en.mis.can.do-support"
+     },
+     {
+      "text": "can't to drive",
+      "misconception": "en.mis.can.to-infinitive"
+     },
+     {
+      "text": "not can drive",
+      "misconception": "en.mis.can.not-before-can"
+     }
+    ],
+    "hint": {
+     "en": "How does can make its negative? Does it need a helper like don't?",
+     "ru": "Как can образует отрицание? Нужен ли ему вспомогательный глагол вроде don't?",
+     "uz": "*can* inkor shaklini qanday yasaydi? Unga *don't* kabi yordamchi feʼl kerakmi?"
+    },
+    "why": {
+     "en": "Use can't + base verb drive without don't or to: I can't drive a car because I am twelve.",
+     "ru": "Для отрицания используется *can't* и начальная форма *drive* без *don't* и *to*: *I can't drive a car because I am twelve.*",
+     "uz": "Boʻlishsiz gapda *don't* va *to* siz *can't drive* ishlatiladi: *I can't drive a car because I am twelve.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "can-ability.affirmative",
+    "difficulty": 2,
+    "stimulus": "My brother ___ English and Russian very well.",
+    "answer": "can speak",
+    "options": [
+     {
+      "text": "cans speak",
+      "misconception": "en.mis.can.third-person-s"
+     },
+     {
+      "text": "can speaks",
+      "misconception": "en.mis.can.third-person-s"
+     },
+     {
+      "text": "can to speak",
+      "misconception": "en.mis.can.to-infinitive"
+     }
+    ],
+    "hint": {
+     "en": "Does can change after My brother? And the verb after it?",
+     "ru": "Меняется ли can после My brother? А глагол после него?",
+     "uz": "*My brother* dan keyin *can* oʻzgaradimi? Undan keyingi feʼl-chi?"
+    },
+    "why": {
+     "en": "Neither can nor speak takes -s with My brother: My brother can speak English and Russian very well.",
+     "ru": "Ни *can*, ни *speak* не получают *-s* с подлежащим *My brother*: *My brother can speak English and Russian very well.*",
+     "uz": "*My brother* egasi bilan *can* ga ham, *speak* ga ham *-s* qoʻshilmaydi: *My brother can speak English and Russian very well.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "can-ability.negative",
+    "difficulty": 2,
+    "stimulus": "Timur ___ to football practice today because he is sick.",
+    "answer": "can't come",
+    "options": [
+     {
+      "text": "doesn't can come",
+      "misconception": "en.mis.can.do-support"
+     },
+     {
+      "text": "can't comes",
+      "misconception": "en.mis.can.third-person-s"
+     },
+     {
+      "text": "can't to come",
+      "misconception": "en.mis.can.to-infinitive"
+     }
+    ],
+    "hint": {
+     "en": "How does can make its negative? Does it need a helper like don't?",
+     "ru": "Как can образует отрицание? Нужен ли ему вспомогательный глагол вроде don't?",
+     "uz": "*can* inkor shaklini qanday yasaydi? Unga *don't* kabi yordamchi feʼl kerakmi?"
+    },
+    "why": {
+     "en": "Use can't + base verb come without doesn't or -s: Timur can't come to football practice today because he is sick.",
+     "ru": "С *Timur* используется *can't* и начальная форма *come* без *doesn't* и *-s*: *Timur can't come to football practice today because he is sick.*",
+     "uz": "*Timur* bilan *doesn't* va *-s* siz *can't come* ishlatiladi: *Timur can't come to football practice today because he is sick.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "can-ability.question",
+    "difficulty": 3,
+    "stimulus": "___ your little sister ride a bicycle in the park?",
+    "answer": "Can",
+    "options": [
+     {
+      "text": "Does can",
+      "misconception": "en.mis.can.do-support"
+     },
+     {
+      "text": "Cans",
+      "misconception": "en.mis.can.third-person-s"
+     },
+     {
+      "text": "Do",
+      "misconception": "en.mis.present.do-does-person"
+     }
+    ],
+    "hint": {
+     "en": "The question asks if she is able to ride. Which word asks about ability, and does it change after she?",
+     "ru": "Вопрос о том, умеет ли она кататься. Какое слово спрашивает об умении и меняется ли оно после she?",
+     "uz": "Savol u ucha olish-olmasligi haqida. Qaysi soʻz qobiliyat haqida soʻraydi va u *she* dan keyin oʻzgaradimi?"
+    },
+    "why": {
+     "en": "Put Can directly before the subject without does or -s: Can your little sister ride a bicycle in the park?",
+     "ru": "В вопросе *Can* ставится перед подлежащим без *does* и *-s*: *Can your little sister ride a bicycle in the park?*",
+     "uz": "Savolda *Can* egadan oldin *does* va *-s* siz qoʻyiladi: *Can your little sister ride a bicycle in the park?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "can-ability.mixed",
+    "difficulty": 3,
+    "stimulus": "Our new teacher ___ very clearly on the whiteboard.",
+    "answer": "can write",
+    "options": [
+     {
+      "text": "can to write",
+      "misconception": "en.mis.can.to-infinitive"
+     },
+     {
+      "text": "can writes",
+      "misconception": "en.mis.can.third-person-s"
+     },
+     {
+      "text": "cans write",
+      "misconception": "en.mis.can.third-person-s"
+     }
+    ],
+    "hint": {
+     "en": "What form does the verb take after can?",
+     "ru": "Какая форма глагола идёт после can?",
+     "uz": "*can* dan keyin feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Use can + base verb write without to or -s: Our new teacher can write very clearly on the whiteboard.",
+     "ru": "После *can* ставится начальная форма *write* без *to* и *-s*: *Our new teacher can write very clearly on the whiteboard.*",
+     "uz": "*can* dan keyin *to* va *-s* siz asosiy shakl *write* keladi: *Our new teacher can write very clearly on the whiteboard.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "can-ability.affirmative",
+    "difficulty": 1,
+    "stimulus": "He ___ (can / play) football very well.",
+    "answer": "can play",
+    "accepted": [
+     "can play"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "can plays",
+      "misconception": "en.mis.can.third-person-s"
+     },
+     {
+      "pattern": "can to play",
+      "misconception": "en.mis.can.to-infinitive"
+     }
+    ],
+    "hint": {
+     "en": "What form does the verb take after can?",
+     "ru": "Какая форма глагола идёт после can?",
+     "uz": "*can* dan keyin feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "With He, use can + base verb play without -s: He can play football very well.",
+     "ru": "С местоимением *He* пишется *can play* без *-s*: *He can play football very well.*",
+     "uz": "*He* olmoshi bilan *-s* siz *can play* yoziladi: *He can play football very well.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "can-ability.negative",
+    "difficulty": 1,
+    "stimulus": "We ___ (can't / see) the mountains today because it is cloudy.",
+    "answer": "can't see",
+    "accepted": [
+     "can't see",
+     "cannot see",
+     "can not see"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "don't can see",
+      "misconception": "en.mis.can.do-support"
+     },
+     {
+      "pattern": "can't to see",
+      "misconception": "en.mis.can.to-infinitive"
+     }
+    ],
+    "hint": {
+     "en": "How does can make its negative? Does it need a helper like don't?",
+     "ru": "Как can образует отрицание? Нужен ли ему вспомогательный глагол вроде don't?",
+     "uz": "*can* inkor shaklini qanday yasaydi? Unga *don't* kabi yordamchi feʼl kerakmi?"
+    },
+    "why": {
+     "en": "Use can't + base verb see without don't or to: We can't see the mountains today because it is cloudy.",
+     "ru": "Для отрицания используется *can't see* без *don't* и *to*: *We can't see the mountains today because it is cloudy.*",
+     "uz": "Boʻlishsiz gapda *don't* va *to* siz *can't see* ishlatiladi: *We can't see the mountains today because it is cloudy.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "can-ability.affirmative",
+    "difficulty": 2,
+    "stimulus": "Lola ___ (can / cook) delicious plov for the whole family.",
+    "answer": "can cook",
+    "accepted": [
+     "can cook"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "cans cook",
+      "misconception": "en.mis.can.third-person-s"
+     },
+     {
+      "pattern": "can cooks",
+      "misconception": "en.mis.can.third-person-s"
+     }
+    ],
+    "hint": {
+     "en": "Lola is she. Do can and cook change after she?",
+     "ru": "Lola — это she. Меняются ли can и cook после she?",
+     "uz": "*Lola* — *she*. *she* dan keyin *can* va *cook* oʻzgaradimi?"
+    },
+    "why": {
+     "en": "With Lola, can and cook stay without -s: Lola can cook delicious plov for the whole family.",
+     "ru": "После *Lola* глаголы *can* и *cook* пишутся без *-s*: *Lola can cook delicious plov for the whole family.*",
+     "uz": "*Lola* dan keyin *can* va *cook* *-s* siz yoziladi: *Lola can cook delicious plov for the whole family.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "can-ability.negative",
+    "difficulty": 2,
+    "stimulus": "My grandmother ___ (can't / read) small letters without glasses.",
+    "answer": "can't read",
+    "accepted": [
+     "can't read",
+     "cannot read",
+     "can not read"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "not can read",
+      "misconception": "en.mis.can.not-before-can"
+     },
+     {
+      "pattern": "can't reads",
+      "misconception": "en.mis.can.third-person-s"
+     }
+    ],
+    "hint": {
+     "en": "How does can make its negative? Does it need a helper like don't?",
+     "ru": "Как can образует отрицание? Нужен ли ему вспомогательный глагол вроде don't?",
+     "uz": "*can* inkor shaklini qanday yasaydi? Unga *don't* kabi yordamchi feʼl kerakmi?"
+    },
+    "why": {
+     "en": "Use can't + base verb read: My grandmother can't read small letters without glasses.",
+     "ru": "Используется форма *can't* и начальная форма *read*: *My grandmother can't read small letters without glasses.*",
+     "uz": "*can't* shakli va asosiy shakl *read* ishlatiladi: *My grandmother can't read small letters without glasses.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "can-ability.question",
+    "difficulty": 3,
+    "stimulus": "___ (can / you / hear) the teacher from the back desk?",
+    "answer": "Can you hear",
+    "accepted": [
+     "Can you hear",
+     "can you hear"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Do you can hear",
+      "misconception": "en.mis.can.do-support"
+     },
+     {
+      "pattern": "You can hear",
+      "misconception": "en.mis.question.word-order"
+     }
+    ],
+    "hint": {
+     "en": "In a question, can comes before the subject. What form does the next verb take?",
+     "ru": "В вопросе can стоит перед подлежащим. Какая форма у следующего глагола?",
+     "uz": "Savolda *can* egadan oldin keladi. Keyingi feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Form the question with Can + you + hear without do: Can you hear the teacher from the back desk?",
+     "ru": "Вопрос строится по схеме *Can* + *you* + *hear* без *do*: *Can you hear the teacher from the back desk?*",
+     "uz": "Savol *do* siz *Can* + *you* + *hear* tartibida tuziladi: *Can you hear the teacher from the back desk?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "can-ability.mixed",
+    "difficulty": 3,
+    "stimulus": "The red bus ___ (can't / stop) here because the road is narrow.",
+    "answer": "can't stop",
+    "accepted": [
+     "can't stop",
+     "cannot stop",
+     "can not stop"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "doesn't can stop",
+      "misconception": "en.mis.can.do-support"
+     },
+     {
+      "pattern": "can't to stop",
+      "misconception": "en.mis.can.to-infinitive"
+     }
+    ],
+    "hint": {
+     "en": "How does can make its negative? Does it need a helper like don't?",
+     "ru": "Как can образует отрицание? Нужен ли ему вспомогательный глагол вроде don't?",
+     "uz": "*can* inkor shaklini qanday yasaydi? Unga *don't* kabi yordamchi feʼl kerakmi?"
+    },
+    "why": {
+     "en": "Use can't + base verb stop: The red bus can't stop here because the road is narrow.",
+     "ru": "С подлежащим *The red bus* используется *can't stop* без *doesn't* и *to*: *The red bus can't stop here because the road is narrow.*",
+     "uz": "*The red bus* egasi bilan *doesn't* va *to* siz *can't stop* ishlatiladi: *The red bus can't stop here because the road is narrow.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.can.requests",
+  "group": "can-requests",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.can.ing-after-can",
+    "title": {
+     "en": "Using -ing verb after Can I / Can you",
+     "ru": "Окончание -ing у глагола после Can I / Can you",
+     "uz": "Can I / Can you dan keyin feʼlga -ing qoʻshilgan"
+    },
+    "affects": [
+     "en.gram.can.requests",
+     "en.gram.can.ability"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "micro": {
+     "en": "After *Can I* or *Can you*, use the base verb without *-ing* (*Can you help me?*, not *Can you helping me?*).",
+     "ru": "После *Can I* и *Can you* ставится начальная форма глагола без *-ing* (*Can you help me?*, а не *Can you helping me?*).",
+     "uz": "*Can I* va *Can you* dan keyin *-ing* qoʻshimchasisiz feʼlning asosiy shakli keladi (*Can you helping me?* emas, *Can you help me?*)."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "can-requests.permission",
+    "difficulty": 1,
+    "stimulus": "It is very hot in class. ___ open the window, please?",
+    "answer": "Can I",
+    "options": [
+     {
+      "text": "Do I can",
+      "misconception": "en.mis.can.do-support"
+     },
+     {
+      "text": "I can",
+      "misconception": "en.mis.question.word-order"
+     },
+     {
+      "text": "Can I to",
+      "misconception": "en.mis.can.to-infinitive"
+     }
+    ],
+    "hint": {
+     "en": "You are asking for permission. What comes first in the question: can or I?",
+     "ru": "Вы просите разрешения. Что идёт первым в вопросе: can или I?",
+     "uz": "Siz ruxsat soʻrayapsiz. Savolda birinchi nima keladi: *can* yoki *I*?"
+    },
+    "why": {
+     "en": "Ask for permission with Can I at the start of the question: Can I open the window, please?",
+     "ru": "Для просьбы о разрешении вопрос начинается с *Can I*: *Can I open the window, please?*",
+     "uz": "Ruxsat soʻrashda savol *Can I* bilan boshlanadi: *Can I open the window, please?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "can-requests.favor",
+    "difficulty": 1,
+    "stimulus": "This bag is very heavy. ___ help me carry it, please?",
+    "answer": "Can you",
+    "options": [
+     {
+      "text": "Do you can",
+      "misconception": "en.mis.can.do-support"
+     },
+     {
+      "text": "You can",
+      "misconception": "en.mis.question.word-order"
+     },
+     {
+      "text": "Can you to",
+      "misconception": "en.mis.can.to-infinitive"
+     }
+    ],
+    "hint": {
+     "en": "You are asking for help. What comes first in the question: can or you?",
+     "ru": "Вы просите о помощи. Что идёт первым в вопросе: can или you?",
+     "uz": "Siz yordam soʻrayapsiz. Savolda birinchi nima keladi: *can* yoki *you*?"
+    },
+    "why": {
+     "en": "Make a polite request with Can you before help: Can you help me carry it, please?",
+     "ru": "Вежливая просьба строится с *Can you* перед глаголом *help*: *Can you help me carry it, please?*",
+     "uz": "Muloyim iltimos *help* feʼlidan oldin *Can you* qoʻyib tuziladi: *Can you help me carry it, please?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "can-requests.verb-form",
+    "difficulty": 2,
+    "stimulus": "Excuse me, can I ___ your pen for a minute?",
+    "answer": "use",
+    "options": [
+     {
+      "text": "to use",
+      "misconception": "en.mis.can.to-infinitive"
+     },
+     {
+      "text": "using",
+      "misconception": "en.mis.can.ing-after-can"
+     },
+     {
+      "text": "uses",
+      "misconception": "en.mis.can.third-person-s"
+     }
+    ],
+    "hint": {
+     "en": "What form does the verb take after can?",
+     "ru": "Какая форма глагола идёт после can?",
+     "uz": "*can* dan keyin feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "After can I, use the base verb use without to or -ing: Excuse me, can I use your pen for a minute?",
+     "ru": "После *can I* нужна начальная форма *use* без *to* и *-ing*: *Excuse me, can I use your pen for a minute?*",
+     "uz": "*can I* dan keyin *to* va *-ing* siz asosiy shakl *use* ishlatiladi: *Excuse me, can I use your pen for a minute?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "can-requests.verb-form",
+    "difficulty": 2,
+    "stimulus": "Please speak slowly. Can you ___ that word again?",
+    "answer": "say",
+    "options": [
+     {
+      "text": "to say",
+      "misconception": "en.mis.can.to-infinitive"
+     },
+     {
+      "text": "saying",
+      "misconception": "en.mis.can.ing-after-can"
+     },
+     {
+      "text": "says",
+      "misconception": "en.mis.can.third-person-s"
+     }
+    ],
+    "hint": {
+     "en": "What form does the verb take after can?",
+     "ru": "Какая форма глагола идёт после can?",
+     "uz": "*can* dan keyin feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Use the base verb say after Can you: Can you say that word again?",
+     "ru": "После *Can you* ставится начальная форма *say*: *Can you say that word again?*",
+     "uz": "*Can you* dan keyin feʼlning asosiy shakli *say* ishlatiladi: *Can you say that word again?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "can-requests.permission",
+    "difficulty": 3,
+    "stimulus": "Teacher, I finished my test. ___ go outside now?",
+    "answer": "Can I",
+    "options": [
+     {
+      "text": "Am I",
+      "misconception": "en.mis.be.am-agree"
+     },
+     {
+      "text": "Do I can",
+      "misconception": "en.mis.can.do-support"
+     },
+     {
+      "text": "I can",
+      "misconception": "en.mis.question.word-order"
+     }
+    ],
+    "hint": {
+     "en": "Go is a base verb, and the student is asking permission from the teacher.",
+     "ru": "Go — начальная форма глагола, а ученик спрашивает разрешения у учителя.",
+     "uz": "*Go* — feʼlning asosiy shakli, oʻquvchi esa oʻqituvchidan ruxsat soʻramoqda."
+    },
+    "why": {
+     "en": "Use Can I before go to ask permission: Can I go outside now?",
+     "ru": "Чтобы спросить разрешения перед *go*, используется *Can I*: *Can I go outside now?*",
+     "uz": "Ruxsat soʻrash uchun *go* dan oldin *Can I* ishlatiladi: *Can I go outside now?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "can-requests.mixed",
+    "difficulty": 3,
+    "stimulus": "We are lost in Tashkent. Can you ___ us the station?",
+    "answer": "show",
+    "options": [
+     {
+      "text": "to show",
+      "misconception": "en.mis.can.to-infinitive"
+     },
+     {
+      "text": "showing",
+      "misconception": "en.mis.can.ing-after-can"
+     },
+     {
+      "text": "shows",
+      "misconception": "en.mis.can.third-person-s"
+     }
+    ],
+    "hint": {
+     "en": "What form does the verb take after can?",
+     "ru": "Какая форма глагола идёт после can?",
+     "uz": "*can* dan keyin feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "After Can you, use the base form show: Can you show us the station?",
+     "ru": "После *Can you* используется начальная форма *show*: *Can you show us the station?*",
+     "uz": "*Can you* dan keyin asosiy shakl *show* ishlatiladi: *Can you show us the station?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "can-requests.permission",
+    "difficulty": 1,
+    "stimulus": "___ (can / I / sit) next to you on the bus?",
+    "answer": "Can I sit",
+    "accepted": [
+     "Can I sit",
+     "can I sit"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Can I to sit",
+      "misconception": "en.mis.can.to-infinitive"
+     },
+     {
+      "pattern": "Do I can sit",
+      "misconception": "en.mis.can.do-support"
+     }
+    ],
+    "hint": {
+     "en": "In a question, can comes before the subject. What form does the next verb take?",
+     "ru": "В вопросе can стоит перед подлежащим. Какая форма у следующего глагола?",
+     "uz": "Savolda *can* egadan oldin keladi. Keyingi feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Form the permission question with Can + I + sit: Can I sit next to you on the bus?",
+     "ru": "Вопрос-просьба строится по схеме *Can* + *I* + *sit*: *Can I sit next to you on the bus?*",
+     "uz": "Ruxsat savoli *Can* + *I* + *sit* tartibida tuziladi: *Can I sit next to you on the bus?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "can-requests.favor",
+    "difficulty": 1,
+    "stimulus": "___ (can / you / close) the classroom door, please?",
+    "answer": "Can you close",
+    "accepted": [
+     "Can you close",
+     "can you close"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Can you to close",
+      "misconception": "en.mis.can.to-infinitive"
+     },
+     {
+      "pattern": "You can close",
+      "misconception": "en.mis.question.word-order"
+     }
+    ],
+    "hint": {
+     "en": "In a question, can comes before the subject. What form does the next verb take?",
+     "ru": "В вопросе can стоит перед подлежащим. Какая форма у следующего глагола?",
+     "uz": "Savolda *can* egadan oldin keladi. Keyingi feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Put Can before you and use the base verb close: Can you close the classroom door, please?",
+     "ru": "В просьбе *Can* ставится перед *you*, а глагол *close* стоит без *to*: *Can you close the classroom door, please?*",
+     "uz": "Iltimosda *Can* shakli *you* dan oldin qoʻyiladi va *close* feʼli *to* siz keladi: *Can you close the classroom door, please?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "can-requests.permission",
+    "difficulty": 2,
+    "stimulus": "I forgot my water bottle. ___ (can / I / drink) some water?",
+    "answer": "Can I drink",
+    "accepted": [
+     "Can I drink",
+     "can I drink"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Can I drinking",
+      "misconception": "en.mis.can.ing-after-can"
+     },
+     {
+      "pattern": "I can drink",
+      "misconception": "en.mis.question.word-order"
+     }
+    ],
+    "hint": {
+     "en": "In a question, can comes before the subject. What form does the next verb take?",
+     "ru": "В вопросе can стоит перед подлежащим. Какая форма у следующего глагола?",
+     "uz": "Savolda *can* egadan oldin keladi. Keyingi feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Put Can before I and keep drink in the base form: Can I drink some water?",
+     "ru": "В вопросе *Can* стоит перед *I*, а глагол *drink* используется в начальной форме: *Can I drink some water?*",
+     "uz": "Savolda *Can* shakli *I* dan oldin turadi va *drink* feʼli asosiy shaklda keladi: *Can I drink some water?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "can-requests.favor",
+    "difficulty": 2,
+    "stimulus": "I don't understand this rule. ___ (can / you / help) me?",
+    "answer": "Can you help",
+    "accepted": [
+     "Can you help",
+     "can you help"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Do you can help",
+      "misconception": "en.mis.can.do-support"
+     },
+     {
+      "pattern": "Can you to help",
+      "misconception": "en.mis.can.to-infinitive"
+     }
+    ],
+    "hint": {
+     "en": "In a question, can comes before the subject. What form does the next verb take?",
+     "ru": "В вопросе can стоит перед подлежащим. Какая форма у следующего глагола?",
+     "uz": "Savolda *can* egadan oldin keladi. Keyingi feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Use Can you + base verb help without do or to: Can you help me?",
+     "ru": "Просьба строится через *Can you help* без *do* и *to*: *Can you help me?*",
+     "uz": "Iltimos *do* va *to* siz *Can you help* orqali tuziladi: *Can you help me?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "can-requests.mixed",
+    "difficulty": 3,
+    "stimulus": "Excuse me, ___ (can / we / take) a photo near this building?",
+    "answer": "can we take",
+    "accepted": [
+     "can we take",
+     "Can we take"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "can we to take",
+      "misconception": "en.mis.can.to-infinitive"
+     },
+     {
+      "pattern": "we can take",
+      "misconception": "en.mis.question.word-order"
+     }
+    ],
+    "hint": {
+     "en": "In a question, can comes before the subject. What form does the next verb take?",
+     "ru": "В вопросе can стоит перед подлежащим. Какая форма у следующего глагола?",
+     "uz": "Savolda *can* egadan oldin keladi. Keyingi feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Put can before we and use the base form take: Excuse me, can we take a photo near this building?",
+     "ru": "В вопросе *can* ставится перед *we*, а глагол *take* идёт без *to*: *Excuse me, can we take a photo near this building?*",
+     "uz": "Savolda *can* shakli *we* dan oldin qoʻyiladi va *take* feʼli *to* siz keladi: *Excuse me, can we take a photo near this building?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "can-requests.mixed",
+    "difficulty": 3,
+    "stimulus": "The shop is busy. ___ (can / you / wait) five minutes, please?",
+    "answer": "Can you wait",
+    "accepted": [
+     "Can you wait",
+     "can you wait"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Can you waiting",
+      "misconception": "en.mis.can.ing-after-can"
+     },
+     {
+      "pattern": "Do you can wait",
+      "misconception": "en.mis.can.do-support"
+     }
+    ],
+    "hint": {
+     "en": "In a question, can comes before the subject. What form does the next verb take?",
+     "ru": "В вопросе can стоит перед подлежащим. Какая форма у следующего глагола?",
+     "uz": "Savolda *can* egadan oldin keladi. Keyingi feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Use Can you + base verb wait: Can you wait five minutes, please?",
+     "ru": "Используется *Can you* и начальная форма *wait*: *Can you wait five minutes, please?*",
+     "uz": "*Can you* va asosiy shakl *wait* ishlatiladi: *Can you wait five minutes, please?*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.imperative",
+  "group": "imperative",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.imperative.include-subject",
+    "title": {
+     "en": "Adding you before an imperative verb",
+     "ru": "Подлежащее you в повелительном наклонении",
+     "uz": "Buyruq gapda feʼldan oldin you egasi qoʻshilgan"
+    },
+    "affects": [
+     "en.gram.imperative"
+    ],
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": false,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.4
+    },
+    "micro": {
+     "en": "In commands and instructions, start directly with the base verb without *you* (*Open the door*, not *You open the door*).",
+     "ru": "В просьбах и инструкциях предложение начинается сразу с глагола без *you* (*Open the door*, а не *You open the door*).",
+     "uz": "Buyruq va koʻrsatmalarda gap *you* siz, toʻgʻridan-toʻgʻri feʼl bilan boshlanadi (*You open the door* emas, *Open the door*)."
+    }
+   },
+   {
+    "id": "en.mis.imperative.no-dont",
+    "title": {
+     "en": "Using not without don't in negative imperatives",
+     "ru": "Отрицание not без don't в повелительном наклонении",
+     "uz": "Boʻlishsiz buyruq gapda don't oʻrnida faqat not ishlatilgan"
+    },
+    "affects": [
+     "en.gram.imperative"
+    ],
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.45
+    },
+    "micro": {
+     "en": "For negative commands and warnings, put *Don't* before the base verb (*Don't run*, not *Not run*).",
+     "ru": "Для запрета и предупреждения перед глаголом ставится *Don't*, а не просто *Not* (*Don't run*, а не *Not run*).",
+     "uz": "Taqiq va ogohlantirish uchun feʼldan oldin shunchaki *Not* emas, *Don't* qoʻyiladi (*Not run* emas, *Don't run*)."
+    }
+   },
+   {
+    "id": "en.mis.imperative.to-infinitive",
+    "title": {
+     "en": "Using to before an imperative verb",
+     "ru": "Частица to в повелительном наклонении",
+     "uz": "Buyruq gapda feʼldan oldin to ishlatilgan"
+    },
+    "affects": [
+     "en.gram.imperative"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "micro": {
+     "en": "Use the bare base verb without *to* in imperatives (*Open your book*, *Don't run*, not *To open* or *Don't to run*).",
+     "ru": "В повелительном наклонении глагол используется без частицы *to* (*Open your book*, *Don't run*, а не *To open* или *Don't to run*).",
+     "uz": "Buyruq maylida feʼl *to* yuklamasisiz ishlatiladi (*To open* yoki *Don't to run* emas, *Open your book*, *Don't run*)."
+    }
+   },
+   {
+    "id": "en.mis.imperative.doesnt-instead-of-dont",
+    "title": {
+     "en": "Using doesn't instead of don't in negative imperatives",
+     "ru": "Использование doesn't вместо don't в запрете",
+     "uz": "Boʻlishsiz buyruq gapda don't oʻrnida doesn't ishlatilgan"
+    },
+    "affects": [
+     "en.gram.imperative"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "micro": {
+     "en": "Negative imperatives always begin with *Don't*, never *Doesn't* (*Don't touch*, not *Doesn't touch*).",
+     "ru": "Отрицательное повелительное наклонение всегда начинается с *Don't*, а не с *Doesn't* (*Don't touch*, а не *Doesn't touch*).",
+     "uz": "Boʻlishsiz buyruq gap har doim *Doesn't* emas, *Don't* bilan boshlanadi (*Doesn't touch* emas, *Don't touch*)."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "imperative.affirmative",
+    "difficulty": 1,
+    "stimulus": "___ the door, please — it is cold in the room.",
+    "answer": "Close",
+    "options": [
+     {
+      "text": "You close",
+      "misconception": "en.mis.imperative.include-subject"
+     },
+     {
+      "text": "To close",
+      "misconception": "en.mis.imperative.to-infinitive"
+     },
+     {
+      "text": "Closing",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     }
+    ],
+    "hint": {
+     "en": "This is an instruction to someone. Does it need a subject or to?",
+     "ru": "Это просьба или указание. Нужны ли подлежащее или to?",
+     "uz": "Bu buyruq yoki iltimos. Unda ega yoki *to* kerakmi?"
+    },
+    "why": {
+     "en": "Use the bare base verb Close without you or to: Close the door, please — it is cold in the room.",
+     "ru": "В просьбе предложение начинается сразу с начальной формы *Close* без *you* и *to*: *Close the door, please — it is cold in the room.*",
+     "uz": "Iltimos gap *you* va *to* siz feʼlning asosiy shakli *Close* bilan boshlanadi: *Close the door, please — it is cold in the room.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "imperative.negative",
+    "difficulty": 1,
+    "stimulus": "___ in the school corridor — walk slowly.",
+    "answer": "Don't run",
+    "options": [
+     {
+      "text": "Not run",
+      "misconception": "en.mis.imperative.no-dont"
+     },
+     {
+      "text": "Doesn't run",
+      "misconception": "en.mis.imperative.doesnt-instead-of-dont"
+     },
+     {
+      "text": "No run",
+      "misconception": "en.mis.imperative.no-dont"
+     }
+    ],
+    "hint": {
+     "en": "How do you tell someone not to do something?",
+     "ru": "Как сказать кому-то не делать что-то?",
+     "uz": "Kimgadir biror ishni qilmaslikni qanday aytiladi?"
+    },
+    "why": {
+     "en": "Form a negative imperative with Don't + base verb run: Don't run in the school corridor — walk slowly.",
+     "ru": "Отрицательное повелительное наклонение строится через *Don't* + *run*: *Don't run in the school corridor — walk slowly.*",
+     "uz": "Boʻlishsiz buyruq gap *Don't* + *run* orqali tuziladi: *Don't run in the school corridor — walk slowly.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "imperative.affirmative",
+    "difficulty": 2,
+    "stimulus": "___ your English books on page ten, please.",
+    "answer": "Open",
+    "options": [
+     {
+      "text": "To open",
+      "misconception": "en.mis.imperative.to-infinitive"
+     },
+     {
+      "text": "Opening",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     },
+     {
+      "text": "You open",
+      "misconception": "en.mis.imperative.include-subject"
+     }
+    ],
+    "hint": {
+     "en": "This is an instruction to someone. Does it need a subject or to?",
+     "ru": "Это просьба или указание. Нужны ли подлежащее или to?",
+     "uz": "Bu buyruq yoki iltimos. Unda ega yoki *to* kerakmi?"
+    },
+    "why": {
+     "en": "Start the instruction with the base verb Open: Open your English books on page ten, please.",
+     "ru": "Инструкция начинается с начальной формы *Open*: *Open your English books on page ten, please.*",
+     "uz": "Koʻrsatma feʼlning asosiy shakli *Open* bilan boshlanadi: *Open your English books on page ten, please.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "imperative.negative",
+    "difficulty": 2,
+    "stimulus": "___ that hot cup of tea on the table!",
+    "answer": "Don't touch",
+    "options": [
+     {
+      "text": "Don't to touch",
+      "misconception": "en.mis.imperative.to-infinitive"
+     },
+     {
+      "text": "Not touch",
+      "misconception": "en.mis.imperative.no-dont"
+     },
+     {
+      "text": "Doesn't touch",
+      "misconception": "en.mis.imperative.doesnt-instead-of-dont"
+     }
+    ],
+    "hint": {
+     "en": "How do you tell someone not to do something?",
+     "ru": "Как сказать кому-то не делать что-то?",
+     "uz": "Kimgadir biror ishni qilmaslikni qanday aytiladi?"
+    },
+    "why": {
+     "en": "Use Don't + bare base verb touch without to: Don't touch that hot cup of tea on the table!",
+     "ru": "После *Don't* глагол *touch* ставится без *to*: *Don't touch that hot cup of tea on the table!*",
+     "uz": "*Don't* dan keyin *touch* feʼli *to* siz ishlatiladi: *Don't touch that hot cup of tea on the table!*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "imperative.with-be",
+    "difficulty": 3,
+    "stimulus": "The bus leaves at eight, so ___ late tomorrow.",
+    "answer": "don't be",
+    "options": [
+     {
+      "text": "don't",
+      "misconception": "en.mis.be.drop-copula"
+     },
+     {
+      "text": "not be",
+      "misconception": "en.mis.imperative.no-dont"
+     },
+     {
+      "text": "doesn't be",
+      "misconception": "en.mis.imperative.doesnt-instead-of-dont"
+     }
+    ],
+    "hint": {
+     "en": "Late is an adjective. Which verb goes before an adjective, and how do you make an instruction negative?",
+     "ru": "Late — прилагательное. Какой глагол нужен перед прилагательным и как сделать указание отрицательным?",
+     "uz": "*late* — sifat. Sifatdan oldin qaysi feʼl keladi va buyruqni qanday inkor qilinadi?"
+    },
+    "why": {
+     "en": "With the adjective late, use don't be: The bus leaves at eight, so don't be late tomorrow.",
+     "ru": "Перед прилагательным *late* используется *don't be*: *The bus leaves at eight, so don't be late tomorrow.*",
+     "uz": "*late* sifatidan oldin *don't be* ishlatiladi: *The bus leaves at eight, so don't be late tomorrow.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "imperative.mixed",
+    "difficulty": 3,
+    "stimulus": "Please ___ carefully when the teacher explains the rule.",
+    "answer": "listen",
+    "options": [
+     {
+      "text": "to listen",
+      "misconception": "en.mis.imperative.to-infinitive"
+     },
+     {
+      "text": "listens",
+      "misconception": "en.mis.present.overuse-third-person-s"
+     },
+     {
+      "text": "listening",
+      "misconception": "en.mis.present.bare-ing-without-be"
+     }
+    ],
+    "hint": {
+     "en": "Please starts an instruction. Which form does the verb take in an instruction?",
+     "ru": "Please начинает просьбу. Какая форма глагола нужна в просьбе?",
+     "uz": "*Please* iltimosni boshlaydi. Iltimosda feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Use the bare base verb listen in an imperative: Please listen carefully when the teacher explains the rule.",
+     "ru": "В повелительном наклонении используется начальная форма *listen*: *Please listen carefully when the teacher explains the rule.*",
+     "uz": "Buyruq maylida feʼlning asosiy shakli *listen* ishlatiladi: *Please listen carefully when the teacher explains the rule.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "imperative.affirmative",
+    "difficulty": 1,
+    "stimulus": "___ (sit) down at your desk, please.",
+    "answer": "Sit",
+    "accepted": [
+     "Sit",
+     "sit"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "You sit",
+      "misconception": "en.mis.imperative.include-subject"
+     },
+     {
+      "pattern": "To sit",
+      "misconception": "en.mis.imperative.to-infinitive"
+     }
+    ],
+    "hint": {
+     "en": "This is an instruction to someone. Does it need a subject or to?",
+     "ru": "Это просьба или указание. Нужны ли подлежащее или to?",
+     "uz": "Bu buyruq yoki iltimos. Unda ega yoki *to* kerakmi?"
+    },
+    "why": {
+     "en": "Start the instruction with the base form Sit: Sit down at your desk, please.",
+     "ru": "Инструкция начинается с начальной формы *Sit*: *Sit down at your desk, please.*",
+     "uz": "Koʻrsatma feʼlning asosiy shakli *Sit* bilan boshlanadi: *Sit down at your desk, please.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "imperative.negative",
+    "difficulty": 1,
+    "stimulus": "___ (not / talk) during the English test.",
+    "answer": "Don't talk",
+    "accepted": [
+     "Don't talk",
+     "Do not talk",
+     "don't talk",
+     "do not talk"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Not talk",
+      "misconception": "en.mis.imperative.no-dont"
+     },
+     {
+      "pattern": "Doesn't talk",
+      "misconception": "en.mis.imperative.doesnt-instead-of-dont"
+     }
+    ],
+    "hint": {
+     "en": "How do you tell someone not to do something?",
+     "ru": "Как сказать кому-то не делать что-то?",
+     "uz": "Kimgadir biror ishni qilmaslikni qanday aytiladi?"
+    },
+    "why": {
+     "en": "Form the negative imperative with Don't + talk: Don't talk during the English test.",
+     "ru": "Запрет строится через *Don't talk*: *Don't talk during the English test.*",
+     "uz": "Taqiq *Don't talk* orqali tuziladi: *Don't talk during the English test.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "imperative.affirmative",
+    "difficulty": 2,
+    "stimulus": "___ (write) your name at the top of the page.",
+    "answer": "Write",
+    "accepted": [
+     "Write",
+     "write"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "To write",
+      "misconception": "en.mis.imperative.to-infinitive"
+     },
+     {
+      "pattern": "You write",
+      "misconception": "en.mis.imperative.include-subject"
+     }
+    ],
+    "hint": {
+     "en": "This is an instruction to someone. Does it need a subject or to?",
+     "ru": "Это просьба или указание. Нужны ли подлежащее или to?",
+     "uz": "Bu buyruq yoki iltimos. Unda ega yoki *to* kerakmi?"
+    },
+    "why": {
+     "en": "Start the instruction with the bare base verb Write: Write your name at the top of the page.",
+     "ru": "Инструкция начинается с начальной формы *Write* без *you* и *to*: *Write your name at the top of the page.*",
+     "uz": "Koʻrsatma *you* va *to* siz asosiy shakl *Write* bilan boshlanadi: *Write your name at the top of the page.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "imperative.negative",
+    "difficulty": 2,
+    "stimulus": "___ (not / forget) your umbrella because it is rainy.",
+    "answer": "Don't forget",
+    "accepted": [
+     "Don't forget",
+     "Do not forget",
+     "don't forget",
+     "do not forget"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Don't to forget",
+      "misconception": "en.mis.imperative.to-infinitive"
+     },
+     {
+      "pattern": "Not forget",
+      "misconception": "en.mis.imperative.no-dont"
+     }
+    ],
+    "hint": {
+     "en": "How do you tell someone not to do something?",
+     "ru": "Как сказать кому-то не делать что-то?",
+     "uz": "Kimgadir biror ishni qilmaslikni qanday aytiladi?"
+    },
+    "why": {
+     "en": "Use Don't + base verb forget without to: Don't forget your umbrella because it is rainy.",
+     "ru": "Используется *Don't* и начальная форма *forget* без *to*: *Don't forget your umbrella because it is rainy.*",
+     "uz": "*to* siz *Don't* va asosiy shakl *forget* ishlatiladi: *Don't forget your umbrella because it is rainy.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "imperative.with-be",
+    "difficulty": 3,
+    "stimulus": "___ (be) quiet in the library, please.",
+    "answer": "Be",
+    "accepted": [
+     "Be",
+     "be"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Are",
+      "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "pattern": "To be",
+      "misconception": "en.mis.imperative.to-infinitive"
+     }
+    ],
+    "hint": {
+     "en": "In an imperative, keep be in its base form instead of am, is, or are.",
+     "ru": "В повелительном наклонении глагол be остаётся в начальной форме, а не меняется на am, is или are.",
+     "uz": "Buyruq maylida *be* feʼli *am*, *is* yoki *are* ga oʻzgarmay, asosiy shaklda qoladi."
+    },
+    "why": {
+     "en": "Use the base form Be to start an imperative with an adjective: Be quiet in the library, please.",
+     "ru": "Повелительное наклонение с прилагательным начинается с начальной формы *Be*: *Be quiet in the library, please.*",
+     "uz": "Sifatli buyruq gap feʼlning asosiy shakli *Be* bilan boshlanadi: *Be quiet in the library, please.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "imperative.mixed",
+    "difficulty": 3,
+    "stimulus": "Cross at the green light and ___ (not / walk) on the road.",
+    "answer": "don't walk",
+    "accepted": [
+     "don't walk",
+     "do not walk"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "not walk",
+      "misconception": "en.mis.imperative.no-dont"
+     },
+     {
+      "pattern": "doesn't walk",
+      "misconception": "en.mis.imperative.doesnt-instead-of-dont"
+     }
+    ],
+    "hint": {
+     "en": "How do you tell someone not to do something?",
+     "ru": "Как сказать кому-то не делать что-то?",
+     "uz": "Kimgadir biror ishni qilmaslikni qanday aytiladi?"
+    },
+    "why": {
+     "en": "Use don't + base verb walk in a negative imperative: Cross at the green light and don't walk on the road.",
+     "ru": "В отрицательном повелительном наклонении ставится *don't walk*: *Cross at the green light and don't walk on the road.*",
+     "uz": "Boʻlishsiz buyruq gapda *don't walk* ishlatiladi: *Cross at the green light and don't walk on the road.*"
+    }
+   }
+  ]
+ }
 ]

@@ -69,12 +69,16 @@
      {
       "text": "at",
       "misconception": "en.mis.preposition.place-at-vs-in-on"
+     },
+     {
+      "text": "into",
+      "misconception": null
      }
     ],
     "hint": {
-     "en": "The notebook is on top of a flat surface, not inside it.",
-     "ru": "Тетрадь лежит на поверхности стола, а не внутри него.",
-     "uz": "Daftar stolning ichida emas, ustki yuzasida turibdi."
+     "en": "Is a table a box you put things into, or a surface?",
+     "ru": "Стол — это коробка, в которую кладут вещи, или поверхность?",
+     "uz": "Stol — ichiga narsa solinadigan qutimi yoki sirtmi?"
     },
     "why": {
      "en": "For a surface like a table, use on: My blue notebook is on the table.",
@@ -96,12 +100,16 @@
      {
       "text": "on",
       "misconception": "en.mis.preposition.place-at-vs-in-on"
+     },
+     {
+      "text": "into",
+      "misconception": null
      }
     ],
     "hint": {
-     "en": "A door is a specific point in the room, so use at.",
-     "ru": "Дверь — это конкретная точка в комнате, поэтому нужен предлог at.",
-     "uz": "Eshik xonadagi aniq bir nuqta, shuning uchun *at* ishlatiladi."
+     "en": "A door is not a room or a surface. It is a point in the room.",
+     "ru": "Дверь — не комната и не поверхность. Это точка в комнате.",
+     "uz": "Eshik — xona ham, sirt ham emas. U xonadagi bir nuqta."
     },
     "why": {
      "en": "Use at for a point like the door: Our English teacher is standing at the door.",
@@ -123,12 +131,16 @@
      {
       "text": "at",
       "misconception": "en.mis.preposition.place-at-vs-in-on"
+     },
+     {
+      "text": "into",
+      "misconception": null
      }
     ],
     "hint": {
-     "en": "A wall is a surface, so choose on.",
-     "ru": "Стена — это поверхность, поэтому выберите предлог on.",
-     "uz": "Devor yuza hisoblanadi, shuning uchun *on* predlogini tanlang."
+     "en": "Is a wall a box you put things into, or a surface?",
+     "ru": "Стена — это коробка, в которую кладут вещи, или поверхность?",
+     "uz": "Devor — ichiga narsa solinadigan qutimi yoki sirtmi?"
     },
     "why": {
      "en": "For a surface like a wall, use on: The white clock hangs on the classroom wall.",
@@ -151,12 +163,16 @@
      {
       "text": "at",
       "misconception": "en.mis.preposition.place-at-vs-in-on"
+     },
+     {
+      "text": "into",
+      "misconception": null
      }
     ],
     "hint": {
-     "en": "Cities and countries always take in, not on or at.",
-     "ru": "С городами и странами всегда используется предлог in, а не on или at.",
-     "uz": "Shahar va mamlakatlar bilan har doim *in* ishlatiladi, *on* yoki *at* emas."
+     "en": "Tashkent is a city: a big area you live inside.",
+     "ru": "Ташкент — город: большое пространство, внутри которого живут.",
+     "uz": "Toshkent — shahar, yaʼni ichida yashaladigan katta hudud."
     },
     "why": {
      "en": "For a city like Tashkent, use in: My aunt lives in Tashkent with her family.",
@@ -179,12 +195,16 @@
      {
       "text": "in",
       "misconception": "en.mis.preposition.place-at-vs-in-on"
+     },
+     {
+      "text": "into",
+      "misconception": null
      }
     ],
     "hint": {
-     "en": "A bus stop is a specific meeting point on a route, so use at.",
-     "ru": "Автобусная остановка — это конкретная точка на маршруте, поэтому нужен предлог at.",
-     "uz": "Avtobus bekati yoʻnalishdagi aniq nuqta, shuning uchun *at* ishlatiladi."
+     "en": "A bus stop is a point on the street, not a room or a surface.",
+     "ru": "Остановка — точка на улице, а не комната и не поверхность.",
+     "uz": "Bekat — koʻchadagi bir nuqta, xona ham, sirt ham emas."
     },
     "why": {
      "en": "For a specific point like the bus stop, use at: Three students are waiting at the bus stop.",
@@ -206,12 +226,16 @@
      {
       "text": "at",
       "misconception": "en.mis.preposition.place-at-vs-in-on"
+     },
+     {
+      "text": "into",
+      "misconception": null
      }
     ],
     "hint": {
-     "en": "A kitchen is an enclosed room, so use in (not on).",
-     "ru": "Кухня — это закрытое помещение, поэтому в английском нужен предлог in (а не on).",
-     "uz": "Oshxona yopiq xona, shuning uchun ingliz tilida *on* emas, *in* ishlatiladi."
+     "en": "A kitchen is a room, and your mother is inside it.",
+     "ru": "Кухня — комната, и мама внутри неё.",
+     "uz": "Oshxona — xona, onam uning ichida."
     },
     "why": {
      "en": "Because a kitchen is an enclosed room, use in: My mother is cooking dinner in the kitchen now.",
@@ -223,10 +247,11 @@
     "type": "gap_fill",
     "family": "preposition-place.in-on",
     "difficulty": 1,
-    "stimulus": "Put your English books ___ (in / on / at) your school bag.",
+    "stimulus": "Put your English books ___ your school bag.",
     "answer": "in",
     "accepted": [
-     "in"
+     "in",
+     "into"
     ],
     "expected_wrong": [
      {
@@ -239,21 +264,22 @@
      }
     ],
     "hint": {
-     "en": "The books go inside the bag, so use in.",
-     "ru": "Книги кладут внутрь рюкзака, поэтому нужен предлог in.",
-     "uz": "Kitoblar sumkaning ichiga solinadi, shuning uchun *in* yozing."
+     "en": "Will the books be inside the bag or on top of it?",
+     "ru": "Книги будут внутри сумки или сверху?",
+     "uz": "Kitoblar sumka ichida boʻladimi yoki ustida?"
     },
     "why": {
      "en": "Inside an enclosed object like a bag, use in: Put your English books in your school bag.",
      "ru": "Внутри предмета (*your school bag*) используется *in*: *Put your English books in your school bag.*",
      "uz": "Narsaning ichida (*your school bag*) ekanini bildirish uchun *in* ishlatiladi: *Put your English books in your school bag.*"
-    }
+    },
+    "instruction": "instr.gap-fill-word"
    },
    {
     "type": "gap_fill",
     "family": "preposition-place.in-on",
     "difficulty": 1,
-    "stimulus": "The cat is sleeping ___ (in / on / at) the warm floor.",
+    "stimulus": "The cat is sleeping ___ the warm floor.",
     "answer": "on",
     "accepted": [
      "on"
@@ -269,21 +295,22 @@
      }
     ],
     "hint": {
-     "en": "The floor is a flat surface, so use on.",
-     "ru": "Пол — это плоская поверхность, поэтому нужен предлог on.",
-     "uz": "Pol tekis yuza, shuning uchun *on* ishlatiladi."
+     "en": "The floor is a surface.",
+     "ru": "Пол — это поверхность.",
+     "uz": "Pol — sirt."
     },
     "why": {
      "en": "For a surface like the floor, use on: The cat is sleeping on the warm floor.",
      "ru": "Для поверхности пола ставится *on*: *The cat is sleeping on the warm floor.*",
      "uz": "Pol yuzasi uchun *on* qoʻyiladi: *The cat is sleeping on the warm floor.*"
-    }
+    },
+    "instruction": "instr.gap-fill-word"
    },
    {
     "type": "gap_fill",
     "family": "preposition-place.at",
     "difficulty": 2,
-    "stimulus": "My little sister is ___ (in / on / at) home today.",
+    "stimulus": "My little sister is ___ home today.",
     "answer": "at",
     "accepted": [
      "at"
@@ -299,24 +326,26 @@
      }
     ],
     "hint": {
-     "en": "With the word home (without an article), always use at.",
-     "ru": "Со словом home (без артикля) всегда используется предлог at.",
-     "uz": "*home* soʻzi bilan (artiklsiz) har doim *at* predlogi ishlatiladi."
+     "en": "Home without the is a special case, like work and school.",
+     "ru": "home без the — особый случай, как work и school.",
+     "uz": "*the* siz *home* — *work* va *school* kabi alohida holat."
     },
     "why": {
      "en": "The fixed expression for being in your house is at home: My little sister is at home today.",
      "ru": "Устойчивое выражение для нахождения дома — *at home*: *My little sister is at home today.*",
      "uz": "Uyda ekanini bildirish uchun *at home* birikmasi ishlatiladi: *My little sister is at home today.*"
-    }
+    },
+    "instruction": "instr.gap-fill-word"
    },
    {
     "type": "gap_fill",
     "family": "preposition-place.in-on",
     "difficulty": 2,
-    "stimulus": "There are five red apples ___ (in / on / at) the box.",
+    "stimulus": "Open the box: there are five red apples ___ it.",
     "answer": "in",
     "accepted": [
-     "in"
+     "in",
+     "inside"
     ],
     "expected_wrong": [
      {
@@ -330,21 +359,22 @@
      }
     ],
     "hint": {
-     "en": "The apples are inside the box, so write in.",
-     "ru": "Яблоки находятся внутри коробки, поэтому напишите in.",
-     "uz": "Olmalar qutining ichida, shuning uchun *in* yozing."
+     "en": "Where are the apples when you open the box?",
+     "ru": "Где яблоки, когда вы открываете коробку?",
+     "uz": "Qutini ochganingizda olmalar qayerda?"
     },
     "why": {
-     "en": "For something inside an enclosed space (the box), use in: There are five red apples in the box.",
-     "ru": "Для предмета внутри закрытого пространства (*the box*) используется *in*: *There are five red apples in the box.*",
-     "uz": "Yopiq narsa (*the box*) ichidagi narsalar uchun *in* ishlatiladi: *There are five red apples in the box.*"
-    }
+     "en": "Things inside a box are in it: Open the box: there are five red apples in it.",
+     "ru": "То, что внутри коробки, — *in*: *Open the box: there are five red apples in it.*",
+     "uz": "Quti ichidagi narsalar uchun *in* ishlatiladi: *Open the box: there are five red apples in it.*"
+    },
+    "instruction": "instr.gap-fill-word"
    },
    {
     "type": "gap_fill",
     "family": "preposition-place.at",
     "difficulty": 3,
-    "stimulus": "Timur is standing ___ (in / on / at) the window and looking outside.",
+    "stimulus": "Timur is ___ work now; he finishes at six.",
     "answer": "at",
     "accepted": [
      "at"
@@ -361,21 +391,22 @@
      }
     ],
     "hint": {
-     "en": "Standing right next to a point like the window takes at.",
-     "ru": "Нахождение рядом с конкретной точкой (у окна) передаётся предлогом at.",
-     "uz": "Deraza yonidagi aniq nuqtada turish *at* predlogi bilan ifodalanadi."
+     "en": "Work without the is a special case, like home and school.",
+     "ru": "work без the — особый случай, как home и school.",
+     "uz": "*the* siz *work* — *home* va *school* kabi alohida holat."
     },
     "why": {
-     "en": "Use at for being next to a point such as the window: Timur is standing at the window and looking outside.",
-     "ru": "Для позиции у конкретной точки (*the window*) используется *at*: *Timur is standing at the window and looking outside.*",
-     "uz": "Aniq nuqta (*the window*) yonida turish uchun *at* ishlatiladi: *Timur is standing at the window and looking outside.*"
-    }
+     "en": "Use at with work, home and school without the: Timur is at work now; he finishes at six.",
+     "ru": "С work, home и school без the ставится *at*: *Timur is at work now; he finishes at six.*",
+     "uz": "*the* siz *work*, *home* va *school* bilan *at* ishlatiladi: *Timur is at work now; he finishes at six.*"
+    },
+    "instruction": "instr.gap-fill-word"
    },
    {
     "type": "gap_fill",
     "family": "preposition-place.mixed",
     "difficulty": 3,
-    "stimulus": "Please put the clean cups ___ (in / on / at) the top shelf.",
+    "stimulus": "Please put the clean cups ___ the top shelf.",
     "answer": "on",
     "accepted": [
      "on"
@@ -392,15 +423,16 @@
      }
     ],
     "hint": {
-     "en": "A shelf is a flat surface, so use on.",
-     "ru": "Полка — это плоская поверхность, поэтому нужен предлог on.",
-     "uz": "Tokcha tekis yuza, shuning uchun *on* ishlatiladi."
+     "en": "A shelf is a flat surface.",
+     "ru": "Полка — ровная поверхность.",
+     "uz": "Javon — tekis sirt."
     },
     "why": {
      "en": "For a flat surface like a shelf, use on: Please put the clean cups on the top shelf.",
      "ru": "Для плоской поверхности (*the top shelf*) используется *on*: *Please put the clean cups on the top shelf.*",
      "uz": "Tekis yuza (*the top shelf*) uchun *on* ishlatiladi: *Please put the clean cups on the top shelf.*"
-    }
+    },
+    "instruction": "instr.gap-fill-word"
    }
   ]
  },
@@ -424,12 +456,16 @@
      {
       "text": "at",
       "misconception": "en.mis.preposition.time"
+     },
+     {
+      "text": "in the",
+      "misconception": "en.mis.preposition.time"
      }
     ],
     "hint": {
-     "en": "Days of the week always take on.",
-     "ru": "С днями недели всегда используется предлог on.",
-     "uz": "Hafta kunlari bilan har doim *on* predlogi ishlatiladi."
+     "en": "Monday and Wednesday are days of the week.",
+     "ru": "Monday и Wednesday — дни недели.",
+     "uz": "*Monday* va *Wednesday* — hafta kunlari."
     },
     "why": {
      "en": "With days of the week (Monday and Wednesday), use on: We have English lessons on Monday and Wednesday.",
@@ -452,12 +488,16 @@
      {
       "text": "on",
       "misconception": "en.mis.preposition.time"
+     },
+     {
+      "text": "in the",
+      "misconception": "en.mis.preposition.time"
      }
     ],
     "hint": {
-     "en": "Exact clock times always use at.",
-     "ru": "С точным временем на часах всегда используется предлог at.",
-     "uz": "Soat vaqti bilan har doim *at* predlogi ishlatiladi."
+     "en": "8 o'clock is an exact clock time.",
+     "ru": "8 o'clock — точное время на часах.",
+     "uz": "*8 o'clock* — soatdagi aniq vaqt."
     },
     "why": {
      "en": "For a clock time (8 o'clock), use at: Our first lesson at school starts at 8 o'clock.",
@@ -480,12 +520,16 @@
       "text": "at",
       "misconception": "en.mis.preposition.time",
       "confuses_with": "en.gram.preposition.place"
+     },
+     {
+      "text": "in the",
+      "misconception": "en.mis.preposition.time"
      }
     ],
     "hint": {
-     "en": "A month alone (without a day number) takes in.",
-     "ru": "С названием месяца (без числа) используется предлог in.",
-     "uz": "Oy nomining oʻzi bilan (kun raqamisiz) *in* predlogi ishlatiladi."
+     "en": "May is a month, with no day number.",
+     "ru": "May — месяц, без числа.",
+     "uz": "*May* — oy, kun raqamisiz."
     },
     "why": {
      "en": "With a month (May), use in: My grandmother's birthday is in May.",
@@ -507,12 +551,16 @@
      {
       "text": "at",
       "misconception": "en.mis.preposition.time"
+     },
+     {
+      "text": "—",
+      "misconception": null
      }
     ],
     "hint": {
-     "en": "Parts of the day like the morning take in.",
-     "ru": "С частями суток (the morning, the afternoon, the evening) используется in.",
-     "uz": "Kun qismlari (*the morning*, *the afternoon*, *the evening*) bilan *in* ishlatiladi."
+     "en": "The morning is a part of the day.",
+     "ru": "The morning — часть дня.",
+     "uz": "*The morning* — kunning bir qismi."
     },
     "why": {
      "en": "For parts of the day (the morning), use in: Lola always drinks warm green tea in the morning.",
@@ -534,12 +582,16 @@
      {
       "text": "at",
       "misconception": "en.mis.preposition.time"
+     },
+     {
+      "text": "in the",
+      "misconception": "en.mis.preposition.time"
      }
     ],
     "hint": {
-     "en": "When a month has a specific date number (5 May), use on instead of in.",
-     "ru": "Если у месяца указано конкретное число (5 May), вместо in ставится on.",
-     "uz": "Oy bilan aniq kun raqami (*5 May*) kelsa, *in* oʻrnida *on* ishlatiladi."
+     "en": "5 May is a date: a month with a day number.",
+     "ru": "5 May — дата: месяц с числом.",
+     "uz": "*5 May* — sana, yaʼni kun raqami bor oy."
     },
     "why": {
      "en": "Specific calendar dates (5 May) take on: My little brother's birthday is on 5 May.",
@@ -562,12 +614,16 @@
      {
       "text": "on",
       "misconception": "en.mis.preposition.time"
+     },
+     {
+      "text": "—",
+      "misconception": null
      }
     ],
     "hint": {
-     "en": "Unlike in the morning or in the evening, night takes at.",
-     "ru": "В отличие от in the morning и in the evening, со словом night ставится at.",
-     "uz": "*in the morning* va *in the evening* dan farqli oʻlaroq, *night* bilan *at* ishlatiladi."
+     "en": "Night is an exception: it does not go like the morning or the evening.",
+     "ru": "Night — исключение: не так, как the morning или the evening.",
+     "uz": "*Night* — istisno: u *the morning* yoki *the evening* kabi ishlatilmaydi."
     },
     "why": {
      "en": "Use at with night: The streets in Tashkent are very quiet at night.",
@@ -579,10 +635,11 @@
     "type": "gap_fill",
     "family": "preposition-time.months-years-seasons",
     "difficulty": 1,
-    "stimulus": "It is very hot in Uzbekistan ___ (in / on / at) summer.",
+    "stimulus": "It is very hot in Uzbekistan ___ summer.",
     "answer": "in",
     "accepted": [
-     "in"
+     "in",
+     "during"
     ],
     "expected_wrong": [
      {
@@ -595,21 +652,22 @@
      }
     ],
     "hint": {
-     "en": "Seasons (summer, winter) take in.",
-     "ru": "С временами года (summer, winter) используется предлог in.",
-     "uz": "Yil fasllari (*summer*, *winter*) bilan *in* predlogi ishlatiladi."
+     "en": "Summer is a season.",
+     "ru": "Summer — время года.",
+     "uz": "*Summer* — fasl."
     },
     "why": {
      "en": "With seasons like summer, use in: It is very hot in Uzbekistan in summer.",
      "ru": "С временами года (*summer*) используется *in*: *It is very hot in Uzbekistan in summer.*",
      "uz": "Yil fasllari (*summer*) bilan *in* ishlatiladi: *It is very hot in Uzbekistan in summer.*"
-    }
+    },
+    "instruction": "instr.gap-fill-word"
    },
    {
     "type": "gap_fill",
     "family": "preposition-time.days-dates",
     "difficulty": 1,
-    "stimulus": "I always visit my grandparents ___ (in / on / at) Sunday.",
+    "stimulus": "I always visit my grandparents ___ Sunday.",
     "answer": "on",
     "accepted": [
      "on"
@@ -625,21 +683,22 @@
      }
     ],
     "hint": {
-     "en": "Sunday is a day of the week, so use on.",
-     "ru": "Sunday — день недели, поэтому нужен предлог on.",
-     "uz": "*Sunday* — hafta kuni, shuning uchun *on* yozing."
+     "en": "Sunday is a day of the week.",
+     "ru": "Sunday — день недели.",
+     "uz": "*Sunday* — hafta kuni."
     },
     "why": {
      "en": "For a day of the week (Sunday), use on: I always visit my grandparents on Sunday.",
      "ru": "С днём недели (*Sunday*) используется *on*: *I always visit my grandparents on Sunday.*",
      "uz": "Hafta kuni (*Sunday*) uchun *on* ishlatiladi: *I always visit my grandparents on Sunday.*"
-    }
+    },
+    "instruction": "instr.gap-fill-word"
    },
    {
     "type": "gap_fill",
     "family": "preposition-time.months-years-seasons",
     "difficulty": 2,
-    "stimulus": "My older sister finished school ___ (in / on / at) 2026.",
+    "stimulus": "My older sister finished school ___ 2026.",
     "answer": "in",
     "accepted": [
      "in"
@@ -656,21 +715,22 @@
      }
     ],
     "hint": {
-     "en": "Years always take in.",
-     "ru": "С годами всегда используется предлог in.",
-     "uz": "Yillar bilan har doim *in* predlogi ishlatiladi."
+     "en": "2026 is a year.",
+     "ru": "2026 — это год.",
+     "uz": "*2026* — yil."
     },
     "why": {
      "en": "With a year (2026), use in: My older sister finished school in 2026.",
      "ru": "С указанием года (*2026*) ставится *in*: *My older sister finished school in 2026.*",
      "uz": "Yil (*2026*) bilan *in* ishlatiladi: *My older sister finished school in 2026.*"
-    }
+    },
+    "instruction": "instr.gap-fill-word"
    },
    {
     "type": "gap_fill",
     "family": "preposition-time.clock-night",
     "difficulty": 2,
-    "stimulus": "The morning train to Samarkand leaves ___ (in / on / at) 7:30.",
+    "stimulus": "The morning train to Samarkand leaves ___ 7:30.",
     "answer": "at",
     "accepted": [
      "at"
@@ -686,21 +746,22 @@
      }
     ],
     "hint": {
-     "en": "Use at before a clock time like 7:30.",
-     "ru": "Перед точным временем (7:30) ставится предлог at.",
-     "uz": "Soat vaqtidan (*7:30*) oldin *at* predlogi qoʻyiladi."
+     "en": "7:30 is an exact clock time.",
+     "ru": "7:30 — точное время на часах.",
+     "uz": "*7:30* — soatdagi aniq vaqt."
     },
     "why": {
      "en": "For a specific clock time (7:30), use at: The morning train to Samarkand leaves at 7:30.",
      "ru": "Для точного времени (*7:30*) используется *at*: *The morning train to Samarkand leaves at 7:30.*",
      "uz": "Aniq soat vaqti (*7:30*) uchun *at* ishlatiladi: *The morning train to Samarkand leaves at 7:30.*"
-    }
+    },
+    "instruction": "instr.gap-fill-word"
    },
    {
     "type": "gap_fill",
     "family": "preposition-time.days-dates",
     "difficulty": 3,
-    "stimulus": "All my friends come to our house ___ (in / on / at) my birthday.",
+    "stimulus": "The big market near our house is closed ___ Mondays.",
     "answer": "on",
     "accepted": [
      "on"
@@ -717,24 +778,26 @@
      }
     ],
     "hint": {
-     "en": "A birthday is one specific day, so use on.",
-     "ru": "День рождения — это конкретный день, поэтому нужен предлог on.",
-     "uz": "Tugʻilgan kun — bitta aniq kun, shuning uchun *on* ishlatiladi."
+     "en": "Mondays are days of the week.",
+     "ru": "Mondays — дни недели.",
+     "uz": "*Mondays* — hafta kunlari."
     },
     "why": {
-     "en": "With a specific day (my birthday), use on: All my friends come to our house on my birthday.",
-     "ru": "С конкретным днём (*my birthday*) используется *on*: *All my friends come to our house on my birthday.*",
-     "uz": "Aniq kun (*my birthday*) bilan *on* ishlatiladi: *All my friends come to our house on my birthday.*"
-    }
+     "en": "Days of the week take on: The big market near our house is closed on Mondays.",
+     "ru": "С днями недели ставится *on*: *The big market near our house is closed on Mondays.*",
+     "uz": "Hafta kunlari bilan *on* ishlatiladi: *The big market near our house is closed on Mondays.*"
+    },
+    "instruction": "instr.gap-fill-word"
    },
    {
     "type": "gap_fill",
     "family": "preposition-time.parts-of-day",
     "difficulty": 3,
-    "stimulus": "Timur does his English homework ___ (in / on / at) the evening.",
+    "stimulus": "Timur does his English homework ___ the evening.",
     "answer": "in",
     "accepted": [
-     "in"
+     "in",
+     "during"
     ],
     "expected_wrong": [
      {
@@ -747,15 +810,16 @@
      }
     ],
     "hint": {
-     "en": "Use in with the evening.",
-     "ru": "Со словами the evening используется предлог in.",
-     "uz": "*the evening* bilan *in* predlogi ishlatiladi."
+     "en": "The evening is a part of the day.",
+     "ru": "The evening — часть дня.",
+     "uz": "*The evening* — kunning bir qismi."
     },
     "why": {
      "en": "For parts of the day (the evening), use in: Timur does his English homework in the evening.",
      "ru": "Для части суток (*the evening*) используется *in*: *Timur does his English homework in the evening.*",
      "uz": "Kun qismi (*the evening*) uchun *in* ishlatiladi: *Timur does his English homework in the evening.*"
-    }
+    },
+    "instruction": "instr.gap-fill-word"
    }
   ]
  },
@@ -854,12 +918,16 @@
      {
       "text": "late always is",
       "misconception": "en.mis.adverb.frequency-before-be"
+     },
+     {
+      "text": "always late",
+      "misconception": "en.mis.be.drop-copula"
      }
     ],
     "hint": {
-     "en": "Put always after the verb is.",
-     "ru": "Поставьте слово always после глагола is.",
-     "uz": "*always* soʻzini *is* feʼlidan keyin qoʻying."
+     "en": "Find the verb be. Where do words like always stand with be?",
+     "ru": "Найдите глагол be. Где стоят слова вроде always рядом с be?",
+     "uz": "*be* feʼlini toping. *always* kabi soʻzlar *be* bilan qayerda turadi?"
     },
     "why": {
      "en": "With the verb be, put always after is: Timur is always late for our morning English class.",
@@ -881,12 +949,16 @@
      {
       "text": "Lola walks never",
       "misconception": "en.mis.adverb.frequency-wrong-verb-position"
+     },
+     {
+      "text": "Lola walks always",
+      "misconception": "en.mis.adverb.frequency-wrong-verb-position"
      }
     ],
     "hint": {
-     "en": "Put the subject Lola first, then the adverb, then the main verb walks.",
-     "ru": "Сначала идёт подлежащее Lola, затем наречие частотности, а потом глагол walks.",
-     "uz": "Avval ega *Lola*, keyin ravish, soʻngra asosiy feʼl *walks* keladi."
+     "en": "With a main verb, where does a frequency word like always go?",
+     "ru": "Где стоит слово частоты вроде always при основном глаголе?",
+     "uz": "Asosiy feʼl bilan *always* kabi takrorlik soʻzi qayerda turadi?"
     },
     "why": {
      "en": "Place always between the subject Lola and the main verb walks: Lola always walks to school with her little brother.",
@@ -908,12 +980,16 @@
      {
       "text": "drink never",
       "misconception": "en.mis.adverb.frequency-wrong-verb-position"
+     },
+     {
+      "text": "never drinks",
+      "misconception": "en.mis.present.overuse-third-person-s"
      }
     ],
     "hint": {
-     "en": "Put never before drink, and do not add don't.",
-     "ru": "Поставьте never перед глаголом drink и не добавляйте don't.",
-     "uz": "*never* soʻzini *drink* feʼlidan oldin qoʻying va *don't* ishlatmang."
+     "en": "Never is already negative. Does it need don't?",
+     "ru": "Never уже отрицательное. Нужно ли с ним don't?",
+     "uz": "*never* allaqachon inkor maʼnosida. Unga *don't* kerakmi?"
     },
     "why": {
      "en": "Use never directly before the main verb without don't: I never drink coffee because I prefer green tea.",
@@ -935,12 +1011,16 @@
      {
       "text": "full often are",
       "misconception": "en.mis.adverb.frequency-before-be"
+     },
+     {
+      "text": "often full",
+      "misconception": "en.mis.be.drop-copula"
      }
     ],
     "hint": {
-     "en": "Place often after the verb are.",
-     "ru": "Поставьте наречие often после глагола are.",
-     "uz": "*often* ravishini *are* feʼlidan keyin qoʻying."
+     "en": "Find the verb be. Where do words like often stand with be?",
+     "ru": "Найдите глагол be. Где стоят слова вроде often рядом с be?",
+     "uz": "*be* feʼlini toping. *often* kabi soʻzlar *be* bilan qayerda turadi?"
     },
     "why": {
      "en": "Put often after are: The buses in Tashkent are often full in the morning.",
@@ -962,12 +1042,16 @@
      {
       "text": "goes never",
       "misconception": "en.mis.adverb.frequency-wrong-verb-position"
+     },
+     {
+      "text": "never go",
+      "misconception": "en.mis.present.third-person-s"
      }
     ],
     "hint": {
-     "en": "Put never before goes without doesn't.",
-     "ru": "Поставьте never перед глаголом goes без doesn't.",
-     "uz": "*doesn't* ishlatmasdan *never* soʻzini *goes* feʼlidan oldin qoʻying."
+     "en": "Never is already negative. And what does the verb need after My little sister?",
+     "ru": "Never уже отрицательное. А что нужно глаголу после My little sister?",
+     "uz": "*never* allaqachon inkor maʼnosida. *My little sister* dan keyin feʼlga nima kerak?"
     },
     "why": {
      "en": "Use never before goes without doesn't: My little sister never goes to bed after 10 o'clock.",
@@ -989,12 +1073,16 @@
      {
       "text": "play never",
       "misconception": "en.mis.adverb.frequency-wrong-verb-position"
+     },
+     {
+      "text": "sometimes plays",
+      "misconception": "en.mis.present.overuse-third-person-s"
      }
     ],
     "hint": {
-     "en": "Put the frequency adverb directly before the main verb play.",
-     "ru": "Поставьте наречие частотности прямо перед смысловым глаголом play.",
-     "uz": "Takroriylik ravishini toʻgʻridan-toʻgʻri *play* asosiy feʼlidan oldin qoʻying."
+     "en": "With a main verb, where does a frequency word like sometimes go?",
+     "ru": "Где стоит слово частоты вроде sometimes при основном глаголе?",
+     "uz": "Asosiy feʼl bilan *sometimes* kabi takrorlik soʻzi qayerda turadi?"
     },
     "why": {
      "en": "Place sometimes before the main verb play: We sometimes play football in the park on Sundays.",
@@ -1023,9 +1111,9 @@
      }
     ],
     "hint": {
-     "en": "Start with She, then put always before walks.",
-     "ru": "Начните с подлежащего She, затем поставьте always перед глаголом walks.",
-     "uz": "Gapni *She* egasi bilan boshlang, keyin *walks* feʼlidan oldin *always* yozing."
+     "en": "Where does always go with a main verb, and what does walk need after She?",
+     "ru": "Где стоит always при основном глаголе и что нужно walk после She?",
+     "uz": "Asosiy feʼl bilan *always* qayerda turadi va *She* dan keyin *walk* ga nima kerak?"
     },
     "why": {
      "en": "Put always after the subject She and before walks: She always walks to school in the morning.",
@@ -1054,9 +1142,9 @@
      }
     ],
     "hint": {
-     "en": "Use is for Our English teacher, and put always after is.",
-     "ru": "Для Our English teacher нужен глагол is, а слово always ставится после него.",
-     "uz": "*Our English teacher* uchun *is* ishlatiladi, *always* esa *is* dan keyin yoziladi."
+     "en": "Find the verb be. Where do words like always stand with be?",
+     "ru": "Найдите глагол be. Где стоят слова вроде always рядом с be?",
+     "uz": "*be* feʼlini toping. *always* kabi soʻzlar *be* bilan qayerda turadi?"
     },
     "why": {
      "en": "Place always after is: Our English teacher is always kind to new students.",
@@ -1084,9 +1172,9 @@
      }
     ],
     "hint": {
-     "en": "Put never before go, and do not add don't.",
-     "ru": "Поставьте never перед go и не добавляйте don't.",
-     "uz": "*never* soʻzini *go* dan oldin yozing va *don't* qoʻshmang."
+     "en": "Never is already negative. Does it need don't?",
+     "ru": "Never уже отрицательное. Нужно ли с ним don't?",
+     "uz": "*never* allaqachon inkor maʼnosida. Unga *don't* kerakmi?"
     },
     "why": {
      "en": "Put never before the main verb go without don't: I never go to the market on Monday.",
@@ -1115,9 +1203,9 @@
      }
     ],
     "hint": {
-     "en": "Use are for My parents, then put never after are without not.",
-     "ru": "Для My parents используйте are, затем поставьте never без отрицания not.",
-     "uz": "*My parents* uchun *are* yozing, keyin *not* siz *never* qoʻying."
+     "en": "Find the verb be. Where do words like never stand with be?",
+     "ru": "Найдите глагол be. Где стоят слова вроде never рядом с be?",
+     "uz": "*be* feʼlini toping. *never* kabi soʻzlar *be* bilan qayerda turadi?"
     },
     "why": {
      "en": "Place never after are without not: My parents are never late for work.",
@@ -1149,9 +1237,9 @@
      }
     ],
     "hint": {
-     "en": "Put never before eats (with -s for Timur) and do not use doesn't.",
-     "ru": "Поставьте never перед eats (с окончанием -s для Timur) и не используйте doesn't.",
-     "uz": "*Timur* uchun *eats* (-s bilan) shaklidan oldin *never* yozing va *doesn't* ishlatmang."
+     "en": "Never is already negative. What does the verb need after Timur?",
+     "ru": "Never уже отрицательное. Что нужно глаголу после Timur?",
+     "uz": "*never* allaqachon inkor maʼnosida. *Timur* dan keyin feʼlga nima kerak?"
     },
     "why": {
      "en": "Put never before eats without doesn't: Timur never eats fast food at school.",
@@ -1179,9 +1267,9 @@
      }
     ],
     "hint": {
-     "en": "Use are for The classrooms, and place usually after are.",
-     "ru": "Для подлежащего The classrooms нужен глагол are, а слово usually ставится после него.",
-     "uz": "*The classrooms* egasi uchun *are* ishlatiladi, *usually* esa *are* dan keyin qoʻyiladi."
+     "en": "Find the verb be. Where do words like usually stand with be?",
+     "ru": "Найдите глагол be. Где стоят слова вроде usually рядом с be?",
+     "uz": "*be* feʼlini toping. *usually* kabi soʻzlar *be* bilan qayerda turadi?"
     },
     "why": {
      "en": "Place usually after the verb are: The classrooms in our school are usually clean and warm.",

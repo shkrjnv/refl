@@ -96,6 +96,10 @@
       "text": "am going",
       "misconception": "en.mis.present.simple-vs-continuous",
       "confuses_with": "en.gram.present-continuous.affirmative"
+     },
+     {
+      "text": "going",
+      "misconception": "en.mis.present.bare-ing-without-be"
      }
     ],
     "hint": {
@@ -123,6 +127,10 @@
      {
       "text": "living",
       "misconception": "en.mis.present.bare-ing-without-be"
+     },
+     {
+      "text": "are live",
+      "misconception": "en.mis.be.am-agree"
      }
     ],
     "hint": {
@@ -151,6 +159,10 @@
       "text": "are playing",
       "misconception": "en.mis.present.simple-vs-continuous",
       "confuses_with": "en.gram.present-continuous.affirmative"
+     },
+     {
+      "text": "playing",
+      "misconception": "en.mis.present.bare-ing-without-be"
      }
     ],
     "hint": {
@@ -178,12 +190,16 @@
      {
       "text": "are speak",
       "misconception": "en.mis.be.am-agree"
+     },
+     {
+      "text": "speaking",
+      "misconception": "en.mis.present.bare-ing-without-be"
      }
     ],
     "hint": {
-     "en": "Use the base verb directly after You without be or -s.",
-     "ru": "После You ставится начальная форма глагола без be и без -s.",
-     "uz": "*You* dan keyin *be* va *-s* siz feʼlning asosiy shakli qoʻyiladi."
+     "en": "This is about what is always true. Which form of the verb goes with You?",
+     "ru": "Речь о том, что верно всегда. Какая форма глагола нужна после You?",
+     "uz": "Gap doim toʻgʻri boʻlgan narsa haqida. *You* bilan feʼlning qaysi shakli keladi?"
     },
     "why": {
      "en": "With You, use the base verb speak: You speak English and Uzbek very well.",
@@ -205,6 +221,10 @@
      {
       "text": "working",
       "misconception": "en.mis.present.bare-ing-without-be"
+     },
+     {
+      "text": "are work",
+      "misconception": "en.mis.be.am-agree"
      }
     ],
     "hint": {
@@ -233,6 +253,10 @@
       "text": "are drinking",
       "misconception": "en.mis.present.simple-vs-continuous",
       "confuses_with": "en.gram.present-continuous.affirmative"
+     },
+     {
+      "text": "drinking",
+      "misconception": "en.mis.present.bare-ing-without-be"
      }
     ],
     "hint": {
@@ -266,9 +290,9 @@
      }
     ],
     "hint": {
-     "en": "With I, keep the base form of the verb in brackets.",
-     "ru": "С местоимением I сохраните начальную форму глагола из скобок.",
-     "uz": "*I* olmoshi bilan qavsdagi feʼlning asosiy shaklini oʻzgartirmay yozing."
+     "en": "Does the verb change after I?",
+     "ru": "Меняется ли глагол после I?",
+     "uz": "*I* dan keyin feʼl oʻzgaradimi?"
     },
     "why": {
      "en": "With I, use the base verb like: I like warm weather in spring.",
@@ -357,9 +381,9 @@
      }
     ],
     "hint": {
-     "en": "Use the base form of know after You.",
-     "ru": "После You используйте начальную форму глагола know.",
-     "uz": "*You* dan keyin *know* feʼlining asosiy shaklini yozing."
+     "en": "Does the verb change after You?",
+     "ru": "Меняется ли глагол после You?",
+     "uz": "*You* dan keyin feʼl oʻzgaradimi?"
     },
     "why": {
      "en": "With You, use the base form know: You know my older brother from school.",
@@ -525,6 +549,10 @@
      {
       "text": "working",
       "misconception": "en.mis.present.bare-ing-without-be"
+     },
+     {
+      "text": "is work",
+      "misconception": "en.mis.be.am-agree"
      }
     ],
     "hint": {
@@ -552,12 +580,16 @@
      {
       "text": "raining",
       "misconception": "en.mis.present.bare-ing-without-be"
+     },
+     {
+      "text": "is rain",
+      "misconception": "en.mis.be.am-agree"
      }
     ],
     "hint": {
-     "en": "Check the subject It: add -s to the verb in the present simple.",
-     "ru": "Посмотрите на подлежащее It: в Present Simple к глаголу добавляется -s.",
-     "uz": "*It* egasiga qarang: Present Simple zamonida feʼlga *-s* qoʻshiladi."
+     "en": "Check the subject It. What happens to the verb after he, she and it?",
+     "ru": "Посмотрите на подлежащее It. Что происходит с глаголом после he, she и it?",
+     "uz": "*It* egasiga qarang. *he*, *she* va *it* dan keyin feʼl qanday oʻzgaradi?"
     },
     "why": {
      "en": "With It, add -s to rain: It often rains in Tashkent in March.",
@@ -579,6 +611,10 @@
      {
       "text": "gos",
       "misconception": "en.mis.present.es-after-sibilant-or-o"
+     },
+     {
+      "text": "going",
+      "misconception": "en.mis.present.bare-ing-without-be"
      }
     ],
     "hint": {
@@ -606,6 +642,10 @@
      {
       "text": "study",
       "misconception": "en.mis.present.third-person-s"
+     },
+     {
+      "text": "is study",
+      "misconception": "en.mis.be.am-agree"
      }
     ],
     "hint": {
@@ -633,6 +673,10 @@
      {
       "text": "is write",
       "misconception": "en.mis.be.am-agree"
+     },
+     {
+      "text": "writing",
+      "misconception": "en.mis.present.bare-ing-without-be"
      }
     ],
     "hint": {
@@ -660,6 +704,10 @@
      {
       "text": "stopping",
       "misconception": "en.mis.present.bare-ing-without-be"
+     },
+     {
+      "text": "is stop",
+      "misconception": "en.mis.be.am-agree"
      }
     ],
     "hint": {
@@ -693,9 +741,9 @@
      }
     ],
     "hint": {
-     "en": "Add -s to live because the subject is She.",
-     "ru": "Добавьте -s к глаголу live, так как подлежащее — She.",
-     "uz": "Ega *She* boʻlgani uchun *live* feʼliga *-s* qoʻshing."
+     "en": "The subject is She. What does the verb need?",
+     "ru": "Подлежащее — She. Что нужно глаголу?",
+     "uz": "Ega — *She*. Feʼlga nima kerak?"
     },
     "why": {
      "en": "With She, add -s to live: She lives near the central market.",
@@ -723,9 +771,9 @@
      }
     ],
     "hint": {
-     "en": "In play, -y comes after the vowel a. Keep -y and add -s.",
-     "ru": "В слове play перед -y стоит гласная a. Сохраните -y и добавьте -s.",
-     "uz": "*play* soʻzida *-y* dan oldin *a* unlisi bor. *-y* ni saqlab, *-s* qoʻshing."
+     "en": "Look at the letter before -y in play.",
+     "ru": "Посмотрите на букву перед -y в play.",
+     "uz": "*play* da *-y* dan oldingi harfga qarang."
     },
     "why": {
      "en": "Timur is he, and play ends in vowel + y, so just add -s: Timur plays football after school on Fridays.",
@@ -753,9 +801,9 @@
      }
     ],
     "hint": {
-     "en": "Watch ends in -ch. Add -es for he (My father).",
-     "ru": "Глагол watch оканчивается на -ch. Для he (My father) добавьте -es.",
-     "uz": "*watch* feʼli *-ch* bilan tugaydi. *he* (*My father*) uchun *-es* qoʻshing."
+     "en": "Watch ends in -ch. Which ending follows -ch with he?",
+     "ru": "Watch оканчивается на -ch. Какое окончание идёт после -ch с he?",
+     "uz": "*watch* *-ch* bilan tugaydi. *he* bilan *-ch* dan keyin qaysi qoʻshimcha keladi?"
     },
     "why": {
      "en": "My father is he, and watch ends in -ch, so add -es: My father watches the news every evening.",
@@ -950,6 +998,10 @@
      {
       "text": "not drink",
       "misconception": "en.mis.present.no-do"
+     },
+     {
+      "text": "am not drink",
+      "misconception": "en.mis.present.be-in-do-negative"
      }
     ],
     "hint": {
@@ -977,12 +1029,16 @@
      {
       "text": "don't work",
       "misconception": "en.mis.present.dont-doesnt-person"
+     },
+     {
+      "text": "isn't work",
+      "misconception": "en.mis.present.be-in-do-negative"
      }
     ],
     "hint": {
-     "en": "With He, use doesn't, and check whether the main verb still needs -s.",
-     "ru": "С местоимением He нужно doesn't. Проверьте, нужна ли смысловому глаголу буква -s.",
-     "uz": "*He* bilan *doesn't* ishlatiladi, asosiy feʼlga esa *-s* kerakmi yoki yoʻqligini tekshiring."
+     "en": "Which negative helper goes with He, and does the main verb keep -s after it?",
+     "ru": "Какой вспомогательный глагол нужен для отрицания с He и остаётся ли -s у основного глагола?",
+     "uz": "*He* bilan inkor uchun qaysi yordamchi feʼl kerak va asosiy feʼlda *-s* qoladimi?"
     },
     "why": {
      "en": "With He, use doesn't + base verb without -s: He doesn't work in a shop.",
@@ -1004,6 +1060,10 @@
      {
       "text": "aren't go",
       "misconception": "en.mis.present.be-in-do-negative"
+     },
+     {
+      "text": "not go",
+      "misconception": "en.mis.present.no-do"
      }
     ],
     "hint": {
@@ -1031,12 +1091,16 @@
      {
       "text": "isn't eat",
       "misconception": "en.mis.present.be-in-do-negative"
+     },
+     {
+      "text": "don't eat",
+      "misconception": "en.mis.present.dont-doesnt-person"
      }
     ],
     "hint": {
-     "en": "Choose doesn't for She, followed by the base form eat.",
-     "ru": "Для She выберите doesn't, а после него поставьте начальную форму eat.",
-     "uz": "*She* uchun *doesn't* ni tanlang va undan keyin *eat* ning asosiy shaklini qoʻying."
+     "en": "Which negative helper goes with She, and does the main verb keep -s after it?",
+     "ru": "Какой вспомогательный глагол нужен для отрицания с She и остаётся ли -s у основного глагола?",
+     "uz": "*She* bilan inkor uchun qaysi yordamchi feʼl kerak va asosiy feʼlda *-s* qoladimi?"
     },
     "why": {
      "en": "With She, use doesn't + base verb eat: She doesn't eat meat or fish.",
@@ -1058,12 +1122,16 @@
      {
       "text": "doesn't plays",
       "misconception": "en.mis.present.s-after-doesnt"
+     },
+     {
+      "text": "not play",
+      "misconception": "en.mis.present.no-do"
      }
     ],
     "hint": {
-     "en": "My older brother equals he. Remember to drop -s from play after doesn't.",
-     "ru": "My older brother — это he. Не забудьте убрать -s у глагола play после doesn't.",
-     "uz": "*My older brother* — bu *he*. *doesn't* dan keyin *play* feʼlidan *-s* ni olib tashlang."
+     "en": "Which negative helper goes with My older brother, and does the main verb keep -s after it?",
+     "ru": "Какой вспомогательный глагол нужен для отрицания с My older brother и остаётся ли -s у основного глагола?",
+     "uz": "*My older brother* bilan inkor uchun qaysi yordamchi feʼl kerak va asosiy feʼlda *-s* qoladimi?"
     },
     "why": {
      "en": "My older brother is he, so use doesn't + base verb play: My older brother doesn't play football on cold days.",
@@ -1085,6 +1153,10 @@
      {
       "text": "not stop",
       "misconception": "en.mis.present.no-do"
+     },
+     {
+      "text": "aren't stop",
+      "misconception": "en.mis.present.be-in-do-negative"
      }
     ],
     "hint": {
@@ -1119,9 +1191,9 @@
      }
     ],
     "hint": {
-     "en": "Use don't before live for the subject They.",
-     "ru": "Для подлежащего They поставьте don't перед глаголом live.",
-     "uz": "*They* egasi uchun *live* feʼlidan oldin *don't* qoʻying."
+     "en": "Which negative helper goes with They, and does the main verb keep -s after it?",
+     "ru": "Какой вспомогательный глагол нужен для отрицания с They и остаётся ли -s у основного глагола?",
+     "uz": "*They* bilan inkor uchun qaysi yordamchi feʼl kerak va asosiy feʼlda *-s* qoladimi?"
     },
     "why": {
      "en": "With They, use don't + live: They don't live in Samarkand.",
@@ -1150,9 +1222,9 @@
      }
     ],
     "hint": {
-     "en": "Use doesn't for She and keep like in its base form.",
-     "ru": "Для She используйте doesn't, а глагол like оставьте в начальной форме.",
-     "uz": "*She* uchun *doesn't* ishlating va *like* feʼlini asosiy shaklda qoldiring."
+     "en": "Which negative helper goes with She, and does the main verb keep -s after it?",
+     "ru": "Какой вспомогательный глагол нужен для отрицания с She и остаётся ли -s у основного глагола?",
+     "uz": "*She* bilan inkor uchun qaysi yordamchi feʼl kerak va asosiy feʼlda *-s* qoladimi?"
     },
     "why": {
      "en": "With She, use doesn't + base verb like: She doesn't like cold weather.",
@@ -1181,9 +1253,9 @@
      }
     ],
     "hint": {
-     "en": "Form the negative with don't + base verb after You.",
-     "ru": "Образуйте отрицание после You с помощью don't и начальной формы глагола.",
-     "uz": "*You* dan keyin *don't* va feʼlning asosiy shakli bilan inkor gap tuzing."
+     "en": "Which negative helper goes with You, and does the main verb keep -s after it?",
+     "ru": "Какой вспомогательный глагол нужен для отрицания с You и остаётся ли -s у основного глагола?",
+     "uz": "*You* bilan inkor uchun qaysi yordamchi feʼl kerak va asosiy feʼlda *-s* qoladimi?"
     },
     "why": {
      "en": "With You, use don't + need: You don't need an umbrella today.",
@@ -1243,9 +1315,9 @@
      }
     ],
     "hint": {
-     "en": "Lola is she. Use doesn't and keep watch in the base form.",
-     "ru": "Lola — это she. Поставьте doesn't, а глагол watch оставьте в начальной форме.",
-     "uz": "*Lola* — bu *she*. *doesn't* qoʻying va *watch* feʼlini asosiy shaklda qoldiring."
+     "en": "Which negative helper goes with Lola, and does the main verb keep -s after it?",
+     "ru": "Какой вспомогательный глагол нужен для отрицания с Lola и остаётся ли -s у основного глагола?",
+     "uz": "*Lola* bilan inkor uchun qaysi yordamchi feʼl kerak va asosiy feʼlda *-s* qoladimi?"
     },
     "why": {
      "en": "Lola equals she, so use doesn't + base verb watch: Lola doesn't watch TV in the morning.",

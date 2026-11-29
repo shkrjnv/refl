@@ -69,12 +69,16 @@
      {
       "text": "my",
       "misconception": "en.mis.pronoun.possessive-as-object"
+     },
+     {
+      "text": "mine",
+      "misconception": "en.mis.pronoun.possessive-as-object"
      }
     ],
     "hint": {
-     "en": "After the verb call, change I to its object pronoun.",
-     "ru": "После глагола call замените местоимение I на объектную форму.",
-     "uz": "*call* feʼlidan keyin *I* olmoshini toʻldiruvchi shakliga oʻzgartiring."
+     "en": "Which form of I goes after a verb like call?",
+     "ru": "Какая форма I идёт после глагола вроде call?",
+     "uz": "*call* kabi feʼldan keyin *I* ning qaysi shakli keladi?"
     },
     "why": {
      "en": "After the verb call, use the object pronoun me: Please call me now.",
@@ -96,6 +100,10 @@
      {
       "text": "her",
       "misconception": "en.mis.pronoun.wrong-gender-number"
+     },
+     {
+      "text": "his",
+      "misconception": "en.mis.pronoun.possessive-as-object"
      }
     ],
     "hint": {
@@ -123,6 +131,10 @@
      {
       "text": "it",
       "misconception": "en.mis.pronoun.wrong-gender-number"
+     },
+     {
+      "text": "their",
+      "misconception": "en.mis.pronoun.possessive-as-object"
      }
     ],
     "hint": {
@@ -150,12 +162,16 @@
      {
       "text": "our",
       "misconception": "en.mis.pronoun.possessive-as-object"
+     },
+     {
+      "text": "ours",
+      "misconception": "en.mis.pronoun.possessive-as-object"
      }
     ],
     "hint": {
-     "en": "Change We to the object pronoun used after the verb help.",
-     "ru": "Замените We на объектное местоимение после глагола help.",
-     "uz": "*help* feʼlidan keyin *We* ni toʻldiruvchi olmoshga oʻzgartiring."
+     "en": "Which form of we goes after a verb like help?",
+     "ru": "Какая форма we идёт после глагола вроде help?",
+     "uz": "*help* kabi feʼldan keyin *we* ning qaysi shakli keladi?"
     },
     "why": {
      "en": "After the verb help, We becomes the object pronoun us: Can the teacher help us?",
@@ -177,6 +193,10 @@
      {
       "text": "him",
       "misconception": "en.mis.pronoun.wrong-gender-number"
+     },
+     {
+      "text": "hers",
+      "misconception": "en.mis.pronoun.possessive-as-object"
      }
     ],
     "hint": {
@@ -204,6 +224,10 @@
      {
       "text": "him",
       "misconception": "en.mis.pronoun.wrong-gender-number"
+     },
+     {
+      "text": "its",
+      "misconception": "en.mis.pronoun.possessive-as-object"
      }
     ],
     "hint": {
@@ -387,9 +411,9 @@
      }
     ],
     "hint": {
-     "en": "Your new blue pen is singular. Keep it in its object form after like.",
-     "ru": "Your new blue pen — единственное число. Оставьте объектное местоимение it после глагола like.",
-     "uz": "*Your new blue pen* — birlikda. *like* feʼlidan keyin toʻldiruvchi *it* shaklini yozing."
+     "en": "Does it change after a verb like like?",
+     "ru": "Меняется ли it после глагола вроде like?",
+     "uz": "*like* kabi feʼldan keyin *it* oʻzgaradimi?"
     },
     "why": {
      "en": "For a singular thing (Your new blue pen), use it after like: I really like it.",
@@ -494,6 +518,10 @@
      {
       "text": "me",
       "misconception": "en.mis.possessive.pronoun-before-noun"
+     },
+     {
+      "text": "mine",
+      "misconception": "en.mis.possessive.plural-s-on-adjective"
      }
     ],
     "hint": {
@@ -520,6 +548,10 @@
      },
      {
       "text": "he",
+      "misconception": "en.mis.possessive.pronoun-before-noun"
+     },
+     {
+      "text": "him",
       "misconception": "en.mis.possessive.pronoun-before-noun"
      }
     ],
@@ -548,12 +580,16 @@
      {
       "text": "she",
       "misconception": "en.mis.possessive.pronoun-before-noun"
+     },
+     {
+      "text": "hers",
+      "misconception": "en.mis.possessive.plural-s-on-adjective"
      }
     ],
     "hint": {
-     "en": "Choose his or her by the owner Lola (female), not brother.",
-     "ru": "Выберите his или her по владельцу Lola (женщина), а не по слову brother.",
-     "uz": "*brother* soʻziga emas, egasi *Lola* (ayol) ga qarab *his* yoki *her* ni tanlang."
+     "en": "Whose brother is it? Look at the owner, not at the word brother.",
+     "ru": "Чей это брат? Смотрите на владельца, а не на слово brother.",
+     "uz": "Bu kimning akasi? *brother* soʻziga emas, egasiga qarang."
     },
     "why": {
      "en": "The owner is Lola (female), so use her before brother: Lola often plays chess with her older brother at home.",
@@ -574,6 +610,10 @@
      },
      {
       "text": "they",
+      "misconception": "en.mis.possessive.pronoun-before-noun"
+     },
+     {
+      "text": "them",
       "misconception": "en.mis.possessive.pronoun-before-noun"
      }
     ],
@@ -602,12 +642,16 @@
      {
       "text": "we",
       "misconception": "en.mis.possessive.pronoun-before-noun"
+     },
+     {
+      "text": "us",
+      "misconception": "en.mis.possessive.pronoun-before-noun"
      }
     ],
     "hint": {
-     "en": "Use the possessive word for We without -s before parents.",
-     "ru": "Используйте притяжательное местоимение для We без окончания -s перед словом parents.",
-     "uz": "*parents* soʻzidan oldin *We* uchun *-s* siz egalik olmoshini tanlang."
+     "en": "Which word shows that the parents belong to us?",
+     "ru": "Какое слово показывает, что parents — наши?",
+     "uz": "Qaysi soʻz *parents* bizniki ekanini koʻrsatadi?"
     },
     "why": {
      "en": "For We, use our without -s before parents: our parents work at a university.",
@@ -628,6 +672,10 @@
      },
      {
       "text": "his",
+      "misconception": "en.mis.possessive.wrong-owner-gender"
+     },
+     {
+      "text": "her",
       "misconception": "en.mis.possessive.wrong-owner-gender"
      }
     ],
@@ -812,9 +860,9 @@
      }
     ],
     "hint": {
-     "en": "Use the possessive form its without an apostrophe before basket.",
-     "ru": "Перед словом basket напишите притяжательную форму its без апострофа.",
-     "uz": "*basket* soʻzidan oldin apostrofsiz *its* egalik shaklini yozing."
+     "en": "Which form of it shows ownership? Careful: it's means it is.",
+     "ru": "Какая форма it показывает принадлежность? Осторожно: it's значит it is.",
+     "uz": "*it* ning qaysi shakli egalikni bildiradi? Ehtiyot boʻling: *it's* — bu *it is*."
     },
     "why": {
      "en": "For an animal (The cat), use its before basket: sleeping in its basket near the window.",
@@ -944,12 +992,16 @@
      {
       "text": "The bag of my sister",
       "misconception": "en.mis.possessive.of-for-people"
+     },
+     {
+      "text": "My sister bag",
+      "misconception": "en.mis.possessive.missing-apostrophe"
      }
     ],
     "hint": {
-     "en": "For one person, add 's with an apostrophe before the noun bag.",
-     "ru": "Для одного человека перед существительным bag добавляется 's с апострофом.",
-     "uz": "Bitta odam uchun *bag* otidan oldin apostrofli *'s* qoʻshiladi."
+     "en": "The bag belongs to one person, my sister. How does English show that?",
+     "ru": "Это принадлежит одному человеку, сестре. Как это показывают в английском?",
+     "uz": "Bu bitta odamga, opamga tegishli. Ingliz tilida buni qanday koʻrsatiladi?"
     },
     "why": {
      "en": "For one person (my sister), add 's before bag: My sister's bag is on the kitchen table.",
@@ -971,12 +1023,16 @@
      {
       "text": "the bowl of the cat",
       "misconception": "en.mis.possessive.of-for-people"
+     },
+     {
+      "text": "the bowl of cat",
+      "misconception": "en.mis.possessive.of-for-people"
      }
     ],
     "hint": {
-     "en": "Animals take 's with an apostrophe before the noun they own.",
-     "ru": "Для животных перед предметом, который им принадлежит, ставится 's с апострофом.",
-     "uz": "Hayvonlarga tegishli narsa oldidan apostrofli *'s* ishlatiladi."
+     "en": "The bowl belongs to an animal. Does it take 's, like a person, or of, like a thing?",
+     "ru": "Миска принадлежит животному. С ним 's, как с человеком, или of, как с предметом?",
+     "uz": "Idish hayvonga tegishli. Unga odamdagidek *'s* qoʻyiladimi yoki narsadagidek *of*?"
     },
     "why": {
      "en": "For an animal (the cat), use 's before bowl: Please put fresh milk into the cat's bowl.",
@@ -998,12 +1054,16 @@
      {
       "text": "The house of my parents",
       "misconception": "en.mis.possessive.of-for-people"
+     },
+     {
+      "text": "My parent house",
+      "misconception": "en.mis.possessive.missing-apostrophe"
      }
     ],
     "hint": {
-     "en": "Parents is plural and already ends in -s. Put only an apostrophe after -s.",
-     "ru": "Слово parents стоит во множественном числе и уже оканчивается на -s. Поставьте после -s только апостроф.",
-     "uz": "*parents* koʻplikda va *-s* bilan tugaydi. *-s* dan keyin faqat apostrof qoʻying."
+     "en": "Parents is plural and already ends in -s. How do you show that it owns something?",
+     "ru": "Parents — множественное число и уже оканчивается на -s. Как показать, что ему что-то принадлежит?",
+     "uz": "*Parents* koʻplikda va *-s* bilan tugaydi. Unga biror narsa tegishli ekanini qanday koʻrsatiladi?"
     },
     "why": {
      "en": "Because parents is plural ending in -s, add only an apostrophe: My parents' house is near the central park in Tashkent.",
@@ -1025,12 +1085,16 @@
      {
       "text": "the top of page",
       "misconception": "en.mis.possessive.s-for-things"
+     },
+     {
+      "text": "the pages top",
+      "misconception": "en.mis.possessive.missing-apostrophe"
      }
     ],
     "hint": {
-     "en": "A page is a thing. For a part of a thing, use the + part + of the + thing.",
-     "ru": "Страница — предмет. Для части предмета: the + часть + of the + предмет.",
-     "uz": "Sahifa — jonsiz narsa. Narsaning qismi uchun: the + qism + of the + narsa."
+     "en": "A page is a thing, not a person. How do we name a part of a thing?",
+     "ru": "page — это предмет, а не человек. Как назвать часть предмета?",
+     "uz": "*page* — odam emas, narsa. Narsaning qismi qanday aytiladi?"
     },
     "why": {
      "en": "For a part of a thing, English uses of: Write your name at the top of the page.",
@@ -1052,12 +1116,16 @@
      {
       "text": "the notebooks of the students",
       "misconception": "en.mis.possessive.of-for-people"
+     },
+     {
+      "text": "the notebooks of students",
+      "misconception": "en.mis.possessive.of-for-people"
      }
     ],
     "hint": {
-     "en": "Students is a plural noun ending in -s. Add only an apostrophe after -s.",
-     "ru": "Students — множественное число на -s. После -s добавляется только апостроф.",
-     "uz": "*Students* — *-s* bilan tugagan koʻplik shakli. *-s* dan keyin faqat apostrof qoʻshiladi."
+     "en": "Students is plural and already ends in -s. How do you show that it owns something?",
+     "ru": "Students — множественное число и уже оканчивается на -s. Как показать, что ему что-то принадлежит?",
+     "uz": "*Students* koʻplikda va *-s* bilan tugaydi. Unga biror narsa tegishli ekanini qanday koʻrsatiladi?"
     },
     "why": {
      "en": "Students is plural ending in -s, so add only an apostrophe: The teacher is checking the students' notebooks on her desk.",
@@ -1079,12 +1147,16 @@
      {
       "text": "the roads middle",
       "misconception": "en.mis.possessive.missing-apostrophe"
+     },
+     {
+      "text": "the middle of road",
+      "misconception": "en.mis.possessive.s-for-things"
      }
     ],
     "hint": {
-     "en": "A road is a thing. Name the part, then of the road.",
-     "ru": "Дорога — предмет. Назовите часть, потом of the road.",
-     "uz": "Yoʻl — jonsiz narsa. Avval qismni ayting, keyin *of the road*."
+     "en": "A road is a thing, not a person. How do we name a part of a thing?",
+     "ru": "road — это предмет, а не человек. Как назвать часть предмета?",
+     "uz": "*road* — odam emas, narsa. Narsaning qismi qanday aytiladi?"
     },
     "why": {
      "en": "For a part of a place or thing, use of: Don't stand in the middle of the road.",
@@ -1112,9 +1184,9 @@
      }
     ],
     "hint": {
-     "en": "Add 's with an apostrophe to Timur.",
-     "ru": "Добавьте 's с апострофом к имени Timur.",
-     "uz": "*Timur* ismiga apostrofli *'s* qoʻshing."
+     "en": "The football belongs to Timur. How does English show that?",
+     "ru": "Это принадлежит Тимуру. Как это показывают в английском?",
+     "uz": "Bu Timurga tegishli. Ingliz tilida buni qanday koʻrsatiladi?"
     },
     "why": {
      "en": "For a person's name (Timur), add 's: This is Timur's new football.",
@@ -1142,9 +1214,9 @@
      }
     ],
     "hint": {
-     "en": "Add 's after Lola before the noun mother.",
-     "ru": "Добавьте 's после имени Lola перед словом mother.",
-     "uz": "*mother* soʻzidan oldin *Lola* dan keyin *'s* qoʻshing."
+     "en": "Whose mother is it? How does English show who owns something?",
+     "ru": "Чья это мама? Как в английском показать, кому что-то принадлежит?",
+     "uz": "Bu kimning onasi? Ingliz tilida biror narsa kimga tegishli ekanini qanday koʻrsatiladi?"
     },
     "why": {
      "en": "For a person (Lola), add 's before mother: Lola's mother works at a hospital in Tashkent.",
@@ -1173,9 +1245,9 @@
      }
     ],
     "hint": {
-     "en": "Add 's to The dog for one animal's house.",
-     "ru": "Добавьте 's к словам The dog для обозначения принадлежности.",
-     "uz": "Bitta hayvonga tegishli ekanini bildirish uchun *The dog* ga *'s* qoʻshing."
+     "en": "The house belongs to one dog. How does English show that?",
+     "ru": "Это принадлежит одной собаке. Как это показывают в английском?",
+     "uz": "Bu bitta itga tegishli. Ingliz tilida buni qanday koʻrsatiladi?"
     },
     "why": {
      "en": "For one animal (The dog), add 's: The dog's house is in the corner of the yard.",
@@ -1203,9 +1275,9 @@
      }
     ],
     "hint": {
-     "en": "Boys is already plural ending in -s. Add only an apostrophe.",
-     "ru": "Слово boys уже стоит во множественном числе на -s. Добавьте только апостроф.",
-     "uz": "*boys* soʻzi allaqachon *-s* bilan tugagan koʻplik shaklida. Faqat apostrof qoʻshing."
+     "en": "Boys is plural and already ends in -s. How do you show that it owns something?",
+     "ru": "Boys — множественное число и уже оканчивается на -s. Как показать, что ему что-то принадлежит?",
+     "uz": "*Boys* koʻplikda va *-s* bilan tugaydi. Unga biror narsa tegishli ekanini qanday koʻrsatiladi?"
     },
     "why": {
      "en": "Because boys is plural ending in -s, add only an apostrophe: The boys' football boots are dirty after the match.",
@@ -1233,9 +1305,9 @@
      }
     ],
     "hint": {
-     "en": "A bag is a thing. Join the part and the thing with of.",
-     "ru": "Сумка — предмет. Соедините часть и предмет словом of.",
-     "uz": "Sumka — jonsiz narsa. Qism va narsani *of* bilan bogʻlang."
+     "en": "A bag is a thing, not a person. How do we name a part of a thing?",
+     "ru": "bag — это предмет, а не человек. Как назвать часть предмета?",
+     "uz": "*bag* — odam emas, narsa. Narsaning qismi qanday aytiladi?"
     },
     "why": {
      "en": "For a part of a thing, use of: My keys are at the bottom of my bag.",
@@ -1263,9 +1335,9 @@
      }
     ],
     "hint": {
-     "en": "Teachers is plural ending in -s, so put only an apostrophe after -s.",
-     "ru": "Слово teachers — множественное число на -s, поэтому после -s ставится только апостроф.",
-     "uz": "*teachers* koʻplikda *-s* bilan tugaydi, shuning uchun *-s* dan keyin faqat apostrof qoʻying."
+     "en": "Teachers is plural and already ends in -s. How do you show that it owns something?",
+     "ru": "Teachers — множественное число и уже оканчивается на -s. Как показать, что ему что-то принадлежит?",
+     "uz": "*Teachers* koʻplikda va *-s* bilan tugaydi. Unga biror narsa tegishli ekanini qanday koʻrsatiladi?"
     },
     "why": {
      "en": "Because teachers is a plural noun ending in -s, add only an apostrophe: The teachers' room is on the second floor.",

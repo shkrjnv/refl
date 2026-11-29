@@ -94,6 +94,10 @@
      {
       "text": "They",
       "misconception": "en.mis.pronoun.wrong-gender-number"
+     },
+     {
+      "text": "Its",
+      "misconception": "en.mis.pronoun.possessive-as-subject"
      }
     ],
     "hint": {
@@ -121,6 +125,10 @@
      {
       "text": "her",
       "misconception": "en.mis.pronoun.object-as-subject"
+     },
+     {
+      "text": "his",
+      "misconception": "en.mis.pronoun.possessive-as-subject"
      }
     ],
     "hint": {
@@ -148,6 +156,10 @@
      {
       "text": "Their",
       "misconception": "en.mis.pronoun.possessive-as-subject"
+     },
+     {
+      "text": "It",
+      "misconception": "en.mis.pronoun.wrong-gender-number"
      }
     ],
     "hint": {
@@ -175,6 +187,10 @@
      {
       "text": "she",
       "misconception": "en.mis.pronoun.wrong-gender-number"
+     },
+     {
+      "text": "its",
+      "misconception": "en.mis.pronoun.possessive-as-subject"
      }
     ],
     "hint": {
@@ -202,6 +218,10 @@
      {
       "text": "Me",
       "misconception": "en.mis.pronoun.object-as-subject"
+     },
+     {
+      "text": "My",
+      "misconception": "en.mis.pronoun.possessive-as-subject"
      }
     ],
     "hint": {
@@ -229,6 +249,10 @@
      {
       "text": "them",
       "misconception": "en.mis.pronoun.object-as-subject"
+     },
+     {
+      "text": "their",
+      "misconception": "en.mis.pronoun.possessive-as-subject"
      }
     ],
     "hint": {
@@ -495,6 +519,10 @@
      {
       "text": "—",
       "misconception": "en.mis.be.drop-copula"
+     },
+     {
+      "text": "am",
+      "misconception": "en.mis.be.wrong-person"
      }
     ],
     "hint": {
@@ -522,6 +550,10 @@
      {
       "text": "—",
       "misconception": "en.mis.be.drop-copula"
+     },
+     {
+      "text": "are",
+      "misconception": "en.mis.be.wrong-person"
      }
     ],
     "hint": {
@@ -549,6 +581,10 @@
      {
       "text": "am",
       "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "text": "be",
+      "misconception": "en.mis.be.uninflected-base"
      }
     ],
     "hint": {
@@ -576,6 +612,10 @@
      {
       "text": "—",
       "misconception": "en.mis.be.drop-copula"
+     },
+     {
+      "text": "be",
+      "misconception": "en.mis.be.uninflected-base"
      }
     ],
     "hint": {
@@ -603,6 +643,10 @@
      {
       "text": "—",
       "misconception": "en.mis.be.drop-copula"
+     },
+     {
+      "text": "be",
+      "misconception": "en.mis.be.uninflected-base"
      }
     ],
     "hint": {
@@ -630,6 +674,10 @@
      {
       "text": "am",
       "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "text": "be",
+      "misconception": "en.mis.be.uninflected-base"
      }
     ],
     "hint": {
@@ -949,6 +997,10 @@
      {
       "text": "bookes",
       "misconception": "en.mis.plural.unnecessary-es"
+     },
+     {
+      "text": "book's",
+      "misconception": null
      }
     ],
     "hint": {
@@ -976,6 +1028,10 @@
      {
       "text": "buss",
       "misconception": "en.mis.plural.es-after-sibilant"
+     },
+     {
+      "text": "bus's",
+      "misconception": null
      }
     ],
     "hint": {
@@ -1003,6 +1059,10 @@
      {
       "text": "city",
       "misconception": "en.mis.noun.singular-after-number"
+     },
+     {
+      "text": "cityes",
+      "misconception": "en.mis.plural.unnecessary-es"
      }
     ],
     "hint": {
@@ -1030,6 +1090,10 @@
      {
       "text": "box",
       "misconception": "en.mis.noun.singular-after-number"
+     },
+     {
+      "text": "box's",
+      "misconception": null
      }
     ],
     "hint": {
@@ -1057,6 +1121,10 @@
      {
       "text": "boy",
       "misconception": "en.mis.noun.singular-after-number"
+     },
+     {
+      "text": "boyes",
+      "misconception": "en.mis.plural.unnecessary-es"
      }
     ],
     "hint": {
@@ -1084,6 +1152,10 @@
      {
       "text": "dish",
       "misconception": "en.mis.noun.singular-after-number"
+     },
+     {
+      "text": "dish's",
+      "misconception": null
      }
     ],
     "hint": {

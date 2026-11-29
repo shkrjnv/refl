@@ -69,6 +69,10 @@
      {
       "text": "don't",
       "misconception": "en.mis.be.do-support-negative"
+     },
+     {
+      "text": "isn't",
+      "misconception": "en.mis.be.wrong-person"
      }
     ],
     "hint": {
@@ -96,6 +100,10 @@
      {
       "text": "doesn't",
       "misconception": "en.mis.be.do-support-negative"
+     },
+     {
+      "text": "not",
+      "misconception": "en.mis.be.drop-copula"
      }
     ],
     "hint": {
@@ -123,6 +131,10 @@
      {
       "text": "don't",
       "misconception": "en.mis.be.do-support-negative"
+     },
+     {
+      "text": "not",
+      "misconception": "en.mis.be.drop-copula"
      }
     ],
     "hint": {
@@ -150,12 +162,16 @@
      {
       "text": "not is",
       "misconception": "en.mis.be.not-before-be"
+     },
+     {
+      "text": "are not",
+      "misconception": "en.mis.be.wrong-person"
      }
     ],
     "hint": {
-     "en": "Remember to include is for This shop and put not after it.",
-     "ru": "Не забудьте поставить is для This shop, а частицу not — после него.",
-     "uz": "*This shop* uchun *is* ni qoʻying va *not* yuklamasini undan keyin yozing."
+     "en": "This shop is one thing. Which form of be goes with it, and where does not go?",
+     "ru": "This shop — это одна вещь. Какая форма be подходит и где стоит not?",
+     "uz": "*This shop* — bitta narsa. Unga *be* ning qaysi shakli mos keladi va *not* qayerda turadi?"
     },
     "why": {
      "en": "This shop is singular (it), and not comes after is: This shop is not open in the evening.",
@@ -177,6 +193,10 @@
      {
       "text": "isn't",
       "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "text": "don't",
+      "misconception": "en.mis.be.do-support-negative"
      }
     ],
     "hint": {
@@ -204,6 +224,10 @@
      {
       "text": "aren't",
       "misconception": "en.mis.be.wrong-person"
+     },
+     {
+      "text": "not",
+      "misconception": "en.mis.be.drop-copula"
      }
     ],
     "hint": {
@@ -452,6 +476,10 @@
      {
       "text": "Do",
       "misconception": "en.mis.be.do-support-question"
+     },
+     {
+      "text": "Am",
+      "misconception": "en.mis.be.wrong-person"
      }
     ],
     "hint": {
@@ -478,6 +506,10 @@
      },
      {
       "text": "Does",
+      "misconception": "en.mis.be.do-support-question"
+     },
+     {
+      "text": "Do",
       "misconception": "en.mis.be.do-support-question"
      }
     ],
@@ -506,6 +538,10 @@
      {
       "text": "—",
       "misconception": "en.mis.be.drop-copula"
+     },
+     {
+      "text": "does",
+      "misconception": "en.mis.be.do-support-question"
      }
     ],
     "hint": {
@@ -532,6 +568,10 @@
      },
      {
       "text": "do",
+      "misconception": "en.mis.be.do-support-question"
+     },
+     {
+      "text": "does",
       "misconception": "en.mis.be.do-support-question"
      }
     ],
@@ -560,6 +600,10 @@
      {
       "text": "Do",
       "misconception": "en.mis.be.do-support-question"
+     },
+     {
+      "text": "Does",
+      "misconception": "en.mis.be.do-support-question"
      }
     ],
     "hint": {
@@ -586,6 +630,10 @@
      },
      {
       "text": "does",
+      "misconception": "en.mis.be.do-support-question"
+     },
+     {
+      "text": "do",
       "misconception": "en.mis.be.do-support-question"
      }
     ],
@@ -714,9 +762,9 @@
      }
     ],
     "hint": {
-     "en": "Switch the order of it and is to make a question.",
-     "ru": "Поменяйте местами it и is, чтобы получился вопрос.",
-     "uz": "Savol tuzish uchun *it* va *is* ning oʻrnini almashtiring."
+     "en": "In a question, the verb comes before the subject.",
+     "ru": "В вопросе глагол стоит перед подлежащим.",
+     "uz": "Savolda feʼl egadan oldin keladi."
     },
     "why": {
      "en": "Place Is before it in a question: Is it cold outside today?",
@@ -881,6 +929,10 @@
      {
       "text": "Have",
       "misconception": "en.mis.there.have-instead-of-there"
+     },
+     {
+      "text": "It is",
+      "misconception": "en.mis.there.it-instead-of-there"
      }
     ],
     "hint": {
@@ -908,6 +960,10 @@
      {
       "text": "It is",
       "misconception": "en.mis.there.it-instead-of-there"
+     },
+     {
+      "text": "Have",
+      "misconception": "en.mis.there.have-instead-of-there"
      }
     ],
     "hint": {
@@ -935,6 +991,10 @@
      {
       "text": "They are",
       "misconception": "en.mis.there.it-instead-of-there"
+     },
+     {
+      "text": "It has",
+      "misconception": "en.mis.there.have-instead-of-there"
      }
     ],
     "hint": {
@@ -962,6 +1022,10 @@
      {
       "text": "There",
       "misconception": "en.mis.be.drop-copula"
+     },
+     {
+      "text": "It is",
+      "misconception": "en.mis.there.it-instead-of-there"
      }
     ],
     "hint": {
@@ -989,6 +1053,10 @@
      {
       "text": "have",
       "misconception": "en.mis.there.have-instead-of-there"
+     },
+     {
+      "text": "it is",
+      "misconception": "en.mis.there.it-instead-of-there"
      }
     ],
     "hint": {
@@ -1016,6 +1084,10 @@
      {
       "text": "has",
       "misconception": "en.mis.there.have-instead-of-there"
+     },
+     {
+      "text": "it is",
+      "misconception": "en.mis.there.it-instead-of-there"
      }
     ],
     "hint": {

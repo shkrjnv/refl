@@ -69,6 +69,10 @@
      {
       "text": "childrens",
       "misconception": "en.mis.plural.double-plural-s"
+     },
+     {
+      "text": "child",
+      "misconception": "en.mis.noun.singular-after-number"
      }
     ],
     "hint": {
@@ -96,6 +100,10 @@
      {
       "text": "man",
       "misconception": "en.mis.noun.singular-after-number"
+     },
+     {
+      "text": "mens",
+      "misconception": "en.mis.plural.double-plural-s"
      }
     ],
     "hint": {
@@ -123,6 +131,10 @@
      {
       "text": "teeths",
       "misconception": "en.mis.plural.double-plural-s"
+     },
+     {
+      "text": "toothes",
+      "misconception": "en.mis.plural.regular-s-on-irregular"
      }
     ],
     "hint": {
@@ -150,6 +162,10 @@
      {
       "text": "person",
       "misconception": "en.mis.noun.singular-after-number"
+     },
+     {
+      "text": "persones",
+      "misconception": "en.mis.plural.regular-s-on-irregular"
      }
     ],
     "hint": {
@@ -177,6 +193,10 @@
      {
       "text": "feets",
       "misconception": "en.mis.plural.double-plural-s"
+     },
+     {
+      "text": "foot",
+      "misconception": "en.mis.noun.singular-after-number"
      }
     ],
     "hint": {
@@ -204,6 +224,10 @@
      {
       "text": "womens",
       "misconception": "en.mis.plural.double-plural-s"
+     },
+     {
+      "text": "woman",
+      "misconception": "en.mis.noun.singular-after-number"
      }
     ],
     "hint": {
@@ -489,6 +513,10 @@
      {
       "text": "That",
       "misconception": "en.mis.demonstrative.distance-mismatch"
+     },
+     {
+      "text": "Those",
+      "misconception": "en.mis.demonstrative.number-mismatch"
      }
     ],
     "hint": {
@@ -516,6 +544,10 @@
      {
       "text": "This",
       "misconception": "en.mis.demonstrative.distance-mismatch"
+     },
+     {
+      "text": "These",
+      "misconception": "en.mis.demonstrative.number-mismatch"
      }
     ],
     "hint": {
@@ -543,6 +575,10 @@
      {
       "text": "Those",
       "misconception": "en.mis.demonstrative.distance-mismatch"
+     },
+     {
+      "text": "That",
+      "misconception": "en.mis.demonstrative.number-mismatch"
      }
     ],
     "hint": {
@@ -570,6 +606,10 @@
      {
       "text": "These",
       "misconception": "en.mis.demonstrative.distance-mismatch"
+     },
+     {
+      "text": "This",
+      "misconception": "en.mis.demonstrative.number-mismatch"
      }
     ],
     "hint": {
@@ -597,6 +637,10 @@
      {
       "text": "those",
       "misconception": "en.mis.demonstrative.distance-mismatch"
+     },
+     {
+      "text": "that",
+      "misconception": "en.mis.demonstrative.number-mismatch"
      }
     ],
     "hint": {
@@ -624,6 +668,10 @@
      {
       "text": "this",
       "misconception": "en.mis.demonstrative.distance-mismatch"
+     },
+     {
+      "text": "these",
+      "misconception": "en.mis.demonstrative.number-mismatch"
      }
     ],
     "hint": {
@@ -641,38 +689,38 @@
     "type": "gap_fill",
     "family": "demonstratives.type",
     "difficulty": 1,
-    "stimulus": "___ (this / that) green notebook here on my desk is mine.",
-    "answer": "This",
+    "stimulus": "___ (this) green notebooks here on my desk are mine.",
+    "answer": "These",
     "accepted": [
-     "This",
-     "this"
+     "These",
+     "these"
     ],
     "expected_wrong": [
      {
-      "pattern": "That",
-      "misconception": "en.mis.demonstrative.distance-mismatch"
+      "pattern": "This",
+      "misconception": "en.mis.demonstrative.number-mismatch"
      },
      {
-      "pattern": "These",
-      "misconception": "en.mis.demonstrative.number-mismatch"
+      "pattern": "Those",
+      "misconception": "en.mis.demonstrative.distance-mismatch"
      }
     ],
     "hint": {
-     "en": "Green notebook is singular, and here on my desk shows it is near.",
-     "ru": "Green notebook — единственное число, а слова here on my desk показывают, что тетрадь рядом.",
-     "uz": "*green notebook* — birlikda, *here on my desk* esa daftar yaqinda ekanini koʻrsatadi."
+     "en": "Count the notebooks and check the distance: here on my desk.",
+     "ru": "Посчитайте, сколько здесь тетрадей, и проверьте расстояние: here on my desk.",
+     "uz": "*notebooks* sonini sanang va masofaga qarang: *here on my desk*."
     },
     "why": {
-     "en": "Green notebook is singular and here is near, so write This: This green notebook here on my desk is mine.",
-     "ru": "*Green notebook* — единственное число, а *here* указывает на близость, поэтому пишется *This*: *This green notebook here on my desk is mine.*",
-     "uz": "*green notebook* birlikda va *here* yaqinlikni bildiradi, shuning uchun *This* yoziladi: *This green notebook here on my desk is mine.*"
+     "en": "Plural and near: these. These green notebooks here on my desk are mine.",
+     "ru": "Множественное число и близко: *these*. *These green notebooks here on my desk are mine.*",
+     "uz": "Koʻplik va yaqinda: *these*. *These green notebooks here on my desk are mine.*"
     }
    },
    {
     "type": "gap_fill",
     "family": "demonstratives.type",
     "difficulty": 1,
-    "stimulus": "___ (these / those) children over there in the park are my cousins.",
+    "stimulus": "___ (that) children over there in the park are my cousins.",
     "answer": "Those",
     "accepted": [
      "Those",
@@ -680,30 +728,30 @@
     ],
     "expected_wrong": [
      {
-      "pattern": "These",
-      "misconception": "en.mis.demonstrative.distance-mismatch"
-     },
-     {
       "pattern": "That",
       "misconception": "en.mis.demonstrative.number-mismatch"
+     },
+     {
+      "pattern": "These",
+      "misconception": "en.mis.demonstrative.distance-mismatch"
      }
     ],
     "hint": {
-     "en": "Children is plural, and over there in the park shows they are far.",
-     "ru": "Children — множественное число, а слова over there in the park показывают, что дети далеко.",
-     "uz": "*Children* — koʻplikda, *over there in the park* esa bolalar uzoqda ekanini koʻrsatadi."
+     "en": "Count the children and check the distance: over there in the park.",
+     "ru": "Посчитайте, сколько здесь детей, и проверьте расстояние: over there in the park.",
+     "uz": "*children* sonini sanang va masofaga qarang: *over there in the park*."
     },
     "why": {
-     "en": "Children is plural and over there is far, so use Those: Those children over there in the park are my cousins.",
-     "ru": "*Children* — множественное число, а *over there* указывает на расстояние, поэтому ставится *Those*: *Those children over there in the park are my cousins.*",
-     "uz": "*Children* koʻplikda va *over there* uzoqlikni bildiradi, shuning uchun *Those* ishlatiladi: *Those children over there in the park are my cousins.*"
+     "en": "Plural and far: those. Those children over there in the park are my cousins.",
+     "ru": "Множественное число и далеко: *those*. *Those children over there in the park are my cousins.*",
+     "uz": "Koʻplik va uzoqda: *those*. *Those children over there in the park are my cousins.*"
     }
    },
    {
     "type": "gap_fill",
     "family": "demonstratives.near",
     "difficulty": 2,
-    "stimulus": "I like ___ (this / these) warm shoes here in my bag.",
+    "stimulus": "I like ___ (this) warm shoes here in my bag.",
     "answer": "these",
     "accepted": [
      "these"
@@ -719,82 +767,21 @@
      }
     ],
     "hint": {
-     "en": "Warm shoes is plural, and here in my bag shows they are near.",
-     "ru": "Warm shoes — множественное число, а слова here in my bag показывают, что обувь рядом.",
-     "uz": "*warm shoes* — koʻplikda, *here in my bag* esa poyabzal yaqinda ekanini bildiradi."
+     "en": "Count the shoes and check the distance: here in my bag.",
+     "ru": "Посчитайте, сколько здесь ботинок, и проверьте расстояние: here in my bag.",
+     "uz": "*shoes* sonini sanang va masofaga qarang: *here in my bag*."
     },
     "why": {
-     "en": "Warm shoes is plural and here in my bag is near, so use these: I like these warm shoes here in my bag.",
-     "ru": "*Warm shoes* — множественное число, а *here in my bag* указывает на близость, поэтому нужно *these*: *I like these warm shoes here in my bag.*",
-     "uz": "*warm shoes* koʻplikda va *here in my bag* yaqinlikni bildiradi, shuning uchun *these* ishlatiladi: *I like these warm shoes here in my bag.*"
+     "en": "Plural and near: these. I like these warm shoes here in my bag.",
+     "ru": "Множественное число и близко: *these*. *I like these warm shoes here in my bag.*",
+     "uz": "Koʻplik va yaqinda: *these*. *I like these warm shoes here in my bag.*"
     }
    },
    {
     "type": "gap_fill",
     "family": "demonstratives.far",
     "difficulty": 2,
-    "stimulus": "Look at ___ (that / those) small bird high in that tree.",
-    "answer": "that",
-    "accepted": [
-     "that"
-    ],
-    "expected_wrong": [
-     {
-      "pattern": "those",
-      "misconception": "en.mis.demonstrative.number-mismatch"
-     },
-     {
-      "pattern": "this",
-      "misconception": "en.mis.demonstrative.distance-mismatch"
-     }
-    ],
-    "hint": {
-     "en": "Small bird is singular, and high in that tree shows it is far.",
-     "ru": "Small bird — единственное число, а слова high in that tree показывают, что птица далеко.",
-     "uz": "*small bird* — birlikda, *high in that tree* esa qush uzoqda ekanini koʻrsatadi."
-    },
-    "why": {
-     "en": "Small bird is singular and high in that tree is far, so use that: Look at that small bird high in that tree.",
-     "ru": "*Small bird* — единственное число, а *high in that tree* указывает на расстояние, поэтому ставится *that*: *Look at that small bird high in that tree.*",
-     "uz": "*small bird* birlikda va *high in that tree* uzoqlikni bildiradi, shuning uchun *that* ishlatiladi: *Look at that small bird high in that tree.*"
-    }
-   },
-   {
-    "type": "gap_fill",
-    "family": "demonstratives.mixed",
-    "difficulty": 3,
-    "stimulus": "___ (this / that / these / those) English dictionary in my hands is very useful.",
-    "answer": "This",
-    "accepted": [
-     "This",
-     "this"
-    ],
-    "expected_wrong": [
-     {
-      "pattern": "That",
-      "misconception": "en.mis.demonstrative.distance-mismatch"
-     },
-     {
-      "pattern": "These",
-      "misconception": "en.mis.demonstrative.number-mismatch"
-     }
-    ],
-    "hint": {
-     "en": "Check both number (English dictionary is singular) and distance (in my hands is near).",
-     "ru": "Проверьте число (English dictionary — единственное число) и расстояние (in my hands — рядом).",
-     "uz": "Ham sonni (*English dictionary* — birlikda), ham masofani (*in my hands* — yaqinda) tekshiring."
-    },
-    "why": {
-     "en": "English dictionary is singular and in my hands is near, so use This: This English dictionary in my hands is very useful.",
-     "ru": "*English dictionary* — единственное число, а *in my hands* указывает на близость, поэтому нужно *This*: *This English dictionary in my hands is very useful.*",
-     "uz": "*English dictionary* birlikda va *in my hands* yaqinlikni bildiradi, shuning uchun *This* ishlatiladi: *This English dictionary in my hands is very useful.*"
-    }
-   },
-   {
-    "type": "gap_fill",
-    "family": "demonstratives.mixed",
-    "difficulty": 3,
-    "stimulus": "Who are ___ (this / that / these / those) two men standing over there?",
+    "stimulus": "Look at ___ (that) small birds high in that tree.",
     "answer": "those",
     "accepted": [
      "those"
@@ -810,14 +797,75 @@
      }
     ],
     "hint": {
-     "en": "Two men is plural, and standing over there shows they are far away.",
-     "ru": "Two men — множественное число, а слова standing over there показывают, что они далеко.",
-     "uz": "*two men* — koʻplikda, *standing over there* esa ular uzoqda ekanini koʻrsatadi."
+     "en": "Count the birds and check the distance: high in that tree.",
+     "ru": "Посчитайте, сколько здесь птиц, и проверьте расстояние: high in that tree.",
+     "uz": "*birds* sonini sanang va masofaga qarang: *high in that tree*."
     },
     "why": {
-     "en": "Two men is plural and over there is far, so use those: Who are those two men standing over there?",
-     "ru": "*Two men* — множественное число, а *over there* указывает на расстояние, поэтому ставится *those*: *Who are those two men standing over there?*",
-     "uz": "*two men* koʻplikda va *over there* uzoqlikni bildiradi, shuning uchun *those* ishlatiladi: *Who are those two men standing over there?*"
+     "en": "Plural and far: those. Look at those small birds high in that tree.",
+     "ru": "Множественное число и далеко: *those*. *Look at those small birds high in that tree.*",
+     "uz": "Koʻplik va uzoqda: *those*. *Look at those small birds high in that tree.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "demonstratives.mixed",
+    "difficulty": 3,
+    "stimulus": "___ (this) English dictionaries in my hands are very useful.",
+    "answer": "These",
+    "accepted": [
+     "These",
+     "these"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "This",
+      "misconception": "en.mis.demonstrative.number-mismatch"
+     },
+     {
+      "pattern": "Those",
+      "misconception": "en.mis.demonstrative.distance-mismatch"
+     }
+    ],
+    "hint": {
+     "en": "Count the dictionaries and check the distance: in my hands.",
+     "ru": "Посчитайте, сколько здесь словарей, и проверьте расстояние: in my hands.",
+     "uz": "*dictionaries* sonini sanang va masofaga qarang: *in my hands*."
+    },
+    "why": {
+     "en": "Plural and near: these. These English dictionaries in my hands are very useful.",
+     "ru": "Множественное число и близко: *these*. *These English dictionaries in my hands are very useful.*",
+     "uz": "Koʻplik va yaqinda: *these*. *These English dictionaries in my hands are very useful.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "demonstratives.mixed",
+    "difficulty": 3,
+    "stimulus": "Who are ___ (that) two men standing over there?",
+    "answer": "those",
+    "accepted": [
+     "those"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "that",
+      "misconception": "en.mis.demonstrative.number-mismatch"
+     },
+     {
+      "pattern": "these",
+      "misconception": "en.mis.demonstrative.distance-mismatch"
+     }
+    ],
+    "hint": {
+     "en": "Count the men and check the distance: standing over there.",
+     "ru": "Посчитайте, сколько здесь мужчин, и проверьте расстояние: standing over there.",
+     "uz": "*men* sonini sanang va masofaga qarang: *standing over there*."
+    },
+    "why": {
+     "en": "Plural and far: those. Who are those two men standing over there?",
+     "ru": "Множественное число и далеко: *those*. *Who are those two men standing over there?*",
+     "uz": "Koʻplik va uzoqda: *those*. *Who are those two men standing over there?*"
     }
    }
   ]
@@ -892,12 +940,16 @@
      {
       "text": "a reds car",
       "misconception": "en.mis.adjective.plural-s"
+     },
+     {
+      "text": "red car",
+      "misconception": "en.mis.article.omission-l1"
      }
     ],
     "hint": {
-     "en": "Put the color word red before car without -s.",
-     "ru": "Поставьте прилагательное red перед существительным car без окончания -s.",
-     "uz": "*red* sifatini *car* otidan oldin *-s* qoʻshmasdan yozing."
+     "en": "In English, where does a describing word go: before or after the noun?",
+     "ru": "Где в английском стоит слово-описание: перед существительным или после?",
+     "uz": "Ingliz tilida sifat otdan oldin keladimi yoki keyinmi?"
     },
     "why": {
      "en": "The adjective red goes before the noun car: My father drives a red car to work every morning.",
@@ -919,12 +971,16 @@
      {
       "text": "is bigs",
       "misconception": "en.mis.adjective.plural-s"
+     },
+     {
+      "text": "big is",
+      "misconception": null
      }
     ],
     "hint": {
-     "en": "Use the verb is before the adjective big, and never add -s to big.",
-     "ru": "Перед прилагательным big нужен глагол is, а само прилагательное не получает -s.",
-     "uz": "*big* sifatidan oldin *is* feʼli kerak, *big* ga esa *-s* qoʻshilmaydi."
+     "en": "Does the sentence have a verb? And can an adjective take -s?",
+     "ru": "Есть ли в предложении глагол? И может ли прилагательное получить -s?",
+     "uz": "Gapda feʼl bormi? Sifatga *-s* qoʻshiladimi?"
     },
     "why": {
      "en": "Place is before the adjective big without -s: Our new classroom is big.",
@@ -946,12 +1002,16 @@
      {
       "text": "shops big",
       "misconception": "en.mis.adjective.after-noun"
+     },
+     {
+      "text": "big shop",
+      "misconception": "en.mis.noun.singular-after-number"
      }
     ],
     "hint": {
-     "en": "Put big before shops, and keep big without -s even in the plural.",
-     "ru": "Поставьте big перед shops и не добавляйте к big окончание -s во множественном числе.",
-     "uz": "*big* sifatini *shops* dan oldin qoʻying va koʻplikda ham *big* ga *-s* qoʻshmang."
+     "en": "Where does a describing word go, and does it change before a plural noun?",
+     "ru": "Где стоит слово-описание и меняется ли оно перед существительным во множественном числе?",
+     "uz": "Sifat qayerda turadi va koʻplikdagi otdan oldin oʻzgaradimi?"
     },
     "why": {
      "en": "Adjectives go before the noun and never take -s in the plural: There are many big shops on this street in Tashkent.",
@@ -973,12 +1033,16 @@
      {
       "text": "fresh",
       "misconception": "en.mis.be.drop-copula"
+     },
+     {
+      "text": "fresh are",
+      "misconception": null
      }
     ],
     "hint": {
-     "en": "Include are for the plural subject, and do not add -s to fresh.",
-     "ru": "Для подлежащего во множественном числе нужен глагол are, а к слову fresh окончание -s не добавляется.",
-     "uz": "Koʻplikdagi ega uchun *are* feʼli kerak, *fresh* sifatiga esa *-s* qoʻshilmaydi."
+     "en": "Does the sentence have a verb? And can an adjective take -s?",
+     "ru": "Есть ли в предложении глагол? И может ли прилагательное получить -s?",
+     "uz": "Gapda feʼl bormi? Sifatga *-s* qoʻshiladimi?"
     },
     "why": {
      "en": "Use are before the adjective fresh without -s: These green apples from the market are fresh.",
@@ -1000,12 +1064,16 @@
      {
       "text": "a warms coat",
       "misconception": "en.mis.adjective.plural-s"
+     },
+     {
+      "text": "warm coat",
+      "misconception": "en.mis.article.omission-l1"
      }
     ],
     "hint": {
-     "en": "Place the adjective warm before coat without -s.",
-     "ru": "Поставьте прилагательное warm перед словом coat без -s.",
-     "uz": "*warm* sifatini *coat* otidan oldin *-s* siz qoʻying."
+     "en": "In English, where does a describing word go: before or after the noun?",
+     "ru": "Где в английском стоит слово-описание: перед существительным или после?",
+     "uz": "Ingliz tilida sifat otdan oldin keladimi yoki keyinmi?"
     },
     "why": {
      "en": "Put the adjective warm before the noun coat: Lola always wears a warm coat to school in winter.",
@@ -1027,12 +1095,16 @@
      {
       "text": "easy",
       "misconception": "en.mis.be.drop-copula"
+     },
+     {
+      "text": "easy are",
+      "misconception": null
      }
     ],
     "hint": {
-     "en": "The main subject is The English exercises (plural), followed by be + adjective without -s.",
-     "ru": "Главное слово в подлежащем — The English exercises (множественное число), далее нужен глагол be + прилагательное без -s.",
-     "uz": "Egadagi asosiy soʻz *The English exercises* (koʻplikda), keyin esa *be* + *-s* siz sifat kerak."
+     "en": "Does the sentence have a verb? And can an adjective take -s?",
+     "ru": "Есть ли в предложении глагол? И может ли прилагательное получить -s?",
+     "uz": "Gapda feʼl bormi? Sifatga *-s* qoʻshiladimi?"
     },
     "why": {
      "en": "With The English exercises (plural), use are + easy without -s: The English exercises in this book are easy.",
@@ -1060,9 +1132,9 @@
      }
     ],
     "hint": {
-     "en": "Put the adjective small before the noun house.",
-     "ru": "Поставьте прилагательное small перед существительным house.",
-     "uz": "*small* sifatini *house* otidan oldin yozing."
+     "en": "In English, where does a describing word go: before or after the noun?",
+     "ru": "Где в английском стоит слово-описание: перед существительным или после?",
+     "uz": "Ingliz tilida sifat otdan oldin keladimi yoki keyinmi?"
     },
     "why": {
      "en": "In English, the adjective small comes before house: We live in a small house near the school.",
@@ -1091,9 +1163,9 @@
      }
     ],
     "hint": {
-     "en": "Use is for the weather, followed by the adjective cold.",
-     "ru": "Для подлежащего the weather поставьте is, а затем прилагательное cold.",
-     "uz": "*the weather* egasi uchun *is* qoʻying, keyin esa *cold* sifatini yozing."
+     "en": "Does the sentence need a verb before cold?",
+     "ru": "Нужен ли глагол перед cold?",
+     "uz": "*cold* dan oldin feʼl kerakmi?"
     },
     "why": {
      "en": "Use is before the adjective cold: Today the weather is cold in Tashkent.",
@@ -1121,9 +1193,9 @@
      }
     ],
     "hint": {
-     "en": "Keep the adjective tall unchanged before the plural noun brothers.",
-     "ru": "Оставьте прилагательное tall без изменений перед существительным brothers.",
-     "uz": "*brothers* koʻplikdagi otidan oldin *tall* sifatini oʻzgartirmay yozing."
+     "en": "Does an adjective change before a plural noun?",
+     "ru": "Меняется ли прилагательное перед существительным во множественном числе?",
+     "uz": "Sifat koʻplikdagi otdan oldin oʻzgaradimi?"
     },
     "why": {
      "en": "Adjectives never add -s before plural nouns: Lola has two tall brothers at our school.",
@@ -1151,9 +1223,9 @@
      }
     ],
     "hint": {
-     "en": "Place the adjective interesting before the noun book.",
-     "ru": "Поставьте прилагательное interesting перед существительным book.",
-     "uz": "*interesting* sifatini *book* otidan oldin qoʻying."
+     "en": "In English, where does a describing word go: before or after the noun?",
+     "ru": "Где в английском стоит слово-описание: перед существительным или после?",
+     "uz": "Ingliz tilida sifat otdan oldin keladimi yoki keyinmi?"
     },
     "why": {
      "en": "Put interesting before book: Timur is reading an interesting book at home now.",
@@ -1181,9 +1253,9 @@
      }
     ],
     "hint": {
-     "en": "Use are for All the students, and keep happy without -s.",
-     "ru": "Для All the students поставьте are, а прилагательное happy оставьте без -s.",
-     "uz": "*All the students* uchun *are* qoʻying va *happy* sifatini *-s* siz qoldiring."
+     "en": "Does the sentence have a verb? And can an adjective take -s?",
+     "ru": "Есть ли в предложении глагол? И может ли прилагательное получить -s?",
+     "uz": "Gapda feʼl bormi? Sifatga *-s* qoʻshiladimi?"
     },
     "why": {
      "en": "With All the students (plural), use are happy without -s: All the students in our class are happy today.",
@@ -1211,9 +1283,9 @@
      }
     ],
     "hint": {
-     "en": "Put yellow before buses without adding -s to yellow.",
-     "ru": "Поставьте yellow перед buses и не добавляйте -s к прилагательному yellow.",
-     "uz": "*yellow* sifatini *buses* dan oldin *-s* qoʻshmasdan yozing."
+     "en": "Where does a describing word go, and does it change before a plural noun?",
+     "ru": "Где стоит слово-описание и меняется ли оно перед существительным во множественном числе?",
+     "uz": "Sifat qayerda turadi va koʻplikdagi otdan oldin oʻzgaradimi?"
     },
     "why": {
      "en": "Place yellow before buses without -s on the adjective: Four yellow buses stop in front of our school.",

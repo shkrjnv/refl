@@ -32,7 +32,10 @@ def lst(items) -> str:
 
 
 def wrong(entry: dict, key: str) -> str:
-    fields = [f"{key} = {s(entry[key])}", f"misconception = {s(entry['misconception'])}"]
+    fields = [f"{key} = {s(entry[key])}"]
+    # A choice option without a misconception is noise (core: `None`).
+    mis = entry.get("misconception")
+    fields.append(f"misconception = {s(mis) if mis else 'null'}")
     if entry.get("confuses_with"):
         fields.append(f"confuses_with = {s(entry['confuses_with'])}")
     return "{ " + ", ".join(fields) + " }"
@@ -96,6 +99,8 @@ def topic_file(t: dict) -> str:
             f"stimulus = {s(task['stimulus'])}",
             f"answer = {s(task['answer'])}",
         ]
+        if task.get("instruction"):
+            fields.append(f"instruction = {s(task['instruction'])}")
         if task.get("secondary"):
             fields.append(f"secondary = {lst(task['secondary'])}")
         if task["type"] == "choice":

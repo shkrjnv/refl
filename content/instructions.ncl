@@ -39,6 +39,14 @@ let s = import "lib/schema.ncl" in
       },
     },
     {
+      id = "instr.gap-fill-word",
+      text = {
+        uz = "Tushib qolgan soʻzni yozing.",
+        ru = "Впишите пропущенное слово.",
+        en = "Write the missing word.",
+      },
+    },
+    {
       id = "instr.find-error",
       text = {
         uz = "Gapdagi xatoni toping.",
