@@ -248,7 +248,7 @@
       "options": { "legend": { "displayMode": "list", "placement": "bottom" } },
       "targets": [
         {
-          "expr": "100 * refl_learners_regular / ignoring(window) refl_learners_active{window=\"28d\"}",
+          "expr": "100 * refl_learners_regular / refl_learners",
           "legendFormat": "regular share",
           "refId": "A"
         }
