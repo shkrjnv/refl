@@ -1,0 +1,2275 @@
+[
+{
+"topic": "en.gram.have.possession",
+"group": "have-has",
+"new_misconceptions": [
+{
+"id": "en.mis.have.has-with-non-3sg",
+"title": {
+"en": "Using has with I, you, we, or they instead of have",
+"ru": "Использование has с I, you, we, they вместо have",
+"uz": "I, you, we, they bilan have oʻrnida has ishlatilgan"
+},
+"affects": [
+"en.gram.have.possession"
+],
+"origin": "overgeneralization",
+"l1": {
+"uz": false,
+"ru": false
+},
+"prior": {
+"uz": 0.4,
+"ru": 0.4
+},
+"micro": {
+"en": "Use *have* (not *has*) with *I*, *you*, *we*, and *they* (*I have a book*, *They have a car*). Use *has* only with *he*, *she*, and *it*.",
+"ru": "С местоимениями *I*, *you*, *we*, *they* используется *have*, а не *has* (*I have a book*, *They have a car*). Форма *has* нужна только для *he*, *she*, *it*.",
+"uz": "*I*, *you*, *we*, *they* bilan *has* emas, *have* ishlatiladi (*I have a book*, *They have a car*). *has* faqat *he*, *she*, *it* uchun kerak."
+}
+},
+{
+"id": "en.mis.have.be-before-have",
+"title": {
+"en": "Putting am, is, or are before have or has",
+"ru": "Лишний глагол am, is или are перед have или has",
+"uz": "have yoki has dan oldin ortiqcha am, is yoki are qoʻyilgan"
+},
+"affects": [
+"en.gram.have.possession"
+],
+"origin": "form-confusion",
+"l1": {
+"uz": false,
+"ru": false
+},
+"prior": {
+"uz": 0.45,
+"ru": 0.45
+},
+"micro": {
+"en": "Do not put *am*, *is*, or *are* before *have* or *has* (*I have a pen*, *She has a cat*, not *I am have* or *She is has*).",
+"ru": "Перед *have* и *has* не ставится *am*, *is* или *are* (*I have a pen*, *She has a cat*, а не *I am have* или *She is has*).",
+"uz": "*have* va *has* dan oldin *am*, *is* yoki *are* qoʻyilmaydi (*I am have* yoki *She is has* emas, *I have a pen*, *She has a cat*)."
+}
+},
+{
+"id": "en.mis.have.there-is-for-possession",
+"title": {
+"en": "Using there is/are instead of have/has after a subject for possession",
+"ru": "Использование there is/are вместо have/has для обозначения обладания",
+"uz": "Egalikni bildirish uchun have/has oʻrnida there is/are ishlatilgan"
+},
+"affects": [
+"en.gram.have.possession"
+],
+"origin": "l1-transfer",
+"l1": {
+"uz": true,
+"ru": true
+},
+"prior": {
+"uz": 0.45,
+"ru": 0.45
+},
+"micro": {
+"en": "When a person or thing owns something, use *have* or *has* after the subject (*I have a car*, *He has a sister*), not *there is* or *there are*.",
+"ru": "Когда у кого-то есть предмет или родственник, после подлежащего ставится *have* или *has* (*I have a car*, *He has a sister*), а не *there is* или *there are*.",
+"uz": "Biror kishida narsa yoki qarindosh borligini aytish uchun egadan keyin *there is* yoki *there are* emas, *have* yoki *has* ishlatiladi (*I have a car*, *He has a sister*)."
+}
+}
+],
+"tasks": [
+{
+"type": "choice",
+"family": "have-has.singular-subject",
+"difficulty": 1,
+"stimulus": "My older brother ___ a new blue bicycle.",
+"answer": "has",
+"options": [
+{
+"text": "have",
+"misconception": "en.mis.present.third-person-s"
+},
+{
+"text": "is have",
+"misconception": "en.mis.have.be-before-have"
+},
+{
+"text": "there is",
+"misconception": "en.mis.have.there-is-for-possession",
+"confuses_with": "en.gram.there-is-are"
+}
+],
+"hint": {
+"en": "My older brother means he (singular), so choose the 3rd-person singular form.",
+"ru": "My older brother — это он (единственное число), поэтому нужна форма для 3-го лица единственного числа.",
+"uz": "*My older brother* — bu *he* (birlikda), shuning uchun 3-shaxs birlik shaklini tanlang."
+},
+"why": {
+"en": "For he (My older brother), use has without be: My older brother has a new blue bicycle.",
+"ru": "Для *he* (*My older brother*) используется *has* без глагола *be*: *My older brother has a new blue bicycle.*",
+"uz": "*he* (*My older brother*) uchun *be* feʼlisiz *has* ishlatiladi: *My older brother has a new blue bicycle.*"
+}
+},
+{
+"type": "choice",
+"family": "have-has.plural-subject",
+"difficulty": 1,
+"stimulus": "I ___ two English dictionaries on my desk.",
+"answer": "have",
+"options": [
+{
+"text": "has",
+"misconception": "en.mis.have.has-with-non-3sg"
+},
+{
+"text": "am have",
+"misconception": "en.mis.have.be-before-have"
+},
+{
+"text": "there is",
+"misconception": "en.mis.have.there-is-for-possession",
+"confuses_with": "en.gram.there-is-are"
+}
+],
+"hint": {
+"en": "With the pronoun I, use the base form directly without am.",
+"ru": "С местоимением I используется начальная форма глагола без am.",
+"uz": "*I* olmoshi bilan *am* qoʻshmasdan feʼlning asosiy shakli ishlatiladi."
+},
+"why": {
+"en": "With I, use have directly without am: I have two English dictionaries on my desk.",
+"ru": "С местоимением *I* ставится *have* без *am*: *I have two English dictionaries on my desk.*",
+"uz": "*I* olmoshi bilan *am* siz *have* ishlatiladi: *I have two English dictionaries on my desk.*"
+}
+},
+{
+"type": "choice",
+"family": "have-has.plural-subject",
+"difficulty": 2,
+"stimulus": "They ___ a quiet garden behind their house in Tashkent.",
+"answer": "have",
+"options": [
+{
+"text": "has",
+"misconception": "en.mis.have.has-with-non-3sg"
+},
+{
+"text": "are have",
+"misconception": "en.mis.have.be-before-have"
+},
+{
+"text": "there are",
+"misconception": "en.mis.have.there-is-for-possession",
+"confuses_with": "en.gram.there-is-are"
+}
+],
+"hint": {
+"en": "They is plural, so use the plural possession verb without are.",
+"ru": "They — множественное число, поэтому нужен глагол обладания без are.",
+"uz": "*They* — koʻplikda, shuning uchun *are* siz egalik feʼlini tanlang."
+},
+"why": {
+"en": "With They, use have without are: They have a quiet garden behind their house in Tashkent.",
+"ru": "С *They* используется *have* без *are*: *They have a quiet garden behind their house in Tashkent.*",
+"uz": "*They* bilan *are* siz *have* ishlatiladi: *They have a quiet garden behind their house in Tashkent.*"
+}
+},
+{
+"type": "choice",
+"family": "have-has.singular-subject",
+"difficulty": 2,
+"stimulus": "Our school library ___ many interesting books.",
+"answer": "has",
+"options": [
+{
+"text": "have",
+"misconception": "en.mis.present.third-person-s"
+},
+{
+"text": "is has",
+"misconception": "en.mis.have.be-before-have"
+},
+{
+"text": "is have",
+"misconception": "en.mis.have.be-before-have"
+}
+],
+"hint": {
+"en": "Our school library is one thing (it), so choose the singular form without is.",
+"ru": "Our school library — один объект (it), поэтому нужна форма единственного числа без is.",
+"uz": "*Our school library* — bitta narsa (*it*), shuning uchun *is* qoʻshmasdan birlik shaklini tanlang."
+},
+"why": {
+"en": "For a singular subject (Our school library), use has without is: Our school library has many interesting books.",
+"ru": "Для подлежащего в единственном числе (*Our school library*) ставится *has* без *is*: *Our school library has many interesting books.*",
+"uz": "Birlikdagi ega (*Our school library*) uchun *is* siz *has* ishlatiladi: *Our school library has many interesting books.*"
+}
+},
+{
+"type": "choice",
+"family": "have-has.plural-subject",
+"difficulty": 3,
+"stimulus": "Timur and Ali ___ football practice every Tuesday afternoon.",
+"answer": "have",
+"options": [
+{
+"text": "has",
+"misconception": "en.mis.have.has-with-non-3sg"
+},
+{
+"text": "are have",
+"misconception": "en.mis.have.be-before-have"
+},
+{
+"text": "is has",
+"misconception": "en.mis.have.be-before-have"
+}
+],
+"hint": {
+"en": "Timur and Ali are two people (they), not one person.",
+"ru": "Timur and Ali — два человека (they), а не один.",
+"uz": "*Timur and Ali* — bitta emas, ikki kishi (*they*)."
+},
+"why": {
+"en": "Because Timur and Ali is plural (they), use have: Timur and Ali have football practice every Tuesday afternoon.",
+"ru": "Подлежащее *Timur and Ali* стоит во множественном числе (*they*), поэтому нужно *have*: *Timur and Ali have football practice every Tuesday afternoon.*",
+"uz": "*Timur and Ali* koʻplikda (*they*) boʻlgani uchun *have* ishlatiladi: *Timur and Ali have football practice every Tuesday afternoon.*"
+}
+},
+{
+"type": "choice",
+"family": "have-has.question-negative",
+"difficulty": 3,
+"stimulus": "Lola doesn't ___ a red pen in her pencil case.",
+"answer": "have",
+"options": [
+{
+"text": "has",
+"misconception": "en.mis.have.has-with-non-3sg"
+},
+{
+"text": "is have",
+"misconception": "en.mis.have.be-before-have"
+},
+{
+"text": "is has",
+"misconception": "en.mis.have.be-before-have"
+}
+],
+"hint": {
+"en": "After doesn't, the main verb returns to its base form.",
+"ru": "После вспомогательного глагола doesn't основной глагол ставится в начальную форму.",
+"uz": "*doesn't* yordamchi feʼlidan keyin asosiy feʼl boshlangʻich shakliga qaytadi."
+},
+"why": {
+"en": "After doesn't, always use the base form have: Lola doesn't have a red pen in her pencil case.",
+"ru": "После *doesn't* всегда используется начальная форма *have*: *Lola doesn't have a red pen in her pencil case.*",
+"uz": "*doesn't* dan keyin har doim asosiy shakl *have* ishlatiladi: *Lola doesn't have a red pen in her pencil case.*"
+}
+},
+{
+"type": "gap_fill",
+"family": "have-has.singular-subject",
+"difficulty": 1,
+"stimulus": "My little sister ___ (have) a small white cat.",
+"answer": "has",
+"accepted": [
+"has"
+],
+"expected_wrong": [
+{
+"pattern": "have",
+"misconception": "en.mis.present.third-person-s"
+},
+{
+"pattern": "is have",
+"misconception": "en.mis.have.be-before-have"
+}
+],
+"hint": {
+"en": "My little sister is singular (she), so change have to the 3rd-person singular form.",
+"ru": "My little sister — единственное число (she), поэтому измените have на форму 3-го лица единственного числа.",
+"uz": "*My little sister* — birlikda (*she*), shuning uchun *have* ni 3-shaxs birlik shakliga oʻzgartiring."
+},
+"why": {
+"en": "For she (My little sister), have changes to has: My little sister has a small white cat.",
+"ru": "Для *she* (*My little sister*) глагол *have* меняется на *has*: *My little sister has a small white cat.*",
+"uz": "*she* (*My little sister*) uchun *have* feʼli *has* ga oʻzgaradi: *My little sister has a small white cat.*"
+}
+},
+{
+"type": "gap_fill",
+"family": "have-has.plural-subject",
+"difficulty": 1,
+"stimulus": "We ___ (have) four English lessons every week.",
+"answer": "have",
+"accepted": [
+"have"
+],
+"expected_wrong": [
+{
+"pattern": "has",
+"misconception": "en.mis.have.has-with-non-3sg"
+},
+{
+"pattern": "are have",
+"misconception": "en.mis.have.be-before-have"
+}
+],
+"hint": {
+"en": "With We, keep the base form without adding are.",
+"ru": "С местоимением We оставьте начальную форму без добавления are.",
+"uz": "*We* olmoshi bilan *are* qoʻshmasdan asosiy shaklni qoldiring."
+},
+"why": {
+"en": "With We, use have: We have four English lessons every week.",
+"ru": "С местоимением *We* используется *have*: *We have four English lessons every week.*",
+"uz": "*We* olmoshi bilan *have* ishlatiladi: *We have four English lessons every week.*"
+}
+},
+{
+"type": "gap_fill",
+"family": "have-has.plural-subject",
+"difficulty": 2,
+"stimulus": "You ___ (have) very neat handwriting in your notebook.",
+"answer": "have",
+"accepted": [
+"have"
+],
+"expected_wrong": [
+{
+"pattern": "has",
+"misconception": "en.mis.have.has-with-non-3sg"
+},
+{
+"pattern": "are have",
+"misconception": "en.mis.have.be-before-have"
+}
+],
+"hint": {
+"en": "The pronoun you always takes the base form without are.",
+"ru": "Местоимение you всегда требует начальной формы без are.",
+"uz": "*you* olmoshi har doim *are* siz asosiy shaklni oladi."
+},
+"why": {
+"en": "With you, use have: You have very neat handwriting in your notebook.",
+"ru": "С местоимением *you* ставится *have*: *You have very neat handwriting in your notebook.*",
+"uz": "*you* olmoshi bilan *have* qoʻyiladi: *You have very neat handwriting in your notebook.*"
+}
+},
+{
+"type": "gap_fill",
+"family": "have-has.singular-subject",
+"difficulty": 2,
+"stimulus": "This old house ___ (have) a large wooden door.",
+"answer": "has",
+"accepted": [
+"has"
+],
+"expected_wrong": [
+{
+"pattern": "have",
+"misconception": "en.mis.present.third-person-s"
+},
+{
+"pattern": "is have",
+"misconception": "en.mis.have.be-before-have"
+}
+],
+"hint": {
+"en": "This old house is singular (it), so use the 3rd-person singular form.",
+"ru": "This old house — единственное число (it), поэтому нужна форма 3-го лица единственного числа.",
+"uz": "*This old house* — birlikda (*it*), shuning uchun 3-shaxs birlik shaklini yozing."
+},
+"why": {
+"en": "For a singular subject (This old house), use has: This old house has a large wooden door.",
+"ru": "Для единственного числа (*This old house*) используется *has*: *This old house has a large wooden door.*",
+"uz": "Birlikdagi ega (*This old house*) uchun *has* ishlatiladi: *This old house has a large wooden door.*"
+}
+},
+{
+"type": "gap_fill",
+"family": "have-has.plural-subject",
+"difficulty": 3,
+"stimulus": "My grandparents ___ (have) a warm house in Samarkand.",
+"answer": "have",
+"accepted": [
+"have"
+],
+"expected_wrong": [
+{
+"pattern": "has",
+"misconception": "en.mis.have.has-with-non-3sg"
+},
+{
+"pattern": "are have",
+"misconception": "en.mis.have.be-before-have"
+}
+],
+"hint": {
+"en": "My grandparents is plural (they), so keep the base form.",
+"ru": "My grandparents — множественное число (they), поэтому оставьте начальную форму.",
+"uz": "*My grandparents* — koʻplikda (*they*), shuning uchun asosiy shaklni qoldiring."
+},
+"why": {
+"en": "Because My grandparents is plural (they), use have: My grandparents have a warm house in Samarkand.",
+"ru": "Подлежащее *My grandparents* стоит во множественном числе (*they*), поэтому нужно *have*: *My grandparents have a warm house in Samarkand.*",
+"uz": "*My grandparents* koʻplikda (*they*) boʻlgani uchun *have* ishlatiladi: *My grandparents have a warm house in Samarkand.*"
+}
+},
+{
+"type": "gap_fill",
+"family": "have-has.question-negative",
+"difficulty": 3,
+"stimulus": "Does your brother ___ (have) a blue backpack?",
+"answer": "have",
+"accepted": [
+"have"
+],
+"expected_wrong": [
+{
+"pattern": "has",
+"misconception": "en.mis.have.has-with-non-3sg"
+},
+{
+"pattern": "is have",
+"misconception": "en.mis.have.be-before-have"
+}
+],
+"hint": {
+"en": "In a question starting with Does, the main verb stays in its base form.",
+"ru": "В вопросе, начинающемся с Does, смысловой глагол стоит в начальной форме.",
+"uz": "*Does* bilan boshlangan savolda asosiy feʼl boshlangʻich shaklda qoladi."
+},
+"why": {
+"en": "After Does, use the base form have: Does your brother have a blue backpack?",
+"ru": "После *Does* используется начальная форма *have*: *Does your brother have a blue backpack?*",
+"uz": "*Does* dan keyin asosiy shakl *have* ishlatiladi: *Does your brother have a blue backpack?*"
+}
+}
+]
+},
+{
+"topic": "en.gram.question.short-answers",
+"group": "short-answers",
+"new_misconceptions": [
+{
+"id": "en.mis.short-answer.repeat-main-verb",
+"title": {
+"en": "Repeating the main verb instead of the auxiliary in a short answer",
+"ru": "Повтор смыслового глагола вместо вспомогательного в кратком ответе",
+"uz": "Qisqa javobda yordamchi feʼl oʻrnida asosiy feʼl takrorlangan"
+},
+"affects": [
+"en.gram.question.short-answers"
+],
+"origin": "l1-transfer",
+"l1": {
+"uz": true,
+"ru": true
+},
+"prior": {
+"uz": 0.5,
+"ru": 0.5
+},
+"micro": {
+"en": "In English short answers, use the auxiliary verb (*do*, *does*, *can*), not the main verb (*Do you like tea? — Yes, I do*, not *Yes, I like*).",
+"ru": "В кратком ответе повторяется вспомогательный глагол (*do*, *does*, *can*), а не смысловой (*Do you like tea? — Yes, I do*, а не *Yes, I like*).",
+"uz": "Qisqa javobda asosiy feʼl emas, yordamchi feʼl (*do*, *does*, *can*) ishlatiladi (*Yes, I like* emas, *Do you like tea? — Yes, I do*)."
+}
+},
+{
+"id": "en.mis.short-answer.bare-yes-no",
+"title": {
+"en": "Answering only Yes or No without pronoun and auxiliary",
+"ru": "Ответ только словом Yes или No без местоимения и вспомогательного глагола",
+"uz": "Olmosh va yordamchi feʼlsiz faqat Yes yoki No deb javob berilgan"
+},
+"affects": [
+"en.gram.question.short-answers"
+],
+"origin": "l1-transfer",
+"l1": {
+"uz": true,
+"ru": true
+},
+"prior": {
+"uz": 0.45,
+"ru": 0.45
+},
+"micro": {
+"en": "Complete a short answer with a subject pronoun and auxiliary verb (*Yes, I do*, *No, she isn't*), not just *Yes* or *No* alone.",
+"ru": "Полный краткий ответ включает местоимение и вспомогательный глагол (*Yes, I do*, *No, she isn't*), а не одно слово *Yes* или *No*.",
+"uz": "Qisqa javobda yolgʻiz *Yes* yoki *No* emas, olmosh va yordamchi feʼl ham boʻladi (*Yes, I do*, *No, she isn't*)."
+}
+},
+{
+"id": "en.mis.short-answer.wrong-auxiliary",
+"title": {
+"en": "Using an auxiliary verb that does not match the question",
+"ru": "Неверный вспомогательный глагол в кратком ответе (не совпадает с вопросом)",
+"uz": "Qisqa javobda savoldagiga mos kelmaydigan yordamchi feʼl ishlatilgan"
+},
+"affects": [
+"en.gram.question.short-answers"
+],
+"origin": "form-confusion",
+"l1": {
+"uz": false,
+"ru": false
+},
+"prior": {
+"uz": 0.45,
+"ru": 0.45
+},
+"micro": {
+"en": "Match the auxiliary in the answer to the first word of the question: *Do/Does* → *do/does*, *Am/Is/Are* → *am/is/are*, *Can* → *can*.",
+"ru": "Вспомогательный глагол в ответе должен совпадать с началом вопроса: *Do/Does* → *do/does*, *Am/Is/Are* → *am/is/are*, *Can* → *can*.",
+"uz": "Javobdagi yordamchi feʼl savol boshidagi feʼlga mos boʻlishi kerak: *Do/Does* → *do/does*, *Am/Is/Are* → *am/is/are*, *Can* → *can*."
+}
+},
+{
+"id": "en.mis.short-answer.wrong-pronoun",
+"title": {
+"en": "Using the wrong subject pronoun in a short answer",
+"ru": "Неверное местоимение-подлежащее в кратком ответе",
+"uz": "Qisqa javobda notoʻgʻri ega olmoshi ishlatilgan"
+},
+"affects": [
+"en.gram.question.short-answers"
+],
+"origin": "form-confusion",
+"l1": {
+"uz": false,
+"ru": false
+},
+"prior": {
+"uz": 0.35,
+"ru": 0.35
+},
+"micro": {
+"en": "Replace the noun in the question with the matching pronoun in the short answer (*Lola* → *she*, *Timur* → *he*, *your parents* → *they*, *you* → *I/we*).",
+"ru": "Замените существительное из вопроса на подходящее местоимение в ответе (*Lola* → *she*, *Timur* → *he*, *your parents* → *they*, *you* → *I/we*).",
+"uz": "Javobda savoldagi otni mos olmoshga almashtiring (*Lola* → *she*, *Timur* → *he*, *your parents* → *they*, *you* → *I/we*)."
+}
+}
+],
+"tasks": [
+{
+"type": "choice",
+"family": "short-answers.do-does",
+"difficulty": 1,
+"stimulus": "Do you like green tea? — ***",
+"answer": "Yes, I do.",
+"options": [
+{
+"text": "Yes, I like.",
+"misconception": "en.mis.short-answer.repeat-main-verb"
+},
+{
+"text": "Yes, I am.",
+"misconception": "en.mis.short-answer.wrong-auxiliary"
+},
+{
+"text": "Yes.",
+"misconception": "en.mis.short-answer.bare-yes-no"
+}
+],
+"hint": {
+"en": "The question begins with Do, so repeat that auxiliary verb after I.",
+"ru": "Вопрос начинается со слова Do, поэтому повторите этот вспомогательный глагол после I.",
+"uz": "Savol *Do* bilan boshlangan, shuning uchun *I* dan keyin shu yordamchi feʼlni takrorlang."
+},
+"why": {
+"en": "Match the auxiliary Do in the question without repeating like: Do you like green tea? — Yes, I do.",
+"ru": "В кратком ответе используется вспомогательный глагол *do* из вопроса, а не смысловой *like*: *Do you like green tea? — Yes, I do.*",
+"uz": "Qisqa javobda *like* asosiy feʼli emas, savoldagi *do* yordamchi feʼli ishlatiladi: *Do you like green tea? — Yes, I do.*"
+}
+},
+{
+"type": "choice",
+"family": "short-answers.be",
+"difficulty": 1,
+"stimulus": "Is Lola at home now? — ***",
+"answer": "No, she isn't.",
+"options": [
+{
+"text": "No, she doesn't.",
+"misconception": "en.mis.short-answer.wrong-auxiliary"
+},
+{
+"text": "No, he isn't.",
+"misconception": "en.mis.short-answer.wrong-pronoun"
+},
+{
+"text": "No.",
+"misconception": "en.mis.short-answer.bare-yes-no"
+}
+],
+"hint": {
+"en": "Lola is female (she), and the question begins with Is.",
+"ru": "Лола — женщина (she), а вопрос начинается с глагола Is.",
+"uz": "Lola — ayol kishi (*she*), savol esa *Is* bilan boshlangan."
+},
+"why": {
+"en": "Use she for Lola and keep the negative form of is: Is Lola at home now? — No, she isn't.",
+"ru": "Для *Lola* ставится местоимение *she* и отрицательная форма от *is*: *Is Lola at home now? — No, she isn't.*",
+"uz": "*Lola* uchun *she* olmoshi va *is* ning boʻlishsiz shakli ishlatiladi: *Is Lola at home now? — No, she isn't.*"
+}
+},
+{
+"type": "choice",
+"family": "short-answers.can",
+"difficulty": 2,
+"stimulus": "Can Timur swim well? — ***",
+"answer": "Yes, he can.",
+"options": [
+{
+"text": "Yes, he does.",
+"misconception": "en.mis.short-answer.wrong-auxiliary"
+},
+{
+"text": "Yes, he swim.",
+"misconception": "en.mis.short-answer.repeat-main-verb"
+},
+{
+"text": "Yes, she can.",
+"misconception": "en.mis.short-answer.wrong-pronoun"
+}
+],
+"hint": {
+"en": "The question starts with Can, and Timur is male (he).",
+"ru": "Вопрос начинается с Can, а Тимур — мужчина (he).",
+"uz": "Savol *Can* bilan boshlangan, Timur esa erkak kishi (*he*)."
+},
+"why": {
+"en": "Repeat can and use he for Timur: Can Timur swim well? — Yes, he can.",
+"ru": "Повторяется модальный глагол *can*, а *Timur* заменяется на *he*: *Can Timur swim well? — Yes, he can.*",
+"uz": "*can* feʼli takrorlanadi va *Timur* oʻrnida *he* ishlatiladi: *Can Timur swim well? — Yes, he can.*"
+}
+},
+{
+"type": "choice",
+"family": "short-answers.do-does",
+"difficulty": 2,
+"stimulus": "Does your brother play football? — ***",
+"answer": "Yes, he does.",
+"options": [
+{
+"text": "Yes, he plays.",
+"misconception": "en.mis.short-answer.repeat-main-verb"
+},
+{
+"text": "Yes, he is.",
+"misconception": "en.mis.short-answer.wrong-auxiliary"
+},
+{
+"text": "Yes, he do.",
+"misconception": "en.mis.present.third-person-s"
+}
+],
+"hint": {
+"en": "The question starts with Does, so use that auxiliary after he.",
+"ru": "Вопрос начинается с Does, поэтому используйте этот глагол после he.",
+"uz": "Savol *Does* bilan boshlangan, shuning uchun *he* dan keyin shu yordamchi feʼlni ishlating."
+},
+"why": {
+"en": "Match Does from the question instead of repeating plays: Does your brother play football? — Yes, he does.",
+"ru": "Используется вспомогательный глагол *does* из вопроса вместо *plays*: *Does your brother play football? — Yes, he does.*",
+"uz": "*plays* oʻrnida savoldagi *does* yordamchi feʼli ishlatiladi: *Does your brother play football? — Yes, he does.*"
+}
+},
+{
+"type": "choice",
+"family": "short-answers.be",
+"difficulty": 3,
+"stimulus": "Are your parents in Tashkent today? — ***",
+"answer": "Yes, they are.",
+"options": [
+{
+"text": "Yes, they do.",
+"misconception": "en.mis.short-answer.wrong-auxiliary"
+},
+{
+"text": "Yes, we are.",
+"misconception": "en.mis.short-answer.wrong-pronoun"
+},
+{
+"text": "Yes, they is.",
+"misconception": "en.mis.short-answer.wrong-auxiliary"
+}
+],
+"hint": {
+"en": "Your parents equals they (plural), and the question starts with Are.",
+"ru": "Your parents — это they (множественное число), а вопрос начинается с Are.",
+"uz": "*Your parents* — bu *they* (koʻplik), savol esa *Are* bilan boshlangan."
+},
+"why": {
+"en": "Use they for your parents and match Are: Are your parents in Tashkent today? — Yes, they are.",
+"ru": "Для *your parents* используется местоимение *they* и глагол *are*: *Are your parents in Tashkent today? — Yes, they are.*",
+"uz": "*your parents* uchun *they* olmoshi va *are* feʼli ishlatiladi: *Are your parents in Tashkent today? — Yes, they are.*"
+}
+},
+{
+"type": "choice",
+"family": "short-answers.can",
+"difficulty": 3,
+"stimulus": "Can you and Ali speak English? — ***",
+"answer": "Yes, we can.",
+"options": [
+{
+"text": "Yes, we do.",
+"misconception": "en.mis.short-answer.wrong-auxiliary"
+},
+{
+"text": "Yes, we speak.",
+"misconception": "en.mis.short-answer.repeat-main-verb"
+},
+{
+"text": "Yes, I can.",
+"misconception": "en.mis.short-answer.wrong-pronoun"
+}
+],
+"hint": {
+"en": "You and Ali means two people (we), and the question begins with Can.",
+"ru": "You and Ali — это два человека (we), а вопрос начинается с Can.",
+"uz": "*You and Ali* — ikki kishi (*we*), savol esa *Can* bilan boshlangan."
+},
+"why": {
+"en": "Answer for you and Ali with we and keep can: Can you and Ali speak English? — Yes, we can.",
+"ru": "В ответе за *you and Ali* ставится *we* и глагол *can*: *Can you and Ali speak English? — Yes, we can.*",
+"uz": "*you and Ali* uchun javobda *we* va *can* feʼli ishlatiladi: *Can you and Ali speak English? — Yes, we can.*"
+}
+},
+{
+"type": "gap_fill",
+"instruction": "instr.gap-fill-word",
+"family": "short-answers.do-does",
+"difficulty": 1,
+"stimulus": "Do you walk to school every day? — Yes, I ***.",
+"answer": "do",
+"accepted": [
+"do"
+],
+"expected_wrong": [
+{
+"pattern": "walk",
+"misconception": "en.mis.short-answer.repeat-main-verb"
+},
+{
+"pattern": "am",
+"misconception": "en.mis.short-answer.wrong-auxiliary"
+}
+],
+"hint": {
+"en": "Repeat the auxiliary verb from the start of the question, not walk.",
+"ru": "Повторите вспомогательный глагол из начала вопроса, а не слово walk.",
+"uz": "*walk* feʼlini emas, savol boshidagi yordamchi feʼlni takrorlang."
+},
+"why": {
+"en": "Use the auxiliary do from the question: Do you walk to school every day? — Yes, I do.",
+"ru": "Используется вспомогательный глагол *do* из вопроса: *Do you walk to school every day? — Yes, I do.*",
+"uz": "Savoldagi *do* yordamchi feʼli ishlatiladi: *Do you walk to school every day? — Yes, I do.*"
+}
+},
+{
+"type": "gap_fill",
+"instruction": "instr.gap-fill-word",
+"family": "short-answers.be",
+"difficulty": 1,
+"stimulus": "Is this your blue notebook? — Yes, it ***.",
+"answer": "is",
+"accepted": [
+"is"
+],
+"expected_wrong": [
+{
+"pattern": "does",
+"misconception": "en.mis.short-answer.wrong-auxiliary"
+},
+{
+"pattern": "are",
+"misconception": "en.mis.short-answer.wrong-auxiliary"
+}
+],
+"hint": {
+"en": "Match the verb at the beginning of the question after it.",
+"ru": "Поставьте после it тот же глагол, с которого начинается вопрос.",
+"uz": "*it* dan keyin savol boshlangan feʼlning oʻzini yozing."
+},
+"why": {
+"en": "Match Is from the question: Is this your blue notebook? — Yes, it is.",
+"ru": "Повторяется глагол *is* из вопроса: *Is this your blue notebook? — Yes, it is.*",
+"uz": "Savoldagi *is* feʼli takrorlanadi: *Is this your blue notebook? — Yes, it is.*"
+}
+},
+{
+"type": "gap_fill",
+"instruction": "instr.gap-fill-word",
+"family": "short-answers.can",
+"difficulty": 2,
+"stimulus": "Can Lola ride a bicycle? — No, she ***.",
+"answer": "can't",
+"accepted": [
+"can't"
+],
+"expected_wrong": [
+{
+"pattern": "doesn't",
+"misconception": "en.mis.short-answer.wrong-auxiliary"
+},
+{
+"pattern": "isn't",
+"misconception": "en.mis.short-answer.wrong-auxiliary"
+}
+],
+"hint": {
+"en": "Use the negative form of the modal verb at the start of the question.",
+"ru": "Используйте отрицательную форму модального глагола из начала вопроса.",
+"uz": "Savol boshidagi modal feʼlning boʻlishsiz shaklini yozing."
+},
+"why": {
+"en": "Use the negative form of Can: Can Lola ride a bicycle? — No, she can't.",
+"ru": "Используется отрицательная форма от *Can*: *Can Lola ride a bicycle? — No, she can't.*",
+"uz": "*Can* feʼlining boʻlishsiz shakli ishlatiladi: *Can Lola ride a bicycle? — No, she can't.*"
+}
+},
+{
+"type": "gap_fill",
+"instruction": "instr.gap-fill-word",
+"family": "short-answers.do-does",
+"difficulty": 2,
+"stimulus": "Does Timur drink coffee in the morning? — No, he ***.",
+"answer": "doesn't",
+"accepted": [
+"doesn't"
+],
+"expected_wrong": [
+{
+"pattern": "isn't",
+"misconception": "en.mis.short-answer.wrong-auxiliary"
+},
+{
+"pattern": "don't",
+"misconception": "en.mis.present.third-person-s"
+}
+],
+"hint": {
+"en": "Use the negative form of Does for he.",
+"ru": "Используйте отрицательную форму от Does для местоимения he.",
+"uz": "*he* olmoshi uchun *Does* ning boʻlishsiz shaklini yozing."
+},
+"why": {
+"en": "Match Does in the negative for he: Does Timur drink coffee in the morning? — No, he doesn't.",
+"ru": "Для *he* используется отрицательная форма от *Does*: *Does Timur drink coffee in the morning? — No, he doesn't.*",
+"uz": "*he* uchun *Does* ning boʻlishsiz shakli ishlatiladi: *Does Timur drink coffee in the morning? — No, he doesn't.*"
+}
+},
+{
+"type": "gap_fill",
+"instruction": "instr.gap-fill-word",
+"family": "short-answers.be",
+"difficulty": 3,
+"stimulus": "Are the children in the classroom? — No, they ***.",
+"answer": "aren't",
+"accepted": [
+"aren't"
+],
+"expected_wrong": [
+{
+"pattern": "don't",
+"misconception": "en.mis.short-answer.wrong-auxiliary"
+},
+{
+"pattern": "isn't",
+"misconception": "en.mis.short-answer.wrong-auxiliary"
+}
+],
+"hint": {
+"en": "The question starts with Are, so use its negative form after they.",
+"ru": "Вопрос начинается с Are, поэтому после they нужна его отрицательная форма.",
+"uz": "Savol *Are* bilan boshlangan, shuning uchun *they* dan keyin uning boʻlishsiz shaklini yozing."
+},
+"why": {
+"en": "Match Are in the negative for they: Are the children in the classroom? — No, they aren't.",
+"ru": "Для *they* ставится отрицательная форма от *Are*: *Are the children in the classroom? — No, they aren't.*",
+"uz": "*they* uchun *Are* ning boʻlishsiz shakli qoʻyiladi: *Are the children in the classroom? — No, they aren't.*"
+}
+},
+{
+"type": "gap_fill",
+"instruction": "instr.gap-fill-word",
+"family": "short-answers.do-does",
+"difficulty": 3,
+"stimulus": "Do your friends live near the park? — Yes, they ***.",
+"answer": "do",
+"accepted": [
+"do"
+],
+"expected_wrong": [
+{
+"pattern": "live",
+"misconception": "en.mis.short-answer.repeat-main-verb"
+},
+{
+"pattern": "are",
+"misconception": "en.mis.short-answer.wrong-auxiliary"
+}
+],
+"hint": {
+"en": "Use the auxiliary from the start of the question, not the main verb live.",
+"ru": "Используйте вспомогательный глагол из начала вопроса, а не смысловой глагол live.",
+"uz": "*live* asosiy feʼlini emas, savol boshidagi yordamchi feʼlni yozing."
+},
+"why": {
+"en": "Use do to match the question without repeating live: Do your friends live near the park? — Yes, they do.",
+"ru": "Используется вспомогательный глагол *do* вместо повтора *live*: *Do your friends live near the park? — Yes, they do.*",
+"uz": "*live* ni takrorlamasdan *do* yordamchi feʼli ishlatiladi: *Do your friends live near the park? — Yes, they do.*"
+}
+}
+]
+},
+{
+"topic": "en.gram.imperative.lets",
+"group": "lets",
+"new_misconceptions": [
+{
+"id": "en.mis.lets.to-before-verb",
+"title": {
+"en": "Adding to before the verb after Let's",
+"ru": "Лишняя частица to перед глаголом после Let's",
+"uz": "Let's dan keyin feʼldan oldin ortiqcha to qoʻyilgan"
+},
+"affects": [
+"en.gram.imperative.lets"
+],
+"origin": "overgeneralization",
+"l1": {
+"uz": false,
+"ru": false
+},
+"prior": {
+"uz": 0.45,
+"ru": 0.45
+},
+"micro": {
+"en": "Use the base verb directly after *Let's* or *Let's not* without *to* (*Let's go*, *Let's not play*, not *Let's to go*).",
+"ru": "После *Let's* и *Let's not* ставится начальная форма глагола без частицы *to* (*Let's go*, *Let's not play*, а не *Let's to go*).",
+"uz": "*Let's* va *Let's not* dan keyin feʼl *to* yuklamasisiz boshlangʻich shaklda keladi (*Let's to go* emas, *Let's go*, *Let's not play*)."
+}
+},
+{
+"id": "en.mis.lets.inflected-verb",
+"title": {
+"en": "Adding -ing or -s to the verb after Let's",
+"ru": "Окончание -ing или -s у глагола после Let's",
+"uz": "Let's dan keyingi feʼlga -ing yoki -s qoʻshilgan"
+},
+"affects": [
+"en.gram.imperative.lets"
+],
+"origin": "form-confusion",
+"l1": {
+"uz": false,
+"ru": false
+},
+"prior": {
+"uz": 0.4,
+"ru": 0.4
+},
+"micro": {
+"en": "Never add *-ing* or *-s* after *Let's* or *Let us* (*Let's go*, *Let's eat*, not *Let's going* or *Let us goes*).",
+"ru": "После *Let's* и *Let us* нельзя добавлять к глаголу *-ing* или *-s* (*Let's go*, *Let's eat*, а не *Let's going* или *Let us goes*).",
+"uz": "*Let's* va *Let us* dan keyin feʼlga *-ing* yoki *-s* qoʻshilmaydi (*Let's going* yoki *Let us goes* emas, *Let's go*, *Let's eat*)."
+}
+},
+{
+"id": "en.mis.lets.wrong-negative",
+"title": {
+"en": "Using Let's don't instead of Let's not for negative suggestions",
+"ru": "Использование Let's don't вместо Let's not в отрицании",
+"uz": "Boʻlishsiz taklifda Let's not oʻrnida Let's don't ishlatilgan"
+},
+"affects": [
+"en.gram.imperative.lets"
+],
+"origin": "overgeneralization",
+"l1": {
+"uz": false,
+"ru": false
+},
+"prior": {
+"uz": 0.4,
+"ru": 0.4
+},
+"micro": {
+"en": "Make negative suggestions with *Let's not + base verb* (*Let's not go*, *Let's not play*), not *Let's don't*.",
+"ru": "Для отрицания после *Let's* ставится *not*, а не *don't* (*Let's not go*, *Let's not play*, а не *Let's don't go*).",
+"uz": "Boʻlishsiz taklif uchun *Let's* dan keyin *don't* emas, *not* ishlatiladi (*Let's don't go* emas, *Let's not go*, *Let's not play*)."
+}
+}
+],
+"tasks": [
+{
+"type": "choice",
+"family": "lets.affirmative",
+"difficulty": 1,
+"stimulus": "It is warm and sunny today. ___ to the park after school!",
+"answer": "Let's go",
+"options": [
+{
+"text": "Let's to go",
+"misconception": "en.mis.lets.to-before-verb"
+},
+{
+"text": "Let's going",
+"misconception": "en.mis.lets.inflected-verb"
+},
+{
+"text": "Let us goes",
+"misconception": "en.mis.lets.inflected-verb"
+}
+],
+"hint": {
+"en": "After Let's, use the base verb directly without to, -ing, or -s.",
+"ru": "После Let's ставится начальная форма глагола без to, -ing и -s.",
+"uz": "*Let's* dan keyin feʼl *to*, *-ing* va *-s* qoʻshimchalarisiz boshlangʻich shaklda keladi."
+},
+"why": {
+"en": "Use Let's + base verb without to or endings: Let's go to the park after school!",
+"ru": "После *Let's* используется начальная форма глагола без *to* и окончаний: *Let's go to the park after school!*",
+"uz": "*Let's* dan keyin *to* va qoʻshimchalarsiz asosiy feʼl ishlatiladi: *Let's go to the park after school!*"
+}
+},
+{
+"type": "choice",
+"family": "lets.affirmative",
+"difficulty": 1,
+"stimulus": "We are hungry after class. ___ our lunch now.",
+"answer": "Let's eat",
+"options": [
+{
+"text": "Let's to eat",
+"misconception": "en.mis.lets.to-before-verb"
+},
+{
+"text": "Let's eating",
+"misconception": "en.mis.lets.inflected-verb"
+},
+{
+"text": "Let's eats",
+"misconception": "en.mis.lets.inflected-verb"
+}
+],
+"hint": {
+"en": "Choose the bare base verb right after Let's.",
+"ru": "Выберите чистую начальную форму глагола сразу после Let's.",
+"uz": "*Let's* dan keyin toʻgʻridan-toʻgʻri feʼlning asosiy shaklini tanlang."
+},
+"why": {
+"en": "After Let's, use the base verb eat without to or -ing/-s: Let's eat our lunch now.",
+"ru": "После *Let's* ставится начальная форма *eat* без *to* и окончаний: *Let's eat our lunch now.*",
+"uz": "*Let's* dan keyin *to* va qoʻshimchalarsiz *eat* feʼli qoʻyiladi: *Let's eat our lunch now.*"
+}
+},
+{
+"type": "choice",
+"family": "lets.negative",
+"difficulty": 2,
+"stimulus": "It is raining outside. ___ football today.",
+"answer": "Let's not play",
+"options": [
+{
+"text": "Let's don't play",
+"misconception": "en.mis.lets.wrong-negative"
+},
+{
+"text": "Let's not to play",
+"misconception": "en.mis.lets.to-before-verb"
+},
+{
+"text": "Let's not playing",
+"misconception": "en.mis.lets.inflected-verb"
+}
+],
+"hint": {
+"en": "Put not (not don't) after Let's, followed by the base verb without to.",
+"ru": "Для отрицания после Let's ставится not (а не don't), затем глагол без to.",
+"uz": "Boʻlishsizlik uchun *Let's* dan keyin *don't* emas, *not* qoʻyiladi, soʻngra *to*siz feʼl keladi."
+},
+"why": {
+"en": "Form negative suggestions with Let's not + base verb: Let's not play football today.",
+"ru": "Отрицательное предложение строится по схеме *Let's not* + начальная форма глагола: *Let's not play football today.*",
+"uz": "Boʻlishsiz taklif *Let's not* + asosiy feʼl shaklida tuziladi: *Let's not play football today.*"
+}
+},
+{
+"type": "choice",
+"family": "lets.affirmative",
+"difficulty": 2,
+"stimulus": "Our English lesson starts in two minutes. ___ the classroom.",
+"answer": "Let's enter",
+"options": [
+{
+"text": "Let's to enter",
+"misconception": "en.mis.lets.to-before-verb"
+},
+{
+"text": "Let's entering",
+"misconception": "en.mis.lets.inflected-verb"
+},
+{
+"text": "Let us enters",
+"misconception": "en.mis.lets.inflected-verb"
+}
+],
+"hint": {
+"en": "Keep the verb after Let's in its simple base form without to or endings.",
+"ru": "Оставьте глагол после Let's в простой начальной форме без to и окончаний.",
+"uz": "*Let's* dan keyingi feʼlni *to* va qoʻshimchalarsiz boshlangʻich shaklda qoldiring."
+},
+"why": {
+"en": "Use Let's + base verb enter: Let's enter the classroom.",
+"ru": "После *Let's* ставится начальная форма *enter*: *Let's enter the classroom.*",
+"uz": "*Let's* dan keyin asosiy shakl *enter* ishlatiladi: *Let's enter the classroom.*"
+}
+},
+{
+"type": "choice",
+"family": "lets.negative",
+"difficulty": 3,
+"stimulus": "That bus is very crowded. ___ on this bus.",
+"answer": "Let's not get",
+"options": [
+{
+"text": "Let's don't get",
+"misconception": "en.mis.lets.wrong-negative"
+},
+{
+"text": "Let's not to get",
+"misconception": "en.mis.lets.to-before-verb"
+},
+{
+"text": "Let's not getting",
+"misconception": "en.mis.lets.inflected-verb"
+}
+],
+"hint": {
+"en": "Use Let's not followed directly by the base verb without to.",
+"ru": "Используйте конструкцию Let's not и сразу начальную форму глагола без to.",
+"uz": "*Let's not* birikmasidan keyin toʻgʻridan-toʻgʻri *to*siz asosiy feʼlni tanlang."
+},
+"why": {
+"en": "Use Let's not + base verb get without don't or to: Let's not get on this bus.",
+"ru": "Используется *Let's not* + начальная форма *get* без *don't* и *to*: *Let's not get on this bus.*",
+"uz": "*don't* va *to*siz *Let's not* + asosiy feʼl *get* ishlatiladi: *Let's not get on this bus.*"
+}
+},
+{
+"type": "choice",
+"family": "lets.mixed",
+"difficulty": 3,
+"stimulus": "Timur is sleeping in his room. ___ loud noise.",
+"answer": "Let's not make",
+"options": [
+{
+"text": "Let's don't make",
+"misconception": "en.mis.lets.wrong-negative"
+},
+{
+"text": "Let's not to make",
+"misconception": "en.mis.lets.to-before-verb"
+},
+{
+"text": "Let's not making",
+"misconception": "en.mis.lets.inflected-verb"
+}
+],
+"hint": {
+"en": "Use not (not don't) after Let's, then the bare base verb.",
+"ru": "Поставьте not (а не don't) после Let's, а затем глагол без to и -ing.",
+"uz": "*Let's* dan keyin *don't* emas, *not* qoʻying, soʻngra qoʻshimchasiz asosiy feʼlni tanlang."
+},
+"why": {
+"en": "Use Let's not + base verb make: Let's not make loud noise.",
+"ru": "Для отрицания используется *Let's not* + начальная форма *make*: *Let's not make loud noise.*",
+"uz": "Boʻlishsizlik uchun *Let's not* + asosiy feʼl *make* ishlatiladi: *Let's not make loud noise.*"
+}
+},
+{
+"type": "gap_fill",
+"family": "lets.affirmative",
+"difficulty": 1,
+"stimulus": "Let's ___ (drink) some warm green tea after dinner.",
+"answer": "drink",
+"accepted": [
+"drink"
+],
+"expected_wrong": [
+{
+"pattern": "to drink",
+"misconception": "en.mis.lets.to-before-verb"
+},
+{
+"pattern": "drinking",
+"misconception": "en.mis.lets.inflected-verb"
+}
+],
+"hint": {
+"en": "Keep the verb in its base form after Let's without to or -ing.",
+"ru": "Оставьте глагол в начальной форме после Let's без to и -ing.",
+"uz": "*Let's* dan keyin feʼlni *to* va *-ing* qoʻshimchalarisiz boshlangʻich shaklda qoldiring."
+},
+"why": {
+"en": "After Let's, use the base verb drink: Let's drink some warm green tea after dinner.",
+"ru": "После *Let's* используется начальная форма *drink*: *Let's drink some warm green tea after dinner.*",
+"uz": "*Let's* dan keyin asosiy feʼl *drink* ishlatiladi: *Let's drink some warm green tea after dinner.*"
+}
+},
+{
+"type": "gap_fill",
+"family": "lets.affirmative",
+"difficulty": 1,
+"stimulus": "Let's ___ (read) this short English story together.",
+"answer": "read",
+"accepted": [
+"read"
+],
+"expected_wrong": [
+{
+"pattern": "to read",
+"misconception": "en.mis.lets.to-before-verb"
+},
+{
+"pattern": "reading",
+"misconception": "en.mis.lets.inflected-verb"
+}
+],
+"hint": {
+"en": "Write only the base form after Let's.",
+"ru": "Напишите только начальную форму глагола после Let's.",
+"uz": "*Let's* dan keyin faqat feʼlning asosiy shaklini yozing."
+},
+"why": {
+"en": "After Let's, use the base verb read: Let's read this short English story together.",
+"ru": "После *Let's* ставится начальная форма *read*: *Let's read this short English story together.*",
+"uz": "*Let's* dan keyin asosiy shakl *read* qoʻyiladi: *Let's read this short English story together.*"
+}
+},
+{
+"type": "gap_fill",
+"family": "lets.negative",
+"difficulty": 2,
+"stimulus": "It is very cold outside. Let's not ___ (open) the window.",
+"answer": "open",
+"accepted": [
+"open"
+],
+"expected_wrong": [
+{
+"pattern": "to open",
+"misconception": "en.mis.lets.to-before-verb"
+},
+{
+"pattern": "opening",
+"misconception": "en.mis.lets.inflected-verb"
+}
+],
+"hint": {
+"en": "After Let's not, the verb stays in its base form without to.",
+"ru": "После Let's not глагол остаётся в начальной форме без to.",
+"uz": "*Let's not* dan keyin feʼl *to*siz boshlangʻich shaklda qoladi."
+},
+"why": {
+"en": "After Let's not, use the base verb open: Let's not open the window.",
+"ru": "После *Let's not* используется начальная форма *open*: *Let's not open the window.*",
+"uz": "*Let's not* dan keyin asosiy feʼl *open* ishlatiladi: *Let's not open the window.*"
+}
+},
+{
+"type": "gap_fill",
+"family": "lets.affirmative",
+"difficulty": 2,
+"stimulus": "Let's ___ (help) our mother in the kitchen.",
+"answer": "help",
+"accepted": [
+"help"
+],
+"expected_wrong": [
+{
+"pattern": "to help",
+"misconception": "en.mis.lets.to-before-verb"
+},
+{
+"pattern": "helping",
+"misconception": "en.mis.lets.inflected-verb"
+}
+],
+"hint": {
+"en": "Do not add to or -ing after Let's.",
+"ru": "Не добавляйте to или -ing после Let's.",
+"uz": "*Let's* dan keyin *to* yoki *-ing* qoʻshmang."
+},
+"why": {
+"en": "Use the base verb help after Let's: Let's help our mother in the kitchen.",
+"ru": "После *Let's* ставится начальная форма *help*: *Let's help our mother in the kitchen.*",
+"uz": "*Let's* dan keyin asosiy feʼl *help* qoʻyiladi: *Let's help our mother in the kitchen.*"
+}
+},
+{
+"type": "gap_fill",
+"family": "lets.negative",
+"difficulty": 3,
+"stimulus": "We have an exam tomorrow. Let's not ___ (watch) TV tonight.",
+"answer": "watch",
+"accepted": [
+"watch"
+],
+"expected_wrong": [
+{
+"pattern": "to watch",
+"misconception": "en.mis.lets.to-before-verb"
+},
+{
+"pattern": "watching",
+"misconception": "en.mis.lets.inflected-verb"
+}
+],
+"hint": {
+"en": "Keep the base verb after Let's not without to or -ing.",
+"ru": "Оставьте начальную форму глагола после Let's not без to и -ing.",
+"uz": "*Let's not* dan keyin feʼlni *to* va *-ing* qoʻshimchalarisiz boshlangʻich shaklda yozing."
+},
+"why": {
+"en": "After Let's not, use the base verb watch: Let's not watch TV tonight.",
+"ru": "После *Let's not* используется начальная форма *watch*: *Let's not watch TV tonight.*",
+"uz": "*Let's not* dan keyin asosiy feʼl *watch* ishlatiladi: *Let's not watch TV tonight.*"
+}
+},
+{
+"type": "gap_fill",
+"family": "lets.mixed",
+"difficulty": 3,
+"stimulus": "The library is near our school. Let's ___ (walk) there together.",
+"answer": "walk",
+"accepted": [
+"walk"
+],
+"expected_wrong": [
+{
+"pattern": "to walk",
+"misconception": "en.mis.lets.to-before-verb"
+},
+{
+"pattern": "walking",
+"misconception": "en.mis.lets.inflected-verb"
+}
+],
+"hint": {
+"en": "Use the bare base verb right after Let's.",
+"ru": "Используйте чистую начальную форму глагола сразу после Let's.",
+"uz": "*Let's* dan keyin toʻgʻridan-toʻgʻri qoʻshimchasiz asosiy feʼlni yozing."
+},
+"why": {
+"en": "After Let's, use the base verb walk: Let's walk there together.",
+"ru": "После *Let's* ставится начальная форма *walk*: *Let's walk there together.*",
+"uz": "*Let's* dan keyin asosiy feʼl *walk* ishlatiladi: *Let's walk there together.*"
+}
+}
+]
+},
+{
+"topic": "en.gram.verb.preposition",
+"group": "verb-preposition",
+"new_misconceptions": [
+{
+"id": "en.mis.verb-prep.missing-preposition",
+"title": {
+"en": "Omitting the required preposition after listen, look, wait, or talk",
+"ru": "Пропуск обязательного предлога после listen, look, wait или talk",
+"uz": "listen, look, wait yoki talk feʼllaridan keyin predlog tushirib qoldirilgan"
+},
+"affects": [
+"en.gram.verb.preposition"
+],
+"origin": "l1-transfer",
+"l1": {
+"uz": true,
+"ru": true
+},
+"prior": {
+"uz": 0.5,
+"ru": 0.5
+},
+"micro": {
+"en": "Use a preposition before the object with these verbs: *listen to* music, *look at* the board, *wait for* a bus, *talk to* a friend.",
+"ru": "Перед дополнением этим глаголам нужен предлог: *listen to* music, *look at* the board, *wait for* a bus, *talk to* a friend.",
+"uz": "Toʻldiruvchidan oldin bu feʼllar bilan predlog shart: *listen to* music, *look at* the board, *wait for* a bus, *talk to* a friend."
+}
+},
+{
+"id": "en.mis.verb-prep.wrong-preposition",
+"title": {
+"en": "Wrong preposition paired with listen, look, wait, or talk",
+"ru": "Неверный предлог после глаголов listen, look, wait или talk",
+"uz": "listen, look, wait yoki talk feʼllaridan keyin notoʻgʻri predlog tanlangan"
+},
+"affects": [
+"en.gram.verb.preposition"
+],
+"origin": "l1-transfer",
+"l1": {
+"uz": true,
+"ru": true
+},
+"prior": {
+"uz": 0.45,
+"ru": 0.45
+},
+"micro": {
+"en": "Learn each verb with its fixed preposition: *listen to*, *look at*, *wait for*, *talk to* (not *look on* or *wait to*).",
+"ru": "Запоминайте глагол вместе с его предлогом: *listen to*, *look at*, *wait for*, *talk to* (а не *look on* или *wait to*).",
+"uz": "Feʼlni oʻz predlogi bilan eslab qoling: *listen to*, *look at*, *wait for*, *talk to* (*look on* yoki *wait to* emas)."
+}
+}
+],
+"tasks": [
+{
+"type": "choice",
+"family": "verb-preposition.listen-to",
+"difficulty": 1,
+"stimulus": "I always ___ English songs on my phone in the evening.",
+"answer": "listen to",
+"options": [
+{
+"text": "listen",
+"misconception": "en.mis.verb-prep.missing-preposition"
+},
+{
+"text": "listen at",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+},
+{
+"text": "listen on",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+}
+],
+"hint": {
+"en": "Before an object like English songs, listen needs the preposition to.",
+"ru": "Перед дополнением (English songs) глаголу listen нужен предлог to.",
+"uz": "*English songs* toʻldiruvchisidan oldin *listen* feʼliga *to* predlogi kerak."
+},
+"why": {
+"en": "Use listen to before what you hear: I always listen to English songs on my phone in the evening.",
+"ru": "Перед тем, что слушают, используется *listen to*: *I always listen to English songs on my phone in the evening.*",
+"uz": "Tinglanayotgan narsadan oldin *listen to* ishlatiladi: *I always listen to English songs on my phone in the evening.*"
+}
+},
+{
+"type": "choice",
+"family": "verb-preposition.look-at",
+"difficulty": 1,
+"stimulus": "Please ___ the whiteboard and write down the new words.",
+"answer": "look at",
+"options": [
+{
+"text": "look",
+"misconception": "en.mis.verb-prep.missing-preposition"
+},
+{
+"text": "look on",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+},
+{
+"text": "look to",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+}
+],
+"hint": {
+"en": "Directing your eyes toward something uses look + at (not on).",
+"ru": "Направление взгляда на предмет передаётся сочетанием look + at (а не on).",
+"uz": "Koʻzni biror narsaga qaratish *look* + *at* bilan ifodalanadi (*on* emas)."
+},
+"why": {
+"en": "Use look at before the object you view: Please look at the whiteboard and write down the new words.",
+"ru": "Перед объектом, на который смотрят, ставится *look at*: *Please look at the whiteboard and write down the new words.*",
+"uz": "Qaralayotgan narsadan oldin *look at* qoʻyiladi: *Please look at the whiteboard and write down the new words.*"
+}
+},
+{
+"type": "choice",
+"family": "verb-preposition.wait-for",
+"difficulty": 2,
+"stimulus": "Timur is standing at the bus stop to ___ his friend.",
+"answer": "wait for",
+"options": [
+{
+"text": "wait",
+"misconception": "en.mis.verb-prep.missing-preposition"
+},
+{
+"text": "wait to",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+},
+{
+"text": "wait at",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+}
+],
+"hint": {
+"en": "Before the person or bus you are expecting, wait takes for.",
+"ru": "Перед человеком или транспортом, которого ждут, глагол wait требует предлога for.",
+"uz": "Kutilayotgan odam yoki transportdan oldin *wait* feʼli *for* predlogini oladi."
+},
+"why": {
+"en": "Use wait for before the person you expect: Timur is standing at the bus stop to wait for his friend.",
+"ru": "Перед тем, кого ждут, используется *wait for*: *Timur is standing at the bus stop to wait for his friend.*",
+"uz": "Kutilayotgan odamdan oldin *wait for* ishlatiladi: *Timur is standing at the bus stop to wait for his friend.*"
+}
+},
+{
+"type": "choice",
+"family": "verb-preposition.talk-to",
+"difficulty": 2,
+"stimulus": "After class, Lola wants to ___ the English teacher.",
+"answer": "talk to",
+"options": [
+{
+"text": "talk",
+"misconception": "en.mis.verb-prep.missing-preposition"
+},
+{
+"text": "talk on",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+},
+{
+"text": "talk in",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+}
+],
+"hint": {
+"en": "Before the person you speak with, talk takes to.",
+"ru": "Перед собеседником после глагола talk ставится предлог to.",
+"uz": "Suhbatdoshdan oldin *talk* feʼlidan keyin *to* predlogi qoʻyiladi."
+},
+"why": {
+"en": "Use talk to before the person you speak with: After class, Lola wants to talk to the English teacher.",
+"ru": "Перед собеседником используется *talk to*: *After class, Lola wants to talk to the English teacher.*",
+"uz": "Suhbatdoshdan oldin *talk to* ishlatiladi: *After class, Lola wants to talk to the English teacher.*"
+}
+},
+{
+"type": "choice",
+"family": "verb-preposition.listen-to",
+"difficulty": 3,
+"stimulus": "The students ___ their teacher carefully during the lesson.",
+"answer": "listen to",
+"options": [
+{
+"text": "listen",
+"misconception": "en.mis.verb-prep.missing-preposition"
+},
+{
+"text": "listen on",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+},
+{
+"text": "listen at",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+}
+],
+"hint": {
+"en": "Do not omit the preposition between listen and their teacher.",
+"ru": "Не пропускайте предлог между глаголом listen и дополнением their teacher.",
+"uz": "*listen* feʼli va *their teacher* toʻldiruvchisi orasidagi predlogni tushirib qoldirmang."
+},
+"why": {
+"en": "Use listen to before their teacher: The students listen to their teacher carefully during the lesson.",
+"ru": "Перед *their teacher* нужно *listen to*: *The students listen to their teacher carefully during the lesson.*",
+"uz": "*their teacher* dan oldin *listen to* ishlatiladi: *The students listen to their teacher carefully during the lesson.*"
+}
+},
+{
+"type": "choice",
+"family": "verb-preposition.wait-for",
+"difficulty": 3,
+"stimulus": "My parents ___ me in front of the school gate every afternoon.",
+"answer": "wait for",
+"options": [
+{
+"text": "wait",
+"misconception": "en.mis.verb-prep.missing-preposition"
+},
+{
+"text": "wait to",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+},
+{
+"text": "wait in",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+}
+],
+"hint": {
+"en": "Before the object pronoun me, wait needs the preposition for.",
+"ru": "Перед местоимением me глаголу wait нужен предлог for.",
+"uz": "*me* toʻldiruvchi olmoshidan oldin *wait* feʼliga *for* predlogi kerak."
+},
+"why": {
+"en": "Use wait for before me: My parents wait for me in front of the school gate every afternoon.",
+"ru": "Перед *me* ставится *wait for*: *My parents wait for me in front of the school gate every afternoon.*",
+"uz": "*me* dan oldin *wait for* qoʻyiladi: *My parents wait for me in front of the school gate every afternoon.*"
+}
+},
+{
+"type": "gap_fill",
+"instruction": "instr.gap-fill-word",
+"family": "verb-preposition.listen-to",
+"difficulty": 1,
+"stimulus": "My sister likes to listen ___ quiet music before bed.",
+"answer": "to",
+"accepted": [
+"to"
+],
+"expected_wrong": [
+{
+"pattern": "at",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+},
+{
+"pattern": "on",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+}
+],
+"hint": {
+"en": "Fill in the fixed preposition that follows listen.",
+"ru": "Впишите постоянный предлог, который ставится после глагола listen.",
+"uz": "*listen* feʼlidan keyin keladigan doimiy predlogni yozing."
+},
+"why": {
+"en": "Listen is followed by to: My sister likes to listen to quiet music before bed.",
+"ru": "После *listen* ставится предлог *to*: *My sister likes to listen to quiet music before bed.*",
+"uz": "*listen* feʼlidan keyin *to* predlogi ishlatiladi: *My sister likes to listen to quiet music before bed.*"
+}
+},
+{
+"type": "gap_fill",
+"instruction": "instr.gap-fill-word",
+"family": "verb-preposition.look-at",
+"difficulty": 1,
+"stimulus": "Look ___ that tall building across the street!",
+"answer": "at",
+"accepted": [
+"at"
+],
+"expected_wrong": [
+{
+"pattern": "on",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+},
+{
+"pattern": "to",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+}
+],
+"hint": {
+"en": "Use the preposition paired with look when pointing your eyes at something.",
+"ru": "Напишите предлог, который используется с look при взгляде на предмет.",
+"uz": "Biror narsaga qaraganda *look* bilan ishlatiladigan predlogni yozing."
+},
+"why": {
+"en": "Look is paired with at: Look at that tall building across the street!",
+"ru": "С глаголом *look* используется предлог *at*: *Look at that tall building across the street!*",
+"uz": "*look* feʼli bilan *at* predlogi ishlatiladi: *Look at that tall building across the street!*"
+}
+},
+{
+"type": "gap_fill",
+"instruction": "instr.gap-fill-word",
+"family": "verb-preposition.wait-for",
+"difficulty": 2,
+"stimulus": "Hurry up! Our bus is leaving, and the driver cannot wait ___ us.",
+"answer": "for",
+"accepted": [
+"for"
+],
+"expected_wrong": [
+{
+"pattern": "to",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+},
+{
+"pattern": "at",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+}
+],
+"hint": {
+"en": "Write the preposition that always follows wait before a person.",
+"ru": "Напишите предлог, который ставится после wait перед тем, кого ждут.",
+"uz": "Kutilayotgan odamdan oldin *wait* dan keyin keladigan predlogni yozing."
+},
+"why": {
+"en": "Wait takes for before us: the driver cannot wait for us.",
+"ru": "После *wait* перед *us* используется *for*: *the driver cannot wait for us.*",
+"uz": "*us* dan oldin *wait* feʼlidan keyin *for* ishlatiladi: *the driver cannot wait for us.*"
+}
+},
+{
+"type": "gap_fill",
+"instruction": "instr.gap-fill-word",
+"family": "verb-preposition.talk-to",
+"difficulty": 2,
+"stimulus": "Can I talk ___ you for a minute after the lesson?",
+"answer": "to",
+"accepted": [
+"to",
+"with"
+],
+"expected_wrong": [
+{
+"pattern": "on",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+},
+{
+"pattern": "in",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+}
+],
+"hint": {
+"en": "Write the preposition used after talk before a listener.",
+"ru": "Напишите предлог, который используется после talk перед собеседником.",
+"uz": "Suhbatdoshdan oldin *talk* feʼlidan keyin keladigan predlogni yozing."
+},
+"why": {
+"en": "Talk takes to before you: Can I talk to you for a minute after the lesson?",
+"ru": "После *talk* перед *you* ставится *to*: *Can I talk to you for a minute after the lesson?*",
+"uz": "*you* dan oldin *talk* feʼlidan keyin *to* qoʻyiladi: *Can I talk to you for a minute after the lesson?*"
+}
+},
+{
+"type": "gap_fill",
+"instruction": "instr.gap-fill-word",
+"family": "verb-preposition.look-at",
+"difficulty": 3,
+"stimulus": "Why are you looking ___ your watch every two minutes?",
+"answer": "at",
+"accepted": [
+"at"
+],
+"expected_wrong": [
+{
+"pattern": "on",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+},
+{
+"pattern": "in",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+}
+],
+"hint": {
+"en": "Even in the -ing form, looking takes the same preposition before an object.",
+"ru": "Даже в форме с -ing глагол looking требует того же предлога перед предметом.",
+"uz": "*-ing* shaklida ham *looking* feʼli narsadan oldin oʻsha predlogni oladi."
+},
+"why": {
+"en": "Use at after looking when viewing something: Why are you looking at your watch every two minutes?",
+"ru": "После *looking* перед *your watch* ставится *at*: *Why are you looking at your watch every two minutes?*",
+"uz": "*your watch* dan oldin *looking* feʼlidan keyin *at* ishlatiladi: *Why are you looking at your watch every two minutes?*"
+}
+},
+{
+"type": "gap_fill",
+"instruction": "instr.gap-fill-word",
+"family": "verb-preposition.wait-for",
+"difficulty": 3,
+"stimulus": "Ali is at the train station waiting ___ his aunt from Samarkand.",
+"answer": "for",
+"accepted": [
+"for"
+],
+"expected_wrong": [
+{
+"pattern": "to",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+},
+{
+"pattern": "at",
+"misconception": "en.mis.verb-prep.wrong-preposition"
+}
+],
+"hint": {
+"en": "Waiting still takes the same preposition before the person you expect.",
+"ru": "Форма waiting требует того же предлога перед человеком, которого ждут.",
+"uz": "*waiting* shakli ham kutilayotgan odamdan oldin oʻsha predlogni oladi."
+},
+"why": {
+"en": "Use for after waiting: Ali is at the train station waiting for his aunt from Samarkand.",
+"ru": "После *waiting* используется *for*: *Ali is at the train station waiting for his aunt from Samarkand.*",
+"uz": "*waiting* dan keyin *for* predlogi ishlatiladi: *Ali is at the train station waiting for his aunt from Samarkand.*"
+}
+}
+]
+},
+{
+"topic": "en.gram.question.whose",
+"group": "whose",
+"new_misconceptions": [
+{
+"id": "en.mis.whose.who-instead-of-whose",
+"title": {
+"en": "Using Who instead of Whose before a noun to ask about the owner",
+"ru": "Использование Who вместо Whose перед существительным в вопросе о владельце",
+"uz": "Egasini soʻrash uchun otdan oldin Whose oʻrnida Who ishlatilgan"
+},
+"affects": [
+"en.gram.question.whose"
+],
+"origin": "form-confusion",
+"l1": {
+"uz": false,
+"ru": false
+},
+"prior": {
+"uz": 0.45,
+"ru": 0.45
+},
+"micro": {
+"en": "To ask who owns something, put *Whose* (not *Who*) before the noun (*Whose bag is this?*, not *Who bag is this?*).",
+"ru": "Чтобы спросить о владельце предмета, перед существительным ставится *Whose*, а не *Who* (*Whose bag is this?*, а не *Who bag is this?*).",
+"uz": "Narsa kimga tegishli ekanini soʻrash uchun otdan oldin *Who* emas, *Whose* qoʻyiladi (*Who bag is this?* emas, *Whose bag is this?*)."
+}
+},
+{
+"id": "en.mis.whose.whos-contraction-confusion",
+"title": {
+"en": "Confusing Who's (Who is) with possessive Whose",
+"ru": "Смешение сокращения Who's (Who is) и вопросительного слова Whose",
+"uz": "Who's (Who is) qisqartmasi va Whose soʻroq soʻzi adashtirilgan"
+},
+"affects": [
+"en.gram.question.whose"
+],
+"origin": "form-confusion",
+"l1": {
+"uz": false,
+"ru": false
+},
+"prior": {
+"uz": 0.5,
+"ru": 0.5
+},
+"micro": {
+"en": "*Who's* means *Who is*. For possession before a noun, spell it *Whose* without an apostrophe (*Whose phone is this?*, not *Who's phone is this?*).",
+"ru": "*Who's* означает *Who is*. Для вопроса о принадлежности пишется *Whose* без апострофа (*Whose phone is this?*, а не *Who's phone is this?*).",
+"uz": "*Who's* — bu *Who is* degani. Egalikni soʻrash uchun apostrofsiz *Whose* yoziladi (*Who's phone is this?* emas, *Whose phone is this?*)."
+}
+},
+{
+"id": "en.mis.whose.separated-from-noun",
+"title": {
+"en": "Separating Whose from the noun it modifies (Whose is this bag?)",
+"ru": "Неверный порядок слов: отрыв Whose от существительного (Whose is this bag?)",
+"uz": "Soʻz tartibi xatosi: Whose soʻzi otdan ajratilgan (Whose is this bag?)"
+},
+"affects": [
+"en.gram.question.whose"
+],
+"origin": "l1-transfer",
+"l1": {
+"uz": true,
+"ru": true
+},
+"prior": {
+"uz": 0.45,
+"ru": 0.45
+},
+"micro": {
+"en": "Keep *Whose* directly before the noun, followed by *is/are* (*Whose bag is this?*, *Whose keys are these?*, not *Whose is this bag?*).",
+"ru": "Ставьте *Whose* сразу перед существительным, а затем *is/are* (*Whose bag is this?*, *Whose keys are these?*, а не *Whose is this bag?*).",
+"uz": "*Whose* soʻzini toʻgʻridan-toʻgʻri otdan oldin, *is/are* ni esa otdan keyin qoʻying (*Whose is this bag?* emas, *Whose bag is this?*)."
+}
+}
+],
+"tasks": [
+{
+"type": "choice",
+"family": "whose.singular",
+"difficulty": 1,
+"stimulus": "*** blue bag is on the chair? — It's Lola's.",
+"answer": "Whose",
+"options": [
+{
+"text": "Who",
+"misconception": "en.mis.whose.who-instead-of-whose"
+},
+{
+"text": "Who's",
+"misconception": "en.mis.whose.whos-contraction-confusion"
+},
+{
+"text": "Where",
+"misconception": "en.mis.question.wrong-wh-word"
+}
+],
+"hint": {
+"en": "The answer It's Lola's names the owner, and the word goes right before blue bag.",
+"ru": "Ответ It's Lola's называет владельца, а слово ставится прямо перед blue bag.",
+"uz": "*It's Lola's* javobi egasini bildiradi, soʻroq soʻz esa *blue bag* dan oldin keladi."
+},
+"why": {
+"en": "Use Whose (without an apostrophe) before blue bag to ask about the owner: Whose blue bag is on the chair?",
+"ru": "Перед *blue bag* для вопроса о владельце ставится *Whose* без апострофа: *Whose blue bag is on the chair?*",
+"uz": "Egasini soʻrash uchun *blue bag* dan oldin apostrofsiz *Whose* ishlatiladi: *Whose blue bag is on the chair?*"
+}
+},
+{
+"type": "choice",
+"family": "whose.singular",
+"difficulty": 1,
+"stimulus": "*** red bicycle is in front of the house? — It's my brother's.",
+"answer": "Whose",
+"options": [
+{
+"text": "Who",
+"misconception": "en.mis.whose.who-instead-of-whose"
+},
+{
+"text": "Who's",
+"misconception": "en.mis.whose.whos-contraction-confusion"
+},
+{
+"text": "When",
+"misconception": "en.mis.question.wrong-wh-word"
+}
+],
+"hint": {
+"en": "Choose the possessive question word for ownership, not Who or Who's.",
+"ru": "Выберите вопросительное слово принадлежности, а не Who или Who's.",
+"uz": "*Who* yoki *Who's* emas, egalikni bildiruvchi soʻroq soʻzni tanlang."
+},
+"why": {
+"en": "Use Whose before red bicycle: Whose red bicycle is in front of the house? — It's my brother's.",
+"ru": "Перед *red bicycle* используется *Whose*: *Whose red bicycle is in front of the house? — It's my brother's.*",
+"uz": "*red bicycle* dan oldin *Whose* ishlatiladi: *Whose red bicycle is in front of the house? — It's my brother's.*"
+}
+},
+{
+"type": "choice",
+"family": "whose.word-order",
+"difficulty": 2,
+"stimulus": "*** on the teacher's desk? — It's Timur's.",
+"answer": "Whose notebook is",
+"options": [
+{
+"text": "Whose is notebook",
+"misconception": "en.mis.whose.separated-from-noun"
+},
+{
+"text": "Who notebook is",
+"misconception": "en.mis.whose.who-instead-of-whose"
+},
+{
+"text": "Who's notebook is",
+"misconception": "en.mis.whose.whos-contraction-confusion"
+}
+],
+"hint": {
+"en": "Keep Whose and notebook together before the verb is.",
+"ru": "Держите слова Whose и notebook вместе перед глаголом is.",
+"uz": "*Whose* va *notebook* soʻzlarini *is* feʼlidan oldin birga qoʻying."
+},
+"why": {
+"en": "Keep Whose directly before notebook, followed by is: Whose notebook is on the teacher's desk?",
+"ru": "Слово *Whose* ставится сразу перед *notebook*, а затем идёт *is*: *Whose notebook is on the teacher's desk?*",
+"uz": "*Whose* toʻgʻridan-toʻgʻri *notebook* dan oldin, *is* esa keyin keladi: *Whose notebook is on the teacher's desk?*"
+}
+},
+{
+"type": "choice",
+"family": "whose.plural",
+"difficulty": 2,
+"stimulus": "*** football boots are near the door? — They're Ali's.",
+"answer": "Whose",
+"options": [
+{
+"text": "Who",
+"misconception": "en.mis.whose.who-instead-of-whose"
+},
+{
+"text": "Who's",
+"misconception": "en.mis.whose.whos-contraction-confusion"
+},
+{
+"text": "Why",
+"misconception": "en.mis.question.wrong-wh-word"
+}
+],
+"hint": {
+"en": "They're Ali's tells you the owner, and Whose never changes in the plural.",
+"ru": "Ответ They're Ali's называет владельца, а слово Whose не меняется во множественном числе.",
+"uz": "*They're Ali's* javobi egasini bildiradi, *Whose* esa koʻplikda ham oʻzgarmaydi."
+},
+"why": {
+"en": "Use Whose before plural football boots: Whose football boots are near the door? — They're Ali's.",
+"ru": "Перед множественным числом *football boots* также ставится *Whose*: *Whose football boots are near the door? — They're Ali's.*",
+"uz": "Koʻplikdagi *football boots* dan oldin ham *Whose* ishlatiladi: *Whose football boots are near the door? — They're Ali's.*"
+}
+},
+{
+"type": "choice",
+"family": "whose.word-order",
+"difficulty": 3,
+"stimulus": "***? — It's our English teacher's.",
+"answer": "Whose black umbrella is this",
+"options": [
+{
+"text": "Whose is this black umbrella",
+"misconception": "en.mis.whose.separated-from-noun"
+},
+{
+"text": "Who black umbrella is this",
+"misconception": "en.mis.whose.who-instead-of-whose"
+},
+{
+"text": "Who's black umbrella is this",
+"misconception": "en.mis.whose.whos-contraction-confusion"
+}
+],
+"hint": {
+"en": "Follow the order: Whose + noun phrase + is + this.",
+"ru": "Соблюдайте порядок слов: Whose + существительное + is + this.",
+"uz": "Soʻz tartibiga rioya qiling: *Whose* + otli birikma + *is* + *this*."
+},
+"why": {
+"en": "Keep Whose with black umbrella before is this: Whose black umbrella is this? — It's our English teacher's.",
+"ru": "Слово *Whose* стоит вместе с *black umbrella* перед *is this*: *Whose black umbrella is this? — It's our English teacher's.*",
+"uz": "*Whose* soʻzi *is this* dan oldin *black umbrella* bilan birga keladi: *Whose black umbrella is this? — It's our English teacher's.*"
+}
+},
+{
+"type": "choice",
+"family": "whose.word-order",
+"difficulty": 3,
+"stimulus": "***? — They're my sister's.",
+"answer": "Whose keys are these",
+"options": [
+{
+"text": "Whose are these keys",
+"misconception": "en.mis.whose.separated-from-noun"
+},
+{
+"text": "Who keys are these",
+"misconception": "en.mis.whose.who-instead-of-whose"
+},
+{
+"text": "Who's keys are these",
+"misconception": "en.mis.whose.whos-contraction-confusion"
+}
+],
+"hint": {
+"en": "Place Whose directly before keys, then are these.",
+"ru": "Поставьте Whose сразу перед keys, а затем are these.",
+"uz": "*Whose* soʻzini toʻgʻridan-toʻgʻri *keys* dan oldin, *are these* ni esa keyin qoʻying."
+},
+"why": {
+"en": "Keep Whose directly before keys, followed by are these: Whose keys are these? — They're my sister's.",
+"ru": "Слово *Whose* стоит перед *keys*, затем идёт *are these*: *Whose keys are these? — They're my sister's.*",
+"uz": "*Whose* soʻzi *keys* dan oldin, *are these* esa keyin keladi: *Whose keys are these? — They're my sister's.*"
+}
+},
+{
+"type": "gap_fill",
+"instruction": "instr.gap-fill-word",
+"family": "whose.singular",
+"difficulty": 1,
+"stimulus": "*** phone is on the table? — It's Timur's.",
+"answer": "Whose",
+"accepted": [
+"Whose",
+"whose"
+],
+"expected_wrong": [
+{
+"pattern": "Who",
+"misconception": "en.mis.whose.who-instead-of-whose"
+},
+{
+"pattern": "Who's",
+"misconception": "en.mis.whose.whos-contraction-confusion"
+}
+],
+"hint": {
+"en": "Write the possessive question word (without an apostrophe) before phone.",
+"ru": "Напишите вопросительное слово принадлежности (без апострофа) перед phone.",
+"uz": "*phone* dan oldin egalikni soʻraydigan soʻroq soʻzni (apostrofsiz) yozing."
+},
+"why": {
+"en": "Use Whose before phone to ask who owns it: Whose phone is on the table? — It's Timur's.",
+"ru": "Перед *phone* для вопроса о владельце пишется *Whose*: *Whose phone is on the table? — It's Timur's.*",
+"uz": "Egasini soʻrash uchun *phone* dan oldin *Whose* yoziladi: *Whose phone is on the table? — It's Timur's.*"
+}
+},
+{
+"type": "gap_fill",
+"instruction": "instr.gap-fill-word",
+"family": "whose.singular",
+"difficulty": 1,
+"stimulus": "*** warm coat is this? — It's my father's.",
+"answer": "Whose",
+"accepted": [
+"Whose",
+"whose"
+],
+"expected_wrong": [
+{
+"pattern": "Who",
+"misconception": "en.mis.whose.who-instead-of-whose"
+},
+{
+"pattern": "Who's",
+"misconception": "en.mis.whose.whos-contraction-confusion"
+}
+],
+"hint": {
+"en": "The answer It's my father's shows possession, so start with Whose.",
+"ru": "Ответ It's my father's указывает на владельца, поэтому начните вопрос со слова Whose.",
+"uz": "*It's my father's* javobi egasini bildiradi, shuning uchun savolni *Whose* bilan boshlang."
+},
+"why": {
+"en": "Use Whose before warm coat: Whose warm coat is this? — It's my father's.",
+"ru": "Перед *warm coat* ставится *Whose*: *Whose warm coat is this? — It's my father's.*",
+"uz": "*warm coat* dan oldin *Whose* ishlatiladi: *Whose warm coat is this? — It's my father's.*"
+}
+},
+{
+"type": "gap_fill",
+"instruction": "instr.gap-fill-word",
+"family": "whose.plural",
+"difficulty": 2,
+"stimulus": "*** notebooks are these? — They're Lola's.",
+"answer": "Whose",
+"accepted": [
+"Whose",
+"whose"
+],
+"expected_wrong": [
+{
+"pattern": "Who",
+"misconception": "en.mis.whose.who-instead-of-whose"
+},
+{
+"pattern": "Who's",
+"misconception": "en.mis.whose.whos-contraction-confusion"
+}
+],
+"hint": {
+"en": "Use the same possessive question word before plural notebooks.",
+"ru": "Перед множественным числом notebooks используется то же вопросительное слово принадлежности.",
+"uz": "Koʻplikdagi *notebooks* dan oldin ham oʻsha egalik soʻroq soʻzi ishlatiladi."
+},
+"why": {
+"en": "Use Whose before plural notebooks: Whose notebooks are these? — They're Lola's.",
+"ru": "Перед множественным числом *notebooks* пишется *Whose*: *Whose notebooks are these? — They're Lola's.*",
+"uz": "Koʻplikdagi *notebooks* dan oldin *Whose* yoziladi: *Whose notebooks are these? — They're Lola's.*"
+}
+},
+{
+"type": "gap_fill",
+"instruction": "instr.gap-fill-word",
+"family": "whose.singular",
+"difficulty": 2,
+"stimulus": "*** green cup is that? — It's my aunt's.",
+"answer": "Whose",
+"accepted": [
+"Whose",
+"whose"
+],
+"expected_wrong": [
+{
+"pattern": "Who",
+"misconception": "en.mis.whose.who-instead-of-whose"
+},
+{
+"pattern": "Who's",
+"misconception": "en.mis.whose.whos-contraction-confusion"
+}
+],
+"hint": {
+"en": "Do not use Who's (which means Who is); write the possessive word without an apostrophe.",
+"ru": "Не пишите Who's (это сокращение от Who is); нужно слово принадлежности без апострофа.",
+"uz": "*Who's* (yaʼni *Who is*) yozmang; apostrofsiz egalik soʻroq soʻzini yozing."
+},
+"why": {
+"en": "Spell the possessive question word Whose without an apostrophe: Whose green cup is that? — It's my aunt's.",
+"ru": "Вопросительное слово принадлежности *Whose* пишется без апострофа: *Whose green cup is that? — It's my aunt's.*",
+"uz": "Egalik soʻroq soʻzi *Whose* apostrofsiz yoziladi: *Whose green cup is that? — It's my aunt's.*"
+}
+},
+{
+"type": "gap_fill",
+"instruction": "instr.gap-fill-word",
+"family": "whose.plural",
+"difficulty": 3,
+"stimulus": "*** white shoes are near the door? — They're my little brother's.",
+"answer": "Whose",
+"accepted": [
+"Whose",
+"whose"
+],
+"expected_wrong": [
+{
+"pattern": "Who",
+"misconception": "en.mis.whose.who-instead-of-whose"
+},
+{
+"pattern": "Who's",
+"misconception": "en.mis.whose.whos-contraction-confusion"
+}
+],
+"hint": {
+"en": "They're my little brother's names the owner, so ask with Whose.",
+"ru": "Ответ They're my little brother's называет владельца, поэтому вопрос начинается с Whose.",
+"uz": "*They're my little brother's* javobi egasini bildiradi, shuning uchun savolni *Whose* bilan boshlang."
+},
+"why": {
+"en": "Use Whose before white shoes: Whose white shoes are near the door? — They're my little brother's.",
+"ru": "Перед *white shoes* используется *Whose*: *Whose white shoes are near the door? — They're my little brother's.*",
+"uz": "*white shoes* dan oldin *Whose* ishlatiladi: *Whose white shoes are near the door? — They're my little brother's.*"
+}
+},
+{
+"type": "gap_fill",
+"instruction": "instr.gap-fill-word",
+"family": "whose.word-order",
+"difficulty": 3,
+"stimulus": "*** is that on the desk? — It's Ali's dictionary.",
+"answer": "Whose dictionary",
+"accepted": [
+"Whose dictionary",
+"whose dictionary"
+],
+"expected_wrong": [
+{
+"pattern": "Who dictionary",
+"misconception": "en.mis.whose.who-instead-of-whose"
+},
+{
+"pattern": "Who's dictionary",
+"misconception": "en.mis.whose.whos-contraction-confusion"
+}
+],
+"hint": {
+"en": "Put the possessive question word together with the object named in the reply (dictionary) before is.",
+"ru": "Поставьте вопросительное слово принадлежности вместе с предметом из ответа (dictionary) перед глаголом is.",
+"uz": "*is* feʼlidan oldin egalik soʻroq soʻzini javobda aytilgan narsa (*dictionary*) bilan birga yozing."
+},
+"why": {
+"en": "Keep Whose directly before dictionary before is that: Whose dictionary is that on the desk? — It's Ali's dictionary.",
+"ru": "Слово *Whose* ставится прямо перед *dictionary* до *is that*: *Whose dictionary is that on the desk? — It's Ali's dictionary.*",
+"uz": "*Whose* soʻzi *is that* dan oldin *dictionary* bilan birga keladi: *Whose dictionary is that on the desk? — It's Ali's dictionary.*"
+}
+}
+]
+}
+]

@@ -52,5 +52,8 @@ let contrasts = fun src dst => { kind = "contrasts", from = src, to = dst } in
     @ [
       contrasts k.present_affirmative k.continuous_affirmative,
       contrasts k.preposition_place k.preposition_time,
+      # I have a car / There is a car: possession vs existence; uz «bor» and
+      # ru «у меня есть» map to both (Learner English, Turkish and Russian).
+      contrasts k.have_has k.there_is_are,
     ],
 } | s.File
