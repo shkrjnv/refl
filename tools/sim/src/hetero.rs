@@ -410,25 +410,33 @@ impl SimLearner {
     }
 
     fn skill(&self, kc: &KcId, at: Timestamp) -> f64 {
+        self.learned_skill(kc, at) - 0.9 * self.penalty(kc)
+    }
+
+    /// The penalty an active misconception puts on a KC: the strongest one.
+    fn penalty(&self, kc: &KcId) -> f64 {
+        self.affects
+            .get(kc)
+            .and_then(|ids| {
+                ids.iter()
+                    .filter_map(|id| self.active.get(id))
+                    .copied()
+                    .fold(None, |acc: Option<f64>, s| Some(acc.map_or(s, |a| a.max(s))))
+            })
+            .unwrap_or(0.0)
+    }
+
+    /// Skill without the misconception penalty: what practice builds and
+    /// forgetting erodes. The penalty is applied on top by `skill` only, so
+    /// practising under an active misconception doesn't bake it into gain.
+    fn learned_skill(&self, kc: &KcId, at: Timestamp) -> f64 {
         let base = self.base.get(kc).copied().unwrap_or(-3.0);
         let gain = self.gain.get(kc).copied().unwrap_or(0.0);
         let stability = self.stability.get(kc).copied().unwrap_or(1.0);
         let kept = self.last.get(kc).map_or(1.0, |last| {
             libm::exp(-self.forget_rate * Self::days(*last, at) / stability)
         });
-        let penalty = self
-            .affects
-            .get(kc)
-            .and_then(|ids| {
-                ids.iter()
-                    .filter_map(|id| self.active.get(id))
-                    .copied()
-                    .fold(None, |acc: Option<f64>, s| {
-                        Some(acc.map_or(s, |a| a.max(s)))
-                    })
-            })
-            .unwrap_or(0.0);
-        base + gain * kept - 0.9 * penalty
+        base + gain * kept
     }
 
     fn readiness(&self, kc: &KcId, at: Timestamp) -> f64 {
@@ -440,7 +448,7 @@ impl SimLearner {
     }
 
     fn practise(&mut self, kc: &KcId, at: Timestamp, weight: f64) {
-        let now = self.skill(kc, at);
+        let now = self.learned_skill(kc, at);
         let step = weight * self.learn_rate * self.readiness(kc, at) * (1.0 - sigmoid(now - 2.5));
         let base = self.base.get(kc).copied().unwrap_or(-3.0);
         let spaced = self
@@ -1814,5 +1822,64 @@ impl BundleRun {
             let _ = writeln!(out, "  {}: {}", l1.name(), summary_line(&subset));
         }
         out
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn learner() -> (SimLearner, KcId, MisconceptionId) {
+        let kc = KcId::new("en.test.kc").expect("id");
+        let mis = MisconceptionId::new("en.mis.test").expect("id");
+        let mut l = SimLearner {
+            archetype: Archetype::Steady,
+            l1: L1::Ru,
+            rng: SplitMix64::new(1),
+            time_rng: SplitMix64::new(2),
+            clock: 0,
+            learn_rate: 0.0,
+            forget_rate: 0.0,
+            slip: 0.0,
+            rapid: 0.0,
+            relapse: 0.0,
+            base: BTreeMap::new(),
+            gain: BTreeMap::new(),
+            stability: BTreeMap::new(),
+            last: BTreeMap::new(),
+            active: BTreeMap::new(),
+            affects: BTreeMap::new(),
+            requires: BTreeMap::new(),
+            slots_by_kc: BTreeMap::new(),
+        };
+        l.base.insert(kc.clone(), -1.0);
+        l.active.insert(mis.clone(), 0.8);
+        l.affects.insert(kc.clone(), vec![mis.clone()]);
+        (l, kc, mis)
+    }
+
+    #[test]
+    fn practice_that_teaches_nothing_leaves_skill_unchanged_under_a_misconception() {
+        let (mut l, kc, _) = learner();
+        let at = Timestamp(0);
+        let before = l.skill(&kc, at);
+        for _ in 0..10 {
+            l.practise(&kc, at, 1.0);
+        }
+        assert!((l.skill(&kc, at) - before).abs() < 1e-12, "{} vs {before}", l.skill(&kc, at));
+    }
+
+    #[test]
+    fn removing_the_misconception_restores_the_learned_skill() {
+        let (mut l, kc, mis) = learner();
+        l.learn_rate = 0.5;
+        let at = Timestamp(0);
+        for _ in 0..5 {
+            l.practise(&kc, at, 1.0);
+        }
+        let learned = l.learned_skill(&kc, at);
+        l.active.insert(mis, 0.0);
+        assert!((l.skill(&kc, at) - learned).abs() < 1e-12);
+        assert!(learned > -1.0);
     }
 }
