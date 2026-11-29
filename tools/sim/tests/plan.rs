@@ -141,7 +141,7 @@ proptest! {
             prop_assert!(r.end.is_some(), "day {day}");
             let plan = r.plan.as_ref().unwrap();
             prop_assert_eq!(plan.end.map(End::code), r.end);
-            prop_assert!(plan.learn.len() <= 2, "day {day}");
+            prop_assert!(plan.learn.len() <= Params::default().course_learn_max, "day {day}");
             // The end is on the last session event, and only there.
             let session: Vec<_> =
                 r.issued.iter().filter(|e| e.scope == PlanScope::Session).collect();
@@ -2966,4 +2966,69 @@ fn the_course_takes_the_next_kc_in_graph_order_and_skips_passed_ones() {
     // comes first, having no prerequisites.
     assert!(plan.candidates.contains(&kc_id(1)), "{:?}", plan.candidates);
     assert_eq!(plan.learn[0].kc, kc_id(4));
+}
+
+/// P2 (session-prototype-7, docs/04 «Темп по удержанию»): in course mode a
+/// learner who keeps passed KCs gets the next course KCs in the same
+/// session instead of spare retrieval of the started ones; any other
+/// learner (here: no spaced retrievals in the log) keeps rule 6, where
+/// partners hold the second KC back.
+#[test]
+fn the_next_course_kc_opens_before_spare_retrieval_at_a_fast_pace() {
+    let b = bundle(12, 12, &[]);
+    let log = synthetic_log(
+        &b,
+        LogSpec {
+            events: 120,
+            seed: 5,
+        },
+    );
+    let model = KnowledgeModel::default();
+    let fast = Params {
+        // Every learner counts as keeping passed KCs.
+        pace_recall: 0.0,
+        pace_min_retrievals: 0,
+        ..Params::default()
+    };
+    let old = Params {
+        open_next_first: false,
+        ..Params::default()
+    };
+    let start = event_time(&log) + DAY_MS;
+    let learns = |params: &Params| {
+        let mut most = 0;
+        let mut spare = 0;
+        for seed in 0..12 {
+            let mut track = Track::new(&model, &b, Timestamp(start), seed);
+            track.state = replay(&model, &profile(1), &b, &log);
+            track.history = History::from_log(&b, &log);
+            let mut learner = Learner::new(&b, seed);
+            let r = session_ours(&mut track, params, &mut learner, Budget::TwentyFive);
+            assert!(r.violations.is_empty(), "seed {seed}: {:?}", r.violations);
+            let plan = r.plan.expect("a plan");
+            most = most.max(plan.learn.len());
+            let learning: Vec<&KcId> = plan.learn.iter().map(|l| &l.kc).collect();
+            spare += plan
+                .done
+                .iter()
+                .filter(|d| d.step.phase == Phase::Interleaved && !learning.contains(&&d.step.kc))
+                .count();
+        }
+        (most, spare)
+    };
+    let (most_fast, spare_fast) = learns(&fast);
+    let (most_old, spare_old) = learns(&old);
+    let (most_default, _) = learns(&Params::default());
+    assert!(
+        most_old <= 2 && most_default <= 2,
+        "{most_old} {most_default}"
+    );
+    assert!(
+        most_fast >= 3,
+        "the fast pace opened at most {most_fast} learning KCs"
+    );
+    assert!(
+        spare_fast < spare_old,
+        "steps on started KCs: fast {spare_fast}, before {spare_old}"
+    );
 }

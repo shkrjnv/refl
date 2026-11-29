@@ -1,0 +1,127 @@
+Offline validation: 500 learners per true learner, 2000 answers (20 per day), seed 7.
+
+## hetero
+
+| strategy | answered | R0 | R7 | R30 |
+|---|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.807 | 0.795 | 0.747 |
+| S1 Leitner | 1980 | 0.741 | 0.737 | 0.716 |
+| S4 product | 1980 | 0.952 | 0.938 | 0.851 |
+
+Paired differences, mean [95% CI]:
+
+| | R0 | R7 | R30 |
+|---|--:|--:|--:|
+| S4 − S1 | +0.211 [+0.206, +0.216] | +0.201 [+0.197, +0.206] | +0.134 [+0.128, +0.141] |
+| S4 − S0 | +0.145 [+0.121, +0.170] | +0.144 [+0.120, +0.168] | +0.104 [+0.088, +0.120] |
+
+Calibration on S4 answers (974270): Brier core 0.1809 vs naive 0.1882; AUC core 0.717 vs naive 0.720.
+
+C1 pass · C2 pass · C3 pass · C4 FAIL
+
+## bkt
+
+| strategy | answered | R0 | R7 | R30 |
+|---|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.703 | 0.607 | 0.390 |
+| S1 Leitner | 1980 | 0.408 | 0.352 | 0.224 |
+| S4 product | 1980 | 0.732 | 0.632 | 0.404 |
+
+Paired differences, mean [95% CI]:
+
+| | R0 | R7 | R30 |
+|---|--:|--:|--:|
+| S4 − S1 | +0.324 [+0.312, +0.335] | +0.280 [+0.269, +0.291] | +0.180 [+0.171, +0.189] |
+| S4 − S0 | +0.029 [+0.017, +0.041] | +0.025 [+0.014, +0.035] | +0.014 [+0.008, +0.020] |
+
+Calibration on S4 answers (990000): Brier core 0.1881 vs naive 0.2058; AUC core 0.776 vs naive 0.747.
+
+C1 pass · C2 pass · C3 pass · C4 pass
+
+## actr
+
+| strategy | answered | R0 | R7 | R30 |
+|---|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.920 | 0.891 | 0.825 |
+| S1 Leitner | 1980 | 0.473 | 0.456 | 0.419 |
+| S4 product | 1980 | 0.923 | 0.895 | 0.831 |
+
+Paired differences, mean [95% CI]:
+
+| | R0 | R7 | R30 |
+|---|--:|--:|--:|
+| S4 − S1 | +0.450 [+0.447, +0.452] | +0.438 [+0.436, +0.441] | +0.413 [+0.409, +0.416] |
+| S4 − S0 | +0.002 [+0.002, +0.003] | +0.004 [+0.003, +0.004] | +0.007 [+0.006, +0.007] |
+
+Calibration on S4 answers (990000): Brier core 0.2001 vs naive 0.1944; AUC core 0.613 vs naive 0.634.
+
+C1 pass · C2 pass · C3 pass · C4 FAIL
+
+## wrong-graph
+
+| strategy | answered | R0 | R7 | R30 |
+|---|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.661 | 0.573 | 0.372 |
+| S1 Leitner | 1980 | 0.284 | 0.246 | 0.160 |
+| S4 product | 1980 | 0.690 | 0.598 | 0.387 |
+
+Paired differences, mean [95% CI]:
+
+| | R0 | R7 | R30 |
+|---|--:|--:|--:|
+| S4 − S1 | +0.407 [+0.393, +0.420] | +0.352 [+0.339, +0.365] | +0.227 [+0.215, +0.239] |
+| S4 − S0 | +0.029 [+0.016, +0.042] | +0.025 [+0.014, +0.036] | +0.015 [+0.009, +0.021] |
+
+Calibration on S4 answers (990000): Brier core 0.1678 vs naive 0.1925; AUC core 0.827 vs naive 0.784.
+
+C1 pass · C2 pass · C3 pass · C4 pass
+
+## Verdict (criteria in README)
+
+- C1 non-inferiority to Leitner, all 4 required: 4/4 → PASS
+- C2 better than textbook, ≥3 of 4: 4/4 → PASS
+- C3 better than Leitner, ≥3 of 4: 4/4 → PASS
+- C4 model informative, ≥3 of 4: 2/4 → FAIL
+
+## Secondary: R30 if study stopped after N answers (not a criterion)
+
+### hetero
+
+| strategy | after 400 | after 1000 | after 2000 |
+|---|--:|--:|--:|
+| S0 textbook | 0.372 | 0.606 | 0.747 |
+| S1 Leitner | 0.529 | 0.659 | 0.716 |
+| S4 product | 0.577 | 0.744 | 0.851 |
+| S4 − S1 | +0.048 [+0.039, +0.058] | +0.085 [+0.072, +0.098] | +0.134 [+0.128, +0.141] |
+| S4 − S0 | +0.205 [+0.193, +0.217] | +0.138 [+0.121, +0.154] | +0.104 [+0.088, +0.120] |
+
+### bkt
+
+| strategy | after 400 | after 1000 | after 2000 |
+|---|--:|--:|--:|
+| S0 textbook | 0.384 | 0.381 | 0.390 |
+| S1 Leitner | 0.109 | 0.181 | 0.224 |
+| S4 product | 0.325 | 0.400 | 0.404 |
+| S4 − S1 | +0.216 [+0.203, +0.229] | +0.218 [+0.207, +0.229] | +0.180 [+0.171, +0.189] |
+| S4 − S0 | -0.059 [-0.068, -0.050] | +0.019 [+0.013, +0.025] | +0.014 [+0.008, +0.020] |
+
+### actr
+
+| strategy | after 400 | after 1000 | after 2000 |
+|---|--:|--:|--:|
+| S0 textbook | 0.157 | 0.633 | 0.825 |
+| S1 Leitner | 0.134 | 0.286 | 0.419 |
+| S4 product | 0.311 | 0.669 | 0.831 |
+| S4 − S1 | +0.176 [+0.167, +0.185] | +0.383 [+0.374, +0.392] | +0.413 [+0.409, +0.416] |
+| S4 − S0 | +0.154 [+0.147, +0.160] | +0.036 [+0.033, +0.039] | +0.007 [+0.006, +0.007] |
+
+### wrong-graph
+
+| strategy | after 400 | after 1000 | after 2000 |
+|---|--:|--:|--:|
+| S0 textbook | 0.199 | 0.336 | 0.372 |
+| S1 Leitner | 0.075 | 0.123 | 0.160 |
+| S4 product | 0.160 | 0.292 | 0.387 |
+| S4 − S1 | +0.084 [+0.076, +0.092] | +0.169 [+0.157, +0.182] | +0.227 [+0.215, +0.239] |
+| S4 − S0 | -0.040 [-0.047, -0.033] | -0.044 [-0.053, -0.036] | +0.015 [+0.009, +0.021] |
+

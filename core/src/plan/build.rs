@@ -7,7 +7,7 @@ use alloc::vec::Vec;
 use super::values::{LearnValue, ReviewValue};
 use super::{
     Budget, Done, End, History, Learn, Phase, Plan, PlannedReview, Planner, Rule, Session, Step,
-    draw, second_seed,
+    draw, learn_seed,
 };
 use crate::bundle::KcStatus;
 use crate::content::EdgeKind;
@@ -850,6 +850,31 @@ impl<'a> Planner<'a> {
         pool.into_iter().map(|(_, _, _, kc)| kc.clone()).collect()
     }
 
+    /// Adaptive pace (P2, docs/04 «Темп по удержанию»): in course mode with
+    /// `open_next_first`, a learner whose spaced retrievals of passed KCs
+    /// in the log are correct at r* or more opens the next course KC before
+    /// spare retrieval; any other learner keeps rule 6 as before.
+    pub(super) fn fast_pace(&self, plan: &Plan) -> bool {
+        let p = self.params;
+        if !(p.course && p.open_next_first) {
+            return false;
+        }
+        let mp = &self.model.params;
+        let (ok, n) =
+            plan.history
+                .spaced_retrievals(mp.pass_streak, mp.pass_attempts, p.pace_window);
+        n >= p.pace_min_retrievals && f64::from(ok) >= p.pace_recall * f64::from(n)
+    }
+
+    /// Learning KCs this session may have.
+    pub(super) fn learn_cap(&self, plan: &Plan) -> usize {
+        if self.fast_pace(plan) {
+            self.params.course_learn_max.max(self.params.learn_max)
+        } else {
+            self.params.learn_max
+        }
+    }
+
     /// Nothing besides the learning KCs can get a step: no pending review
     /// with an unseen item and no partner with an unseen item.
     fn nothing_else(&self, s: &State, plan: &Plan, now: Timestamp) -> bool {
@@ -894,7 +919,7 @@ impl<'a> Planner<'a> {
         let [only] = self.active_learns(s, plan, now)[..] else {
             return None;
         };
-        let may_open = plan.learn.len() < self.params.learn_max
+        let may_open = plan.learn.len() < self.learn_cap(plan)
             && !self.second_candidates(s, plan, now).is_empty();
         (self.nothing_else(s, plan, now) && !may_open).then_some(only)
     }
@@ -902,18 +927,41 @@ impl<'a> Planner<'a> {
     /// Rule 6: with one learning KC whose block is closed (or which is
     /// mastered), no review left and no partner that can get a step, a
     /// second one opens: the best of [`Self::second_candidates`] by V^learn
-    /// now, drawn like the first with the second seed.
+    /// now, drawn like the first with the second seed. Under P2
+    /// (`open_next_first`, course mode) the next one opens once every
+    /// learning KC still given has closed its block and no review is left,
+    /// partners or not, up to `learn_cap`; its seed is the next output.
     fn second_learn(&self, s: &State, plan: &Plan, now: Timestamp) -> Option<Opened> {
         let p = self.params;
-        let [first] = plan.learn.as_slice() else {
-            return None;
-        };
-        if p.learn_max < 2
-            || plan.deferred(&first.kc)
-            || !(plan.block_closed(&first.kc) || self.is_mastered(s, &first.kc, now))
-            || !self.nothing_else(s, plan, now)
-        {
-            return None;
+        if self.fast_pace(plan) {
+            // P2: the next course KC opens as soon as every learning KC still
+            // given (not learned, deferred or blocked) has closed its block,
+            // and no review is left; started KCs that could still get a step
+            // do not hold it back.
+            if plan.learn.is_empty()
+                || plan.learn.len() >= self.learn_cap(plan)
+                || self
+                    .active_learns(s, plan, now)
+                    .iter()
+                    .any(|l| !plan.block_closed(&l.kc))
+                || plan
+                    .pending_reviews()
+                    .iter()
+                    .any(|r| self.has_unseen(plan, &r.kc, false))
+            {
+                return None;
+            }
+        } else {
+            let [first] = plan.learn.as_slice() else {
+                return None;
+            };
+            if p.learn_max < 2
+                || plan.deferred(&first.kc)
+                || !(plan.block_closed(&first.kc) || self.is_mastered(s, &first.kc, now))
+                || !self.nothing_else(s, plan, now)
+            {
+                return None;
+            }
         }
         let unlocks = self.unlock(s, now);
         let mut values: Vec<LearnValue> = self
@@ -921,7 +969,7 @@ impl<'a> Planner<'a> {
             .into_iter()
             .map(|kc| self.learn_value(s, kc, now, &unlocks))
             .collect();
-        let seed = second_seed(plan.seed);
+        let seed = learn_seed(plan.seed, plan.learn.len());
         let (index, propensity) = if p.course {
             values.sort_by(|a, b| {
                 self.course_rank(&a.kc)

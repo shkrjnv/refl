@@ -1,0 +1,79 @@
+Extended measurement: 100 learners per true learner, 2000 answers (20 per day), seed 21.
+
+R = mean true recall over the learner's target topics, right after the study (R0) and 30 / 90 / 180 days later without study. "Answers to 50% / 70%": median answers until that mean, read at the end of each day, first reached; > 2000 when fewer than half the learners reached it; in brackets the share of learners who reached it.
+
+## hetero
+
+| strategy | answered | R0 | R30 | R90 | R180 | answers to 50% | answers to 70% |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.812 | 0.747 | 0.609 | 0.465 | 40 (80%) | 620 (80%) |
+| S4 product | 1980 | 0.869 | 0.776 | 0.609 | 0.447 | 40 (88%) | 320 (82%) |
+
+After 400 answers (diagnostic): | strategy | targets | started | passed | answers before pass | after pass | non-target |
+| S0 textbook | 30.2 | 20.1 | 14.9 | 381 | 9 | 10 |
+| S4 product | 30.2 | 22.9 | 16.5 | 304 | 80 | 16 |
+
+S4 answers on passed targets in the first 400, by phase: Final 16, Interleaved 58, Review 7
+
+Paired differences, mean [95% CI]:
+
+| | R30 | R90 | R180 |
+|---|--:|--:|--:|
+| S4 − S0 textbook | +0.029 [+0.017, +0.042] | +0.000 [-0.012, +0.013] | -0.019 [-0.033, -0.006] |
+
+## bkt
+
+| strategy | answered | R0 | R30 | R90 | R180 | answers to 50% | answers to 70% |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.694 | 0.392 | 0.159 | 0.058 | 220 (100%) | 320 (94%) |
+| S4 product | 1980 | 0.747 | 0.418 | 0.167 | 0.060 | 260 (99%) | 440 (93%) |
+
+After 400 answers (diagnostic): | strategy | targets | started | passed | answers before pass | after pass | non-target |
+| S0 textbook | 26.3 | 24.6 | 22.8 | 328 | 33 | 39 |
+| S4 product | 26.3 | 22.8 | 19.2 | 281 | 75 | 44 |
+
+S4 answers on passed targets in the first 400, by phase: Final 19, Interleaved 52, Review 5
+
+Paired differences, mean [95% CI]:
+
+| | R30 | R90 | R180 |
+|---|--:|--:|--:|
+| S4 − S0 textbook | +0.026 [+0.014, +0.038] | +0.008 [+0.004, +0.013] | +0.003 [+0.001, +0.005] |
+
+## actr
+
+| strategy | answered | R0 | R30 | R90 | R180 | answers to 50% | answers to 70% |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.926 | 0.837 | 0.716 | 0.588 | 460 (100%) | 560 (100%) |
+| S4 product | 1980 | 0.926 | 0.838 | 0.719 | 0.592 | 360 (100%) | 500 (100%) |
+
+After 400 answers (diagnostic): | strategy | targets | started | passed | answers before pass | after pass | non-target |
+| S0 textbook | 32.0 | 31.4 | 31.2 | 325 | 75 | 0 |
+| S4 product | 32.0 | 29.5 | 26.8 | 270 | 130 | 0 |
+
+S4 answers on passed targets in the first 400, by phase: Final 32, Interleaved 77, Review 21
+
+Paired differences, mean [95% CI]:
+
+| | R30 | R90 | R180 |
+|---|--:|--:|--:|
+| S4 − S0 textbook | +0.001 [+0.000, +0.002] | +0.003 [+0.002, +0.004] | +0.005 [+0.003, +0.006] |
+
+## wrong-graph
+
+| strategy | answered | R0 | R30 | R90 | R180 | answers to 50% | answers to 70% |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.669 | 0.369 | 0.143 | 0.051 | 540 (99%) | 940 (80%) |
+| S4 product | 1980 | 0.725 | 0.397 | 0.153 | 0.054 | 560 (99%) | 1040 (80%) |
+
+After 400 answers (diagnostic): | strategy | targets | started | passed | answers before pass | after pass | non-target |
+| S0 textbook | 25.9 | 17.4 | 12.3 | 364 | 2 | 34 |
+| S4 product | 25.9 | 17.1 | 10.3 | 320 | 39 | 41 |
+
+S4 answers on passed targets in the first 400, by phase: Final 10, Interleaved 26, Review 3
+
+Paired differences, mean [95% CI]:
+
+| | R30 | R90 | R180 |
+|---|--:|--:|--:|
+| S4 − S0 textbook | +0.028 [+0.015, +0.041] | +0.010 [+0.005, +0.015] | +0.003 [+0.001, +0.006] |

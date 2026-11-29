@@ -14,7 +14,7 @@ mod next;
 mod validate;
 mod values;
 
-use alloc::collections::BTreeMap;
+use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;
@@ -25,9 +25,10 @@ use sha2::{Digest, Sha256};
 use crate::bundle::Bundle;
 use crate::event::{
     AnswerContext, AnswerEvent, Confidence, Decoded, EventPayload, PlanAction, PlanIssuedEvent,
+    Verdict,
 };
 use crate::ids::{ExplanationId, FamilyId, ItemRef, KcId};
-use crate::item::ItemKindTag;
+use crate::item::{ItemKindTag, KcRole};
 use crate::model::{AnswerOutcome, KnowledgeModel};
 use crate::value::{Lang, Seed, Timestamp};
 
@@ -35,11 +36,14 @@ pub use validate::Violation;
 pub use values::{LearnValue, ReviewValue};
 
 /// Version of the session rules; part of every `plan_issued`.
-const PLANNER_NAME: &str = "session-prototype-6";
+const PLANNER_NAME: &str = "session-prototype-7";
 
 /// Parameters of the prototype session builder with their starting values
 /// (`docs/04-placement-planner.md`, «Сборка сессии в прототипе»). They are
 /// part of the planner version.
+// Each bool is an independent, documented rule switch of docs/04; an enum of
+// modes would hide which rules a version runs.
+#[allow(clippy::struct_excessive_bools)]
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Params {
     /// Reviews take at most this share of the budget.
@@ -113,6 +117,27 @@ pub struct Params {
     pub course: bool,
     /// Due reviews in order of the longest wait instead of by V^rev.
     pub review_oldest_first: bool,
+    /// Course mode, P2 (docs/04, «Темп по удержанию»): for a learner who
+    /// keeps passed KCs (see `pace_recall`), once every learning KC still
+    /// given has closed its block and no review is left, rule 6 opens the
+    /// next course KC even if started KCs could still get a step, up to
+    /// `course_learn_max`; spare retrieval gets what is left.
+    #[serde(default)]
+    pub open_next_first: bool,
+    /// The learning-KC cap of a session at the fast pace: an upper bound the
+    /// 25-minute budget rarely reaches; not tuned.
+    #[serde(default)]
+    pub course_learn_max: usize,
+    /// Adaptive pace (P2): the faster opening applies only to a learner who
+    /// keeps passed KCs: at least `pace_min_retrievals` spaced retrievals of
+    /// passed KCs in the log, and of the latest `pace_window` of them at
+    /// least this share correct. The share is r*, the recall target.
+    #[serde(default)]
+    pub pace_recall: f64,
+    #[serde(default)]
+    pub pace_min_retrievals: u32,
+    #[serde(default)]
+    pub pace_window: usize,
 }
 
 impl Default for Params {
@@ -151,6 +176,11 @@ impl Default for Params {
             ready_theta: 0.5,
             course: true,
             review_oldest_first: true,
+            open_next_first: true,
+            course_learn_max: 8,
+            pace_recall: 0.9,
+            pace_min_retrievals: 5,
+            pace_window: 20,
         }
     }
 }
@@ -518,6 +548,11 @@ pub struct Adapted {
 pub struct History {
     families: BTreeMap<FamilyId, Timestamp>,
     deferred: BTreeMap<KcId, Timestamp>,
+    /// Answers per primary KC: when, and whether correct for the model
+    /// (correct or typo). The adaptive pace reads spaced retrievals of
+    /// passed KCs from them.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    answers: BTreeMap<KcId, BTreeSet<(Timestamp, bool)>>,
 }
 
 impl History {
@@ -532,6 +567,15 @@ impl History {
             EventPayload::Answer(a) => {
                 if let Some(p) = bundle.projection(&a.item) {
                     latest(&mut self.families, &p.family, e.client_ts);
+                    let correct = matches!(a.verdict, Verdict::Correct | Verdict::Typo);
+                    if let Some(slot) = p.slots.get(usize::from(a.slot)) {
+                        for k in slot.kcs.iter().filter(|k| k.role == KcRole::Primary) {
+                            self.answers
+                                .entry(k.kc.clone())
+                                .or_default()
+                                .insert((e.client_ts, correct));
+                        }
+                    }
                 }
             }
             EventPayload::PlanIssued(p)
@@ -564,7 +608,40 @@ impl History {
     pub fn last_deferred(&self, kc: &KcId) -> Option<Timestamp> {
         self.deferred.get(kc).copied()
     }
+
+    /// Spaced retrievals of passed KCs, the latest `window`: answers on a KC
+    /// after it passed the course rule (`streak` right in a row or
+    /// `attempts` answers), at least half a day after the KC's previous
+    /// answer. Returns (correct, counted).
+    pub fn spaced_retrievals(&self, streak: u32, attempts: u32, window: usize) -> (u32, u32) {
+        let mut all: Vec<(Timestamp, bool)> = Vec::new();
+        for answers in self.answers.values() {
+            let (mut run, mut n, mut passed) = (0u32, 0u32, false);
+            let mut previous: Option<Timestamp> = None;
+            for &(at, correct) in answers {
+                if passed && previous.is_some_and(|p| at.0 - p.0 >= HALF_DAY_MS) {
+                    all.push((at, correct));
+                }
+                n += 1;
+                run = if correct { run + 1 } else { 0 };
+                if run >= streak || n >= attempts {
+                    passed = true;
+                }
+                previous = Some(at);
+            }
+        }
+        all.sort();
+        let latest = &all[all.len().saturating_sub(window)..];
+        let ok = latest.iter().filter(|(_, c)| *c).count();
+        (
+            u32::try_from(ok).unwrap_or(u32::MAX),
+            u32::try_from(latest.len()).unwrap_or(u32::MAX),
+        )
+    }
 }
+
+/// Half a day in milliseconds: the gap that makes an answer a spaced one.
+const HALF_DAY_MS: i64 = 43_200_000;
 
 fn latest<K: Ord + Clone>(map: &mut BTreeMap<K, Timestamp>, key: &K, at: Timestamp) {
     let t = map.entry(key.clone()).or_insert(at);
@@ -708,14 +785,17 @@ impl<'a> Planner<'a> {
     }
 }
 
-/// The seed of the second learning KC's draw: the second output of
-/// `SplitMix64(seed)`, 53 bits; the first one drew the first learning KC.
+/// The seed of the draw of the learning KC opened as number `k + 1` (k ≥ 1):
+/// output `k + 1` of `SplitMix64(seed)`, 53 bits; the first output drew the
+/// first learning KC, so `k = 1` is the second one's seed as before.
 ///
 /// # Panics
 /// Never: 53 bits are a valid seed.
-fn second_seed(seed: Seed) -> Seed {
+fn learn_seed(seed: Seed, k: usize) -> Seed {
     let mut rng = crate::rng::SplitMix64::new(seed.get());
-    rng.next_u64();
+    for _ in 0..k {
+        rng.next_u64();
+    }
     Seed::new(rng.next_u64() >> 11).expect("53 bits")
 }
 
@@ -729,4 +809,36 @@ fn second_seed(seed: Seed) -> Seed {
 fn draw(seed: Seed, n: usize) -> (usize, f64) {
     let u = crate::rng::SplitMix64::new(seed.get()).next_f64();
     (((u * n as f64) as usize).min(n - 1), 1.0 / n as f64)
+}
+
+#[cfg(test)]
+mod pace_tests {
+    use super::*;
+
+    const DAY: i64 = 86_400_000;
+
+    fn kc(name: &str) -> KcId {
+        KcId::new(name).expect("id")
+    }
+
+    #[test]
+    fn spaced_retrievals_count_only_spaced_answers_after_the_pass() {
+        let mut h = History::default();
+        let a = h.answers.entry(kc("en.t.a")).or_default();
+        // Three right in a row on day 0 pass it; the same-day answer after
+        // does not count; the next days do, one of them wrong.
+        for (t, c) in [(0, true), (1, true), (2, true), (3, true)] {
+            a.insert((Timestamp(t * 60_000), c));
+        }
+        a.insert((Timestamp(DAY), true));
+        a.insert((Timestamp(2 * DAY), false));
+        a.insert((Timestamp(3 * DAY), true));
+        // Not passed yet: never counts.
+        let b = h.answers.entry(kc("en.t.b")).or_default();
+        b.insert((Timestamp(0), false));
+        b.insert((Timestamp(DAY), true));
+        assert_eq!(h.spaced_retrievals(3, 40, 20), (2, 3));
+        // The window keeps the latest ones.
+        assert_eq!(h.spaced_retrievals(3, 40, 1), (1, 1));
+    }
 }

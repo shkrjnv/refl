@@ -1,0 +1,103 @@
+Extended measurement: 500 learners per true learner, 2000 answers (20 per day), seed 7.
+
+R = mean true recall over the learner's target topics, right after the study (R0) and 30 / 90 / 180 days later without study. "Answers to 50% / 70%": median answers until that mean, read at the end of each day, first reached; > 2000 when fewer than half the learners reached it; in brackets the share of learners who reached it.
+
+## hetero
+
+| strategy | answered | R0 | R30 | R90 | R180 | answers to 50% | answers to 70% |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.807 | 0.747 | 0.606 | 0.471 | 40 (80%) | 600 (80%) |
+| S0b fixed-pace course | 1980 | 0.581 | 0.486 | 0.424 | 0.411 | 120 (80%) | 560 (61%) |
+| S1 Leitner | 1980 | 0.741 | 0.716 | 0.597 | 0.471 | 60 (100%) | 520 (73%) |
+| S4 product | 1980 | 0.952 | 0.851 | 0.641 | 0.470 | 40 (100%) | 140 (100%) |
+
+After 400 answers (diagnostic): | strategy | targets | started | passed | answers before pass | after pass | non-target |
+| S0 textbook | 30.1 | 20.5 | 15.6 | 371 | 17 | 12 |
+| S0b fixed-pace course | 30.1 | 6.6 | 6.2 | 113 | 266 | 21 |
+| S1 Leitner | 30.1 | 5.9 | 5.4 | 107 | 277 | 15 |
+| S4 product | 30.1 | 20.3 | 17.6 | 247 | 134 | 19 |
+
+S4 answers on passed targets in the first 400, by phase: Final 26, Interleaved 101, Review 7
+
+Paired differences, mean [95% CI]:
+
+| | R30 | R90 | R180 |
+|---|--:|--:|--:|
+| S4 − S0 textbook | +0.104 [+0.088, +0.120] | +0.035 [+0.028, +0.042] | -0.001 [-0.006, +0.005] |
+| S4 − S0b fixed-pace course | +0.365 [+0.351, +0.379] | +0.217 [+0.204, +0.231] | +0.059 [+0.052, +0.067] |
+| S4 − S1 Leitner | +0.134 [+0.128, +0.141] | +0.045 [+0.036, +0.053] | -0.001 [-0.007, +0.006] |
+
+## bkt
+
+| strategy | answered | R0 | R30 | R90 | R180 | answers to 50% | answers to 70% |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.703 | 0.390 | 0.154 | 0.056 | 220 (100%) | 340 (95%) |
+| S0b fixed-pace course | 1980 | 0.370 | 0.224 | 0.101 | 0.041 | > 2000 (30%) | > 2000 (11%) |
+| S1 Leitner | 1980 | 0.408 | 0.224 | 0.087 | 0.031 | > 2000 (17%) | > 2000 (0%) |
+| S4 product | 1980 | 0.732 | 0.404 | 0.158 | 0.057 | 280 (100%) | 560 (93%) |
+
+After 400 answers (diagnostic): | strategy | targets | started | passed | answers before pass | after pass | non-target |
+| S0 textbook | 26.6 | 25.1 | 23.5 | 331 | 33 | 36 |
+| S0b fixed-pace course | 26.6 | 5.8 | 5.7 | 78 | 254 | 68 |
+| S1 Leitner | 26.6 | 6.1 | 5.7 | 73 | 261 | 66 |
+| S4 product | 26.6 | 19.7 | 17.3 | 246 | 109 | 45 |
+
+S4 answers on passed targets in the first 400, by phase: Final 23, Interleaved 82, Review 4
+
+Paired differences, mean [95% CI]:
+
+| | R30 | R90 | R180 |
+|---|--:|--:|--:|
+| S4 − S0 textbook | +0.014 [+0.008, +0.020] | +0.004 [+0.002, +0.006] | +0.001 [+0.000, +0.002] |
+| S4 − S0b fixed-pace course | +0.180 [+0.174, +0.186] | +0.057 [+0.053, +0.060] | +0.016 [+0.014, +0.018] |
+| S4 − S1 Leitner | +0.180 [+0.171, +0.189] | +0.072 [+0.065, +0.078] | +0.026 [+0.022, +0.030] |
+
+## actr
+
+| strategy | answered | R0 | R30 | R90 | R180 | answers to 50% | answers to 70% |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.920 | 0.825 | 0.697 | 0.563 | 480 (100%) | 560 (100%) |
+| S0b fixed-pace course | 1980 | 0.457 | 0.291 | 0.173 | 0.105 | > 2000 (43%) | > 2000 (11%) |
+| S1 Leitner | 1980 | 0.473 | 0.419 | 0.346 | 0.270 | > 2000 (35%) | > 2000 (0%) |
+| S4 product | 1980 | 0.923 | 0.831 | 0.706 | 0.573 | 280 (100%) | 480 (100%) |
+
+After 400 answers (diagnostic): | strategy | targets | started | passed | answers before pass | after pass | non-target |
+| S0 textbook | 32.0 | 31.5 | 31.3 | 332 | 68 | 0 |
+| S0b fixed-pace course | 32.0 | 7.0 | 7.0 | 40 | 360 | 0 |
+| S1 Leitner | 32.0 | 7.4 | 7.1 | 46 | 354 | 0 |
+| S4 product | 32.0 | 26.0 | 25.5 | 169 | 231 | 0 |
+
+S4 answers on passed targets in the first 400, by phase: Final 60, Interleaved 148, Review 23
+
+Paired differences, mean [95% CI]:
+
+| | R30 | R90 | R180 |
+|---|--:|--:|--:|
+| S4 − S0 textbook | +0.007 [+0.006, +0.007] | +0.010 [+0.009, +0.010] | +0.010 [+0.009, +0.011] |
+| S4 − S0b fixed-pace course | +0.540 [+0.532, +0.548] | +0.534 [+0.528, +0.540] | +0.468 [+0.459, +0.476] |
+| S4 − S1 Leitner | +0.413 [+0.409, +0.416] | +0.361 [+0.355, +0.366] | +0.304 [+0.296, +0.310] |
+
+## wrong-graph
+
+| strategy | answered | R0 | R30 | R90 | R180 | answers to 50% | answers to 70% |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.661 | 0.372 | 0.151 | 0.056 | 600 (97%) | 1100 (73%) |
+| S0b fixed-pace course | 1980 | 0.357 | 0.213 | 0.094 | 0.038 | > 2000 (24%) | > 2000 (3%) |
+| S1 Leitner | 1980 | 0.284 | 0.160 | 0.065 | 0.025 | > 2000 (2%) | > 2000 (0%) |
+| S4 product | 1980 | 0.690 | 0.387 | 0.156 | 0.058 | 960 (95%) | 1460 (69%) |
+
+After 400 answers (diagnostic): | strategy | targets | started | passed | answers before pass | after pass | non-target |
+| S0 textbook | 26.4 | 17.1 | 11.6 | 370 | 2 | 29 |
+| S0b fixed-pace course | 26.4 | 5.7 | 4.4 | 157 | 171 | 72 |
+| S1 Leitner | 26.4 | 4.9 | 4.0 | 146 | 192 | 62 |
+| S4 product | 26.4 | 12.5 | 8.4 | 288 | 70 | 42 |
+
+S4 answers on passed targets in the first 400, by phase: Final 14, Interleaved 53, Review 3
+
+Paired differences, mean [95% CI]:
+
+| | R30 | R90 | R180 |
+|---|--:|--:|--:|
+| S4 − S0 textbook | +0.015 [+0.009, +0.021] | +0.005 [+0.003, +0.008] | +0.002 [+0.001, +0.003] |
+| S4 − S0b fixed-pace course | +0.174 [+0.167, +0.182] | +0.062 [+0.057, +0.067] | +0.021 [+0.018, +0.023] |
+| S4 − S1 Leitner | +0.227 [+0.215, +0.239] | +0.091 [+0.082, +0.100] | +0.034 [+0.029, +0.039] |
