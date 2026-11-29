@@ -1,0 +1,1340 @@
+//! Offline validation of the product planner against independent learners
+//! (`tools/sim/bench/validation/README.md`, pre-registered).
+//!
+//! Four "true learners" with different published functional forms answer
+//! the items; three strategies choose them. The core model only ever sees
+//! the answer events. Retention is read from the true learner, never from
+//! the core.
+
+#![allow(
+    clippy::cast_possible_truncation,
+    clippy::cast_possible_wrap,
+    clippy::cast_precision_loss,
+    clippy::cast_sign_loss,
+    clippy::too_many_lines
+)]
+
+use std::collections::BTreeMap;
+use std::fmt::Write as _;
+
+use refl_core::bundle::Bundle;
+use refl_core::event::{AnswerContext, AnswerEvent, EventPayload, InputDevice, Response, Verdict};
+use refl_core::ids::{ItemRef, KcId, SubjectId};
+use refl_core::model::{Applied, Families, FoldCtx, KnowledgeModel, LearnerModel, Profile};
+use refl_core::plan::{Answered, Params, Planner, ReadingSpeed};
+use refl_core::rng::SplitMix64;
+use refl_core::value::Timestamp;
+
+use crate::hetero::{
+    BOOTSTRAP_RESAMPLES, BootstrapMean, ProductPlanner, SimLearner, SlotSpec, bootstrap_mean,
+    learning_kcs, pick, slots,
+};
+use crate::{DAY_MS, T0, event_in, session};
+
+/// A KC already at this true recall is not a target for the learner.
+const TARGET_BELOW: f64 = 0.85;
+/// Answers per simulated day.
+const PER_DAY: usize = 20;
+
+/// The ground truth that answers the items.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum Truth {
+    Hetero,
+    Bkt,
+    ActR,
+    WrongGraph,
+}
+
+impl Truth {
+    pub const ALL: [Self; 4] = [Self::Hetero, Self::Bkt, Self::ActR, Self::WrongGraph];
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Hetero => "hetero",
+            Self::Bkt => "bkt",
+            Self::ActR => "actr",
+            Self::WrongGraph => "wrong-graph",
+        }
+    }
+}
+
+/// Who chooses the next item.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum Strategy {
+    Textbook,
+    Leitner,
+    Product,
+    /// Ablation: when the planner has nothing, review the KC the core model
+    /// thinks is weakest (uses only what the product knows).
+    ProductFill,
+    /// Ablation: a KC the learner had learned (true recall ≥ 0.9) and is now
+    /// truly forgetting (< 0.85) is reviewed at once. Uses the truth: it
+    /// shows what perfect review timing would be worth.
+    ProductOracle,
+    /// Ablation: a target KC far behind its fair share of answers (under half
+    /// of an even split) gets the next answer (uses only answer counts).
+    ProductShare,
+    /// All three ablations together.
+    ProductAll,
+}
+
+impl Strategy {
+    pub const ALL: [Self; 3] = [Self::Textbook, Self::Leitner, Self::Product];
+    /// The exploratory ablations next to their references.
+    pub const ABLATIONS: [Self; 7] = [
+        Self::Textbook,
+        Self::Leitner,
+        Self::Product,
+        Self::ProductFill,
+        Self::ProductOracle,
+        Self::ProductShare,
+        Self::ProductAll,
+    ];
+
+    fn is_product(self) -> bool {
+        !matches!(self, Self::Textbook | Self::Leitner)
+    }
+
+    fn fill(self) -> bool {
+        matches!(self, Self::ProductFill | Self::ProductAll)
+    }
+
+    fn oracle(self) -> bool {
+        matches!(self, Self::ProductOracle | Self::ProductAll)
+    }
+
+    fn share(self) -> bool {
+        matches!(self, Self::ProductShare | Self::ProductAll)
+    }
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Textbook => "S0 textbook",
+            Self::Leitner => "S1 Leitner",
+            Self::Product => "S4 product",
+            Self::ProductFill => "S4 + fill idle",
+            Self::ProductOracle => "S4 + oracle review",
+            Self::ProductShare => "S4 + fair share",
+            Self::ProductAll => "S4 + all three",
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// True learners
+// ---------------------------------------------------------------------------
+
+/// One ACT-R memory trace: when, with which decay, and how much it counts.
+#[derive(Debug, Clone, Copy)]
+struct Trace {
+    at: Timestamp,
+    decay: f64,
+    weight: f64,
+}
+
+/// BKT and ACT-R learners share the answer and prerequisite plumbing.
+#[derive(Debug, Clone)]
+struct Synthetic {
+    kind: Truth,
+    rng: SplitMix64,
+    slip: f64,
+    prereqs: BTreeMap<KcId, Vec<KcId>>,
+    // BKT
+    known: BTreeMap<KcId, (bool, Timestamp)>,
+    p_learn: BTreeMap<KcId, f64>,
+    p_forget: f64,
+    // ACT-R
+    traces: BTreeMap<KcId, Vec<Trace>>,
+    tau: f64,
+    noise: f64,
+    c: f64,
+    alpha: f64,
+    h: f64,
+}
+
+fn uniform(rng: &mut SplitMix64, low: f64, high: f64) -> f64 {
+    low + (high - low) * rng.next_f64()
+}
+
+/// The bundle's direct prerequisites, by KC.
+fn graph_prereqs(bundle: &Bundle) -> BTreeMap<KcId, Vec<KcId>> {
+    bundle
+        .content
+        .requires_closure
+        .iter()
+        .map(|(kc, reqs)| {
+            let direct = reqs
+                .iter()
+                .filter(|r| r.distance == 1)
+                .map(|r| r.kc.clone())
+                .collect();
+            (kc.clone(), direct)
+        })
+        .collect()
+}
+
+/// Every edge of the graph re-pointed at a random other KC: the same number
+/// of prerequisites per KC, none of them the one the content claims (when
+/// another choice exists).
+fn wrong_prereqs(
+    kcs: &[KcId],
+    graph: &BTreeMap<KcId, Vec<KcId>>,
+    rng: &mut SplitMix64,
+) -> BTreeMap<KcId, Vec<KcId>> {
+    let mut out = BTreeMap::new();
+    for kc in kcs {
+        let claimed = graph.get(kc).cloned().unwrap_or_default();
+        let mut chosen = Vec::new();
+        for _ in 0..claimed.len().max(usize::from(rng.next_f64() < 0.3)) {
+            let options: Vec<&KcId> = kcs
+                .iter()
+                .filter(|o| *o != kc && !claimed.contains(o) && !chosen.contains(*o))
+                .collect();
+            if options.is_empty() {
+                break;
+            }
+            chosen.push(options[pick(rng, options.len())].clone());
+        }
+        out.insert(kc.clone(), chosen);
+    }
+    out
+}
+
+impl Synthetic {
+    fn new(kind: Truth, bundle: &Bundle, index: usize, seed: u64) -> Self {
+        let mut rng = SplitMix64::new(
+            seed ^ 0x5EED_0000_0000_0000 ^ (index as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15),
+        );
+        let kcs: Vec<KcId> = learning_kcs(bundle)
+            .iter()
+            .map(|e| e.kc.id.clone())
+            .collect();
+        let graph = graph_prereqs(bundle);
+        let prereqs = if kind == Truth::WrongGraph {
+            wrong_prereqs(&kcs, &graph, &mut rng)
+        } else {
+            graph
+        };
+        let slip = uniform(&mut rng, 0.03, 0.12);
+        let start_known = uniform(&mut rng, 0.0, 0.35);
+        let mut known = BTreeMap::new();
+        let mut p_learn = BTreeMap::new();
+        let mut traces = BTreeMap::new();
+        let alpha = uniform(&mut rng, 0.15, 0.22);
+        for kc in &kcs {
+            known.insert(kc.clone(), (rng.next_f64() < start_known, T0));
+            p_learn.insert(kc.clone(), uniform(&mut rng, 0.05, 0.30));
+            // ACT-R: some KCs were met before, a few weeks ago.
+            let old = if rng.next_f64() < start_known {
+                1 + pick(&mut rng, 4)
+            } else {
+                0
+            };
+            let mut list = Vec::new();
+            for _ in 0..old {
+                let days = 10 + pick(&mut rng, 50) as i64;
+                list.push(Trace {
+                    at: Timestamp(T0.0 - days * DAY_MS),
+                    decay: alpha + 0.1,
+                    weight: 1.0,
+                });
+            }
+            list.sort_by_key(|t| t.at);
+            traces.insert(kc.clone(), list);
+        }
+        Self {
+            kind,
+            slip,
+            prereqs,
+            known,
+            p_learn,
+            p_forget: uniform(&mut rng, 0.005, 0.04),
+            traces,
+            tau: uniform(&mut rng, -0.9, -0.5),
+            noise: 0.25,
+            c: uniform(&mut rng, 0.20, 0.30),
+            alpha,
+            h: uniform(&mut rng, 0.015, 0.035),
+            rng,
+        }
+    }
+
+    fn bkt(&self) -> bool {
+        matches!(self.kind, Truth::Bkt | Truth::WrongGraph)
+    }
+
+    /// Seconds of psychological age: real time inside the first hour,
+    /// compressed by `h` beyond it (between sessions).
+    fn age(&self, from: Timestamp, to: Timestamp) -> f64 {
+        let seconds = ((to.0 - from.0).max(1_000)) as f64 / 1_000.0;
+        if seconds <= 3_600.0 {
+            seconds
+        } else {
+            3_600.0 + self.h * (seconds - 3_600.0)
+        }
+    }
+
+    fn activation(&self, kc: &KcId, at: Timestamp) -> Option<f64> {
+        let traces = self.traces.get(kc)?;
+        let sum: f64 = traces
+            .iter()
+            .filter(|t| t.at.0 < at.0)
+            .map(|t| t.weight * libm::pow(self.age(t.at, at), -t.decay))
+            .sum();
+        (sum > 0.0).then(|| libm::log(sum))
+    }
+
+    /// The true probability of using `kc` correctly at `at`, without guessing
+    /// or slips. Pure: forgetting is applied as an expectation.
+    fn recall(&self, kc: &KcId, at: Timestamp) -> f64 {
+        if self.bkt() {
+            let Some(&(known, since)) = self.known.get(kc) else {
+                return 0.0;
+            };
+            if !known {
+                return 0.0;
+            }
+            let days = (at.0 - since.0).max(0) as f64 / DAY_MS as f64;
+            libm::pow(1.0 - self.p_forget, days)
+        } else {
+            self.activation(kc, at).map_or(0.0, |m| {
+                1.0 / (1.0 + libm::exp((self.tau - m) / self.noise))
+            })
+        }
+    }
+
+    /// BKT: sample the forgetting since the last look, so the state is
+    /// current at `at`.
+    fn refresh(&mut self, kc: &KcId, at: Timestamp) {
+        if !self.bkt() {
+            return;
+        }
+        let keep = self.recall(kc, at);
+        if let Some(entry) = self.known.get_mut(kc) {
+            if entry.0 && self.rng.next_f64() >= keep {
+                entry.0 = false;
+            }
+            entry.1 = at;
+        }
+    }
+
+    fn ready(&self, kc: &KcId, at: Timestamp) -> bool {
+        self.prereqs
+            .get(kc)
+            .is_none_or(|reqs| reqs.iter().all(|r| self.recall(r, at) >= 0.5))
+    }
+
+    fn respond(&mut self, bundle: &Bundle, spec: &SlotSpec, at: Timestamp) -> (AnswerEvent, bool) {
+        for kc in spec.primary.iter().chain(&spec.secondary) {
+            self.refresh(kc, at);
+        }
+        let g = guessing(bundle, spec);
+        let mut x = 1.0;
+        for kc in &spec.primary {
+            x *= self.recall(kc, at);
+        }
+        for kc in &spec.secondary {
+            let r = self.recall(kc, at);
+            x *= if self.bkt() {
+                if r > 0.0 { 1.0 } else { 0.5 }
+            } else {
+                libm::sqrt(r)
+            };
+        }
+        let p = g + (1.0 - g - self.slip) * x;
+        let correct = self.rng.next_f64() < p;
+        let event = answer_event(spec, correct, &mut self.rng);
+        // Feedback follows every answer, so practice teaches either way.
+        for kc in &spec.primary {
+            let ready = self.ready(kc, at);
+            if self.bkt() {
+                let gate = if ready { 1.0 } else { 0.15 };
+                let rate = self.p_learn.get(kc).copied().unwrap_or(0.1);
+                let p_learn = rate * gate * if correct { 1.0 } else { 0.7 };
+                if let Some(entry) = self.known.get_mut(kc)
+                    && !entry.0
+                    && self.rng.next_f64() < p_learn
+                {
+                    *entry = (true, at);
+                }
+            } else {
+                self.add_trace(kc, at, if ready { 1.0 } else { 0.35 });
+            }
+        }
+        if !self.bkt() {
+            for kc in &spec.secondary {
+                self.add_trace(kc, at, 0.3);
+            }
+        }
+        (event, correct)
+    }
+
+    fn add_trace(&mut self, kc: &KcId, at: Timestamp, weight: f64) {
+        let decay = self
+            .activation(kc, at)
+            .map_or(self.alpha, |m| self.c * libm::exp(m) + self.alpha);
+        self.traces
+            .entry(kc.clone())
+            .or_default()
+            .push(Trace { at, decay, weight });
+    }
+}
+
+/// The item's base guessing for its slot; typed answers cannot be guessed.
+fn guessing(bundle: &Bundle, spec: &SlotSpec) -> f64 {
+    if spec.typed {
+        return 0.0;
+    }
+    bundle
+        .projection(&spec.item)
+        .map_or(0.0, |p| p.guessing(spec.slot))
+}
+
+/// A genuine (not rapid) answer event for `spec`.
+fn answer_event(spec: &SlotSpec, correct: bool, rng: &mut SplitMix64) -> AnswerEvent {
+    let (response, verdict, misconception) = if correct {
+        if spec.typed {
+            (Response::Text(spec.answer.clone()), Verdict::Correct, None)
+        } else {
+            (Response::Option(0), Verdict::Correct, None)
+        }
+    } else if !spec.typed && !spec.options.is_empty() {
+        let i = pick(rng, spec.options.len());
+        (
+            Response::Option(u16::try_from(i + 1).unwrap_or(1)),
+            Verdict::Wrong,
+            spec.options[i].1.clone(),
+        )
+    } else if spec.typed && !spec.wrong.is_empty() {
+        let (pattern, mis) = spec.wrong[pick(rng, spec.wrong.len())].clone();
+        (Response::Text(pattern), Verdict::Wrong, Some(mis))
+    } else {
+        (Response::Text("xx".into()), Verdict::Wrong, None)
+    };
+    let latency = (spec.expected_time * 1000 * 3 / 5).max(2_600);
+    AnswerEvent {
+        item: spec.item.clone(),
+        slot: spec.slot,
+        scaffold: 0,
+        revealed_deps: false,
+        context: AnswerContext::Practice,
+        response,
+        verdict,
+        misconception,
+        latency_ms: latency,
+        first_input_ms: Some(latency),
+        typing_ms: Some(if spec.typed {
+            latency.saturating_sub(400)
+        } else {
+            0
+        }),
+        chars_typed: Some(if spec.typed {
+            u32::try_from(spec.answer.chars().count()).unwrap_or(0)
+        } else {
+            0
+        }),
+        edits: Some(0),
+        input_device: Some(InputDevice::Touch),
+        hidden_ms: Some(0),
+        confidence: None,
+        hints: 0,
+        attempt: 1,
+    }
+}
+
+/// One true learner of any kind.
+#[derive(Debug, Clone)]
+enum Learner {
+    Hetero(Box<SimLearner>),
+    Synthetic(Box<Synthetic>),
+}
+
+impl Learner {
+    fn new(truth: Truth, bundle: &Bundle, specs: &[SlotSpec], index: usize, seed: u64) -> Self {
+        match truth {
+            Truth::Hetero => Self::Hetero(Box::new(SimLearner::new(bundle, index, seed, specs))),
+            kind => Self::Synthetic(Box::new(Synthetic::new(kind, bundle, index, seed))),
+        }
+    }
+
+    fn respond(&mut self, bundle: &Bundle, spec: &SlotSpec, at: Timestamp) -> (AnswerEvent, bool) {
+        match self {
+            Self::Hetero(l) => {
+                let (event, correct, _, _) = l.answer(bundle, spec, at, false, false);
+                (event, correct)
+            }
+            Self::Synthetic(l) => l.respond(bundle, spec, at),
+        }
+    }
+
+    fn recall(&self, bundle: &Bundle, specs: &[SlotSpec], kc: &KcId, at: Timestamp) -> f64 {
+        match self {
+            Self::Hetero(l) => l.mastery(bundle, specs, kc, at),
+            Self::Synthetic(l) => l.recall(kc, at),
+        }
+    }
+
+    fn profile(&self) -> Profile {
+        Profile {
+            start_level: BTreeMap::new(),
+            l1: match self {
+                Self::Hetero(l) => Some(l.l1.native()),
+                Self::Synthetic(_) => None,
+            },
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Baseline strategies
+// ---------------------------------------------------------------------------
+
+/// KCs in graph order: fewest prerequisites first, then level, then id.
+fn curriculum(bundle: &Bundle) -> Vec<KcId> {
+    let mut kcs: Vec<(usize, u16, KcId)> = learning_kcs(bundle)
+        .into_iter()
+        .map(|e| {
+            let depth = bundle
+                .content
+                .requires_closure
+                .get(&e.kc.id)
+                .map_or(0, Vec::len);
+            (depth, e.level_rank, e.kc.id.clone())
+        })
+        .collect();
+    kcs.sort();
+    kcs.into_iter().map(|(_, _, kc)| kc).collect()
+}
+
+fn slots_by_kc(order: &[KcId], specs: &[SlotSpec]) -> Vec<Vec<usize>> {
+    order
+        .iter()
+        .map(|kc| {
+            (0..specs.len())
+                .filter(|&i| specs[i].primary.first() == Some(kc))
+                .collect()
+        })
+        .collect()
+}
+
+/// S0: one KC at a time until three correct in a row (at most 40 tries),
+/// then the next; round-robin review after the last.
+struct Textbook {
+    by_kc: Vec<Vec<usize>>,
+    current: usize,
+    streak: u32,
+    tries: u32,
+    cursor: Vec<usize>,
+    review: usize,
+}
+
+impl Textbook {
+    fn new(order: &[KcId], specs: &[SlotSpec]) -> Self {
+        let by_kc: Vec<Vec<usize>> = slots_by_kc(order, specs)
+            .into_iter()
+            .filter(|s| !s.is_empty())
+            .collect();
+        let n = by_kc.len();
+        Self {
+            by_kc,
+            current: 0,
+            streak: 0,
+            tries: 0,
+            cursor: vec![0; n],
+            review: 0,
+        }
+    }
+
+    fn choose(&mut self) -> Option<usize> {
+        if self.by_kc.is_empty() {
+            return None;
+        }
+        let k = if self.current < self.by_kc.len() {
+            self.current
+        } else {
+            self.review = (self.review + 1) % self.by_kc.len();
+            self.review
+        };
+        let list = &self.by_kc[k];
+        let i = list[self.cursor[k] % list.len()];
+        self.cursor[k] += 1;
+        Some(i)
+    }
+
+    fn record(&mut self, correct: bool) {
+        if self.current >= self.by_kc.len() {
+            return;
+        }
+        self.tries += 1;
+        self.streak = if correct { self.streak + 1 } else { 0 };
+        if self.streak >= 3 || self.tries >= 40 {
+            self.current += 1;
+            self.streak = 0;
+            self.tries = 0;
+        }
+    }
+}
+
+/// S1: classic Leitner by days. Boxes 1–5 with intervals 1, 2, 4, 8, 16
+/// days; the most overdue card first, a new card (in curriculum order) when
+/// nothing is due, otherwise the card due soonest.
+struct Leitner {
+    order: Vec<usize>,
+    next_new: usize,
+    cards: BTreeMap<usize, (u8, Timestamp)>,
+}
+
+impl Leitner {
+    fn new(order: &[KcId], specs: &[SlotSpec]) -> Self {
+        Self {
+            order: slots_by_kc(order, specs).into_iter().flatten().collect(),
+            next_new: 0,
+            cards: BTreeMap::new(),
+        }
+    }
+
+    fn choose(&mut self, now: Timestamp) -> Option<usize> {
+        let due = self
+            .cards
+            .iter()
+            .filter(|(_, (_, at))| at.0 <= now.0)
+            .min_by_key(|(i, (_, at))| (at.0, **i))
+            .map(|(i, _)| *i);
+        if due.is_some() {
+            return due;
+        }
+        if let Some(&i) = self.order.get(self.next_new) {
+            self.next_new += 1;
+            return Some(i);
+        }
+        self.cards
+            .iter()
+            .min_by_key(|(i, (_, at))| (at.0, **i))
+            .map(|(i, _)| *i)
+    }
+
+    fn record(&mut self, index: usize, correct: bool, now: Timestamp) {
+        let current = self.cards.get(&index).map_or(0, |c| c.0);
+        let next = if correct { (current + 1).min(5) } else { 1 };
+        let days = [0i64, 1, 2, 4, 8, 16][usize::from(next)];
+        self.cards
+            .insert(index, (next, Timestamp(now.0 + days * DAY_MS)));
+    }
+}
+
+// ---------------------------------------------------------------------------
+// The run
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone, Copy)]
+pub struct Spec {
+    pub learners: usize,
+    pub steps: usize,
+    pub seed: u64,
+    pub strategies: &'static [Strategy],
+}
+
+/// One learner under one strategy.
+#[derive(Debug, Clone)]
+pub struct LearnerRun {
+    pub targets: usize,
+    pub answered: usize,
+    /// Mean true recall over the targets at the end of study, +7 and +30 days.
+    pub retention: [f64; 3],
+    /// `(core predicted p, naive p, correct)` per genuine answer.
+    pub predictions: Vec<(f64, f64, bool)>,
+    /// Answers per study day (diagnostic, not a criterion).
+    pub per_day: Vec<u32>,
+    /// Answers on a slot whose first primary KC is a target, by KC, per
+    /// study day (diagnostic).
+    pub kc_days: BTreeMap<KcId, Vec<u32>>,
+    /// End of each study day, per target KC: (model progress, model R,
+    /// model mastery probability, true recall). Diagnostic.
+    pub trace: Vec<BTreeMap<KcId, (String, f64, f64, f64)>>,
+}
+
+#[derive(Debug, Clone)]
+pub struct Cell {
+    pub truth: Truth,
+    pub strategy: Strategy,
+    pub runs: Vec<LearnerRun>,
+}
+
+/// The time of answer `step`: 60–90 s apart, a new day every [`PER_DAY`].
+fn schedule(rng: &mut SplitMix64, clock: &mut i64, step: usize) -> Timestamp {
+    let mut ms = 60_000 + (rng.next_u64() % 30_000) as i64;
+    if step > 0 && step.is_multiple_of(PER_DAY) {
+        ms += DAY_MS;
+    }
+    *clock += ms;
+    Timestamp(*clock)
+}
+
+pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
+    let specs = slots(bundle);
+    let order = curriculum(bundle);
+    let targets_all: Vec<KcId> = learning_kcs(bundle)
+        .into_iter()
+        .filter(|e| e.kc.domain.as_str() == "grammar")
+        .map(|e| e.kc.id.clone())
+        .collect();
+    let slot_index: BTreeMap<(ItemRef, u16), usize> = specs
+        .iter()
+        .enumerate()
+        .map(|(i, s)| ((s.item.clone(), s.slot), i))
+        .collect();
+    let mut model = KnowledgeModel::default();
+    // Exploratory overrides of the model's mastery rule; defaults otherwise.
+    if let Some(v) = std::env::var("REFL_VALIDATE_MASTERY_THETA")
+        .ok()
+        .and_then(|v| v.parse().ok())
+    {
+        model.params.mastery_theta = v;
+    }
+    if let Some(v) = std::env::var("REFL_VALIDATE_MASTERY_CONFIDENCE")
+        .ok()
+        .and_then(|v| v.parse().ok())
+    {
+        model.params.mastery_confidence = v;
+    }
+    let model = model;
+    let families = Families::of(bundle);
+    let ctx = FoldCtx::new(bundle, &families);
+    // Exploratory overrides only; the pre-registered run uses the defaults.
+    let mut params = Params::default();
+    if let Some(v) = std::env::var("REFL_VALIDATE_TARGET_RECALL")
+        .ok()
+        .and_then(|v| v.parse().ok())
+    {
+        params.target_recall = v;
+    }
+    if let Some(v) = std::env::var("REFL_VALIDATE_READY_MIN")
+        .ok()
+        .and_then(|v| v.parse().ok())
+    {
+        params.ready_min = v;
+    }
+    if let Some(v) = std::env::var("REFL_VALIDATE_READY_THETA")
+        .ok()
+        .and_then(|v| v.parse().ok())
+    {
+        params.ready_theta = v;
+    }
+    if std::env::var("REFL_VALIDATE_SPARE").is_ok_and(|v| v == "1") {
+        params.spare_retrieval = true;
+    }
+    let reading_speed = ReadingSpeed::default();
+    // Study ends at a fixed calendar time for every strategy, whether or not
+    // it used every slot.
+    let study_days = spec.steps.div_ceil(PER_DAY) as i64;
+    let end = Timestamp(T0.0 + study_days * DAY_MS);
+
+    let by_kc: BTreeMap<KcId, Vec<usize>> = order
+        .iter()
+        .cloned()
+        .zip(slots_by_kc(&order, &specs))
+        .collect();
+    let mut cells = Vec::new();
+    for truth in Truth::ALL {
+        for &strategy in spec.strategies {
+            let mut runs = Vec::new();
+            for index in 0..spec.learners {
+                let mut learner = Learner::new(truth, bundle, &specs, index, spec.seed);
+                let targets: Vec<KcId> = targets_all
+                    .iter()
+                    .filter(|kc| learner.recall(bundle, &specs, kc, T0) < TARGET_BELOW)
+                    .cloned()
+                    .collect();
+                let mut state = model.init(&learner.profile());
+                let mut textbook = Textbook::new(&order, &specs);
+                let mut leitner = Leitner::new(&order, &specs);
+                let mut product = strategy.is_product().then(|| {
+                    ProductPlanner::new(
+                        Planner::new(&model, bundle, &params, &reading_speed),
+                        spec.seed ^ (index as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15),
+                    )
+                });
+                let mut time_rng =
+                    SplitMix64::new(spec.seed ^ 0x71E5_0000_0000_0002 ^ index as u64);
+                let mut clock = T0.0;
+                let mut naive: BTreeMap<KcId, (f64, f64)> = BTreeMap::new();
+                let mut predictions = Vec::new();
+                let mut answered = 0;
+                let mut per_day = vec![0u32; study_days as usize];
+                let mut kc_days: BTreeMap<KcId, Vec<u32>> = BTreeMap::new();
+                let mut counts: BTreeMap<KcId, usize> = BTreeMap::new();
+                let mut peak: BTreeMap<KcId, f64> = BTreeMap::new();
+                let mut cursor: BTreeMap<KcId, usize> = BTreeMap::new();
+                let mut trace = Vec::new();
+                for step in 0..spec.steps {
+                    let at = schedule(&mut time_rng, &mut clock, step);
+                    if at.0 >= end.0 {
+                        break;
+                    }
+                    if step % PER_DAY == PER_DAY - 1 && index < 3 {
+                        trace.push(
+                            targets
+                                .iter()
+                                .map(|kc| {
+                                    let (r, m) = model
+                                        .belief(&state, bundle, kc, at)
+                                        .map_or((0.0, 0.0), |b| {
+                                            (b.r, model.mastery_probability(b))
+                                        });
+                                    (
+                                        kc.clone(),
+                                        (
+                                            format!("{:?}", model.progress(&state, bundle, kc, at)),
+                                            r,
+                                            m,
+                                            learner.recall(bundle, &specs, kc, at),
+                                        ),
+                                    )
+                                })
+                                .collect(),
+                        );
+                    }
+                    // Ablation overrides, before the planner is asked.
+                    let mut forced: Option<&KcId> = None;
+                    if strategy.oracle() {
+                        forced = targets
+                            .iter()
+                            .map(|kc| (kc, learner.recall(bundle, &specs, kc, at)))
+                            .filter(|(kc, r)| {
+                                peak.get(*kc).copied().unwrap_or(0.0) >= 0.9 && *r < 0.85
+                            })
+                            .min_by(|a, b| a.1.total_cmp(&b.1).then_with(|| a.0.cmp(b.0)))
+                            .map(|(kc, _)| kc);
+                    }
+                    if forced.is_none()
+                        && strategy.share()
+                        && answered >= PER_DAY
+                        && !targets.is_empty()
+                    {
+                        let fair = answered as f64 / targets.len() as f64;
+                        forced = targets
+                            .iter()
+                            .map(|kc| (kc, counts.get(kc).copied().unwrap_or(0)))
+                            .filter(|(_, n)| (*n as f64) < 0.5 * fair)
+                            .min_by(|a, b| a.1.cmp(&b.1).then_with(|| a.0.cmp(b.0)))
+                            .map(|(kc, _)| kc);
+                    }
+                    let mut planned = false;
+                    let chosen = if let Some(kc) = forced {
+                        next_slot(&by_kc, &mut cursor, kc)
+                    } else {
+                        let pick = match strategy {
+                            Strategy::Textbook => textbook.choose(),
+                            Strategy::Leitner => leitner.choose(at),
+                            _ => product.as_mut().and_then(|p| {
+                                p.choose(bundle, &mut state, &model, &ctx, &slot_index, at)
+                            }),
+                        };
+                        planned = pick.is_some();
+                        if pick.is_none() && strategy.fill() {
+                            // The KC the core model thinks is weakest now.
+                            targets_all
+                                .iter()
+                                .filter_map(|kc| {
+                                    model
+                                        .belief(&state, bundle, kc, at)
+                                        .map(|b| (kc, b.r * model.mastery_probability(b)))
+                                })
+                                .min_by(|a, b| a.1.total_cmp(&b.1).then_with(|| a.0.cmp(b.0)))
+                                .and_then(|(kc, _)| next_slot(&by_kc, &mut cursor, kc))
+                        } else {
+                            pick
+                        }
+                    };
+                    // Nothing to do now: the time passes unused.
+                    let Some(i) = chosen else {
+                        continue;
+                    };
+                    let slot = &specs[i];
+                    let (answer, correct) = learner.respond(bundle, slot, at);
+                    let answer_copy = answer.clone();
+                    let event = event_in(
+                        Some(session(1)),
+                        at,
+                        step as u64,
+                        EventPayload::Answer(answer),
+                    );
+                    let applied = model
+                        .apply(&mut state, &event, &ctx)
+                        .expect("events are folded in order");
+                    answered += 1;
+                    let day = ((at.0 - T0.0) / DAY_MS).clamp(0, study_days - 1) as usize;
+                    per_day[day] += 1;
+                    if let Some(kc) = slot.primary.first() {
+                        kc_days
+                            .entry(kc.clone())
+                            .or_insert_with(|| vec![0; study_days as usize])[day] += 1;
+                    }
+                    if let Applied::Answer(outcome) = &applied {
+                        if !outcome.rapid
+                            && let Some(kc) = slot.primary.first()
+                        {
+                            let (right, seen) = naive.get(kc).copied().unwrap_or((0.0, 0.0));
+                            predictions.push((
+                                outcome.predicted,
+                                (right + 0.5) / (seen + 1.0),
+                                correct,
+                            ));
+                            naive.insert(
+                                kc.clone(),
+                                (right + f64::from(u8::from(correct)), seen + 1.0),
+                            );
+                        }
+                        if planned && let Some(p) = product.as_mut() {
+                            p.answered(
+                                bundle,
+                                &state,
+                                &event,
+                                &Answered::new(&answer_copy, outcome),
+                                at,
+                            );
+                        }
+                    }
+                    match strategy {
+                        Strategy::Textbook => textbook.record(correct),
+                        Strategy::Leitner => leitner.record(i, correct, at),
+                        _ => {}
+                    }
+                    if let Some(kc) = slot.primary.first() {
+                        *counts.entry(kc.clone()).or_default() += 1;
+                    }
+                    if strategy.oracle() {
+                        for kc in &targets {
+                            let r = learner.recall(bundle, &specs, kc, at);
+                            let p = peak.entry(kc.clone()).or_insert(0.0);
+                            *p = p.max(r);
+                        }
+                    }
+                }
+                let retention = [0i64, 7, 30].map(|days| {
+                    let at = Timestamp(end.0 + days * DAY_MS);
+                    if targets.is_empty() {
+                        return f64::NAN;
+                    }
+                    targets
+                        .iter()
+                        .map(|kc| learner.recall(bundle, &specs, kc, at))
+                        .sum::<f64>()
+                        / targets.len() as f64
+                });
+                runs.push(LearnerRun {
+                    targets: targets.len(),
+                    answered,
+                    retention,
+                    predictions,
+                    per_day,
+                    kc_days,
+                    trace,
+                });
+            }
+            cells.push(Cell {
+                truth,
+                strategy,
+                runs,
+            });
+        }
+    }
+    let _ = SubjectId::new("en");
+    cells
+}
+
+// ---------------------------------------------------------------------------
+// Report
+// ---------------------------------------------------------------------------
+
+fn brier(predictions: &[(f64, bool)]) -> f64 {
+    predictions
+        .iter()
+        .map(|(p, y)| {
+            let e = p - f64::from(u8::from(*y));
+            e * e
+        })
+        .sum::<f64>()
+        / predictions.len().max(1) as f64
+}
+
+/// Area under the ROC curve by ranks (ties count half).
+fn auc(predictions: &[(f64, bool)]) -> f64 {
+    let mut sorted: Vec<(f64, bool)> = predictions.to_vec();
+    sorted.sort_by(|a, b| a.0.total_cmp(&b.0));
+    let positives = sorted.iter().filter(|(_, y)| *y).count() as f64;
+    let negatives = sorted.len() as f64 - positives;
+    if positives == 0.0 || negatives == 0.0 {
+        return f64::NAN;
+    }
+    let mut rank_sum = 0.0;
+    let mut i = 0;
+    while i < sorted.len() {
+        let mut j = i;
+        while j < sorted.len() && sorted[j].0.total_cmp(&sorted[i].0).is_eq() {
+            j += 1;
+        }
+        let average_rank = (i + 1 + j) as f64 / 2.0;
+        rank_sum += average_rank * sorted[i..j].iter().filter(|(_, y)| *y).count() as f64;
+        i = j;
+    }
+    (rank_sum - positives * (positives + 1.0) / 2.0) / (positives * negatives)
+}
+
+fn cell(cells: &[Cell], truth: Truth, strategy: Strategy) -> &Cell {
+    cells
+        .iter()
+        .find(|c| c.truth == truth && c.strategy == strategy)
+        .expect("every truth and strategy ran")
+}
+
+/// Paired per-learner differences `a − b` of retention `k`, learners with
+/// targets only.
+fn paired(a: &Cell, b: &Cell, k: usize) -> Vec<f64> {
+    a.runs
+        .iter()
+        .zip(&b.runs)
+        .filter(|(x, _)| x.targets > 0)
+        .map(|(x, y)| x.retention[k] - y.retention[k])
+        .collect()
+}
+
+fn mean_of(cell: &Cell, k: usize) -> f64 {
+    let v: Vec<f64> = cell
+        .runs
+        .iter()
+        .filter(|r| r.targets > 0)
+        .map(|r| r.retention[k])
+        .collect();
+    v.iter().sum::<f64>() / v.len().max(1) as f64
+}
+
+fn interval(b: Option<&BootstrapMean>) -> String {
+    match b {
+        Some(b) => format!(
+            "{:+.3} [{}, {}]",
+            b.point,
+            b.low95.map_or("—".into(), |v| format!("{v:+.3}")),
+            b.high95.map_or("—".into(), |v| format!("{v:+.3}")),
+        ),
+        None => "—".into(),
+    }
+}
+
+pub fn report(cells: &[Cell], spec: Spec) -> String {
+    let mut out = String::new();
+    let _ = writeln!(
+        out,
+        "Offline validation: {} learners per true learner, {} answers ({} per day), seed {}.\n",
+        spec.learners, spec.steps, PER_DAY, spec.seed
+    );
+    let mut c1 = 0;
+    let mut c2 = 0;
+    let mut c3 = 0;
+    let mut c4 = 0;
+    for truth in Truth::ALL {
+        let _ = writeln!(out, "## {}\n", truth.name());
+        let _ = writeln!(out, "| strategy | answered | R0 | R7 | R30 |");
+        let _ = writeln!(out, "|---|--:|--:|--:|--:|");
+        for strategy in Strategy::ALL {
+            let c = cell(cells, truth, strategy);
+            let answered = c.runs.iter().map(|r| r.answered).sum::<usize>() as f64
+                / c.runs.len().max(1) as f64;
+            let _ = writeln!(
+                out,
+                "| {} | {:.0} | {:.3} | {:.3} | {:.3} |",
+                strategy.name(),
+                answered,
+                mean_of(c, 0),
+                mean_of(c, 1),
+                mean_of(c, 2)
+            );
+        }
+        let product = cell(cells, truth, Strategy::Product);
+        let leitner = cell(cells, truth, Strategy::Leitner);
+        let textbook = cell(cells, truth, Strategy::Textbook);
+        let _ = writeln!(out, "\nPaired differences, mean [95% CI]:\n");
+        let _ = writeln!(out, "| | R0 | R7 | R30 |");
+        let _ = writeln!(out, "|---|--:|--:|--:|");
+        let mut vs_leitner_30 = None;
+        let mut vs_textbook_30 = None;
+        for (label, other) in [("S4 − S1", leitner), ("S4 − S0", textbook)] {
+            let mut row = format!("| {label} |");
+            for k in 0..3 {
+                let b = bootstrap_mean(&paired(product, other, k), spec.seed, BOOTSTRAP_RESAMPLES);
+                let _ = write!(row, " {} |", interval(b.as_ref()));
+                if k == 2 {
+                    if other.strategy == Strategy::Leitner {
+                        vs_leitner_30 = b;
+                    } else {
+                        vs_textbook_30 = b;
+                    }
+                }
+            }
+            let _ = writeln!(out, "{row}");
+        }
+        let low = |b: &Option<BootstrapMean>| {
+            b.as_ref()
+                .and_then(|b| b.low95)
+                .unwrap_or(f64::NEG_INFINITY)
+        };
+        let pass1 = low(&vs_leitner_30) > -0.03;
+        let pass2 = low(&vs_textbook_30) > 0.0;
+        let pass3 = low(&vs_leitner_30) > 0.0;
+        let core: Vec<(f64, bool)> = product
+            .runs
+            .iter()
+            .flat_map(|r| r.predictions.iter().map(|(p, _, y)| (*p, *y)))
+            .collect();
+        let naive: Vec<(f64, bool)> = product
+            .runs
+            .iter()
+            .flat_map(|r| r.predictions.iter().map(|(_, p, y)| (*p, *y)))
+            .collect();
+        let (b_core, b_naive, a_core, a_naive) =
+            (brier(&core), brier(&naive), auc(&core), auc(&naive));
+        let pass4 = b_core < b_naive && a_core > a_naive;
+        let _ = writeln!(
+            out,
+            "\nCalibration on S4 answers ({}): Brier core {:.4} vs naive {:.4}; AUC core {:.3} vs naive {:.3}.\n",
+            core.len(),
+            b_core,
+            b_naive,
+            a_core,
+            a_naive
+        );
+        let mark = |b: bool| if b { "pass" } else { "FAIL" };
+        let _ = writeln!(
+            out,
+            "C1 {} · C2 {} · C3 {} · C4 {}\n",
+            mark(pass1),
+            mark(pass2),
+            mark(pass3),
+            mark(pass4)
+        );
+        c1 += usize::from(pass1);
+        c2 += usize::from(pass2);
+        c3 += usize::from(pass3);
+        c4 += usize::from(pass4);
+    }
+    let n = Truth::ALL.len();
+    let _ = writeln!(out, "## Verdict (criteria in README)\n");
+    let _ = writeln!(
+        out,
+        "- C1 non-inferiority to Leitner, all {n} required: {c1}/{n} → {}",
+        if c1 == n { "PASS" } else { "FAIL" }
+    );
+    let _ = writeln!(
+        out,
+        "- C2 better than textbook, ≥3 of {n}: {c2}/{n} → {}",
+        if c2 >= 3 { "PASS" } else { "FAIL" }
+    );
+    let _ = writeln!(
+        out,
+        "- C3 better than Leitner, ≥3 of {n}: {c3}/{n} → {}",
+        if c3 >= 3 { "PASS" } else { "FAIL" }
+    );
+    let _ = writeln!(
+        out,
+        "- C4 model informative, ≥3 of {n}: {c4}/{n} → {}",
+        if c4 >= 3 { "PASS" } else { "FAIL" }
+    );
+    out
+}
+
+/// Sanity of the true learners alone, with no strategy comparison: every
+/// slot round-robin for the whole study, then retention. Used to check that
+/// a learner kind is neither saturated nor hopeless before the run.
+pub fn sanity(bundle: &Bundle, learners: usize, steps: usize, seed: u64) -> String {
+    let specs = slots(bundle);
+    let kcs: Vec<KcId> = learning_kcs(bundle)
+        .iter()
+        .map(|e| e.kc.id.clone())
+        .collect();
+    let study_days = steps.div_ceil(PER_DAY) as i64;
+    let end = Timestamp(T0.0 + study_days * DAY_MS);
+    let mut out = String::new();
+    for truth in Truth::ALL {
+        let mut sums = [0.0; 4];
+        let mut correct = 0usize;
+        let mut total = 0usize;
+        for index in 0..learners {
+            let mut learner = Learner::new(truth, bundle, &specs, index, seed);
+            sums[0] += kcs
+                .iter()
+                .map(|kc| learner.recall(bundle, &specs, kc, T0))
+                .sum::<f64>()
+                / kcs.len() as f64;
+            let mut rng = SplitMix64::new(seed ^ index as u64);
+            let mut clock = T0.0;
+            for step in 0..steps {
+                let at = schedule(&mut rng, &mut clock, step);
+                let (_, ok) = learner.respond(bundle, &specs[step % specs.len()], at);
+                correct += usize::from(ok);
+                total += 1;
+            }
+            for (k, days) in [0i64, 7, 30].into_iter().enumerate() {
+                let at = Timestamp(end.0 + days * DAY_MS);
+                sums[k + 1] += kcs
+                    .iter()
+                    .map(|kc| learner.recall(bundle, &specs, kc, at))
+                    .sum::<f64>()
+                    / kcs.len() as f64;
+            }
+        }
+        let n = learners as f64;
+        let _ = writeln!(
+            out,
+            "{:12} start {:.3}  end {:.3}  +7d {:.3}  +30d {:.3}  share correct {:.3}",
+            truth.name(),
+            sums[0] / n,
+            sums[1] / n,
+            sums[2] / n,
+            sums[3] / n,
+            correct as f64 / total as f64
+        );
+    }
+    out
+}
+
+/// Exploratory, not part of the pre-registered criteria: where each
+/// strategy spends its answers over the study days, and on which KCs.
+pub fn explore(cells: &[Cell]) -> String {
+    let mut out = String::new();
+    for c in cells {
+        let n = c.runs.len().max(1) as f64;
+        let days = c.runs.first().map_or(0, |r| r.per_day.len());
+        let mut per_day = vec![0.0; days];
+        let mut kc_total: BTreeMap<&KcId, f64> = BTreeMap::new();
+        let mut kc_active_days: BTreeMap<&KcId, f64> = BTreeMap::new();
+        let mut kc_last_day: BTreeMap<&KcId, f64> = BTreeMap::new();
+        for r in &c.runs {
+            for (d, v) in r.per_day.iter().enumerate() {
+                per_day[d] += f64::from(*v) / n;
+            }
+            for (kc, v) in &r.kc_days {
+                *kc_total.entry(kc).or_default() += f64::from(v.iter().sum::<u32>()) / n;
+                *kc_active_days.entry(kc).or_default() +=
+                    v.iter().filter(|x| **x > 0).count() as f64 / n;
+                let last = v
+                    .iter()
+                    .rposition(|x| *x > 0)
+                    .map_or(0.0, |d| d as f64 + 1.0);
+                *kc_last_day.entry(kc).or_default() += last / n;
+            }
+        }
+        let _ = writeln!(out, "{} / {}", c.truth.name(), c.strategy.name());
+        let _ = writeln!(
+            out,
+            "  answers per day: {}",
+            per_day
+                .iter()
+                .map(|v| format!("{v:.0}"))
+                .collect::<Vec<_>>()
+                .join(" ")
+        );
+        for (kc, total) in &kc_total {
+            let short = kc.as_str().rsplit('.').next().unwrap_or("");
+            let _ = writeln!(
+                out,
+                "  {short:16} answers {total:6.1}  days practised {:4.1}  last day {:4.1}",
+                kc_active_days[kc], kc_last_day[kc]
+            );
+        }
+    }
+    out
+}
+
+/// The next slot of `kc`, round-robin.
+fn next_slot(
+    by_kc: &BTreeMap<KcId, Vec<usize>>,
+    cursor: &mut BTreeMap<KcId, usize>,
+    kc: &KcId,
+) -> Option<usize> {
+    let list = by_kc.get(kc).filter(|l| !l.is_empty())?;
+    let c = cursor.entry(kc.clone()).or_insert(0);
+    let i = list[*c % list.len()];
+    *c += 1;
+    Some(i)
+}
+
+/// Exploratory ablation table: retention at +30 days and each strategy's
+/// paired difference against S1 Leitner, per true learner.
+pub fn ablation_report(cells: &[Cell], spec: Spec) -> String {
+    let mut out = String::new();
+    let _ = writeln!(
+        out,
+        "Ablations (exploratory): {} learners, {} answers, seed {}. R30 and the paired difference to S1 Leitner, mean [95% CI].\n",
+        spec.learners, spec.steps, spec.seed
+    );
+    for truth in Truth::ALL {
+        let _ = writeln!(out, "## {}\n", truth.name());
+        let _ = writeln!(out, "| strategy | answered | R30 | − S1 Leitner |");
+        let _ = writeln!(out, "|---|--:|--:|--:|");
+        let leitner = cell(cells, truth, Strategy::Leitner);
+        for &strategy in spec.strategies {
+            let c = cell(cells, truth, strategy);
+            let answered = c.runs.iter().map(|r| r.answered).sum::<usize>() as f64
+                / c.runs.len().max(1) as f64;
+            let diff = if strategy == Strategy::Leitner {
+                "—".to_owned()
+            } else {
+                interval(
+                    bootstrap_mean(&paired(c, leitner, 2), spec.seed, BOOTSTRAP_RESAMPLES).as_ref(),
+                )
+            };
+            let _ = writeln!(
+                out,
+                "| {} | {:.0} | {:.3} | {} |",
+                strategy.name(),
+                answered,
+                mean_of(c, 2),
+                diff
+            );
+        }
+        let _ = writeln!(out);
+    }
+    out
+}
+
+/// Day-by-day view of the first learners under each strategy: answers per
+/// KC that day, the core's progress / R / mastery and the true recall.
+pub fn trace_report(cells: &[Cell], learners: usize) -> String {
+    let mut out = String::new();
+    for c in cells {
+        for (index, r) in c.runs.iter().take(learners).enumerate() {
+            let _ = writeln!(
+                out,
+                "### {} / {} / learner {index}",
+                c.truth.name(),
+                c.strategy.name()
+            );
+            for (day, snapshot) in r.trace.iter().enumerate() {
+                let mut line = format!("d{:02}", day + 1);
+                for (kc, (progress, rr, m, truth)) in snapshot {
+                    let short: String = kc
+                        .as_str()
+                        .rsplit('.')
+                        .next()
+                        .unwrap_or("")
+                        .chars()
+                        .take(8)
+                        .collect();
+                    let n = r
+                        .kc_days
+                        .get(kc)
+                        .and_then(|v| v.get(day))
+                        .copied()
+                        .unwrap_or(0);
+                    let p: String = progress.chars().take(5).collect();
+                    let _ = write!(
+                        line,
+                        " | {short:8} {n:2} {p:5} R{rr:.2} M{m:.2} T{truth:.2}"
+                    );
+                }
+                let _ = writeln!(out, "{line}");
+            }
+        }
+    }
+    out
+}

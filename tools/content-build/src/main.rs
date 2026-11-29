@@ -111,7 +111,16 @@ fn report_command(args: impl Iterator<Item = std::ffi::OsString>) -> ExitCode {
         let written = std::fs::create_dir_all(&out)
             .and_then(|()| std::fs::write(out.join("queue.txt"), &files.queue))
             .and_then(|()| std::fs::write(out.join("tasks.md"), &files.tasks))
-            .and_then(|()| std::fs::write(out.join("hashes.txt"), &files.hashes));
+            .and_then(|()| std::fs::write(out.join("hashes.txt"), &files.hashes))
+            .and_then(|()| {
+                files.topics.iter().try_for_each(|(path, text)| {
+                    let path = out.join(path);
+                    if let Some(dir) = path.parent() {
+                        std::fs::create_dir_all(dir)?;
+                    }
+                    std::fs::write(path, text)
+                })
+            });
         if let Err(e) = written {
             eprintln!("content-build: cannot write {}: {e}", out.display());
             return ExitCode::from(2);
@@ -122,6 +131,10 @@ fn report_command(args: impl Iterator<Item = std::ffi::OsString>) -> ExitCode {
         );
         println!("tasks written to {}", out.join("tasks.md").display());
         println!("hashes written to {}", out.join("hashes.txt").display());
+        println!(
+            "topics written to {}: one file per topic and language",
+            out.join("topics").display()
+        );
     }
     ExitCode::SUCCESS
 }

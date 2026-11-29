@@ -133,7 +133,7 @@ impl L1 {
         }
     }
 
-    fn native(self) -> NativeLanguage {
+    pub(crate) fn native(self) -> NativeLanguage {
         match self {
             Self::Uz => NativeLanguage::Uz,
             Self::Ru => NativeLanguage::Ru,
@@ -520,7 +520,7 @@ impl SimLearner {
         if n == 0.0 { 0.0 } else { sum / n }
     }
 
-    fn answer(
+    pub(crate) fn answer(
         &mut self,
         bundle: &Bundle,
         spec: &SlotSpec,
@@ -739,7 +739,7 @@ impl SimLearner {
     }
 }
 
-fn pick(rng: &mut SplitMix64, n: usize) -> usize {
+pub(crate) fn pick(rng: &mut SplitMix64, n: usize) -> usize {
     if n == 0 {
         0
     } else {
@@ -775,7 +775,7 @@ impl Strategy {
 /// Drives the real `refl-core` planner for one simulated learner: one
 /// 25-minute session at a time, lessons folded as `explanation_viewed`,
 /// every answer fed back through `adapt`.
-struct ProductPlanner<'a> {
+pub(crate) struct ProductPlanner<'a> {
     planner: Planner<'a>,
     plan: Option<Plan>,
     history: History,
@@ -784,7 +784,7 @@ struct ProductPlanner<'a> {
 }
 
 impl<'a> ProductPlanner<'a> {
-    fn new(planner: Planner<'a>, seed: u64) -> Self {
+    pub(crate) fn new(planner: Planner<'a>, seed: u64) -> Self {
         Self {
             planner,
             plan: None,
@@ -807,7 +807,7 @@ impl<'a> ProductPlanner<'a> {
     /// The next slot the planner shows at `at`; lessons on the way are
     /// folded into `state` just before `at`.
     #[allow(clippy::too_many_arguments)]
-    fn choose(
+    pub(crate) fn choose(
         &mut self,
         bundle: &Bundle,
         state: &mut State,
@@ -877,7 +877,7 @@ impl<'a> ProductPlanner<'a> {
         None
     }
 
-    fn answered(
+    pub(crate) fn answered(
         &mut self,
         bundle: &Bundle,
         state: &State,

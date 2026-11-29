@@ -88,7 +88,7 @@ impl<'a> Planner<'a> {
         self.entry(kc).map_or(0.0, |e| e.kc.importance.get())
     }
 
-    fn belief(&self, s: &State, kc: &KcId, now: Timestamp) -> Option<Belief> {
+    pub(super) fn belief(&self, s: &State, kc: &KcId, now: Timestamp) -> Option<Belief> {
         self.model.belief(s, self.bundle, kc, now)
     }
 
@@ -104,10 +104,10 @@ impl<'a> Planner<'a> {
             .map(|r| &r.kc)
     }
 
-    /// `P(μ_j > θ*) = Φ((μ_j − θ*)/σ_j)` of one prerequisite.
+    /// `P(μ_j > θ_ready) = Φ((μ_j − θ_ready)/σ_j)` of one prerequisite.
     fn prerequisite_known(&self, s: &State, kc: &KcId, now: Timestamp) -> f64 {
         self.belief(s, kc, now).map_or(0.0, |b| {
-            math::phi((b.mu - self.model.params.mastery_theta) / libm::sqrt(b.var))
+            math::phi((b.mu - self.params.ready_theta) / libm::sqrt(b.var))
         })
     }
 

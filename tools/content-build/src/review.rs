@@ -8,12 +8,13 @@
 //! text built from a template, that run is the literal part around the
 //! substituted words.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
-use refl_core::content::{LangReviews, Review, text_hash};
-use refl_core::item::Item;
+use refl_core::content::{ExplanationTarget, LangReviews, Review, text_hash};
+use refl_core::ids::{InstructionId, KcId, MisconceptionId};
+use refl_core::item::{Item, ItemStatus, KcRole};
 use refl_core::value::{Lang, Localized};
 
 use crate::load::{Content, Sourced};
@@ -36,6 +37,8 @@ pub struct ReviewFiles {
     pub tasks: String,
     /// `hashes.txt`.
     pub hashes: String,
+    /// `topics/<lang>/<kc>.md` and `topics/<lang>/README.md`.
+    pub topics: Vec<(PathBuf, String)>,
 }
 
 /// The sources of the content files, read once.
@@ -226,6 +229,7 @@ pub fn review_files(root: &Path, content: &Content) -> ReviewFiles {
         queue: out,
         tasks: tasks_file(content),
         hashes: hashes_file(content),
+        topics: topic_files(content),
     }
 }
 
@@ -377,34 +381,290 @@ fn tasks_file(content: &Content) -> String {
         );
         let _ = writeln!(out, "\nStimulus: {}", item.body.stimulus().text);
         for lang in LANGS {
-            let status = match item.review.get(lang) {
-                Some(r) if r.is_shown() => format!("reviewed by {}", r.by.as_deref().unwrap_or("")),
-                _ => "draft".to_owned(),
-            };
-            let _ = writeln!(out, "\n### {} [{status}]", name(lang));
-            let instruction = content
-                .instructions
-                .iter()
-                .find(|i| i.value.id == item.instruction)
-                .map_or("—", |i| localized(&i.value.text, lang));
-            let _ = writeln!(out, "\nInstruction: {instruction}");
-            for (n, slot) in item.body.slots().iter().enumerate() {
-                if item.body.slots().len() > 1 {
-                    let _ = writeln!(out, "\nGap {}:", n + 1);
-                }
-                if !slot.options.is_empty() {
-                    let options: Vec<&str> = std::iter::once(slot.answer.as_str())
-                        .chain(slot.options.iter().map(|o| o.text.as_str()))
-                        .collect();
-                    let _ = writeln!(out, "- Options: {}", options.join(" · "));
-                }
-                let _ = writeln!(out, "- Answer: {}", slot.answer);
-                let _ = writeln!(out, "- Why: {}", localized(&slot.why, lang));
-                if let Some(hint) = &slot.hint {
-                    let _ = writeln!(out, "- Hint: {}", localized(hint, lang));
-                }
-            }
+            let _ = writeln!(
+                out,
+                "\n### {} [{}]",
+                name(lang),
+                status_label(item.review.get(lang))
+            );
+            write_task(&mut out, content, item, lang);
         }
     }
     out
+}
+
+/// `draft` or `reviewed by <name>`.
+fn status_label(review: Option<&Review>) -> String {
+    match review {
+        Some(r) if r.is_shown() => format!("reviewed by {}", r.by.as_deref().unwrap_or("")),
+        _ => "draft".to_owned(),
+    }
+}
+
+/// The instruction, options, answer, `why` and `hint` of a task in `lang`.
+fn write_task(out: &mut String, content: &Content, item: &Item, lang: Lang) {
+    let instruction = content
+        .instructions
+        .iter()
+        .find(|i| i.value.id == item.instruction)
+        .map_or("—", |i| localized(&i.value.text, lang));
+    let _ = writeln!(out, "\nInstruction: {instruction}");
+    for (n, slot) in item.body.slots().iter().enumerate() {
+        if item.body.slots().len() > 1 {
+            let _ = writeln!(out, "\nGap {}:", n + 1);
+        }
+        if !slot.options.is_empty() {
+            let options: Vec<&str> = std::iter::once(slot.answer.as_str())
+                .chain(slot.options.iter().map(|o| o.text.as_str()))
+                .collect();
+            let _ = writeln!(out, "- Options: {}", options.join(" · "));
+        }
+        let _ = writeln!(out, "- Answer: {}", slot.answer);
+        let _ = writeln!(out, "- Why: {}", localized(&slot.why, lang));
+        if let Some(hint) = &slot.hint {
+            let _ = writeln!(out, "- Hint: {}", localized(hint, lang));
+        }
+    }
+}
+
+/// One topic in one language: everything a learner sees of a KC, and the
+/// review records that cover it (`topic:<kc>` in `mark-reviewed`).
+#[derive(Debug)]
+pub struct Topic {
+    pub kc: KcId,
+    pub lang: Lang,
+    /// Record keys, in reading order, that have text in the language.
+    pub keys: Vec<String>,
+    /// `topics/<lang>/<kc>.md`.
+    pub text: String,
+    /// Every record is reviewed in the language.
+    pub done: bool,
+}
+
+/// The topic of `kc` in `lang`: the KC title and explanations, the
+/// instructions of its live tasks, the misconceptions those tasks diagnose
+/// with their titles and explanations, and the review groups of the tasks
+/// (whole: a group is reviewed as one text). The same records the live
+/// conditions read (`status.rs`), so marking a topic marks what it needs.
+#[must_use]
+#[allow(clippy::too_many_lines)] // one section after another, in reading order
+pub fn topic(content: &Content, kc: &KcId, lang: Lang) -> Topic {
+    let covered: BTreeMap<String, Covered<'_>> = covered(content)
+        .into_iter()
+        .filter(|c| c.lang == lang)
+        .map(|c| (c.key.clone(), c))
+        .collect();
+    let mut keys: Vec<String> = Vec::new();
+    let mut text = String::new();
+    let add = |keys: &mut Vec<String>, key: String| {
+        if covered.contains_key(&key) && !keys.contains(&key) {
+            keys.push(key);
+        }
+    };
+    let entry = content.kcs.iter().map(|k| &k.value).find(|k| &k.id == kc);
+    let title = entry
+        .and_then(|k| k.title.get(lang))
+        .unwrap_or("(no title)");
+    let _ = writeln!(text, "# {title}\n\n`{kc}` · {}", name(lang));
+    let _ = writeln!(
+        text,
+        "\nRead everything below. If it is right, confirm the whole topic:\n\n    \
+         just mark-reviewed --by <your name> --lang {} topic:{kc}\n\n\
+         If something is wrong, do not mark it: send the task id and what to change.",
+        name(lang)
+    );
+    if let Some(k) = entry {
+        let _ = writeln!(
+            text,
+            "\n## Title [{}]\n\n{title}",
+            status_label(k.review.get(lang))
+        );
+        add(&mut keys, format!("kc:{kc}"));
+    }
+    let explanations = |target: &ExplanationTarget| {
+        let mut found: Vec<_> = content
+            .explanations
+            .iter()
+            .map(|e| &e.value)
+            .filter(|e| &e.target == target && e.lang == lang)
+            .collect();
+        found.sort_by_key(|e| (e.depth, e.id.clone()));
+        found
+    };
+    let write_explanation =
+        |text: &mut String, x: &refl_core::content::Explanation, level: &str| {
+            let depth = format!("{:?}", x.depth).to_lowercase();
+            let _ = writeln!(
+                text,
+                "\n{level} Explanation ({depth}) [{}]\n\n{}",
+                status_label(Some(&x.review)),
+                x.body
+            );
+            if let Some(c) = &x.l1_contrast {
+                let _ = writeln!(text, "\nNative-language contrast: {c}");
+            }
+            for e in &x.examples {
+                let _ = writeln!(text, "- {}", e.text);
+            }
+        };
+    for x in explanations(&ExplanationTarget::Kc(kc.clone())) {
+        write_explanation(&mut text, x, "##");
+        add(&mut keys, format!("explanation:{}", x.id));
+    }
+    let primary = |item: &Item| {
+        item.body.slots().iter().any(|s| {
+            s.kcs
+                .iter()
+                .any(|k| &k.kc == kc && k.role == KcRole::Primary)
+        })
+    };
+    let mut items: Vec<&Item> = content
+        .items
+        .iter()
+        .map(|i| &i.value)
+        .filter(|i| i.status == ItemStatus::Live && primary(i))
+        .collect();
+    items.sort_by(|a, b| a.id.cmp(&b.id));
+    let instructions: BTreeSet<&InstructionId> = items.iter().map(|i| &i.instruction).collect();
+    if !instructions.is_empty() {
+        let _ = writeln!(text, "\n## Instructions");
+        for id in instructions {
+            if let Some(ins) = content
+                .instructions
+                .iter()
+                .map(|i| &i.value)
+                .find(|i| &i.id == id)
+            {
+                let _ = writeln!(
+                    text,
+                    "- [{}] {}",
+                    status_label(ins.review.get(lang)),
+                    localized(&ins.text, lang)
+                );
+                add(&mut keys, format!("instruction:{id}"));
+            }
+        }
+    }
+    let diagnosed: BTreeSet<&MisconceptionId> = items
+        .iter()
+        .flat_map(|i| i.body.slots())
+        .filter(|s| {
+            s.kcs
+                .iter()
+                .any(|k| &k.kc == kc && k.role == KcRole::Primary)
+        })
+        .flat_map(|s| {
+            s.options
+                .iter()
+                .filter_map(|o| o.misconception.as_ref())
+                .chain(s.expected_wrong.iter().map(|w| &w.misconception))
+        })
+        .collect();
+    if !diagnosed.is_empty() {
+        let _ = writeln!(text, "\n## Mistakes the tasks recognise");
+        for m in diagnosed {
+            let mis = content
+                .misconceptions
+                .iter()
+                .map(|x| &x.value)
+                .find(|x| &x.id == m);
+            let title = mis.and_then(|x| x.title.get(lang)).unwrap_or("(no title)");
+            let status = status_label(mis.and_then(|x| x.review.get(lang)));
+            let _ = writeln!(text, "\n### {title} [{status}]\n\n`{m}`");
+            add(&mut keys, format!("misconception:{m}"));
+            for x in explanations(&ExplanationTarget::Misconception(m.clone())) {
+                write_explanation(&mut text, x, "####");
+                add(&mut keys, format!("explanation:{}", x.id));
+            }
+        }
+    }
+    // Tasks by review group; a group is one text, so all its tasks are shown.
+    let mut groups: BTreeMap<String, Vec<&Item>> = BTreeMap::new();
+    for item in &items {
+        let key = item
+            .review_group
+            .as_ref()
+            .map_or_else(|| format!("item:{}", item.id), |g| format!("group:{g}"));
+        if groups.contains_key(&key) {
+            continue;
+        }
+        let members: Vec<&Item> = match &item.review_group {
+            Some(g) => {
+                let mut m: Vec<&Item> = content
+                    .items
+                    .iter()
+                    .map(|i| &i.value)
+                    .filter(|i| i.review_group.as_ref() == Some(g))
+                    .collect();
+                m.sort_by(|a, b| a.id.cmp(&b.id));
+                m
+            }
+            None => vec![*item],
+        };
+        groups.insert(key, members);
+    }
+    if !groups.is_empty() {
+        let _ = writeln!(text, "\n## Tasks");
+    }
+    for (key, members) in &groups {
+        let _ = writeln!(text, "\n### {key} · {} task(s)", members.len());
+        for item in members {
+            let _ = writeln!(
+                text,
+                "\n#### {} · {} · difficulty {} [{}]\n\nStimulus: {}",
+                item.id,
+                format!("{:?}", item.body.tag()).to_lowercase(),
+                item.difficulty.get(),
+                status_label(item.review.get(lang)),
+                item.body.stimulus().text
+            );
+            write_task(&mut text, content, item, lang);
+        }
+        add(&mut keys, key.clone());
+    }
+    let done = keys.iter().all(|k| {
+        covered
+            .get(k)
+            .is_some_and(|c| !c.reviews.is_empty() && c.reviews.iter().all(|r| r.is_shown()))
+    });
+    Topic {
+        kc: kc.clone(),
+        lang,
+        keys,
+        text,
+        done,
+    }
+}
+
+/// Every topic (KCs that are not observed-only) in every language, and an
+/// index per language: `topics/<lang>/README.md`.
+#[must_use]
+pub fn topic_files(content: &Content) -> Vec<(PathBuf, String)> {
+    let mut files = Vec::new();
+    let kcs: BTreeSet<&KcId> = content
+        .kcs
+        .iter()
+        .filter(|k| !k.value.observed_only)
+        .map(|k| &k.value.id)
+        .collect();
+    for lang in LANGS {
+        let mut index = format!(
+            "# Topics to read ({})\n\nOne file per topic. Read it, then confirm it with the command at its top.\n\n",
+            name(lang)
+        );
+        for kc in &kcs {
+            let t = topic(content, kc, lang);
+            let mark = if t.done { "x" } else { " " };
+            let _ = writeln!(index, "- [{mark}] [{kc}]({kc}.md)");
+            files.push((
+                PathBuf::from(format!("topics/{}/{kc}.md", name(lang))),
+                t.text,
+            ));
+        }
+        files.push((
+            PathBuf::from(format!("topics/{}/README.md", name(lang))),
+            index,
+        ));
+    }
+    files
 }

@@ -602,15 +602,16 @@ fn a1_core_graph_is_compiled() {
     ] {
         assert!(misconceptions.contains(mis), "{mis}");
     }
-    assert_eq!(misconceptions.len(), 18);
-    assert_eq!(
+    // The starter set; the bank (content/a1-core/bank/) adds more.
+    assert!(misconceptions.len() >= 18, "{}", misconceptions.len());
+    assert!(
         bundle
             .content
             .misconceptions
             .iter()
             .filter(|m| m.origin == MisconceptionOrigin::L1Transfer)
-            .count(),
-        15
+            .count()
+            >= 15
     );
 }
 
@@ -1023,4 +1024,54 @@ fn lexeme_bank_and_layout_are_compiled() {
         .map(|entry| (entry.layout_x, entry.layout_y))
         .collect();
     assert_eq!(positions.len(), live.len(), "live nodes overlap");
+}
+
+/// `topic:<kc>` marks exactly what the topic file shows, and that is what the
+/// live conditions read: a topic with enough tasks goes live after one mark
+/// per language, and its file then reports it done.
+#[test]
+fn marking_a_topic_makes_it_live() {
+    let root = std::env::temp_dir().join(format!("refl-topic-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    copy_dir(&repo().join("content"), &root);
+    let opts = Options::new(&root);
+    let kc = "en.gram.pronoun.subject";
+    for lang in [Lang::Ru, Lang::En] {
+        let (content, diags) = content_build::load::load(&opts.content, &opts.nickel).unwrap();
+        assert!(diags.is_empty(), "{diags:?}");
+        let marked = content_build::ledger::mark_reviewed(
+            &content,
+            &opts.reviews,
+            "test",
+            lang,
+            &content_build::ledger::Selection::Records(vec![format!("topic:{kc}")]),
+        )
+        .unwrap();
+        assert!(
+            marked.iter().any(|k| k == &format!("kc:{kc}")),
+            "{marked:?}"
+        );
+        assert!(marked.iter().any(|k| k.starts_with("group:")), "{marked:?}");
+    }
+    let out = run(&root);
+    assert!(!out.report.has_errors(), "{}", out.report);
+    let bundle = out.bundle.expect("bundle");
+    let status = bundle
+        .content
+        .kcs
+        .iter()
+        .find(|k| k.kc.id.as_str() == kc)
+        .map(|k| k.status);
+    assert_eq!(status, Some(KcStatus::Live), "{}", out.report);
+    // The ledger applied, as `report --review` sees the content.
+    let (_, content) = content_build::build_with_content(&opts).unwrap();
+    let id = content
+        .kcs
+        .iter()
+        .map(|k| &k.value.id)
+        .find(|id| id.as_str() == kc)
+        .unwrap();
+    assert!(content_build::review::topic(&content, id, Lang::Ru).done);
+    assert!(!content_build::review::topic(&content, id, Lang::Uz).done);
+    let _ = std::fs::remove_dir_all(&root);
 }

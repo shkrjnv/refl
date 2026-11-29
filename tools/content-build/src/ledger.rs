@@ -170,7 +170,8 @@ pub enum Selection {
     /// Every record with text in the language.
     All,
     /// Records by id (`expl.x.short.ru`, `en.gram.noun.countability`) or by
-    /// full key (`kc:en.gram.noun.countability`), or a `review_group` name.
+    /// full key (`kc:en.gram.noun.countability`), a `review_group` name, or
+    /// `topic:<kc>`: every record the topic file of the language shows.
     Records(Vec<String>),
 }
 
@@ -202,9 +203,23 @@ pub fn mark_reviewed(
             let mut chosen = Vec::new();
             for s in selectors {
                 let before = chosen.len();
-                chosen.extend(covered.iter().filter(|c| {
-                    c.key == *s || c.key.split_once(':').is_some_and(|(_, id)| id == s)
-                }));
+                if let Some(kc) = s.strip_prefix("topic:") {
+                    // Everything the topic file of that language shows.
+                    let Some(id) = content
+                        .kcs
+                        .iter()
+                        .map(|k| &k.value.id)
+                        .find(|id| id.as_str() == kc)
+                    else {
+                        return Err(format!("`{kc}` is no KC"));
+                    };
+                    let keys = crate::review::topic(content, id, lang).keys;
+                    chosen.extend(covered.iter().filter(|c| keys.contains(&c.key)));
+                } else {
+                    chosen.extend(covered.iter().filter(|c| {
+                        c.key == *s || c.key.split_once(':').is_some_and(|(_, id)| id == s)
+                    }));
+                }
                 if chosen.len() == before {
                     return Err(format!("`{s}` is no record with text in {lang:?}"));
                 }
