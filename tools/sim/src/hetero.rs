@@ -302,6 +302,13 @@ pub fn slots(bundle: &Bundle) -> Vec<SlotSpec> {
     out
 }
 
+/// Ceiling on memory stability, in days (validation v6). Before v6 each
+/// spaced practice multiplied stability by 1.6 without a limit, so hetero
+/// learners practised on many days forgot nothing in 30 days. With the
+/// ceiling a KC practised to saturation keeps exp(−forget/2) of its gain
+/// after 30 days without practice: 0.41–0.74 by archetype.
+pub(crate) const MAX_STABILITY_DAYS: f64 = 60.0;
+
 #[derive(Debug, Clone)]
 pub struct SimLearner {
     pub archetype: Archetype,
@@ -459,10 +466,15 @@ impl SimLearner {
             .is_none_or(|last| Self::days(*last, at) >= 0.5);
         if let Some(stability) = self.stability.get_mut(kc) {
             if spaced && self.last.contains_key(kc) {
-                *stability *= 1.6;
+                // Spaced practice grows stability, with diminishing returns
+                // near the ceiling (v6): ×1.6 while stability is small,
+                // less as it approaches MAX_STABILITY_DAYS, never above it.
+                let room = 1.0 - *stability / MAX_STABILITY_DAYS;
+                *stability *= 1.0 + 0.6 * room.max(0.0);
             } else if !spaced {
                 *stability += 0.1;
             }
+            *stability = stability.min(MAX_STABILITY_DAYS);
         } else {
             self.stability.insert(kc.clone(), 1.0);
         }
@@ -1887,5 +1899,40 @@ mod tests {
         l.active.insert(mis, 0.0);
         assert!((l.skill(&kc, at) - learned).abs() < 1e-12);
         assert!(learned > -1.0);
+    }
+
+    #[test]
+    fn stability_saturates_at_the_ceiling() {
+        let (mut l, kc, _) = learner();
+        let mut at = Timestamp(0);
+        for _ in 0..200 {
+            l.practise(&kc, at, 1.0);
+            at = Timestamp(at.0 + DAY_MS);
+        }
+        let s = l.stability[&kc];
+        assert!(s <= MAX_STABILITY_DAYS, "{s}");
+        assert!(s > 0.9 * MAX_STABILITY_DAYS, "{s}");
+    }
+
+    #[test]
+    fn a_saturated_skill_is_still_forgotten_over_30_days() {
+        let (mut l, kc, _) = learner();
+        l.learn_rate = 0.5;
+        l.forget_rate = 0.9;
+        l.active.clear();
+        let mut at = Timestamp(0);
+        for _ in 0..200 {
+            l.practise(&kc, at, 1.0);
+            at = Timestamp(at.0 + DAY_MS);
+        }
+        let last = Timestamp(at.0 - DAY_MS);
+        let now = l.learned_skill(&kc, last);
+        let later = l.learned_skill(&kc, Timestamp(last.0 + 30 * DAY_MS));
+        let base = -1.0;
+        let kept = (later - base) / (now - base);
+        assert!(
+            (kept - libm::exp(-0.9 * 30.0 / MAX_STABILITY_DAYS)).abs() < 1e-9,
+            "{kept}"
+        );
     }
 }
