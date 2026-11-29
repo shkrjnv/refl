@@ -41,6 +41,9 @@ const PLANNER_NAME: &str = "session-prototype-7";
 /// Parameters of the prototype session builder with their starting values
 /// (`docs/04-placement-planner.md`, «Сборка сессии в прототипе»). They are
 /// part of the planner version.
+// Each bool is an independent, documented rule switch of docs/04; an enum of
+// modes would hide which rules a version runs.
+#[allow(clippy::struct_excessive_bools)]
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Params {
     /// Reviews take at most this share of the budget.
