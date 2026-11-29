@@ -1,0 +1,1187 @@
+[
+ {
+  "topic": "en.gram.quantifier.some-any",
+  "group": "some-any",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.quantifier.some-in-negative-or-question",
+    "title": {
+     "en": "Using some instead of any in negative sentences or ordinary questions",
+     "ru": "Использование some вместо any в отрицаниях и обычных вопросах",
+     "uz": "Boʻlishsiz gap va oddiy savollarda any oʻrnida some ishlatilgan"
+    },
+    "affects": [
+     "en.gram.quantifier.some-any"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.45
+    },
+    "micro": {
+     "en": "Use *any* instead of *some* in negative sentences (*I don't have any money*) and ordinary questions (*Are there any eggs?*).",
+     "ru": "В отрицательных предложениях (*I don't have any money*) и обычных вопросах (*Are there any eggs?*) вместо *some* ставится *any*.",
+     "uz": "Boʻlishsiz gaplarda (*I don't have any money*) va oddiy savollarda (*Are there any eggs?*) *some* oʻrnida *any* ishlatiladi."
+    }
+   },
+   {
+    "id": "en.mis.quantifier.any-in-affirmative-or-offer",
+    "title": {
+     "en": "Using any instead of some in affirmative sentences or offers/requests",
+     "ru": "Использование any вместо some в утверждениях и вежливых предложениях/просьбах",
+     "uz": "Boʻlishli gap va taklif/iltimoslarda some oʻrnida any ishlatilgan"
+    },
+    "affects": [
+     "en.gram.quantifier.some-any"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "micro": {
+     "en": "Use *some* in affirmative sentences (*There are some apples*) and in offers or requests (*Would you like some tea?*, *Can I have some water?*).",
+     "ru": "В утверждениях (*There are some apples*) и в вежливых предложениях или просьбах (*Would you like some tea?*, *Can I have some water?*) используется *some*.",
+     "uz": "Boʻlishli gaplarda (*There are some apples*) hamda taklif va iltimoslarda (*Would you like some tea?*, *Can I have some water?*) *some* ishlatiladi."
+    }
+   },
+   {
+    "id": "en.mis.quantifier.a-instead-of-some-any",
+    "title": {
+     "en": "Using singular a/an before plural or uncountable nouns instead of some/any",
+     "ru": "Артикль a/an перед множественным числом или неисчисляемым вместо some/any",
+     "uz": "Koʻplik yoki sanalmaydigan otdan oldin some/any oʻrnida a/an ishlatilgan"
+    },
+    "affects": [
+     "en.gram.quantifier.some-any"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "micro": {
+     "en": "Never use *a* or *an* with plural nouns (*apples*, *eggs*) or uncountable nouns (*money*, *water*) — use *some* or *any*.",
+     "ru": "Артикли *a* и *an* нельзя ставить перед множественным числом (*apples*, *eggs*) и неисчисляемыми словами (*money*, *water*) — используйте *some* или *any*.",
+     "uz": "Koʻplikdagi (*apples*, *eggs*) va sanalmaydigan (*money*, *water*) otlardan oldin *a* yoki *an* qoʻyilmaydi — *some* yoki *any* ishlating."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "some-any.affirmative",
+    "difficulty": 1,
+    "stimulus": "There are ___ fresh apples on the kitchen table.",
+    "answer": "some",
+    "options": [
+     {
+      "text": "any",
+      "misconception": "en.mis.quantifier.any-in-affirmative-or-offer"
+     },
+     {
+      "text": "a",
+      "misconception": "en.mis.quantifier.a-instead-of-some-any"
+     }
+    ],
+    "hint": {
+     "en": "This is an affirmative sentence with plural apples, so use some.",
+     "ru": "Это утвердительное предложение со словом apples во множественном числе, поэтому нужно some.",
+     "uz": "Bu *apples* koʻplik oti bilan kelgan boʻlishli gap, shuning uchun *some* kerak."
+    },
+    "why": {
+     "en": "In an affirmative sentence, use some before fresh apples: There are some fresh apples on the kitchen table.",
+     "ru": "В утвердительном предложении перед *fresh apples* ставится *some*: *There are some fresh apples on the kitchen table.*",
+     "uz": "Boʻlishli gapda *fresh apples* dan oldin *some* ishlatiladi: *There are some fresh apples on the kitchen table.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "some-any.negative",
+    "difficulty": 1,
+    "stimulus": "I don't have ___ money in my pocket today.",
+    "answer": "any",
+    "options": [
+     {
+      "text": "some",
+      "misconception": "en.mis.quantifier.some-in-negative-or-question"
+     },
+     {
+      "text": "a",
+      "misconception": "en.mis.quantifier.a-instead-of-some-any"
+     }
+    ],
+    "hint": {
+     "en": "Don't makes the sentence negative, so choose any.",
+     "ru": "Глагол don't делает предложение отрицательным, поэтому выберите any.",
+     "uz": "*don't* gapni boʻlishsiz qiladi, shuning uchun *any* ni tanlang."
+    },
+    "why": {
+     "en": "In a negative sentence (don't have), use any: I don't have any money in my pocket today.",
+     "ru": "В отрицании (*don't have*) используется *any*: *I don't have any money in my pocket today.*",
+     "uz": "Boʻlishsiz gapda (*don't have*) *any* ishlatiladi: *I don't have any money in my pocket today.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "some-any.question",
+    "difficulty": 2,
+    "stimulus": "Are there ___ eggs in the fridge for breakfast?",
+    "answer": "any",
+    "options": [
+     {
+      "text": "some",
+      "misconception": "en.mis.quantifier.some-in-negative-or-question"
+     },
+     {
+      "text": "an",
+      "misconception": "en.mis.quantifier.a-instead-of-some-any"
+     }
+    ],
+    "hint": {
+     "en": "In an ordinary question asking if something exists, use any.",
+     "ru": "В обычном вопросе о наличии предмета используется any.",
+     "uz": "Narsa bor-yoʻqligini soʻraydigan oddiy savolda *any* ishlatiladi."
+    },
+    "why": {
+     "en": "In an ordinary question (Are there...?), use any: Are there any eggs in the fridge for breakfast?",
+     "ru": "В обычном вопросе (*Are there...?*) ставится *any*: *Are there any eggs in the fridge for breakfast?*",
+     "uz": "Oddiy savolda (*Are there...?*) *any* qoʻyiladi: *Are there any eggs in the fridge for breakfast?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "some-any.offer-request",
+    "difficulty": 2,
+    "stimulus": "You look thirsty. Would you like ___ cold water?",
+    "answer": "some",
+    "options": [
+     {
+      "text": "any",
+      "misconception": "en.mis.quantifier.any-in-affirmative-or-offer"
+     },
+     {
+      "text": "a",
+      "misconception": "en.mis.quantifier.a-instead-of-some-any"
+     }
+    ],
+    "hint": {
+     "en": "Would you like...? is a polite offer, so use some even in a question.",
+     "ru": "Would you like...? — это вежливое предложение, поэтому даже в вопросе ставится some.",
+     "uz": "*Would you like...?* — bu taklif, shuning uchun savol boʻlsa ham *some* ishlatiladi."
+    },
+    "why": {
+     "en": "In a polite offer (Would you like...?), use some: Would you like some cold water?",
+     "ru": "В вежливом предложении (*Would you like...?*) используется *some*: *Would you like some cold water?*",
+     "uz": "Taklif gapida (*Would you like...?*) *some* ishlatiladi: *Would you like some cold water?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "some-any.offer-request",
+    "difficulty": 3,
+    "stimulus": "Excuse me, can I have ___ warm bread with my soup?",
+    "answer": "some",
+    "options": [
+     {
+      "text": "any",
+      "misconception": "en.mis.quantifier.any-in-affirmative-or-offer"
+     },
+     {
+      "text": "a",
+      "misconception": "en.mis.quantifier.a-instead-of-some-any"
+     }
+    ],
+    "hint": {
+     "en": "Can I have...? is a polite request, so use some.",
+     "ru": "Can I have...? — это вежливая просьба, поэтому используется some.",
+     "uz": "*Can I have...?* — bu iltimos, shuning uchun *some* ishlatiladi."
+    },
+    "why": {
+     "en": "In a polite request (Can I have...?), use some: Excuse me, can I have some warm bread with my soup?",
+     "ru": "В вежливой просьбе (*Can I have...?*) ставится *some*: *Excuse me, can I have some warm bread with my soup?*",
+     "uz": "Iltimos gapida (*Can I have...?*) *some* qoʻyiladi: *Excuse me, can I have some warm bread with my soup?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "some-any.negative",
+    "difficulty": 3,
+    "stimulus": "There isn't ___ milk in the bottle, so let's buy more.",
+    "answer": "any",
+    "options": [
+     {
+      "text": "some",
+      "misconception": "en.mis.quantifier.some-in-negative-or-question"
+     },
+     {
+      "text": "a",
+      "misconception": "en.mis.quantifier.a-instead-of-some-any"
+     }
+    ],
+    "hint": {
+     "en": "Isn't is negative, so use any before milk.",
+     "ru": "Форма isn't отрицательная, поэтому перед словом milk нужно any.",
+     "uz": "*isn't* boʻlishsiz shakl, shuning uchun *milk* dan oldin *any* kerak."
+    },
+    "why": {
+     "en": "In a negative sentence (There isn't...), use any: There isn't any milk in the bottle, so let's buy more.",
+     "ru": "В отрицательном предложении (*There isn't...*) используется *any*: *There isn't any milk in the bottle, so let's buy more.*",
+     "uz": "Boʻlishsiz gapda (*There isn't...*) *any* ishlatiladi: *There isn't any milk in the bottle, so let's buy more.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "some-any.affirmative",
+    "difficulty": 1,
+    "stimulus": "Lola has ___ (some / any) colorful pencils in her bag.",
+    "answer": "some",
+    "accepted": [
+     "some"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "any",
+      "misconception": "en.mis.quantifier.any-in-affirmative-or-offer"
+     },
+     {
+      "pattern": "a",
+      "misconception": "en.mis.quantifier.a-instead-of-some-any"
+     }
+    ],
+    "hint": {
+     "en": "Use some in an affirmative sentence with plural pencils.",
+     "ru": "В утвердительном предложении со словом pencils во множественном числе напишите some.",
+     "uz": "*pencils* koʻplik oti bilan kelgan boʻlishli gapda *some* yozing."
+    },
+    "why": {
+     "en": "In an affirmative sentence, use some: Lola has some colorful pencils in her bag.",
+     "ru": "В утвердительном предложении ставится *some*: *Lola has some colorful pencils in her bag.*",
+     "uz": "Boʻlishli gapda *some* ishlatiladi: *Lola has some colorful pencils in her bag.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "some-any.negative",
+    "difficulty": 1,
+    "stimulus": "We don't have ___ (some / any) English lessons on Sunday.",
+    "answer": "any",
+    "accepted": [
+     "any"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "some",
+      "misconception": "en.mis.quantifier.some-in-negative-or-question"
+     },
+     {
+      "pattern": "a",
+      "misconception": "en.mis.quantifier.a-instead-of-some-any"
+     }
+    ],
+    "hint": {
+     "en": "Use any after don't have.",
+     "ru": "После отрицания don't have напишите any.",
+     "uz": "*don't have* boʻlishsiz shaklidan keyin *any* yozing."
+    },
+    "why": {
+     "en": "In a negative sentence (don't have), use any: We don't have any English lessons on Sunday.",
+     "ru": "В отрицании (*don't have*) используется *any*: *We don't have any English lessons on Sunday.*",
+     "uz": "Boʻlishsiz gapda (*don't have*) *any* ishlatiladi: *We don't have any English lessons on Sunday.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "some-any.question",
+    "difficulty": 2,
+    "stimulus": "Do you have ___ (some / any) brothers or sisters?",
+    "answer": "any",
+    "accepted": [
+     "any"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "some",
+      "misconception": "en.mis.quantifier.some-in-negative-or-question"
+     },
+     {
+      "pattern": "a",
+      "misconception": "en.mis.quantifier.a-instead-of-some-any"
+     }
+    ],
+    "hint": {
+     "en": "In a standard question (Do you have...?), use any.",
+     "ru": "В обычном вопросе (Do you have...?) используется any.",
+     "uz": "Oddiy savolda (*Do you have...?*) *any* ishlatiladi."
+    },
+    "why": {
+     "en": "In an ordinary question, use any: Do you have any brothers or sisters?",
+     "ru": "В обычном вопросе ставится *any*: *Do you have any brothers or sisters?*",
+     "uz": "Oddiy savolda *any* qoʻyiladi: *Do you have any brothers or sisters?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "some-any.offer-request",
+    "difficulty": 2,
+    "stimulus": "Would you like ___ (some / any) green tea after dinner?",
+    "answer": "some",
+    "accepted": [
+     "some"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "any",
+      "misconception": "en.mis.quantifier.any-in-affirmative-or-offer"
+     },
+     {
+      "pattern": "a",
+      "misconception": "en.mis.quantifier.a-instead-of-some-any"
+     }
+    ],
+    "hint": {
+     "en": "Offering tea with Would you like...? takes some.",
+     "ru": "При угощении (Would you like...?) используется some.",
+     "uz": "Choy taklif qilganda (*Would you like...?*) *some* ishlatiladi."
+    },
+    "why": {
+     "en": "In an offer (Would you like...?), use some: Would you like some green tea after dinner?",
+     "ru": "В предложении угощения (*Would you like...?*) используется *some*: *Would you like some green tea after dinner?*",
+     "uz": "Taklif gapida (*Would you like...?*) *some* ishlatiladi: *Would you like some green tea after dinner?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "some-any.offer-request",
+    "difficulty": 3,
+    "stimulus": "Can I have ___ (some / any) paper to write my name?",
+    "answer": "some",
+    "accepted": [
+     "some"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "any",
+      "misconception": "en.mis.quantifier.any-in-affirmative-or-offer"
+     },
+     {
+      "pattern": "a",
+      "misconception": "en.mis.quantifier.a-instead-of-some-any"
+     }
+    ],
+    "hint": {
+     "en": "Asking politely with Can I have...? uses some.",
+     "ru": "В вежливой просьбе (Can I have...?) используется some.",
+     "uz": "Muloyim iltimosda (*Can I have...?*) *some* ishlatiladi."
+    },
+    "why": {
+     "en": "In a polite request (Can I have...?), use some: Can I have some paper to write my name?",
+     "ru": "В вежливой просьбе (*Can I have...?*) ставится *some*: *Can I have some paper to write my name?*",
+     "uz": "Muloyim iltimosda (*Can I have...?*) *some* ishlatiladi: *Can I have some paper to write my name?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "some-any.negative",
+    "difficulty": 3,
+    "stimulus": "Timur doesn't need ___ (some / any) help with his homework.",
+    "answer": "any",
+    "accepted": [
+     "any"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "some",
+      "misconception": "en.mis.quantifier.some-in-negative-or-question"
+     },
+     {
+      "pattern": "a",
+      "misconception": "en.mis.quantifier.a-instead-of-some-any"
+     }
+    ],
+    "hint": {
+     "en": "Doesn't need is negative, so write any.",
+     "ru": "Глагол doesn't need отрицательный, поэтому напишите any.",
+     "uz": "*doesn't need* boʻlishsiz shakl, shuning uchun *any* yozing."
+    },
+    "why": {
+     "en": "In a negative sentence (doesn't need), use any: Timur doesn't need any help with his homework.",
+     "ru": "В отрицании (*doesn't need*) используется *any*: *Timur doesn't need any help with his homework.*",
+     "uz": "Boʻlishsiz gapda (*doesn't need*) *any* ishlatiladi: *Timur doesn't need any help with his homework.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.quantifier.much-many",
+  "group": "much-many",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.quantifier.a-instead-of-much-many",
+    "title": {
+     "en": "Using a/an instead of much or many before plural or uncountable nouns",
+     "ru": "Использование a/an вместо much или many перед множественным числом или неисчисляемым",
+     "uz": "Koʻplik yoki sanalmaydigan otdan oldin much yoki many oʻrnida a/an ishlatilgan"
+    },
+    "affects": [
+     "en.gram.quantifier.much-many"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "micro": {
+     "en": "Use *many* before plural countable nouns (*many books*, *How many brothers?*) and *much* before uncountable nouns (*much water*, *How much money?*), never *a* or *an*.",
+     "ru": "Перед исчисляемыми во множественном числе ставится *many* (*many books*, *How many brothers?*), а перед неисчисляемыми — *much* (*much water*, *How much money?*), но не *a/an*.",
+     "uz": "Koʻplikdagi sanaladigan otlardan oldin *many* (*many books*, *How many brothers?*), sanalmaydigan otlardan oldin *much* (*much water*, *How much money?*) ishlatiladi, *a* yoki *an* emas."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "much-many.how-question",
+    "difficulty": 1,
+    "stimulus": "How ___ brothers and sisters do you have?",
+    "answer": "many",
+    "options": [
+     {
+      "text": "much",
+      "misconception": "en.mis.quantifier.much-many"
+     },
+     {
+      "text": "a",
+      "misconception": "en.mis.quantifier.a-instead-of-much-many"
+     }
+    ],
+    "hint": {
+     "en": "Brothers and sisters are plural countable nouns, so use many.",
+     "ru": "Brothers и sisters — исчисляемые во множественном числе, поэтому нужно many.",
+     "uz": "*brothers* va *sisters* — koʻplikdagi sanaladigan otlar, shuning uchun *many* kerak."
+    },
+    "why": {
+     "en": "With plural countable nouns (brothers and sisters), use many: How many brothers and sisters do you have?",
+     "ru": "С исчисляемыми во множественном числе (*brothers and sisters*) используется *many*: *How many brothers and sisters do you have?*",
+     "uz": "Koʻplikdagi sanaladigan otlar (*brothers and sisters*) bilan *many* ishlatiladi: *How many brothers and sisters do you have?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "much-many.how-question",
+    "difficulty": 1,
+    "stimulus": "How ___ water do you drink every day?",
+    "answer": "much",
+    "options": [
+     {
+      "text": "many",
+      "misconception": "en.mis.quantifier.much-many"
+     },
+     {
+      "text": "a",
+      "misconception": "en.mis.quantifier.a-instead-of-much-many"
+     }
+    ],
+    "hint": {
+     "en": "Water is an uncountable noun, so use much.",
+     "ru": "Water — неисчисляемое существительное, поэтому используется much.",
+     "uz": "*water* — sanalmaydigan ot, shuning uchun *much* ishlatiladi."
+    },
+    "why": {
+     "en": "With an uncountable noun (water), use much: How much water do you drink every day?",
+     "ru": "С неисчисляемым существительным (*water*) ставится *much*: *How much water do you drink every day?*",
+     "uz": "Sanalmaydigan ot (*water*) bilan *much* qoʻyiladi: *How much water do you drink every day?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "much-many.negative",
+    "difficulty": 2,
+    "stimulus": "Hurry up! We don't have ___ time before the lesson starts.",
+    "answer": "much",
+    "options": [
+     {
+      "text": "many",
+      "misconception": "en.mis.quantifier.much-many"
+     },
+     {
+      "text": "a",
+      "misconception": "en.mis.quantifier.a-instead-of-much-many"
+     }
+    ],
+    "hint": {
+     "en": "Time is uncountable here, so choose much in the negative sentence.",
+     "ru": "Слово time здесь неисчисляемое, поэтому в отрицании выберите much.",
+     "uz": "*time* bu yerda sanalmaydigan ot, shuning uchun boʻlishsiz gapda *much* ni tanlang."
+    },
+    "why": {
+     "en": "For uncountable time in a negative sentence, use much: We don't have much time before the lesson starts.",
+     "ru": "С неисчисляемым *time* в отрицании используется *much*: *We don't have much time before the lesson starts.*",
+     "uz": "Boʻlishsiz gapda sanalmaydigan *time* bilan *much* ishlatiladi: *We don't have much time before the lesson starts.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "much-many.negative",
+    "difficulty": 2,
+    "stimulus": "There aren't ___ students in the library on Sunday.",
+    "answer": "many",
+    "options": [
+     {
+      "text": "much",
+      "misconception": "en.mis.quantifier.much-many"
+     },
+     {
+      "text": "a",
+      "misconception": "en.mis.quantifier.a-instead-of-much-many"
+     }
+    ],
+    "hint": {
+     "en": "Students is a plural countable noun, so use many.",
+     "ru": "Students — исчисляемое существительное во множественном числе, поэтому нужно many.",
+     "uz": "*students* — koʻplikdagi sanaladigan ot, shuning uchun *many* kerak."
+    },
+    "why": {
+     "en": "With plural countable students, use many: There aren't many students in the library on Sunday.",
+     "ru": "С исчисляемым во множественном числе (*students*) ставится *many*: *There aren't many students in the library on Sunday.*",
+     "uz": "Koʻplikdagi sanaladigan *students* oti bilan *many* ishlatiladi: *There aren't many students in the library on Sunday.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "much-many.how-question",
+    "difficulty": 3,
+    "stimulus": "How ___ money do you need for this English dictionary?",
+    "answer": "much",
+    "options": [
+     {
+      "text": "many",
+      "misconception": "en.mis.quantifier.much-many"
+     },
+     {
+      "text": "a",
+      "misconception": "en.mis.quantifier.a-instead-of-much-many"
+     }
+    ],
+    "hint": {
+     "en": "In English, money is uncountable, so it takes much.",
+     "ru": "В английском слово money неисчисляемое, поэтому с ним ставится much.",
+     "uz": "Ingliz tilida *money* sanalmaydigan ot, shuning uchun u *much* bilan keladi."
+    },
+    "why": {
+     "en": "Because money is uncountable in English, use much: How much money do you need for this English dictionary?",
+     "ru": "Слово *money* в английском неисчисляемое, поэтому используется *much*: *How much money do you need for this English dictionary?*",
+     "uz": "Ingliz tilida *money* sanalmaydigan ot boʻlgani uchun *much* ishlatiladi: *How much money do you need for this English dictionary?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "much-many.question",
+    "difficulty": 3,
+    "stimulus": "Are there ___ tall trees in the park near your house?",
+    "answer": "many",
+    "options": [
+     {
+      "text": "much",
+      "misconception": "en.mis.quantifier.much-many"
+     },
+     {
+      "text": "a",
+      "misconception": "en.mis.quantifier.a-instead-of-much-many"
+     }
+    ],
+    "hint": {
+     "en": "Tall trees is plural countable, so use many.",
+     "ru": "Tall trees — исчисляемое во множественном числе, поэтому выберите many.",
+     "uz": "*tall trees* — koʻplikdagi sanaladigan ot, shuning uchun *many* ni tanlang."
+    },
+    "why": {
+     "en": "With plural countable tall trees, use many: Are there many tall trees in the park near your house?",
+     "ru": "С исчисляемым во множественном числе (*tall trees*) используется *many*: *Are there many tall trees in the park near your house?*",
+     "uz": "Koʻplikdagi sanaladigan *tall trees* bilan *many* ishlatiladi: *Are there many tall trees in the park near your house?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "much-many.how-question",
+    "difficulty": 1,
+    "stimulus": "How ___ (much / many) English books are on your desk?",
+    "answer": "many",
+    "accepted": [
+     "many"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "much",
+      "misconception": "en.mis.quantifier.much-many"
+     },
+     {
+      "pattern": "a",
+      "misconception": "en.mis.quantifier.a-instead-of-much-many"
+     }
+    ],
+    "hint": {
+     "en": "English books is plural countable, so write many.",
+     "ru": "English books — исчисляемое во множественном числе, поэтому напишите many.",
+     "uz": "*English books* — koʻplikdagi sanaladigan ot, shuning uchun *many* yozing."
+    },
+    "why": {
+     "en": "For plural countable English books, use many: How many English books are on your desk?",
+     "ru": "Для исчисляемого во множественном числе (*English books*) используется *many*: *How many English books are on your desk?*",
+     "uz": "Koʻplikdagi sanaladigan *English books* uchun *many* ishlatiladi: *How many English books are on your desk?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "much-many.how-question",
+    "difficulty": 1,
+    "stimulus": "How ___ (much / many) sugar do you put in your tea?",
+    "answer": "much",
+    "accepted": [
+     "much"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "many",
+      "misconception": "en.mis.quantifier.much-many"
+     },
+     {
+      "pattern": "a",
+      "misconception": "en.mis.quantifier.a-instead-of-much-many"
+     }
+    ],
+    "hint": {
+     "en": "Sugar is uncountable, so write much.",
+     "ru": "Sugar — неисчисляемое существительное, поэтому напишите much.",
+     "uz": "*sugar* — sanalmaydigan ot, shuning uchun *much* yozing."
+    },
+    "why": {
+     "en": "For uncountable sugar, use much: How much sugar do you put in your tea?",
+     "ru": "Для неисчисляемого *sugar* используется *much*: *How much sugar do you put in your tea?*",
+     "uz": "Sanalmaydigan *sugar* uchun *much* ishlatiladi: *How much sugar do you put in your tea?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "much-many.negative",
+    "difficulty": 2,
+    "stimulus": "There isn't ___ (much / many) milk left in the fridge.",
+    "answer": "much",
+    "accepted": [
+     "much"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "many",
+      "misconception": "en.mis.quantifier.much-many"
+     },
+     {
+      "pattern": "a",
+      "misconception": "en.mis.quantifier.a-instead-of-much-many"
+     }
+    ],
+    "hint": {
+     "en": "Milk is uncountable, so use much after isn't.",
+     "ru": "Milk — неисчисляемое существительное, поэтому после isn't нужно much.",
+     "uz": "*milk* — sanalmaydigan ot, shuning uchun *isn't* dan keyin *much* kerak."
+    },
+    "why": {
+     "en": "With uncountable milk, use much: There isn't much milk left in the fridge.",
+     "ru": "С неисчисляемым *milk* используется *much*: *There isn't much milk left in the fridge.*",
+     "uz": "Sanalmaydigan *milk* bilan *much* ishlatiladi: *There isn't much milk left in the fridge.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "much-many.negative",
+    "difficulty": 2,
+    "stimulus": "Lola doesn't have ___ (much / many) free days this month.",
+    "answer": "many",
+    "accepted": [
+     "many"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "much",
+      "misconception": "en.mis.quantifier.much-many"
+     },
+     {
+      "pattern": "a",
+      "misconception": "en.mis.quantifier.a-instead-of-much-many"
+     }
+    ],
+    "hint": {
+     "en": "Free days is plural countable, so use many.",
+     "ru": "Free days — исчисляемое во множественном числе, поэтому нужно many.",
+     "uz": "*free days* — koʻplikdagi sanaladigan ot, shuning uchun *many* kerak."
+    },
+    "why": {
+     "en": "With plural countable free days, use many: Lola doesn't have many free days this month.",
+     "ru": "С исчисляемым во множественном числе (*free days*) используется *many*: *Lola doesn't have many free days this month.*",
+     "uz": "Koʻplikdagi sanaladigan *free days* bilan *many* ishlatiladi: *Lola doesn't have many free days this month.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "much-many.how-question",
+    "difficulty": 3,
+    "stimulus": "How ___ (much / many) homework does your teacher give you?",
+    "answer": "much",
+    "accepted": [
+     "much"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "many",
+      "misconception": "en.mis.quantifier.much-many"
+     },
+     {
+      "pattern": "a",
+      "misconception": "en.mis.quantifier.a-instead-of-much-many"
+     }
+    ],
+    "hint": {
+     "en": "Homework is uncountable in English, so use much.",
+     "ru": "Слово homework в английском неисчисляемое, поэтому используется much.",
+     "uz": "Ingliz tilida *homework* sanalmaydigan ot, shuning uchun *much* ishlatiladi."
+    },
+    "why": {
+     "en": "Because homework is uncountable in English, use much: How much homework does your teacher give you?",
+     "ru": "Существительное *homework* неисчисляемое, поэтому ставится *much*: *How much homework does your teacher give you?*",
+     "uz": "*homework* sanalmaydigan ot boʻlgani uchun *much* qoʻyiladi: *How much homework does your teacher give you?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "much-many.how-question",
+    "difficulty": 3,
+    "stimulus": "How ___ (much / many) people work at your father's office?",
+    "answer": "many",
+    "accepted": [
+     "many"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "much",
+      "misconception": "en.mis.quantifier.much-many"
+     },
+     {
+      "pattern": "a",
+      "misconception": "en.mis.quantifier.a-instead-of-much-many"
+     }
+    ],
+    "hint": {
+     "en": "People is the plural of person (countable), so use many.",
+     "ru": "People — множественное число от исчисляемого person, поэтому нужно many.",
+     "uz": "*people* — sanaladigan *person* otining koʻpligi, shuning uchun *many* kerak."
+    },
+    "why": {
+     "en": "Because people is plural countable, use many: How many people work at your father's office?",
+     "ru": "Слово *people* — исчисляемое во множественном числе, поэтому ставится *many*: *How many people work at your father's office?*",
+     "uz": "*people* koʻplikdagi sanaladigan ot boʻlgani uchun *many* ishlatiladi: *How many people work at your father's office?*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.question.words",
+  "group": "question-words",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.question.wrong-wh-word",
+    "title": {
+     "en": "Wrong question word chosen for the meaning of the answer",
+     "ru": "Выбрано неверное вопросительное слово по смыслу ответа",
+     "uz": "Javob maʼnosiga mos kelmaydigan soʻroq soʻz tanlangan"
+    },
+    "affects": [
+     "en.gram.question.words"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "micro": {
+     "en": "Match the question word to the answer: *what* (thing), *where* (place), *who* (person), *when* (time), *why* (reason), *how* (way/transport).",
+     "ru": "Подбирайте вопросительное слово по ответу: *what* (предмет), *where* (место), *who* (человек), *when* (время), *why* (причина), *how* (способ/транспорт).",
+     "uz": "Soʻroq soʻzni javobga moslang: *what* (narsa), *where* (joy), *who* (odam), *when* (vaqt), *why* (sabab), *how* (usul/transport)."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "question-words.meaning",
+    "difficulty": 1,
+    "stimulus": "___ do you live? — In Tashkent.",
+    "answer": "Where",
+    "options": [
+     {
+      "text": "When",
+      "misconception": "en.mis.question.wrong-wh-word"
+     },
+     {
+      "text": "Who",
+      "misconception": "en.mis.question.wrong-wh-word"
+     }
+    ],
+    "hint": {
+     "en": "The answer In Tashkent is a place, so ask with Where.",
+     "ru": "Ответ In Tashkent обозначает место, поэтому вопрос начинается с Where.",
+     "uz": "*In Tashkent* javobi joyni bildiradi, shuning uchun savol *Where* bilan boshlanadi."
+    },
+    "why": {
+     "en": "Use Where to ask about a place (In Tashkent): Where do you live? — In Tashkent.",
+     "ru": "Для вопроса о месте (*In Tashkent*) используется *Where*: *Where do you live? — In Tashkent.*",
+     "uz": "Joy (*In Tashkent*) haqida soʻrash uchun *Where* ishlatiladi: *Where do you live? — In Tashkent.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "question-words.meaning",
+    "difficulty": 1,
+    "stimulus": "___ is that woman near the school gate? — She is our English teacher.",
+    "answer": "Who",
+    "options": [
+     {
+      "text": "What",
+      "misconception": "en.mis.question.wrong-wh-word"
+     },
+     {
+      "text": "Where",
+      "misconception": "en.mis.question.wrong-wh-word"
+     }
+    ],
+    "hint": {
+     "en": "The answer She is our English teacher identifies a person, so use Who.",
+     "ru": "Ответ She is our English teacher называет человека, поэтому нужно Who.",
+     "uz": "*She is our English teacher* javobi odamni bildiradi, shuning uchun *Who* kerak."
+    },
+    "why": {
+     "en": "Use Who to ask about a person (our English teacher): Who is that woman near the school gate?",
+     "ru": "Для вопроса о человеке (*our English teacher*) используется *Who*: *Who is that woman near the school gate?*",
+     "uz": "Odam (*our English teacher*) haqida soʻrash uchun *Who* ishlatiladi: *Who is that woman near the school gate?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "question-words.meaning",
+    "difficulty": 2,
+    "stimulus": "___ does your first lesson start? — At 8:30 in the morning.",
+    "answer": "When",
+    "options": [
+     {
+      "text": "Where",
+      "misconception": "en.mis.question.wrong-wh-word"
+     },
+     {
+      "text": "Why",
+      "misconception": "en.mis.question.wrong-wh-word"
+     }
+    ],
+    "hint": {
+     "en": "The answer At 8:30 in the morning gives a time, so ask with When.",
+     "ru": "Ответ At 8:30 in the morning указывает на время, поэтому нужен вопрос с When.",
+     "uz": "*At 8:30 in the morning* javobi vaqtni bildiradi, shuning uchun *When* bilan soʻrang."
+    },
+    "why": {
+     "en": "Use When to ask about time (At 8:30 in the morning): When does your first lesson start?",
+     "ru": "Для вопроса о времени (*At 8:30 in the morning*) ставится *When*: *When does your first lesson start?*",
+     "uz": "Vaqt (*At 8:30 in the morning*) haqida soʻrash uchun *When* ishlatiladi: *When does your first lesson start?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "question-words.meaning",
+    "difficulty": 2,
+    "stimulus": "___ are you wearing a warm coat? — Because it is very cold outside.",
+    "answer": "Why",
+    "options": [
+     {
+      "text": "How",
+      "misconception": "en.mis.question.wrong-wh-word"
+     },
+     {
+      "text": "What",
+      "misconception": "en.mis.question.wrong-wh-word"
+     }
+    ],
+    "hint": {
+     "en": "An answer starting with Because gives a reason, so ask with Why.",
+     "ru": "Ответ со словом Because называет причину, поэтому вопрос задаётся с Why.",
+     "uz": "*Because* bilan boshlangan javob sababni bildiradi, shuning uchun *Why* bilan soʻrang."
+    },
+    "why": {
+     "en": "Use Why to ask for a reason (Because it is very cold outside): Why are you wearing a warm coat?",
+     "ru": "Для вопроса о причине (*Because it is very cold outside*) используется *Why*: *Why are you wearing a warm coat?*",
+     "uz": "Sabab (*Because it is very cold outside*) haqida soʻrash uchun *Why* ishlatiladi: *Why are you wearing a warm coat?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "question-words.word-order",
+    "difficulty": 3,
+    "stimulus": "___ to school every morning? — By bus.",
+    "answer": "How do you go",
+    "options": [
+     {
+      "text": "How you do go",
+      "misconception": "en.mis.question.word-order"
+     },
+     {
+      "text": "Where do you go",
+      "misconception": "en.mis.question.wrong-wh-word"
+     }
+    ],
+    "hint": {
+     "en": "By bus shows how you travel, and do comes before the subject you.",
+     "ru": "Ответ By bus показывает способ передвижения (How), а глагол do ставится перед подлежащим you.",
+     "uz": "*By bus* qanday borishni (*How*) bildiradi, *do* esa *you* egasidan oldin keladi."
+    },
+    "why": {
+     "en": "Ask about transport with How, and put do before you: How do you go to school every morning? — By bus.",
+     "ru": "Для вопроса о транспорте нужно *How*, а вспомогательный глагол *do* ставится перед *you*: *How do you go to school every morning?*",
+     "uz": "Transport haqida *How* bilan soʻraladi va *do* feʼli *you* dan oldin qoʻyiladi: *How do you go to school every morning?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "question-words.word-order",
+    "difficulty": 3,
+    "stimulus": "___ in her bag? — Two English books and a green pen.",
+    "answer": "What does Lola have",
+    "options": [
+     {
+      "text": "What Lola does have",
+      "misconception": "en.mis.question.word-order"
+     },
+     {
+      "text": "Who does Lola have",
+      "misconception": "en.mis.question.wrong-wh-word"
+     }
+    ],
+    "hint": {
+     "en": "Books and a pen are things (What), and does comes before Lola.",
+     "ru": "Книги и ручка — это предметы (What), а глагол does ставится перед подлежащим Lola.",
+     "uz": "Kitoblar va ruchka — narsalar (*What*), *does* esa *Lola* egasidan oldin keladi."
+    },
+    "why": {
+     "en": "Ask about things with What, and put does before Lola: What does Lola have in her bag?",
+     "ru": "Для вопроса о предметах нужно *What*, а *does* ставится перед *Lola*: *What does Lola have in her bag?*",
+     "uz": "Narsalar haqida *What* bilan soʻraladi va *does* feʼli *Lola* dan oldin qoʻyiladi: *What does Lola have in her bag?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "question-words.meaning",
+    "difficulty": 1,
+    "stimulus": "___ (what / where / who) is in that white box? — Five red apples.",
+    "answer": "What",
+    "accepted": [
+     "What",
+     "what"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Where",
+      "misconception": "en.mis.question.wrong-wh-word"
+     },
+     {
+      "pattern": "Who",
+      "misconception": "en.mis.question.wrong-wh-word"
+     }
+    ],
+    "hint": {
+     "en": "Five red apples are things, so start the question with What.",
+     "ru": "Five red apples — это предметы, поэтому начните вопрос со слова What.",
+     "uz": "*Five red apples* — narsalar, shuning uchun savolni *What* bilan boshlang."
+    },
+    "why": {
+     "en": "Use What to ask about things (Five red apples): What is in that white box?",
+     "ru": "Для вопроса о предметах (*Five red apples*) используется *What*: *What is in that white box?*",
+     "uz": "Narsalar (*Five red apples*) haqida soʻrash uchun *What* ishlatiladi: *What is in that white box?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "question-words.meaning",
+    "difficulty": 1,
+    "stimulus": "___ (when / where / why) are my keys? — On the kitchen table.",
+    "answer": "Where",
+    "accepted": [
+     "Where",
+     "where"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "When",
+      "misconception": "en.mis.question.wrong-wh-word"
+     },
+     {
+      "pattern": "Why",
+      "misconception": "en.mis.question.wrong-wh-word"
+     }
+    ],
+    "hint": {
+     "en": "On the kitchen table is a place, so write Where.",
+     "ru": "On the kitchen table обозначает место, поэтому напишите Where.",
+     "uz": "*On the kitchen table* joyni bildiradi, shuning uchun *Where* yozing."
+    },
+    "why": {
+     "en": "Use Where to ask about a place (On the kitchen table): Where are my keys?",
+     "ru": "Для вопроса о месте (*On the kitchen table*) используется *Where*: *Where are my keys?*",
+     "uz": "Joy (*On the kitchen table*) haqida soʻrash uchun *Where* ishlatiladi: *Where are my keys?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "question-words.meaning",
+    "difficulty": 2,
+    "stimulus": "___ (who / when / how) do you visit your grandparents? — On Sunday.",
+    "answer": "When",
+    "accepted": [
+     "When",
+     "when"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Who",
+      "misconception": "en.mis.question.wrong-wh-word"
+     },
+     {
+      "pattern": "How",
+      "misconception": "en.mis.question.wrong-wh-word"
+     }
+    ],
+    "hint": {
+     "en": "On Sunday is a time/day, so ask with When.",
+     "ru": "On Sunday указывает на время (день), поэтому нужен вопрос с When.",
+     "uz": "*On Sunday* vaqtni (kunni) bildiradi, shuning uchun *When* bilan soʻrang."
+    },
+    "why": {
+     "en": "Use When to ask about time (On Sunday): When do you visit your grandparents?",
+     "ru": "Для вопроса о времени (*On Sunday*) ставится *When*: *When do you visit your grandparents?*",
+     "uz": "Vaqt (*On Sunday*) haqida soʻrash uchun *When* ishlatiladi: *When do you visit your grandparents?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "question-words.meaning",
+    "difficulty": 2,
+    "stimulus": "___ (why / how / what) does Timur travel to Samarkand? — By train.",
+    "answer": "How",
+    "accepted": [
+     "How",
+     "how"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Why",
+      "misconception": "en.mis.question.wrong-wh-word"
+     },
+     {
+      "pattern": "What",
+      "misconception": "en.mis.question.wrong-wh-word"
+     }
+    ],
+    "hint": {
+     "en": "By train shows the way of traveling, so write How.",
+     "ru": "By train показывает способ поездки, поэтому напишите How.",
+     "uz": "*By train* safar usulini bildiradi, shuning uchun *How* yozing."
+    },
+    "why": {
+     "en": "Use How to ask about the way someone travels (By train): How does Timur travel to Samarkand?",
+     "ru": "Для вопроса о способе передвижения (*By train*) используется *How*: *How does Timur travel to Samarkand?*",
+     "uz": "Qanday borish (*By train*) haqida soʻrash uchun *How* ishlatiladi: *How does Timur travel to Samarkand?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "question-words.meaning",
+    "difficulty": 3,
+    "stimulus": "___ (when / why / where) is the shop closed today? — Because it is Sunday.",
+    "answer": "Why",
+    "accepted": [
+     "Why",
+     "why"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "When",
+      "misconception": "en.mis.question.wrong-wh-word"
+     },
+     {
+      "pattern": "Where",
+      "misconception": "en.mis.question.wrong-wh-word"
+     }
+    ],
+    "hint": {
+     "en": "Because it is Sunday gives a reason, so write Why.",
+     "ru": "Because it is Sunday объясняет причину, поэтому напишите Why.",
+     "uz": "*Because it is Sunday* sababni tushuntiradi, shuning uchun *Why* yozing."
+    },
+    "why": {
+     "en": "Use Why to ask for a reason (Because it is Sunday): Why is the shop closed today?",
+     "ru": "Для вопроса о причине (*Because it is Sunday*) используется *Why*: *Why is the shop closed today?*",
+     "uz": "Sabab (*Because it is Sunday*) haqida soʻrash uchun *Why* ishlatiladi: *Why is the shop closed today?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "question-words.word-order",
+    "difficulty": 3,
+    "stimulus": "___ (where / your aunt / live)? — In Samarkand.",
+    "answer": "Where does your aunt live",
+    "accepted": [
+     "Where does your aunt live",
+     "where does your aunt live"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Where your aunt does live",
+      "misconception": "en.mis.question.word-order"
+     },
+     {
+      "pattern": "Where your aunt lives",
+      "misconception": "en.mis.question.word-order"
+     },
+     {
+      "pattern": "When does your aunt live",
+      "misconception": "en.mis.question.wrong-wh-word"
+     }
+    ],
+    "hint": {
+     "en": "Start with Where, then put does before your aunt and use the base verb live.",
+     "ru": "Начните с Where, затем поставьте does перед your aunt и используйте глагол live без -s.",
+     "uz": "*Where* bilan boshlang, keyin *your aunt* dan oldin *does* qoʻying va *live* feʼlini *-s* siz yozing."
+    },
+    "why": {
+     "en": "Put Where first, then does before the subject your aunt: Where does your aunt live? — In Samarkand.",
+     "ru": "В вопросе сначала идёт *Where*, затем *does* перед подлежащим *your aunt*: *Where does your aunt live? — In Samarkand.*",
+     "uz": "Savolda avval *Where*, keyin *your aunt* egasidan oldin *does* keladi: *Where does your aunt live? — In Samarkand.*"
+    }
+   }
+  ]
+ }
+]
