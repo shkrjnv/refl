@@ -29,7 +29,7 @@ in
       affects = ["en.gram.present-simple.affirmative"],
       origin = "form-confusion",
       l1 = { uz = true, ru = true },
-      prior = { uz = 0.45, ru = 0.45 },
+      prior = { uz = 0.55, ru = 0.45 },
       remedy = "en.gram.present-simple.affirmative",
     },
     {
