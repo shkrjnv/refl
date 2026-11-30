@@ -581,6 +581,10 @@ in
         http_port = cfg.monitoring.grafanaPort;
         domain = "localhost";
       };
+      # nixos-26.11 requires an explicit secret_key. Keep it out of the Nix
+      # store: generate it on first start and read it through Grafana's file
+      # provider.
+      settings.security.secret_key = "$__file{/var/lib/grafana/secret_key}";
       provision = {
         enable = true;
         datasources.settings.datasources = [
@@ -602,6 +606,14 @@ in
         ];
       };
     };
+
+    systemd.services.grafana.preStart = mkIf cfg.monitoring.enable ''
+      key=/var/lib/grafana/secret_key
+      if [ ! -s "$key" ]; then
+        printf '%s' "$(${pkgs.openssl}/bin/openssl rand -hex 32)" > "$key"
+        ${pkgs.coreutils}/bin/chmod 0400 "$key"
+      fi
+    '';
 
     networking.firewall.allowedTCPPorts = mkIf (cfg.nginx.enable && cfg.openFirewall) [
       80
