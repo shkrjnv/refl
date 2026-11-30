@@ -28,6 +28,9 @@ pkgs.testers.nixosTest {
         bindAddr = "127.0.0.1:3000";
         registrationMode = "closed";
         bundle = testBundle.bundle + "/bundle.json";
+        # Created below with the bootstrap admin; the operator command reads
+        # the same environment as the server.
+        environmentFile = "/var/lib/refl-secrets/refl.env";
         nginx.enableACME = false;
         nginx.forceSSL = false;
       };
@@ -35,6 +38,12 @@ pkgs.testers.nixosTest {
 
   testScript = ''
     machine.start()
+    # The server needs the runtime environment file; ADMIN_EMAIL makes the
+    # first operator-issued code sign in as the bootstrap admin.
+    machine.succeed("install -d -m 0700 /var/lib/refl-secrets")
+    machine.succeed("echo ADMIN_EMAIL=admin@example.com > /var/lib/refl-secrets/refl.env")
+    machine.succeed("chmod 0400 /var/lib/refl-secrets/refl.env")
+    machine.succeed("systemctl restart refl-server.service")
     machine.wait_for_unit("postgresql.service")
     machine.wait_for_unit("refl-server.service", timeout=300)
     machine.wait_for_open_port(80)
@@ -71,6 +80,19 @@ pkgs.testers.nixosTest {
     machine.wait_until_succeeds(
         "curl -fsS http://127.0.0.1:9464/metrics | grep -q 'refl_learners_regular'",
         timeout=60,
+    )
+
+    # The operator command prints a code and its expiry to stdout; the code
+    # signs in through the normal HTTP endpoint as the bootstrap admin.
+    code = machine.succeed(
+        "refl-login-code admin@example.com | sed -n 's/^code: //p'"
+    ).strip()
+    assert len(code) == 6, code
+    machine.succeed(
+        "curl -fsS -X POST http://127.0.0.1/v1/auth/verify-code "
+        "-H 'content-type: application/json' "
+        f"-d '{{\"email\":\"admin@example.com\",\"code\":\"{code}\"}}' "
+        "| grep -q '\"access_token\"'"
     )
   '';
 }

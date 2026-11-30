@@ -27,6 +27,43 @@ let
   # needs no password anywhere.
   localDatabaseUrl = "postgres:///?host=/run/postgresql&user=refl&dbname=refl";
 
+  # The environment shared by the server unit and the operator command.
+  serverEnvironment = {
+    BIND_ADDR = cfg.bindAddr;
+    REGISTRATION_MODE = cfg.registrationMode;
+    LOG_FORMAT = cfg.logFormat;
+    METRICS_ADDR = cfg.metricsAddr;
+  }
+  // optionalAttrs cfg.database.createLocally {
+    DATABASE_URL = localDatabaseUrl;
+  }
+  // optionalAttrs (cfg.smtp.from != null) {
+    SMTP_FROM = cfg.smtp.from;
+  };
+
+  # `refl-login-code <email>` issues a sign-in code for an operator over SSH.
+  # It runs as the service user with the service environment, including the
+  # runtime environment file, so the printed code verifies through the normal
+  # HTTP endpoint. The code never travels over HTTP.
+  loginCode = pkgs.writeShellScriptBin "refl-login-code" ''
+    exec ${config.systemd.package}/bin/systemd-run \
+      --pipe --wait --quiet --collect \
+      --uid=refl --gid=refl \
+      ${
+        optionalString (
+          cfg.environmentFile != null
+        ) "--property=EnvironmentFile=${lib.escapeShellArg cfg.environmentFile}"
+      } \
+      ${
+        lib.concatStringsSep " " (
+          lib.mapAttrsToList (
+            name: value: "--setenv=${lib.escapeShellArg "${name}=${value}"}"
+          ) serverEnvironment
+        )
+      } \
+      ${cfg.package}/bin/refl-server login-code "$@"
+  '';
+
   # `import-bundle` also runs the migrations. The roles and the database are
   # created by PostgreSQL's ensure-users step after the server has signalled
   # readiness, so retry briefly instead of failing the whole start on the
@@ -620,23 +657,14 @@ in
       443
     ];
 
+    environment.systemPackages = [ loginCode ];
+
     systemd.services.refl-server = {
       description = "refl server";
       wantedBy = [ "multi-user.target" ];
       after = [ "network.target" ] ++ optional cfg.database.createLocally "postgresql.service";
       requires = optional cfg.database.createLocally "postgresql.service";
-      environment = {
-        BIND_ADDR = cfg.bindAddr;
-        REGISTRATION_MODE = cfg.registrationMode;
-        LOG_FORMAT = cfg.logFormat;
-        METRICS_ADDR = cfg.metricsAddr;
-      }
-      // optionalAttrs cfg.database.createLocally {
-        DATABASE_URL = localDatabaseUrl;
-      }
-      // optionalAttrs (cfg.smtp.from != null) {
-        SMTP_FROM = cfg.smtp.from;
-      };
+      environment = serverEnvironment;
       serviceConfig = {
         User = "refl";
         Group = "refl";
