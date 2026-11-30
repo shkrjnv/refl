@@ -142,6 +142,20 @@ pub struct Params {
     pub return_mean_r: f64,
     pub return_forgetting_share: f64,
     pub return_always_days: f64,
+    /// Personal slip of v1.6 (docs/03, «Личный срыв»); off gives v1.5.
+    #[serde(default)]
+    pub personal: bool,
+    /// An answer predicted at or above this counts for the personal slip.
+    #[serde(default)]
+    pub slip_known_p: f64,
+    /// n₀: answers the shared slip weighs as in the personal one.
+    #[serde(default)]
+    pub slip_n0: f64,
+    /// Bounds of the personal slip.
+    #[serde(default)]
+    pub slip_min: f64,
+    #[serde(default)]
+    pub slip_max: f64,
 }
 
 impl Default for Params {
@@ -199,6 +213,12 @@ impl Default for Params {
             return_mean_r: 0.85,
             return_forgetting_share: 0.2,
             return_always_days: 14.0,
+            // Off until validation v9 decides (tools/sim/bench/validation-v8).
+            personal: false,
+            slip_known_p: 0.85,
+            slip_n0: 20.0,
+            slip_min: 0.01,
+            slip_max: 0.3,
         }
     }
 }
@@ -331,6 +351,19 @@ impl KnowledgeModel {
         Some((mu, self.params.sigma0 * self.params.sigma0))
     }
 
+    /// The learner's slip: the shared one plus the errors beyond the
+    /// model's expectation on answers it held as known, over n₀ more
+    /// answers; the shared one in v1.5.
+    pub fn slip_of(&self, s: &State) -> f64 {
+        let p = &self.params;
+        if !p.personal {
+            return p.slip;
+        }
+        let l = &s.learner;
+        let excess = f64::from(l.known_wrong) - l.known_expected_wrong;
+        (p.slip + excess / (f64::from(l.known_n) + p.slip_n0)).clamp(p.slip_min, p.slip_max)
+    }
+
     /// R of a card at `now`; 1 without a card (nothing to forget).
     pub fn recall(&self, card: Option<&Card>, now: Timestamp) -> f64 {
         card.map_or(1.0, |c| {
@@ -407,7 +440,7 @@ impl KnowledgeModel {
                 .p_star;
         }
         let g = item.guessing(slot_index);
-        Some(g + (1.0 - g - self.params.slip) * product)
+        Some(g + (1.0 - g - self.slip_of(s)) * product)
     }
 
     /// Fisher information of `slot` of `item` about `kc` at `now`, from the
@@ -434,7 +467,7 @@ impl KnowledgeModel {
             .map(|k| Some(self.term(self.noisy_belief(s, bundle, &k.kc, now, noise)?, b)))
             .collect::<Option<Vec<_>>>()?;
         // The information does not depend on the outcome.
-        let evidence = math::evidence(item.guessing(slot), self.params.slip, true, &terms);
+        let evidence = math::evidence(item.guessing(slot), self.slip_of(s), true, &terms);
         Some(evidence[index].info)
     }
 
@@ -1169,10 +1202,21 @@ impl KnowledgeModel {
             return Applied::Answer(outcome);
         }
         s.rapid.streak = 0;
+        // The slip of this answer's update is the one its prediction used;
+        // the learner-level evidence it adds counts from the next answer.
+        let learner_slip = self.slip_of(s);
+        if p.personal {
+            let l = &mut s.learner;
+            if predicted >= p.slip_known_p {
+                l.known_n += 1;
+                l.known_wrong += u32::from(!correct);
+                l.known_expected_wrong += 1.0 - predicted;
+            }
+        }
 
         // Knowledge: confidence adjusts g and s, hints and attempts adjust w.
         let mut g = item.guessing(a.slot);
-        let mut slip = p.slip;
+        let mut slip = learner_slip;
         if correct && a.confidence == Some(Confidence::Unsure) {
             g += (1.0 - g) * p.unsure_gamma;
         }
@@ -1405,7 +1449,12 @@ impl LearnerModel for KnowledgeModel {
             let _ = write!(s, "{b:02x}");
             s
         });
-        format!("knowledge-v1.5+{short}")
+        let name = if self.params.personal {
+            "knowledge-v1.6"
+        } else {
+            "knowledge-v1.5"
+        };
+        format!("{name}+{short}")
     }
 
     fn init(&self, profile: &Profile) -> State {
@@ -1543,5 +1592,36 @@ impl LearnerModel for KnowledgeModel {
             | EventPayload::ShowcaseSet { .. }
             | EventPayload::WritingScored(_) => Applied::Skipped,
         })
+    }
+}
+
+#[cfg(test)]
+mod personal_slip_tests {
+    use super::*;
+    use crate::model::{LearnerStats, State};
+
+    #[test]
+    fn the_personal_slip_follows_unexpected_errors_on_known_answers() {
+        let mut model = KnowledgeModel::default();
+        model.params.personal = true;
+        let mut s = State::new(Profile::default());
+        // No evidence: the shared slip.
+        assert!((model.slip_of(&s) - model.params.slip).abs() < 1e-12);
+        // 40 answers the model held at 0.9: 4 errors expected, 12 made.
+        s.learner = LearnerStats {
+            known_n: 40,
+            known_wrong: 12,
+            known_expected_wrong: 4.0,
+        };
+        let careless = model.slip_of(&s);
+        assert!((careless - (0.05 + 8.0 / 60.0)).abs() < 1e-12, "{careless}");
+        // Fewer errors than expected lower it, down to the bound.
+        s.learner.known_wrong = 0;
+        let careful = model.slip_of(&s);
+        assert!(careful < model.params.slip && careful >= model.params.slip_min);
+        // Off: v1.5.
+        let mut off = KnowledgeModel::default();
+        off.params.personal = false;
+        assert!((off.slip_of(&s) - off.params.slip).abs() < 1e-12);
     }
 }

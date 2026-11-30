@@ -949,6 +949,18 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
         .collect();
     let mut model = KnowledgeModel::default();
     // Exploratory overrides of the model's mastery rule; defaults otherwise.
+    if std::env::var("REFL_VALIDATE_PERSONAL").is_ok_and(|v| v == "0") {
+        model.params.personal = false;
+    }
+    if std::env::var("REFL_VALIDATE_PERSONAL").is_ok_and(|v| v == "1") {
+        model.params.personal = true;
+    }
+    if let Some(v) = std::env::var("REFL_VALIDATE_SLIP_N0")
+        .ok()
+        .and_then(|v| v.parse().ok())
+    {
+        model.params.slip_n0 = v;
+    }
     if let Some(v) = std::env::var("REFL_VALIDATE_MASTERY_THETA")
         .ok()
         .and_then(|v| v.parse().ok())
@@ -2084,6 +2096,16 @@ fn c4_breakdown(s4: &Cell) -> String {
             .sum::<f64>()
             / v.len().max(1) as f64
     };
+    let core: Vec<(f64, bool)> = rows.iter().map(|((c, _, y), _)| (*c, *y)).collect();
+    let naive: Vec<(f64, bool)> = rows.iter().map(|((_, n, y), _)| (*n, *y)).collect();
+    let _ = writeln!(
+        out,
+        "\nC4 overall: Brier core {:.4} vs naive {:.4}; AUC core {:.3} vs naive {:.3}.",
+        brier(&core),
+        brier(&naive),
+        auc(&core),
+        auc(&naive)
+    );
     let _ = writeln!(
         out,
         "\nC4 by earlier answers on the KC: | earlier | answers | Brier core | Brier naive | mean p core | correct |"
