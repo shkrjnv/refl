@@ -17,7 +17,7 @@ use lettre::{Message, Transport};
 use refl_core::ids::LearnerId;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
-use sqlx::{Postgres, Transaction};
+use sqlx::{PgPool, Postgres, Transaction};
 use uuid::Uuid;
 
 use crate::access::{self, AccessDecision, AccessStatus, RegistrationMode, notify_pending};
@@ -272,15 +272,27 @@ pub struct LogoutResponse {
     pub logged_out: bool,
 }
 
+/// A one-time email sign-in code, as printed by the operator command and
+/// mailed by the HTTP request path.
+#[derive(Debug)]
+pub struct IssuedLoginCode {
+    pub email: String,
+    pub code: String,
+    pub expires_at: String,
+}
+
+/// Create a one-time email sign-in code.
+///
+/// The HTTP request path and `refl-server login-code` share this function, so
+/// normalization, the per-email cooldown, hashing, the table and the expiry
+/// cannot drift apart.
+///
 /// # Errors
 /// `400` for an invalid email; `429` while the per-email cooldown is active;
 /// `500` on database errors.
-pub async fn request_code(
-    State(state): State<AppState>,
-    Json(payload): Json<RequestCode>,
-) -> Result<Json<RequestCodeResponse>, AppError> {
-    let email = normalize_email(&payload.email)?;
-    let mut tx = state.pool.begin().await?;
+pub async fn issue_login_code(pool: &PgPool, raw_email: &str) -> Result<IssuedLoginCode, AppError> {
+    let email = normalize_email(raw_email)?;
+    let mut tx = pool.begin().await?;
     let recent: bool = sqlx::query_scalar(
         "SELECT EXISTS(SELECT 1 FROM login_tokens WHERE email = $1 \
          AND consumed_at IS NULL AND created_at > now() - interval '60 seconds')",
@@ -296,15 +308,34 @@ pub async fn request_code(
         .execute(&mut *tx)
         .await?;
     let code = random_code();
-    sqlx::query(
-        "INSERT INTO login_tokens (token_hash, email, expires_at) \
-         VALUES ($1, $2, now() + interval '10 minutes')",
+    let expires_at: String = sqlx::query_scalar(
+        r#"INSERT INTO login_tokens (token_hash, email, expires_at)
+           VALUES ($1, $2, now() + $3 * interval '1 second')
+           RETURNING to_char(expires_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"')"#,
     )
     .bind(code_hash(&email, &code))
     .bind(&email)
-    .execute(&mut *tx)
+    .bind(CODE_TTL_SECONDS)
+    .fetch_one(&mut *tx)
     .await?;
     tx.commit().await?;
+    Ok(IssuedLoginCode {
+        email,
+        code,
+        expires_at,
+    })
+}
+
+/// # Errors
+/// `400` for an invalid email; `429` while the per-email cooldown is active;
+/// `500` on database errors.
+pub async fn request_code(
+    State(state): State<AppState>,
+    Json(payload): Json<RequestCode>,
+) -> Result<Json<RequestCodeResponse>, AppError> {
+    let issued = issue_login_code(&state.pool, &payload.email).await?;
+    let email = issued.email;
+    let code = issued.code;
 
     let lang = EmailLang::from_request(payload.lang.as_deref());
     let delivery: Box<dyn CodeDelivery> = if let Some(smtp) = &state.config.smtp {

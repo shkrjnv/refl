@@ -248,39 +248,55 @@
             }
           );
           # Static build of web/ (`pnpm build`). The output is the dist
-          # directory served by nginx.
-          web = pkgs.stdenv.mkDerivation {
-            pname = "refl-web";
-            version = "0.0.0";
-            src = webSrc;
-            nativeBuildInputs = [
-              pkgs.nodejs
-              pkgs.pnpm
-              pkgs.pnpmConfigHook
-              pkgs.writableTmpDirAsHomeHook
-            ];
-            pnpmDeps = pkgs.fetchPnpmDeps {
-              pname = "refl-web";
-              version = "0.0.0";
-              src = webSrc;
-              pnpm = pkgs.pnpm;
-              fetcherVersion = 4;
-              hash = "sha256-kOoTK+0HeBdir4KSTeS7nbT4hN4ma/dxCgqrd6mFuU8=";
-            };
-            buildPhase = ''
-              runHook preBuild
-              rm -rf src/generated/wasm
-              mkdir -p src/generated/wasm
-              cp -r ${wasm-web}/. src/generated/wasm/
-              pnpm build
-              runHook postBuild
-            '';
-            installPhase = ''
-              runHook preInstall
-              cp -r dist $out
-              runHook postInstall
-            '';
-          };
+          # directory served by nginx. The Telegram bot id and username are
+          # public (the login widget shows them); Vite bakes them into the
+          # bundle. Empty values leave the Telegram sign-in button off.
+          mkReflWeb =
+            {
+              telegramBotId ? "",
+              telegramBotUsername ? "",
+            }:
+            pkgs.stdenv.mkDerivation (
+              {
+                pname = "refl-web";
+                version = "0.0.0";
+                src = webSrc;
+                nativeBuildInputs = [
+                  pkgs.nodejs
+                  pkgs.pnpm
+                  pkgs.pnpmConfigHook
+                  pkgs.writableTmpDirAsHomeHook
+                ];
+                pnpmDeps = pkgs.fetchPnpmDeps {
+                  pname = "refl-web";
+                  version = "0.0.0";
+                  src = webSrc;
+                  pnpm = pkgs.pnpm;
+                  fetcherVersion = 4;
+                  hash = "sha256-kOoTK+0HeBdir4KSTeS7nbT4hN4ma/dxCgqrd6mFuU8=";
+                };
+                buildPhase = ''
+                  runHook preBuild
+                  rm -rf src/generated/wasm
+                  mkdir -p src/generated/wasm
+                  cp -r ${wasm-web}/. src/generated/wasm/
+                  pnpm build
+                  runHook postBuild
+                '';
+                installPhase = ''
+                  runHook preInstall
+                  cp -r dist $out
+                  runHook postInstall
+                '';
+              }
+              // lib.optionalAttrs (telegramBotId != "") {
+                VITE_TELEGRAM_BOT_ID = telegramBotId;
+              }
+              // lib.optionalAttrs (telegramBotUsername != "") {
+                VITE_TELEGRAM_BOT_USERNAME = telegramBotUsername;
+              }
+            );
+          web = mkReflWeb { };
         };
     in
     {
@@ -361,6 +377,9 @@
       # come from this flake.
       nixosConfigurations.refl = nixpkgs-host.lib.nixosSystem {
         system = "x86_64-linux";
+        specialArgs = {
+          mkReflWeb = (cargo "x86_64-linux" nixpkgs.legacyPackages.x86_64-linux).mkReflWeb;
+        };
         modules = [
           disko.nixosModules.disko
           self.nixosModules.refl
@@ -386,9 +405,29 @@
           "server"
           "wasm-web"
           "web"
+          "mkReflWeb"
         ]
         // {
           devShell = self.devShells.${system}.default;
+          # The Telegram bot id and username are public and Vite bakes them
+          # into the bundle. Build with a known pair and with the default
+          # (empty) one; only the first may contain them.
+          web-telegram =
+            let
+              telegram = artifacts.mkReflWeb {
+                telegramBotId = "987654321";
+                telegramBotUsername = "refl_telegram_check_bot";
+              };
+            in
+            pkgs.runCommand "refl-web-telegram-check" { } ''
+              grep -Rqs "987654321" ${telegram}
+              grep -Rqs "refl_telegram_check_bot" ${telegram}
+              if grep -Rqs "refl_telegram_check_bot" ${artifacts.web}; then
+                echo "the default web build must not contain the Telegram username" >&2
+                exit 1
+              fi
+              touch $out
+            '';
           nixos-refl = import ./nix/tests/refl.nix {
             inherit pkgs self;
             content = artifacts.content;

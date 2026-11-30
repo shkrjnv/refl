@@ -1,7 +1,14 @@
 # The pilot host: one KVM VPS at Eskiz (2 vCPU, 4 GB RAM, 40 GB disk).
 # The disk layout and the boot loader are in disko.nix, the QEMU guest profile
 # and virtio drivers in hardware.nix. nix/HOST.md is the install runbook.
-{ ... }:
+{ mkReflWeb, ... }:
+let
+  # Public Telegram bot identity baked into the web bundle. The bot token is
+  # secret and stays in /var/lib/refl-secrets/refl.env; these two values are
+  # shown to every visitor by the login widget. The username is without @.
+  telegramBotId = "9183640965";
+  telegramBotUsername = "refl_testBot";
+in
 {
   imports = [
     ./hardware.nix
@@ -58,6 +65,10 @@
     database.createLocally = true;
     backup.enable = true;
     monitoring.enable = true;
+    # Telegram sign-in needs the public bot identity at web build time.
+    webPackage = mkReflWeb {
+      inherit telegramBotId telegramBotUsername;
+    };
     # Runtime secrets, created by hand after the install (nix/HOST.md).
     environmentFile = "/var/lib/refl-secrets/refl.env";
   };
