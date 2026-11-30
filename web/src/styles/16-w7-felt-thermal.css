@@ -113,37 +113,6 @@
   margin-top: 10px;
 }
 
-/* Auth: felt under the frameless form, a slow studio beam, and a thermal
-   showcase that keeps the headline readable. */
-
-.auth-panel > :not(.auth-panel-topbar) {
-  position: relative;
-  z-index: 2;
-}
-
-.auth-panel .auth-card-head h2,
-.auth-panel .auth-card-head p,
-.auth-panel .auth-form label:not(.visually-hidden),
-.auth-panel .auth-legal,
-.auth-panel .auth-note {
-  color: var(--auth-panel-text);
-}
-
-.auth-panel .auth-card-subtitle,
-.auth-panel .auth-note,
-.auth-panel .auth-legal {
-  color: var(--auth-panel-muted);
-}
-
-.auth-panel .auth-divider::before,
-.auth-panel .auth-divider::after {
-  background: color-mix(in srgb, var(--auth-panel-text) 18%, transparent);
-}
-
-.auth-panel .auth-divider span {
-  color: var(--auth-panel-muted);
-}
-
 @keyframes thermal-drift {
   0% {
     transform: translate3d(-2%, 1%, 0) scale(0.96) rotate(-3deg);

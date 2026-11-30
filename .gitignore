@@ -9,5 +9,6 @@ CLAUDE.md
 .pgdata/
 .env.local
 
-# visual-diff.mjs output
+# visual-diff.mjs and screens.mjs output
 web/scripts/visual-output/
+web/scripts/screens-output/

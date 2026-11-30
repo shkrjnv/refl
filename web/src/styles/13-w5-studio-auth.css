@@ -27,42 +27,6 @@
   color: var(--blue);
 }
 
-/* Auth: a layered studio canvas on the left and a tactile card on the right. */
-
-@keyframes auth-card-lift {
-  from {
-    transform: translateY(6px);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-.auth-card-subtitle {
-  margin: 3px 0 0;
-  color: var(--text-muted);
-  font-size: 13px;
-}
-
-@keyframes auth-form-in {
-  from {
-    opacity: 0;
-    transform: translateY(7px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.auth-form .auth-note {
-  text-align: left;
-}
-
-.auth-form .ui-button {
-  justify-content: center;
-}
-
 .lesson-screen .ui-button .studio-icon {
   margin-right: 1px;
 }

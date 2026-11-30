@@ -25,6 +25,11 @@ web:
     pnpm --dir web test
     pnpm --dir web build
 
+# Capture every screen at 360x740, 390x844, 768x1024 and 1440x900, light and dark.
+# Run `just dev` in another terminal first; output goes to web/scripts/screens-output/.
+screens:
+    pnpm --dir web screens
+
 # One-command local development: PostgreSQL on :5433, refl-server on :3000, Vite on :5173
 dev:
     #!/usr/bin/env bash

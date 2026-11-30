@@ -1,3 +1,8 @@
+/* Layout widths (M1; docs/engineering/DECISIONS.md):
+   compact is the base with no media query, medium is @media (min-width: 640px),
+   wide is @media (min-width: 1024px). Migrated files use only these two width
+   values and no max-width queries. */
+
 :root {
   --ink: #1D2424;
   --bg: #FAF4E8;
@@ -52,6 +57,12 @@
   --radius-lg: 20px;
   --radius-xl: 24px;
   --tap: 44px;
+  --button-depth: 5px;
+  --button-depth-sm: 4px;
+  --button-depth-lg: 7px;
+  --action-secondary-depth: var(--border-strong);
+  --action-primary-depth: #085E5C;
+  --action-danger-depth: #7A0038;
   --ink-primary: var(--text);
   --accent-primary: var(--blue);
   --accent-text: var(--action-ghost-text);
@@ -780,8 +791,10 @@
   --auth-panel-muted: #CDBCA3;
   --action-primary-bg: #A9DDFF;
   --action-primary-text: #0B0A09;
+  --action-primary-depth: #6E9DBF;
   --action-danger-bg: #FFB3C4;
   --action-danger-text: #2A0710;
+  --action-danger-depth: #C97A8E;
   --action-ghost-text: #9AD8FF;
   --auth-scrim: rgba(8, 5, 4, 0.64);
   --auth-illustration-opacity: 0.82;
@@ -834,8 +847,10 @@
   --auth-panel-muted: #E0B9BE;
   --action-primary-bg: #F2C98E;
   --action-primary-text: #2A070A;
+  --action-primary-depth: #B7803A;
   --action-danger-bg: #FFB0B8;
   --action-danger-text: #2A070A;
+  --action-danger-depth: #A6122A;
   --action-ghost-text: #F2C98E;
   --auth-scrim: rgba(50, 6, 12, 0.55);
   --auth-illustration-opacity: 0.82;
@@ -890,8 +905,10 @@
   --auth-panel-muted: #5E6E63;
   --action-primary-bg: #0D7A78;
   --action-primary-text: #FAF4E8;
+  --action-primary-depth: #085E5C;
   --action-danger-bg: #B00050;
   --action-danger-text: #FAF4E8;
+  --action-danger-depth: #7A0038;
   --action-ghost-text: #0A6C6A;
   --auth-scrim: rgba(23, 39, 35, 0.48);
   --auth-illustration-opacity: 0.9;
@@ -946,8 +963,10 @@
   --auth-panel-muted: #4F5D45;
   --action-primary-bg: #1F5C48;
   --action-primary-text: #F3E6CD;
+  --action-primary-depth: #113C2E;
   --action-danger-bg: #A23F2E;
   --action-danger-text: #F3E6CD;
+  --action-danger-depth: #6F2A1E;
   --action-ghost-text: #1F5C48;
   --auth-scrim: rgba(24, 58, 46, 0.52);
   --auth-illustration-opacity: 0.86;
@@ -1002,8 +1021,10 @@
   --auth-panel-muted: #B7C6E2;
   --action-primary-bg: #A8C4FF;
   --action-primary-text: #070C15;
+  --action-primary-depth: #5C7FDB;
   --action-danger-bg: #FFB3C1;
   --action-danger-text: #0A0710;
+  --action-danger-depth: #C76B80;
   --action-ghost-text: #A8C4FF;
   --auth-scrim: rgba(3, 8, 18, 0.64);
   --auth-illustration-opacity: 0.82;

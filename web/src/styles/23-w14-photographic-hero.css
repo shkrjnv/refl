@@ -249,14 +249,6 @@
   }
 }
 
-/* Solid editorial auth title. */
-.auth-form-region .auth-form-header h2.auth-form-title {
-  background: none;
-  color: var(--ink-primary);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  -webkit-text-fill-color: currentColor;
-}
 
 /* The authenticated top bar exposes every palette directly. */
 

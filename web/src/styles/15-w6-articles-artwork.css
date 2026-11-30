@@ -56,18 +56,6 @@
   }
 }
 
-@keyframes auth-success-settle {
-  0% {
-    transform: scale(0.92);
-  }
-  68% {
-    transform: scale(1.025);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
 .iella-sprite[data-mood="flying"] .iella-feet {
   opacity: 0;
 }
