@@ -33,3 +33,25 @@ The personal slip goes on by default if all of these hold:
 
 Otherwise it stays off, the numbers are reported, and nothing is re-tuned on
 seed 9.
+
+---
+
+## Results, seed 9
+
+| learner | S4 R30: 1.5 → 1.6 | C4 1.5 → 1.6 (Brier core / naive; AUC core / naive under 1.6) |
+|---|--:|---|
+| hetero | 0.851 → 0.851 | FAIL → **pass** (0.1803 / 0.1889; 0.728 / 0.722) |
+| bkt | 0.427 → 0.424 | pass → pass (0.1877 / 0.2043; 0.774 / 0.749) |
+| actr | 0.832 → 0.832 | FAIL → FAIL (0.2003 / 0.1955; 0.617 / 0.633) |
+| wrong-graph | 0.386 → 0.381 | pass → pass (0.1698 / 0.1946; 0.823 / 0.779) |
+
+Verdicts: 1.5 — C1 PASS (4/4), C2 PASS (4/4), C3 PASS (4/4), C4 FAIL (2/4);
+1.6 — C1 PASS (4/4), C2 PASS (4/4), C3 PASS (4/4), **C4 PASS (3/4)**.
+
+**By the rule fixed above the personal slip goes on by default:** C1–C3 hold
+under 1.6, C4 passes 3/4, and no learner type's S4 R30 is more than 0.01
+below 1.5 on the same learners (largest drop: wrong-graph −0.005).
+
+What it does not fix: under actr the model still predicts worse than the
+naive predictor (too pessimistic in the middle of the scale, see
+`c4-diagnosis`).

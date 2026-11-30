@@ -213,8 +213,8 @@ impl Default for Params {
             return_mean_r: 0.85,
             return_forgetting_share: 0.2,
             return_always_days: 14.0,
-            // Off until validation v9 decides (tools/sim/bench/validation-v8).
-            personal: false,
+            // On since validation v9 (tools/sim/bench/validation-v9).
+            personal: true,
             slip_known_p: 0.85,
             slip_n0: 20.0,
             slip_min: 0.01,
