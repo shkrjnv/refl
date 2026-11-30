@@ -5,11 +5,9 @@
 let
   # Public Telegram bot identity baked into the web bundle. The bot token is
   # secret and stays in /var/lib/refl-secrets/refl.env; these two values are
-  # shown to every visitor by the login widget. Empty values keep the Telegram
-  # button off.
-  # TODO(I8): fill both from @BotFather when the bot id and username are known.
-  telegramBotId = "";
-  telegramBotUsername = "";
+  # shown to every visitor by the login widget. The username is without @.
+  telegramBotId = "9183640965";
+  telegramBotUsername = "refl_testBot";
 in
 {
   imports = [
