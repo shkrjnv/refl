@@ -358,7 +358,7 @@ export function SettingsScreen({
             </Card>
           ) : null}
 
-          <Card tone="plain" className="settings-card">
+          <Card tone="plain" className="settings-card settings-navigation-card">
             <h2>{t("settings-navigation-title")}</h2>
             <p className="settings-note">{t("settings-navigation-note")}</p>
             <div className="navigation-options" role="group" aria-label={t("settings-navigation-title")}>

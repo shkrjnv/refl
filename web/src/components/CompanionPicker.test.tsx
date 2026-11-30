@@ -65,7 +65,9 @@ describe("companion registry UI", () => {
       return;
     }
     expect(
-      within(sendo as HTMLElement).getByText("Read 80% of a library book"),
+      within(sendo as HTMLElement).getByText(
+        "Get one library book to 80% understood",
+      ),
     ).toBeTruthy();
     expect(
       within(sendo as HTMLElement).queryByText("Ready to travel"),

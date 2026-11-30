@@ -19,13 +19,6 @@
   text-underline-offset: 3px;
 }
 
-.studio-footer a {
-  color: var(--accent-primary);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 /* Prototype palettes: a compact header menu with colour swatches only, and
    the full labelled picker in Settings. */
 .theme-menu {
