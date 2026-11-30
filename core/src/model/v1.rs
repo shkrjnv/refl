@@ -213,7 +213,8 @@ impl Default for Params {
             return_mean_r: 0.85,
             return_forgetting_share: 0.2,
             return_always_days: 14.0,
-            personal: true,
+            // Off until validation v9 decides (tools/sim/bench/validation-v8).
+            personal: false,
             slip_known_p: 0.85,
             slip_n0: 20.0,
             slip_min: 0.01,
@@ -1448,7 +1449,12 @@ impl LearnerModel for KnowledgeModel {
             let _ = write!(s, "{b:02x}");
             s
         });
-        format!("knowledge-v1.6+{short}")
+        let name = if self.params.personal {
+            "knowledge-v1.6"
+        } else {
+            "knowledge-v1.5"
+        };
+        format!("{name}+{short}")
     }
 
     fn init(&self, profile: &Profile) -> State {
@@ -1596,7 +1602,8 @@ mod personal_slip_tests {
 
     #[test]
     fn the_personal_slip_follows_unexpected_errors_on_known_answers() {
-        let model = KnowledgeModel::default();
+        let mut model = KnowledgeModel::default();
+        model.params.personal = true;
         let mut s = State::new(Profile::default());
         // No evidence: the shared slip.
         assert!((model.slip_of(&s) - model.params.slip).abs() < 1e-12);

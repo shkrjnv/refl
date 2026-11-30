@@ -952,6 +952,9 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
     if std::env::var("REFL_VALIDATE_PERSONAL").is_ok_and(|v| v == "0") {
         model.params.personal = false;
     }
+    if std::env::var("REFL_VALIDATE_PERSONAL").is_ok_and(|v| v == "1") {
+        model.params.personal = true;
+    }
     if let Some(v) = std::env::var("REFL_VALIDATE_SLIP_N0")
         .ok()
         .and_then(|v| v.parse().ok())

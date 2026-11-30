@@ -51,3 +51,41 @@ wrong-graph); actr is expected to keep failing (its errors are mid-range
 pessimism, not the slip). If C4 stays 2/4 the slip is still kept only if
 Brier improves for every learner type; otherwise `personal = false`, and no
 re-tuning on this seed.
+
+---
+
+## Results, seed 8 (`report-seed8.txt`)
+
+| true learner | S4 − S1, R30 [95% CI] | S4 − S0, R30 [95% CI] | C1 | C2 | C3 | C4 (Brier; AUC core vs naive) |
+|---|--:|--:|:-:|:-:|:-:|:-:|
+| hetero | see report | +0.105 [+0.090, +0.122] | pass | pass | pass | **pass** (0.1792 / 0.1876; 0.723 / 0.718) |
+| bkt | see report | +0.023 [+0.018, +0.029] | pass | pass | pass | pass |
+| actr | see report | +0.006 [+0.006, +0.007] | pass | pass | pass | FAIL (0.1981 / 0.1933; 0.620 / 0.638) |
+| wrong-graph | see report | +0.005 [−0.002, +0.012] | pass | **FAIL** | pass | pass |
+
+**Verdict: C1 PASS (4/4), C2 PASS (3/4), C3 PASS (4/4), C4 PASS (3/4)** — the
+first run where C4 passes.
+
+**By the reading fixed above, v1.6 is not kept as the default.** The rule
+also asked that no learner type's S4 R30 fall more than 0.01 below v7, and
+under bkt it is 0.389 against v7's 0.404 (−0.015). That comparison is across
+seeds (v7 used seed 7), and the rule was badly written for it: on seed 8 the
+textbook under bkt also falls (0.390 → 0.366), and S4 − S0 under bkt rises
+(+0.014 → +0.023). A diagnostic run after the verdict, v1.5 on the same seed 8
+(`diagnostic-seed8-v15.txt`, `validate quick` with `REFL_VALIDATE_PERSONAL=0`,
+not part of the pre-registration), shows the same learners under both
+models:
+
+| learner | S4 R30 v1.5 → v1.6 (seed 8) | C4 v1.5 → v1.6 |
+|---|--:|---|
+| hetero | 0.853 → 0.854 | fail (AUC 0.714 < 0.718) → **pass** |
+| bkt | 0.387 → 0.389 | pass → pass |
+| actr | 0.833 → 0.833 | fail → fail |
+| wrong-graph | 0.386 → 0.379 | pass → pass |
+
+So the bkt drop is the seed, not the model; under wrong-graph v1.6 is 0.007
+lower, within noise but in the wrong direction, and that is where C2 failed.
+The pre-registered rule still stands: the code is merged with `personal =
+false` (the model stays `knowledge-v1.5` in behaviour), and the decision goes
+to **v9**, pre-registered as a same-seed comparison of v1.5 and v1.6 on a new
+seed.
