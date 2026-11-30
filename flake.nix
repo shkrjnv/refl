@@ -3,9 +3,18 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # The pilot host runs the latest stable branch; refl's own packages and
+    # the content bundle keep coming from `self`, built with the unstable input.
+    nixpkgs-host.url = "github:NixOS/nixpkgs/nixos-26.11";
     # nixos-unstable 26.11 removed the MinIO package and its NixOS module.
     # The S3 backup test pins this older stable only for the minio/mc binaries.
     nixpkgs-minio.url = "github:NixOS/nixpkgs/nixos-26.05";
+    # Declarative disk partitioning for the host; it evaluates with the host's
+    # stable nixpkgs.
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs-host";
+    };
     fenix = {
       url = "github:nix-community/fenix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -17,7 +26,9 @@
     {
       self,
       nixpkgs,
+      nixpkgs-host,
       nixpkgs-minio,
+      disko,
       fenix,
       crane,
     }:
@@ -345,6 +356,22 @@
         ];
       };
 
+      # The pilot host (nix/HOST.md is its runbook). The OS is built from the
+      # stable nixpkgs-host; refl's server, web client and content bundle still
+      # come from this flake.
+      nixosConfigurations.refl = nixpkgs-host.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          disko.nixosModules.disko
+          self.nixosModules.refl
+          ./nix/hosts/refl
+          {
+            services.refl.bundle =
+              (cargo "x86_64-linux" nixpkgs.legacyPackages.x86_64-linux).content + "/bundle.json";
+          }
+        ];
+      };
+
       # Local CI: `nix flake check` runs fmt, clippy (-D warnings), all tests
       # (including the TS bindings freshness check), the wasm32 builds of the core and bridge,
       # the native = WASM learner-state hash, content-build on content/ and a
@@ -379,6 +406,12 @@
             minioPkgs = minioPackages system;
             content = artifacts.content;
           };
+        }
+        // pkgs.lib.optionalAttrs (system == "x86_64-linux") {
+          # The pilot host's toplevel must keep evaluating and building after
+          # module changes. A VM test would not cover the host-only settings
+          # (disk, network, boot loader) without adding minutes to every run.
+          host-refl = self.nixosConfigurations.refl.config.system.build.toplevel;
         }
       );
 
