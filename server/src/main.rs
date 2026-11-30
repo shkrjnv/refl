@@ -43,6 +43,21 @@ fn usage_error() -> Box<dyn Error> {
     ))
 }
 
+/// Parse an optional integer environment variable. An unset, empty or
+/// whitespace-only value means "not configured"; a malformed value is an
+/// error, so a typo does not silently disable the setting.
+fn optional_env_i64(name: &str) -> Result<Option<i64>, std::num::ParseIntError> {
+    parse_optional_i64(env::var(name).ok().as_deref())
+}
+
+fn parse_optional_i64(value: Option<&str>) -> Result<Option<i64>, std::num::ParseIntError> {
+    value
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+        .map(str::parse)
+        .transpose()
+}
+
 async fn serve() -> Result<(), Box<dyn Error>> {
     let database_url = env::var("DATABASE_URL")?;
     let bind_addr: SocketAddr = match env::var("BIND_ADDR") {
@@ -65,18 +80,12 @@ async fn serve() -> Result<(), Box<dyn Error>> {
     let telegram_bot_token = env::var("TELEGRAM_BOT_TOKEN")
         .ok()
         .filter(|token| !token.is_empty());
-    let admin_telegram_chat_id = match env::var("ADMIN_TELEGRAM_CHAT_ID") {
-        Ok(value) => Some(value.parse::<i64>()?),
-        Err(_) => None,
-    };
+    let admin_telegram_chat_id = optional_env_i64("ADMIN_TELEGRAM_CHAT_ID")?;
     let admin_email = env::var("ADMIN_EMAIL")
         .ok()
         .map(|value| value.trim().to_ascii_lowercase())
         .filter(|value| !value.is_empty());
-    let admin_telegram_id = match env::var("ADMIN_TELEGRAM_ID") {
-        Ok(value) if !value.trim().is_empty() => Some(value.trim().parse::<i64>()?),
-        _ => None,
-    };
+    let admin_telegram_id = optional_env_i64("ADMIN_TELEGRAM_ID")?;
     // A private Telegram chat id equals the user id; use it when the operator
     // configured only ADMIN_TELEGRAM_ID.
     let admin_telegram_chat_id = admin_telegram_chat_id.or(admin_telegram_id);
@@ -211,4 +220,22 @@ fn read_sibling_lexicon(
     }
     let text = std::fs::read_to_string(candidate)?;
     Ok(Some(Lexicon::parse(text)?))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::parse_optional_i64;
+
+    #[test]
+    fn empty_integer_env_is_unset() {
+        assert_eq!(parse_optional_i64(None).unwrap(), None);
+        assert_eq!(parse_optional_i64(Some("")).unwrap(), None);
+        assert_eq!(parse_optional_i64(Some("  ")).unwrap(), None);
+    }
+
+    #[test]
+    fn integer_env_is_parsed() {
+        assert_eq!(parse_optional_i64(Some(" 42 ")).unwrap(), Some(42));
+        assert!(parse_optional_i64(Some("abc")).is_err());
+    }
 }
