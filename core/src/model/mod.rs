@@ -28,8 +28,9 @@ use crate::value::{Finite, Timestamp};
 pub use fluency::Families;
 pub use fold_version::fold_version;
 pub use state::{
-    Baseline, BookMarkRecord, CustomLexemeRecord, KcState, LexicalCard, LexicalDirection,
-    LexicalExposure, LexicalSource, MisconceptionState, NoteRecord, RapidStats, State,
+    Baseline, BookMarkRecord, CustomLexemeRecord, KcState, LearnerStats, LexicalCard,
+    LexicalDirection, LexicalExposure, LexicalSource, MisconceptionState, NoteRecord, RapidStats,
+    State,
 };
 pub use v1::{Belief, Fluency, KnowledgeModel, Params};
 

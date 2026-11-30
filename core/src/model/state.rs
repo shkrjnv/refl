@@ -74,6 +74,27 @@ pub struct State {
     /// Book highlights and bookmarks, with tombstones.
     #[serde(default)]
     pub book_marks: BTreeMap<BookMarkId, BookMarkRecord>,
+    /// Learner-level evidence of model v1.6 (docs/03, «Личный срыв»):
+    /// answers the model expected to be right.
+    #[serde(default, skip_serializing_if = "LearnerStats::is_empty")]
+    pub learner: LearnerStats,
+}
+
+/// What the answers say about the learner as a whole (docs/03, «Личный
+/// срыв»). Sums over genuine answers (not rapid guesses).
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct LearnerStats {
+    /// Answers predicted at or above the «known» bar.
+    pub known_n: u32,
+    pub known_wrong: u32,
+    /// Σ (1 − p) on those answers: the errors the model expected.
+    pub known_expected_wrong: f64,
+}
+
+impl LearnerStats {
+    pub fn is_empty(&self) -> bool {
+        self.known_n == 0
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -243,6 +264,7 @@ impl State {
             custom_lexemes: BTreeMap::new(),
             notes: BTreeMap::new(),
             book_marks: BTreeMap::new(),
+            learner: LearnerStats::default(),
         }
     }
 
