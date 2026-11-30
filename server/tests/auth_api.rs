@@ -118,6 +118,52 @@ fn test_app(pool: PgPool, dev_auth: bool) -> Router {
     })
 }
 
+/// The operator command runs against a closed deployment with one bootstrap
+/// admin, like the pilot host.
+fn operator_app(pool: PgPool) -> Router {
+    router(AppState {
+        pool,
+        config: Config {
+            allow_header_learner_id: false,
+            dev_auth: false,
+            registration_mode: RegistrationMode::Closed,
+            telegram_bot_token: None,
+            admin_telegram_chat_id: None,
+            admin_email: Some("admin@example.com".into()),
+            admin_telegram_id: None,
+            min_core_version: "0.0.0".into(),
+            smtp: None,
+        },
+        telegram: Arc::new(MockTelegramGateway::default()),
+    })
+}
+
+fn database_url(c: &Cluster, db: &str) -> String {
+    format!(
+        "postgres://postgres@localhost/{db}?host={}",
+        c.dir.display()
+    )
+}
+
+fn operator_login_code(c: &Cluster, db: &str, email: &str) -> (String, String) {
+    let output = Command::new(env!("CARGO_BIN_EXE_refl-server"))
+        .args(["login-code", email])
+        .env("DATABASE_URL", database_url(c, db))
+        .env_remove("RUST_LOG")
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "login-code failed:\n{}{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+    (
+        String::from_utf8(output.stdout).unwrap(),
+        String::from_utf8(output.stderr).unwrap(),
+    )
+}
+
 async fn post(app: Router, uri: &str, body: Value, token: Option<&str>) -> (StatusCode, Value) {
     let mut builder = Request::builder()
         .method("POST")
@@ -570,6 +616,91 @@ async fn erased_account(c: &Cluster) {
     db.close().await;
 }
 
+async fn operator_login_code_signs_in_and_expires(c: &Cluster) {
+    let db_name = "auth_operator_code";
+    let db = migrated(c, db_name).await;
+    let app = operator_app(db.clone());
+    let email = "admin@example.com";
+
+    let (stdout, stderr) = operator_login_code(c, db_name, email);
+    let lines: Vec<&str> = stdout.lines().collect();
+    assert_eq!(
+        lines.len(),
+        2,
+        "stdout must only carry the code and its expiry: {stdout:?}"
+    );
+    let code = lines[0]
+        .strip_prefix("code: ")
+        .expect("the first line is the code")
+        .to_owned();
+    assert_eq!(code.len(), 6);
+    assert!(code.bytes().all(|byte| byte.is_ascii_digit()));
+    assert!(lines[1].starts_with("expires_at: "));
+    assert!(lines[1].len() > "expires_at: ".len());
+    assert!(stderr.contains("operator issued a sign-in code"));
+    assert!(stderr.contains(email));
+    assert!(
+        !stderr.contains(&code),
+        "the log line must not contain the code: {stderr:?}"
+    );
+
+    // Issuing the code must not create an account by itself.
+    let users: i64 = sqlx::query_scalar("SELECT count(*) FROM users")
+        .fetch_one(&db)
+        .await
+        .unwrap();
+    assert_eq!(users, 0);
+
+    let (status, body) = verify_code(&app, email, &code).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(body["access_token"].is_string());
+    let admin: bool = sqlx::query_scalar(
+        "SELECT EXISTS(SELECT 1 FROM user_roles WHERE role = 'admin' AND user_id = \
+         (SELECT user_id FROM login_methods WHERE kind = 'email' AND identifier = $1))",
+    )
+    .bind(email)
+    .fetch_one(&db)
+    .await
+    .unwrap();
+    assert!(admin);
+
+    // The operator code shares the emailed code's ten-minute expiry.
+    let expired_email = "expired-admin@example.com";
+    let (stdout, _) = operator_login_code(c, db_name, expired_email);
+    let expired_code = stdout
+        .lines()
+        .find_map(|line| line.strip_prefix("code: "))
+        .expect("the command prints the expired test code")
+        .to_owned();
+    sqlx::query(
+        "UPDATE login_tokens SET created_at = now() - interval '20 minutes', \
+         expires_at = now() - interval '10 minutes' WHERE email = $1",
+    )
+    .bind(expired_email)
+    .execute(&db)
+    .await
+    .unwrap();
+    let (status, _) = verify_code(&app, expired_email, &expired_code).await;
+    assert_eq!(status, StatusCode::UNAUTHORIZED);
+    db.close().await;
+}
+
+async fn request_code_still_signs_in(c: &Cluster) {
+    let db = migrated(c, "auth_request_after_refactor").await;
+    let app = test_app(db.clone(), true);
+    let email = "request@example.com";
+
+    let (status, body) = request_code(&app, email).await;
+    assert_eq!(status, StatusCode::OK);
+    let code = body["code"]
+        .as_str()
+        .expect("dev mode returns the code in the response");
+    let (status, body) = verify_code(&app, email, code).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(body["access_token"].is_string());
+    db.close().await;
+}
+
 #[test]
 fn auth_api() {
     let cluster = Cluster::start();
@@ -585,5 +716,7 @@ fn auth_api() {
         export_and_erase_account(&cluster).await;
         minor_policy_is_exposed(&cluster).await;
         erased_account(&cluster).await;
+        operator_login_code_signs_in_and_expires(&cluster).await;
+        request_code_still_signs_in(&cluster).await;
     });
 }

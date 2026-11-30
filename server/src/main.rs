@@ -6,27 +6,32 @@ use std::sync::Arc;
 
 use refl_core::bundle::Bundle;
 use refl_core::lexicon::Lexicon;
-use refl_server::MIGRATOR;
 use refl_server::access::{
     HttpTelegramGateway, NoopTelegramGateway, RegistrationMode, TelegramGateway,
 };
-use refl_server::auth::SmtpConfig;
+use refl_server::auth::{self, SmtpConfig};
 use refl_server::content;
 use refl_server::observability;
 use refl_server::routes::{AppState, Config, DEFAULT_MIN_CORE_VERSION, router};
 use refl_server::telegram_bot;
+use refl_server::{AppError, MIGRATOR};
 use sqlx::postgres::PgPoolOptions;
 use tokio::net::TcpListener;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn Error>> {
     let json_logs = env::var("LOG_FORMAT").is_ok_and(|value| value.eq_ignore_ascii_case("json"));
-    observability::init_logging(json_logs);
     let args: Vec<String> = env::args().skip(1).collect();
+    // `login-code` reserves stdout for the code and its expiry; its log line
+    // goes to stderr directly, so skip the tracing subscriber for it.
+    if !matches!(args.as_slice(), [command, _] if command.as_str() == "login-code") {
+        observability::init_logging(json_logs);
+    }
     match args.as_slice() {
         [] => serve().await,
         [command] if command.as_str() == "serve" => serve().await,
         [command, path] if command.as_str() == "import-bundle" => run_import_bundle(path).await,
+        [command, email] if command.as_str() == "login-code" => run_login_code(email).await,
         _ => Err(usage_error()),
     }
 }
@@ -34,7 +39,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
 fn usage_error() -> Box<dyn Error> {
     Box::new(std::io::Error::new(
         std::io::ErrorKind::InvalidInput,
-        "usage: refl-server [serve | import-bundle <bundle_path>]",
+        "usage: refl-server [serve | import-bundle <bundle_path> | login-code <email>]",
     ))
 }
 
@@ -158,6 +163,34 @@ async fn run_import_bundle(bundle_path: &str) -> Result<(), Box<dyn Error>> {
     println!("{content_version}");
     pool.close().await;
     Ok(())
+}
+
+async fn run_login_code(email: &str) -> Result<(), Box<dyn Error>> {
+    let database_url = env::var("DATABASE_URL")?;
+    let pool = PgPoolOptions::new()
+        .max_connections(2)
+        .connect(&database_url)
+        .await?;
+    let issued = auth::issue_login_code(&pool, email)
+        .await
+        .map_err(login_code_error)?;
+    // The operator reads the code here; the log line carries only the address.
+    eprintln!("operator issued a sign-in code for {}", issued.email);
+    println!("code: {}", issued.code);
+    println!("expires_at: {}", issued.expires_at);
+    pool.close().await;
+    Ok(())
+}
+
+fn login_code_error(error: AppError) -> Box<dyn Error> {
+    let message = match error {
+        AppError::BadRequest(message) => message,
+        AppError::TooManyRequests => {
+            "a sign-in code was issued recently; try again in a minute".to_owned()
+        }
+        other => format!("{other:?}"),
+    };
+    Box::new(std::io::Error::other(message))
 }
 
 fn read_sibling_lexicon(
