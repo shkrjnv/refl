@@ -11,7 +11,8 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "screens": "node scripts/screens.mjs"
   },
   "dependencies": {
     "@fluent/bundle": "0.19.1",

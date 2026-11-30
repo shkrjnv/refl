@@ -354,6 +354,33 @@ export function AuthScreen({
     [],
   );
 
+  // On a phone the on-screen keyboard shrinks the visual viewport without
+  // changing the layout viewport. Keep the focused field above the keyboard.
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.visualViewport) {
+      return;
+    }
+    const viewport = window.visualViewport;
+    const keepFieldVisible = () => {
+      const active = document.activeElement;
+      if (
+        !(active instanceof HTMLInputElement) ||
+        !formRegionRef.current?.contains(active)
+      ) {
+        return;
+      }
+      const reduced =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      active.scrollIntoView({
+        block: "nearest",
+        behavior: reduced ? "auto" : "smooth",
+      });
+    };
+    viewport.addEventListener("resize", keepFieldVisible);
+    return () => viewport.removeEventListener("resize", keepFieldVisible);
+  }, []);
+
   const requestCode = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setBusy(true);

@@ -74,10 +74,4 @@
 
 /* W10 — compact multilingual editorial headline. */
 
-/* W10 — Uzbek needs a touch more display tracking so the approved sentence
-   settles into two balanced lines inside the same 14ch measure. */
-:lang(uz) .auth-visual-copy h1 {
-  letter-spacing: -0.08em;
-}
-
 

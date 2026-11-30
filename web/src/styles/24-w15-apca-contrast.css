@@ -63,16 +63,6 @@
   line-height: 1.5;
 }
 
-/* The same auth card expands between email and code rather than swapping abruptly. */
-
-.auth-form-inner {
-  display: flow-root;
-}
-
-.auth-form-region:not(.auth-form-region-sized) {
-  transition: none;
-}
-
 /* Rubber-band overscroll and spring return. */
 .curve-range {
   touch-action: pan-y;
@@ -127,7 +117,6 @@
   padding-inline: 12px;
 }
 
-.ui-button:active:not(:disabled),
 .duration-pill:active,
 .choice-option:active:not(:disabled),
 .sentence-token:active:not(:disabled),
@@ -142,7 +131,6 @@
   .crossfade-icon-state,
   .ui-disclosure-body,
   .mastery-detail,
-  .auth-form-region,
   .choice-option.snapping,
   .curve-range.snapping,
   .ui-button,
@@ -180,16 +168,5 @@
 
 .learner-profile-button.active .learner-avatar {
   box-shadow: 0 0 0 2px var(--action-primary-bg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .auth-form-region .ui-button,
-  .auth-form-region .ui-button:hover:not(:disabled),
-  .auth-form-region .ui-button:active:not(:disabled),
-  .auth-submit-label {
-    animation: none;
-    transition: none;
-    transform: none;
-  }
 }
 
