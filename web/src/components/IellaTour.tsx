@@ -25,7 +25,7 @@ interface SpotlightRect {
   height: number;
 }
 
-type StopKind = "arrival" | "try" | "route" | "level" | "start";
+type StopKind = "arrival" | "route" | "level" | "start";
 
 interface Stop {
   kind: StopKind;
@@ -36,7 +36,6 @@ interface Stop {
 
 const STOPS: readonly Stop[] = [
   { kind: "arrival", target: null, message: "tour-arrival", label: "tour-arrival-label" },
-  { kind: "try", target: null, message: "tour-try", label: "tour-try-label" },
   { kind: "route", target: '[data-tour="route"]', message: "tour-route", label: "tour-route-label" },
   { kind: "level", target: '[data-tour="level"]', message: "tour-level", label: "tour-level-label" },
   { kind: "start", target: '[data-tour="start"]', message: "tour-start", label: "tour-start-label" },
@@ -110,8 +109,10 @@ export function IellaTour({ open, onComplete }: IellaTourProps) {
   const [step, setStep] = useState(0);
   const [rect, setRect] = useState<SpotlightRect | null>(null);
   const [cardSize, setCardSize] = useState({ width: 320, height: 236 });
-  const [tryAnswer, setTryAnswer] = useState<"a" | "an" | null>(null);
   const cardRef = useRef<HTMLElement | null>(null);
+  const rectRef = useRef<SpotlightRect | null>(null);
+  const targetRectRef = useRef<SpotlightRect | null>(null);
+  const rectFrameRef = useRef(0);
   const rawMaskId = useId();
   const maskId = `iella-tour-mask-${rawMaskId.replace(/[^A-Za-z0-9_]/g, "")}`;
   const current = useMemo<Stop>(() => {
@@ -126,14 +127,19 @@ export function IellaTour({ open, onComplete }: IellaTourProps) {
 
   useLayoutEffect(() => {
     if (!open) {
+      cancelFrame(rectFrameRef.current);
+      rectFrameRef.current = 0;
+      rectRef.current = null;
+      targetRectRef.current = null;
       setStep(0);
       setRect(null);
-      setTryAnswer(null);
       return;
     }
     const stop = STOPS[step] ?? STOPS[0]!;
     recordTourStep(`stop-${stop.kind}`);
-    setTryAnswer(null);
+    const reduceMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let element: HTMLElement | null = null;
     let observer: ResizeObserver | null = null;
     let frame = 0;
@@ -143,6 +149,68 @@ export function IellaTour({ open, onComplete }: IellaTourProps) {
       stop.target
         ? document.querySelector<HTMLElement>(stop.target)
         : null;
+
+    // Keep the spotlight between the previous and current target instead of
+    // snapping the mask and card when a step changes or the page scrolls.
+    const applyRect = (next: SpotlightRect | null) => {
+      if (!next) {
+        targetRectRef.current = null;
+        cancelFrame(rectFrameRef.current);
+        rectFrameRef.current = 0;
+        rectRef.current = null;
+        setRect((previous) => (previous === null ? previous : null));
+        return;
+      }
+      targetRectRef.current = next;
+      if (!rectRef.current) {
+        rectRef.current = next;
+        setRect(next);
+        return;
+      }
+      if (reduceMotion || typeof requestAnimationFrame !== "function") {
+        rectRef.current = next;
+        setRect((previous) => (sameRect(previous, next) ? previous : next));
+        return;
+      }
+      if (rectFrameRef.current !== 0) {
+        return;
+      }
+      const animate = () => {
+        const target = targetRectRef.current;
+        const current = rectRef.current;
+        if (!target) {
+          rectFrameRef.current = 0;
+          return;
+        }
+        if (!current) {
+          rectRef.current = target;
+          setRect(target);
+          rectFrameRef.current = 0;
+          return;
+        }
+        const factor = 0.24;
+        const nextRect = {
+          top: current.top + (target.top - current.top) * factor,
+          left: current.left + (target.left - current.left) * factor,
+          width: current.width + (target.width - current.width) * factor,
+          height: current.height + (target.height - current.height) * factor,
+        };
+        const settled =
+          Math.abs(nextRect.top - target.top) < 0.4 &&
+          Math.abs(nextRect.left - target.left) < 0.4 &&
+          Math.abs(nextRect.width - target.width) < 0.4 &&
+          Math.abs(nextRect.height - target.height) < 0.4;
+        const value = settled ? target : nextRect;
+        rectRef.current = value;
+        setRect((previous) => (sameRect(previous, value) ? previous : value));
+        if (settled) {
+          rectFrameRef.current = 0;
+        } else {
+          rectFrameRef.current = window.requestAnimationFrame(animate);
+        }
+      };
+      rectFrameRef.current = window.requestAnimationFrame(animate);
+    };
 
     const measure = () => {
       const found = find();
@@ -156,17 +224,16 @@ export function IellaTour({ open, onComplete }: IellaTourProps) {
         }
       }
       if (!element) {
-        setRect((previous) => (previous === null ? previous : null));
+        applyRect(null);
         return;
       }
       const bounds = element.getBoundingClientRect();
-      const next = {
+      applyRect({
         top: bounds.top - HIGHLIGHT_PADDING,
         left: bounds.left - HIGHLIGHT_PADDING,
         width: bounds.width + HIGHLIGHT_PADDING * 2,
         height: bounds.height + HIGHLIGHT_PADDING * 2,
-      };
-      setRect((previous) => (sameRect(previous, next) ? previous : next));
+      });
     };
 
     const settle = (duration = SETTLE_MS) => {
@@ -187,9 +254,6 @@ export function IellaTour({ open, onComplete }: IellaTourProps) {
 
     const target = find();
     if (target && typeof target.scrollIntoView === "function") {
-      const reduceMotion =
-        typeof window.matchMedia === "function" &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       target.scrollIntoView({
         behavior: reduceMotion ? "auto" : "smooth",
         block: "center",
@@ -209,6 +273,8 @@ export function IellaTour({ open, onComplete }: IellaTourProps) {
     cardRef.current?.focus();
     return () => {
       cancelFrame(frame);
+      cancelFrame(rectFrameRef.current);
+      rectFrameRef.current = 0;
       observer?.disconnect();
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onScroll, true);
@@ -258,7 +324,7 @@ export function IellaTour({ open, onComplete }: IellaTourProps) {
       cancelFrame(frame);
       observer?.disconnect();
     };
-  }, [open, step, tryAnswer]);
+  }, [open, step]);
 
   useEffect(() => {
     if (!open) {
@@ -354,43 +420,6 @@ export function IellaTour({ open, onComplete }: IellaTourProps) {
         </div>
         <p className="iella-tour-kicker">{current.label}</p>
         <h2 id="iella-tour-title">{current.message}</h2>
-        {current.kind === "try" ? (
-          <div className="iella-tour-try">
-            <p className="iella-tour-try-question">
-              {t("tour-try-question")}
-            </p>
-            <div
-              className="iella-tour-try-options"
-              role="group"
-              aria-label={t("tour-try-label")}
-            >
-              {(["a", "an"] as const).map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  className={`iella-tour-try-option${tryAnswer === option ? " selected" : ""}`}
-                  aria-pressed={tryAnswer === option}
-                  disabled={tryAnswer !== null}
-                  onClick={() => setTryAnswer(option)}
-                >
-                  {t(`tour-try-${option}`)}
-                </button>
-              ))}
-            </div>
-            {tryAnswer ? (
-              <p
-                className={`iella-tour-try-feedback${tryAnswer === "a" ? " correct" : " wrong"}`}
-                role="status"
-              >
-                {t(
-                  tryAnswer === "a"
-                    ? "tour-try-right"
-                    : "tour-try-wrong",
-                )}
-              </p>
-            ) : null}
-          </div>
-        ) : null}
         <div className="iella-tour-actions">
           <Button variant="ghost" size="sm" onClick={() => finish(true)}>
             {t("tour-skip")}

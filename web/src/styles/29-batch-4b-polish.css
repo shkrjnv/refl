@@ -68,10 +68,6 @@
   width: auto;
 }
 
-.studio-shell[data-nav-position="bottom"] .studio-footer {
-  padding-bottom: calc(110px + env(safe-area-inset-bottom));
-}
-
 /* Library bookshelf: covers first, no ratings or review clutter. */
 .library-shelf-head {
   display: flex;

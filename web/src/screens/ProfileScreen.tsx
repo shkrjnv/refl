@@ -137,6 +137,15 @@ export function ProfileScreen({
   const notes = weakestKcs(progress, 3);
   const visitor = preview;
   const privateVisitor = visitor && visibility === "self";
+  const toggleSettings = () => {
+    if (view === "settings") {
+      setView("profile");
+      return;
+    }
+    // Previewing a visitor profile and editing settings are separate modes.
+    setPreview(false);
+    setView("settings");
+  };
   const milestones: Milestone[] = [
     {
       id: "first-answer",
@@ -216,26 +225,24 @@ export function ProfileScreen({
             <StudioIcon name="streak" size={17} />
             <span>{t("today-streak", { days: streak })}</span>
           </span>
-          <Button
-            type="button"
-            variant={preview ? "primary" : "secondary"}
-            size="sm"
-            aria-pressed={preview}
-            onClick={() => setPreview((value) => !value)}
-          >
-            <StudioIcon name={preview ? "arrow-left" : "profile"} size={16} />
-            {preview ? t("profile-preview-exit") : t("profile-preview-action")}
-          </Button>
+          {view === "profile" ? (
+            <Button
+              type="button"
+              variant={preview ? "primary" : "secondary"}
+              size="sm"
+              aria-pressed={preview}
+              onClick={() => setPreview((value) => !value)}
+            >
+              <StudioIcon name={preview ? "arrow-left" : "profile"} size={16} />
+              {preview ? t("profile-preview-exit") : t("profile-preview-action")}
+            </Button>
+          ) : null}
           <Button
             type="button"
             variant={view === "settings" ? "primary" : "secondary"}
             size="sm"
             aria-pressed={view === "settings"}
-            onClick={() =>
-              setView((current) =>
-                current === "settings" ? "profile" : "settings",
-              )
-            }
+            onClick={toggleSettings}
           >
             <StudioIcon
               name={view === "settings" ? "arrow-left" : "gear"}
@@ -289,7 +296,7 @@ export function ProfileScreen({
               />
               <span>{t("profile-preview-banner")}</span>
               <StatusMeta tone="accent" dot>
-                {t(`profile-visibility-`)}
+                {t(`profile-visibility-${visibility}`)}
               </StatusMeta>
             </div>
           ) : null}

@@ -36,8 +36,7 @@ body.reader-focus {
 
 body.reader-focus .studio-sidebar,
 body.reader-focus .studio-topbar,
-body.reader-focus .mobile-nav,
-body.reader-focus .studio-footer {
+body.reader-focus .mobile-nav {
   display: none !important;
 }
 

@@ -194,6 +194,34 @@ describe("statistics, profile, and settings", () => {
     expect(screen.getByRole("heading", { name: "Learner" })).toBeTruthy();
   });
 
+  it("leaves visitor preview when settings open and hides its button", () => {
+    render(
+      <I18nProvider initialLocale="en">
+        <ProfileScreen {...profileProps()} />
+      </I18nProvider>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Everyone" }));
+    fireEvent.click(screen.getByRole("button", { name: "Preview visitor view" }));
+    expect(
+      screen.getByText("Visitor preview. Private notes and errors are hidden."),
+    ).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+    expect(
+      screen.queryByRole("button", { name: "Preview visitor view" }),
+    ).toBeNull();
+    expect(screen.queryByRole("button", { name: "Exit preview" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Back to profile" }));
+    expect(
+      screen.getByRole("button", { name: "Preview visitor view" }),
+    ).toBeTruthy();
+    expect(
+      screen.queryByText(
+        "Visitor preview. Private notes and errors are hidden.",
+      ),
+    ).toBeNull();
+  });
+
   it("copies the account id from settings", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", {

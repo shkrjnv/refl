@@ -62,7 +62,7 @@ describe("Iella onboarding", () => {
     expect(css).not.toContain("backdrop-filter: blur(2px)");
   });
 
-  it("offers one interactive try step before the route", () => {
+  it("moves from arrival straight to the route without a practice detour", () => {
     render(
       <I18nProvider initialLocale="en">
         <TodayScreen
@@ -84,12 +84,9 @@ describe("Iella onboarding", () => {
     );
 
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(screen.queryByText("I have ___ cat.")).toBeNull();
     expect(
-      screen.getByText("I have ___ cat."),
-    ).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "a" }));
-    expect(
-      screen.getByText(/Right\. A cat: the next sound is a consonant\./),
+      screen.getByText(/This is today's route/),
     ).toBeTruthy();
   });
 
@@ -114,7 +111,6 @@ describe("Iella onboarding", () => {
       </I18nProvider>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Next" }));
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     const highlight = document.querySelector(
       ".iella-tour-highlight-svg",

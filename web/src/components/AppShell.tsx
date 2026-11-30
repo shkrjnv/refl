@@ -11,7 +11,6 @@ import {
 
 import type { Locale } from "../i18n";
 import { useTranslation } from "../i18n";
-import { SOURCE_CODE_URL, SOURCE_LICENSE } from "../pwa/links";
 import type { NavigationPosition } from "../prototype/layout";
 import type { ThemeName } from "../theme/tokens";
 import { CompanionSprite } from "./CompanionSprite";
@@ -149,15 +148,12 @@ export function AppShell({
         return;
       }
       const dockRect = dock.getBoundingClientRect();
-      const buttonRect = button.getBoundingClientRect();
-      const itemCount =
-        dock.querySelectorAll(".mobile-nav-item").length || 1;
-      const width = Math.max(buttonRect.width, dockRect.width / itemCount);
+      const width = Math.min(320, window.innerWidth - 8 * 2);
       const margin = 8;
-      const right = Math.min(window.innerWidth - margin, buttonRect.right);
+      const right = Math.min(window.innerWidth - margin, dockRect.right);
       setSheetStyle({
         right: "auto",
-        bottom: Math.max(margin, window.innerHeight - buttonRect.top + margin),
+        bottom: Math.max(margin, window.innerHeight - dockRect.top + margin),
         left: Math.max(margin, right - width),
         width,
       });
@@ -313,14 +309,6 @@ export function AppShell({
           </div>
         </header>
         <main className="studio-content">{children}</main>
-        <footer className="studio-footer">
-          <span>
-            refl · {SOURCE_LICENSE}
-          </span>
-          <a href={SOURCE_CODE_URL} target="_blank" rel="noreferrer">
-            {t("app-source-link")}
-          </a>
-        </footer>
       </div>
 
       <div className="mobile-dock" ref={moreRef}>
