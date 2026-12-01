@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 
 import { existsSync, readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
@@ -25,6 +27,20 @@ describe("Iella sprite", () => {
     };
     expect(IELLA_TOKENS).toEqual(design.tokens);
     expect(IELLA_FRAMES).toEqual(design.frames);
+  });
+
+  it("keeps its colours across palettes and skins: only light and dark set them", () => {
+    // docs/06: the approved bird in every palette.
+    const tokens = readFileSync(
+      resolve(dirname(fileURLToPath(import.meta.url)), "../theme/tokens.css"),
+      "utf8",
+    );
+    const rules = [...(tokens + readAppCss()).matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+    const themed = rules.filter(([, selector]) => /data-(palette|skin)/.test(selector ?? ""));
+    expect(themed.length).toBeGreaterThan(0);
+    for (const [, selector, body] of themed) {
+      expect(body, selector?.trim()).not.toMatch(/--iella-/);
+    }
   });
 
   it("draws the 32 x 28 artboard at a whole-pixel scale", () => {
