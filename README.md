@@ -427,6 +427,8 @@ A subject's methodology adapts through the subject's data (item kinds, input che
 | content | tables by content version, idempotent bundle import |
 | deletion | a separate role and procedure for erasing a learner's data |
 
+**An applied migration never changes; a fix is a new migration.** sqlx stores each applied migration's checksum and refuses to start when the file changed (`VersionMismatch`), which is how an in-place edit of 0020 stopped refl.uz (0020 is restored, 0021 carries the change). `server/migrations.lock` holds `<file> <sha256>` for every migration file, append-only; the `migrations_match_the_lock` test fails on a changed or removed file and on a new migration that is not appended yet ([docs/13](docs/13-sync-versions.md), «Миграции»).
+
 ## Repository layout
 
 | Path | Contents |
@@ -471,7 +473,7 @@ nix develop        # Rust, sqlx-cli, PostgreSQL, Nickel, Node, just, wasmtime
 just dev           # PostgreSQL on :5433, refl-server on :3000, Vite on :5173
 just               # fmt-check, clippy, tests, wasm32 core build, native = WASM fold hash, content-build
 just --list        # individual recipes
-just ci            # full hermetic CI = nix flake check
+just ci            # everything `just` runs, plus the web tests, the web build and `nix build .#refl-web`
 ```
 
 `just dev` initializes and starts `.pgdata` on port 5433 with its socket in

@@ -79,6 +79,8 @@
               ./tools/book-build/tests/fixtures
               # sqlx::migrate! embeds the migrations at compile time.
               ./server/migrations
+              # migrations_lock checks every migration file against its hash.
+              ./server/migrations.lock
               # content.rs embeds the SCOWL notice served with the lexicon.
               ./licenses
               # Committed TS bindings: the ts_bindings test checks they are current.
