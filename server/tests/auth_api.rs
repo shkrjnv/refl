@@ -118,6 +118,25 @@ fn test_app(pool: PgPool, dev_auth: bool) -> Router {
     })
 }
 
+/// A deployment with the Telegram bot configured, for the signature checks.
+fn telegram_app(pool: PgPool) -> Router {
+    router(AppState {
+        pool,
+        config: Config {
+            allow_header_learner_id: false,
+            dev_auth: false,
+            registration_mode: RegistrationMode::Open,
+            telegram_bot_token: Some("123:test".into()),
+            admin_telegram_chat_id: None,
+            admin_email: None,
+            admin_telegram_id: None,
+            min_core_version: "0.0.0".into(),
+            smtp: None,
+        },
+        telegram: Arc::new(MockTelegramGateway::default()),
+    })
+}
+
 /// The operator command runs against a closed deployment with one bootstrap
 /// admin, like the pilot host.
 fn operator_app(pool: PgPool) -> Router {
@@ -325,6 +344,252 @@ async fn code_rejections(c: &Cluster) {
     .await
     .unwrap();
     let (status, _) = verify_code(&app, expired_email, &expired_code).await;
+    assert_eq!(status, StatusCode::UNAUTHORIZED);
+    db.close().await;
+}
+
+async fn brute_force_is_bounded(c: &Cluster) {
+    let db = migrated(c, "auth_brute_force").await;
+    let app = test_app(db.clone(), true);
+    let email = "brute@example.com";
+
+    let (status, body) = request_code(&app, email).await;
+    assert_eq!(status, StatusCode::OK);
+    let first = body["code"].as_str().unwrap().to_owned();
+    let wrong = if first == "000000" {
+        "999999"
+    } else {
+        "000000"
+    };
+    for _ in 0..5 {
+        let (status, _) = verify_code(&app, email, wrong).await;
+        assert_eq!(status, StatusCode::UNAUTHORIZED);
+    }
+    // The five wrong guesses consumed the code; the cooldown counts it anyway.
+    let (status, _) = request_code(&app, email).await;
+    assert_eq!(status, StatusCode::TOO_MANY_REQUESTS);
+
+    sqlx::query(
+        "UPDATE login_tokens SET created_at = now() - interval '61 seconds' \
+         WHERE email = $1",
+    )
+    .bind(email)
+    .execute(&db)
+    .await
+    .unwrap();
+    let (status, body) = request_code(&app, email).await;
+    assert_eq!(status, StatusCode::OK);
+    let second = body["code"].as_str().unwrap().to_owned();
+    let wrong = if second == "000000" {
+        "999999"
+    } else {
+        "000000"
+    };
+    for _ in 0..5 {
+        let (status, _) = verify_code(&app, email, wrong).await;
+        assert_eq!(status, StatusCode::UNAUTHORIZED);
+    }
+    sqlx::query(
+        "UPDATE login_tokens SET created_at = now() - interval '61 seconds' \
+         WHERE email = $1",
+    )
+    .bind(email)
+    .execute(&db)
+    .await
+    .unwrap();
+    // Ten wrong attempts in the hour: the next code is refused, and so is the
+    // right code of the consumed one.
+    let (status, _) = request_code(&app, email).await;
+    assert_eq!(status, StatusCode::TOO_MANY_REQUESTS);
+    let (status, _) = verify_code(&app, email, &second).await;
+    assert_eq!(status, StatusCode::UNAUTHORIZED);
+    db.close().await;
+}
+
+async fn cooldown_counts_consumed_codes(c: &Cluster) {
+    let db = migrated(c, "auth_cooldown_consumed").await;
+    let app = test_app(db.clone(), true);
+    let email = "consumed@example.com";
+
+    let _ = login(&app, email).await;
+    let (status, _) = request_code(&app, email).await;
+    assert_eq!(status, StatusCode::TOO_MANY_REQUESTS);
+    db.close().await;
+}
+
+async fn hourly_and_daily_caps(c: &Cluster) {
+    let db = migrated(c, "auth_code_caps").await;
+    let app = test_app(db.clone(), true);
+    let email = "caps@example.com";
+
+    // Five codes inside the hour: the sixth is refused even though the 60 s
+    // cooldown has passed every time.
+    for _ in 0..5 {
+        let (status, _) = request_code(&app, email).await;
+        assert_eq!(status, StatusCode::OK);
+        sqlx::query(
+            "UPDATE login_tokens SET created_at = now() - interval '61 seconds' \
+             WHERE email = $1",
+        )
+        .bind(email)
+        .execute(&db)
+        .await
+        .unwrap();
+    }
+    let (status, _) = request_code(&app, email).await;
+    assert_eq!(status, StatusCode::TOO_MANY_REQUESTS);
+
+    // Move the five codes out of the hourly window; the daily one still holds
+    // after five more.
+    sqlx::query(
+        "UPDATE login_tokens SET created_at = now() - interval '2 hours' \
+         WHERE email = $1",
+    )
+    .bind(email)
+    .execute(&db)
+    .await
+    .unwrap();
+    for _ in 0..5 {
+        let (status, _) = request_code(&app, email).await;
+        assert_eq!(status, StatusCode::OK);
+        sqlx::query(
+            "UPDATE login_tokens SET created_at = now() - interval '2 hours' \
+             WHERE email = $1",
+        )
+        .bind(email)
+        .execute(&db)
+        .await
+        .unwrap();
+    }
+    let (status, _) = request_code(&app, email).await;
+    assert_eq!(status, StatusCode::TOO_MANY_REQUESTS);
+    db.close().await;
+}
+
+async fn global_cap(c: &Cluster) {
+    let db = migrated(c, "auth_global_cap").await;
+    let app = test_app(db.clone(), true);
+
+    sqlx::query(
+        "INSERT INTO login_tokens (token_hash, email, expires_at) \
+         SELECT decode(md5(g::text), 'hex'), 'other' || g || '@example.com', \
+         now() + interval '10 minutes' FROM generate_series(1, 100) AS g",
+    )
+    .execute(&db)
+    .await
+    .unwrap();
+    let (status, _) = request_code(&app, "global@example.com").await;
+    assert_eq!(status, StatusCode::TOO_MANY_REQUESTS);
+    db.close().await;
+}
+
+async fn new_code_supersedes_old(c: &Cluster) {
+    let db = migrated(c, "auth_supersede").await;
+    let app = test_app(db.clone(), true);
+    let email = "supersede@example.com";
+
+    let (status, body) = request_code(&app, email).await;
+    assert_eq!(status, StatusCode::OK);
+    let first = body["code"].as_str().unwrap().to_owned();
+    sqlx::query(
+        "UPDATE login_tokens SET created_at = now() - interval '61 seconds' \
+         WHERE email = $1",
+    )
+    .bind(email)
+    .execute(&db)
+    .await
+    .unwrap();
+    let (status, body) = request_code(&app, email).await;
+    assert_eq!(status, StatusCode::OK);
+    let second = body["code"].as_str().unwrap().to_owned();
+
+    let rows: i64 = sqlx::query_scalar("SELECT count(*) FROM login_tokens WHERE email = $1")
+        .bind(email)
+        .fetch_one(&db)
+        .await
+        .unwrap();
+    assert_eq!(rows, 2, "the old code row must be kept for the limits");
+    let (status, _) = verify_code(&app, email, &first).await;
+    assert_eq!(status, StatusCode::UNAUTHORIZED);
+    let (status, _) = verify_code(&app, email, &second).await;
+    assert_eq!(status, StatusCode::OK);
+    db.close().await;
+}
+
+async fn old_rows_are_purged(c: &Cluster) {
+    let db = migrated(c, "auth_purge").await;
+    let app = test_app(db.clone(), true);
+
+    sqlx::query(
+        "INSERT INTO login_tokens (token_hash, email, created_at, expires_at) \
+         VALUES (decode(md5('old'), 'hex'), 'stale@example.com', \
+         now() - interval '25 hours', now() - interval '24 hours')",
+    )
+    .execute(&db)
+    .await
+    .unwrap();
+    let (status, _) = request_code(&app, "fresh@example.com").await;
+    assert_eq!(status, StatusCode::OK);
+    let stale: i64 =
+        sqlx::query_scalar("SELECT count(*) FROM login_tokens WHERE email = 'stale@example.com'")
+            .fetch_one(&db)
+            .await
+            .unwrap();
+    assert_eq!(stale, 0);
+    db.close().await;
+}
+
+/// `token_hash` is SHA-256(email ":" code); with rows kept for a day, a
+/// repeated code for one address must not collide on a row key.
+async fn duplicate_code_hash_is_allowed(c: &Cluster) {
+    let db = migrated(c, "auth_duplicate_hash").await;
+    let app = test_app(db.clone(), true);
+    let email = "duplicate@example.com";
+
+    let (status, body) = request_code(&app, email).await;
+    assert_eq!(status, StatusCode::OK);
+    let code = body["code"].as_str().unwrap().to_owned();
+    sqlx::query(
+        "INSERT INTO login_tokens (token_hash, email, created_at, expires_at, consumed_at) \
+         SELECT token_hash, email, now() - interval '2 hours', \
+         now() - interval '2 hours' + interval '10 minutes', \
+         now() - interval '2 hours' \
+         FROM login_tokens WHERE email = $1",
+    )
+    .bind(email)
+    .execute(&db)
+    .await
+    .unwrap();
+    let (status, _) = verify_code(&app, email, &code).await;
+    assert_eq!(status, StatusCode::OK);
+    db.close().await;
+}
+
+async fn telegram_bad_hash_is_unauthorized(c: &Cluster) {
+    let db = migrated(c, "auth_telegram_hash").await;
+    let app = telegram_app(db.clone());
+
+    // A non-hex Login Widget hash and a valid-hex one of the wrong length.
+    for hash in ["not-hex", "abcd"] {
+        let payload = json!({
+            "id": 1,
+            "first_name": "T",
+            "auth_date": 0,
+            "hash": hash,
+        });
+        let (status, _) = post(app.clone(), "/v1/auth/telegram", payload, None).await;
+        assert_eq!(status, StatusCode::UNAUTHORIZED, "hash {hash:?}");
+    }
+
+    // The Mini App path decodes the hash from initData the same way.
+    let mini_app = json!({
+        "id": 1,
+        "first_name": "T",
+        "auth_date": 0,
+        "hash": "abcd",
+        "init_data": "auth_date=0&hash=not-hex",
+    });
+    let (status, _) = post(app, "/v1/auth/telegram", mini_app, None).await;
     assert_eq!(status, StatusCode::UNAUTHORIZED);
     db.close().await;
 }
@@ -607,6 +872,16 @@ async fn erased_account(c: &Cluster) {
     assert_eq!(status, StatusCode::FORBIDDEN);
     assert_eq!(body["error"], json!("erased"));
 
+    // erase_learner, unlike the HTTP erase path, leaves the address's code
+    // history, and the cooldown counts consumed codes now: step out of it.
+    sqlx::query(
+        "UPDATE login_tokens SET created_at = now() - interval '61 seconds' \
+         WHERE email = $1",
+    )
+    .bind("erased@example.com")
+    .execute(&db)
+    .await
+    .unwrap();
     let (status, body) = request_code(&app, "erased@example.com").await;
     assert_eq!(status, StatusCode::OK);
     let code = body["code"].as_str().unwrap();
@@ -711,6 +986,14 @@ fn auth_api() {
     rt.block_on(async {
         full_flow_and_logout(&cluster).await;
         code_rejections(&cluster).await;
+        brute_force_is_bounded(&cluster).await;
+        cooldown_counts_consumed_codes(&cluster).await;
+        hourly_and_daily_caps(&cluster).await;
+        global_cap(&cluster).await;
+        new_code_supersedes_old(&cluster).await;
+        old_rows_are_purged(&cluster).await;
+        duplicate_code_hash_is_allowed(&cluster).await;
+        telegram_bad_hash_is_unauthorized(&cluster).await;
         access_expiry_and_refresh(&cluster).await;
         non_dev_never_returns_code(&cluster).await;
         export_and_erase_account(&cluster).await;

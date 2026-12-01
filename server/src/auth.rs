@@ -18,6 +18,7 @@ use refl_core::ids::LearnerId;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use sqlx::{PgPool, Postgres, Transaction};
+use subtle::ConstantTimeEq;
 use uuid::Uuid;
 
 use crate::access::{self, AccessDecision, AccessStatus, RegistrationMode, notify_pending};
@@ -27,6 +28,16 @@ use crate::routes::AppState;
 const CODE_TTL_SECONDS: i64 = 10 * 60;
 const ACCESS_TTL_SECONDS: i64 = 15 * 60;
 const MAX_CODE_ATTEMPTS: i32 = 5;
+
+// Pilot starting values (docs/13, «Ограничения входа по коду»). Changing
+// them is a spec change first.
+const CODE_RESEND_COOLDOWN_SECONDS: i64 = 60;
+const CODES_PER_EMAIL_PER_HOUR: i64 = 5;
+const CODES_PER_EMAIL_PER_DAY: i64 = 10;
+const FAILED_ATTEMPTS_PER_EMAIL_PER_HOUR: i64 = 10;
+const CODES_PER_SERVER_PER_HOUR: i64 = 100;
+const HOUR_SECONDS: i64 = 60 * 60;
+const DAY_SECONDS: i64 = 24 * HOUR_SECONDS;
 
 /// Language of the sign-in email; unknown or missing values fall back to
 /// English.
@@ -285,28 +296,84 @@ pub struct IssuedLoginCode {
 ///
 /// The HTTP request path and `refl-server login-code` share this function, so
 /// normalization, the per-email cooldown, hashing, the table and the expiry
-/// cannot drift apart.
+/// cannot drift apart. The operator command gets the same limits on purpose.
 ///
 /// # Errors
-/// `400` for an invalid email; `429` while the per-email cooldown is active;
+/// `400` for an invalid email; `429` while the per-address cooldown, a
+/// per-address or server-wide mail cap, or the failed-attempt cap is active;
 /// `500` on database errors.
 pub async fn issue_login_code(pool: &PgPool, raw_email: &str) -> Result<IssuedLoginCode, AppError> {
     let email = normalize_email(raw_email)?;
     let mut tx = pool.begin().await?;
+    // Rows older than a day are the history the limits are computed from;
+    // nothing needs them once they fall out of the daily window.
+    sqlx::query("DELETE FROM login_tokens WHERE created_at < now() - $1 * interval '1 second'")
+        .bind(DAY_SECONDS)
+        .execute(&mut *tx)
+        .await?;
+    // Two parallel requests for one address must not both pass the checks
+    // below. The key is the normalized email, not a row.
+    sqlx::query("SELECT pg_advisory_xact_lock(hashtextextended($1, 0))")
+        .bind(&email)
+        .execute(&mut *tx)
+        .await?;
+    // The cooldown counts consumed codes too: otherwise five wrong guesses
+    // consume a code and a new one can be requested at once, again and again.
     let recent: bool = sqlx::query_scalar(
         "SELECT EXISTS(SELECT 1 FROM login_tokens WHERE email = $1 \
-         AND consumed_at IS NULL AND created_at > now() - interval '60 seconds')",
+         AND created_at > now() - $2 * interval '1 second')",
     )
     .bind(&email)
+    .bind(CODE_RESEND_COOLDOWN_SECONDS)
     .fetch_one(&mut *tx)
     .await?;
     if recent {
         return Err(AppError::TooManyRequests);
     }
-    sqlx::query("DELETE FROM login_tokens WHERE email = $1")
-        .bind(&email)
-        .execute(&mut *tx)
-        .await?;
+    let (hourly, daily): (i64, i64) = sqlx::query_as(
+        "SELECT count(*) FILTER (WHERE created_at > now() - $2 * interval '1 second'), \
+         count(*) FROM login_tokens \
+         WHERE email = $1 AND created_at > now() - $3 * interval '1 second'",
+    )
+    .bind(&email)
+    .bind(HOUR_SECONDS)
+    .bind(DAY_SECONDS)
+    .fetch_one(&mut *tx)
+    .await?;
+    if hourly >= CODES_PER_EMAIL_PER_HOUR || daily >= CODES_PER_EMAIL_PER_DAY {
+        return Err(AppError::TooManyRequests);
+    }
+    // Wrong guesses spread over several codes still add up per address.
+    let failed: i64 = sqlx::query_scalar(
+        "SELECT COALESCE(SUM(attempts), 0) FROM login_tokens \
+         WHERE email = $1 AND created_at > now() - $2 * interval '1 second'",
+    )
+    .bind(&email)
+    .bind(HOUR_SECONDS)
+    .fetch_one(&mut *tx)
+    .await?;
+    if failed >= FAILED_ATTEMPTS_PER_EMAIL_PER_HOUR {
+        return Err(AppError::TooManyRequests);
+    }
+    // Closed registration mails unknown addresses on purpose (a new address
+    // becomes a pending access request), so the volume cap is server-wide.
+    let server_hourly: i64 = sqlx::query_scalar(
+        "SELECT count(*) FROM login_tokens WHERE created_at > now() - $1 * interval '1 second'",
+    )
+    .bind(HOUR_SECONDS)
+    .fetch_one(&mut *tx)
+    .await?;
+    if server_hourly >= CODES_PER_SERVER_PER_HOUR {
+        return Err(AppError::TooManyRequests);
+    }
+    // Consume, do not delete: the history is what the limits count.
+    sqlx::query(
+        "UPDATE login_tokens SET consumed_at = now() \
+         WHERE email = $1 AND consumed_at IS NULL",
+    )
+    .bind(&email)
+    .execute(&mut *tx)
+    .await?;
     let code = random_code();
     let expires_at: String = sqlx::query_scalar(
         r#"INSERT INTO login_tokens (token_hash, email, expires_at)
@@ -583,10 +650,10 @@ async fn prepare_user(
 }
 
 /// # Errors
-/// `400` for an invalid email; `401` for a missing, expired, or reused code;
-/// `403` for an erased, pending, rejected, or invite-gated account; `500` on
-/// database errors. A new user under closed registration receives `202` with
-/// no session tokens.
+/// `400` for an invalid email; `401` for a missing, expired, or reused code or
+/// an exhausted failed-attempt window; `403` for an erased, pending, rejected,
+/// or invite-gated account; `500` on database errors. A new user under closed
+/// registration receives `202` with no session tokens.
 pub async fn verify_code(
     State(state): State<AppState>,
     Json(payload): Json<VerifyCode>,
@@ -596,31 +663,47 @@ pub async fn verify_code(
         return Err(AppError::Unauthorized);
     }
     let mut tx = state.pool.begin().await?;
-    let row: Option<(Vec<u8>, i32)> = sqlx::query_as(
-        "SELECT token_hash, attempts FROM login_tokens \
+    let row: Option<(i64, Vec<u8>, i32)> = sqlx::query_as(
+        "SELECT id, token_hash, attempts FROM login_tokens \
          WHERE email = $1 AND consumed_at IS NULL AND expires_at > now() \
          ORDER BY created_at DESC LIMIT 1 FOR UPDATE",
     )
     .bind(&email)
     .fetch_optional(&mut *tx)
     .await?;
-    let Some((stored_hash, attempts)) = row else {
+    let Some((id, stored_hash, attempts)) = row else {
         return Err(AppError::Unauthorized);
     };
-    if stored_hash != code_hash(&email, &payload.code) {
+    let failed: i64 = sqlx::query_scalar(
+        "SELECT COALESCE(SUM(attempts), 0) FROM login_tokens \
+         WHERE email = $1 AND created_at > now() - $2 * interval '1 second'",
+    )
+    .bind(&email)
+    .bind(HOUR_SECONDS)
+    .fetch_one(&mut *tx)
+    .await?;
+    // 401, not 429: a distinct status would tell an attacker the cap was hit.
+    if failed >= FAILED_ATTEMPTS_PER_EMAIL_PER_HOUR {
+        return Err(AppError::Unauthorized);
+    }
+    if !bool::from(
+        stored_hash
+            .as_slice()
+            .ct_eq(code_hash(&email, &payload.code).as_slice()),
+    ) {
         let next = attempts.saturating_add(1);
         if next >= MAX_CODE_ATTEMPTS {
             sqlx::query(
                 "UPDATE login_tokens SET attempts = $2, consumed_at = now() \
-                 WHERE token_hash = $1",
+                 WHERE id = $1",
             )
-            .bind(&stored_hash)
+            .bind(id)
             .bind(next)
             .execute(&mut *tx)
             .await?;
         } else {
-            sqlx::query("UPDATE login_tokens SET attempts = $2 WHERE token_hash = $1")
-                .bind(&stored_hash)
+            sqlx::query("UPDATE login_tokens SET attempts = $2 WHERE id = $1")
+                .bind(id)
                 .bind(next)
                 .execute(&mut *tx)
                 .await?;
@@ -629,8 +712,8 @@ pub async fn verify_code(
         return Err(AppError::Unauthorized);
     }
 
-    sqlx::query("UPDATE login_tokens SET consumed_at = now() WHERE token_hash = $1")
-        .bind(&stored_hash)
+    sqlx::query("UPDATE login_tokens SET consumed_at = now() WHERE id = $1")
+        .bind(id)
         .execute(&mut *tx)
         .await?;
 
@@ -703,12 +786,15 @@ fn hmac_sha256(key: &[u8], message: &[u8]) -> [u8; 32] {
     outer.finalize().into()
 }
 
-fn hex(bytes: &[u8]) -> String {
-    bytes.iter().fold(String::new(), |mut output, byte| {
-        use std::fmt::Write as _;
-        let _ = write!(output, "{byte:02x}");
-        output
-    })
+fn decode_hex(value: &str) -> Option<Vec<u8>> {
+    if !value.len().is_multiple_of(2) {
+        return None;
+    }
+    let mut decoded = Vec::with_capacity(value.len() / 2);
+    for chunk in value.as_bytes().as_chunks::<2>().0 {
+        decoded.push(u8::from_str_radix(std::str::from_utf8(chunk).ok()?, 16).ok()?);
+    }
+    Some(decoded)
 }
 
 fn telegram_data_check(login: &TelegramLogin) -> String {
@@ -797,8 +883,9 @@ fn verified_web_app_identity(init_data: &str, token: &str) -> Result<TelegramIde
         .collect::<Vec<_>>()
         .join("\n");
     let secret = hmac_sha256(b"WebAppData", token.as_bytes());
-    let expected = hex(&hmac_sha256(&secret, data_check.as_bytes()));
-    if !expected.eq_ignore_ascii_case(hash) {
+    let expected = hmac_sha256(&secret, data_check.as_bytes());
+    let received = decode_hex(hash).ok_or(AppError::Unauthorized)?;
+    if !bool::from(expected.as_slice().ct_eq(received.as_slice())) {
         return Err(AppError::Unauthorized);
     }
     let field = |name: &str| {
@@ -890,11 +977,9 @@ pub async fn telegram(
             return Err(AppError::BadRequest("invalid telegram identity".into()));
         }
         let secret = Sha256::digest(token.as_bytes());
-        let expected = hex(&hmac_sha256(
-            &secret,
-            telegram_data_check(&payload).as_bytes(),
-        ));
-        if !expected.eq_ignore_ascii_case(&payload.hash) {
+        let expected = hmac_sha256(&secret, telegram_data_check(&payload).as_bytes());
+        let received = decode_hex(&payload.hash).ok_or(AppError::Unauthorized)?;
+        if !bool::from(expected.as_slice().ct_eq(received.as_slice())) {
             return Err(AppError::Unauthorized);
         }
         identity_from_login(&payload)

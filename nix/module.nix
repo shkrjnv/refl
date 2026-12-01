@@ -535,11 +535,21 @@ in
       recommendedProxySettings = true;
       recommendedGzipSettings = true;
       recommendedOptimisation = true;
+      # Per-IP limit for the sign-in endpoints (docs/13, «Ограничения входа
+      # по коду»). /v1/ stays unlimited: sync must not be throttled.
+      appendHttpConfig = ''
+        limit_req_zone $binary_remote_addr zone=refl_auth:10m rate=10r/m;
+        limit_req_status 429;
+      '';
       virtualHosts.${cfg.domain} = {
         root = cfg.webPackage;
         enableACME = cfg.nginx.enableACME;
         forceSSL = cfg.nginx.forceSSL;
         locations = {
+          "/v1/auth/" = {
+            proxyPass = "http://${cfg.bindAddr}";
+            extraConfig = "limit_req zone=refl_auth burst=5 nodelay;";
+          };
           "/v1/" = {
             proxyPass = "http://${cfg.bindAddr}";
           };
