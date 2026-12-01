@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 
 import { HeroIllustration } from "../components/HeroIllustration";
 import { IellaTip } from "../components/IellaTip";
-import { IellaTour } from "../components/IellaTour";
 import { CrossfadeIcon, StudioIcon } from "../components/StudioIcons";
 import { CompanionSprite } from "../components/CompanionSprite";
 import { NotesPanel } from "../components/NotesPanel";
@@ -35,8 +34,6 @@ export interface TodayScreenProps {
   activity: ActivitySummary;
   onStart: (minutes: number) => void;
   onOpenStats: () => void;
-  tourOpen: boolean;
-  onTourComplete: () => void;
   companion: CompanionId;
   recordsWriter: RecordStore | null;
   onStateChange: (stateJson: string) => void;
@@ -109,8 +106,6 @@ export function TodayScreen({
   activity,
   onStart,
   onOpenStats,
-  tourOpen,
-  onTourComplete,
   companion,
   recordsWriter,
   onStateChange,
@@ -265,7 +260,6 @@ export function TodayScreen({
       <div className="today-bento">
         <section
           className="today-hero-banner"
-          data-tour="route"
           aria-labelledby="today-route-title"
         >
           <HeroIllustration />
@@ -314,7 +308,6 @@ export function TodayScreen({
                 variant="primary"
                 size="lg"
                 className="route-start"
-                data-tour="start"
                 onClick={() => onStart(duration)}
               >
                 {t("session-start")}
@@ -330,7 +323,6 @@ export function TodayScreen({
         <Card
           tone="plain"
           className="bento-card bento-level"
-          data-tour="level"
           aria-labelledby="today-level-title"
         >
           <div className="bento-card-heading">
@@ -617,8 +609,7 @@ export function TodayScreen({
         </Card>
       </div>
 
-      {!tourOpen ? <IellaTip section="notes" /> : null}
-      <IellaTour open={tourOpen} onComplete={onTourComplete} />
+      <IellaTip section="notes" />
     </div>
   );
 }

@@ -157,11 +157,9 @@ function renderToday(
         activity={activity}
         onStart={onStart}
         onOpenStats={() => undefined}
-        tourOpen={false}
         companion="iella"
         recordsWriter={null}
         onStateChange={() => undefined}
-        onTourComplete={() => undefined}
       />
     </I18nProvider>,
   );
@@ -204,14 +202,13 @@ describe("Today fixed bento", () => {
 
     const hero = document.querySelector(".today-hero-banner");
     expect(hero).toBeTruthy();
-    expect(hero?.getAttribute("data-tour")).toBe("route");
     expect(hero?.querySelector(".hero-illustration")).toBeTruthy();
     expect(
       hero?.querySelector(".hero-illustration")?.getAttribute("src"),
     ).toContain("hero-nature");
-    expect(
-      hero?.querySelector("[data-tour=\"start\"]")?.textContent,
-    ).toContain("Start session");
+    expect(hero?.querySelector(".route-start")?.textContent).toContain(
+      "Start session",
+    );
 
     for (const heading of [
       "Today's route",

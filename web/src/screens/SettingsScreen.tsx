@@ -53,6 +53,7 @@ export interface SettingsScreenProps {
   sendoPreview?: boolean;
   onCompanionChange?: (companion: CompanionId) => void;
   onSendoPreview?: () => void;
+  onReplayIntro?: () => void;
 }
 
 interface SettingsTabItem {
@@ -108,6 +109,7 @@ export function SettingsScreen({
   sendoPreview = false,
   onCompanionChange,
   onSendoPreview,
+  onReplayIntro,
 }: SettingsScreenProps) {
   const { t } = useTranslation();
   const [tab, setTab] = useState<SettingsTab>("account");
@@ -355,6 +357,15 @@ export function SettingsScreen({
                 onSelect={onCompanionChange}
                 onPreviewSendo={onSendoPreview}
               />
+            </Card>
+          ) : null}
+
+          {onReplayIntro ? (
+            <Card tone="plain" className="settings-card settings-intro-card">
+              <Button type="button" variant="secondary" onClick={onReplayIntro}>
+                <StudioIcon name="spark" size={16} />
+                {t("intro-replay")}
+              </Button>
             </Card>
           ) : null}
 

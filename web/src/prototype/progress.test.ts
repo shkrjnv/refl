@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import { ACTIVITY_DAYS, activitySummary } from "./activity";
 import {
+  graphUnlocked,
+  levelReached,
   levelView,
   retrievability,
   type KcProgress,
@@ -43,6 +45,32 @@ describe("FSRS telemetry", () => {
     expect(summary.days).toHaveLength(ACTIVITY_DAYS);
     expect(summary.days[0]?.weekday).toBe(0);
     expect(summary.days[6]?.weekday).toBe(6);
+  });
+});
+
+describe("level reached and the graph unlock", () => {
+  it("counts the placement band as reached", () => {
+    expect(levelReached([], 2.3)).toBe("A2");
+    expect(graphUnlocked([], 2.3)).toBe(true);
+    expect(levelReached([], 1.9)).toBe("A1");
+    expect(graphUnlocked([], 1.9)).toBe(false);
+    expect(graphUnlocked([], null)).toBe(false);
+  });
+
+  it("does not count the band being studied", () => {
+    // levelView says A2 here (A1 is done, A2 is in progress); reached is A1.
+    const progress = [kc("A1", 100, 3, true), kc("A2", 40)];
+    expect(levelView(progress, null).current).toBe("A2");
+    expect(levelReached(progress, null)).toBe("A1");
+    expect(graphUnlocked(progress, null)).toBe(false);
+  });
+
+  it("reaches a band when all its topics and those below are mastered", () => {
+    const progress = [kc("A1", 100, 3, true), kc("A2", 100, 3, true)];
+    expect(levelReached(progress, null)).toBe("A2");
+    expect(graphUnlocked(progress, null)).toBe(true);
+    // Mastery above a placement still counts.
+    expect(levelReached(progress, 0.5)).toBe("A2");
   });
 });
 

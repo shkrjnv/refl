@@ -1,13 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type KeyboardEvent as ReactKeyboardEvent,
-  type ReactNode,
-} from "react";
+import type { ReactNode } from "react";
 
 import type { Locale } from "../i18n";
 import { useTranslation } from "../i18n";
@@ -22,6 +13,7 @@ import { ThemeMenu } from "./ThemeMenu";
 export type AppRoute =
   | "today"
   | "vocabulary"
+  | "resources"
   | "library"
   | "graph"
   | "lesson"
@@ -41,31 +33,30 @@ export interface AppShellProps {
   onThemeChange: (theme: ThemeName) => void;
   navigationPosition: NavigationPosition;
   onIellaActivate?: () => void;
-  lessonAvailable?: boolean;
   companion: CompanionId;
 }
 
-const DOCK_ROUTES: ReadonlySet<AppRoute> = new Set([
-  "today",
-  "vocabulary",
+/** Screens opened from Resources; the navigation marks Resources meanwhile. */
+const RESOURCE_ROUTES: ReadonlySet<AppRoute> = new Set([
+  "resources",
   "library",
   "notes",
+  "graph",
 ]);
 
-/** Below this width the dock is a phone bar; above it, a centred bar. */
-const DOCK_MEDIA_QUERY = "(max-width: 820px)";
-
-function sheetItems(container: HTMLElement | null): HTMLButtonElement[] {
-  return container
-    ? [...container.querySelectorAll<HTMLButtonElement>("button:not(:disabled)")]
-    : [];
+/** The navigation section a route belongs to (docs/16, "Навигация ученика"). */
+export function navigationSection(route: AppRoute): AppRoute {
+  if (RESOURCE_ROUTES.has(route)) {
+    return "resources";
+  }
+  // A session is started from Today and is not a section of its own.
+  return route === "lesson" ? "today" : route;
 }
 
 interface NavItem {
   route: AppRoute;
   label: string;
   glyph: StudioIconName;
-  disabled?: boolean;
 }
 
 export function AppShell({
@@ -80,156 +71,35 @@ export function AppShell({
   onThemeChange,
   navigationPosition,
   onIellaActivate,
-  lessonAvailable = false,
   companion,
 }: AppShellProps) {
   const companionEntry = companionById(companion);
   const { t } = useTranslation();
   // A learner without a display name still gets a neutral identity card.
   const learnerName = learnerLabel.trim() || t("profile-learner");
-  const primaryItems: NavItem[] = [
+  const section = navigationSection(active);
+  // The same five sections, in the same order, on the sidebar and the dock.
+  const items: NavItem[] = [
     { route: "today", label: t("nav-today"), glyph: "today" },
     { route: "vocabulary", label: t("nav-vocabulary"), glyph: "vocabulary" },
-    { route: "library", label: t("nav-library"), glyph: "library" },
-    { route: "notes", label: t("nav-notes"), glyph: "note" },
-    { route: "graph", label: t("nav-graph"), glyph: "graph" },
-    {
-      route: "lesson",
-      label: t("nav-practice"),
-      glyph: "practice",
-      disabled: !lessonAvailable,
-    },
+    { route: "resources", label: t("nav-resources"), glyph: "library" },
     { route: "stats", label: t("nav-stats"), glyph: "progress" },
+    { route: "profile", label: t("nav-profile"), glyph: "profile" },
   ];
-  const profileItem: NavItem = {
-    route: "profile",
-    label: t("nav-profile"),
-    glyph: "profile",
-  };
 
-  // The phone dock holds five equal slots so every label fits at 360 px;
-  // the remaining sections live in the More sheet.
-  const dockItems = primaryItems.filter((item) => DOCK_ROUTES.has(item.route));
-  const moreItems = [
-    ...primaryItems.filter((item) => !DOCK_ROUTES.has(item.route)),
-    profileItem,
-  ];
-  const moreActive = moreItems.some((item) => item.route === active);
-  const [moreOpen, setMoreOpen] = useState(false);
-  const [sheetStyle, setSheetStyle] = useState<CSSProperties | undefined>();
-  const moreRef = useRef<HTMLDivElement | null>(null);
-  const moreButtonRef = useRef<HTMLButtonElement | null>(null);
-  const sheetRef = useRef<HTMLDivElement | null>(null);
-
-  const closeMore = useCallback(() => {
-    setMoreOpen(false);
-    moreButtonRef.current?.focus();
-  }, []);
-
-  // On a phone the sheet is full-width above the dock and CSS anchors it; on
-  // a wide bottom dock it is a popover above the More button, one dock step
-  // wide and aligned to the button's right edge.
-  useLayoutEffect(() => {
-    if (!moreOpen) {
-      setSheetStyle(undefined);
-      return;
-    }
-    const place = () => {
-      const matchesPhone =
-        typeof window.matchMedia === "function" &&
-        window.matchMedia(DOCK_MEDIA_QUERY).matches;
-      if (matchesPhone) {
-        setSheetStyle(undefined);
-        return;
-      }
-      const dock = moreRef.current?.querySelector(".mobile-nav");
-      const button = moreButtonRef.current;
-      if (!dock || !button) {
-        return;
-      }
-      const dockRect = dock.getBoundingClientRect();
-      const width = Math.min(320, window.innerWidth - 8 * 2);
-      const margin = 8;
-      const right = Math.min(window.innerWidth - margin, dockRect.right);
-      setSheetStyle({
-        right: "auto",
-        bottom: Math.max(margin, window.innerHeight - dockRect.top + margin),
-        left: Math.max(margin, right - width),
-        width,
-      });
-    };
-    place();
-    window.addEventListener("resize", place);
-    return () => window.removeEventListener("resize", place);
-  }, [moreOpen]);
-
-  // Move focus into the sheet when it opens.
-  useEffect(() => {
-    if (!moreOpen) {
-      return;
-    }
-    const timer = window.setTimeout(() => {
-      sheetItems(sheetRef.current)[0]?.focus();
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, [moreOpen]);
-
-  useEffect(() => {
-    if (!moreOpen) {
-      return;
-    }
-    const onPointer = (event: PointerEvent) => {
-      if (!moreRef.current?.contains(event.target as Node)) {
-        closeMore();
-      }
-    };
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        closeMore();
-      }
-    };
-    document.addEventListener("pointerdown", onPointer);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onPointer);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [closeMore, moreOpen]);
-
-  const onSheetKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== "Tab") {
-      return;
-    }
-    const items = sheetItems(sheetRef.current);
-    if (items.length === 0) {
-      return;
-    }
-    const first = items[0];
-    const last = items[items.length - 1];
-    const current = document.activeElement;
-    if (!first || !last) {
-      return;
-    }
-    if (!sheetRef.current?.contains(current)) {
-      event.preventDefault();
-      first.focus();
-      return;
-    }
-    if (event.shiftKey && current === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && current === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  };
-
-  const navigate = (item: NavItem) => {
-    if (!item.disabled) {
-      closeMore();
-      onNavigate(item.route);
-    }
-  };
+  const navButtons = (className: string) =>
+    items.map((item) => (
+      <button
+        key={item.route}
+        type="button"
+        className={`${className}${section === item.route ? " active" : ""}`}
+        aria-current={section === item.route ? "page" : undefined}
+        onClick={() => onNavigate(item.route)}
+      >
+        <StudioIcon name={item.glyph} />
+        <span>{item.label}</span>
+      </button>
+    ));
 
   return (
     <div className="studio-shell" data-nav-position={navigationPosition}>
@@ -239,19 +109,7 @@ export function AppShell({
           <span className="brand-name">{t("app-name")}</span>
         </div>
         <nav className="side-nav" aria-label={t("nav-label")}>
-          {primaryItems.map((item) => (
-            <button
-              key={item.route}
-              type="button"
-              className={`nav-item${active === item.route ? " active" : ""}`}
-              aria-current={active === item.route ? "page" : undefined}
-              disabled={item.disabled}
-              onClick={() => navigate(item)}
-            >
-              <StudioIcon name={item.glyph} />
-              <span>{item.label}</span>
-            </button>
-          ))}
+          {navButtons("nav-item")}
         </nav>
         <div className="sidebar-spacer" />
         <div className="iella-card">
@@ -268,7 +126,7 @@ export function AppShell({
             <button
               type="button"
               className="iella-card-action"
-              aria-label={t("iella-open-tour")}
+              aria-label={t("intro-replay")}
               onClick={onIellaActivate}
             >
               <StudioIcon name="spark" size={16} />
@@ -278,8 +136,7 @@ export function AppShell({
         <div className="learner-dock">
           <button
             type="button"
-            className={`learner-profile-button${active === "profile" ? " active" : ""}`}
-            aria-current={active === "profile" ? "page" : undefined}
+            className={`learner-profile-button${section === "profile" ? " active" : ""}`}
             onClick={() => onNavigate("profile")}
           >
             <span className="learner-avatar">{learnerName.slice(0, 1)}</span>
@@ -311,76 +168,9 @@ export function AppShell({
         <main className="studio-content">{children}</main>
       </div>
 
-      <div className="mobile-dock" ref={moreRef}>
-        {moreOpen ? (
-          <div
-            className="more-scrim"
-            aria-hidden="true"
-            onClick={closeMore}
-          />
-        ) : null}
-        {moreOpen ? (
-          <div
-            id="mobile-more-sheet"
-            ref={sheetRef}
-            className="mobile-more-sheet"
-            role="dialog"
-            aria-modal="true"
-            aria-label={t("nav-more-title")}
-            style={sheetStyle}
-            onKeyDown={onSheetKeyDown}
-          >
-            <p className="mobile-more-title">{t("nav-more-title")}</p>
-            <nav aria-label={t("nav-more-title")}>
-              {moreItems.map((item) => (
-                <button
-                  key={item.route}
-                  type="button"
-                  className={`mobile-more-item${active === item.route ? " active" : ""}`}
-                  aria-current={active === item.route ? "page" : undefined}
-                  disabled={item.disabled}
-                  onClick={() => navigate(item)}
-                >
-                  <StudioIcon name={item.glyph} size={20} />
-                  <span>{item.label}</span>
-                </button>
-              ))}
-            </nav>
-          </div>
-        ) : null}
+      <div className="mobile-dock">
         <nav className="mobile-nav" aria-label={t("nav-label")}>
-          {dockItems.map((item) => (
-            <button
-              key={item.route}
-              type="button"
-              className={`mobile-nav-item${active === item.route ? " active" : ""}`}
-              aria-current={active === item.route ? "page" : undefined}
-              disabled={item.disabled}
-              onClick={() => navigate(item)}
-            >
-              <StudioIcon name={item.glyph} />
-              <span>{item.label}</span>
-            </button>
-          ))}
-          <button
-            ref={moreButtonRef}
-            type="button"
-            className={`mobile-nav-item${moreActive || moreOpen ? " active" : ""}`}
-            aria-expanded={moreOpen}
-            aria-controls="mobile-more-sheet"
-            aria-haspopup="true"
-            onClick={() =>
-              setMoreOpen((open) => {
-                if (open) {
-                  moreButtonRef.current?.focus();
-                }
-                return !open;
-              })
-            }
-          >
-            <StudioIcon name="more" />
-            <span>{t("nav-more")}</span>
-          </button>
+          {navButtons("mobile-nav-item")}
         </nav>
       </div>
     </div>

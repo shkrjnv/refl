@@ -3,7 +3,6 @@
 @import "./styles/02-page.css";
 @import "./styles/03-today.css";
 @import "./styles/04-iella-sprite.css";
-@import "./styles/05-iella-tour.css";
 @import "./styles/06-auth-access.css";
 @import "./styles/07-lesson.css";
 @import "./styles/08-summary.css";
@@ -30,3 +29,5 @@
 @import "./styles/32-reader-paged.css";
 @import "./styles/33-phone-dock.css";
 @import "./styles/34-notes-workspace.css";
+@import "./styles/35-intro.css";
+@import "./styles/36-resources-vocabulary.css";

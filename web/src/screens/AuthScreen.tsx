@@ -31,6 +31,7 @@ import {
 import { Button } from "../components/ui";
 import { useTranslation, type Locale } from "../i18n";
 import type { SkinName, ThemeName } from "../theme/tokens";
+import { MEDIUM_WIDTH_QUERY, useMediaQuery } from "../theme/useMediaQuery";
 import {
   markTelegramReady,
   TELEGRAM_OAUTH_ORIGIN,
@@ -170,6 +171,8 @@ export function AuthScreen({
   onAccessBlocked,
 }: AuthScreenProps) {
   const { t } = useTranslation();
+  // Phones get a calm form: no thermal backdrop, no canvas, no felt.
+  const medium = useMediaQuery(MEDIUM_WIDTH_QUERY);
   const emailId = useId();
   const codeId = useId();
   const [stage, setStage] = useState<"email" | "code">("email");
@@ -510,7 +513,11 @@ export function AuthScreen({
   };
 
   return (
-    <div className="auth-screen" data-skin={skin}>
+    <div
+      className="auth-screen"
+      data-skin={skin}
+      data-layout={medium ? undefined : "compact"}
+    >
       <section className="auth-panel" aria-label={t("auth-title")}>
         <div className="auth-panel-topbar">
           <div className="auth-brand">
@@ -523,7 +530,9 @@ export function AuthScreen({
               locales={locales}
               onLocaleChange={onLocaleChange}
             />
-            <ThemeMenu theme={theme} onThemeChange={onThemeChange} />
+            {medium ? (
+              <ThemeMenu theme={theme} onThemeChange={onThemeChange} />
+            ) : null}
           </div>
         </div>
 
@@ -700,26 +709,28 @@ export function AuthScreen({
         </div>
       </section>
 
-      <section className="auth-visual" aria-label={t("auth-welcome")}>
-        <AuthBackdrop focus={thermalFocus} />
-        <div className="auth-studio-grain" aria-hidden="true" />
-        <div className="auth-visual-copy">
-          <h1>{t("auth-welcome-title")}</h1>
-          <p>{t("auth-welcome-body")}</p>
-        </div>
-        <div className="auth-iella-scene">
-          <IellaSprite
-            size={68}
-            mood={iellaMood}
-            label={t("auth-iella-hello")}
-            onActivate={() =>
-              setIellaMood((current) =>
-                current === "proud" ? "curious" : "proud",
-              )
-            }
-          />
-        </div>
-      </section>
+      {medium ? (
+        <section className="auth-visual" aria-label={t("auth-welcome")}>
+          <AuthBackdrop focus={thermalFocus} />
+          <div className="auth-studio-grain" aria-hidden="true" />
+          <div className="auth-visual-copy">
+            <h1>{t("auth-welcome-title")}</h1>
+            <p>{t("auth-welcome-body")}</p>
+          </div>
+          <div className="auth-iella-scene">
+            <IellaSprite
+              size={68}
+              mood={iellaMood}
+              label={t("auth-iella-hello")}
+              onActivate={() =>
+                setIellaMood((current) =>
+                  current === "proud" ? "curious" : "proud",
+                )
+              }
+            />
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }

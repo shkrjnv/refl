@@ -56,12 +56,22 @@ import {
   type DashboardLayout,
   type NavigationPosition,
 } from "./prototype/layout";
+import {
+  graphUnlocked,
+  kcProgress,
+  parseLearnerState,
+} from "./prototype/progress";
 import { initialStatus, type AppStatus } from "./prototype/status";
 import { noteActiveDay, readStreak } from "./prototype/streak";
 import { AuthGate } from "./screens/AuthGate";
 import { EntryScreen } from "./screens/EntryScreen";
 import { LessonScreen } from "./screens/LessonScreen";
 import { PlacementScreen } from "./screens/PlacementScreen";
+import {
+  guardedRoute,
+  ResourcesScreen,
+  type ResourceRoute,
+} from "./screens/ResourcesScreen";
 import { SummaryScreen } from "./screens/SummaryScreen";
 import { TodayScreen } from "./screens/TodayScreen";
 import {
@@ -94,6 +104,7 @@ const screenChunks = {
   profile: () => import("./screens/ProfileScreen"),
   progress: () => import("./screens/ProgressScreen"),
   notes: () => import("./screens/NotesWorkspace"),
+  intro: () => import("./components/IntroPages"),
 };
 
 function preloadScreenChunks(): void {
@@ -119,6 +130,10 @@ const ProgressScreen = lazy(() =>
 );
 const NotesWorkspace = lazy(() =>
   screenChunks.notes().then((m) => ({ default: m.NotesWorkspace })),
+);
+// The intro carries the motion library; it loads only when it is shown.
+const IntroPages = lazy(() =>
+  screenChunks.intro().then((m) => ({ default: m.IntroPages })),
 );
 
 interface AppProps {
@@ -168,7 +183,7 @@ export function App({ initialTheme, initialSkin }: AppProps) {
   const [serverProfile, setServerProfile] = useState<ProfileResponse | null>(
     null,
   );
-  const [tourOpen, setTourOpen] = useState(false);
+  const [introOpen, setIntroOpen] = useState(false);
   const [entryState, setEntryState] = useState<
     "pending" | "needed" | "done"
   >("pending");
@@ -200,6 +215,21 @@ export function App({ initialTheme, initialSkin }: AppProps) {
         .some((entry) => content.itemsForKc(entry.kc.id, locale).length > 0),
     [content, locale],
   );
+  const mapUnlocked = useMemo(() => {
+    if (!content) {
+      return false;
+    }
+    const state = parseLearnerState(stateJson);
+    return graphUnlocked(kcProgress(content, state, locale), state.startLevel);
+  }, [content, stateJson, locale]);
+
+  // Below A2 the knowledge map is not offered; a stale route lands on Resources.
+  useEffect(() => {
+    const allowed = guardedRoute(route, mapUnlocked);
+    if (allowed !== route) {
+      setRoute(allowed);
+    }
+  }, [route, mapUnlocked]);
 
   const sessionRef = useRef<ReturnType<typeof sessionRecordFromTokens> | null>(null);
   const storageRef = useRef<LearnerStorage | null>(null);
@@ -445,6 +475,14 @@ export function App({ initialTheme, initialSkin }: AppProps) {
     setRoute("notes");
   };
 
+  const openResource = (next: ResourceRoute) => {
+    if (next === "notes") {
+      openNotes(undefined, "resources");
+      return;
+    }
+    setRoute(next);
+  };
+
   const syncNow = async (): Promise<boolean> => {
     const store = storageRef.current;
     const loaded = contentRef.current;
@@ -551,7 +589,7 @@ export function App({ initialTheme, initialSkin }: AppProps) {
       }));
       await refreshLocalState(store);
       setStreak(noteActiveDay());
-      setTourOpen(!isTourComplete());
+      setIntroOpen(!isTourComplete());
       void api
         .profile()
         .then(setServerProfile)
@@ -612,7 +650,6 @@ export function App({ initialTheme, initialSkin }: AppProps) {
       );
       setStateJson(next);
       setEntryState("done");
-      setTourOpen(!isTourComplete());
       void syncNow();
     } catch (error) {
       setEntryError(
@@ -669,7 +706,6 @@ export function App({ initialTheme, initialSkin }: AppProps) {
     setPlacementRunner(null);
     setPlacementView(null);
     setEntryState("done");
-    setTourOpen(!isTourComplete());
     const store = storageRef.current;
     if (store) {
       void refreshLocalState(store);
@@ -711,7 +747,6 @@ export function App({ initialTheme, initialSkin }: AppProps) {
       setRunner(lesson);
       setLessonView(view);
       setRoute("lesson");
-      setTourOpen(false);
     } catch {
       core.updates.endSession();
       setActionError(t("lesson-start-failed"));
@@ -909,10 +944,9 @@ export function App({ initialTheme, initialSkin }: AppProps) {
     await resetLocalCache();
   };
 
-  const replayTour = () => {
+  const replayIntro = () => {
     resetTour();
-    setRoute("today");
-    setTourOpen(true);
+    setIntroOpen(true);
   };
 
   if (!identity) {
@@ -951,6 +985,16 @@ export function App({ initialTheme, initialSkin }: AppProps) {
 
   if (!content) {
     return <BootScreen companion={companion} />;
+  }
+
+  // The intro comes once after the first sign-in, before "Where shall we
+  // start?", and again when the learner asks for it.
+  if (introOpen) {
+    return (
+      <Suspense fallback={<BootScreen companion={companion} />}>
+        <IntroPages onDone={() => setIntroOpen(false)} />
+      </Suspense>
+    );
   }
 
   if (entryState === "pending") {
@@ -1003,8 +1047,7 @@ export function App({ initialTheme, initialSkin }: AppProps) {
       theme={theme}
       onThemeChange={changeTheme}
       navigationPosition={layout.nav}
-      onIellaActivate={replayTour}
-      lessonAvailable={runner !== null}
+      onIellaActivate={replayIntro}
       companion={companion}
     >
       <Suspense fallback={<div className="route-loading" role="status" aria-busy="true" />}>
@@ -1038,6 +1081,7 @@ export function App({ initialTheme, initialSkin }: AppProps) {
               onPractice={practiceKc}
               storage={storage}
               onOpenNotes={(noteId) => openNotes(noteId, "library")}
+              onBack={() => setRoute("resources")}
             />
           ) : null
         ) : null}
@@ -1064,7 +1108,10 @@ export function App({ initialTheme, initialSkin }: AppProps) {
             />
           ) : null
         ) : null}
-        {route === "graph" ? (
+        {route === "resources" ? (
+          <ResourcesScreen graphUnlocked={mapUnlocked} onOpen={openResource} />
+        ) : null}
+        {route === "graph" && mapUnlocked ? (
           recordsWriter && stateJson ? (
             <GraphScreen
               content={content}
@@ -1074,6 +1121,7 @@ export function App({ initialTheme, initialSkin }: AppProps) {
               onStateChange={handleStateChange}
               onPractice={practiceKc}
               onOpenNotes={(noteId) => openNotes(noteId, "graph")}
+              onBack={() => setRoute("resources")}
             />
           ) : null
         ) : null}
@@ -1087,8 +1135,6 @@ export function App({ initialTheme, initialSkin }: AppProps) {
             activity={activity}
             onStart={(minutes) => void startLesson(minutes)}
             onOpenStats={() => setRoute("stats")}
-            tourOpen={tourOpen}
-            onTourComplete={() => setTourOpen(false)}
             companion={companion}
             recordsWriter={recordsWriter}
             onStateChange={handleStateChange}
@@ -1169,6 +1215,7 @@ export function App({ initialTheme, initialSkin }: AppProps) {
             sendoPreview={sendoPreview}
             onCompanionChange={(next) => void changeCompanion(next)}
             onSendoPreview={toggleSendoPreview}
+            onReplayIntro={replayIntro}
           />
         ) : null}
       </Suspense>

@@ -19,6 +19,7 @@
     "@fluent/langneg": "0.7.0",
     "fflate": "0.8.3",
     "lucide-react": "1.82.0",
+    "motion": "14.14.0",
     "pdfjs-dist": "6.5.438",
     "react": "19.3.1",
     "react-dom": "19.3.1"

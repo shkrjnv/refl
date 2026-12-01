@@ -58,6 +58,7 @@ export interface ProfileScreenProps {
   sendoPreview: boolean;
   onCompanionChange: (companion: CompanionId) => void;
   onSendoPreview: () => void;
+  onReplayIntro?: () => void;
 }
 
 const VISIBILITIES: ProfileVisibility[] = [
@@ -105,6 +106,7 @@ export function ProfileScreen({
   sendoPreview,
   onCompanionChange,
   onSendoPreview,
+  onReplayIntro,
 }: ProfileScreenProps) {
   const selectedCompanion = companionById(companion);
   const { t } = useTranslation();
@@ -284,6 +286,7 @@ export function ProfileScreen({
           sendoPreview={sendoPreview}
           onCompanionChange={onCompanionChange}
           onSendoPreview={onSendoPreview}
+          onReplayIntro={onReplayIntro}
         />
       ) : (
         <>

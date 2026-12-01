@@ -77,8 +77,6 @@ describe("visual system geometry", () => {
       ".studio-shell[data-nav-position] .mobile-nav {",
     );
     expect(mobileNav).toContain("box-shadow: none");
-    const tour = finalBlock(appCss, ".iella-tour-highlight {");
-    expect(tour).toContain("box-shadow: none");
     const primaryFocus = finalBlock(
       appCss,
       ".auth-form-region .ui-button-primary:focus-visible {",

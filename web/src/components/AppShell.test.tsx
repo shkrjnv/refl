@@ -1,19 +1,13 @@
 // @vitest-environment jsdom
 
-import {
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-  within,
-} from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { I18nProvider } from "../i18n";
 import type { NavigationPosition } from "../prototype/layout";
+import { readAppCss } from "../test/appCss";
 import type { ThemeName } from "../theme/tokens";
-import { AppShell, type AppRoute } from "./AppShell";
+import { AppShell, navigationSection, type AppRoute } from "./AppShell";
 
 afterEach(cleanup);
 
@@ -36,7 +30,6 @@ function renderShell(
         theme="deep-umber"
         onThemeChange={onThemeChange}
         navigationPosition={navigationPosition}
-        lessonAvailable
         companion="iella"
       >
         <div>Route content</div>
@@ -45,126 +38,53 @@ function renderShell(
   );
 }
 
+const SECTIONS = ["Today", "Vocabulary", "Resources", "Progress", "Profile"];
+
+function navLabels(nav: Element | null): (string | null)[] {
+  return within(nav as HTMLElement)
+    .getAllByRole("button")
+    .map((item) => item.textContent);
+}
+
 describe("adaptive studio shell", () => {
-  it("lists Notes as a study destination in the rail and on the dock", () => {
+  it("shows the same five sections on the sidebar and the dock", () => {
     const routes: AppRoute[] = [];
     const { container } = renderShell("left", (route) => routes.push(route));
 
-    const sideNav = container.querySelector(".side-nav");
-    const mobileNav = container.querySelector(".mobile-nav");
-    expect(sideNav).toBeTruthy();
-    expect(mobileNav).toBeTruthy();
-    if (!sideNav || !mobileNav) {
-      return;
-    }
-    const sideItems = within(sideNav as HTMLElement).getAllByRole("button");
-    const mobileItems = within(mobileNav as HTMLElement).getAllByRole("button");
-    expect(sideItems.map((item) => item.textContent)).toEqual([
-      "Today",
-      "Vocabulary",
-      "Library",
-      "Notes",
-      "Graph",
-      "Practice",
-      "Progress",
-    ]);
+    expect(navLabels(container.querySelector(".side-nav"))).toEqual(SECTIONS);
     // Five equal slots keep every label whole at 360 px.
-    expect(mobileItems.map((item) => item.textContent)).toEqual([
-      "Today",
-      "Vocabulary",
-      "Library",
-      "Notes",
-      "More",
-    ]);
+    expect(navLabels(container.querySelector(".mobile-nav"))).toEqual(SECTIONS);
     expect(screen.queryByText("Settings")).toBeNull();
     expect(container.querySelector(".learner-settings-button")).toBeNull();
 
-    fireEvent.click(within(mobileNav as HTMLElement).getByRole("button", { name: "Notes" }));
-    expect(routes).toEqual(["notes"]);
+    const dock = container.querySelector(".mobile-nav") as HTMLElement;
+    fireEvent.click(within(dock).getByRole("button", { name: "Resources" }));
+    expect(routes).toEqual(["resources"]);
   });
 
-  it("opens the rest of the sections from the More sheet", () => {
-    const routes: AppRoute[] = [];
-    const { container } = renderShell("left", (route) => routes.push(route), "graph");
-    const more = within(container.querySelector(".mobile-nav") as HTMLElement).getByRole(
-      "button",
-      { name: "More" },
-    );
-    // The current section lives in the sheet, so More shows as active.
-    expect(more.classList.contains("active")).toBe(true);
-    expect(more.getAttribute("aria-expanded")).toBe("false");
-    fireEvent.click(more);
-    const sheet = screen.getByRole("navigation", { name: "More sections" });
-    expect(
-      within(sheet)
-        .getAllByRole("button")
-        .map((item) => item.textContent),
-    ).toEqual(["Graph", "Practice", "Progress", "Profile"]);
-    expect(within(sheet).getByRole("button", { name: "Graph" }).getAttribute("aria-current")).toBe(
-      "page",
-    );
-    fireEvent.keyDown(document, { key: "Escape" });
-    expect(screen.queryByRole("navigation", { name: "More sections" })).toBeNull();
-    fireEvent.click(more);
-    fireEvent.click(
-      within(screen.getByRole("navigation", { name: "More sections" })).getByRole("button", {
-        name: "Profile",
-      }),
-    );
-    expect(routes).toEqual(["profile"]);
-    expect(screen.queryByRole("navigation", { name: "More sections" })).toBeNull();
-  });
-
-  it("traps focus in the More sheet and returns it to the button", async () => {
-    renderShell("left");
-    const more = screen.getByRole("button", { name: "More" });
-    more.focus();
-    fireEvent.click(more);
-
-    const sheet = screen.getByRole("dialog", { name: "More sections" });
-    const items = within(sheet).getAllByRole("button");
-    const first = items[0];
-    const last = items[items.length - 1];
-    if (!first || !last) {
-      throw new Error("More sheet has no items");
-    }
-    await waitFor(() => expect(document.activeElement).toBe(first));
-
-    last.focus();
-    fireEvent.keyDown(sheet, { key: "Tab" });
-    expect(document.activeElement).toBe(first);
-
-    fireEvent.keyDown(sheet, { key: "Tab", shiftKey: true });
-    expect(document.activeElement).toBe(last);
-
-    fireEvent.keyDown(document, { key: "Escape" });
-    expect(screen.queryByRole("dialog", { name: "More sections" })).toBeNull();
-    expect(document.activeElement).toBe(more);
-  });
-
-  it("closes the More sheet on an outside click and returns focus", () => {
-    renderShell("left");
-    const more = screen.getByRole("button", { name: "More" });
-    fireEvent.click(more);
-    expect(screen.getByRole("dialog", { name: "More sections" })).toBeTruthy();
-
-    fireEvent.pointerDown(document.body);
-    expect(screen.queryByRole("dialog", { name: "More sections" })).toBeNull();
-    expect(document.activeElement).toBe(more);
-  });
-
-  it("dims the page behind the wide More popover and closes on the scrim", () => {
+  it("has no More sheet and no session entry", () => {
     const { container } = renderShell("bottom");
-    const more = screen.getByRole("button", { name: "More" });
-    fireEvent.click(more);
-    const scrim = container.querySelector(".more-scrim");
-    expect(scrim).toBeTruthy();
-    if (!scrim) {
-      return;
-    }
-    fireEvent.click(scrim);
-    expect(screen.queryByRole("dialog", { name: "More sections" })).toBeNull();
-    expect(document.activeElement).toBe(more);
+    expect(screen.queryByRole("button", { name: "More" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Practice" })).toBeNull();
+    expect(container.querySelector(".mobile-more-sheet")).toBeNull();
+    expect(container.querySelector(".more-scrim")).toBeNull();
+    const css = readAppCss();
+    expect(css).not.toContain(".mobile-more-sheet");
+    expect(css).not.toContain(".more-scrim");
+  });
+
+  it("marks Resources while a resource is open and Today during a session", () => {
+    expect(navigationSection("library")).toBe("resources");
+    expect(navigationSection("notes")).toBe("resources");
+    expect(navigationSection("graph")).toBe("resources");
+    expect(navigationSection("lesson")).toBe("today");
+    expect(navigationSection("stats")).toBe("stats");
+
+    const { container } = renderShell("left", () => undefined, "notes");
+    const dock = container.querySelector(".mobile-nav") as HTMLElement;
+    expect(
+      within(dock).getByRole("button", { name: "Resources" }).getAttribute("aria-current"),
+    ).toBe("page");
   });
 
   it("uses a neutral learner name when no display name is set", () => {
