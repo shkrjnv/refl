@@ -737,6 +737,16 @@ async fn admin_bootstrap_under_closed_registration(c: &Cluster) {
     assert_eq!(status, "active");
     assert!(has_admin);
 
+    // The cooldown counts consumed codes now, so step out of it before the
+    // second sign-in with the same address.
+    sqlx::query(
+        "UPDATE login_tokens SET created_at = now() - interval '61 seconds' \
+         WHERE email = $1",
+    )
+    .bind("boss@example.com")
+    .execute(&db)
+    .await
+    .unwrap();
     let (same_id, _) = login_email(&app, "boss@example.com").await;
     assert_eq!(same_id, admin_id);
     let admin_roles: i64 =
