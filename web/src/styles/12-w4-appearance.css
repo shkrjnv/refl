@@ -2,89 +2,6 @@
 /* W4 appearance, live Iella, Today hierarchy, and Telegram return polish     */
 /* ========================================================================== */
 
-/* Iella: a padded canvas plus idle life. The padding keeps feet, beak, and
-   the bob/sway animation inside the SVG instead of clipping at the edge. */
-
-.iella-body {
-  transform-box: fill-box;
-  transform-origin: center bottom;
-  animation: iella-breathe 3.8s ease-in-out infinite;
-}
-
-.iella-head {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: iella-look 7.2s ease-in-out infinite;
-}
-
-.iella-eye {
-  animation: iella-blink 5.4s steps(1, end) infinite;
-}
-
-.iella-tail {
-  transform-box: fill-box;
-  transform-origin: left center;
-  animation: iella-tail 5.2s ease-in-out infinite;
-}
-
-@keyframes iella-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-2.5px);
-  }
-}
-
-@keyframes iella-breathe {
-  0%,
-  100% {
-    transform: scaleY(1);
-  }
-  50% {
-    transform: scaleY(1.025);
-  }
-}
-
-@keyframes iella-look {
-  0%,
-  24%,
-  100% {
-    transform: translateX(0);
-  }
-  34%,
-  48% {
-    transform: translateX(0.45px);
-  }
-  58%,
-  72% {
-    transform: translateX(-0.35px);
-  }
-}
-
-@keyframes iella-blink {
-  0%,
-  91%,
-  100% {
-    opacity: 1;
-  }
-  92%,
-  96% {
-    opacity: 0.15;
-  }
-}
-
-@keyframes iella-tail {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  50% {
-    transform: rotate(-4deg);
-  }
-}
-
 @keyframes iella-perch-sway {
   0%,
   100% {
@@ -92,16 +9,6 @@
   }
   50% {
     transform: translateY(-3px) rotate(1deg);
-  }
-}
-
-@keyframes iella-dock-hop {
-  0%,
-  100% {
-    transform: translateX(-50%) translateY(0);
-  }
-  50% {
-    transform: translateX(-50%) translateY(-3px);
   }
 }
 

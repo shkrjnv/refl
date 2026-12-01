@@ -6,47 +6,48 @@
   font-size: 13px;
 }
 
-/* Iella sprite */
-
-.iella-sprite .iella-ink {
-  fill: var(--iella-ink);
-}
-
-.iella-sprite .iella-beak {
-  fill: var(--iella-beak);
-}
-
-.iella-sprite .iella-cream {
-  fill: var(--iella-cream);
-}
-
-.iella-sprite .iella-brown {
-  fill: var(--iella-brown);
-}
-
-.iella-sprite .iella-eye {
-  fill: var(--iella-eye);
-}
-
-@keyframes iella-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-3px);
-  }
-}
+/* Iella sprite: 32 x 28 frames from design/iella/iella-32.json, whole-pixel
+   scale. Breathing and blinking move the inner group, so every pixel moves
+   together and the spare row in the viewBox keeps the head from clipping. */
 
 .iella-sprite {
   display: block;
   flex: none;
+  overflow: visible;
   pointer-events: none;
+}
+
+.iella-sprite .iella-idle {
+  animation: iella-idle-breathe 2600ms ease-in-out infinite;
+}
+
+.iella-sprite .iella-blink {
+  opacity: 0;
+  animation: iella-idle-blink 4200ms 900ms infinite;
+}
+
+@keyframes iella-idle-breathe {
+  50% {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes iella-idle-blink {
+  0%,
+  94%,
+  100% {
+    opacity: 0;
+  }
+  95%,
+  98% {
+    opacity: 1;
+  }
 }
 
 .iella-sprite-button {
   display: inline-grid;
   border: 0;
+  padding: 0;
   place-items: center;
   background: transparent;
   cursor: pointer;
@@ -69,24 +70,3 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
-.iella-sprite {
-  overflow: hidden;
-  image-rendering: pixelated;
-  transform-origin: center bottom;
-  will-change: transform;
-  animation: iella-calm-breathe 5.6s steps(2, end) infinite;
-}
-
-.iella-sprite-button {
-  padding: 0;
-}
-
-.iella-sprite-button .iella-sprite {
-  transition: none;
-}
-
-.iella-sprite-button:hover .iella-sprite {
-  transform: none;
-}
-

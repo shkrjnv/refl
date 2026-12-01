@@ -56,39 +56,4 @@
   }
 }
 
-.iella-sprite[data-mood="flying"] .iella-feet {
-  opacity: 0;
-}
-
-.iella-sprite[data-mood="perched"] .iella-wing-left {
-  animation: iella-wing-rustle 7.5s ease-in-out infinite;
-}
-
-@keyframes iella-wing-rustle {
-  0%,
-  92%,
-  100% {
-    transform: rotate(0deg);
-  }
-  94% {
-    transform: rotate(-5deg);
-  }
-  97% {
-    transform: rotate(2deg);
-  }
-}
-
-@keyframes iella-wing-rustle-right {
-  0%,
-  92%,
-  100% {
-    transform: rotate(0deg);
-  }
-  94% {
-    transform: rotate(5deg);
-  }
-  97% {
-    transform: rotate(-2deg);
-  }
-}
 
