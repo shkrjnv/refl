@@ -1,5 +1,6 @@
-//! Placement on the current real bundle: ten correct diagnostic answers must
-//! not leave a learner at Pre-A1 because untested live KCs keep their prior.
+//! Placement on the current real bundle, every text marked reviewed: ten
+//! correct diagnostic answers must not leave a learner at Pre-A1 because
+//! untested live KCs keep their prior.
 
 use std::path::Path;
 
@@ -9,12 +10,49 @@ use refl_core::ids::{DomainId, ItemRef, SubjectId};
 use refl_core::item::KcRole;
 use refl_core::model::{KnowledgeModel, LearnerModel, Profile, replay};
 use refl_core::placement::{self, Placement, PlacementNext};
-use refl_core::value::Timestamp;
+use refl_core::value::{Lang, Timestamp};
 use refl_sim::{T0, answer, event};
 
+fn copy_dir(from: &Path, to: &Path) {
+    std::fs::create_dir_all(to).unwrap();
+    for entry in std::fs::read_dir(from).unwrap() {
+        let entry = entry.unwrap();
+        let target = to.join(entry.file_name());
+        if entry.file_type().unwrap().is_dir() {
+            copy_dir(&entry.path(), &target);
+        } else {
+            std::fs::copy(entry.path(), target).unwrap();
+        }
+    }
+}
+
+/// The real content with every text marked reviewed in ru and en, the way
+/// `content-build mark-reviewed --all` would: which KCs are live otherwise
+/// follows the review state, which docs/02 keeps out of tests.
 fn live_bundle() -> Bundle {
-    let content = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content");
-    let out = content_build::build(&content_build::Options::new(content)).expect("build");
+    static COUNTER: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+    let n = COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let root = std::env::temp_dir().join(format!("refl-sim-live-{}-{n}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    copy_dir(
+        &Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content"),
+        &root,
+    );
+    let opts = content_build::Options::new(&root);
+    for lang in [Lang::Ru, Lang::En] {
+        let (content, diags) = content_build::load::load(&opts.content, &opts.nickel).unwrap();
+        assert!(diags.is_empty(), "{diags:?}");
+        content_build::ledger::mark_reviewed(
+            &content,
+            &opts.reviews,
+            "test",
+            lang,
+            &content_build::ledger::Selection::All,
+        )
+        .unwrap();
+    }
+    let out = content_build::build(&opts).expect("build");
+    let _ = std::fs::remove_dir_all(&root);
     out.bundle.expect("the real content builds")
 }
 
