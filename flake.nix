@@ -273,7 +273,7 @@
                   src = webSrc;
                   pnpm = pkgs.pnpm;
                   fetcherVersion = 4;
-                  hash = "sha256-kOoTK+0HeBdir4KSTeS7nbT4hN4ma/dxCgqrd6mFuU8=";
+                  hash = "sha256-eRC3KH3reNbqgLuAjFOfV9bZnjPWct3frG8jvdQy7kw=";
                 };
                 buildPhase = ''
                   runHook preBuild
