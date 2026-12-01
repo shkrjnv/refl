@@ -63,7 +63,7 @@ in
       stimulus = "___ a big supermarket near our house.",
       answer = "There is",
       options = [{ text = "There are", misconception = "en.mis.there.number-mismatch" }, { text = "Have", misconception = "en.mis.there.have-instead-of-there" }, { text = "It is", misconception = "en.mis.there.it-instead-of-there" }],
-      hint = { en = "Look at a big supermarket: is it singular or plural?", ru = "Посмотрите на a big supermarket: это единственное или множественное число?", uz = "*a big supermarket* ga qarang: bu birlikdami yoki koʻplikdami?" },
+      hint = { en = "Look at a big supermarket: is it singular or plural?", ru = "Посмотрите на *a big supermarket*: это единственное или множественное число?", uz = "*a big supermarket* ga qarang: bu birlikdami yoki koʻplikdami?" },
       why = { en = "A big supermarket is singular, so use There is: There is a big supermarket near our house.", ru = "*A big supermarket* — единственное число, поэтому используется *There is*: *There is a big supermarket near our house.*", uz = "*A big supermarket* — birlikda, shuning uchun *There is* ishlatiladi: *There is a big supermarket near our house.*" },
     },
     b.bank_task "choice" {
@@ -75,7 +75,7 @@ in
       stimulus = "___ three apples on the kitchen table.",
       answer = "There are",
       options = [{ text = "There is", misconception = "en.mis.there.number-mismatch" }, { text = "It is", misconception = "en.mis.there.it-instead-of-there" }, { text = "Have", misconception = "en.mis.there.have-instead-of-there" }],
-      hint = { en = "The words *three apples* are plural. Choose the phrase for plural nouns in a place.", ru = "Three apples — множественное число. Выберите оборот для множественного числа.", uz = "*Three apples* — koʻplik. Joyda koʻplikdagi narsalar borligini aytish uchun mos iborani tanlang." },
+      hint = { en = "The words *three apples* are plural. Choose the phrase for plural nouns in a place.", ru = "*Three apples* — множественное число. Выберите оборот для множественного числа.", uz = "*Three apples* — koʻplik. Joyda koʻplikdagi narsalar borligini aytish uchun mos iborani tanlang." },
       why = { en = "The words *three apples* are plural, so use There are: There are three apples on the kitchen table.", ru = "*Three apples* — множественное число, поэтому ставится *There are*: *There are three apples on the kitchen table.*", uz = "*Three apples* — koʻplik, shuning uchun *There are* ishlatiladi: *There are three apples on the kitchen table.*" },
     },
     b.bank_task "choice" {
@@ -87,7 +87,7 @@ in
       stimulus = "___ a bus stop in front of the school.",
       answer = "There is",
       options = [{ text = "There are", misconception = "en.mis.there.number-mismatch" }, { text = "They are", misconception = "en.mis.there.it-instead-of-there" }, { text = "It has", misconception = "en.mis.there.have-instead-of-there" }],
-      hint = { en = "A bus stop is one place, so choose the singular existence form.", ru = "A bus stop — один объект, поэтому выберите форму для единственного числа.", uz = "*A bus stop* — bitta joy, shuning uchun birlik shaklini tanlang." },
+      hint = { en = "A bus stop is one place, so choose the singular existence form.", ru = "*A bus stop* — один объект, поэтому выберите форму для единственного числа.", uz = "*A bus stop* — bitta joy, shuning uchun birlik shaklini tanlang." },
       why = { en = "A bus stop is singular, so use There is: There is a bus stop in front of the school.", ru = "*A bus stop* — единственное число, поэтому используется *There is*: *There is a bus stop in front of the school.*", uz = "*A bus stop* — birlikda, shuning uchun *There is* ishlatiladi: *There is a bus stop in front of the school.*" },
     },
     b.bank_task "choice" {
@@ -99,7 +99,7 @@ in
       stimulus = "___ many shops on this street in Tashkent.",
       answer = "There are",
       options = [{ text = "There is", misconception = "en.mis.there.number-mismatch" }, { text = "There", misconception = "en.mis.be.drop-copula" }, { text = "It is", misconception = "en.mis.there.it-instead-of-there" }],
-      hint = { en = "The words *many shops* are plural, and you must include the verb be after There.", ru = "Many shops — множественное число, и после There обязательно нужен глагол be.", uz = "*Many shops* — koʻplik, *There* dan keyin esa albatta *be* feʼli boʻlishi kerak." },
+      hint = { en = "The words *many shops* are plural, and you must include the verb be after There.", ru = "*Many shops* — множественное число, и после *There* обязательно нужен глагол *be*.", uz = "*Many shops* — koʻplik, *There* dan keyin esa albatta *be* feʼli boʻlishi kerak." },
       why = { en = "The words *many shops* are plural, so use There are: There are many shops on this street in Tashkent.", ru = "*Many shops* — множественное число, поэтому ставится *There are*: *There are many shops on this street in Tashkent.*", uz = "*Many shops* — koʻplik, shuning uchun *There are* ishlatiladi: *There are many shops on this street in Tashkent.*" },
     },
     b.bank_task "choice" {
@@ -111,7 +111,7 @@ in
       stimulus = "In my school bag, ___ two notebooks and a pencil.",
       answer = "there are",
       options = [{ text = "there is", misconception = "en.mis.there.number-mismatch" }, { text = "have", misconception = "en.mis.there.have-instead-of-there" }, { text = "it is", misconception = "en.mis.there.it-instead-of-there" }],
-      hint = { en = "Check the first noun phrase right after the blank: two notebooks.", ru = "Посмотрите на первое существительное сразу после пропуска: two notebooks.", uz = "Boʻsh joydan darhol keyin kelgan birinchi otga qarang: *two notebooks*." },
+      hint = { en = "Check the first noun phrase right after the blank: two notebooks.", ru = "Посмотрите на первое существительное сразу после пропуска: *two notebooks*.", uz = "Boʻsh joydan darhol keyin kelgan birinchi otga qarang: *two notebooks*." },
       why = { en = "The first noun phrase two notebooks is plural, so use there are: In my school bag, there are two notebooks and a pencil.", ru = "Первое существительное *two notebooks* стоит во множественном числе, поэтому ставится *there are*: *In my school bag, there are two notebooks and a pencil.*", uz = "Birinchi ot *two notebooks* koʻplikda boʻlgani uchun *there are* ishlatiladi: *In my school bag, there are two notebooks and a pencil.*" },
     },
     b.bank_task "choice" {
@@ -123,7 +123,7 @@ in
       stimulus = "On the teacher's desk, ___ a red pen next to the books.",
       answer = "there is",
       options = [{ text = "there are", misconception = "en.mis.there.number-mismatch" }, { text = "has", misconception = "en.mis.there.have-instead-of-there" }, { text = "it is", misconception = "en.mis.there.it-instead-of-there" }],
-      hint = { en = "Match there is/are with the noun right after the blank: a red pen.", ru = "Согласуйте there is/are с существительным сразу после пропуска: a red pen.", uz = "*there is/are* ni boʻsh joydan keyingi ot (*a red pen*) bilan moslang." },
+      hint = { en = "Match there is/are with the noun right after the blank: a red pen.", ru = "Согласуйте *there is/are* с существительным сразу после пропуска: *a red pen*.", uz = "*there is/are* ni boʻsh joydan keyingi ot (*a red pen*) bilan moslang." },
       why = { en = "A red pen is singular, so use there is: On the teacher's desk, there is a red pen next to the books.", ru = "*A red pen* — единственное число, поэтому ставится *there is*: *On the teacher's desk, there is a red pen next to the books.*", uz = "*A red pen* birlikda, shuning uchun *there is* ishlatiladi: *On the teacher's desk, there is a red pen next to the books.*" },
     },
     b.bank_task "gap_fill" {
@@ -188,7 +188,7 @@ in
       answer = "there is",
       accepted = ["there is", "there's"],
       expected_wrong = [{ pattern = "there are", misconception = "en.mis.there.number-mismatch" }, { pattern = "has", misconception = "en.mis.there.have-instead-of-there" }],
-      hint = { en = "Look after the blank: only one small hotel is singular.", ru = "Посмотрите после пропуска: only one small hotel — единственное число.", uz = "Boʻsh joydan keyingi qismga qarang: *only one small hotel* — birlikda." },
+      hint = { en = "Look after the blank: only one small hotel is singular.", ru = "Посмотрите после пропуска: *only one small hotel* — единственное число.", uz = "Boʻsh joydan keyingi qismga qarang: *only one small hotel* — birlikda." },
       why = { en = "Only one small hotel is singular, so use there is: In this old town, there is only one small hotel.", ru = "*Only one small hotel* — единственное число, поэтому ставится *there is*: *In this old town, there is only one small hotel.*", uz = "*Only one small hotel* — birlikda, shuning uchun *there is* ishlatiladi: *In this old town, there is only one small hotel.*" },
     },
     b.bank_task "gap_fill" {
@@ -201,7 +201,7 @@ in
       answer = "there are",
       accepted = ["there are"],
       expected_wrong = [{ pattern = "there is", misconception = "en.mis.there.number-mismatch" }, { pattern = "there's", misconception = "en.mis.there.number-mismatch" }],
-      hint = { en = "The words *four new apartment buildings* are plural, so match there + be to it.", ru = "Four new apartment buildings — множественное число, согласуйте с ним оборот there + be.", uz = "*Four new apartment buildings* — koʻplik, *there + be* iborasini unga moslang." },
+      hint = { en = "The words *four new apartment buildings* are plural, so match there + be to it.", ru = "*Four new apartment buildings* — множественное число, согласуйте с ним оборот *there* + *be*.", uz = "*Four new apartment buildings* — koʻplik, *there + be* iborasini unga moslang." },
       why = { en = "The words *four new apartment buildings* are plural, so use there are: Near the station, there are four new apartment buildings.", ru = "*Four new apartment buildings* — множественное число, поэтому используется *there are*: *Near the station, there are four new apartment buildings.*", uz = "*Four new apartment buildings* — koʻplik, shuning uchun *there are* ishlatiladi: *Near the station, there are four new apartment buildings.*" },
     },
   ],

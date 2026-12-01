@@ -63,7 +63,7 @@ in
       stimulus = "Do you like green tea? — ___",
       answer = "Yes, I do.",
       options = [{ text = "Yes, I like.", misconception = "en.mis.short-answer.repeat-main-verb" }, { text = "Yes, I am.", misconception = "en.mis.short-answer.wrong-auxiliary" }, { text = "Yes, I does.", misconception = "en.mis.present.do-does-person" }],
-      hint = { en = "The question begins with Do, so repeat that auxiliary verb after I.", ru = "Вопрос начинается со слова Do, поэтому повторите этот вспомогательный глагол после I.", uz = "Savol *Do* bilan boshlangan, shuning uchun *I* dan keyin shu yordamchi feʼlni takrorlang." },
+      hint = { en = "The question begins with Do, so repeat that auxiliary verb after I.", ru = "Вопрос начинается со слова *Do*, поэтому повторите этот вспомогательный глагол после *I*.", uz = "Savol *Do* bilan boshlangan, shuning uchun *I* dan keyin shu yordamchi feʼlni takrorlang." },
       why = { en = "Match the auxiliary Do in the question without repeating like: Do you like green tea? — Yes, I do.", ru = "В кратком ответе используется вспомогательный глагол *do* из вопроса, а не смысловой *like*: *Do you like green tea? — Yes, I do.*", uz = "Qisqa javobda *like* asosiy feʼli emas, savoldagi *do* yordamchi feʼli ishlatiladi: *Do you like green tea? — Yes, I do.*" },
     },
     b.bank_task "choice" {
@@ -75,7 +75,7 @@ in
       stimulus = "Is Lola at home now? — ___",
       answer = "No, she isn't.",
       options = [{ text = "No, she doesn't.", misconception = "en.mis.short-answer.wrong-auxiliary" }, { text = "No, he isn't.", misconception = "en.mis.short-answer.wrong-pronoun" }, { text = "No, she aren't.", misconception = "en.mis.be.wrong-person" }],
-      hint = { en = "Lola is female (she), and the question begins with Is.", ru = "Лола — женщина (she), а вопрос начинается с глагола Is.", uz = "Lola — ayol kishi (*she*), savol esa *Is* bilan boshlangan." },
+      hint = { en = "Lola is female (she), and the question begins with Is.", ru = "Лола — женщина (*she*), а вопрос начинается с глагола *Is*.", uz = "Lola — ayol kishi (*she*), savol esa *Is* bilan boshlangan." },
       why = { en = "Use she for Lola and keep the negative form of is: Is Lola at home now? — No, she isn't.", ru = "Для *Lola* ставится местоимение *she* и отрицательная форма от *is*: *Is Lola at home now? — No, she isn't.*", uz = "*Lola* uchun *she* olmoshi va *is* ning boʻlishsiz shakli ishlatiladi: *Is Lola at home now? — No, she isn't.*" },
     },
     b.bank_task "choice" {
@@ -87,7 +87,7 @@ in
       stimulus = "Can Timur swim well? — ___",
       answer = "Yes, he can.",
       options = [{ text = "Yes, he does.", misconception = "en.mis.short-answer.wrong-auxiliary" }, { text = "Yes, he swim.", misconception = "en.mis.short-answer.repeat-main-verb" }, { text = "Yes, she can.", misconception = "en.mis.short-answer.wrong-pronoun" }],
-      hint = { en = "The question starts with Can, and Timur is male (he).", ru = "Вопрос начинается с Can, а Тимур — мужчина (he).", uz = "Savol *Can* bilan boshlangan, Timur esa erkak kishi (*he*)." },
+      hint = { en = "The question starts with Can, and Timur is male (he).", ru = "Вопрос начинается с *Can*, а Тимур — мужчина (*he*).", uz = "Savol *Can* bilan boshlangan, Timur esa erkak kishi (*he*)." },
       why = { en = "Repeat can and use he for Timur: Can Timur swim well? — Yes, he can.", ru = "Повторяется модальный глагол *can*, а *Timur* заменяется на *he*: *Can Timur swim well? — Yes, he can.*", uz = "*can* feʼli takrorlanadi va *Timur* oʻrnida *he* ishlatiladi: *Can Timur swim well? — Yes, he can.*" },
     },
     b.bank_task "choice" {
@@ -99,7 +99,7 @@ in
       stimulus = "Does your brother play football? — ___",
       answer = "Yes, he does.",
       options = [{ text = "Yes, he plays.", misconception = "en.mis.short-answer.repeat-main-verb" }, { text = "Yes, he is.", misconception = "en.mis.short-answer.wrong-auxiliary" }, { text = "Yes, he do.", misconception = "en.mis.present.do-does-person" }],
-      hint = { en = "The question starts with Does, so use that auxiliary after he.", ru = "Вопрос начинается с Does, поэтому используйте этот глагол после he.", uz = "Savol *Does* bilan boshlangan, shuning uchun *he* dan keyin shu yordamchi feʼlni ishlating." },
+      hint = { en = "The question starts with Does, so use that auxiliary after he.", ru = "Вопрос начинается с *Does*, поэтому используйте этот глагол после *he*.", uz = "Savol *Does* bilan boshlangan, shuning uchun *he* dan keyin shu yordamchi feʼlni ishlating." },
       why = { en = "Match Does from the question instead of repeating plays: Does your brother play football? — Yes, he does.", ru = "Используется вспомогательный глагол *does* из вопроса вместо *plays*: *Does your brother play football? — Yes, he does.*", uz = "*plays* oʻrnida savoldagi *does* yordamchi feʼli ishlatiladi: *Does your brother play football? — Yes, he does.*" },
     },
     b.bank_task "choice" {
@@ -111,7 +111,7 @@ in
       stimulus = "Are your parents in Tashkent today? — ___",
       answer = "Yes, they are.",
       options = [{ text = "Yes, they do.", misconception = "en.mis.short-answer.wrong-auxiliary" }, { text = "Yes, we are.", misconception = "en.mis.short-answer.wrong-pronoun" }, { text = "Yes, they is.", misconception = "en.mis.be.wrong-person" }],
-      hint = { en = "Your parents equals they (plural), and the question starts with Are.", ru = "Your parents — это they (множественное число), а вопрос начинается с Are.", uz = "*Your parents* — bu *they* (koʻplik), savol esa *Are* bilan boshlangan." },
+      hint = { en = "Your parents equals they (plural), and the question starts with Are.", ru = "*Your parents* — это *they* (множественное число), а вопрос начинается с *Are*.", uz = "*Your parents* — bu *they* (koʻplik), savol esa *Are* bilan boshlangan." },
       why = { en = "Use they for your parents and match Are: Are your parents in Tashkent today? — Yes, they are.", ru = "Для *your parents* используется местоимение *they* и глагол *are*: *Are your parents in Tashkent today? — Yes, they are.*", uz = "*your parents* uchun *they* olmoshi va *are* feʼli ishlatiladi: *Are your parents in Tashkent today? — Yes, they are.*" },
     },
     b.bank_task "choice" {
@@ -123,7 +123,7 @@ in
       stimulus = "Can you and Ali speak English? — ___",
       answer = "Yes, we can.",
       options = [{ text = "Yes, we do.", misconception = "en.mis.short-answer.wrong-auxiliary" }, { text = "Yes, we speak.", misconception = "en.mis.short-answer.repeat-main-verb" }, { text = "Yes, I can.", misconception = "en.mis.short-answer.wrong-pronoun" }],
-      hint = { en = "You and Ali means two people (we), and the question begins with Can.", ru = "You and Ali — это два человека (we), а вопрос начинается с Can.", uz = "*You and Ali* — ikki kishi (*we*), savol esa *Can* bilan boshlangan." },
+      hint = { en = "You and Ali means two people (we), and the question begins with Can.", ru = "*You and Ali* — это два человека (*we*), а вопрос начинается с *Can*.", uz = "*You and Ali* — ikki kishi (*we*), savol esa *Can* bilan boshlangan." },
       why = { en = "Answer for you and Ali with we and keep can: Can you and Ali speak English? — Yes, we can.", ru = "В ответе за *you and Ali* ставится *we* и глагол *can*: *Can you and Ali speak English? — Yes, we can.*", uz = "*you and Ali* uchun javobda *we* va *can* feʼli ishlatiladi: *Can you and Ali speak English? — Yes, we can.*" },
     },
     b.bank_task "gap_fill" {
@@ -137,7 +137,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["do"],
       expected_wrong = [{ pattern = "walk", misconception = "en.mis.short-answer.repeat-main-verb" }, { pattern = "am", misconception = "en.mis.short-answer.wrong-auxiliary" }],
-      hint = { en = "Repeat the auxiliary verb from the start of the question, not walk.", ru = "Повторите вспомогательный глагол из начала вопроса, а не слово walk.", uz = "*walk* feʼlini emas, savol boshidagi yordamchi feʼlni takrorlang." },
+      hint = { en = "Repeat the auxiliary verb from the start of the question, not walk.", ru = "Повторите вспомогательный глагол из начала вопроса, а не слово *walk*.", uz = "*walk* feʼlini emas, savol boshidagi yordamchi feʼlni takrorlang." },
       why = { en = "Use the auxiliary do from the question: Do you walk to school every day? — Yes, I do.", ru = "Используется вспомогательный глагол *do* из вопроса: *Do you walk to school every day? — Yes, I do.*", uz = "Savoldagi *do* yordamchi feʼli ishlatiladi: *Do you walk to school every day? — Yes, I do.*" },
     },
     b.bank_task "gap_fill" {
@@ -151,7 +151,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["is"],
       expected_wrong = [{ pattern = "does", misconception = "en.mis.short-answer.wrong-auxiliary" }, { pattern = "are", misconception = "en.mis.be.wrong-person" }],
-      hint = { en = "After it, write the same verb that begins the question.", ru = "Поставьте после it тот же глагол, с которого начинается вопрос.", uz = "*it* dan keyin savol boshlangan feʼlning oʻzini yozing." },
+      hint = { en = "After it, write the same verb that begins the question.", ru = "Поставьте после *it* тот же глагол, с которого начинается вопрос.", uz = "*it* dan keyin savol boshlangan feʼlning oʻzini yozing." },
       why = { en = "Match Is from the question: Is this your blue notebook? — Yes, it is.", ru = "Повторяется глагол *is* из вопроса: *Is this your blue notebook? — Yes, it is.*", uz = "Savoldagi *is* feʼli takrorlanadi: *Is this your blue notebook? — Yes, it is.*" },
     },
     b.bank_task "gap_fill" {
@@ -179,7 +179,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["doesn't"],
       expected_wrong = [{ pattern = "isn't", misconception = "en.mis.short-answer.wrong-auxiliary" }, { pattern = "don't", misconception = "en.mis.present.dont-doesnt-person" }],
-      hint = { en = "Use the negative form of Does for he.", ru = "Используйте отрицательную форму от Does для местоимения he.", uz = "*he* olmoshi uchun *Does* ning boʻlishsiz shaklini yozing." },
+      hint = { en = "Use the negative form of Does for he.", ru = "Используйте отрицательную форму от *Does* для местоимения *he*.", uz = "*he* olmoshi uchun *Does* ning boʻlishsiz shaklini yozing." },
       why = { en = "Match Does in the negative for he: Does Timur drink coffee in the morning? — No, he doesn't.", ru = "Для *he* используется отрицательная форма от *Does*: *Does Timur drink coffee in the morning? — No, he doesn't.*", uz = "*he* uchun *Does* ning boʻlishsiz shakli ishlatiladi: *Does Timur drink coffee in the morning? — No, he doesn't.*" },
     },
     b.bank_task "gap_fill" {
@@ -193,7 +193,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["aren't"],
       expected_wrong = [{ pattern = "don't", misconception = "en.mis.short-answer.wrong-auxiliary" }, { pattern = "isn't", misconception = "en.mis.be.wrong-person" }],
-      hint = { en = "The question starts with Are, so use its negative form after they.", ru = "Вопрос начинается с Are, поэтому после they нужна его отрицательная форма.", uz = "Savol *Are* bilan boshlangan, shuning uchun *they* dan keyin uning boʻlishsiz shaklini yozing." },
+      hint = { en = "The question starts with Are, so use its negative form after they.", ru = "Вопрос начинается с *Are*, поэтому после *they* нужна его отрицательная форма.", uz = "Savol *Are* bilan boshlangan, shuning uchun *they* dan keyin uning boʻlishsiz shaklini yozing." },
       why = { en = "Match Are in the negative for they: Are the children in the classroom? — No, they aren't.", ru = "Для *they* ставится отрицательная форма от *Are*: *Are the children in the classroom? — No, they aren't.*", uz = "*they* uchun *Are* ning boʻlishsiz shakli qoʻyiladi: *Are the children in the classroom? — No, they aren't.*" },
     },
     b.bank_task "gap_fill" {
@@ -207,7 +207,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["do"],
       expected_wrong = [{ pattern = "live", misconception = "en.mis.short-answer.repeat-main-verb" }, { pattern = "are", misconception = "en.mis.short-answer.wrong-auxiliary" }],
-      hint = { en = "Use the auxiliary from the start of the question, not the main verb live.", ru = "Используйте вспомогательный глагол из начала вопроса, а не смысловой глагол live.", uz = "*live* asosiy feʼlini emas, savol boshidagi yordamchi feʼlni yozing." },
+      hint = { en = "Use the auxiliary from the start of the question, not the main verb live.", ru = "Используйте вспомогательный глагол из начала вопроса, а не смысловой глагол *live*.", uz = "*live* asosiy feʼlini emas, savol boshidagi yordamchi feʼlni yozing." },
       why = { en = "Use do to match the question without repeating live: Do your friends live near the park? — Yes, they do.", ru = "Используется вспомогательный глагол *do* вместо повтора *live*: *Do your friends live near the park? — Yes, they do.*", uz = "*live* ni takrorlamasdan *do* yordamchi feʼli ishlatiladi: *Do your friends live near the park? — Yes, they do.*" },
     },
   ],

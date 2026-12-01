@@ -75,7 +75,7 @@ in
       stimulus = "___ the door, please — it is cold in the room.",
       answer = "Close",
       options = [{ text = "You close", misconception = "en.mis.imperative.include-subject" }, { text = "To close", misconception = "en.mis.imperative.to-infinitive" }, { text = "Closing", misconception = "en.mis.present.bare-ing-without-be" }],
-      hint = { en = "This is an instruction to someone. Does it need a subject or to?", ru = "Это просьба или указание. Нужны ли подлежащее или to?", uz = "Bu buyruq yoki iltimos. Unda ega yoki *to* kerakmi?" },
+      hint = { en = "This is an instruction to someone. Does it need a subject or to?", ru = "Это просьба или указание. Нужны ли подлежащее или *to*?", uz = "Bu buyruq yoki iltimos. Unda ega yoki *to* kerakmi?" },
       why = { en = "Use the bare base verb Close without you or to: Close the door, please — it is cold in the room.", ru = "В просьбе предложение начинается сразу с начальной формы *Close* без *you* и *to*: *Close the door, please — it is cold in the room.*", uz = "Iltimos maʼnosidagi gap *you* va *to*siz, feʼlning asosiy shakli *Close* bilan boshlanadi: *Close the door, please — it is cold in the room.*" },
     },
     b.bank_task "choice" {
@@ -99,7 +99,7 @@ in
       stimulus = "___ your English books at page ten, please.",
       answer = "Open",
       options = [{ text = "To open", misconception = "en.mis.imperative.to-infinitive" }, { text = "Opening", misconception = "en.mis.present.bare-ing-without-be" }, { text = "You open", misconception = "en.mis.imperative.include-subject" }],
-      hint = { en = "This is an instruction to someone. Does it need a subject or to?", ru = "Это просьба или указание. Нужны ли подлежащее или to?", uz = "Bu buyruq yoki iltimos. Unda ega yoki *to* kerakmi?" },
+      hint = { en = "This is an instruction to someone. Does it need a subject or to?", ru = "Это просьба или указание. Нужны ли подлежащее или *to*?", uz = "Bu buyruq yoki iltimos. Unda ega yoki *to* kerakmi?" },
       why = { en = "Start the instruction with the base verb Open: Open your English books at page ten, please.", ru = "Инструкция начинается с начальной формы *Open*: *Open your English books at page ten, please.*", uz = "Koʻrsatma feʼlning asosiy shakli *Open* bilan boshlanadi: *Open your English books at page ten, please.*" },
     },
     b.bank_task "choice" {
@@ -123,7 +123,7 @@ in
       stimulus = "The bus leaves at eight, so ___ late tomorrow.",
       answer = "don't be",
       options = [{ text = "don't", misconception = "en.mis.be.drop-copula" }, { text = "not be", misconception = "en.mis.imperative.no-dont" }, { text = "doesn't be", misconception = "en.mis.imperative.doesnt-instead-of-dont" }],
-      hint = { en = "Late is an adjective. Which verb goes before an adjective, and how do you make an instruction negative?", ru = "Late — прилагательное. Какой глагол нужен перед прилагательным и как сделать указание отрицательным?", uz = "*late* — sifat. Sifatdan oldin qaysi feʼl keladi va buyruq qanday inkor qilinadi?" },
+      hint = { en = "Late is an adjective. Which verb goes before an adjective, and how do you make an instruction negative?", ru = "*Late* — прилагательное. Какой глагол нужен перед прилагательным и как сделать указание отрицательным?", uz = "*late* — sifat. Sifatdan oldin qaysi feʼl keladi va buyruq qanday inkor qilinadi?" },
       why = { en = "With the adjective late, use don't be: The bus leaves at eight, so don't be late tomorrow.", ru = "Перед прилагательным *late* используется *don't be*: *The bus leaves at eight, so don't be late tomorrow.*", uz = "*late* sifatidan oldin *don't be* ishlatiladi: *The bus leaves at eight, so don't be late tomorrow.*" },
     },
     b.bank_task "choice" {
@@ -135,7 +135,7 @@ in
       stimulus = "Please ___ carefully when the teacher explains the rule.",
       answer = "listen",
       options = [{ text = "to listen", misconception = "en.mis.imperative.to-infinitive" }, { text = "listens", misconception = "en.mis.present.overuse-third-person-s" }, { text = "listening", misconception = "en.mis.present.bare-ing-without-be" }],
-      hint = { en = "Please starts an instruction. Which form does the verb take in an instruction?", ru = "Please начинает просьбу. Какая форма глагола нужна в просьбе?", uz = "*Please* iltimosni boshlaydi. Iltimosda feʼl qaysi shaklda boʻladi?" },
+      hint = { en = "Please starts an instruction. Which form does the verb take in an instruction?", ru = "*Please* начинает просьбу. Какая форма глагола нужна в просьбе?", uz = "*Please* iltimosni boshlaydi. Iltimosda feʼl qaysi shaklda boʻladi?" },
       why = { en = "Use the bare base verb listen in an imperative: Please listen carefully when the teacher explains the rule.", ru = "В повелительном наклонении используется начальная форма *listen*: *Please listen carefully when the teacher explains the rule.*", uz = "Buyruq maylida feʼlning asosiy shakli *listen* ishlatiladi: *Please listen carefully when the teacher explains the rule.*" },
     },
     b.bank_task "gap_fill" {
@@ -148,7 +148,7 @@ in
       answer = "Sit",
       accepted = ["Sit", "sit"],
       expected_wrong = [{ pattern = "You sit", misconception = "en.mis.imperative.include-subject" }, { pattern = "To sit", misconception = "en.mis.imperative.to-infinitive" }],
-      hint = { en = "This is an instruction to someone. Does it need a subject or to?", ru = "Это просьба или указание. Нужны ли подлежащее или to?", uz = "Bu buyruq yoki iltimos. Unda ega yoki *to* kerakmi?" },
+      hint = { en = "This is an instruction to someone. Does it need a subject or to?", ru = "Это просьба или указание. Нужны ли подлежащее или *to*?", uz = "Bu buyruq yoki iltimos. Unda ega yoki *to* kerakmi?" },
       why = { en = "Start the instruction with the base form Sit: Sit down at your desk, please.", ru = "Инструкция начинается с начальной формы *Sit*: *Sit down at your desk, please.*", uz = "Koʻrsatma feʼlning asosiy shakli *Sit* bilan boshlanadi: *Sit down at your desk, please.*" },
     },
     b.bank_task "gap_fill" {
@@ -174,7 +174,7 @@ in
       answer = "Write",
       accepted = ["Write", "write"],
       expected_wrong = [{ pattern = "To write", misconception = "en.mis.imperative.to-infinitive" }, { pattern = "You write", misconception = "en.mis.imperative.include-subject" }],
-      hint = { en = "This is an instruction to someone. Does it need a subject or to?", ru = "Это просьба или указание. Нужны ли подлежащее или to?", uz = "Bu buyruq yoki iltimos. Unda ega yoki *to* kerakmi?" },
+      hint = { en = "This is an instruction to someone. Does it need a subject or to?", ru = "Это просьба или указание. Нужны ли подлежащее или *to*?", uz = "Bu buyruq yoki iltimos. Unda ega yoki *to* kerakmi?" },
       why = { en = "Start the instruction with the bare base verb Write: Write your name at the top of the page.", ru = "Инструкция начинается с начальной формы *Write* без *you* и *to*: *Write your name at the top of the page.*", uz = "Koʻrsatma *you* va *to*siz asosiy shakl *Write* bilan boshlanadi: *Write your name at the top of the page.*" },
     },
     b.bank_task "gap_fill" {
@@ -200,7 +200,7 @@ in
       answer = "Be",
       accepted = ["Be", "be"],
       expected_wrong = [{ pattern = "Are", misconception = "en.mis.be.wrong-person" }, { pattern = "To be", misconception = "en.mis.imperative.to-infinitive" }],
-      hint = { en = "In an imperative, keep be in its base form instead of am, is, or are.", ru = "В повелительном наклонении глагол be остаётся в начальной форме, а не меняется на am, is или are.", uz = "Buyruq maylida *be* feʼli *am*, *is* yoki *are* ga oʻzgarmay, asosiy shaklda qoladi." },
+      hint = { en = "In an imperative, keep be in its base form instead of am, is, or are.", ru = "В повелительном наклонении глагол *be* остаётся в начальной форме, а не меняется на *am*, *is* или *are*.", uz = "Buyruq maylida *be* feʼli *am*, *is* yoki *are* ga oʻzgarmay, asosiy shaklda qoladi." },
       why = { en = "Use the base form Be to start an imperative with an adjective: Be quiet in the library, please.", ru = "Повелительное наклонение с прилагательным начинается с начальной формы *Be*: *Be quiet in the library, please.*", uz = "Sifat bilan keladigan buyruq gap feʼlning asosiy shakli *Be* bilan boshlanadi: *Be quiet in the library, please.*" },
     },
     b.bank_task "gap_fill" {

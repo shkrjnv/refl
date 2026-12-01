@@ -156,7 +156,7 @@ let primary_kc = fun primary => [{ kc = primary, role = "primary" }] in
         target = { kind = "kc", id = kc },
         depth = "short",
         lang = l,
-        body = "rule",
+        body = if l == "ru" then "правило" else "rule",
         review = { status = "draft" },
       }
     in

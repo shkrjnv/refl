@@ -242,6 +242,98 @@ fn upstream_and_unrelated_secondaries_pass() {
     assert!(out.bundle.is_some());
 }
 
+/// The (subject, message) of every diagnostic, in report order.
+fn subjects_and_messages(out: &Output) -> Vec<(String, String)> {
+    out.report
+        .diagnostics
+        .iter()
+        .map(|d| (d.subject.clone().unwrap_or_default(), d.message.clone()))
+        .collect()
+}
+
+#[test]
+fn english_outside_markup_names_record_language_and_fragment() {
+    let out = run(&fixtures().join("english-outside-markup"));
+    let got = subjects_and_messages(&out);
+    let expected = [
+        (
+            "explanation `e.a.plain.ru`",
+            "language ru, body: English outside `*…*`: \"am\", \"he\", \"is\"",
+        ),
+        (
+            "explanation `e.a.quoted.ru`",
+            "language ru, body: English outside `*…*`: \"hello\"",
+        ),
+        (
+            "explanation `e.a.key.ru`",
+            "language ru, body: English outside `*…*`: \"am\"",
+        ),
+        (
+            "explanation `e.a.contrast.ru`",
+            "language ru, l1_contrast: English outside `*…*`: \"There is\"",
+        ),
+        (
+            "explanation `e.m.one.quoted.ru`",
+            "language ru, body: English outside `*…*`: \"a cat\"",
+        ),
+        (
+            "item `it.hint`",
+            "language ru, slots[0].hint: English outside `*…*`: \"about\"",
+        ),
+    ];
+    assert_eq!(got.len(), expected.len(), "{}", out.report);
+    for (subject, message) in expected {
+        assert!(
+            got.iter()
+                .any(|(s, m)| s == subject && m.starts_with(message)),
+            "{subject}: {message}\n{}",
+            out.report
+        );
+    }
+    assert!(out.bundle.is_none());
+}
+
+#[test]
+fn markup_unbalanced_names_the_open_mark_in_every_language() {
+    let out = run(&fixtures().join("markup-unbalanced"));
+    let got = subjects_and_messages(&out);
+    let expected = [
+        (
+            "explanation `e.a.open.ru`",
+            "language ru, body: a `*` or `**` is not closed: \"*I говорим am.\"",
+        ),
+        (
+            "explanation `e.a.strong.uz`",
+            "language uz, body: a `*` or `**` is not closed: \"**am* kerak.\"",
+        ),
+        (
+            "explanation `e.a.triple.en`",
+            "language en, body: a `*` or `**` is not closed: \"*am** here.\"",
+        ),
+        (
+            "item `it.hint`",
+            "language en, slots[0].hint: a `*` or `**` is not closed: \"*a here.\"",
+        ),
+    ];
+    assert_eq!(got.len(), expected.len(), "{}", out.report);
+    for (subject, message) in expected {
+        assert!(
+            got.iter().any(|(s, m)| s == subject && m == message),
+            "{subject}: {message}\n{}",
+            out.report
+        );
+    }
+}
+
+/// `**…**` inside `*…*`, `***…***`, a marked word inside «…», one Latin
+/// letter and a marked contrast pass; uz and en are not checked for English.
+#[test]
+fn well_marked_texts_pass() {
+    let out = run(&fixtures().join("markup-ok"));
+    assert!(out.report.diagnostics.is_empty(), "{}", out.report);
+    assert!(out.bundle.is_some());
+}
+
 #[test]
 fn witnesses_are_shortest_examples() {
     let out = run(&fixtures().join("accepted-matches-error"));
@@ -1010,14 +1102,33 @@ fn lexeme_bank_and_layout_are_compiled() {
             );
         }
     }
-    let live: Vec<_> = a
+    // Which KCs are live follows the review state of the content, which an
+    // edit resets (docs/02: tests do not read it). The layout is checked on a
+    // copy whose every text is marked reviewed in ru and en.
+    let root = std::env::temp_dir().join(format!("refl-layout-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    copy_dir(&repo().join("content"), &root);
+    let opts = Options::new(&root);
+    for lang in [Lang::Ru, Lang::En] {
+        let (content, diags) = content_build::load::load(&opts.content, &opts.nickel).unwrap();
+        assert!(diags.is_empty(), "{diags:?}");
+        content_build::ledger::mark_reviewed(
+            &content,
+            &opts.reviews,
+            "test",
+            lang,
+            &content_build::ledger::Selection::All,
+        )
+        .unwrap();
+    }
+    let marked = run(&root).bundle.expect("bundle");
+    let _ = std::fs::remove_dir_all(&root);
+    let live: Vec<_> = marked
         .content
         .kcs
         .iter()
         .filter(|entry| entry.status == KcStatus::Live)
         .collect();
-    // How many KCs are live follows the review state of the content, which
-    // an edit can reset; the checks below hold for whichever are.
     assert_ne!(live.len(), 0);
     for entry in &live {
         assert!(

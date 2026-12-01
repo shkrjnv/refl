@@ -63,7 +63,7 @@ in
       stimulus = "It is warm and sunny today. ___ to the park after school!",
       answer = "Let's go",
       options = [{ text = "Let's to go", misconception = "en.mis.lets.to-before-verb" }, { text = "Let's going", misconception = "en.mis.lets.inflected-verb" }, { text = "Let us goes", misconception = "en.mis.lets.inflected-verb" }],
-      hint = { en = "After Let's, the verb looks the same as in a dictionary.", ru = "После Let's глагол стоит в той же форме, что и в словаре.", uz = "*Let's* dan keyin feʼl lugʻatdagi shaklida keladi." },
+      hint = { en = "After Let's, the verb looks the same as in a dictionary.", ru = "После *Let's* глагол стоит в той же форме, что и в словаре.", uz = "*Let's* dan keyin feʼl lugʻatdagi shaklida keladi." },
       why = { en = "Use Let's + base verb without to or endings: Let's go to the park after school!", ru = "После *Let's* используется начальная форма глагола без *to* и окончаний: *Let's go to the park after school!*", uz = "*Let's* dan keyin *to* va qoʻshimchalarsiz asosiy feʼl ishlatiladi: *Let's go to the park after school!*" },
     },
     b.bank_task "choice" {
@@ -75,7 +75,7 @@ in
       stimulus = "We are hungry after class. ___ our lunch now.",
       answer = "Let's eat",
       options = [{ text = "Let's to eat", misconception = "en.mis.lets.to-before-verb" }, { text = "Let's eating", misconception = "en.mis.lets.inflected-verb" }, { text = "Let's eats", misconception = "en.mis.lets.inflected-verb" }],
-      hint = { en = "Choose the bare base verb right after Let's.", ru = "Выберите чистую начальную форму глагола сразу после Let's.", uz = "*Let's* dan keyin toʻgʻridan-toʻgʻri feʼlning asosiy shaklini tanlang." },
+      hint = { en = "Choose the bare base verb right after Let's.", ru = "Выберите чистую начальную форму глагола сразу после *Let's*.", uz = "*Let's* dan keyin toʻgʻridan-toʻgʻri feʼlning asosiy shaklini tanlang." },
       why = { en = "After Let's, use the base verb eat without to or -ing/-s: Let's eat our lunch now.", ru = "После *Let's* ставится начальная форма *eat* без *to* и окончаний: *Let's eat our lunch now.*", uz = "*Let's* dan keyin *to* va qoʻshimchalarsiz *eat* feʼli qoʻyiladi: *Let's eat our lunch now.*" },
     },
     b.bank_task "choice" {
@@ -87,7 +87,7 @@ in
       stimulus = "It is raining outside. ___ football today.",
       answer = "Let's not play",
       options = [{ text = "Let's don't play", misconception = "en.mis.lets.wrong-negative" }, { text = "Let's not to play", misconception = "en.mis.lets.to-before-verb" }, { text = "Let's not playing", misconception = "en.mis.lets.inflected-verb" }],
-      hint = { en = "Put not (not don't) after Let's, followed by the base verb without to.", ru = "Для отрицания после Let's ставится not (а не don't), затем глагол без to.", uz = "Boʻlishsizlik uchun *Let's* dan keyin *don't* emas, *not* qoʻyiladi, soʻngra *to*siz feʼl keladi." },
+      hint = { en = "Put not (not don't) after Let's, followed by the base verb without to.", ru = "Для отрицания после *Let's* ставится *not* (а не *don't*), затем глагол без *to*.", uz = "Boʻlishsizlik uchun *Let's* dan keyin *don't* emas, *not* qoʻyiladi, soʻngra *to*siz feʼl keladi." },
       why = { en = "Form negative suggestions with Let's not + base verb: Let's not play football today.", ru = "Отрицательное предложение строится по схеме *Let's not* + начальная форма глагола: *Let's not play football today.*", uz = "Boʻlishsiz taklif *Let's not* + asosiy feʼl shaklida tuziladi: *Let's not play football today.*" },
     },
     b.bank_task "choice" {
@@ -99,7 +99,7 @@ in
       stimulus = "Our English lesson starts in two minutes. ___ the classroom.",
       answer = "Let's enter",
       options = [{ text = "Let's to enter", misconception = "en.mis.lets.to-before-verb" }, { text = "Let's entering", misconception = "en.mis.lets.inflected-verb" }, { text = "Let us enters", misconception = "en.mis.lets.inflected-verb" }],
-      hint = { en = "Keep the verb after Let's in its simple base form without to or endings.", ru = "Оставьте глагол после Let's в простой начальной форме без to и окончаний.", uz = "*Let's* dan keyingi feʼlni *to* va qoʻshimchalarsiz boshlangʻich shaklda qoldiring." },
+      hint = { en = "Keep the verb after Let's in its simple base form without to or endings.", ru = "Оставьте глагол после *Let's* в простой начальной форме без *to* и окончаний.", uz = "*Let's* dan keyingi feʼlni *to* va qoʻshimchalarsiz boshlangʻich shaklda qoldiring." },
       why = { en = "Use Let's + base verb enter: Let's enter the classroom.", ru = "После *Let's* ставится начальная форма *enter*: *Let's enter the classroom.*", uz = "*Let's* dan keyin asosiy shakl *enter* ishlatiladi: *Let's enter the classroom.*" },
     },
     b.bank_task "choice" {
@@ -111,7 +111,7 @@ in
       stimulus = "This bus is very crowded. ___ on it.",
       answer = "Let's not get",
       options = [{ text = "Let's don't get", misconception = "en.mis.lets.wrong-negative" }, { text = "Let's not to get", misconception = "en.mis.lets.to-before-verb" }, { text = "Let's not getting", misconception = "en.mis.lets.inflected-verb" }],
-      hint = { en = "Use Let's not followed directly by the base verb without to.", ru = "Используйте конструкцию Let's not и сразу начальную форму глагола без to.", uz = "*Let's not* birikmasidan keyin toʻgʻridan-toʻgʻri *to*siz asosiy feʼlni tanlang." },
+      hint = { en = "Use Let's not followed directly by the base verb without to.", ru = "Используйте конструкцию *Let's not* и сразу начальную форму глагола без *to*.", uz = "*Let's not* birikmasidan keyin toʻgʻridan-toʻgʻri *to*siz asosiy feʼlni tanlang." },
       why = { en = "Use Let's not + base verb get without don't or to: Let's not get on it.", ru = "Используется *Let's not* + начальная форма *get* без *don't* и *to*: *Let's not get on it.*", uz = "*don't* va *to*siz *Let's not* + asosiy feʼl *get* ishlatiladi: *Let's not get on it.*" },
     },
     b.bank_task "choice" {
@@ -123,7 +123,7 @@ in
       stimulus = "Timur is sleeping in his room. ___ any noise.",
       answer = "Let's not make",
       options = [{ text = "Let's don't make", misconception = "en.mis.lets.wrong-negative" }, { text = "Let's not to make", misconception = "en.mis.lets.to-before-verb" }, { text = "Let's not making", misconception = "en.mis.lets.inflected-verb" }],
-      hint = { en = "Use not (not don't) after Let's, then the bare base verb.", ru = "Поставьте not (а не don't) после Let's, а затем глагол без to и -ing.", uz = "*Let's* dan keyin *don't* emas, *not* qoʻying, soʻngra qoʻshimchasiz asosiy feʼlni tanlang." },
+      hint = { en = "Use not (not don't) after Let's, then the bare base verb.", ru = "Поставьте *not* (а не *don't*) после *Let's*, а затем глагол без *to* и *-ing*.", uz = "*Let's* dan keyin *don't* emas, *not* qoʻying, soʻngra qoʻshimchasiz asosiy feʼlni tanlang." },
       why = { en = "Use Let's not + base verb make: Let's not make any noise.", ru = "Для отрицания используется *Let's not* + начальная форма *make*: *Let's not make any noise.*", uz = "Boʻlishsizlik uchun *Let's not* + asosiy feʼl *make* ishlatiladi: *Let's not make any noise.*" },
     },
     b.bank_task "gap_fill" {
@@ -136,7 +136,7 @@ in
       answer = "drink",
       accepted = ["drink"],
       expected_wrong = [{ pattern = "to drink", misconception = "en.mis.lets.to-before-verb" }, { pattern = "drinking", misconception = "en.mis.lets.inflected-verb" }],
-      hint = { en = "Keep the verb in its base form after Let's without to or -ing.", ru = "Оставьте глагол в начальной форме после Let's без to и -ing.", uz = "*Let's* dan keyin feʼlni *to* va *-ing* qoʻshimchalarisiz boshlangʻich shaklda qoldiring." },
+      hint = { en = "Keep the verb in its base form after Let's without to or -ing.", ru = "Оставьте глагол в начальной форме после *Let's* без *to* и *-ing*.", uz = "*Let's* dan keyin feʼlni *to* va *-ing* qoʻshimchalarisiz boshlangʻich shaklda qoldiring." },
       why = { en = "After Let's, use the base verb drink: Let's drink some warm green tea after dinner.", ru = "После *Let's* используется начальная форма *drink*: *Let's drink some warm green tea after dinner.*", uz = "*Let's* dan keyin asosiy feʼl *drink* ishlatiladi: *Let's drink some warm green tea after dinner.*" },
     },
     b.bank_task "gap_fill" {
@@ -149,7 +149,7 @@ in
       answer = "read",
       accepted = ["read"],
       expected_wrong = [{ pattern = "to read", misconception = "en.mis.lets.to-before-verb" }, { pattern = "reading", misconception = "en.mis.lets.inflected-verb" }],
-      hint = { en = "Write only the base form after Let's.", ru = "Напишите только начальную форму глагола после Let's.", uz = "*Let's* dan keyin faqat feʼlning asosiy shaklini yozing." },
+      hint = { en = "Write only the base form after Let's.", ru = "Напишите только начальную форму глагола после *Let's*.", uz = "*Let's* dan keyin faqat feʼlning asosiy shaklini yozing." },
       why = { en = "After Let's, use the base verb read: Let's read this short English story together.", ru = "После *Let's* ставится начальная форма *read*: *Let's read this short English story together.*", uz = "*Let's* dan keyin asosiy shakl *read* qoʻyiladi: *Let's read this short English story together.*" },
     },
     b.bank_task "gap_fill" {
@@ -162,7 +162,7 @@ in
       answer = "open",
       accepted = ["open"],
       expected_wrong = [{ pattern = "to open", misconception = "en.mis.lets.to-before-verb" }, { pattern = "opening", misconception = "en.mis.lets.inflected-verb" }],
-      hint = { en = "After Let's not, the verb stays in its base form without to.", ru = "После Let's not глагол остаётся в начальной форме без to.", uz = "*Let's not* dan keyin feʼl *to*siz boshlangʻich shaklda qoladi." },
+      hint = { en = "After Let's not, the verb stays in its base form without to.", ru = "После *Let's not* глагол остаётся в начальной форме без *to*.", uz = "*Let's not* dan keyin feʼl *to*siz boshlangʻich shaklda qoladi." },
       why = { en = "After Let's not, use the base verb open: Let's not open the window.", ru = "После *Let's not* используется начальная форма *open*: *Let's not open the window.*", uz = "*Let's not* dan keyin asosiy feʼl *open* ishlatiladi: *Let's not open the window.*" },
     },
     b.bank_task "gap_fill" {
@@ -175,7 +175,7 @@ in
       answer = "help",
       accepted = ["help"],
       expected_wrong = [{ pattern = "to help", misconception = "en.mis.lets.to-before-verb" }, { pattern = "helping", misconception = "en.mis.lets.inflected-verb" }],
-      hint = { en = "Do not add to or -ing after Let's.", ru = "Не добавляйте to или -ing после Let's.", uz = "*Let's* dan keyin *to* yoki *-ing* qoʻshmang." },
+      hint = { en = "Do not add to or -ing after Let's.", ru = "Не добавляйте *to* или *-ing* после *Let's*.", uz = "*Let's* dan keyin *to* yoki *-ing* qoʻshmang." },
       why = { en = "Use the base verb help after Let's: Let's help our mother in the kitchen.", ru = "После *Let's* ставится начальная форма *help*: *Let's help our mother in the kitchen.*", uz = "*Let's* dan keyin asosiy feʼl *help* qoʻyiladi: *Let's help our mother in the kitchen.*" },
     },
     b.bank_task "gap_fill" {
@@ -188,7 +188,7 @@ in
       answer = "watch",
       accepted = ["watch"],
       expected_wrong = [{ pattern = "to watch", misconception = "en.mis.lets.to-before-verb" }, { pattern = "watching", misconception = "en.mis.lets.inflected-verb" }],
-      hint = { en = "Keep the base verb after Let's not without to or -ing.", ru = "Оставьте начальную форму глагола после Let's not без to и -ing.", uz = "*Let's not* dan keyin feʼlni *to* va *-ing* qoʻshimchalarisiz boshlangʻich shaklda yozing." },
+      hint = { en = "Keep the base verb after Let's not without to or -ing.", ru = "Оставьте начальную форму глагола после *Let's not* без *to* и *-ing*.", uz = "*Let's not* dan keyin feʼlni *to* va *-ing* qoʻshimchalarisiz boshlangʻich shaklda yozing." },
       why = { en = "After Let's not, use the base verb watch: Let's not watch TV tonight.", ru = "После *Let's not* используется начальная форма *watch*: *Let's not watch TV tonight.*", uz = "*Let's not* dan keyin asosiy feʼl *watch* ishlatiladi: *Let's not watch TV tonight.*" },
     },
     b.bank_task "gap_fill" {
@@ -201,7 +201,7 @@ in
       answer = "walk",
       accepted = ["walk"],
       expected_wrong = [{ pattern = "to walk", misconception = "en.mis.lets.to-before-verb" }, { pattern = "walking", misconception = "en.mis.lets.inflected-verb" }],
-      hint = { en = "Use the bare base verb right after Let's.", ru = "Используйте чистую начальную форму глагола сразу после Let's.", uz = "*Let's* dan keyin toʻgʻridan-toʻgʻri qoʻshimchasiz asosiy feʼlni yozing." },
+      hint = { en = "Use the bare base verb right after Let's.", ru = "Используйте чистую начальную форму глагола сразу после *Let's*.", uz = "*Let's* dan keyin toʻgʻridan-toʻgʻri qoʻshimchasiz asosiy feʼlni yozing." },
       why = { en = "After Let's, use the base verb walk: Let's walk there together.", ru = "После *Let's* ставится начальная форма *walk*: *Let's walk there together.*", uz = "*Let's* dan keyin asosiy feʼl *walk* ishlatiladi: *Let's walk there together.*" },
     },
   ],

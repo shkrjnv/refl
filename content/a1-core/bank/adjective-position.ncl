@@ -137,7 +137,7 @@ in
       answer = "is cold",
       accepted = ["is cold", "'s cold"],
       expected_wrong = [{ pattern = "cold", misconception = "en.mis.be.drop-copula" }, { pattern = "is colds", misconception = "en.mis.adjective.plural-s" }],
-      hint = { en = "Does the sentence need a verb before cold?", ru = "Нужен ли глагол перед cold?", uz = "*cold* dan oldin feʼl kerakmi?" },
+      hint = { en = "Does the sentence need a verb before cold?", ru = "Нужен ли глагол перед *cold*?", uz = "*cold* dan oldin feʼl kerakmi?" },
       why = { en = "Use is before the adjective cold: Today the weather is cold in Tashkent.", ru = "Перед прилагательным *cold* ставится *is*: *Today the weather is cold in Tashkent.*", uz = "*cold* sifatidan oldin *is* ishlatiladi: *Today the weather is cold in Tashkent.*" },
     },
     b.bank_task "gap_fill" {

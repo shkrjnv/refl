@@ -687,6 +687,7 @@ export function AuthScreen({
                     setIellaMood("proud");
                     setError("auth-telegram-failed");
                   }}
+                  onUnavailable={() => setTelegramWidgetFailed(true)}
                 />
               ) : (
                 <Button

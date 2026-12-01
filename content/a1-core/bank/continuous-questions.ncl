@@ -27,7 +27,7 @@ in
       stimulus = "___ you listening to the teacher right now?",
       answer = "Are",
       options = [{ text = "Is", misconception = "en.mis.be.wrong-person" }, { text = "Do", misconception = "en.mis.be.do-support-question" }, { text = "Am", misconception = "en.mis.be.wrong-person" }],
-      hint = { en = "Notice the -ing verb listening and the subject you.", ru = "Обратите внимание на глагол с -ing (listening) и подлежащее you.", uz = "*-ing* li *listening* feʼliga va *you* egasiga eʼtibor bering." },
+      hint = { en = "Notice the -ing verb listening and the subject you.", ru = "Обратите внимание на глагол с *-ing* (*listening*) и подлежащее *you*.", uz = "*-ing* li *listening* feʼliga va *you* egasiga eʼtibor bering." },
       why = { en = "With you before an -ing verb, start the question with Are: Are you listening to the teacher right now?", ru = "С местоимением *you* перед глаголом на *-ing* вопрос начинается с *Are*: *Are you listening to the teacher right now?*", uz = "*you* olmoshi va *-ing* li feʼl bilan savol *Are* dan boshlanadi: *Are you listening to the teacher right now?*" },
     },
     b.bank_task "choice" {
@@ -39,7 +39,7 @@ in
       stimulus = "___ he working in the office now?",
       answer = "Is",
       options = [{ text = "Are", misconception = "en.mis.be.wrong-person" }, { text = "Does", misconception = "en.mis.be.do-support-question" }, { text = "Do", misconception = "en.mis.be.do-support-question" }],
-      hint = { en = "Working ends in -ing, and the subject is he.", ru = "Глагол working оканчивается на -ing, а подлежащее — he.", uz = "*working* feʼli *-ing* bilan tugaydi, ega esa *he*." },
+      hint = { en = "Working ends in -ing, and the subject is he.", ru = "Глагол *working* оканчивается на *-ing*, а подлежащее — *he*.", uz = "*working* feʼli *-ing* bilan tugaydi, ega esa *he*." },
       why = { en = "With he before working, start the question with Is: Is he working in the office now?", ru = "С местоимением *he* перед *working* ставится *Is*: *Is he working in the office now?*", uz = "*he* olmoshi va *working* bilan savol boshida *Is* ishlatiladi: *Is he working in the office now?*" },
     },
     b.bank_task "choice" {
@@ -51,7 +51,7 @@ in
       stimulus = "Are they ___ football in the park at the moment?",
       answer = "playing",
       options = [{ text = "play", misconception = "en.mis.continuous.missing-ing" }, { text = "plays", misconception = "en.mis.continuous.missing-ing" }, { text = "plaing", misconception = "en.mis.continuous.ing-spelling" }],
-      hint = { en = "The question starts with Are and asks about this moment. Which form of the verb follows the subject?", ru = "Вопрос начинается с Are и спрашивает о том, что идёт сейчас. Какая форма глагола после подлежащего?", uz = "Savol *Are* bilan boshlanadi va hozirgi payt haqida. Egadan keyin feʼlning qaysi shakli keladi?" },
+      hint = { en = "The question starts with Are and asks about this moment. Which form of the verb follows the subject?", ru = "Вопрос начинается с *Are* и спрашивает о том, что идёт сейчас. Какая форма глагола после подлежащего?", uz = "Savol *Are* bilan boshlanadi va hozirgi payt haqida. Egadan keyin feʼlning qaysi shakli keladi?" },
       why = { en = "In a present continuous question with Are, the main verb takes -ing: Are they playing football in the park at the moment?", ru = "В вопросе Present Continuous с *Are* смысловой глагол получает *-ing*: *Are they playing football in the park at the moment?*", uz = "*Are* qatnashgan Present Continuous savolida asosiy feʼlga *-ing* qoʻshiladi: *Are they playing football in the park at the moment?*" },
     },
     b.bank_task "choice" {
@@ -63,7 +63,7 @@ in
       stimulus = "Where ___ your sister going right now?",
       answer = "is",
       options = [{ text = "are", misconception = "en.mis.be.wrong-person" }, { text = "does", misconception = "en.mis.be.do-support-question" }, { text = "do", misconception = "en.mis.be.do-support-question" }],
-      hint = { en = "Your sister is singular (she), and going has -ing.", ru = "Your sister — единственное число (she), а у глагола going есть окончание -ing.", uz = "*Your sister* — birlikda (*she*), *going* feʼlida esa *-ing* bor." },
+      hint = { en = "Your sister is singular (she), and going has -ing.", ru = "*Your sister* — единственное число (*she*), а у глагола *going* есть окончание *-ing*.", uz = "*Your sister* — birlikda (*she*), *going* feʼlida esa *-ing* bor." },
       why = { en = "Your sister equals she, so use is before the subject: Where is your sister going right now?", ru = "*Your sister* — это *she*, поэтому перед подлежащим ставится *is*: *Where is your sister going right now?*", uz = "*Your sister* — bu *she*, shuning uchun egadan oldin *is* qoʻyiladi: *Where is your sister going right now?*" },
     },
     b.bank_task "choice" {
@@ -75,7 +75,7 @@ in
       stimulus = "What ___ your parents doing in the garden now?",
       answer = "are",
       options = [{ text = "is", misconception = "en.mis.be.wrong-person" }, { text = "do", misconception = "en.mis.be.do-support-question" }, { text = "does", misconception = "en.mis.be.do-support-question" }],
-      hint = { en = "The words *your parents* are plural (they), and doing ends in -ing.", ru = "Your parents — множественное число (they), а глагол doing оканчивается на -ing.", uz = "*Your parents* — koʻplikda (*they*), *doing* feʼli esa *-ing* bilan tugaydi." },
+      hint = { en = "The words *your parents* are plural (they), and doing ends in -ing.", ru = "*Your parents* — множественное число (*they*), а глагол *doing* оканчивается на *-ing*.", uz = "*Your parents* — koʻplikda (*they*), *doing* feʼli esa *-ing* bilan tugaydi." },
       why = { en = "Your parents equals they, so use are before the subject: What are your parents doing in the garden now?", ru = "*Your parents* — это *they*, поэтому перед подлежащим ставится *are*: *What are your parents doing in the garden now?*", uz = "*Your parents* — bu *they*, shuning uchun egadan oldin *are* qoʻyiladi: *What are your parents doing in the garden now?*" },
     },
     b.bank_task "choice" {
@@ -87,7 +87,7 @@ in
       stimulus = "Look! ___ the red bus coming down the street now?",
       answer = "Is",
       options = [{ text = "Are", misconception = "en.mis.be.wrong-person" }, { text = "Does", misconception = "en.mis.be.do-support-question" }, { text = "Do", misconception = "en.mis.be.do-support-question" }],
-      hint = { en = "The red bus is singular (it), and coming has -ing.", ru = "The red bus — единственное число (it), а у глагола coming есть -ing.", uz = "*The red bus* — birlikda (*it*), *coming* feʼlida esa *-ing* bor." },
+      hint = { en = "The red bus is singular (it), and coming has -ing.", ru = "*The red bus* — единственное число (*it*), а у глагола *coming* есть *-ing*.", uz = "*The red bus* — birlikda (*it*), *coming* feʼlida esa *-ing* bor." },
       why = { en = "The red bus equals it, so start the question with Is: Look! Is the red bus coming down the street now?", ru = "*The red bus* — это *it*, поэтому перед подлежащим ставится *Is*: *Look! Is the red bus coming down the street now?*", uz = "*The red bus* — bu *it*, shuning uchun egadan oldin *Is* qoʻyiladi: *Look! Is the red bus coming down the street now?*" },
     },
     b.bank_task "gap_fill" {
@@ -100,7 +100,7 @@ in
       answer = "Am",
       accepted = ["Am", "am"],
       expected_wrong = [{ pattern = "Is", misconception = "en.mis.be.wrong-person" }, { pattern = "Do", misconception = "en.mis.be.do-support-question" }],
-      hint = { en = "Put the present form of be for I before the subject.", ru = "Поставьте форму глагола be для I перед подлежащим.", uz = "*I* uchun *be* shaklini egadan oldin qoʻying." },
+      hint = { en = "Put the present form of be for I before the subject.", ru = "Поставьте форму глагола *be* для *I* перед подлежащим.", uz = "*I* uchun *be* shaklini egadan oldin qoʻying." },
       why = { en = "With I, start the question with Am: Am I sitting in your seat right now?", ru = "С местоимением *I* вопрос начинается с *Am*: *Am I sitting in your seat right now?*", uz = "*I* bilan savol *Am* dan boshlanadi: *Am I sitting in your seat right now?*" },
     },
     b.bank_task "gap_fill" {
@@ -113,7 +113,7 @@ in
       answer = "Is",
       accepted = ["Is", "is"],
       expected_wrong = [{ pattern = "Are", misconception = "en.mis.be.wrong-person" }, { pattern = "Does", misconception = "en.mis.be.do-support-question" }],
-      hint = { en = "Use the form of be for it before the subject.", ru = "Поставьте перед подлежащим форму глагола be для it.", uz = "Egadan oldin *it* uchun *be* shaklini qoʻying." },
+      hint = { en = "Use the form of be for it before the subject.", ru = "Поставьте перед подлежащим форму глагола *be* для *it*.", uz = "Egadan oldin *it* uchun *be* shaklini qoʻying." },
       why = { en = "With it, start the question with Is: Is it raining in Tashkent at the moment?", ru = "С местоимением *it* вопрос начинается с *Is*: *Is it raining in Tashkent at the moment?*", uz = "*it* bilan savol *Is* dan boshlanadi: *Is it raining in Tashkent at the moment?*" },
     },
     b.bank_task "gap_fill" {
@@ -126,7 +126,7 @@ in
       answer = "Are you reading",
       accepted = ["Are you reading", "are you reading"],
       expected_wrong = [{ pattern = "You are reading", misconception = "en.mis.question.word-order" }, { pattern = "Is you reading", misconception = "en.mis.be.wrong-person" }],
-      hint = { en = "Which form of be starts a question with you, and which form does read take for an action now?", ru = "Какая форма be начинает вопрос с you и какая форма read нужна для действия сейчас?", uz = "*you* bilan savolni *be* ning qaysi shakli boshlaydi va hozirgi harakat uchun *read* qaysi shaklda boʻladi?" },
+      hint = { en = "Which form of be starts a question with you, and which form does read take for an action now?", ru = "Какая форма *be* начинает вопрос с *you* и какая форма *read* нужна для действия сейчас?", uz = "*you* bilan savolni *be* ning qaysi shakli boshlaydi va hozirgi harakat uchun *read* qaysi shaklda boʻladi?" },
       why = { en = "Put Are before you and add -ing to read: Are you reading that new book right now?", ru = "В вопросе *Are* стоит перед *you*, а к *read* добавляется *-ing*: *Are you reading that new book right now?*", uz = "Savolda *Are* shakli *you* dan oldin turadi va *read* ga *-ing* qoʻshiladi: *Are you reading that new book right now?*" },
     },
     b.bank_task "gap_fill" {
@@ -139,7 +139,7 @@ in
       answer = "writing",
       accepted = ["writing"],
       expected_wrong = [{ pattern = "writeing", misconception = "en.mis.continuous.ing-spelling" }, { pattern = "write", misconception = "en.mis.continuous.missing-ing" }],
-      hint = { en = "Check the spelling: what happens to the final -e of write?", ru = "Проверьте написание: что происходит с -e на конце write?", uz = "Imloga qarang: *write* oxiridagi *-e* ga nima boʻladi?" },
+      hint = { en = "Check the spelling: what happens to the final -e of write?", ru = "Проверьте написание: что происходит с *-e* на конце *write*?", uz = "Imloga qarang: *write* oxiridagi *-e* ga nima boʻladi?" },
       why = { en = "Drop -e in write and add -ing after Is she: Is she writing an email to her teacher now?", ru = "В глаголе *write* убирается *-e* перед *-ing*: *Is she writing an email to her teacher now?*", uz = "*write* feʼlida *-ing* dan oldin *-e* tushib qoladi: *Is she writing an email to her teacher now?*" },
     },
     b.bank_task "gap_fill" {
@@ -152,7 +152,7 @@ in
       answer = "are Timur and Ali running",
       accepted = ["are Timur and Ali running"],
       expected_wrong = [{ pattern = "Timur and Ali are running", misconception = "en.mis.question.word-order" }, { pattern = "is Timur and Ali running", misconception = "en.mis.be.wrong-person" }],
-      hint = { en = "Timur and Ali are two people (they). Which form of be comes after Where? Check the spelling of run.", ru = "Timur and Ali — два человека (they). Какая форма be идёт после Where? Проверьте написание run.", uz = "*Timur and Ali* — ikki kishi (*they*). *Where* dan keyin *be* ning qaysi shakli keladi? *run* imlosini tekshiring." },
+      hint = { en = "Timur and Ali are two people (they). Which form of be comes after Where? Check the spelling of run.", ru = "*Timur and Ali* — два человека (*they*). Какая форма *be* идёт после *Where*? Проверьте написание *run*.", uz = "*Timur and Ali* — ikki kishi (*they*). *Where* dan keyin *be* ning qaysi shakli keladi? *run* imlosini tekshiring." },
       why = { en = "Put are before the plural subject Timur and Ali and write running: Where are Timur and Ali running right now?", ru = "Перед подлежащим *Timur and Ali* ставится *are*, а *run* пишется с удвоенной *n*: *Where are Timur and Ali running right now?*", uz = "*Timur and Ali* egasidan oldin *are* qoʻyiladi va *run* da *n* ikkilanadi: *Where are Timur and Ali running right now?*" },
     },
     b.bank_task "gap_fill" {
@@ -165,7 +165,7 @@ in
       answer = "is your little brother crying",
       accepted = ["is your little brother crying"],
       expected_wrong = [{ pattern = "your little brother is crying", misconception = "en.mis.question.word-order" }, { pattern = "are your little brother crying", misconception = "en.mis.be.wrong-person" }],
-      hint = { en = "Your little brother is he. Which form of be comes after Why, and where does the subject go?", ru = "Your little brother — это he. Какая форма be идёт после Why и где стоит подлежащее?", uz = "*Your little brother* — *he*. *Why* dan keyin *be* ning qaysi shakli keladi va ega qayerda turadi?" },
+      hint = { en = "Your little brother is he. Which form of be comes after Why, and where does the subject go?", ru = "*Your little brother* — это *he*. Какая форма *be* идёт после *Why* и где стоит подлежащее?", uz = "*Your little brother* — *he*. *Why* dan keyin *be* ning qaysi shakli keladi va ega qayerda turadi?" },
       why = { en = "Put is before your little brother and add -ing to cry: Why is your little brother crying at the moment?", ru = "Перед *your little brother* ставится *is*, а к *cry* добавляется *-ing*: *Why is your little brother crying at the moment?*", uz = "*your little brother* dan oldin *is* qoʻyiladi va *cry* ga *-ing* qoʻshiladi: *Why is your little brother crying at the moment?*" },
     },
   ],

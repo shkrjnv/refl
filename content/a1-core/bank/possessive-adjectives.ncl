@@ -63,7 +63,7 @@ in
       stimulus = "I am a student, and this is ___ English notebook.",
       answer = "my",
       options = [{ text = "I", misconception = "en.mis.possessive.pronoun-before-noun" }, { text = "me", misconception = "en.mis.possessive.pronoun-before-noun" }, { text = "mine", misconception = "en.mis.possessive.plural-s-on-adjective" }],
-      hint = { en = "Choose the possessive word for I before English notebook.", ru = "Выберите притяжательное местоимение для I перед словами English notebook.", uz = "*English notebook* oldidan *I* uchun egalik olmoshini tanlang." },
+      hint = { en = "Choose the possessive word for I before English notebook.", ru = "Выберите притяжательное местоимение для *I* перед словами *English notebook*.", uz = "*English notebook* oldidan *I* uchun egalik olmoshini tanlang." },
       why = { en = "Before the noun English notebook, use my for I: this is my English notebook.", ru = "Перед существительным *English notebook* для *I* используется *my*: *this is my English notebook.*", uz = "*English notebook* otidan oldin *I* uchun *my* ishlatiladi: *this is my English notebook.*" },
     },
     b.bank_task "choice" {
@@ -75,7 +75,7 @@ in
       stimulus = "Ali goes to school with ___ little sister every morning.",
       answer = "his",
       options = [{ text = "her", misconception = "en.mis.possessive.wrong-owner-gender" }, { text = "he", misconception = "en.mis.possessive.pronoun-before-noun" }, { text = "him", misconception = "en.mis.possessive.pronoun-before-noun" }],
-      hint = { en = "Look at the owner Ali (male), not the word sister.", ru = "Смотрите на владельца Ali (мужчина), а не на слово sister.", uz = "*sister* soʻziga emas, egasi *Ali* (erkak) ga qarang." },
+      hint = { en = "Look at the owner Ali (male), not the word sister.", ru = "Смотрите на владельца *Ali* (мужчина), а не на слово *sister*.", uz = "*sister* soʻziga emas, egasi *Ali* (erkak) ga qarang." },
       why = { en = "The owner is Ali (male), so use his before sister: Ali goes to school with his little sister every morning.", ru = "Владелец — *Ali* (мужчина), поэтому перед *sister* ставится *his*: *Ali goes to school with his little sister every morning.*", uz = "Egasi *Ali* (erkak), shuning uchun *sister* dan oldin *his* ishlatiladi: *Ali goes to school with his little sister every morning.*" },
     },
     b.bank_task "choice" {
@@ -87,7 +87,7 @@ in
       stimulus = "Lola often plays chess with ___ older brother at home.",
       answer = "her",
       options = [{ text = "his", misconception = "en.mis.possessive.wrong-owner-gender" }, { text = "she", misconception = "en.mis.possessive.pronoun-before-noun" }, { text = "hers", misconception = "en.mis.possessive.plural-s-on-adjective" }],
-      hint = { en = "Whose brother is it? Look at the owner, not at the word brother.", ru = "Чей это брат? Смотрите на владельца, а не на слово brother.", uz = "Bu kimning akasi? *brother* soʻziga emas, egasiga qarang." },
+      hint = { en = "Whose brother is it? Look at the owner, not at the word brother.", ru = "Чей это брат? Смотрите на владельца, а не на слово *brother*.", uz = "Bu kimning akasi? *brother* soʻziga emas, egasiga qarang." },
       why = { en = "The owner is Lola (female), so use her before brother: Lola often plays chess with her older brother at home.", ru = "Владелец — *Lola* (женщина), поэтому перед *brother* ставится *her*: *Lola often plays chess with her older brother at home.*", uz = "Egasi *Lola* (ayol), shuning uchun *brother* dan oldin *her* ishlatiladi: *Lola often plays chess with her older brother at home.*" },
     },
     b.bank_task "choice" {
@@ -99,7 +99,7 @@ in
       stimulus = "The students put ___ books on the desks before class.",
       answer = "their",
       options = [{ text = "theirs", misconception = "en.mis.possessive.plural-s-on-adjective" }, { text = "they", misconception = "en.mis.possessive.pronoun-before-noun" }, { text = "them", misconception = "en.mis.possessive.pronoun-before-noun" }],
-      hint = { en = "The students equals they. Do not add -s before the plural noun books.", ru = "The students — это they. Не добавляйте -s перед существительным books.", uz = "*The students* — bu *they*. *books* otidan oldin *-s* qoʻshmang." },
+      hint = { en = "The students equals they. Do not add -s before the plural noun books.", ru = "*The students* — это *they*. Не добавляйте *-s* перед существительным *books*.", uz = "*The students* — bu *they*. *books* otidan oldin *-s* qoʻshmang." },
       why = { en = "For The students (they), use their without -s before books: The students put their books on the desks before class.", ru = "Для *The students* (*they*) перед *books* ставится *their* без *-s*: *The students put their books on the desks before class.*", uz = "*The students* (*they*) uchun *books* dan oldin *-s*siz *their* ishlatiladi: *The students put their books on the desks before class.*" },
     },
     b.bank_task "choice" {
@@ -111,7 +111,7 @@ in
       stimulus = "We live in Tashkent, and ___ parents work at a university.",
       answer = "our",
       options = [{ text = "ours", misconception = "en.mis.possessive.plural-s-on-adjective" }, { text = "we", misconception = "en.mis.possessive.pronoun-before-noun" }, { text = "us", misconception = "en.mis.possessive.pronoun-before-noun" }],
-      hint = { en = "Which word shows that the parents belong to us?", ru = "Какое слово показывает, что parents — наши?", uz = "Qaysi soʻz *parents* bizniki ekanini koʻrsatadi?" },
+      hint = { en = "Which word shows that the parents belong to us?", ru = "Какое слово показывает, что *parents* — наши?", uz = "Qaysi soʻz *parents* bizniki ekanini koʻrsatadi?" },
       why = { en = "For We, use our without -s before parents: our parents work at a university.", ru = "Для *We* перед *parents* ставится *our* без *-s*: *our parents work at a university.*", uz = "*We* uchun *parents* dan oldin *-s*siz *our* ishlatiladi: *our parents work at a university.*" },
     },
     b.bank_task "choice" {
@@ -123,7 +123,7 @@ in
       stimulus = "This old bus is slow, and ___ doors make a loud noise.",
       answer = "its",
       options = [{ text = "it", misconception = "en.mis.possessive.pronoun-before-noun" }, { text = "his", misconception = "en.mis.possessive.wrong-owner-gender" }, { text = "her", misconception = "en.mis.possessive.wrong-owner-gender" }],
-      hint = { en = "This old bus is a thing (it), not a person.", ru = "This old bus — неодушевлённый предмет (it), а не человек.", uz = "*This old bus* — odam emas, jonsiz narsa (*it*)." },
+      hint = { en = "This old bus is a thing (it), not a person.", ru = "*This old bus* — неодушевлённый предмет (*it*), а не человек.", uz = "*This old bus* — odam emas, jonsiz narsa (*it*)." },
       why = { en = "For a thing (This old bus), use its before doors: its doors make a loud noise.", ru = "Для неодушевлённого предмета (*This old bus*) перед *doors* ставится *its*: *its doors make a loud noise.*", uz = "Jonsiz narsa (*This old bus*) uchun *doors* dan oldin *its* ishlatiladi: *its doors make a loud noise.*" },
     },
     b.bank_task "gap_fill" {
@@ -136,7 +136,7 @@ in
       answer = "your",
       accepted = ["your"],
       expected_wrong = [{ pattern = "you", misconception = "en.mis.possessive.pronoun-before-noun" }, { pattern = "yours", misconception = "en.mis.possessive.plural-s-on-adjective" }],
-      hint = { en = "Use the possessive form of you before the noun homework.", ru = "Поставьте притяжательную форму от you перед существительным homework.", uz = "*homework* otidan oldin *you* ning egalik shaklini yozing." },
+      hint = { en = "Use the possessive form of you before the noun homework.", ru = "Поставьте притяжательную форму от *you* перед существительным *homework*.", uz = "*homework* otidan oldin *you* ning egalik shaklini yozing." },
       why = { en = "Before homework, you changes to your: your homework is neat.", ru = "Перед словом *homework* местоимение *you* меняется на *your*: *your homework is neat.*", uz = "*homework* soʻzidan oldin *you* olmoshi *your* ga oʻzgaradi: *your homework is neat.*" },
     },
     b.bank_task "gap_fill" {
@@ -149,7 +149,7 @@ in
       answer = "our",
       accepted = ["our"],
       expected_wrong = [{ pattern = "we", misconception = "en.mis.possessive.pronoun-before-noun" }, { pattern = "us", misconception = "en.mis.possessive.pronoun-before-noun" }],
-      hint = { en = "Change we to the possessive word before school.", ru = "Замените we на притяжательное местоимение перед словом school.", uz = "*school* soʻzidan oldin *we* ni egalik olmoshiga oʻzgartiring." },
+      hint = { en = "Change we to the possessive word before school.", ru = "Замените *we* на притяжательное местоимение перед словом *school*.", uz = "*school* soʻzidan oldin *we* ni egalik olmoshiga oʻzgartiring." },
       why = { en = "Before the noun school, we becomes our: We love our school because the teachers are kind.", ru = "Перед существительным *school* местоимение *we* переходит в *our*: *We love our school because the teachers are kind.*", uz = "*school* otidan oldin *we* olmoshi *our* ga oʻzgaradi: *We love our school because the teachers are kind.*" },
     },
     b.bank_task "gap_fill" {
@@ -162,7 +162,7 @@ in
       answer = "his",
       accepted = ["his"],
       expected_wrong = [{ pattern = "he", misconception = "en.mis.possessive.pronoun-before-noun" }, { pattern = "him", misconception = "en.mis.possessive.pronoun-before-noun" }],
-      hint = { en = "Use the possessive form for he before blue car.", ru = "Используйте притяжательную форму для he перед словами blue car.", uz = "*blue car* oldidan *he* uchun egalik shaklini yozing." },
+      hint = { en = "Use the possessive form for he before blue car.", ru = "Используйте притяжательную форму для *he* перед словами *blue car*.", uz = "*blue car* oldidan *he* uchun egalik shaklini yozing." },
       why = { en = "For he (Timur), use his before blue car: his blue car is outside.", ru = "Для *he* (*Timur*) перед *blue car* используется *his*: *his blue car is outside.*", uz = "*he* (*Timur*) uchun *blue car* dan oldin *his* ishlatiladi: *his blue car is outside.*" },
     },
     b.bank_task "gap_fill" {
@@ -175,7 +175,7 @@ in
       answer = "her",
       accepted = ["her"],
       expected_wrong = [{ pattern = "she", misconception = "en.mis.possessive.pronoun-before-noun" }, { pattern = "his", misconception = "en.mis.possessive.wrong-owner-gender" }],
-      hint = { en = "Anna is female. Write the matching possessive word before bag.", ru = "Анна — женщина. Напишите подходящее притяжательное местоимение перед словом bag.", uz = "Anna — ayol kishi. *bag* soʻzidan oldin mos egalik olmoshini yozing." },
+      hint = { en = "Anna is female. Write the matching possessive word before bag.", ru = "Анна — женщина. Напишите подходящее притяжательное местоимение перед словом *bag*.", uz = "Anna — ayol kishi. *bag* soʻzidan oldin mos egalik olmoshini yozing." },
       why = { en = "For she (Anna), use her before bag: her bag is on the chair.", ru = "Для *she* (*Anna*) перед *bag* ставится *her*: *her bag is on the chair.*", uz = "*she* (*Anna*) uchun *bag* dan oldin *her* ishlatiladi: *her bag is on the chair.*" },
     },
     b.bank_task "gap_fill" {
@@ -201,7 +201,7 @@ in
       answer = "its",
       accepted = ["its"],
       expected_wrong = [{ pattern = "it", misconception = "en.mis.possessive.pronoun-before-noun" }, { pattern = "it's", misconception = "en.mis.possessive.pronoun-before-noun" }],
-      hint = { en = "Which form of it shows ownership? Careful: it's means it is.", ru = "Какая форма it показывает принадлежность? Осторожно: it's значит it is.", uz = "*it* ning qaysi shakli egalikni bildiradi? Ehtiyot boʻling: *it's* — bu *it is*." },
+      hint = { en = "Which form of it shows ownership? Careful: it's means it is.", ru = "Какая форма *it* показывает принадлежность? Осторожно: *it's* значит *it is*.", uz = "*it* ning qaysi shakli egalikni bildiradi? Ehtiyot boʻling: *it's* — bu *it is*." },
       why = { en = "For an animal (The cat), use its before basket: sleeping in its basket near the window.", ru = "Для животного (*The cat*) перед *basket* используется *its*: *sleeping in its basket near the window.*", uz = "Hayvon (*The cat*) uchun *basket* dan oldin *its* ishlatiladi: *sleeping in its basket near the window.*" },
     },
   ],

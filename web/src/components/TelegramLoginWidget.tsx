@@ -6,7 +6,11 @@ import { telegramPayloadFromMessage } from "../prototype/telegram";
 export interface TelegramLoginWidgetProps {
   username: string;
   onAuth: (payload: TelegramLoginPayload) => void;
+  /** Telegram answered, but not with a usable sign-in. */
   onError: () => void;
+  /** The widget cannot be shown (blocked script, unusable bot name): no
+   *  one has tried to sign in yet, so this is not a sign-in failure. */
+  onUnavailable: () => void;
   className?: string;
 }
 
@@ -21,20 +25,23 @@ export function TelegramLoginWidget({
   username,
   onAuth,
   onError,
+  onUnavailable,
   className = "",
 }: TelegramLoginWidgetProps) {
   const rawId = useId();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const onAuthRef = useRef(onAuth);
   const onErrorRef = useRef(onError);
+  const onUnavailableRef = useRef(onUnavailable);
   onAuthRef.current = onAuth;
   onErrorRef.current = onError;
+  onUnavailableRef.current = onUnavailable;
 
   useEffect(() => {
     const container = containerRef.current;
     const bot = username.trim();
     if (!container || !BOT_USERNAME.test(bot)) {
-      onErrorRef.current();
+      onUnavailableRef.current();
       return;
     }
     const callbackName = `__reflTelegramAuth_${rawId.replace(/[^A-Za-z0-9_]/g, "")}`;
@@ -54,7 +61,7 @@ export function TelegramLoginWidget({
     script.setAttribute("data-size", "large");
     script.setAttribute("data-userpic", "false");
     script.setAttribute("data-onauth", `${callbackName}(user)`);
-    script.onerror = () => onErrorRef.current();
+    script.onerror = () => onUnavailableRef.current();
     container.replaceChildren(script);
     return () => {
       script.remove();

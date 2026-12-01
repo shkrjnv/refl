@@ -51,7 +51,7 @@ in
       stimulus = "___ blue pen in my hand is from my sister.",
       answer = "This",
       options = [{ text = "These", misconception = "en.mis.demonstrative.number-mismatch" }, { text = "That", misconception = "en.mis.demonstrative.distance-mismatch" }, { text = "Those", misconception = "en.mis.demonstrative.number-mismatch" }],
-      hint = { en = "Blue pen is singular, and in my hand shows it is near you.", ru = "Blue pen — единственное число, а слова in my hand показывают, что предмет рядом.", uz = "*blue pen* — birlikda, *in my hand* esa narsa yaqinda ekanini bildiradi." },
+      hint = { en = "Blue pen is singular, and in my hand shows it is near you.", ru = "*Blue pen* — единственное число, а слова *in my hand* показывают, что предмет рядом.", uz = "*blue pen* — birlikda, *in my hand* esa narsa yaqinda ekanini bildiradi." },
       why = { en = "Blue pen is singular and in my hand is near, so use This: This blue pen in my hand is from my sister.", ru = "*Blue pen* — единственное число, а *in my hand* указывает на близость, поэтому нужно *This*: *This blue pen in my hand is from my sister.*", uz = "*blue pen* birlikda va *in my hand* yaqinlikni bildiradi, shuning uchun *This* ishlatiladi: *This blue pen in my hand is from my sister.*" },
     },
     b.bank_task "choice" {
@@ -63,7 +63,7 @@ in
       stimulus = "Look! ___ tall building over there is our new school.",
       answer = "That",
       options = [{ text = "Those", misconception = "en.mis.demonstrative.number-mismatch" }, { text = "This", misconception = "en.mis.demonstrative.distance-mismatch" }, { text = "These", misconception = "en.mis.demonstrative.number-mismatch" }],
-      hint = { en = "Tall building is singular, and over there shows it is far away.", ru = "Tall building — единственное число, а слова over there показывают, что здание далеко.", uz = "*tall building* — birlikda, *over there* esa bino uzoqda ekanini koʻrsatadi." },
+      hint = { en = "Tall building is singular, and over there shows it is far away.", ru = "*Tall building* — единственное число, а слова *over there* показывают, что здание далеко.", uz = "*tall building* — birlikda, *over there* esa bino uzoqda ekanini koʻrsatadi." },
       why = { en = "Tall building is singular and over there is far, so use That: Look! That tall building over there is our new school.", ru = "*Tall building* — единственное число, а *over there* указывает на расстояние, поэтому нужно *That*: *Look! That tall building over there is our new school.*", uz = "*tall building* birlikda va *over there* uzoqlikni bildiradi, shuning uchun *That* ishlatiladi: *Look! That tall building over there is our new school.*" },
     },
     b.bank_task "choice" {
@@ -75,7 +75,7 @@ in
       stimulus = "___ red apples here on my desk are very sweet.",
       answer = "These",
       options = [{ text = "This", misconception = "en.mis.demonstrative.number-mismatch" }, { text = "Those", misconception = "en.mis.demonstrative.distance-mismatch" }, { text = "That", misconception = "en.mis.demonstrative.number-mismatch" }],
-      hint = { en = "The words *red apples* are plural, and here on my desk shows they are near.", ru = "Red apples — множественное число, а слова here on my desk показывают, что они рядом.", uz = "*red apples* — koʻplikda, *here on my desk* esa ular yaqinda ekanini bildiradi." },
+      hint = { en = "The words *red apples* are plural, and here on my desk shows they are near.", ru = "*Red apples* — множественное число, а слова *here on my desk* показывают, что они рядом.", uz = "*red apples* — koʻplikda, *here on my desk* esa ular yaqinda ekanini bildiradi." },
       why = { en = "The words *red apples* are plural and here on my desk is near, so use These: These red apples here on my desk are very sweet.", ru = "*Red apples* — множественное число, а *here on my desk* указывает на близость, поэтому ставится *These*: *These red apples here on my desk are very sweet.*", uz = "*red apples* koʻplikda va *here on my desk* yaqinlikni bildiradi, shuning uchun *These* ishlatiladi: *These red apples here on my desk are very sweet.*" },
     },
     b.bank_task "choice" {
@@ -87,7 +87,7 @@ in
       stimulus = "___ white houses on that hill are very old.",
       answer = "Those",
       options = [{ text = "That", misconception = "en.mis.demonstrative.number-mismatch" }, { text = "These", misconception = "en.mis.demonstrative.distance-mismatch" }, { text = "This", misconception = "en.mis.demonstrative.number-mismatch" }],
-      hint = { en = "The words *white houses* are plural, and on that hill shows they are far away.", ru = "White houses — множественное число, а слова on that hill показывают, что дома далеко.", uz = "*white houses* — koʻplikda, *on that hill* esa uylar uzoqda ekanini bildiradi." },
+      hint = { en = "The words *white houses* are plural, and on that hill shows they are far away.", ru = "*White houses* — множественное число, а слова *on that hill* показывают, что дома далеко.", uz = "*white houses* — koʻplikda, *on that hill* esa uylar uzoqda ekanini bildiradi." },
       why = { en = "The words *white houses* are plural and on that hill is far, so use Those: Those white houses on that hill are very old.", ru = "*White houses* — множественное число, а *on that hill* указывает на расстояние, поэтому ставится *Those*: *Those white houses on that hill are very old.*", uz = "*white houses* koʻplikda va *on that hill* uzoqlikni bildiradi, shuning uchun *Those* ishlatiladi: *Those white houses on that hill are very old.*" },
     },
     b.bank_task "choice" {
@@ -99,7 +99,7 @@ in
       stimulus = "___ heavy boxes right here next to my chair are full of books.",
       answer = "these",
       options = [{ text = "this", misconception = "en.mis.demonstrative.number-mismatch" }, { text = "those", misconception = "en.mis.demonstrative.distance-mismatch" }, { text = "that", misconception = "en.mis.demonstrative.number-mismatch" }],
-      hint = { en = "The words *heavy boxes* are plural, and right here next to my chair means near.", ru = "Heavy boxes — множественное число, а слова right here next to my chair означают «рядом».", uz = "*heavy boxes* — koʻplikda, *right here next to my chair* esa «shu yerda, yonimda» degani." },
+      hint = { en = "The words *heavy boxes* are plural, and right here next to my chair means near.", ru = "*Heavy boxes* — множественное число, а слова *right here next to my chair* означают «рядом».", uz = "*heavy boxes* — koʻplikda, *right here next to my chair* esa «shu yerda, yonimda» degani." },
       why = { en = "More than one box, and right here means near: These heavy boxes right here next to my chair are full of books.", ru = "Коробок несколько, и right here значит рядом: *These heavy boxes right here next to my chair are full of books.*", uz = "Qutilar bir nechta, *right here* esa yaqinda degani: *These heavy boxes right here next to my chair are full of books.*" },
     },
     b.bank_task "choice" {
@@ -111,7 +111,7 @@ in
       stimulus = "Can you see ___ yellow bus across the street over there?",
       answer = "that",
       options = [{ text = "those", misconception = "en.mis.demonstrative.number-mismatch" }, { text = "this", misconception = "en.mis.demonstrative.distance-mismatch" }, { text = "these", misconception = "en.mis.demonstrative.number-mismatch" }],
-      hint = { en = "Yellow bus is singular, and across the street over there shows distance.", ru = "Yellow bus — единственное число, а слова across the street over there указывают на расстояние.", uz = "*yellow bus* — birlikda, *across the street over there* esa uzoqlikni bildiradi." },
+      hint = { en = "Yellow bus is singular, and across the street over there shows distance.", ru = "*Yellow bus* — единственное число, а слова *across the street over there* указывают на расстояние.", uz = "*yellow bus* — birlikda, *across the street over there* esa uzoqlikni bildiradi." },
       why = { en = "Yellow bus is singular and over there is far, so use that: Can you see that yellow bus across the street over there?", ru = "*Yellow bus* — единственное число, а *over there* указывает на расстояние, поэтому ставится *that*: *Can you see that yellow bus across the street over there?*", uz = "*yellow bus* birlikda va *over there* uzoqlikni bildiradi, shuning uchun *that* ishlatiladi: *Can you see that yellow bus across the street over there?*" },
     },
     b.bank_task "gap_fill" {
@@ -124,7 +124,7 @@ in
       answer = "These",
       accepted = ["These", "these"],
       expected_wrong = [{ pattern = "This", misconception = "en.mis.demonstrative.number-mismatch" }, { pattern = "Those", misconception = "en.mis.demonstrative.distance-mismatch" }],
-      hint = { en = "Count the notebooks and check the distance: here on my desk.", ru = "Посчитайте, сколько здесь тетрадей, и проверьте расстояние: here on my desk.", uz = "*notebooks* sonini sanang va masofaga qarang: *here on my desk*." },
+      hint = { en = "Count the notebooks and check the distance: here on my desk.", ru = "Посчитайте, сколько здесь тетрадей, и проверьте расстояние: *here on my desk*.", uz = "*notebooks* sonini sanang va masofaga qarang: *here on my desk*." },
       why = { en = "Plural and near: these. These green notebooks here on my desk are mine.", ru = "Множественное число и близко: *these*. *These green notebooks here on my desk are mine.*", uz = "Koʻplik va yaqinda: *these*. *These green notebooks here on my desk are mine.*" },
     },
     b.bank_task "gap_fill" {
@@ -137,7 +137,7 @@ in
       answer = "Those",
       accepted = ["Those", "those"],
       expected_wrong = [{ pattern = "That", misconception = "en.mis.demonstrative.number-mismatch" }, { pattern = "These", misconception = "en.mis.demonstrative.distance-mismatch" }],
-      hint = { en = "Count the children and check the distance: over there in the park.", ru = "Посчитайте, сколько здесь детей, и проверьте расстояние: over there in the park.", uz = "*children* sonini sanang va masofaga qarang: *over there in the park*." },
+      hint = { en = "Count the children and check the distance: over there in the park.", ru = "Посчитайте, сколько здесь детей, и проверьте расстояние: *over there in the park*.", uz = "*children* sonini sanang va masofaga qarang: *over there in the park*." },
       why = { en = "Plural and far: those. Those children over there in the park are my cousins.", ru = "Множественное число и далеко: *those*. *Those children over there in the park are my cousins.*", uz = "Koʻplik va uzoqda: *those*. *Those children over there in the park are my cousins.*" },
     },
     b.bank_task "gap_fill" {
@@ -150,7 +150,7 @@ in
       answer = "these",
       accepted = ["these"],
       expected_wrong = [{ pattern = "this", misconception = "en.mis.demonstrative.number-mismatch" }, { pattern = "those", misconception = "en.mis.demonstrative.distance-mismatch" }],
-      hint = { en = "Count the shoes and check the distance: here in my bag.", ru = "Посчитайте, сколько здесь ботинок, и проверьте расстояние: here in my bag.", uz = "*shoes* sonini sanang va masofaga qarang: *here in my bag*." },
+      hint = { en = "Count the shoes and check the distance: here in my bag.", ru = "Посчитайте, сколько здесь ботинок, и проверьте расстояние: *here in my bag*.", uz = "*shoes* sonini sanang va masofaga qarang: *here in my bag*." },
       why = { en = "Plural and near: these. I like these warm shoes here in my bag.", ru = "Множественное число и близко: *these*. *I like these warm shoes here in my bag.*", uz = "Koʻplik va yaqinda: *these*. *I like these warm shoes here in my bag.*" },
     },
     b.bank_task "gap_fill" {
@@ -163,7 +163,7 @@ in
       answer = "those",
       accepted = ["those"],
       expected_wrong = [{ pattern = "that", misconception = "en.mis.demonstrative.number-mismatch" }, { pattern = "these", misconception = "en.mis.demonstrative.distance-mismatch" }],
-      hint = { en = "Count the birds and check the distance: high in that tree.", ru = "Посчитайте, сколько здесь птиц, и проверьте расстояние: high in that tree.", uz = "*birds* sonini sanang va masofaga qarang: *high in that tree*." },
+      hint = { en = "Count the birds and check the distance: high in that tree.", ru = "Посчитайте, сколько здесь птиц, и проверьте расстояние: *high in that tree*.", uz = "*birds* sonini sanang va masofaga qarang: *high in that tree*." },
       why = { en = "Plural and far: those. Look at those small birds high in that tree.", ru = "Множественное число и далеко: *those*. *Look at those small birds high in that tree.*", uz = "Koʻplik va uzoqda: *those*. *Look at those small birds high in that tree.*" },
     },
     b.bank_task "gap_fill" {
@@ -176,7 +176,7 @@ in
       answer = "These",
       accepted = ["These", "these"],
       expected_wrong = [{ pattern = "This", misconception = "en.mis.demonstrative.number-mismatch" }, { pattern = "Those", misconception = "en.mis.demonstrative.distance-mismatch" }],
-      hint = { en = "Count the dictionaries and check the distance: in my hands.", ru = "Посчитайте, сколько здесь словарей, и проверьте расстояние: in my hands.", uz = "*dictionaries* sonini sanang va masofaga qarang: *in my hands*." },
+      hint = { en = "Count the dictionaries and check the distance: in my hands.", ru = "Посчитайте, сколько здесь словарей, и проверьте расстояние: *in my hands*.", uz = "*dictionaries* sonini sanang va masofaga qarang: *in my hands*." },
       why = { en = "Plural and near: these. These English dictionaries in my hands are very useful.", ru = "Множественное число и близко: *these*. *These English dictionaries in my hands are very useful.*", uz = "Koʻplik va yaqinda: *these*. *These English dictionaries in my hands are very useful.*" },
     },
     b.bank_task "gap_fill" {
@@ -189,7 +189,7 @@ in
       answer = "those",
       accepted = ["those"],
       expected_wrong = [{ pattern = "that", misconception = "en.mis.demonstrative.number-mismatch" }, { pattern = "these", misconception = "en.mis.demonstrative.distance-mismatch" }],
-      hint = { en = "Count the men and check the distance: standing over there.", ru = "Посчитайте, сколько здесь мужчин, и проверьте расстояние: standing over there.", uz = "*men* sonini sanang va masofaga qarang: *standing over there*." },
+      hint = { en = "Count the men and check the distance: standing over there.", ru = "Посчитайте, сколько здесь мужчин, и проверьте расстояние: *standing over there*.", uz = "*men* sonini sanang va masofaga qarang: *standing over there*." },
       why = { en = "Plural and far: those. Who are those two men standing over there?", ru = "Множественное число и далеко: *those*. *Who are those two men standing over there?*", uz = "Koʻplik va uzoqda: *those*. *Who are those two men standing over there?*" },
     },
   ],

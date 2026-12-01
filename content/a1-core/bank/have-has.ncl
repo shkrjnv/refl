@@ -63,7 +63,7 @@ in
       stimulus = "___ a new blue bicycle.",
       answer = "My older brother has",
       options = [{ text = "My older brother have", misconception = "en.mis.present.third-person-s" }, { text = "My older brother is have", misconception = "en.mis.have.be-before-have" }, { text = "At my older brother there is", misconception = "en.mis.have.there-is-for-possession", confuses_with = "en.gram.there-is-are" }],
-      hint = { en = "My older brother means he (singular), so choose the 3rd-person singular form.", ru = "My older brother — это он (единственное число), поэтому нужна форма для 3-го лица единственного числа.", uz = "*My older brother* — bu *he* (birlikda), shuning uchun 3-shaxs birlik shaklini tanlang." },
+      hint = { en = "My older brother means he (singular), so choose the 3rd-person singular form.", ru = "*My older brother* — это он (единственное число), поэтому нужна форма для 3-го лица единственного числа.", uz = "*My older brother* — bu *he* (birlikda), shuning uchun 3-shaxs birlik shaklini tanlang." },
       why = { en = "For he (My older brother), use has without be: My older brother has a new blue bicycle.", ru = "Для *he* (*My older brother*) используется *has* без глагола *be*: *My older brother has a new blue bicycle.*", uz = "*he* (*My older brother*) uchun *be* feʼlisiz *has* ishlatiladi: *My older brother has a new blue bicycle.*" },
     },
     b.bank_task "choice" {
@@ -75,7 +75,7 @@ in
       stimulus = "___ two English dictionaries.",
       answer = "I have",
       options = [{ text = "I has", misconception = "en.mis.have.has-with-non-3sg" }, { text = "I am have", misconception = "en.mis.have.be-before-have" }, { text = "At me there are", misconception = "en.mis.have.there-is-for-possession", confuses_with = "en.gram.there-is-are" }],
-      hint = { en = "With the pronoun I, use the base form directly without am.", ru = "С местоимением I используется начальная форма глагола без am.", uz = "*I* olmoshi bilan *am* qoʻshmasdan feʼlning asosiy shakli ishlatiladi." },
+      hint = { en = "With the pronoun I, use the base form directly without am.", ru = "С местоимением *I* используется начальная форма глагола без *am*.", uz = "*I* olmoshi bilan *am* qoʻshmasdan feʼlning asosiy shakli ishlatiladi." },
       why = { en = "With I, use have directly without am: I have two English dictionaries.", ru = "С местоимением *I* ставится *have* без *am*: *I have two English dictionaries.*", uz = "*I* olmoshi bilan *am*siz *have* ishlatiladi: *I have two English dictionaries.*" },
     },
     b.bank_task "choice" {
@@ -87,7 +87,7 @@ in
       stimulus = "___ a quiet garden in Tashkent.",
       answer = "They have",
       options = [{ text = "They has", misconception = "en.mis.have.has-with-non-3sg" }, { text = "They are have", misconception = "en.mis.have.be-before-have" }, { text = "At them there is", misconception = "en.mis.have.there-is-for-possession", confuses_with = "en.gram.there-is-are" }],
-      hint = { en = "They is plural, so use the plural possession verb without are.", ru = "They — множественное число, поэтому нужен глагол обладания без are.", uz = "*They* — koʻplikda, shuning uchun *are*siz egalik feʼlini tanlang." },
+      hint = { en = "They is plural, so use the plural possession verb without are.", ru = "*They* — множественное число, поэтому нужен глагол обладания без *are*.", uz = "*They* — koʻplikda, shuning uchun *are*siz egalik feʼlini tanlang." },
       why = { en = "With They, use have without are: They have a quiet garden in Tashkent.", ru = "С *They* используется *have* без *are*: *They have a quiet garden in Tashkent.*", uz = "*They* bilan *are*siz *have* ishlatiladi: *They have a quiet garden in Tashkent.*" },
     },
     b.bank_task "choice" {
@@ -99,7 +99,7 @@ in
       stimulus = "Our school library ___ many interesting books.",
       answer = "has",
       options = [{ text = "have", misconception = "en.mis.present.third-person-s" }, { text = "is has", misconception = "en.mis.have.be-before-have" }, { text = "is have", misconception = "en.mis.have.be-before-have" }],
-      hint = { en = "Our school library is one thing (it), so choose the singular form without is.", ru = "Our school library — один объект (it), поэтому нужна форма единственного числа без is.", uz = "*Our school library* — bitta narsa (*it*), shuning uchun *is* qoʻshmasdan birlik shaklini tanlang." },
+      hint = { en = "Our school library is one thing (it), so choose the singular form without is.", ru = "*Our school library* — один объект (*it*), поэтому нужна форма единственного числа без *is*.", uz = "*Our school library* — bitta narsa (*it*), shuning uchun *is* qoʻshmasdan birlik shaklini tanlang." },
       why = { en = "For a singular subject (Our school library), use has without is: Our school library has many interesting books.", ru = "Для подлежащего в единственном числе (*Our school library*) ставится *has* без *is*: *Our school library has many interesting books.*", uz = "Birlikdagi ega (*Our school library*) uchun *is*siz *has* ishlatiladi: *Our school library has many interesting books.*" },
     },
     b.bank_task "choice" {
@@ -111,7 +111,7 @@ in
       stimulus = "Timur and Ali ___ football practice every Tuesday afternoon.",
       answer = "have",
       options = [{ text = "has", misconception = "en.mis.have.has-with-non-3sg" }, { text = "are have", misconception = "en.mis.have.be-before-have" }, { text = "is has", misconception = "en.mis.have.be-before-have" }],
-      hint = { en = "Timur and Ali are two people (they), not one person.", ru = "Timur and Ali — два человека (they), а не один.", uz = "*Timur and Ali* — bitta emas, ikki kishi (*they*)." },
+      hint = { en = "Timur and Ali are two people (they), not one person.", ru = "*Timur and Ali* — два человека (*they*), а не один.", uz = "*Timur and Ali* — bitta emas, ikki kishi (*they*)." },
       why = { en = "Because Timur and Ali is plural (they), use have: Timur and Ali have football practice every Tuesday afternoon.", ru = "Подлежащее *Timur and Ali* стоит во множественном числе (*they*), поэтому нужно *have*: *Timur and Ali have football practice every Tuesday afternoon.*", uz = "*Timur and Ali* koʻplikda (*they*) boʻlgani uchun *have* ishlatiladi: *Timur and Ali have football practice every Tuesday afternoon.*" },
     },
     b.bank_task "choice" {
@@ -123,7 +123,7 @@ in
       stimulus = "Lola ___ a red pen in her pencil case.",
       answer = "doesn't have",
       options = [{ text = "doesn't has", misconception = "en.mis.present.s-after-doesnt" }, { text = "isn't have", misconception = "en.mis.have.be-before-have" }, { text = "don't have", misconception = "en.mis.present.dont-doesnt-person" }],
-      hint = { en = "Lola is she. Which helper goes with she, and what form does the verb take after it?", ru = "Lola — это she. Какой вспомогательный глагол нужен с she и в какой форме после него глагол?", uz = "Lola — bu *she*. *she* bilan qaysi yordamchi feʼl keladi va undan keyin feʼl qaysi shaklda boʻladi?" },
+      hint = { en = "Lola is she. Which helper goes with she, and what form does the verb take after it?", ru = "*Lola* — это *she*. Какой вспомогательный глагол нужен с *she* и в какой форме после него глагол?", uz = "Lola — bu *she*. *she* bilan qaysi yordamchi feʼl keladi va undan keyin feʼl qaysi shaklda boʻladi?" },
       why = { en = "With she, the negative is doesn't + base form have: Lola doesn't have a red pen in her pencil case.", ru = "С *she* отрицание — *doesn't* + начальная форма *have*: *Lola doesn't have a red pen in her pencil case.*", uz = "*she* bilan boʻlishsiz shakl — *doesn't* + asosiy shakl *have*: *Lola doesn't have a red pen in her pencil case.*" },
     },
     b.bank_task "gap_fill" {
@@ -136,7 +136,7 @@ in
       answer = "has",
       accepted = ["has"],
       expected_wrong = [{ pattern = "have", misconception = "en.mis.present.third-person-s" }, { pattern = "is have", misconception = "en.mis.have.be-before-have" }],
-      hint = { en = "My little sister is singular (she), so change have to the 3rd-person singular form.", ru = "My little sister — единственное число (she), поэтому измените have на форму 3-го лица единственного числа.", uz = "*My little sister* — birlikda (*she*), shuning uchun *have* ni 3-shaxs birlik shakliga oʻzgartiring." },
+      hint = { en = "My little sister is singular (she), so change have to the 3rd-person singular form.", ru = "*My little sister* — единственное число (*she*), поэтому измените *have* на форму 3-го лица единственного числа.", uz = "*My little sister* — birlikda (*she*), shuning uchun *have* ni 3-shaxs birlik shakliga oʻzgartiring." },
       why = { en = "For she (My little sister), have changes to has: My little sister has a small white cat.", ru = "Для *she* (*My little sister*) глагол *have* меняется на *has*: *My little sister has a small white cat.*", uz = "*she* (*My little sister*) uchun *have* feʼli *has* ga oʻzgaradi: *My little sister has a small white cat.*" },
     },
     b.bank_task "gap_fill" {
@@ -149,7 +149,7 @@ in
       answer = "have",
       accepted = ["have"],
       expected_wrong = [{ pattern = "has", misconception = "en.mis.have.has-with-non-3sg" }, { pattern = "are have", misconception = "en.mis.have.be-before-have" }],
-      hint = { en = "With We, keep the base form without adding are.", ru = "С местоимением We оставьте начальную форму без добавления are.", uz = "*We* olmoshi bilan *are* qoʻshmasdan asosiy shaklni qoldiring." },
+      hint = { en = "With We, keep the base form without adding are.", ru = "С местоимением *We* оставьте начальную форму без добавления *are*.", uz = "*We* olmoshi bilan *are* qoʻshmasdan asosiy shaklni qoldiring." },
       why = { en = "With We, use have: We have four English lessons every week.", ru = "С местоимением *We* используется *have*: *We have four English lessons every week.*", uz = "*We* olmoshi bilan *have* ishlatiladi: *We have four English lessons every week.*" },
     },
     b.bank_task "gap_fill" {
@@ -162,7 +162,7 @@ in
       answer = "have",
       accepted = ["have"],
       expected_wrong = [{ pattern = "has", misconception = "en.mis.have.has-with-non-3sg" }, { pattern = "are have", misconception = "en.mis.have.be-before-have" }],
-      hint = { en = "With you, use have on its own, without are.", ru = "С местоимением you используйте have без are.", uz = "*you* olmoshi bilan *have* ni *are*siz ishlating." },
+      hint = { en = "With you, use have on its own, without are.", ru = "С местоимением *you* используйте *have* без *are*.", uz = "*you* olmoshi bilan *have* ni *are*siz ishlating." },
       why = { en = "With you, use have: You have very neat handwriting in your notebook.", ru = "С местоимением *you* ставится *have*: *You have very neat handwriting in your notebook.*", uz = "*you* olmoshi bilan *have* qoʻyiladi: *You have very neat handwriting in your notebook.*" },
     },
     b.bank_task "gap_fill" {
@@ -175,7 +175,7 @@ in
       answer = "has",
       accepted = ["has"],
       expected_wrong = [{ pattern = "have", misconception = "en.mis.present.third-person-s" }, { pattern = "is have", misconception = "en.mis.have.be-before-have" }],
-      hint = { en = "This old house is singular (it), so use the 3rd-person singular form.", ru = "This old house — единственное число (it), поэтому нужна форма 3-го лица единственного числа.", uz = "*This old house* — birlikda (*it*), shuning uchun 3-shaxs birlik shaklini yozing." },
+      hint = { en = "This old house is singular (it), so use the 3rd-person singular form.", ru = "*This old house* — единственное число (*it*), поэтому нужна форма 3-го лица единственного числа.", uz = "*This old house* — birlikda (*it*), shuning uchun 3-shaxs birlik shaklini yozing." },
       why = { en = "For a singular subject (This old house), use has: This old house has a large wooden door.", ru = "Для единственного числа (*This old house*) используется *has*: *This old house has a large wooden door.*", uz = "Birlikdagi ega (*This old house*) uchun *has* ishlatiladi: *This old house has a large wooden door.*" },
     },
     b.bank_task "gap_fill" {
@@ -188,7 +188,7 @@ in
       answer = "have",
       accepted = ["have"],
       expected_wrong = [{ pattern = "has", misconception = "en.mis.have.has-with-non-3sg" }, { pattern = "are have", misconception = "en.mis.have.be-before-have" }],
-      hint = { en = "My grandparents is plural (they), so keep the base form.", ru = "My grandparents — множественное число (they), поэтому оставьте начальную форму.", uz = "*My grandparents* — koʻplikda (*they*), shuning uchun asosiy shaklni qoldiring." },
+      hint = { en = "My grandparents is plural (they), so keep the base form.", ru = "*My grandparents* — множественное число (*they*), поэтому оставьте начальную форму.", uz = "*My grandparents* — koʻplikda (*they*), shuning uchun asosiy shaklni qoldiring." },
       why = { en = "Because My grandparents is plural (they), use have: My grandparents have a warm house in Samarkand.", ru = "Подлежащее *My grandparents* стоит во множественном числе (*they*), поэтому нужно *have*: *My grandparents have a warm house in Samarkand.*", uz = "*My grandparents* koʻplikda (*they*) boʻlgani uchun *have* ishlatiladi: *My grandparents have a warm house in Samarkand.*" },
     },
     b.bank_task "gap_fill" {
@@ -201,7 +201,7 @@ in
       answer = "have",
       accepted = ["have"],
       expected_wrong = [{ pattern = "has", misconception = "en.mis.present.s-after-does" }, { pattern = "is have", misconception = "en.mis.have.be-before-have" }],
-      hint = { en = "In a question starting with Does, the main verb stays in its base form.", ru = "В вопросе, начинающемся с Does, смысловой глагол стоит в начальной форме.", uz = "*Does* bilan boshlangan savolda asosiy feʼl boshlangʻich shaklda qoladi." },
+      hint = { en = "In a question starting with Does, the main verb stays in its base form.", ru = "В вопросе, начинающемся с *Does*, смысловой глагол стоит в начальной форме.", uz = "*Does* bilan boshlangan savolda asosiy feʼl boshlangʻich shaklda qoladi." },
       why = { en = "After Does, use the base form have: Does your brother have a blue backpack?", ru = "После *Does* используется начальная форма *have*: *Does your brother have a blue backpack?*", uz = "*Does* dan keyin asosiy shakl *have* ishlatiladi: *Does your brother have a blue backpack?*" },
     },
   ],

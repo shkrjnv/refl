@@ -39,7 +39,7 @@ in
       stimulus = "It is very hot in class. ___ open the window, please?",
       answer = "Can I",
       options = [{ text = "Do I can", misconception = "en.mis.can.do-support" }, { text = "I can", misconception = "en.mis.question.word-order" }, { text = "Can I to", misconception = "en.mis.can.to-infinitive" }],
-      hint = { en = "You are asking for permission. What comes first in the question: can or I?", ru = "Вы просите разрешения. Что идёт первым в вопросе: can или I?", uz = "Siz ruxsat soʻrayapsiz. Savolda birinchi nima keladi: *can* yoki *I*?" },
+      hint = { en = "You are asking for permission. What comes first in the question: can or I?", ru = "Вы просите разрешения. Что идёт первым в вопросе: *can* или *I*?", uz = "Siz ruxsat soʻrayapsiz. Savolda birinchi nima keladi: *can* yoki *I*?" },
       why = { en = "Ask for permission with Can I at the start of the question: Can I open the window, please?", ru = "Для просьбы о разрешении вопрос начинается с *Can I*: *Can I open the window, please?*", uz = "Ruxsat soʻrashda savol *Can I* bilan boshlanadi: *Can I open the window, please?*" },
     },
     b.bank_task "choice" {
@@ -51,7 +51,7 @@ in
       stimulus = "This bag is very heavy. ___ help me carry it, please?",
       answer = "Can you",
       options = [{ text = "Do you can", misconception = "en.mis.can.do-support" }, { text = "You can", misconception = "en.mis.question.word-order" }, { text = "Can you to", misconception = "en.mis.can.to-infinitive" }],
-      hint = { en = "You are asking for help. What comes first in the question: can or you?", ru = "Вы просите о помощи. Что идёт первым в вопросе: can или you?", uz = "Siz yordam soʻrayapsiz. Savolda birinchi nima keladi: *can* yoki *you*?" },
+      hint = { en = "You are asking for help. What comes first in the question: can or you?", ru = "Вы просите о помощи. Что идёт первым в вопросе: *can* или *you*?", uz = "Siz yordam soʻrayapsiz. Savolda birinchi nima keladi: *can* yoki *you*?" },
       why = { en = "Make a polite request with Can you before help: Can you help me carry it, please?", ru = "Вежливая просьба строится с *Can you* перед глаголом *help*: *Can you help me carry it, please?*", uz = "Muloyim iltimos *help* feʼlidan oldin *Can you* qoʻyib tuziladi: *Can you help me carry it, please?*" },
     },
     b.bank_task "choice" {
@@ -63,7 +63,7 @@ in
       stimulus = "Excuse me, can I ___ your pen for a minute?",
       answer = "use",
       options = [{ text = "to use", misconception = "en.mis.can.to-infinitive" }, { text = "using", misconception = "en.mis.can.ing-after-can" }, { text = "uses", misconception = "en.mis.can.third-person-s" }],
-      hint = { en = "What form does the verb take after can?", ru = "Какая форма глагола идёт после can?", uz = "*can* dan keyin feʼl qaysi shaklda boʻladi?" },
+      hint = { en = "What form does the verb take after can?", ru = "Какая форма глагола идёт после *can*?", uz = "*can* dan keyin feʼl qaysi shaklda boʻladi?" },
       why = { en = "After can I, use the base verb use without to or -ing: Excuse me, can I use your pen for a minute?", ru = "После *can I* нужна начальная форма *use* без *to* и *-ing*: *Excuse me, can I use your pen for a minute?*", uz = "*can I* dan keyin *to* va *-ing*siz asosiy shakl *use* ishlatiladi: *Excuse me, can I use your pen for a minute?*" },
     },
     b.bank_task "choice" {
@@ -75,7 +75,7 @@ in
       stimulus = "Please speak slowly. Can you ___ that word again?",
       answer = "say",
       options = [{ text = "to say", misconception = "en.mis.can.to-infinitive" }, { text = "saying", misconception = "en.mis.can.ing-after-can" }, { text = "says", misconception = "en.mis.can.third-person-s" }],
-      hint = { en = "What form does the verb take after can?", ru = "Какая форма глагола идёт после can?", uz = "*can* dan keyin feʼl qaysi shaklda boʻladi?" },
+      hint = { en = "What form does the verb take after can?", ru = "Какая форма глагола идёт после *can*?", uz = "*can* dan keyin feʼl qaysi shaklda boʻladi?" },
       why = { en = "Use the base verb say after Can you: Can you say that word again?", ru = "После *Can you* ставится начальная форма *say*: *Can you say that word again?*", uz = "*Can you* dan keyin feʼlning asosiy shakli *say* ishlatiladi: *Can you say that word again?*" },
     },
     b.bank_task "choice" {
@@ -87,7 +87,7 @@ in
       stimulus = "Teacher, I finished my test. ___ go outside now?",
       answer = "Can I",
       options = [{ text = "Am I", misconception = "en.mis.be.am-agree" }, { text = "Do I can", misconception = "en.mis.can.do-support" }, { text = "I can", misconception = "en.mis.question.word-order" }],
-      hint = { en = "Go is a base verb, and the student is asking permission from the teacher.", ru = "Go — начальная форма глагола, а ученик спрашивает разрешения у учителя.", uz = "*Go* — feʼlning asosiy shakli, oʻquvchi esa oʻqituvchidan ruxsat soʻramoqda." },
+      hint = { en = "Go is a base verb, and the student is asking permission from the teacher.", ru = "*Go* — начальная форма глагола, а ученик спрашивает разрешения у учителя.", uz = "*Go* — feʼlning asosiy shakli, oʻquvchi esa oʻqituvchidan ruxsat soʻramoqda." },
       why = { en = "Use Can I before go to ask permission: Can I go outside now?", ru = "Чтобы спросить разрешения перед *go*, используется *Can I*: *Can I go outside now?*", uz = "Ruxsat soʻrash uchun *go* dan oldin *Can I* ishlatiladi: *Can I go outside now?*" },
     },
     b.bank_task "choice" {
@@ -99,7 +99,7 @@ in
       stimulus = "We are lost in Tashkent. Can you ___ us the station?",
       answer = "show",
       options = [{ text = "to show", misconception = "en.mis.can.to-infinitive" }, { text = "showing", misconception = "en.mis.can.ing-after-can" }, { text = "shows", misconception = "en.mis.can.third-person-s" }],
-      hint = { en = "What form does the verb take after can?", ru = "Какая форма глагола идёт после can?", uz = "*can* dan keyin feʼl qaysi shaklda boʻladi?" },
+      hint = { en = "What form does the verb take after can?", ru = "Какая форма глагола идёт после *can*?", uz = "*can* dan keyin feʼl qaysi shaklda boʻladi?" },
       why = { en = "After Can you, use the base form show: Can you show us the station?", ru = "После *Can you* используется начальная форма *show*: *Can you show us the station?*", uz = "*Can you* dan keyin asosiy shakl *show* ishlatiladi: *Can you show us the station?*" },
     },
     b.bank_task "gap_fill" {
@@ -112,7 +112,7 @@ in
       answer = "Can I sit",
       accepted = ["Can I sit", "can I sit"],
       expected_wrong = [{ pattern = "Can I to sit", misconception = "en.mis.can.to-infinitive" }, { pattern = "Do I can sit", misconception = "en.mis.can.do-support" }],
-      hint = { en = "In a question, can comes before the subject. What form does the next verb take?", ru = "В вопросе can стоит перед подлежащим. Какая форма у следующего глагола?", uz = "Savolda *can* egadan oldin keladi. Keyingi feʼl qaysi shaklda boʻladi?" },
+      hint = { en = "In a question, can comes before the subject. What form does the next verb take?", ru = "В вопросе *can* стоит перед подлежащим. Какая форма у следующего глагола?", uz = "Savolda *can* egadan oldin keladi. Keyingi feʼl qaysi shaklda boʻladi?" },
       why = { en = "Form the permission question with Can + I + sit: Can I sit next to you on the bus?", ru = "Вопрос-просьба строится по схеме *Can* + *I* + *sit*: *Can I sit next to you on the bus?*", uz = "Ruxsat savoli *Can* + *I* + *sit* tartibida tuziladi: *Can I sit next to you on the bus?*" },
     },
     b.bank_task "gap_fill" {
@@ -125,7 +125,7 @@ in
       answer = "Can you close",
       accepted = ["Can you close", "can you close"],
       expected_wrong = [{ pattern = "Can you to close", misconception = "en.mis.can.to-infinitive" }, { pattern = "You can close", misconception = "en.mis.question.word-order" }],
-      hint = { en = "In a question, can comes before the subject. What form does the next verb take?", ru = "В вопросе can стоит перед подлежащим. Какая форма у следующего глагола?", uz = "Savolda *can* egadan oldin keladi. Keyingi feʼl qaysi shaklda boʻladi?" },
+      hint = { en = "In a question, can comes before the subject. What form does the next verb take?", ru = "В вопросе *can* стоит перед подлежащим. Какая форма у следующего глагола?", uz = "Savolda *can* egadan oldin keladi. Keyingi feʼl qaysi shaklda boʻladi?" },
       why = { en = "Put Can before you and use the base verb close: Can you close the classroom door, please?", ru = "В просьбе *Can* ставится перед *you*, а глагол *close* стоит без *to*: *Can you close the classroom door, please?*", uz = "Iltimosda *Can* shakli *you* dan oldin qoʻyiladi va *close* feʼli *to*siz keladi: *Can you close the classroom door, please?*" },
     },
     b.bank_task "gap_fill" {
@@ -138,7 +138,7 @@ in
       answer = "Can I drink",
       accepted = ["Can I drink", "can I drink"],
       expected_wrong = [{ pattern = "Can I drinking", misconception = "en.mis.can.ing-after-can" }, { pattern = "I can drink", misconception = "en.mis.question.word-order" }],
-      hint = { en = "In a question, can comes before the subject. What form does the next verb take?", ru = "В вопросе can стоит перед подлежащим. Какая форма у следующего глагола?", uz = "Savolda *can* egadan oldin keladi. Keyingi feʼl qaysi shaklda boʻladi?" },
+      hint = { en = "In a question, can comes before the subject. What form does the next verb take?", ru = "В вопросе *can* стоит перед подлежащим. Какая форма у следующего глагола?", uz = "Savolda *can* egadan oldin keladi. Keyingi feʼl qaysi shaklda boʻladi?" },
       why = { en = "Put Can before I and keep drink in the base form: Can I drink some water?", ru = "В вопросе *Can* стоит перед *I*, а глагол *drink* используется в начальной форме: *Can I drink some water?*", uz = "Savolda *Can* shakli *I* dan oldin turadi va *drink* feʼli asosiy shaklda keladi: *Can I drink some water?*" },
     },
     b.bank_task "gap_fill" {
@@ -151,7 +151,7 @@ in
       answer = "Can you help",
       accepted = ["Can you help", "can you help"],
       expected_wrong = [{ pattern = "Do you can help", misconception = "en.mis.can.do-support" }, { pattern = "Can you to help", misconception = "en.mis.can.to-infinitive" }],
-      hint = { en = "In a question, can comes before the subject. What form does the next verb take?", ru = "В вопросе can стоит перед подлежащим. Какая форма у следующего глагола?", uz = "Savolda *can* egadan oldin keladi. Keyingi feʼl qaysi shaklda boʻladi?" },
+      hint = { en = "In a question, can comes before the subject. What form does the next verb take?", ru = "В вопросе *can* стоит перед подлежащим. Какая форма у следующего глагола?", uz = "Savolda *can* egadan oldin keladi. Keyingi feʼl qaysi shaklda boʻladi?" },
       why = { en = "Use Can you + base verb help without do or to: Can you help me?", ru = "Просьба строится через *Can you help* без *do* и *to*: *Can you help me?*", uz = "Iltimos *do* va *to*siz *Can you help* orqali tuziladi: *Can you help me?*" },
     },
     b.bank_task "gap_fill" {
@@ -164,7 +164,7 @@ in
       answer = "can we take",
       accepted = ["can we take", "Can we take"],
       expected_wrong = [{ pattern = "can we to take", misconception = "en.mis.can.to-infinitive" }, { pattern = "we can take", misconception = "en.mis.question.word-order" }],
-      hint = { en = "In a question, can comes before the subject. What form does the next verb take?", ru = "В вопросе can стоит перед подлежащим. Какая форма у следующего глагола?", uz = "Savolda *can* egadan oldin keladi. Keyingi feʼl qaysi shaklda boʻladi?" },
+      hint = { en = "In a question, can comes before the subject. What form does the next verb take?", ru = "В вопросе *can* стоит перед подлежащим. Какая форма у следующего глагола?", uz = "Savolda *can* egadan oldin keladi. Keyingi feʼl qaysi shaklda boʻladi?" },
       why = { en = "Put can before we and use the base form take: Excuse me, can we take a photo near this building?", ru = "В вопросе *can* ставится перед *we*, а глагол *take* идёт без *to*: *Excuse me, can we take a photo near this building?*", uz = "Savolda *can* shakli *we* dan oldin qoʻyiladi va *take* feʼli *to*siz keladi: *Excuse me, can we take a photo near this building?*" },
     },
     b.bank_task "gap_fill" {
@@ -177,7 +177,7 @@ in
       answer = "Can you wait",
       accepted = ["Can you wait", "can you wait"],
       expected_wrong = [{ pattern = "Can you waiting", misconception = "en.mis.can.ing-after-can" }, { pattern = "Do you can wait", misconception = "en.mis.can.do-support" }],
-      hint = { en = "In a question, can comes before the subject. What form does the next verb take?", ru = "В вопросе can стоит перед подлежащим. Какая форма у следующего глагола?", uz = "Savolda *can* egadan oldin keladi. Keyingi feʼl qaysi shaklda boʻladi?" },
+      hint = { en = "In a question, can comes before the subject. What form does the next verb take?", ru = "В вопросе *can* стоит перед подлежащим. Какая форма у следующего глагола?", uz = "Savolda *can* egadan oldin keladi. Keyingi feʼl qaysi shaklda boʻladi?" },
       why = { en = "Use Can you + base verb wait: Can you wait five minutes, please?", ru = "Используется *Can you* и начальная форма *wait*: *Can you wait five minutes, please?*", uz = "*Can you* va asosiy shakl *wait* ishlatiladi: *Can you wait five minutes, please?*" },
     },
   ],

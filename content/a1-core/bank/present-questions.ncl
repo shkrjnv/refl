@@ -63,7 +63,7 @@ in
       stimulus = "___ you walk to school every day?",
       answer = "Do",
       options = [{ text = "Does", misconception = "en.mis.present.do-does-person" }, { text = "Are", misconception = "en.mis.present.be-in-do-question" }, { text = "Is", misconception = "en.mis.present.be-in-do-question" }],
-      hint = { en = "Check the subject you and the action verb walk.", ru = "Посмотрите на подлежащее you и глагол действия walk.", uz = "*you* egasiga va *walk* harakat feʼliga qarang." },
+      hint = { en = "Check the subject you and the action verb walk.", ru = "Посмотрите на подлежащее *you* и глагол действия *walk*.", uz = "*you* egasiga va *walk* harakat feʼliga qarang." },
       why = { en = "With you before the action verb walk, start the question with Do: Do you walk to school every day?", ru = "С местоимением *you* перед глаголом действия *walk* вопрос начинается с *Do*: *Do you walk to school every day?*", uz = "*you* olmoshi va *walk* harakat feʼli bilan savol *Do* dan boshlanadi: *Do you walk to school every day?*" },
     },
     b.bank_task "choice" {
@@ -75,7 +75,7 @@ in
       stimulus = "___ she study English at school every day?",
       answer = "Does",
       options = [{ text = "Do", misconception = "en.mis.present.do-does-person" }, { text = "Is", misconception = "en.mis.present.be-in-do-question" }, { text = "Are", misconception = "en.mis.present.be-in-do-question" }],
-      hint = { en = "Which auxiliary starts a present simple question with she?", ru = "Какой вспомогательный глагол начинает вопрос в Present Simple с местоимением she?", uz = "*she* olmoshi bilan Present Simple savoli qaysi yordamchi feʼl bilan boshlanadi?" },
+      hint = { en = "Which auxiliary starts a present simple question with she?", ru = "Какой вспомогательный глагол начинает вопрос в *Present Simple* с местоимением *she*?", uz = "*she* olmoshi bilan Present Simple savoli qaysi yordamchi feʼl bilan boshlanadi?" },
       why = { en = "With she before study, use Does: Does she study English at school every day?", ru = "С местоимением *she* перед глаголом *study* ставится *Does*: *Does she study English at school every day?*", uz = "*she* olmoshi va *study* feʼli bilan savol boshida *Does* ishlatiladi: *Does she study English at school every day?*" },
     },
     b.bank_task "choice" {
@@ -87,7 +87,7 @@ in
       stimulus = "Does your father ___ to work by bus every morning?",
       answer = "go",
       options = [{ text = "goes", misconception = "en.mis.present.s-after-does" }, { text = "going", misconception = "en.mis.present.bare-ing-without-be" }, { text = "to go", misconception = null }],
-      hint = { en = "The question already has Does at the start. What form does the main verb take?", ru = "В начале вопроса уже есть Does. В какой форме должен стоять смысловой глагол?", uz = "Savol boshida *Does* allaqachon bor. Asosiy feʼl qaysi shaklda keladi?" },
+      hint = { en = "The question already has Does at the start. What form does the main verb take?", ru = "В начале вопроса уже есть *Does*. В какой форме должен стоять смысловой глагол?", uz = "Savol boshida *Does* allaqachon bor. Asosiy feʼl qaysi shaklda keladi?" },
       why = { en = "After Does, use the base form go without -es: Does your father go to work by bus every morning?", ru = "После *Does* используется начальная форма *go* без *-es*: *Does your father go to work by bus every morning?*", uz = "*Does* dan keyin *-es* qoʻshimchasisiz feʼlning asosiy shakli *go* keladi: *Does your father go to work by bus every morning?*" },
     },
     b.bank_task "choice" {
@@ -99,7 +99,7 @@ in
       stimulus = "Where ___ they usually play football on Sundays?",
       answer = "do",
       options = [{ text = "does", misconception = "en.mis.present.do-does-person" }, { text = "are", misconception = "en.mis.present.be-in-do-question" }, { text = "is", misconception = "en.mis.present.be-in-do-question" }],
-      hint = { en = "Look at the subject they and the base verb play.", ru = "Посмотрите на подлежащее they и начальную форму глагола play.", uz = "*they* egasiga va *play* asosiy feʼliga qarang." },
+      hint = { en = "Look at the subject they and the base verb play.", ru = "Посмотрите на подлежащее *they* и начальную форму глагола *play*.", uz = "*they* egasiga va *play* asosiy feʼliga qarang." },
       why = { en = "With they before the action verb play, use do after Where: Where do they usually play football on Sundays?", ru = "С местоимением *they* перед глаголом *play* после *Where* ставится *do*: *Where do they usually play football on Sundays?*", uz = "*they* olmoshi va *play* feʼli bilan *Where* dan keyin *do* keladi: *Where do they usually play football on Sundays?*" },
     },
     b.bank_task "choice" {
@@ -111,7 +111,7 @@ in
       stimulus = "What time ___ the first bus leave every morning?",
       answer = "does",
       options = [{ text = "do", misconception = "en.mis.present.do-does-person" }, { text = "is", misconception = "en.mis.present.be-in-do-question" }, { text = "are", misconception = "en.mis.present.be-in-do-question" }],
-      hint = { en = "The subject is the first bus (singular, it), and the main verb is leave.", ru = "Подлежащее — the first bus (единственное число, it), а смысловой глагол — leave.", uz = "Ega — *the first bus* (birlikda, *it*), asosiy feʼl esa *leave*." },
+      hint = { en = "The subject is the first bus (singular, it), and the main verb is leave.", ru = "Подлежащее — *the first bus* (единственное число, *it*), а смысловой глагол — *leave*.", uz = "Ega — *the first bus* (birlikda, *it*), asosiy feʼl esa *leave*." },
       why = { en = "The first bus is singular (it), so use does before the subject: What time does the first bus leave every morning?", ru = "*The first bus* — единственное число (*it*), поэтому перед подлежащим ставится *does*: *What time does the first bus leave every morning?*", uz = "*The first bus* — birlikda (*it*), shuning uchun egadan oldin *does* qoʻyiladi: *What time does the first bus leave every morning?*" },
     },
     b.bank_task "choice" {
@@ -123,7 +123,7 @@ in
       stimulus = "___ Timur and Ali always walk home after school?",
       answer = "Do",
       options = [{ text = "Does", misconception = "en.mis.present.do-does-person" }, { text = "Are", misconception = "en.mis.present.be-in-do-question" }, { text = "Is", misconception = "en.mis.present.be-in-do-question" }],
-      hint = { en = "Timur and Ali are two people (they), and walk is an action verb.", ru = "Timur and Ali — два человека (they), а walk — глагол действия.", uz = "*Timur and Ali* — ikki kishi (*they*), *walk* esa harakat feʼli." },
+      hint = { en = "Timur and Ali are two people (they), and walk is an action verb.", ru = "*Timur and Ali* — два человека (*they*), а *walk* — глагол действия.", uz = "*Timur and Ali* — ikki kishi (*they*), *walk* esa harakat feʼli." },
       why = { en = "Timur and Ali equals they, so start the question with Do: Do Timur and Ali always walk home after school?", ru = "*Timur and Ali* — это *they*, поэтому вопрос начинается с *Do*: *Do Timur and Ali always walk home after school?*", uz = "*Timur and Ali* — bu *they*, shuning uchun savol *Do* dan boshlanadi: *Do Timur and Ali always walk home after school?*" },
     },
     b.bank_task "gap_fill" {
@@ -136,7 +136,7 @@ in
       answer = "Do",
       accepted = ["Do", "do"],
       expected_wrong = [{ pattern = "Does", misconception = "en.mis.present.do-does-person" }, { pattern = "Are", misconception = "en.mis.present.be-in-do-question" }],
-      hint = { en = "Choose Do or Does to match the subject you.", ru = "Выберите Do или Does для подлежащего you.", uz = "*you* egasiga mos ravishda *Do* yoki *Does* ni tanlang." },
+      hint = { en = "Choose Do or Does to match the subject you.", ru = "Выберите *Do* или *Does* для подлежащего *you*.", uz = "*you* egasiga mos ravishda *Do* yoki *Does* ni tanlang." },
       why = { en = "With you, start the question with Do: Do you drink green tea every morning?", ru = "С местоимением *you* вопрос начинается с *Do*: *Do you drink green tea every morning?*", uz = "*you* bilan savol *Do* dan boshlanadi: *Do you drink green tea every morning?*" },
     },
     b.bank_task "gap_fill" {
@@ -149,7 +149,7 @@ in
       answer = "Does",
       accepted = ["Does", "does"],
       expected_wrong = [{ pattern = "Do", misconception = "en.mis.present.do-does-person" }, { pattern = "Is", misconception = "en.mis.present.be-in-do-question" }],
-      hint = { en = "Look at the subject he. Is the form the same as with I and you?", ru = "Посмотрите на подлежащее he. Та же ли здесь форма, что с I и you?", uz = "*he* egasiga qarang. *I* va *you* bilan ishlatiladigan shakl bu yerga ham mosmi?" },
+      hint = { en = "Look at the subject he. Is the form the same as with I and you?", ru = "Посмотрите на подлежащее *he*. Та же ли здесь форма, что с *I* и *you*?", uz = "*he* egasiga qarang. *I* va *you* bilan ishlatiladigan shakl bu yerga ham mosmi?" },
       why = { en = "With he, start the question with Does: Does he play football on weekends?", ru = "С местоимением *he* вопрос начинается с *Does*: *Does he play football on weekends?*", uz = "*he* bilan savol *Does* dan boshlanadi: *Does he play football on weekends?*" },
     },
     b.bank_task "gap_fill" {
@@ -162,7 +162,7 @@ in
       answer = "Do you work",
       accepted = ["Do you work", "do you work"],
       expected_wrong = [{ pattern = "You work", misconception = "en.mis.present.no-do" }, { pattern = "Does you work", misconception = "en.mis.present.do-does-person" }],
-      hint = { en = "Which helper starts the question with you, and what form does work take?", ru = "С какого вспомогательного глагола начинается вопрос с you и какая форма у work?", uz = "Savol boshida *you* bilan qaysi yordamchi feʼl keladi va *work* qaysi shaklda boʻladi?" },
+      hint = { en = "Which helper starts the question with you, and what form does work take?", ru = "С какого вспомогательного глагола начинается вопрос с *you* и какая форма у *work*?", uz = "Savol boshida *you* bilan qaysi yordamchi feʼl keladi va *work* qaysi shaklda boʻladi?" },
       why = { en = "Form the question with Do + you + work: Do you work in this supermarket every day?", ru = "Вопрос строится по схеме *Do* + *you* + *work*: *Do you work in this supermarket every day?*", uz = "Savol *Do* + *you* + *work* tartibida tuziladi: *Do you work in this supermarket every day?*" },
     },
     b.bank_task "gap_fill" {
@@ -175,7 +175,7 @@ in
       answer = "Does she read",
       accepted = ["Does she read", "does she read"],
       expected_wrong = [{ pattern = "Does she reads", misconception = "en.mis.present.s-after-does" }, { pattern = "She reads", misconception = "en.mis.present.no-do" }],
-      hint = { en = "Which helper starts the question with she, and what form does read take?", ru = "С какого вспомогательного глагола начинается вопрос с she и какая форма у read?", uz = "Savol boshida *she* bilan qaysi yordamchi feʼl keladi va *read* qaysi shaklda boʻladi?" },
+      hint = { en = "Which helper starts the question with she, and what form does read take?", ru = "С какого вспомогательного глагола начинается вопрос с *she* и какая форма у *read*?", uz = "Savol boshida *she* bilan qaysi yordamchi feʼl keladi va *read* qaysi shaklda boʻladi?" },
       why = { en = "Put Does before she and use the base verb read: Does she read English books every evening?", ru = "Перед *she* ставится *Does*, а глагол *read* остаётся без *-s*: *Does she read English books every evening?*", uz = "*she* dan oldin *Does* qoʻyiladi va *read* feʼli *-s*siz keladi: *Does she read English books every evening?*" },
     },
     b.bank_task "gap_fill" {
@@ -188,7 +188,7 @@ in
       answer = "do your parents shop",
       accepted = ["do your parents shop"],
       expected_wrong = [{ pattern = "your parents shop", misconception = "en.mis.question.word-order" }, { pattern = "does your parents shop", misconception = "en.mis.present.do-does-person" }],
-      hint = { en = "Which helper goes after Where with your parents, and what form does shop take?", ru = "Какой вспомогательный глагол идёт после Where с your parents и какая форма у shop?", uz = "*Where* dan keyin *your parents* bilan qaysi yordamchi feʼl keladi va *shop* qaysi shaklda boʻladi?" },
+      hint = { en = "Which helper goes after Where with your parents, and what form does shop take?", ru = "Какой вспомогательный глагол идёт после *Where* с *your parents* и какая форма у *shop*?", uz = "*Where* dan keyin *your parents* bilan qaysi yordamchi feʼl keladi va *shop* qaysi shaklda boʻladi?" },
       why = { en = "With the plural subject your parents, put do before the subject: Where do your parents shop on Saturdays?", ru = "С подлежащим во множественном числе *your parents* перед ним ставится *do*: *Where do your parents shop on Saturdays?*", uz = "Koʻplikdagi *your parents* egasidan oldin *do* qoʻyiladi: *Where do your parents shop on Saturdays?*" },
     },
     b.bank_task "gap_fill" {
@@ -201,7 +201,7 @@ in
       answer = "does your brother eat",
       accepted = ["does your brother eat"],
       expected_wrong = [{ pattern = "does your brother eats", misconception = "en.mis.present.s-after-does" }, { pattern = "your brother eats", misconception = "en.mis.question.word-order" }],
-      hint = { en = "Which helper goes after What with your brother, and what form does eat take?", ru = "Какой вспомогательный глагол идёт после What с your brother и какая форма у eat?", uz = "*What* dan keyin *your brother* bilan qaysi yordamchi feʼl keladi va *eat* qaysi shaklda boʻladi?" },
+      hint = { en = "Which helper goes after What with your brother, and what form does eat take?", ru = "Какой вспомогательный глагол идёт после *What* с *your brother* и какая форма у *eat*?", uz = "*What* dan keyin *your brother* bilan qaysi yordamchi feʼl keladi va *eat* qaysi shaklda boʻladi?" },
       why = { en = "Put does before your brother and use the base verb eat: What does your brother eat for breakfast every day?", ru = "Перед *your brother* ставится *does*, а глагол *eat* стоит в начальной форме: *What does your brother eat for breakfast every day?*", uz = "*your brother* dan oldin *does* qoʻyiladi va *eat* feʼli asosiy shaklda keladi: *What does your brother eat for breakfast every day?*" },
     },
   ],
