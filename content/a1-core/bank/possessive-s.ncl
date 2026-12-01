@@ -87,7 +87,7 @@ in
       stimulus = "Please put fresh milk into ___.",
       answer = "the cat's bowl",
       options = [{ text = "the cats bowl", misconception = "en.mis.possessive.missing-apostrophe" }, { text = "the bowl of the cat", misconception = "en.mis.possessive.of-for-people" }, { text = "the bowl of cat", misconception = "en.mis.possessive.of-for-people" }],
-      hint = { en = "The bowl belongs to an animal. Does it take 's, like a person, or of, like a thing?", ru = "Миска принадлежит животному. С ним 's, как с человеком, или of, как с предметом?", uz = "Idish hayvonga tegishli. Unga odamdagidek *'s* qoʻyiladimi yoki narsadagidek *of*?" },
+      hint = { en = "The bowl belongs to an animal. Does it take 's, like a person, or of, like a thing?", ru = "Миска принадлежит животному. С ним *'s*, как с человеком, или *of*, как с предметом?", uz = "Idish hayvonga tegishli. Unga odamdagidek *'s* qoʻyiladimi yoki narsadagidek *of*?" },
       why = { en = "For an animal (the cat), use 's before bowl: Please put fresh milk into the cat's bowl.", ru = "Для животного (*the cat*) перед *bowl* используется *'s*: *Please put fresh milk into the cat's bowl.*", uz = "Hayvon (*the cat*) uchun *bowl* dan oldin *'s* ishlatiladi: *Please put fresh milk into the cat's bowl.*" },
     },
     b.bank_task "choice" {
@@ -100,7 +100,7 @@ in
       answer = "my parents' house",
       version = 2,
       options = [{ text = "my parent's house", misconception = "en.mis.possessive.plural-apostrophe-position" }, { text = "my parents's house", misconception = "en.mis.possessive.plural-apostrophe-position" }, { text = "my parent house", misconception = "en.mis.possessive.missing-apostrophe" }],
-      hint = { en = "The word *parents* is plural and already ends in -s. How do you show that it owns something?", ru = "Parents — множественное число и уже оканчивается на -s. Как показать, что им что-то принадлежит?", uz = "*Parents* koʻplikda va *-s* bilan tugaydi. Ularga biror narsa tegishli ekanini qanday koʻrsatasiz?" },
+      hint = { en = "The word *parents* is plural and already ends in -s. How do you show that it owns something?", ru = "*Parents* — множественное число и уже оканчивается на *-s*. Как показать, что им что-то принадлежит?", uz = "*Parents* koʻplikda va *-s* bilan tugaydi. Ularga biror narsa tegishli ekanini qanday koʻrsatasiz?" },
       why = { en = "Two owners, Mum and Dad: parents already ends in -s, so add only an apostrophe: I visit my parents' house every Sunday.", ru = "Владельцев двое, мама и папа: *parents* уже оканчивается на -s, поэтому добавляется только апостроф: *I visit my parents' house every Sunday.*", uz = "Egalar ikkita — onam va dadam: *parents* allaqachon *-s* bilan tugaydi, shuning uchun faqat apostrof qoʻyiladi: *I visit my parents' house every Sunday.*" },
     },
     b.bank_task "choice" {
@@ -112,7 +112,7 @@ in
       stimulus = "Write your name at ___.",
       answer = "the top of the page",
       options = [{ text = "the page's top", misconception = "en.mis.possessive.s-for-things" }, { text = "the top of page", misconception = "en.mis.possessive.s-for-things" }, { text = "the pages top", misconception = "en.mis.possessive.missing-apostrophe" }],
-      hint = { en = "A page is a thing, not a person. How do we name a part of a thing?", ru = "page — это предмет, а не человек. Как назвать часть предмета?", uz = "*page* — odam emas, narsa. Narsaning qismi qanday aytiladi?" },
+      hint = { en = "A page is a thing, not a person. How do we name a part of a thing?", ru = "*page* — это предмет, а не человек. Как назвать часть предмета?", uz = "*page* — odam emas, narsa. Narsaning qismi qanday aytiladi?" },
       why = { en = "For a part of a thing, English uses of: Write your name at the top of the page.", ru = "Для части предмета в английском нужен *of*: *Write your name at the top of the page.*", uz = "Narsaning qismi uchun inglizchada *of* ishlatiladi: *Write your name at the top of the page.*" },
     },
     b.bank_task "choice" {
@@ -125,7 +125,7 @@ in
       answer = "the students' notebooks",
       version = 2,
       options = [{ text = "the student's notebooks", misconception = "en.mis.possessive.plural-apostrophe-position" }, { text = "the students's notebooks", misconception = "en.mis.possessive.plural-apostrophe-position" }, { text = "the student notebook's", misconception = "en.mis.possessive.missing-apostrophe" }],
-      hint = { en = "The word *students* is plural and already ends in -s. How do you show that it owns something?", ru = "Students — множественное число и уже оканчивается на -s. Как показать, что им что-то принадлежит?", uz = "*Students* koʻplikda va *-s* bilan tugaydi. Ularga biror narsa tegishli ekanini qanday koʻrsatasiz?" },
+      hint = { en = "The word *students* is plural and already ends in -s. How do you show that it owns something?", ru = "*Students* — множественное число и уже оканчивается на *-s*. Как показать, что им что-то принадлежит?", uz = "*Students* koʻplikda va *-s* bilan tugaydi. Ularga biror narsa tegishli ekanini qanday koʻrsatasiz?" },
       why = { en = "Twenty owners: students already ends in -s, so add only an apostrophe: Now she is checking the students' notebooks.", ru = "Владельцев двадцать: *students* уже оканчивается на -s, поэтому добавляется только апостроф: *Now she is checking the students' notebooks.*", uz = "Egalar yigirmata: *students* allaqachon *-s* bilan tugaydi, shuning uchun faqat apostrof qoʻyiladi: *Now she is checking the students' notebooks.*" },
     },
     b.bank_task "choice" {
@@ -137,7 +137,7 @@ in
       stimulus = "Don't stand in ___ — cars are coming!",
       answer = "the middle of the road",
       options = [{ text = "the road's middle", misconception = "en.mis.possessive.s-for-things" }, { text = "the roads middle", misconception = "en.mis.possessive.missing-apostrophe" }, { text = "the middle of road", misconception = "en.mis.possessive.s-for-things" }],
-      hint = { en = "A road is a thing, not a person. How do we name a part of a thing?", ru = "road — это предмет, а не человек. Как назвать часть предмета?", uz = "*road* — odam emas, narsa. Narsaning qismi qanday aytiladi?" },
+      hint = { en = "A road is a thing, not a person. How do we name a part of a thing?", ru = "*road* — это предмет, а не человек. Как назвать часть предмета?", uz = "*road* — odam emas, narsa. Narsaning qismi qanday aytiladi?" },
       why = { en = "For a part of a place or thing, use of: Don't stand in the middle of the road.", ru = "Для части места или предмета используется *of*: *Don't stand in the middle of the road.*", uz = "Joy yoki narsaning qismi uchun *of* ishlatiladi: *Don't stand in the middle of the road.*" },
     },
     b.bank_task "gap_fill" {
@@ -189,7 +189,7 @@ in
       answer = "boys'",
       accepted = ["boys'"],
       expected_wrong = [{ pattern = "boys's", misconception = "en.mis.possessive.plural-apostrophe-position" }, { pattern = "boy's", misconception = "en.mis.possessive.plural-apostrophe-position" }],
-      hint = { en = "The word *boys* is plural and already ends in -s. How do you show that it owns something?", ru = "Boys — множественное число и уже оканчивается на -s. Как показать, что им что-то принадлежит?", uz = "*Boys* koʻplikda va *-s* bilan tugaydi. Ularga biror narsa tegishli ekanini qanday koʻrsatasiz?" },
+      hint = { en = "The word *boys* is plural and already ends in -s. How do you show that it owns something?", ru = "*Boys* — множественное число и уже оканчивается на *-s*. Как показать, что им что-то принадлежит?", uz = "*Boys* koʻplikda va *-s* bilan tugaydi. Ularga biror narsa tegishli ekanini qanday koʻrsatasiz?" },
       why = { en = "Because the word *boys* is plural ending in -s, add only an apostrophe: The boys' football boots are dirty after the match.", ru = "Слово *boys* во множественном числе оканчивается на *-s*, поэтому ставится только апостроф: *The boys' football boots are dirty after the match.*", uz = "*boys* koʻplikda *-s* bilan tugagani uchun faqat apostrof qoʻyiladi: *The boys' football boots are dirty after the match.*" },
     },
     b.bank_task "gap_fill" {
@@ -202,7 +202,7 @@ in
       answer = "of my bag",
       accepted = ["of my bag"],
       expected_wrong = [{ pattern = "my bag's", misconception = "en.mis.possessive.s-for-things" }, { pattern = "of bag", misconception = "en.mis.possessive.s-for-things" }],
-      hint = { en = "A bag is a thing, not a person. How do we name a part of a thing?", ru = "bag — это предмет, а не человек. Как назвать часть предмета?", uz = "*bag* — odam emas, narsa. Narsaning qismi qanday aytiladi?" },
+      hint = { en = "A bag is a thing, not a person. How do we name a part of a thing?", ru = "*bag* — это предмет, а не человек. Как назвать часть предмета?", uz = "*bag* — odam emas, narsa. Narsaning qismi qanday aytiladi?" },
       why = { en = "For a part of a thing, use of: My keys are at the bottom of my bag.", ru = "Для части предмета используется *of*: *My keys are at the bottom of my bag.*", uz = "Narsaning qismi uchun *of* ishlatiladi: *My keys are at the bottom of my bag.*" },
     },
     b.bank_task "gap_fill" {
@@ -215,7 +215,7 @@ in
       answer = "teachers'",
       accepted = ["teachers'"],
       expected_wrong = [{ pattern = "teachers's", misconception = "en.mis.possessive.plural-apostrophe-position" }, { pattern = "teacher's", misconception = "en.mis.possessive.plural-apostrophe-position" }],
-      hint = { en = "The word *teachers* is plural and already ends in -s. How do you show that it owns something?", ru = "Teachers — множественное число и уже оканчивается на -s. Как показать, что им что-то принадлежит?", uz = "*Teachers* koʻplikda va *-s* bilan tugaydi. Ularga biror narsa tegishli ekanini qanday koʻrsatasiz?" },
+      hint = { en = "The word *teachers* is plural and already ends in -s. How do you show that it owns something?", ru = "*Teachers* — множественное число и уже оканчивается на *-s*. Как показать, что им что-то принадлежит?", uz = "*Teachers* koʻplikda va *-s* bilan tugaydi. Ularga biror narsa tegishli ekanini qanday koʻrsatasiz?" },
       why = { en = "Because teachers is a plural noun ending in -s, add only an apostrophe: The teachers' room is on the second floor.", ru = "Слово *teachers* во множественном числе оканчивается на *-s*, поэтому добавляется только апостроф: *The teachers' room is on the second floor.*", uz = "*teachers* koʻplikda *-s* bilan tugagani uchun faqat apostrof qoʻshiladi: *The teachers' room is on the second floor.*" },
     },
   ],

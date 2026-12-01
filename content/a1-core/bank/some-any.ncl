@@ -75,7 +75,7 @@ in
       stimulus = "I don't have ___ money in my pocket today.",
       answer = "any",
       options = [{ text = "some", misconception = "en.mis.quantifier.some-in-negative-or-question" }, { text = "a", misconception = "en.mis.quantifier.a-instead-of-some-any" }, { text = "many", misconception = "en.mis.quantifier.much-many" }],
-      hint = { en = "Look at don't: what kind of sentence is this?", ru = "Посмотрите на don't: какое это предложение?", uz = "*don't* ga qarang: bu qanday gap?" },
+      hint = { en = "Look at don't: what kind of sentence is this?", ru = "Посмотрите на *don't*: какое это предложение?", uz = "*don't* ga qarang: bu qanday gap?" },
       why = { en = "In a negative sentence (don't have), use any: I don't have any money in my pocket today.", ru = "В отрицании (*don't have*) используется *any*: *I don't have any money in my pocket today.*", uz = "Boʻlishsiz gapda (*don't have*) *any* ishlatiladi: *I don't have any money in my pocket today.*" },
     },
     b.bank_task "choice" {
@@ -99,7 +99,7 @@ in
       stimulus = "You look thirsty. Would you like ___ cold water?",
       answer = "some",
       options = [{ text = "any", misconception = "en.mis.quantifier.any-in-affirmative-or-offer" }, { text = "a", misconception = "en.mis.quantifier.a-instead-of-some-any" }, { text = "many", misconception = "en.mis.quantifier.much-many" }],
-      hint = { en = "Would you like...? is an offer, not an ordinary question.", ru = "Would you like...? — это предложение-угощение, а не обычный вопрос.", uz = "*Would you like...?* — oddiy savol emas, taklif." },
+      hint = { en = "Would you like...? is an offer, not an ordinary question.", ru = "*Would you like...?* — это предложение-угощение, а не обычный вопрос.", uz = "*Would you like...?* — oddiy savol emas, taklif." },
       why = { en = "In a polite offer (Would you like...?), use some: Would you like some cold water?", ru = "В вежливом предложении (*Would you like...?*) используется *some*: *Would you like some cold water?*", uz = "Taklif gapida (*Would you like...?*) *some* ishlatiladi: *Would you like some cold water?*" },
     },
     b.bank_task "choice" {
@@ -111,7 +111,7 @@ in
       stimulus = "Excuse me, can I have ___ warm bread with my soup?",
       answer = "some",
       options = [{ text = "any", misconception = "en.mis.quantifier.any-in-affirmative-or-offer" }, { text = "a", misconception = "en.mis.quantifier.a-instead-of-some-any" }, { text = "many", misconception = "en.mis.quantifier.much-many" }],
-      hint = { en = "Can I have...? is a request, not an ordinary question.", ru = "Can I have...? — это просьба, а не обычный вопрос.", uz = "*Can I have...?* — oddiy savol emas, iltimos." },
+      hint = { en = "Can I have...? is a request, not an ordinary question.", ru = "*Can I have...?* — это просьба, а не обычный вопрос.", uz = "*Can I have...?* — oddiy savol emas, iltimos." },
       why = { en = "In a polite request (Can I have...?), use some: Excuse me, can I have some warm bread with my soup?", ru = "В вежливой просьбе (*Can I have...?*) ставится *some*: *Excuse me, can I have some warm bread with my soup?*", uz = "Iltimos maʼnosidagi gapida (*Can I have...?*) *some* qoʻyiladi: *Excuse me, can I have some warm bread with my soup?*" },
     },
     b.bank_task "choice" {
@@ -123,7 +123,7 @@ in
       stimulus = "There isn't ___ milk in the bottle, so let's buy more.",
       answer = "any",
       options = [{ text = "some", misconception = "en.mis.quantifier.some-in-negative-or-question" }, { text = "a", misconception = "en.mis.quantifier.a-instead-of-some-any" }, { text = "many", misconception = "en.mis.quantifier.much-many" }],
-      hint = { en = "Look at isn't: what kind of sentence is this?", ru = "Посмотрите на isn't: какое это предложение?", uz = "*isn't* ga qarang: bu qanday gap?" },
+      hint = { en = "Look at isn't: what kind of sentence is this?", ru = "Посмотрите на *isn't*: какое это предложение?", uz = "*isn't* ga qarang: bu qanday gap?" },
       why = { en = "In a negative sentence (There isn't...), use any: There isn't any milk in the bottle, so let's buy more.", ru = "В отрицательном предложении (*There isn't...*) используется *any*: *There isn't any milk in the bottle, so let's buy more.*", uz = "Boʻlishsiz gapda (*There isn't...*) *any* ishlatiladi: *There isn't any milk in the bottle, so let's buy more.*" },
     },
     b.bank_task "gap_fill" {
@@ -136,7 +136,7 @@ in
       answer = "any",
       accepted = ["any"],
       expected_wrong = [{ pattern = "some", misconception = "en.mis.quantifier.some-in-negative-or-question" }, { pattern = "a", misconception = "en.mis.quantifier.a-instead-of-some-any" }],
-      hint = { en = "Look at doesn't: what kind of sentence is this?", ru = "Посмотрите на doesn't: какое это предложение?", uz = "*doesn't* ga qarang: bu qanday gap?" },
+      hint = { en = "Look at doesn't: what kind of sentence is this?", ru = "Посмотрите на *doesn't*: какое это предложение?", uz = "*doesn't* ga qarang: bu qanday gap?" },
       why = { en = "In a negative sentence (doesn't have), some changes to any: Lola doesn't have any colorful pencils in her bag.", ru = "В отрицании (*doesn't have*) *some* меняется на *any*: *Lola doesn't have any colorful pencils in her bag.*", uz = "Boʻlishsiz gapda (*doesn't have*) *some* oʻrniga *any* keladi: *Lola doesn't have any colorful pencils in her bag.*" },
     },
     b.bank_task "gap_fill" {
@@ -149,7 +149,7 @@ in
       answer = "any",
       accepted = ["any"],
       expected_wrong = [{ pattern = "some", misconception = "en.mis.quantifier.some-in-negative-or-question" }, { pattern = "a", misconception = "en.mis.quantifier.a-instead-of-some-any" }],
-      hint = { en = "Look at don't: what kind of sentence is this?", ru = "Посмотрите на don't: какое это предложение?", uz = "*don't* ga qarang: bu qanday gap?" },
+      hint = { en = "Look at don't: what kind of sentence is this?", ru = "Посмотрите на *don't*: какое это предложение?", uz = "*don't* ga qarang: bu qanday gap?" },
       why = { en = "In a negative sentence (don't have), some changes to any: We don't have any English lessons on Sunday.", ru = "В отрицании (*don't have*) *some* меняется на *any*: *We don't have any English lessons on Sunday.*", uz = "Boʻlishsiz gapda (*don't have*) *some* oʻrniga *any* keladi: *We don't have any English lessons on Sunday.*" },
     },
     b.bank_task "gap_fill" {
@@ -201,7 +201,7 @@ in
       answer = "any",
       accepted = ["any"],
       expected_wrong = [{ pattern = "some", misconception = "en.mis.quantifier.some-in-negative-or-question" }, { pattern = "a", misconception = "en.mis.quantifier.a-instead-of-some-any" }],
-      hint = { en = "Look at doesn't need: what kind of sentence is this?", ru = "Посмотрите на doesn't need: какое это предложение?", uz = "*doesn't need* ga qarang: bu qanday gap?" },
+      hint = { en = "Look at doesn't need: what kind of sentence is this?", ru = "Посмотрите на *doesn't need*: какое это предложение?", uz = "*doesn't need* ga qarang: bu qanday gap?" },
       why = { en = "In a negative sentence (doesn't need), some changes to any: Timur doesn't need any help with his homework.", ru = "В отрицании (*doesn't need*) *some* меняется на *any*: *Timur doesn't need any help with his homework.*", uz = "Boʻlishsiz gapda (*doesn't need*) *some* oʻrniga *any* keladi: *Timur doesn't need any help with his homework.*" },
     },
   ],

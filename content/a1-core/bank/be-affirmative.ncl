@@ -35,7 +35,7 @@ in
   ],
   explanations = [
     micro "en.mis.be.wrong-person" "be-wrong-person" "en" "The form of be follows the subject: *I am*, *he is*, *they are*. Find the subject first, then choose the form.",
-    micro "en.mis.be.wrong-person" "be-wrong-person" "ru" "Форма be зависит от подлежащего: *I am*, *he is*, *they are*. Сначала найдите подлежащее, потом выберите форму.",
+    micro "en.mis.be.wrong-person" "be-wrong-person" "ru" "Форма *be* зависит от подлежащего: *I am*, *he is*, *they are*. Сначала найдите подлежащее, потом выберите форму.",
     micro "en.mis.be.wrong-person" "be-wrong-person" "uz" "be ning shakli egaga bogʻliq: *I am*, *he is*, *they are*. Avval egani toping, keyin shaklni tanlang.",
     micro "en.mis.be.uninflected-base" "be-uninflected-base" "en" "Do not leave *be* unchanged in the present. Use *am* with *I*, *is* with *he/she/it*, and *are* with *you/we/they*.",
     micro "en.mis.be.uninflected-base" "be-uninflected-base" "ru" "В настоящем времени глагол *be* меняется: с *I* ставится *am*, с *he/she/it* — *is*, с *you/we/they* — *are*.",
@@ -51,7 +51,7 @@ in
       stimulus = "My brother ___ a doctor.",
       answer = "is",
       options = [{ text = "are", misconception = "en.mis.be.wrong-person" }, { text = "—", misconception = "en.mis.be.drop-copula" }, { text = "am", misconception = "en.mis.be.wrong-person" }],
-      hint = { en = "Who is it about: I, he/she/it, or you/we/they?", ru = "О ком речь: I, he/she/it или you/we/they?", uz = "Kim haqida: I, he/she/it yoki you/we/they?" },
+      hint = { en = "Who is it about: I, he/she/it, or you/we/they?", ru = "О ком речь: *I*, *he/she/it* или *you/we/they*?", uz = "Kim haqida: I, he/she/it yoki you/we/they?" },
       why = { en = "My brother is he, and he takes is: My brother is a doctor.", ru = "*My brother* — это *he*, а с *he* ставится *is*: *My brother is a doctor.*", uz = "*My brother* — bu *he*, *he* bilan *is* ishlatiladi: *My brother is a doctor.*" },
     },
     b.bank_task "choice" {
@@ -63,7 +63,7 @@ in
       stimulus = "I ___ a student in Tashkent.",
       answer = "am",
       options = [{ text = "is", misconception = "en.mis.be.wrong-person" }, { text = "—", misconception = "en.mis.be.drop-copula" }, { text = "are", misconception = "en.mis.be.wrong-person" }],
-      hint = { en = "Which form of be goes only with I?", ru = "Какая форма глагола be используется только с местоимением I?", uz = "*be* ning qaysi shakli faqat *I* bilan ishlatiladi?" },
+      hint = { en = "Which form of be goes only with I?", ru = "Какая форма глагола *be* используется только с местоимением *I*?", uz = "*be* ning qaysi shakli faqat *I* bilan ishlatiladi?" },
       why = { en = "With I, always use am: I am a student in Tashkent.", ru = "С местоимением *I* всегда используется *am*: *I am a student in Tashkent.*", uz = "*I* olmoshi bilan har doim *am* ishlatiladi: *I am a student in Tashkent.*" },
     },
     b.bank_task "choice" {
@@ -75,7 +75,7 @@ in
       stimulus = "You ___ very good at football.",
       answer = "are",
       options = [{ text = "is", misconception = "en.mis.be.wrong-person" }, { text = "am", misconception = "en.mis.be.wrong-person" }, { text = "be", misconception = "en.mis.be.uninflected-base" }],
-      hint = { en = "Check the subject You: does it take am, is, or are?", ru = "Посмотрите на подлежащее You: с ним ставится am, is или are?", uz = "*You* egasiga qarang: u bilan *am*, *is* yoki *are* keladimi?" },
+      hint = { en = "Check the subject You: does it take am, is, or are?", ru = "Посмотрите на подлежащее *You*: с ним ставится *am*, *is* или *are*?", uz = "*You* egasiga qarang: u bilan *am*, *is* yoki *are* keladimi?" },
       why = { en = "With you, always use are: You are very good at football.", ru = "С местоимением *you* всегда ставится *are*: *You are very good at football.*", uz = "*you* olmoshi bilan har doim *are* ishlatiladi: *You are very good at football.*" },
     },
     b.bank_task "choice" {
@@ -87,7 +87,7 @@ in
       stimulus = "The shop ___ open every day.",
       answer = "is",
       options = [{ text = "are", misconception = "en.mis.be.wrong-person" }, { text = "—", misconception = "en.mis.be.drop-copula" }, { text = "be", misconception = "en.mis.be.uninflected-base" }],
-      hint = { en = "Replace The shop with a pronoun: is it it or they?", ru = "Замените The shop на местоимение: это it или they?", uz = "*The shop* soʻzini olmosh bilan almashtiring: bu *it* mi yoki *they* mi?" },
+      hint = { en = "Replace The shop with a pronoun: is it it or they?", ru = "Замените *The shop* на местоимение: это *it* или *they*?", uz = "*The shop* soʻzini olmosh bilan almashtiring: bu *it* mi yoki *they* mi?" },
       why = { en = "The shop is singular (it), so use is: The shop is open every day.", ru = "*The shop* — единственное число (*it*), поэтому нужен глагол *is*: *The shop is open every day.*", uz = "*The shop* — birlikda (*it*), shuning uchun *is* ishlatiladi: *The shop is open every day.*" },
     },
     b.bank_task "choice" {
@@ -99,7 +99,7 @@ in
       stimulus = "These buses ___ always full in the morning.",
       answer = "are",
       options = [{ text = "is", misconception = "en.mis.be.wrong-person" }, { text = "—", misconception = "en.mis.be.drop-copula" }, { text = "be", misconception = "en.mis.be.uninflected-base" }],
-      hint = { en = "Look at the plural subject These buses.", ru = "Обратите внимание на множественное число подлежащего These buses.", uz = "Koʻplikdagi *These buses* egasiga eʼtibor bering." },
+      hint = { en = "Look at the plural subject These buses.", ru = "Обратите внимание на множественное число подлежащего *These buses*.", uz = "Koʻplikdagi *These buses* egasiga eʼtibor bering." },
       why = { en = "The words *these buses* are plural (they), so use are: These buses are always full in the morning.", ru = "*These buses* — множественное число (*they*), поэтому нужна форма *are*: *These buses are always full in the morning.*", uz = "*These buses* — koʻplik (*they*), shuning uchun *are* shakli ishlatiladi: *These buses are always full in the morning.*" },
     },
     b.bank_task "choice" {
@@ -111,7 +111,7 @@ in
       stimulus = "Ali and his sister ___ in the same class.",
       answer = "are",
       options = [{ text = "is", misconception = "en.mis.be.wrong-person" }, { text = "am", misconception = "en.mis.be.wrong-person" }, { text = "be", misconception = "en.mis.be.uninflected-base" }],
-      hint = { en = "Count how many people are in the subject: Ali and his sister.", ru = "Посчитайте, сколько человек в подлежащем Ali and his sister.", uz = "*Ali and his sister* egasida nechta odam borligini sanang." },
+      hint = { en = "Count how many people are in the subject: Ali and his sister.", ru = "Посчитайте, сколько человек в подлежащем *Ali and his sister*.", uz = "*Ali and his sister* egasida nechta odam borligini sanang." },
       why = { en = "Ali and his sister are two people (they), so use are: Ali and his sister are in the same class.", ru = "*Ali and his sister* — это два человека (*they*), поэтому ставится *are*: *Ali and his sister are in the same class.*", uz = "*Ali and his sister* — ikki kishi (*they*), shuning uchun *are* ishlatiladi: *Ali and his sister are in the same class.*" },
     },
     b.bank_task "gap_fill" {
@@ -124,7 +124,7 @@ in
       answer = "am",
       accepted = ["am", "'m"],
       expected_wrong = [{ pattern = "is", misconception = "en.mis.be.wrong-person" }, { pattern = "be", misconception = "en.mis.be.uninflected-base" }],
-      hint = { en = "Change be to the present form that matches I.", ru = "Измените глагол be на форму настоящего времени для местоимения I.", uz = "*be* ni *I* ga mos keladigan hozirgi zamon shakliga oʻzgartiring." },
+      hint = { en = "Change be to the present form that matches I.", ru = "Измените глагол *be* на форму настоящего времени для местоимения *I*.", uz = "*be* ni *I* ga mos keladigan hozirgi zamon shakliga oʻzgartiring." },
       why = { en = "With I use am: I am at home now.", ru = "С местоимением *I* используется форма *am*: *I am at home now.*", uz = "*I* bilan *am* shakli ishlatiladi: *I am at home now.*" },
     },
     b.bank_task "gap_fill" {
@@ -137,7 +137,7 @@ in
       answer = "is",
       accepted = ["is", "'s"],
       expected_wrong = [{ pattern = "are", misconception = "en.mis.be.wrong-person" }, { pattern = "be", misconception = "en.mis.be.uninflected-base" }],
-      hint = { en = "Which present form of be goes with he, she, and it?", ru = "Какая форма глагола be в настоящем времени используется с he, she и it?", uz = "Hozirgi zamonda *he*, *she* va *it* bilan *be* ning qaysi shakli keladi?" },
+      hint = { en = "Which present form of be goes with he, she, and it?", ru = "Какая форма глагола *be* в настоящем времени используется с *he*, *she* и *it*?", uz = "Hozirgi zamonda *he*, *she* va *it* bilan *be* ning qaysi shakli keladi?" },
       why = { en = "With she use is: She is our English teacher.", ru = "С местоимением *she* ставится *is*: *She is our English teacher.*", uz = "*she* bilan *is* ishlatiladi: *She is our English teacher.*" },
     },
     b.bank_task "gap_fill" {
@@ -150,7 +150,7 @@ in
       answer = "are",
       accepted = ["are", "'re"],
       expected_wrong = [{ pattern = "is", misconception = "en.mis.be.wrong-person" }, { pattern = "am", misconception = "en.mis.be.wrong-person" }],
-      hint = { en = "Who is it about: I, he/she/it, or you/we/they?", ru = "О ком речь: I, he/she/it или you/we/they?", uz = "Kim haqida: I, he/she/it yoki you/we/they?" },
+      hint = { en = "Who is it about: I, he/she/it, or you/we/they?", ru = "О ком речь: *I*, *he/she/it* или *you/we/they*?", uz = "Kim haqida: I, he/she/it yoki you/we/they?" },
       why = { en = "With we use are: We are late again.", ru = "С *we* ставится *are*: *We are late again.*", uz = "*We* bilan *are* ishlatiladi: *We are late again.*" },
     },
     b.bank_task "gap_fill" {
@@ -163,7 +163,7 @@ in
       answer = "is",
       accepted = ["is", "'s"],
       expected_wrong = [{ pattern = "are", misconception = "en.mis.be.wrong-person" }, { pattern = "be", misconception = "en.mis.be.uninflected-base" }],
-      hint = { en = "The weather is singular (it). Choose the matching form of be.", ru = "Слово weather — единственное число (it). Выберите нужную форму be.", uz = "*The weather* birlikda (*it*). *be* ning mos shaklini tanlang." },
+      hint = { en = "The weather is singular (it). Choose the matching form of be.", ru = "Слово *weather* — единственное число (*it*). Выберите нужную форму *be*.", uz = "*The weather* birlikda (*it*). *be* ning mos shaklini tanlang." },
       why = { en = "The weather equals it, which takes is: The weather is warm in spring.", ru = "*The weather* — это *it*, поэтому используется *is*: *The weather is warm in spring.*", uz = "*The weather* — bu *it*, shuning uchun *is* ishlatiladi: *The weather is warm in spring.*" },
     },
     b.bank_task "gap_fill" {
@@ -176,7 +176,7 @@ in
       answer = "are",
       accepted = ["are"],
       expected_wrong = [{ pattern = "am", misconception = "en.mis.be.wrong-person" }, { pattern = "is", misconception = "en.mis.be.wrong-person" }],
-      hint = { en = "Look at the whole subject My mother and I, not just the word I.", ru = "Смотрите на всё подлежащее My mother and I, а не только на слово I.", uz = "Faqat *I* soʻziga emas, butun *My mother and I* egasiga qarang." },
+      hint = { en = "Look at the whole subject My mother and I, not just the word I.", ru = "Смотрите на всё подлежащее *My mother and I*, а не только на слово *I*.", uz = "Faqat *I* soʻziga emas, butun *My mother and I* egasiga qarang." },
       why = { en = "My mother and I equals we, so use are: My mother and I are in the supermarket now.", ru = "*My mother and I* — это *we* («мы»), поэтому нужна форма *are*: *My mother and I are in the supermarket now.*", uz = "*My mother and I* — bu *we* («biz»), shuning uchun *are* ishlatiladi: *My mother and I are in the supermarket now.*" },
     },
     b.bank_task "gap_fill" {

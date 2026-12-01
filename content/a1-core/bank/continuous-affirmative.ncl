@@ -44,13 +44,13 @@ in
   ],
   explanations = [
     micro "en.mis.continuous.missing-ing" "continuous-missing-ing" "en" "After *am*, *is*, or *are* in the present continuous, add *-ing* to the main verb (*I am reading*, not *I am read*).",
-    micro "en.mis.continuous.missing-ing" "continuous-missing-ing" "ru" "В Present Continuous после *am*, *is* или *are* к глаголу добавляется *-ing* (*I am reading*, а не *I am read*).",
+    micro "en.mis.continuous.missing-ing" "continuous-missing-ing" "ru" "В *Present Continuous* после *am*, *is* или *are* к глаголу добавляется *-ing* (*I am reading*, а не *I am read*).",
     micro "en.mis.continuous.missing-ing" "continuous-missing-ing" "uz" "Present Continuous zamonida *am*, *is* yoki *are* dan keyin feʼlga *-ing* qoʻshiladi (*I am read* emas, *I am reading*).",
     micro "en.mis.continuous.ing-spelling" "continuous-ing-spelling" "en" "Drop silent *-e* before *-ing* (*write* — *writing*) and double a single final consonant after one short vowel (*sit* — *sitting*, *run* — *running*).",
     micro "en.mis.continuous.ing-spelling" "continuous-ing-spelling" "ru" "Немая *-e* перед *-ing* убирается (*write* — *writing*), а одиночная согласная после краткой гласной удваивается (*sit* — *sitting*, *run* — *running*).",
     micro "en.mis.continuous.ing-spelling" "continuous-ing-spelling" "uz" "*-ing* dan oldin talaffuz qilinmaydigan *-e* tushib qoladi (*write* — *writing*), qisqa unlidan keyingi bitta undosh esa ikkilanadi (*sit* — *sitting*, *run* — *running*).",
     micro "en.mis.continuous.simple-for-now" "continuous-simple-for-now" "en" "For an action happening now (*now*, *at the moment*, *Look!*), use am/is/are + -ing: *It is raining*, not *It rains*.",
-    micro "en.mis.continuous.simple-for-now" "continuous-simple-for-now" "ru" "Для действия, которое идёт сейчас (*now*, *at the moment*, *Look!*), нужно am/is/are + -ing: *It is raining*, а не *It rains*. В русском для этого нет отдельной формы.",
+    micro "en.mis.continuous.simple-for-now" "continuous-simple-for-now" "ru" "Для действия, которое идёт сейчас (*now*, *at the moment*, *Look!*), нужно *am/is/are* + *-ing*: *It is raining*, а не *It rains*. В русском для этого нет отдельной формы.",
     micro "en.mis.continuous.simple-for-now" "continuous-simple-for-now" "uz" "Hozir boʻlayotgan harakat uchun (*now*, *at the moment*, *Look!*) am/is/are + -ing ishlatiladi: *It rains* emas, *It is raining*.",
   ],
   items = [
@@ -64,7 +64,7 @@ in
       answer = "am reading",
       version = 2,
       options = [{ text = "reading", misconception = "en.mis.present.bare-ing-without-be" }, { text = "read", misconception = "en.mis.continuous.simple-for-now", confuses_with = "en.gram.present-simple.affirmative" }, { text = "is reading", misconception = "en.mis.be.wrong-person" }],
-      hint = { en = "Right now marks an action happening at this moment, and I needs am before the -ing verb.", ru = "Слова right now указывают на действие прямо сейчас, а перед глаголом на -ing для I нужен am.", uz = "*right now* ayni damdagi harakatni bildiradi, *I* dan keyin esa *-ing* li feʼldan oldin *am* kerak." },
+      hint = { en = "Right now marks an action happening at this moment, and I needs am before the -ing verb.", ru = "Слова *right now* указывают на действие прямо сейчас, а перед глаголом на *-ing* для *I* нужен *am*.", uz = "*right now* ayni damdagi harakatni bildiradi, *I* dan keyin esa *-ing* li feʼldan oldin *am* kerak." },
       why = { en = "For an action happening right now with I, use am + verb-ing: I am reading an English book right now.", ru = "Для действия, которое идёт *right now*, с *I* ставится *am* + глагол с *-ing*: *I am reading an English book right now.*", uz = "*right now* sodir boʻlayotgan harakat uchun *I* bilan *am* + *-ing* shakli ishlatiladi: *I am reading an English book right now.*" },
     },
     b.bank_task "choice" {
@@ -77,7 +77,7 @@ in
       answer = "is coming",
       version = 2,
       options = [{ text = "comes", misconception = "en.mis.continuous.simple-for-now" }, { text = "coming", misconception = "en.mis.present.bare-ing-without-be" }, { text = "is come", misconception = "en.mis.continuous.missing-ing" }],
-      hint = { en = "Look! and now show that the action is happening at this moment.", ru = "Look! и now показывают, что действие происходит прямо сейчас.", uz = "*Look!* va *now* harakat ayni paytda boʻlayotganini koʻrsatadi." },
+      hint = { en = "Look! and now show that the action is happening at this moment.", ru = "*Look!* и *now* показывают, что действие происходит прямо сейчас.", uz = "*Look!* va *now* harakat ayni paytda boʻlayotganini koʻrsatadi." },
       why = { en = "Look! and now show an action happening at this moment: is + coming. Look! The red bus is coming to our stop now.", ru = "Look! и now показывают действие прямо сейчас: *is* + *coming*. *Look! The red bus is coming to our stop now.*", uz = "*Look!* va *now* ayni paytdagi harakatni koʻrsatadi: *is* + *coming*. *Look! The red bus is coming to our stop now.*" },
     },
     b.bank_task "choice" {
@@ -89,7 +89,7 @@ in
       stimulus = "Listen! Our English teacher ___ to the class now.",
       answer = "is speaking",
       options = [{ text = "are speaking", misconception = "en.mis.be.wrong-person" }, { text = "is speak", misconception = "en.mis.continuous.missing-ing" }, { text = "speaking", misconception = "en.mis.present.bare-ing-without-be" }],
-      hint = { en = "Our English teacher is singular (he/she), and the main verb needs -ing.", ru = "Our English teacher — единственное число (he/she), а смысловому глаголу нужно окончание -ing.", uz = "*Our English teacher* — birlikda (*he/she*), asosiy feʼlga esa *-ing* qoʻshimchasi kerak." },
+      hint = { en = "Our English teacher is singular (he/she), and the main verb needs -ing.", ru = "*Our English teacher* — единственное число (*he/she*), а смысловому глаголу нужно окончание *-ing*.", uz = "*Our English teacher* — birlikda (*he/she*), asosiy feʼlga esa *-ing* qoʻshimchasi kerak." },
       why = { en = "Our English teacher is singular (he/she), so use is + speaking: Listen! Our English teacher is speaking to the class now.", ru = "*Our English teacher* — единственное число (*he/she*), поэтому ставится *is speaking*: *Listen! Our English teacher is speaking to the class now.*", uz = "*Our English teacher* — birlikda (*he/she*), shuning uchun *is speaking* ishlatiladi: *Listen! Our English teacher is speaking to the class now.*" },
     },
     b.bank_task "choice" {
@@ -102,7 +102,7 @@ in
       answer = "are playing",
       version = 2,
       options = [{ text = "play", misconception = "en.mis.continuous.simple-for-now", confuses_with = "en.gram.present-simple.affirmative" }, { text = "playing", misconception = "en.mis.present.bare-ing-without-be" }, { text = "are play", misconception = "en.mis.continuous.missing-ing" }],
-      hint = { en = "At the moment marks an action in progress now, and They needs are.", ru = "Слова at the moment указывают на действие сейчас, а с They нужен глагол are.", uz = "*at the moment* hozir davom etayotgan harakatni bildiradi, *They* bilan esa *are* kerak." },
+      hint = { en = "At the moment marks an action in progress now, and They needs are.", ru = "Слова *at the moment* указывают на действие сейчас, а с *They* нужен глагол *are*.", uz = "*at the moment* hozir davom etayotgan harakatni bildiradi, *They* bilan esa *are* kerak." },
       why = { en = "With They and at the moment, use are + playing: They are playing football in the school yard at the moment.", ru = "С *They* и словами *at the moment* используется *are playing*: *They are playing football in the school yard at the moment.*", uz = "*They* va *at the moment* bilan *are playing* ishlatiladi: *They are playing football in the school yard at the moment.*" },
     },
     b.bank_task "choice" {
@@ -114,7 +114,7 @@ in
       stimulus = "My mother and sister ___ dinner in the kitchen now.",
       answer = "are cooking",
       options = [{ text = "is cooking", misconception = "en.mis.be.wrong-person" }, { text = "are cook", misconception = "en.mis.continuous.missing-ing" }, { text = "cooking", misconception = "en.mis.present.bare-ing-without-be" }],
-      hint = { en = "My mother and sister are two people (they). What does the verb need for an action happening now?", ru = "My mother and sister — два человека (they). Что нужно глаголу для действия, которое идёт сейчас?", uz = "*My mother and sister* — ikki kishi (*they*). Hozir boʻlayotgan harakat uchun feʼlga nima kerak?" },
+      hint = { en = "My mother and sister are two people (they). What does the verb need for an action happening now?", ru = "*My mother and sister* — два человека (*they*). Что нужно глаголу для действия, которое идёт сейчас?", uz = "*My mother and sister* — ikki kishi (*they*). Hozir boʻlayotgan harakat uchun feʼlga nima kerak?" },
       why = { en = "My mother and sister equals they, so use are cooking: My mother and sister are cooking dinner in the kitchen now.", ru = "*My mother and sister* — это *they*, поэтому ставится *are cooking*: *My mother and sister are cooking dinner in the kitchen now.*", uz = "*My mother and sister* — bu *they*, shuning uchun *are cooking* ishlatiladi: *My mother and sister are cooking dinner in the kitchen now.*" },
     },
     b.bank_task "choice" {
@@ -127,7 +127,7 @@ in
       answer = "is raining",
       version = 2,
       options = [{ text = "rains", misconception = "en.mis.continuous.simple-for-now", confuses_with = "en.gram.present-simple.affirmative" }, { text = "is rain", misconception = "en.mis.continuous.missing-ing" }, { text = "raining", misconception = "en.mis.present.bare-ing-without-be" }],
-      hint = { en = "Look! and right now show the rain is falling at this moment.", ru = "Слова Look! и right now показывают, что дождь идёт прямо сейчас.", uz = "*Look!* va *right now* soʻzlari yomgʻir ayni damda yogʻayotganini bildiradi." },
+      hint = { en = "Look! and right now show the rain is falling at this moment.", ru = "Слова *Look!* и *right now* показывают, что дождь идёт прямо сейчас.", uz = "*Look!* va *right now* soʻzlari yomgʻir ayni damda yogʻayotganini bildiradi." },
       why = { en = "With It and right now, use is + raining: Look! It is raining very hard in Tashkent right now.", ru = "С *It* и *right now* используется *is raining*: *Look! It is raining very hard in Tashkent right now.*", uz = "*It* va *right now* bilan *is raining* ishlatiladi: *Look! It is raining very hard in Tashkent right now.*" },
     },
     b.bank_task "gap_fill" {
@@ -141,7 +141,7 @@ in
       version = 2,
       accepted = ["am walking", "'m walking"],
       expected_wrong = [{ pattern = "walking", misconception = "en.mis.present.bare-ing-without-be" }, { pattern = "walk", misconception = "en.mis.continuous.simple-for-now", confuses_with = "en.gram.present-simple.affirmative" }],
-      hint = { en = "Right now shows an action in progress. Which two parts does the verb need with I?", ru = "Right now — действие идёт сейчас. Из каких двух частей состоит глагол с I?", uz = "*Right now* — harakat hozir davom etmoqda. *I* bilan feʼl qaysi ikki qismdan iborat?" },
+      hint = { en = "Right now shows an action in progress. Which two parts does the verb need with I?", ru = "*Right now* — действие идёт сейчас. Из каких двух частей состоит глагол с *I*?", uz = "*Right now* — harakat hozir davom etmoqda. *I* bilan feʼl qaysi ikki qismdan iborat?" },
       why = { en = "With I and right now, use am walking: I am walking to the market right now.", ru = "С *I* для действия *right now* ставится *am walking*: *I am walking to the market right now.*", uz = "*I* bilan *right now* harakati uchun *am walking* ishlatiladi: *I am walking to the market right now.*" },
     },
     b.bank_task "gap_fill" {
@@ -154,7 +154,7 @@ in
       answer = "is drinking",
       accepted = ["is drinking", "'s drinking"],
       expected_wrong = [{ pattern = "drinking", misconception = "en.mis.present.bare-ing-without-be" }, { pattern = "are drinking", misconception = "en.mis.be.wrong-person" }],
-      hint = { en = "At the moment shows an action in progress. Which two parts does the verb need with She?", ru = "At the moment — действие идёт сейчас. Из каких двух частей состоит глагол с She?", uz = "*At the moment* — harakat hozir davom etmoqda. *She* bilan feʼl qaysi ikki qismdan iborat?" },
+      hint = { en = "At the moment shows an action in progress. Which two parts does the verb need with She?", ru = "*At the moment* — действие идёт сейчас. Из каких двух частей состоит глагол с *She*?", uz = "*At the moment* — harakat hozir davom etmoqda. *She* bilan feʼl qaysi ikki qismdan iborat?" },
       why = { en = "With She and at the moment, use is drinking: She is drinking hot green tea at the moment.", ru = "С *She* и словами *at the moment* используется *is drinking*: *She is drinking hot green tea at the moment.*", uz = "*She* va *at the moment* bilan *is drinking* ishlatiladi: *She is drinking hot green tea at the moment.*" },
     },
     b.bank_task "gap_fill" {
@@ -167,7 +167,7 @@ in
       answer = "are sitting",
       accepted = ["are sitting", "'re sitting"],
       expected_wrong = [{ pattern = "are siting", misconception = "en.mis.continuous.ing-spelling" }, { pattern = "sitting", misconception = "en.mis.present.bare-ing-without-be" }],
-      hint = { en = "Which two parts does the verb need with We? Check the spelling: sit ends in one vowel + t.", ru = "Из каких двух частей состоит глагол с We? Проверьте написание: sit кончается на одну гласную и t.", uz = "*We* bilan feʼl qaysi ikki qismdan iborat? Imloga qarang: *sit* bitta unli va *t* bilan tugaydi." },
+      hint = { en = "Which two parts does the verb need with We? Check the spelling: sit ends in one vowel + t.", ru = "Из каких двух частей состоит глагол с *We*? Проверьте написание: *sit* кончается на одну гласную и *t*.", uz = "*We* bilan feʼl qaysi ikki qismdan iborat? Imloga qarang: *sit* bitta unli va *t* bilan tugaydi." },
       why = { en = "With We, use are, and double t in sit before -ing: We are sitting on the blue bus now.", ru = "С *We* ставится *are*, а в *sit* перед *-ing* удваивается *t*: *We are sitting on the blue bus now.*", uz = "*We* bilan *are* ishlatiladi, *sit* da esa *-ing* dan oldin *t* ikkilanadi: *We are sitting on the blue bus now.*" },
     },
     b.bank_task "gap_fill" {
@@ -180,7 +180,7 @@ in
       answer = "is writing",
       accepted = ["is writing", "'s writing"],
       expected_wrong = [{ pattern = "is writeing", misconception = "en.mis.continuous.ing-spelling" }, { pattern = "is write", misconception = "en.mis.continuous.missing-ing" }],
-      hint = { en = "Which two parts does the verb need with He? Check what happens to the final -e of write.", ru = "Из каких двух частей состоит глагол с He? Проверьте, что происходит с -e на конце write.", uz = "*He* bilan feʼl qaysi ikki qismdan iborat? *write* oxiridagi *-e* ga nima boʻlishini tekshiring." },
+      hint = { en = "Which two parts does the verb need with He? Check what happens to the final -e of write.", ru = "Из каких двух частей состоит глагол с *He*? Проверьте, что происходит с *-e* на конце *write*.", uz = "*He* bilan feʼl qaysi ikki qismdan iborat? *write* oxiridagi *-e* ga nima boʻlishini tekshiring." },
       why = { en = "With He, use is, and drop -e in write before -ing: He is writing new English words in his notebook now.", ru = "С *He* ставится *is*, а буква *-e* в *write* убирается перед *-ing*: *He is writing new English words in his notebook now.*", uz = "*He* bilan *is* ishlatiladi, *write* dagi *-e* esa *-ing* dan oldin tushib qoladi: *He is writing new English words in his notebook now.*" },
     },
     b.bank_task "gap_fill" {
@@ -193,7 +193,7 @@ in
       answer = "are running",
       accepted = ["are running"],
       expected_wrong = [{ pattern = "are runing", misconception = "en.mis.continuous.ing-spelling" }, { pattern = "is running", misconception = "en.mis.be.wrong-person" }],
-      hint = { en = "The words *the boys* are plural (they). Check the spelling: run ends in one vowel + n.", ru = "The boys — множественное число (they). Проверьте написание: run кончается на одну гласную и n.", uz = "*The boys* — koʻplik (*they*). Imloga qarang: *run* bitta unli va *n* bilan tugaydi." },
+      hint = { en = "The words *the boys* are plural (they). Check the spelling: run ends in one vowel + n.", ru = "*The boys* — множественное число (*they*). Проверьте написание: *run* кончается на одну гласную и *n*.", uz = "*The boys* — koʻplik (*they*). Imloga qarang: *run* bitta unli va *n* bilan tugaydi." },
       why = { en = "The boys equals they, so use are, and double n in run: Look! The boys are running across the football field now.", ru = "*The boys* — это *they*, поэтому ставится *are*, а в *run* удваивается *n*: *Look! The boys are running across the football field now.*", uz = "*The boys* — bu *they*, shuning uchun *are* ishlatiladi va *run* da *n* ikkilanadi: *Look! The boys are running across the football field now.*" },
     },
     b.bank_task "gap_fill" {
@@ -207,7 +207,7 @@ in
       version = 2,
       accepted = ["is working", "'s working"],
       expected_wrong = [{ pattern = "works", misconception = "en.mis.continuous.simple-for-now", confuses_with = "en.gram.present-simple.affirmative" }, { pattern = "working", misconception = "en.mis.present.bare-ing-without-be" }],
-      hint = { en = "My father is he, and right now points to an action happening now.", ru = "My father — это he, а слова right now указывают на действие в момент речи.", uz = "*My father* — bu *he*, *right now* esa nutq paytidagi harakatni bildiradi." },
+      hint = { en = "My father is he, and right now points to an action happening now.", ru = "*My father* — это *he*, а слова *right now* указывают на действие в момент речи.", uz = "*My father* — bu *he*, *right now* esa nutq paytidagi harakatni bildiradi." },
       why = { en = "My father is he, and right now marks a current action, so use is working: My father is working in his office right now.", ru = "*My father* — это *he*, а *right now* обозначает действие сейчас, поэтому нужно *is working*: *My father is working in his office right now.*", uz = "*My father* — bu *he*, *right now* esa hozirgi harakatni bildiradi, shuning uchun *is working* ishlatiladi: *My father is working in his office right now.*" },
     },
   ],

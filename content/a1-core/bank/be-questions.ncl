@@ -26,7 +26,7 @@ in
   ],
   explanations = [
     micro "en.mis.be.do-support-question" "be-do-support-question" "en" "Before a noun, an adjective, a place or an -ing verb, a question starts with Am, Is or Are, not Do or Does: *Is she at home?*, *Is he working?*",
-    micro "en.mis.be.do-support-question" "be-do-support-question" "ru" "Перед существительным, прилагательным, указанием места или глаголом с -ing вопрос начинается с Am, Is или Are, а не с Do или Does: *Is she at home?*, *Is he working?*",
+    micro "en.mis.be.do-support-question" "be-do-support-question" "ru" "Перед существительным, прилагательным, указанием места или глаголом с *-ing* вопрос начинается с *Am*, *Is* или *Are*, а не с *Do* или *Does*: *Is she at home?*, *Is he working?*",
     micro "en.mis.be.do-support-question" "be-do-support-question" "uz" "Ot, sifat, joyni bildiruvchi soʻz yoki *-ing* li feʼl bilan savol *Do* yoki *Does* bilan emas, *Am*, *Is* yoki *Are* bilan boshlanadi: *Is she at home?*, *Is he working?*",
   ],
   items = [
@@ -39,7 +39,7 @@ in
       stimulus = "___ you ready for school?",
       answer = "Are",
       options = [{ text = "Is", misconception = "en.mis.be.wrong-person" }, { text = "Do", misconception = "en.mis.be.do-support-question" }, { text = "Am", misconception = "en.mis.be.wrong-person" }],
-      hint = { en = "Ready is an adjective, and the subject is you.", ru = "Ready — прилагательное, а подлежащее — you.", uz = "*Ready* — sifat, ega esa *you*." },
+      hint = { en = "Ready is an adjective, and the subject is you.", ru = "*Ready* — прилагательное, а подлежащее — *you*.", uz = "*Ready* — sifat, ega esa *you*." },
       why = { en = "Put Are before you with the adjective ready: Are you ready for school?", ru = "Перед *you* с прилагательным *ready* ставится *Are*: *Are you ready for school?*", uz = "*ready* sifati bilan *you* dan oldin *Are* qoʻyiladi: *Are you ready for school?*" },
     },
     b.bank_task "choice" {
@@ -51,7 +51,7 @@ in
       stimulus = "___ she at home now?",
       answer = "Is",
       options = [{ text = "Are", misconception = "en.mis.be.wrong-person" }, { text = "Does", misconception = "en.mis.be.do-support-question" }, { text = "Do", misconception = "en.mis.be.do-support-question" }],
-      hint = { en = "Check the subject she and notice there is no action verb.", ru = "Посмотрите на подлежащее she и обратите внимание, что глагола действия здесь нет.", uz = "*she* egasiga qarang va gapda harakat feʼli yoʻqligiga eʼtibor bering." },
+      hint = { en = "Check the subject she and notice there is no action verb.", ru = "Посмотрите на подлежащее *she* и обратите внимание, что глагола действия здесь нет.", uz = "*she* egasiga qarang va gapda harakat feʼli yoʻqligiga eʼtibor bering." },
       why = { en = "With she, put Is at the start of the question: Is she at home now?", ru = "С местоимением *she* вопрос начинается с *Is*: *Is she at home now?*", uz = "*she* olmoshi bilan savol *Is* bilan boshlanadi: *Is she at home now?*" },
     },
     b.bank_task "choice" {
@@ -63,7 +63,7 @@ in
       stimulus = "Where ___ my school bag?",
       answer = "is",
       options = [{ text = "are", misconception = "en.mis.be.wrong-person" }, { text = "—", misconception = "en.mis.be.drop-copula" }, { text = "does", misconception = "en.mis.be.do-support-question" }],
-      hint = { en = "A question needs a verb, and my school bag is singular (it).", ru = "В вопросе нужен глагол, а my school bag — единственное число (it).", uz = "Savolda feʼl kerak, *my school bag* esa birlikda (*it*)." },
+      hint = { en = "A question needs a verb, and my school bag is singular (it).", ru = "В вопросе нужен глагол, а *my school bag* — единственное число (*it*).", uz = "Savolda feʼl kerak, *my school bag* esa birlikda (*it*)." },
       why = { en = "My school bag is singular (it), so put is after Where: Where is my school bag?", ru = "*My school bag* — единственное число (*it*), поэтому после *Where* ставится *is*: *Where is my school bag?*", uz = "*My school bag* — birlikda (*it*), shuning uchun *Where* dan keyin *is* keladi: *Where is my school bag?*" },
     },
     b.bank_task "choice" {
@@ -75,7 +75,7 @@ in
       stimulus = "Where ___ your parents from?",
       answer = "are",
       options = [{ text = "is", misconception = "en.mis.be.wrong-person" }, { text = "do", misconception = "en.mis.be.do-support-question" }, { text = "does", misconception = "en.mis.be.do-support-question" }],
-      hint = { en = "Look at the subject after the blank: the words *your parents* are plural (they).", ru = "Посмотрите на подлежащее после пропуска: your parents — множественное число (they).", uz = "Boʻsh joydan keyingi egaga qarang: *your parents* — koʻplik (*they*)." },
+      hint = { en = "Look at the subject after the blank: the words *your parents* are plural (they).", ru = "Посмотрите на подлежащее после пропуска: *your parents* — множественное число (*they*).", uz = "Boʻsh joydan keyingi egaga qarang: *your parents* — koʻplik (*they*)." },
       why = { en = "The words *your parents* are plural (they), so use are before the subject: Where are your parents from?", ru = "*Your parents* — множественное число (*they*), поэтому перед подлежащим ставится *are*: *Where are your parents from?*", uz = "*Your parents* — koʻplik (*they*), shuning uchun egadan oldin *are* qoʻyiladi: *Where are your parents from?*" },
     },
     b.bank_task "choice" {
@@ -87,7 +87,7 @@ in
       stimulus = "___ the new English books on your desk?",
       answer = "Are",
       options = [{ text = "Is", misconception = "en.mis.be.wrong-person" }, { text = "Do", misconception = "en.mis.be.do-support-question" }, { text = "Does", misconception = "en.mis.be.do-support-question" }],
-      hint = { en = "Find the main noun in the subject: the word *books* is plural.", ru = "Найдите главное слово в подлежащем: books — множественное число.", uz = "Egadagi asosiy soʻzni toping: *books* — koʻplikda." },
+      hint = { en = "Find the main noun in the subject: the word *books* is plural.", ru = "Найдите главное слово в подлежащем: *books* — множественное число.", uz = "Egadagi asosiy soʻzni toping: *books* — koʻplikda." },
       why = { en = "The subject the new English books is plural (they), so start with Are: Are the new English books on your desk?", ru = "Подлежащее *the new English books* стоит во множественном числе (*they*), поэтому вопрос начинается с *Are*: *Are the new English books on your desk?*", uz = "*the new English books* egasi koʻplikda (*they*), shuning uchun savol *Are* bilan boshlanadi: *Are the new English books on your desk?*" },
     },
     b.bank_task "choice" {
@@ -99,7 +99,7 @@ in
       stimulus = "How old ___ your little sister now?",
       answer = "is",
       options = [{ text = "are", misconception = "en.mis.be.wrong-person" }, { text = "does", misconception = "en.mis.be.do-support-question" }, { text = "do", misconception = "en.mis.be.do-support-question" }],
-      hint = { en = "Age uses the verb be in English, and your little sister is she.", ru = "Возраст в английском передаётся через глагол be, а your little sister — это she.", uz = "Ingliz tilida yosh *be* feʼli bilan aytiladi, *your little sister* esa *she*." },
+      hint = { en = "Age uses the verb be in English, and your little sister is she.", ru = "Возраст в английском передаётся через глагол *be*, а *your little sister* — это *she*.", uz = "Ingliz tilida yosh *be* feʼli bilan aytiladi, *your little sister* esa *she*." },
       why = { en = "With your little sister (she), use is after How old: How old is your little sister now?", ru = "С подлежащим *your little sister* (*she*) после *How old* ставится *is*: *How old is your little sister now?*", uz = "*your little sister* (*she*) bilan *How old* dan keyin *is* keladi: *How old is your little sister now?*" },
     },
     b.bank_task "gap_fill" {
@@ -112,7 +112,7 @@ in
       answer = "Am",
       accepted = ["Am", "am"],
       expected_wrong = [{ pattern = "Is", misconception = "en.mis.be.wrong-person" }, { pattern = "Do", misconception = "en.mis.be.do-support-question" }],
-      hint = { en = "Put the present form of be for I before the subject.", ru = "Поставьте форму глагола be для I перед подлежащим.", uz = "*I* uchun *be* shaklini egadan oldin qoʻying." },
+      hint = { en = "Put the present form of be for I before the subject.", ru = "Поставьте форму глагола *be* для *I* перед подлежащим.", uz = "*I* uchun *be* shaklini egadan oldin qoʻying." },
       why = { en = "With I, start the question with Am: Am I in the right classroom?", ru = "С местоимением *I* вопрос начинается с *Am*: *Am I in the right classroom?*", uz = "*I* bilan savol *Am* dan boshlanadi: *Am I in the right classroom?*" },
     },
     b.bank_task "gap_fill" {
@@ -125,7 +125,7 @@ in
       answer = "Is",
       accepted = ["Is", "is"],
       expected_wrong = [{ pattern = "Are", misconception = "en.mis.be.wrong-person" }, { pattern = "Does", misconception = "en.mis.be.do-support-question" }],
-      hint = { en = "Your father equals he. Which form of be starts the question?", ru = "Your father — это he. Какая форма глагола be начинает вопрос?", uz = "*Your father* — bu *he*. Savol *be* ning qaysi shakli bilan boshlanadi?" },
+      hint = { en = "Your father equals he. Which form of be starts the question?", ru = "*Your father* — это *he*. Какая форма глагола *be* начинает вопрос?", uz = "*Your father* — bu *he*. Savol *be* ning qaysi shakli bilan boshlanadi?" },
       why = { en = "Your father is he, so start the question with Is: Is your father a doctor?", ru = "*Your father* — это *he*, поэтому в начале вопроса ставится *Is*: *Is your father a doctor?*", uz = "*Your father* — bu *he*, shuning uchun savol boshida *Is* keladi: *Is your father a doctor?*" },
     },
     b.bank_task "gap_fill" {
@@ -138,7 +138,7 @@ in
       answer = "Are they",
       accepted = ["Are they", "are they"],
       expected_wrong = [{ pattern = "They are", misconception = "en.mis.question.word-order" }, { pattern = "Is they", misconception = "en.mis.be.wrong-person" }],
-      hint = { en = "In a question, put the form of be before the subject they.", ru = "В вопросе поставьте форму глагола be перед подлежащим they.", uz = "Savolda *be* shaklini *they* egasidan oldin qoʻying." },
+      hint = { en = "In a question, put the form of be before the subject they.", ru = "В вопросе поставьте форму глагола *be* перед подлежащим *they*.", uz = "Savolda *be* shaklini *they* egasidan oldin qoʻying." },
       why = { en = "Put Are before they to form a question: Are they from Tashkent?", ru = "В вопросе *Are* ставится перед *they*: *Are they from Tashkent?*", uz = "Savol yasash uchun *Are* shakli *they* dan oldin qoʻyiladi: *Are they from Tashkent?*" },
     },
     b.bank_task "gap_fill" {
@@ -164,7 +164,7 @@ in
       answer = "is",
       accepted = ["is"],
       expected_wrong = [{ pattern = "are", misconception = "en.mis.be.wrong-person" }, { pattern = "does", misconception = "en.mis.be.do-support-question" }],
-      hint = { en = "The subject after the blank is the football match (singular, it).", ru = "Подлежащее после пропуска — the football match (единственное число, it).", uz = "Boʻsh joydan keyingi ega — *the football match* (birlikda, *it*)." },
+      hint = { en = "The subject after the blank is the football match (singular, it).", ru = "Подлежащее после пропуска — *the football match* (единственное число, *it*).", uz = "Boʻsh joydan keyingi ega — *the football match* (birlikda, *it*)." },
       why = { en = "The football match is singular (it), so use is after What time: What time is the football match today?", ru = "*The football match* — единственное число (*it*), поэтому после *What time* ставится *is*: *What time is the football match today?*", uz = "*The football match* — birlikda (*it*), shuning uchun *What time* dan keyin *is* keladi: *What time is the football match today?*" },
     },
     b.bank_task "gap_fill" {
@@ -177,7 +177,7 @@ in
       answer = "are your brothers",
       accepted = ["are your brothers"],
       expected_wrong = [{ pattern = "your brothers are", misconception = "en.mis.question.word-order" }, { pattern = "is your brothers", misconception = "en.mis.be.wrong-person" }],
-      hint = { en = "The words *your brothers* are plural (they), and the verb comes before the subject after Where.", ru = "Your brothers — множественное число (they), а в вопросе после Where глагол ставится перед подлежащим.", uz = "*Your brothers* — koʻplik (*they*), *Where* dan keyingi savolda esa feʼl egadan oldin turadi." },
+      hint = { en = "The words *your brothers* are plural (they), and the verb comes before the subject after Where.", ru = "*Your brothers* — множественное число (*they*), а в вопросе после *Where* глагол ставится перед подлежащим.", uz = "*Your brothers* — koʻplik (*they*), *Where* dan keyingi savolda esa feʼl egadan oldin turadi." },
       why = { en = "Put are before the plural subject your brothers: Where are your brothers right now?", ru = "Перед подлежащим во множественном числе *your brothers* ставится *are*: *Where are your brothers right now?*", uz = "Koʻplikdagi *your brothers* egasidan oldin *are* qoʻyiladi: *Where are your brothers right now?*" },
     },
   ],

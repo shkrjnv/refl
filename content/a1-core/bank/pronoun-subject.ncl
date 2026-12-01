@@ -87,7 +87,7 @@ in
       stimulus = "___ play football in the park every Sunday.",
       answer = "They",
       options = [{ text = "Them", misconception = "en.mis.pronoun.object-as-subject" }, { text = "Their", misconception = "en.mis.pronoun.possessive-as-subject" }, { text = "It", misconception = "en.mis.pronoun.wrong-gender-number" }],
-      hint = { en = "Choose the subject form that stands before the verb play.", ru = "Выберите форму подлежащего, которая стоит перед глаголом play.", uz = "*play* soʻzidan oldin ega boʻlib keladigan shaklni tanlang." },
+      hint = { en = "Choose the subject form that stands before the verb play.", ru = "Выберите форму подлежащего, которая стоит перед глаголом *play*.", uz = "*play* soʻzidan oldin ega boʻlib keladigan shaklni tanlang." },
       why = { en = "They is the subject pronoun before play: They play football in the park every Sunday. Them and Their cannot be subjects alone.", ru = "Перед глаголом *play* нужно подлежащее *They*: *They play football in the park every Sunday.* Формы *Them* и *Their* не могут быть подлежащим.", uz = "*play* soʻzidan oldin *They* egasi keladi: *They play football in the park every Sunday.* *Them* va *Their* yolgʻiz ega boʻla olmaydi." },
     },
     b.bank_task "choice" {
@@ -111,7 +111,7 @@ in
       stimulus = "___ am tired after a long day at work.",
       answer = "I",
       options = [{ text = "—", misconception = "en.mis.pronoun.drop-subject" }, { text = "Me", misconception = "en.mis.pronoun.object-as-subject" }, { text = "My", misconception = "en.mis.pronoun.possessive-as-subject" }],
-      hint = { en = "Am needs a subject before it. Which option can be a subject?", ru = "Перед am нужно подлежащее. Какой из вариантов может быть подлежащим?", uz = "*am* dan oldin ega kerak. Qaysi variant ega boʻla oladi?" },
+      hint = { en = "Am needs a subject before it. Which option can be a subject?", ru = "Перед *am* нужно подлежащее. Какой из вариантов может быть подлежащим?", uz = "*am* dan oldin ega kerak. Qaysi variant ega boʻla oladi?" },
       why = { en = "Use the subject pronoun I with am: I am tired after a long day at work. English requires a subject before am.", ru = "С формой *am* всегда ставится подлежащее *I*: *I am tired after a long day at work.* Опускать *I* в английском нельзя.", uz = "*am* bilan har doim *I* egasi keladi: *I am tired after a long day at work.* Ingliz tilida *I* ni tushirib qoldirib boʻlmaydi." },
     },
     b.bank_task "choice" {
@@ -123,7 +123,7 @@ in
       stimulus = "Timur and Ali are brothers, and ___ live near our school.",
       answer = "they",
       options = [{ text = "he", misconception = "en.mis.pronoun.wrong-gender-number" }, { text = "them", misconception = "en.mis.pronoun.object-as-subject" }, { text = "their", misconception = "en.mis.pronoun.possessive-as-subject" }],
-      hint = { en = "How many people are Timur and Ali, and which form stands before live?", ru = "Сколько человек названо в начале предложения и какая форма нужна перед live?", uz = "Gap boshida nechta odam aytilgan va *live* soʻzidan oldin qaysi shakl keladi?" },
+      hint = { en = "How many people are Timur and Ali, and which form stands before live?", ru = "Сколько человек названо в начале предложения и какая форма нужна перед *live*?", uz = "Gap boshida nechta odam aytilgan va *live* soʻzidan oldin qaysi shakl keladi?" },
       why = { en = "Timur and Ali are two people, so use the plural subject pronoun they: they live near our school.", ru = "Тимур и Али — это два человека, поэтому нужно местоимение множественного числа *they*: *they live near our school.*", uz = "Timur va Ali — ikki kishi, shuning uchun koʻplikdagi *they* egasi ishlatiladi: *they live near our school.*" },
     },
     b.bank_task "gap_fill" {
@@ -149,7 +149,7 @@ in
       answer = "he",
       accepted = ["he"],
       expected_wrong = [{ pattern = "him", misconception = "en.mis.pronoun.object-as-subject" }, { pattern = "his", misconception = "en.mis.pronoun.possessive-as-subject" }],
-      hint = { en = "Replace my brother with a subject pronoun before the verb studies.", ru = "Замените my brother на личное местоимение перед глаголом studies.", uz = "*my brother* oʻrniga *studies* soʻzidan oldin keladigan kishilik olmoshini yozing." },
+      hint = { en = "Replace my brother with a subject pronoun before the verb studies.", ru = "Замените *my brother* на личное местоимение перед глаголом *studies*.", uz = "*my brother* oʻrniga *studies* soʻzidan oldin keladigan kishilik olmoshini yozing." },
       why = { en = "My brother is one male person, so use he before studies: he studies in Tashkent.", ru = "*My brother* — мужчина в единственном числе, поэтому перед глаголом нужно *he*: *he studies in Tashkent.*", uz = "*My brother* — birlikdagi erkak kishi, shuning uchun *studies* dan oldin *he* keladi: *he studies in Tashkent.*" },
     },
     b.bank_task "gap_fill" {
@@ -162,7 +162,7 @@ in
       answer = "We",
       accepted = ["We", "we"],
       expected_wrong = [{ pattern = "Us", misconception = "en.mis.pronoun.object-as-subject" }, { pattern = "They", misconception = "en.mis.pronoun.wrong-gender-number" }],
-      hint = { en = "Which subject pronoun replaces another person and I?", ru = "Какое местоимение-подлежащее заменяет другого человека и меня (Anna and I)?", uz = "Boshqa odam va men (*Anna and I*) oʻrnida qaysi ega olmoshi ishlatiladi?" },
+      hint = { en = "Which subject pronoun replaces another person and I?", ru = "Какое местоимение-подлежащее заменяет другого человека и меня (*Anna and I*)?", uz = "Boshqa odam va men (*Anna and I*) oʻrnida qaysi ega olmoshi ishlatiladi?" },
       why = { en = "Anna and I equals We: We walk to the shop every morning. Use the subject form We before the verb.", ru = "*Anna and I* — это «мы», поэтому нужно подлежащее *We*: *We walk to the shop every morning.*", uz = "*Anna and I* — bu «biz», shuning uchun *We* egasi ishlatiladi: *We walk to the shop every morning.*" },
     },
     b.bank_task "gap_fill" {
@@ -175,7 +175,7 @@ in
       answer = "she",
       accepted = ["she"],
       expected_wrong = [{ pattern = "her", misconception = "en.mis.pronoun.object-as-subject" }, { pattern = "he", misconception = "en.mis.pronoun.wrong-gender-number" }],
-      hint = { en = "Use the subject pronoun for a woman before the verb likes.", ru = "Поставьте личное местоимение для женщины перед глаголом likes.", uz = "*likes* soʻzidan oldin ayol kishi uchun kishilik olmoshini yozing." },
+      hint = { en = "Use the subject pronoun for a woman before the verb likes.", ru = "Поставьте личное местоимение для женщины перед глаголом *likes*.", uz = "*likes* soʻzidan oldin ayol kishi uchun kishilik olmoshini yozing." },
       why = { en = "Lola is a woman, so use the subject pronoun she before likes: she likes her job.", ru = "*Lola* — женское имя, поэтому перед глаголом *likes* нужно подлежащее *she*: *she likes her job.*", uz = "*Lola* — ayol kishi, shuning uchun *likes* dan oldin *she* egasi keladi: *she likes her job.*" },
     },
     b.bank_task "gap_fill" {
@@ -201,7 +201,7 @@ in
       answer = "they",
       accepted = ["they"],
       expected_wrong = [{ pattern = "them", misconception = "en.mis.pronoun.object-as-subject" }, { pattern = "their", misconception = "en.mis.pronoun.possessive-as-subject" }],
-      hint = { en = "Choose the plural subject pronoun that stands before the verb work.", ru = "Выберите местоимение множественного числа в роли подлежащего перед глаголом work.", uz = "*work* soʻzidan oldin ega boʻlib keladigan koʻplikdagi kishilik olmoshini yozing." },
+      hint = { en = "Choose the plural subject pronoun that stands before the verb work.", ru = "Выберите местоимение множественного числа в роли подлежащего перед глаголом *work*.", uz = "*work* soʻzidan oldin ega boʻlib keladigan koʻplikdagi kishilik olmoshini yozing." },
       why = { en = "The words *my parents* are plural, so use the subject pronoun they before work: they work together.", ru = "*My parents* — множественное число, поэтому перед глаголом *work* нужно подлежащее *they*: *they work together.*", uz = "*My parents* — koʻplik, shuning uchun *work* dan oldin *they* egasi keladi: *they work together.*" },
     },
   ],

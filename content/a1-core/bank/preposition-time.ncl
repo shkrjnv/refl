@@ -27,7 +27,7 @@ in
       stimulus = "We have English lessons ___ Monday and Wednesday.",
       answer = "on",
       options = [{ text = "in", misconception = "en.mis.preposition.time", confuses_with = "en.gram.preposition.place" }, { text = "at", misconception = "en.mis.preposition.time" }, { text = "in the", misconception = "en.mis.preposition.time" }],
-      hint = { en = "Monday and Wednesday are days of the week.", ru = "Monday и Wednesday — дни недели.", uz = "*Monday* va *Wednesday* — hafta kunlari." },
+      hint = { en = "Monday and Wednesday are days of the week.", ru = "*Monday* и *Wednesday* — дни недели.", uz = "*Monday* va *Wednesday* — hafta kunlari." },
       why = { en = "With days of the week (Monday and Wednesday), use on: We have English lessons on Monday and Wednesday.", ru = "С днями недели (*Monday and Wednesday*) ставится *on*: *We have English lessons on Monday and Wednesday.*", uz = "Hafta kunlari (*Monday and Wednesday*) bilan *on* qoʻyiladi: *We have English lessons on Monday and Wednesday.*" },
     },
     b.bank_task "choice" {
@@ -39,7 +39,7 @@ in
       stimulus = "Our first lesson at school starts ___ 8 o'clock.",
       answer = "at",
       options = [{ text = "in", misconception = "en.mis.preposition.time", confuses_with = "en.gram.preposition.place" }, { text = "on", misconception = "en.mis.preposition.time" }, { text = "in the", misconception = "en.mis.preposition.time" }],
-      hint = { en = "8 o'clock is an exact clock time.", ru = "8 o'clock — точное время на часах.", uz = "*8 o'clock* — soatdagi aniq vaqt." },
+      hint = { en = "8 o'clock is an exact clock time.", ru = "*8 o'clock* — точное время на часах.", uz = "*8 o'clock* — soatdagi aniq vaqt." },
       why = { en = "For a clock time (8 o'clock), use at: Our first lesson at school starts at 8 o'clock.", ru = "С точным временем (*8 o'clock*) используется *at*: *Our first lesson at school starts at 8 o'clock.*", uz = "Soat vaqti (*8 o'clock*) uchun *at* ishlatiladi: *Our first lesson at school starts at 8 o'clock.*" },
     },
     b.bank_task "choice" {
@@ -51,7 +51,7 @@ in
       stimulus = "My grandmother's birthday is ___ May.",
       answer = "in",
       options = [{ text = "on", misconception = "en.mis.preposition.time" }, { text = "at", misconception = "en.mis.preposition.time", confuses_with = "en.gram.preposition.place" }, { text = "in the", misconception = "en.mis.preposition.time" }],
-      hint = { en = "May is a month, with no day number.", ru = "May — месяц, без числа.", uz = "*May* — oy, kun raqamisiz." },
+      hint = { en = "May is a month, with no day number.", ru = "*May* — месяц, без числа.", uz = "*May* — oy, kun raqamisiz." },
       why = { en = "With a month (May), use in: My grandmother's birthday is in May.", ru = "С месяцем (*May*) ставится *in*: *My grandmother's birthday is in May.*", uz = "Oy nomi (*May*) bilan *in* ishlatiladi: *My grandmother's birthday is in May.*" },
     },
     b.bank_task "choice" {
@@ -63,7 +63,7 @@ in
       stimulus = "Lola always drinks warm green tea ___ the morning.",
       answer = "in",
       options = [{ text = "on", misconception = "en.mis.preposition.time" }, { text = "at", misconception = "en.mis.preposition.time" }, { text = "—", misconception = null }],
-      hint = { en = "The morning is a part of the day.", ru = "The morning — часть дня.", uz = "*The morning* — kunning bir qismi." },
+      hint = { en = "The morning is a part of the day.", ru = "*The morning* — часть дня.", uz = "*The morning* — kunning bir qismi." },
       why = { en = "For parts of the day (the morning), use in: Lola always drinks warm green tea in the morning.", ru = "Для части дня (*the morning*) используется *in*: *Lola always drinks warm green tea in the morning.*", uz = "Kun qismi (*the morning*) uchun *in* ishlatiladi: *Lola always drinks warm green tea in the morning.*" },
     },
     b.bank_task "choice" {
@@ -75,7 +75,7 @@ in
       stimulus = "My little brother's birthday is ___ 5 May.",
       answer = "on",
       options = [{ text = "in", misconception = "en.mis.preposition.time" }, { text = "at", misconception = "en.mis.preposition.time" }, { text = "in the", misconception = "en.mis.preposition.time" }],
-      hint = { en = "5 May is a date: a month with a day number.", ru = "5 May — дата: месяц с числом.", uz = "*5 May* — sana, yaʼni kun raqami bor oy." },
+      hint = { en = "5 May is a date: a month with a day number.", ru = "*5 May* — дата: месяц с числом.", uz = "*5 May* — sana, yaʼni kun raqami bor oy." },
       why = { en = "Specific calendar dates (5 May) take on: My little brother's birthday is on 5 May.", ru = "С конкретными датами (*5 May*) используется *on*: *My little brother's birthday is on 5 May.*", uz = "Aniq sanalar (*5 May*) bilan *on* ishlatiladi: *My little brother's birthday is on 5 May.*" },
     },
     b.bank_task "choice" {
@@ -87,7 +87,7 @@ in
       stimulus = "The streets in Tashkent are very quiet ___ night.",
       answer = "at",
       options = [{ text = "in", misconception = "en.mis.preposition.time", confuses_with = "en.gram.preposition.place" }, { text = "on", misconception = "en.mis.preposition.time" }, { text = "—", misconception = null }],
-      hint = { en = "Night is an exception: it does not go like the morning or the evening.", ru = "Night — исключение: не так, как the morning или the evening.", uz = "*Night* — istisno: u *the morning* yoki *the evening* kabi ishlatilmaydi." },
+      hint = { en = "Night is an exception: it does not go like the morning or the evening.", ru = "*Night* — исключение: не так, как *the morning* или *the evening*.", uz = "*Night* — istisno: u *the morning* yoki *the evening* kabi ishlatilmaydi." },
       why = { en = "Use at with night: The streets in Tashkent are very quiet at night.", ru = "Со словом *night* используется *at*: *The streets in Tashkent are very quiet at night.*", uz = "*night* soʻzi bilan *at* ishlatiladi: *The streets in Tashkent are very quiet at night.*" },
     },
     b.bank_task "gap_fill" {
@@ -101,7 +101,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["in", "during"],
       expected_wrong = [{ pattern = "on", misconception = "en.mis.preposition.time" }, { pattern = "at", misconception = "en.mis.preposition.time" }],
-      hint = { en = "Summer is a season.", ru = "Summer — время года.", uz = "*Summer* — fasl." },
+      hint = { en = "Summer is a season.", ru = "*Summer* — время года.", uz = "*Summer* — fasl." },
       why = { en = "With seasons like summer, use in: It is very hot in Uzbekistan in summer.", ru = "С временами года (*summer*) используется *in*: *It is very hot in Uzbekistan in summer.*", uz = "Yil fasllari (*summer*) bilan *in* ishlatiladi: *It is very hot in Uzbekistan in summer.*" },
     },
     b.bank_task "gap_fill" {
@@ -115,7 +115,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["on"],
       expected_wrong = [{ pattern = "in", misconception = "en.mis.preposition.time" }, { pattern = "at", misconception = "en.mis.preposition.time" }],
-      hint = { en = "Sunday is a day of the week.", ru = "Sunday — день недели.", uz = "*Sunday* — hafta kuni." },
+      hint = { en = "Sunday is a day of the week.", ru = "*Sunday* — день недели.", uz = "*Sunday* — hafta kuni." },
       why = { en = "For a day of the week (Sunday), use on: I always visit my grandparents on Sunday.", ru = "С днём недели (*Sunday*) используется *on*: *I always visit my grandparents on Sunday.*", uz = "Hafta kuni (*Sunday*) uchun *on* ishlatiladi: *I always visit my grandparents on Sunday.*" },
     },
     b.bank_task "gap_fill" {
@@ -157,7 +157,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["on"],
       expected_wrong = [{ pattern = "in", misconception = "en.mis.preposition.time", confuses_with = "en.gram.preposition.place" }, { pattern = "at", misconception = "en.mis.preposition.time" }],
-      hint = { en = "Mondays are days of the week.", ru = "Mondays — дни недели.", uz = "*Mondays* — hafta kunlari." },
+      hint = { en = "Mondays are days of the week.", ru = "*Mondays* — дни недели.", uz = "*Mondays* — hafta kunlari." },
       why = { en = "Days of the week take on: The big market near our house is closed on Mondays.", ru = "С днями недели ставится *on*: *The big market near our house is closed on Mondays.*", uz = "Hafta kunlari bilan *on* ishlatiladi: *The big market near our house is closed on Mondays.*" },
     },
     b.bank_task "gap_fill" {
@@ -171,7 +171,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["in", "during"],
       expected_wrong = [{ pattern = "on", misconception = "en.mis.preposition.time" }, { pattern = "at", misconception = "en.mis.preposition.time" }],
-      hint = { en = "The evening is a part of the day.", ru = "The evening — часть дня.", uz = "*The evening* — kunning bir qismi." },
+      hint = { en = "The evening is a part of the day.", ru = "*The evening* — часть дня.", uz = "*The evening* — kunning bir qismi." },
       why = { en = "For parts of the day (the evening), use in: Timur does his English homework in the evening.", ru = "Для части суток (*the evening*) используется *in*: *Timur does his English homework in the evening.*", uz = "Kun qismi (*the evening*) uchun *in* ishlatiladi: *Timur does his English homework in the evening.*" },
     },
   ],

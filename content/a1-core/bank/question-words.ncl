@@ -39,7 +39,7 @@ in
       stimulus = "___ do you live? — In Tashkent.",
       answer = "Where",
       options = [{ text = "When", misconception = "en.mis.question.wrong-wh-word" }, { text = "Who", misconception = "en.mis.question.wrong-wh-word" }, { text = "What", misconception = "en.mis.question.wrong-wh-word" }],
-      hint = { en = "What does the answer In Tashkent tell you: a place, a time, a person or a thing?", ru = "Что сообщает ответ In Tashkent: место, время, человека или предмет?", uz = "*In Tashkent* javobi nimani bildiradi: joy, vaqt, odam yoki narsani?" },
+      hint = { en = "What does the answer In Tashkent tell you: a place, a time, a person or a thing?", ru = "Что сообщает ответ *In Tashkent*: место, время, человека или предмет?", uz = "*In Tashkent* javobi nimani bildiradi: joy, vaqt, odam yoki narsani?" },
       why = { en = "Use Where to ask about a place (In Tashkent): Where do you live? — In Tashkent.", ru = "Для вопроса о месте (*In Tashkent*) используется *Where*: *Where do you live? — In Tashkent.*", uz = "Joy (*In Tashkent*) haqida soʻrash uchun *Where* ishlatiladi: *Where do you live? — In Tashkent.*" },
     },
     b.bank_task "choice" {
@@ -51,7 +51,7 @@ in
       stimulus = "___ is that woman near the school gate? — She is our English teacher.",
       answer = "Who",
       options = [{ text = "What", misconception = "en.mis.question.wrong-wh-word" }, { text = "Where", misconception = "en.mis.question.wrong-wh-word" }, { text = "When", misconception = "en.mis.question.wrong-wh-word" }],
-      hint = { en = "What does the answer She is our English teacher tell you: a place, a time, a person or a thing?", ru = "Что сообщает ответ She is our English teacher: место, время, человека или предмет?", uz = "*She is our English teacher* javobi nimani bildiradi: joy, vaqt, odam yoki narsani?" },
+      hint = { en = "What does the answer She is our English teacher tell you: a place, a time, a person or a thing?", ru = "Что сообщает ответ *She is our English teacher*: место, время, человека или предмет?", uz = "*She is our English teacher* javobi nimani bildiradi: joy, vaqt, odam yoki narsani?" },
       why = { en = "Use Who to ask about a person (our English teacher): Who is that woman near the school gate?", ru = "Для вопроса о человеке (*our English teacher*) используется *Who*: *Who is that woman near the school gate?*", uz = "Odam (*our English teacher*) haqida soʻrash uchun *Who* ishlatiladi: *Who is that woman near the school gate?*" },
     },
     b.bank_task "choice" {
@@ -63,7 +63,7 @@ in
       stimulus = "___ does your first lesson start? — At 8:30 in the morning.",
       answer = "When",
       options = [{ text = "Where", misconception = "en.mis.question.wrong-wh-word" }, { text = "Why", misconception = "en.mis.question.wrong-wh-word" }, { text = "Who", misconception = "en.mis.question.wrong-wh-word" }],
-      hint = { en = "What does the answer At 8:30 in the morning tell you: a place, a time, a person or a thing?", ru = "Что сообщает ответ At 8:30 in the morning: место, время, человека или предмет?", uz = "*At 8:30 in the morning* javobi nimani bildiradi: joy, vaqt, odam yoki narsani?" },
+      hint = { en = "What does the answer At 8:30 in the morning tell you: a place, a time, a person or a thing?", ru = "Что сообщает ответ *At 8:30 in the morning*: место, время, человека или предмет?", uz = "*At 8:30 in the morning* javobi nimani bildiradi: joy, vaqt, odam yoki narsani?" },
       why = { en = "Use When to ask about time (At 8:30 in the morning): When does your first lesson start?", ru = "Для вопроса о времени (*At 8:30 in the morning*) ставится *When*: *When does your first lesson start?*", uz = "Vaqt (*At 8:30 in the morning*) haqida soʻrash uchun *When* ishlatiladi: *When does your first lesson start?*" },
     },
     b.bank_task "choice" {
@@ -75,7 +75,7 @@ in
       stimulus = "___ are you wearing a warm coat? — Because it is very cold outside.",
       answer = "Why",
       options = [{ text = "How", misconception = "en.mis.question.wrong-wh-word" }, { text = "What", misconception = "en.mis.question.wrong-wh-word" }, { text = "Where", misconception = "en.mis.question.wrong-wh-word" }],
-      hint = { en = "What does the answer Because it is very cold outside tell you: a reason, a way or a thing?", ru = "Что сообщает ответ Because it is very cold outside: причину, способ или предмет?", uz = "*Because it is very cold outside* javobi nimani bildiradi: sabab, usul yoki narsani?" },
+      hint = { en = "What does the answer Because it is very cold outside tell you: a reason, a way or a thing?", ru = "Что сообщает ответ *Because it is very cold outside*: причину, способ или предмет?", uz = "*Because it is very cold outside* javobi nimani bildiradi: sabab, usul yoki narsani?" },
       why = { en = "Use Why to ask for a reason (Because it is very cold outside): Why are you wearing a warm coat?", ru = "Для вопроса о причине (*Because it is very cold outside*) используется *Why*: *Why are you wearing a warm coat?*", uz = "Sabab (*Because it is very cold outside*) haqida soʻrash uchun *Why* ishlatiladi: *Why are you wearing a warm coat?*" },
     },
     b.bank_task "choice" {
@@ -87,7 +87,7 @@ in
       stimulus = "___ to school every morning? — By bus.",
       answer = "How do you go",
       options = [{ text = "How you do go", misconception = "en.mis.question.word-order" }, { text = "Where do you go", misconception = "en.mis.question.wrong-wh-word" }, { text = "How you go", misconception = "en.mis.question.word-order" }],
-      hint = { en = "What does By bus tell you? And in a question, where does do go?", ru = "Что сообщает ответ By bus? И где в вопросе стоит do?", uz = "*By bus* nimani bildiradi? Savolda *do* qayerda turadi?" },
+      hint = { en = "What does By bus tell you? And in a question, where does do go?", ru = "Что сообщает ответ *By bus*? И где в вопросе стоит *do*?", uz = "*By bus* nimani bildiradi? Savolda *do* qayerda turadi?" },
       why = { en = "Ask about transport with How, and put do before you: How do you go to school every morning? — By bus.", ru = "Для вопроса о транспорте нужно *How*, а вспомогательный глагол *do* ставится перед *you*: *How do you go to school every morning?*", uz = "Transport haqida *How* bilan soʻraladi va *do* feʼli *you* dan oldin qoʻyiladi: *How do you go to school every morning?*" },
     },
     b.bank_task "choice" {
@@ -99,7 +99,7 @@ in
       stimulus = "___ in her bag? — Two English books and a green pen.",
       answer = "What does Lola have",
       options = [{ text = "What Lola does have", misconception = "en.mis.question.word-order" }, { text = "Who does Lola have", misconception = "en.mis.question.wrong-wh-word" }, { text = "What Lola has", misconception = "en.mis.question.word-order" }],
-      hint = { en = "Are books and a pen things or people? And in a question, where does does go?", ru = "Книги и ручка — предметы или люди? И где в вопросе стоит does?", uz = "Kitoblar va ruchka — narsami yoki odammi? Savolda *does* qayerda turadi?" },
+      hint = { en = "Are books and a pen things or people? And in a question, where does does go?", ru = "Книги и ручка — предметы или люди? И где в вопросе стоит *does*?", uz = "Kitoblar va ruchka — narsami yoki odammi? Savolda *does* qayerda turadi?" },
       why = { en = "Ask about things with What, and put does before Lola: What does Lola have in her bag?", ru = "Для вопроса о предметах нужно *What*, а *does* ставится перед *Lola*: *What does Lola have in her bag?*", uz = "Narsalar haqida *What* bilan soʻraladi va *does* feʼli *Lola* dan oldin qoʻyiladi: *What does Lola have in her bag?*" },
     },
     b.bank_task "gap_fill" {
@@ -113,7 +113,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["What", "what"],
       expected_wrong = [{ pattern = "Where", misconception = "en.mis.question.wrong-wh-word" }, { pattern = "Who", misconception = "en.mis.question.wrong-wh-word" }],
-      hint = { en = "What does the answer Five red apples tell you: a place, a time, a person, a thing, a reason or a way?", ru = "Что сообщает ответ Five red apples: место, время, человека, предмет, причину или способ?", uz = "*Five red apples* javobi nimani bildiradi: joy, vaqt, odam, narsa, sabab yoki usulni?" },
+      hint = { en = "What does the answer Five red apples tell you: a place, a time, a person, a thing, a reason or a way?", ru = "Что сообщает ответ *Five red apples*: место, время, человека, предмет, причину или способ?", uz = "*Five red apples* javobi nimani bildiradi: joy, vaqt, odam, narsa, sabab yoki usulni?" },
       why = { en = "Use What to ask about things (Five red apples): What is in that white box?", ru = "Для вопроса о предметах (*Five red apples*) используется *What*: *What is in that white box?*", uz = "Narsalar (*Five red apples*) haqida soʻrash uchun *What* ishlatiladi: *What is in that white box?*" },
     },
     b.bank_task "gap_fill" {
@@ -127,7 +127,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["Where", "where"],
       expected_wrong = [{ pattern = "When", misconception = "en.mis.question.wrong-wh-word" }, { pattern = "Why", misconception = "en.mis.question.wrong-wh-word" }],
-      hint = { en = "What does the answer On the kitchen table tell you: a place, a time, a person, a thing, a reason or a way?", ru = "Что сообщает ответ On the kitchen table: место, время, человека, предмет, причину или способ?", uz = "*On the kitchen table* javobi nimani bildiradi: joy, vaqt, odam, narsa, sabab yoki usulni?" },
+      hint = { en = "What does the answer On the kitchen table tell you: a place, a time, a person, a thing, a reason or a way?", ru = "Что сообщает ответ *On the kitchen table*: место, время, человека, предмет, причину или способ?", uz = "*On the kitchen table* javobi nimani bildiradi: joy, vaqt, odam, narsa, sabab yoki usulni?" },
       why = { en = "Use Where to ask about a place (On the kitchen table): Where are my keys?", ru = "Для вопроса о месте (*On the kitchen table*) используется *Where*: *Where are my keys?*", uz = "Joy (*On the kitchen table*) haqida soʻrash uchun *Where* ishlatiladi: *Where are my keys?*" },
     },
     b.bank_task "gap_fill" {
@@ -141,7 +141,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["When", "when"],
       expected_wrong = [{ pattern = "Who", misconception = "en.mis.question.wrong-wh-word" }, { pattern = "How", misconception = "en.mis.question.wrong-wh-word" }],
-      hint = { en = "What does the answer On Sunday tell you: a place, a time, a person, a thing, a reason or a way?", ru = "Что сообщает ответ On Sunday: место, время, человека, предмет, причину или способ?", uz = "*On Sunday* javobi nimani bildiradi: joy, vaqt, odam, narsa, sabab yoki usulni?" },
+      hint = { en = "What does the answer On Sunday tell you: a place, a time, a person, a thing, a reason or a way?", ru = "Что сообщает ответ *On Sunday*: место, время, человека, предмет, причину или способ?", uz = "*On Sunday* javobi nimani bildiradi: joy, vaqt, odam, narsa, sabab yoki usulni?" },
       why = { en = "Use When to ask about time (On Sunday): When do you visit your grandparents?", ru = "Для вопроса о времени (*On Sunday*) ставится *When*: *When do you visit your grandparents?*", uz = "Vaqt (*On Sunday*) haqida soʻrash uchun *When* ishlatiladi: *When do you visit your grandparents?*" },
     },
     b.bank_task "gap_fill" {
@@ -155,7 +155,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["How", "how"],
       expected_wrong = [{ pattern = "Why", misconception = "en.mis.question.wrong-wh-word" }, { pattern = "What", misconception = "en.mis.question.wrong-wh-word" }],
-      hint = { en = "What does the answer By train tell you: a place, a time, a person, a thing, a reason or a way?", ru = "Что сообщает ответ By train: место, время, человека, предмет, причину или способ?", uz = "*By train* javobi nimani bildiradi: joy, vaqt, odam, narsa, sabab yoki usulni?" },
+      hint = { en = "What does the answer By train tell you: a place, a time, a person, a thing, a reason or a way?", ru = "Что сообщает ответ *By train*: место, время, человека, предмет, причину или способ?", uz = "*By train* javobi nimani bildiradi: joy, vaqt, odam, narsa, sabab yoki usulni?" },
       why = { en = "Use How to ask about the way someone travels (By train): How does Timur travel to Samarkand?", ru = "Для вопроса о способе передвижения (*By train*) используется *How*: *How does Timur travel to Samarkand?*", uz = "Qanday borish (*By train*) haqida soʻrash uchun *How* ishlatiladi: *How does Timur travel to Samarkand?*" },
     },
     b.bank_task "gap_fill" {
@@ -169,7 +169,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["Why", "why"],
       expected_wrong = [{ pattern = "When", misconception = "en.mis.question.wrong-wh-word" }, { pattern = "Where", misconception = "en.mis.question.wrong-wh-word" }],
-      hint = { en = "What does the answer Because it is Sunday tell you: a place, a time, a person, a thing, a reason or a way?", ru = "Что сообщает ответ Because it is Sunday: место, время, человека, предмет, причину или способ?", uz = "*Because it is Sunday* javobi nimani bildiradi: joy, vaqt, odam, narsa, sabab yoki usulni?" },
+      hint = { en = "What does the answer Because it is Sunday tell you: a place, a time, a person, a thing, a reason or a way?", ru = "Что сообщает ответ *Because it is Sunday*: место, время, человека, предмет, причину или способ?", uz = "*Because it is Sunday* javobi nimani bildiradi: joy, vaqt, odam, narsa, sabab yoki usulni?" },
       why = { en = "Use Why to ask for a reason (Because it is Sunday): Why is the shop closed today?", ru = "Для вопроса о причине (*Because it is Sunday*) используется *Why*: *Why is the shop closed today?*", uz = "Sabab (*Because it is Sunday*) haqida soʻrash uchun *Why* ishlatiladi: *Why is the shop closed today?*" },
     },
     b.bank_task "gap_fill" {
@@ -182,7 +182,7 @@ in
       answer = "Where does your aunt live",
       accepted = ["Where does your aunt live", "where does your aunt live"],
       expected_wrong = [{ pattern = "Where your aunt does live", misconception = "en.mis.question.word-order" }, { pattern = "Where your aunt lives", misconception = "en.mis.question.word-order" }, { pattern = "When does your aunt live", misconception = "en.mis.question.wrong-wh-word" }],
-      hint = { en = "Which helper goes before your aunt in a question, and what form does live take after it?", ru = "Какой вспомогательный глагол стоит перед your aunt в вопросе и какая форма live после него?", uz = "Savolda *your aunt* dan oldin qaysi yordamchi feʼl keladi va undan keyin *live* qaysi shaklda boʻladi?" },
+      hint = { en = "Which helper goes before your aunt in a question, and what form does live take after it?", ru = "Какой вспомогательный глагол стоит перед *your aunt* в вопросе и какая форма *live* после него?", uz = "Savolda *your aunt* dan oldin qaysi yordamchi feʼl keladi va undan keyin *live* qaysi shaklda boʻladi?" },
       why = { en = "Put Where first, then does before the subject your aunt: Where does your aunt live? — In Samarkand.", ru = "В вопросе сначала идёт *Where*, затем *does* перед подлежащим *your aunt*: *Where does your aunt live? — In Samarkand.*", uz = "Savolda avval *Where*, keyin *your aunt* egasidan oldin *does* keladi: *Where does your aunt live? — In Samarkand.*" },
     },
   ],

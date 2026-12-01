@@ -1010,14 +1010,33 @@ fn lexeme_bank_and_layout_are_compiled() {
             );
         }
     }
-    let live: Vec<_> = a
+    // Which KCs are live follows the review state of the content, which an
+    // edit resets (docs/02: tests do not read it). The layout is checked on a
+    // copy whose every text is marked reviewed in ru and en.
+    let root = std::env::temp_dir().join(format!("refl-layout-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    copy_dir(&repo().join("content"), &root);
+    let opts = Options::new(&root);
+    for lang in [Lang::Ru, Lang::En] {
+        let (content, diags) = content_build::load::load(&opts.content, &opts.nickel).unwrap();
+        assert!(diags.is_empty(), "{diags:?}");
+        content_build::ledger::mark_reviewed(
+            &content,
+            &opts.reviews,
+            "test",
+            lang,
+            &content_build::ledger::Selection::All,
+        )
+        .unwrap();
+    }
+    let marked = run(&root).bundle.expect("bundle");
+    let _ = std::fs::remove_dir_all(&root);
+    let live: Vec<_> = marked
         .content
         .kcs
         .iter()
         .filter(|entry| entry.status == KcStatus::Live)
         .collect();
-    // How many KCs are live follows the review state of the content, which
-    // an edit can reset; the checks below hold for whichever are.
     assert_ne!(live.len(), 0);
     for entry in &live {
         assert!(

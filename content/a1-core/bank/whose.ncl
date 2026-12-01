@@ -51,7 +51,7 @@ in
       stimulus = "___ blue bag is on the chair? — It's Lola's.",
       answer = "Whose",
       options = [{ text = "Who", misconception = "en.mis.whose.who-instead-of-whose" }, { text = "Who's", misconception = "en.mis.whose.whos-contraction-confusion" }, { text = "Whom", misconception = "en.mis.question.wrong-wh-word" }],
-      hint = { en = "The answer It's Lola's names the owner, and the word goes right before blue bag.", ru = "Ответ It's Lola's называет владельца, а слово ставится прямо перед blue bag.", uz = "*It's Lola's* javobi egasini bildiradi, soʻroq soʻz esa *blue bag* dan oldin keladi." },
+      hint = { en = "The answer It's Lola's names the owner, and the word goes right before blue bag.", ru = "Ответ *It's Lola's* называет владельца, а слово ставится прямо перед *blue bag*.", uz = "*It's Lola's* javobi egasini bildiradi, soʻroq soʻz esa *blue bag* dan oldin keladi." },
       why = { en = "Use Whose (without an apostrophe) before blue bag to ask about the owner: Whose blue bag is on the chair?", ru = "Перед *blue bag* для вопроса о владельце ставится *Whose* без апострофа: *Whose blue bag is on the chair?*", uz = "Egasini soʻrash uchun *blue bag* dan oldin apostrofsiz *Whose* ishlatiladi: *Whose blue bag is on the chair?*" },
     },
     b.bank_task "choice" {
@@ -63,7 +63,7 @@ in
       stimulus = "___ red bicycle is in front of the house? — It's my brother's.",
       answer = "Whose",
       options = [{ text = "Who", misconception = "en.mis.whose.who-instead-of-whose" }, { text = "Who's", misconception = "en.mis.whose.whos-contraction-confusion" }, { text = "Whom", misconception = "en.mis.question.wrong-wh-word" }],
-      hint = { en = "Choose the possessive question word for ownership, not Who or Who's.", ru = "Выберите вопросительное слово принадлежности, а не Who или Who's.", uz = "*Who* yoki *Who's* emas, egalikni bildiruvchi soʻroq soʻzni tanlang." },
+      hint = { en = "Choose the possessive question word for ownership, not Who or Who's.", ru = "Выберите вопросительное слово принадлежности, а не *Who* или *Who's*.", uz = "*Who* yoki *Who's* emas, egalikni bildiruvchi soʻroq soʻzni tanlang." },
       why = { en = "Use Whose before red bicycle: Whose red bicycle is in front of the house? — It's my brother's.", ru = "Перед *red bicycle* используется *Whose*: *Whose red bicycle is in front of the house? — It's my brother's.*", uz = "*red bicycle* dan oldin *Whose* ishlatiladi: *Whose red bicycle is in front of the house? — It's my brother's.*" },
     },
     b.bank_task "choice" {
@@ -75,7 +75,7 @@ in
       stimulus = "___ on the teacher's desk? — It's Timur's.",
       answer = "Whose notebook is",
       options = [{ text = "Whose notebook are", misconception = "en.mis.be.wrong-person" }, { text = "Who notebook is", misconception = "en.mis.whose.who-instead-of-whose" }, { text = "Who's notebook is", misconception = "en.mis.whose.whos-contraction-confusion" }],
-      hint = { en = "Keep Whose and notebook together before the verb is.", ru = "Держите слова Whose и notebook вместе перед глаголом is.", uz = "*Whose* va *notebook* soʻzlarini *is* feʼlidan oldin birga qoʻying." },
+      hint = { en = "Keep Whose and notebook together before the verb is.", ru = "Держите слова *Whose* и *notebook* вместе перед глаголом *is*.", uz = "*Whose* va *notebook* soʻzlarini *is* feʼlidan oldin birga qoʻying." },
       why = { en = "Keep Whose directly before notebook, followed by is: Whose notebook is on the teacher's desk?", ru = "Слово *Whose* ставится сразу перед *notebook*, а затем идёт *is*: *Whose notebook is on the teacher's desk?*", uz = "*Whose* toʻgʻridan-toʻgʻri *notebook* dan oldin, *is* esa keyin keladi: *Whose notebook is on the teacher's desk?*" },
     },
     b.bank_task "choice" {
@@ -87,7 +87,7 @@ in
       stimulus = "___ football boots are near the door? — They're Ali's.",
       answer = "Whose",
       options = [{ text = "Who", misconception = "en.mis.whose.who-instead-of-whose" }, { text = "Who's", misconception = "en.mis.whose.whos-contraction-confusion" }, { text = "Whom", misconception = "en.mis.question.wrong-wh-word" }],
-      hint = { en = "They're Ali's tells you the owner. The question word is the same for one thing or many.", ru = "Ответ They're Ali's называет владельца. Вопросительное слово одно и то же для одного предмета и для многих.", uz = "*They're Ali's* javobi egasini bildiradi. Soʻroq soʻz bitta narsa uchun ham, koʻp narsa uchun ham bir xil." },
+      hint = { en = "They're Ali's tells you the owner. The question word is the same for one thing or many.", ru = "Ответ *They're Ali's* называет владельца. Вопросительное слово одно и то же для одного предмета и для многих.", uz = "*They're Ali's* javobi egasini bildiradi. Soʻroq soʻz bitta narsa uchun ham, koʻp narsa uchun ham bir xil." },
       why = { en = "Use Whose before plural football boots: Whose football boots are near the door? — They're Ali's.", ru = "Перед множественным числом *football boots* также ставится *Whose*: *Whose football boots are near the door? — They're Ali's.*", uz = "Koʻplikdagi *football boots* dan oldin ham *Whose* ishlatiladi: *Whose football boots are near the door? — They're Ali's.*" },
     },
     b.bank_task "choice" {
@@ -99,7 +99,7 @@ in
       stimulus = "___? — It's our English teacher's.",
       answer = "Whose black umbrella is this",
       options = [{ text = "Whose black umbrella are this", misconception = "en.mis.be.wrong-person" }, { text = "Who black umbrella is this", misconception = "en.mis.whose.who-instead-of-whose" }, { text = "Who's black umbrella is this", misconception = "en.mis.whose.whos-contraction-confusion" }],
-      hint = { en = "Follow the order: Whose + noun phrase + is + this.", ru = "Соблюдайте порядок слов: Whose + существительное + is + this.", uz = "Soʻz tartibiga rioya qiling: *Whose* + otli birikma + *is* + *this*." },
+      hint = { en = "Follow the order: Whose + noun phrase + is + this.", ru = "Соблюдайте порядок слов: *Whose* + существительное + *is* + *this*.", uz = "Soʻz tartibiga rioya qiling: *Whose* + otli birikma + *is* + *this*." },
       why = { en = "Keep Whose with black umbrella before is this: Whose black umbrella is this? — It's our English teacher's.", ru = "Слово *Whose* стоит вместе с *black umbrella* перед *is this*: *Whose black umbrella is this? — It's our English teacher's.*", uz = "*Whose* soʻzi *is this* dan oldin *black umbrella* bilan birga keladi: *Whose black umbrella is this? — It's our English teacher's.*" },
     },
     b.bank_task "choice" {
@@ -111,7 +111,7 @@ in
       stimulus = "___? — They're my sister's.",
       answer = "Whose keys are these",
       options = [{ text = "Whose keys is these", misconception = "en.mis.be.wrong-person" }, { text = "Who keys are these", misconception = "en.mis.whose.who-instead-of-whose" }, { text = "Who's keys are these", misconception = "en.mis.whose.whos-contraction-confusion" }],
-      hint = { en = "Place Whose directly before keys, then are these.", ru = "Поставьте Whose сразу перед keys, а затем are these.", uz = "*Whose* soʻzini toʻgʻridan-toʻgʻri *keys* dan oldin, *are these* ni esa keyin qoʻying." },
+      hint = { en = "Place Whose directly before keys, then are these.", ru = "Поставьте *Whose* сразу перед *keys*, а затем *are these*.", uz = "*Whose* soʻzini toʻgʻridan-toʻgʻri *keys* dan oldin, *are these* ni esa keyin qoʻying." },
       why = { en = "Keep Whose directly before keys, followed by are these: Whose keys are these? — They're my sister's.", ru = "Слово *Whose* стоит перед *keys*, затем идёт *are these*: *Whose keys are these? — They're my sister's.*", uz = "*Whose* soʻzi *keys* dan oldin, *are these* esa keyin keladi: *Whose keys are these? — They're my sister's.*" },
     },
     b.bank_task "gap_fill" {
@@ -125,7 +125,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["Whose", "whose"],
       expected_wrong = [{ pattern = "Who", misconception = "en.mis.whose.who-instead-of-whose" }, { pattern = "Who's", misconception = "en.mis.whose.whos-contraction-confusion" }],
-      hint = { en = "Write the possessive question word (without an apostrophe) before phone.", ru = "Напишите вопросительное слово принадлежности (без апострофа) перед phone.", uz = "*phone* dan oldin egalikni soʻraydigan soʻroq soʻzni (apostrofsiz) yozing." },
+      hint = { en = "Write the possessive question word (without an apostrophe) before phone.", ru = "Напишите вопросительное слово принадлежности (без апострофа) перед *phone*.", uz = "*phone* dan oldin egalikni soʻraydigan soʻroq soʻzni (apostrofsiz) yozing." },
       why = { en = "Use Whose before phone to ask who owns it: Whose phone is on the table? — It's Timur's.", ru = "Перед *phone* для вопроса о владельце пишется *Whose*: *Whose phone is on the table? — It's Timur's.*", uz = "Egasini soʻrash uchun *phone* dan oldin *Whose* yoziladi: *Whose phone is on the table? — It's Timur's.*" },
     },
     b.bank_task "gap_fill" {
@@ -139,7 +139,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["Whose", "whose"],
       expected_wrong = [{ pattern = "Who", misconception = "en.mis.whose.who-instead-of-whose" }, { pattern = "Who's", misconception = "en.mis.whose.whos-contraction-confusion" }],
-      hint = { en = "The answer It's my father's names the owner, so ask about the owner.", ru = "Ответ It's my father's называет владельца, значит, нужен вопрос о владельце.", uz = "*It's my father's* javobi egasini bildiradi, demak, egasi haqida soʻrang." },
+      hint = { en = "The answer It's my father's names the owner, so ask about the owner.", ru = "Ответ *It's my father's* называет владельца, значит, нужен вопрос о владельце.", uz = "*It's my father's* javobi egasini bildiradi, demak, egasi haqida soʻrang." },
       why = { en = "Use Whose before warm coat: Whose warm coat is this? — It's my father's.", ru = "Перед *warm coat* ставится *Whose*: *Whose warm coat is this? — It's my father's.*", uz = "*warm coat* dan oldin *Whose* ishlatiladi: *Whose warm coat is this? — It's my father's.*" },
     },
     b.bank_task "gap_fill" {
@@ -153,7 +153,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["Whose", "whose"],
       expected_wrong = [{ pattern = "Who", misconception = "en.mis.whose.who-instead-of-whose" }, { pattern = "Who's", misconception = "en.mis.whose.whos-contraction-confusion" }],
-      hint = { en = "Use the same possessive question word before plural notebooks.", ru = "Перед множественным числом notebooks используется то же вопросительное слово принадлежности.", uz = "Koʻplikdagi *notebooks* dan oldin ham oʻsha egalik soʻroq soʻzi ishlatiladi." },
+      hint = { en = "Use the same possessive question word before plural notebooks.", ru = "Перед множественным числом *notebooks* используется то же вопросительное слово принадлежности.", uz = "Koʻplikdagi *notebooks* dan oldin ham oʻsha egalik soʻroq soʻzi ishlatiladi." },
       why = { en = "Use Whose before plural notebooks: Whose notebooks are these? — They're Lola's.", ru = "Перед множественным числом *notebooks* пишется *Whose*: *Whose notebooks are these? — They're Lola's.*", uz = "Koʻplikdagi *notebooks* dan oldin *Whose* yoziladi: *Whose notebooks are these? — They're Lola's.*" },
     },
     b.bank_task "gap_fill" {
@@ -167,7 +167,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["Whose", "whose"],
       expected_wrong = [{ pattern = "Who", misconception = "en.mis.whose.who-instead-of-whose" }, { pattern = "Who's", misconception = "en.mis.whose.whos-contraction-confusion" }],
-      hint = { en = "Do not use Who's (which means Who is); write the possessive word without an apostrophe.", ru = "Не пишите Who's (это сокращение от Who is); нужно слово принадлежности без апострофа.", uz = "*Who's* (yaʼni *Who is*) yozmang; apostrofsiz egalik soʻroq soʻzini yozing." },
+      hint = { en = "Do not use Who's (which means Who is); write the possessive word without an apostrophe.", ru = "Не пишите *Who's* (это сокращение от *Who is*); нужно слово принадлежности без апострофа.", uz = "*Who's* (yaʼni *Who is*) yozmang; apostrofsiz egalik soʻroq soʻzini yozing." },
       why = { en = "Spell the possessive question word Whose without an apostrophe: Whose green cup is that? — It's my aunt's.", ru = "Вопросительное слово принадлежности *Whose* пишется без апострофа: *Whose green cup is that? — It's my aunt's.*", uz = "Egalik soʻroq soʻzi *Whose* apostrofsiz yoziladi: *Whose green cup is that? — It's my aunt's.*" },
     },
     b.bank_task "gap_fill" {
@@ -181,7 +181,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["Whose", "whose"],
       expected_wrong = [{ pattern = "Who", misconception = "en.mis.whose.who-instead-of-whose" }, { pattern = "Who's", misconception = "en.mis.whose.whos-contraction-confusion" }],
-      hint = { en = "They're my little brother's names the owner, so ask about the owner.", ru = "Ответ They're my little brother's называет владельца, значит, нужен вопрос о владельце.", uz = "*They're my little brother's* javobi egasini bildiradi, demak, egasi haqida soʻrang." },
+      hint = { en = "They're my little brother's names the owner, so ask about the owner.", ru = "Ответ *They're my little brother's* называет владельца, значит, нужен вопрос о владельце.", uz = "*They're my little brother's* javobi egasini bildiradi, demak, egasi haqida soʻrang." },
       why = { en = "Use Whose before white shoes: Whose white shoes are near the door? — They're my little brother's.", ru = "Перед *white shoes* используется *Whose*: *Whose white shoes are near the door? — They're my little brother's.*", uz = "*white shoes* dan oldin *Whose* ishlatiladi: *Whose white shoes are near the door? — They're my little brother's.*" },
     },
     b.bank_task "gap_fill" {

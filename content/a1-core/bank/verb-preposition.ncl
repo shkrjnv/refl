@@ -35,7 +35,7 @@ in
   ],
   explanations = [
     micro "en.mis.verb-prep.missing-preposition" "verb-prep-missing-preposition" "en" "Use a preposition before the object with these verbs: *listen to* music, *look at* the board, *wait for* a bus, *talk to* a friend.",
-    micro "en.mis.verb-prep.missing-preposition" "verb-prep-missing-preposition" "ru" "Перед дополнением этим глаголам нужен предлог: *listen to* music, *look at* the board, *wait for* a bus, *talk to* a friend.",
+    micro "en.mis.verb-prep.missing-preposition" "verb-prep-missing-preposition" "ru" "Перед дополнением этим глаголам нужен предлог: *listen to music*, *look at the board*, *wait for a bus*, *talk to a friend*.",
     micro "en.mis.verb-prep.missing-preposition" "verb-prep-missing-preposition" "uz" "Toʻldiruvchidan oldin bu feʼllar bilan predlog shart: *listen to* music, *look at* the board, *wait for* a bus, *talk to* a friend.",
     micro "en.mis.verb-prep.wrong-preposition" "verb-prep-wrong-preposition" "en" "Learn each verb with its fixed preposition: *listen to*, *look at*, *wait for*, *talk to* (not *look on* or *wait to*).",
     micro "en.mis.verb-prep.wrong-preposition" "verb-prep-wrong-preposition" "ru" "Запоминайте глагол вместе с его предлогом: *listen to*, *look at*, *wait for*, *talk to* (а не *look on* или *wait to*).",
@@ -51,7 +51,7 @@ in
       stimulus = "I always ___ English songs on my phone in the evening.",
       answer = "listen to",
       options = [{ text = "listen", misconception = "en.mis.verb-prep.missing-preposition" }, { text = "listen at", misconception = "en.mis.verb-prep.wrong-preposition" }, { text = "listen on", misconception = "en.mis.verb-prep.wrong-preposition" }],
-      hint = { en = "Before an object like English songs, listen needs a preposition. Which one?", ru = "Перед дополнением (English songs) глаголу listen нужен предлог. Какой?", uz = "*English songs* toʻldiruvchisidan oldin *listen* feʼliga predlog kerak. Qaysi biri?" },
+      hint = { en = "Before an object like English songs, listen needs a preposition. Which one?", ru = "Перед дополнением (*English songs*) глаголу *listen* нужен предлог. Какой?", uz = "*English songs* toʻldiruvchisidan oldin *listen* feʼliga predlog kerak. Qaysi biri?" },
       why = { en = "Use listen to before what you hear: I always listen to English songs on my phone in the evening.", ru = "Перед тем, что слушают, используется *listen to*: *I always listen to English songs on my phone in the evening.*", uz = "Tinglanayotgan narsadan oldin *listen to* ishlatiladi: *I always listen to English songs on my phone in the evening.*" },
     },
     b.bank_task "choice" {
@@ -63,7 +63,7 @@ in
       stimulus = "Please ___ the whiteboard and write down the new words.",
       answer = "look at",
       options = [{ text = "look", misconception = "en.mis.verb-prep.missing-preposition" }, { text = "look on", misconception = "en.mis.verb-prep.wrong-preposition" }, { text = "look to", misconception = "en.mis.verb-prep.wrong-preposition" }],
-      hint = { en = "look needs a preposition before the thing you see, and it is not on.", ru = "Перед тем, на что смотрят, глаголу look нужен предлог, и это не on.", uz = "Qaralayotgan narsadan oldin *look* feʼliga predlog kerak, u *on* emas." },
+      hint = { en = "look needs a preposition before the thing you see, and it is not on.", ru = "Перед тем, на что смотрят, глаголу *look* нужен предлог, и это не *on*.", uz = "Qaralayotgan narsadan oldin *look* feʼliga predlog kerak, u *on* emas." },
       why = { en = "Use look at before the object you view: Please look at the whiteboard and write down the new words.", ru = "Перед объектом, на который смотрят, ставится *look at*: *Please look at the whiteboard and write down the new words.*", uz = "Qaralayotgan narsadan oldin *look at* qoʻyiladi: *Please look at the whiteboard and write down the new words.*" },
     },
     b.bank_task "choice" {
@@ -75,7 +75,7 @@ in
       stimulus = "Timur is at the bus stop. He has to ___ his friend for ten minutes.",
       answer = "wait for",
       options = [{ text = "wait", misconception = "en.mis.verb-prep.missing-preposition" }, { text = "wait to", misconception = "en.mis.verb-prep.wrong-preposition" }, { text = "wait at", misconception = "en.mis.verb-prep.wrong-preposition" }],
-      hint = { en = "wait needs a preposition before the person you expect.", ru = "Перед тем, кого ждут, глаголу wait нужен предлог.", uz = "Kutilayotgan odamdan oldin *wait* feʼliga predlog kerak." },
+      hint = { en = "wait needs a preposition before the person you expect.", ru = "Перед тем, кого ждут, глаголу *wait* нужен предлог.", uz = "Kutilayotgan odamdan oldin *wait* feʼliga predlog kerak." },
       why = { en = "Use wait for before the person you expect: Timur is at the bus stop. He has to wait for his friend for ten minutes.", ru = "Перед тем, кого ждут, используется *wait for*: *Timur is at the bus stop. He has to wait for his friend for ten minutes.*", uz = "Kutilayotgan odamdan oldin *wait for* ishlatiladi: *Timur is at the bus stop. He has to wait for his friend for ten minutes.*" },
     },
     b.bank_task "choice" {
@@ -87,7 +87,7 @@ in
       stimulus = "After class, Lola wants to ___ the English teacher.",
       answer = "talk to",
       options = [{ text = "talk", misconception = "en.mis.verb-prep.missing-preposition" }, { text = "talk on", misconception = "en.mis.verb-prep.wrong-preposition" }, { text = "talk in", misconception = "en.mis.verb-prep.wrong-preposition" }],
-      hint = { en = "talk needs a preposition before the person you speak with.", ru = "Перед собеседником глаголу talk нужен предлог.", uz = "Suhbatdoshdan oldin *talk* feʼliga predlog kerak." },
+      hint = { en = "talk needs a preposition before the person you speak with.", ru = "Перед собеседником глаголу *talk* нужен предлог.", uz = "Suhbatdoshdan oldin *talk* feʼliga predlog kerak." },
       why = { en = "Use talk to before the person you speak with: After class, Lola wants to talk to the English teacher.", ru = "Перед собеседником используется *talk to*: *After class, Lola wants to talk to the English teacher.*", uz = "Suhbatdoshdan oldin *talk to* ishlatiladi: *After class, Lola wants to talk to the English teacher.*" },
     },
     b.bank_task "choice" {
@@ -99,7 +99,7 @@ in
       stimulus = "The students ___ their teacher carefully during the lesson.",
       answer = "listen to",
       options = [{ text = "listen", misconception = "en.mis.verb-prep.missing-preposition" }, { text = "listen on", misconception = "en.mis.verb-prep.wrong-preposition" }, { text = "listen at", misconception = "en.mis.verb-prep.wrong-preposition" }],
-      hint = { en = "Do not omit the preposition between listen and their teacher.", ru = "Не пропускайте предлог между глаголом listen и дополнением their teacher.", uz = "*listen* feʼli va *their teacher* toʻldiruvchisi orasidagi predlogni tushirib qoldirmang." },
+      hint = { en = "Do not omit the preposition between listen and their teacher.", ru = "Не пропускайте предлог между глаголом *listen* и дополнением *their teacher*.", uz = "*listen* feʼli va *their teacher* toʻldiruvchisi orasidagi predlogni tushirib qoldirmang." },
       why = { en = "Use listen to before their teacher: The students listen to their teacher carefully during the lesson.", ru = "Перед *their teacher* нужно *listen to*: *The students listen to their teacher carefully during the lesson.*", uz = "*their teacher* dan oldin *listen to* ishlatiladi: *The students listen to their teacher carefully during the lesson.*" },
     },
     b.bank_task "choice" {
@@ -111,7 +111,7 @@ in
       stimulus = "My parents ___ me in front of the school gate every afternoon.",
       answer = "wait for",
       options = [{ text = "wait", misconception = "en.mis.verb-prep.missing-preposition" }, { text = "wait to", misconception = "en.mis.verb-prep.wrong-preposition" }, { text = "wait at", misconception = "en.mis.verb-prep.wrong-preposition" }],
-      hint = { en = "Before the object pronoun me, wait needs a preposition.", ru = "Перед местоимением me глаголу wait нужен предлог.", uz = "*me* toʻldiruvchi olmoshidan oldin *wait* feʼliga predlog kerak." },
+      hint = { en = "Before the object pronoun me, wait needs a preposition.", ru = "Перед местоимением *me* глаголу *wait* нужен предлог.", uz = "*me* toʻldiruvchi olmoshidan oldin *wait* feʼliga predlog kerak." },
       why = { en = "Use wait for before me: My parents wait for me in front of the school gate every afternoon.", ru = "Перед *me* ставится *wait for*: *My parents wait for me in front of the school gate every afternoon.*", uz = "*me* dan oldin *wait for* qoʻyiladi: *My parents wait for me in front of the school gate every afternoon.*" },
     },
     b.bank_task "gap_fill" {
@@ -125,7 +125,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["to"],
       expected_wrong = [{ pattern = "at", misconception = "en.mis.verb-prep.wrong-preposition" }, { pattern = "on", misconception = "en.mis.verb-prep.wrong-preposition" }],
-      hint = { en = "Fill in the fixed preposition that follows listen.", ru = "Впишите постоянный предлог, который ставится после глагола listen.", uz = "*listen* feʼlidan keyin keladigan doimiy predlogni yozing." },
+      hint = { en = "Fill in the fixed preposition that follows listen.", ru = "Впишите постоянный предлог, который ставится после глагола *listen*.", uz = "*listen* feʼlidan keyin keladigan doimiy predlogni yozing." },
       why = { en = "Listen is followed by to: My sister likes to listen to quiet music before bed.", ru = "После *listen* ставится предлог *to*: *My sister likes to listen to quiet music before bed.*", uz = "*listen* feʼlidan keyin *to* predlogi ishlatiladi: *My sister likes to listen to quiet music before bed.*" },
     },
     b.bank_task "gap_fill" {
@@ -139,7 +139,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["at"],
       expected_wrong = [{ pattern = "on", misconception = "en.mis.verb-prep.wrong-preposition" }, { pattern = "to", misconception = "en.mis.verb-prep.wrong-preposition" }],
-      hint = { en = "Use the preposition paired with look when pointing your eyes at something.", ru = "Напишите предлог, который используется с look при взгляде на предмет.", uz = "Biror narsaga qaraganda *look* bilan ishlatiladigan predlogni yozing." },
+      hint = { en = "Use the preposition paired with look when pointing your eyes at something.", ru = "Напишите предлог, который используется с *look* при взгляде на предмет.", uz = "Biror narsaga qaraganda *look* bilan ishlatiladigan predlogni yozing." },
       why = { en = "Look is paired with at: Look at that tall building across the street!", ru = "С глаголом *look* используется предлог *at*: *Look at that tall building across the street!*", uz = "*look* feʼli bilan *at* predlogi ishlatiladi: *Look at that tall building across the street!*" },
     },
     b.bank_task "gap_fill" {
@@ -153,7 +153,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["for"],
       expected_wrong = [{ pattern = "to", misconception = "en.mis.verb-prep.wrong-preposition" }, { pattern = "at", misconception = "en.mis.verb-prep.wrong-preposition" }],
-      hint = { en = "Write the preposition that always follows wait before a person.", ru = "Напишите предлог, который ставится после wait перед тем, кого ждут.", uz = "Kutilayotgan odamdan oldin *wait* dan keyin keladigan predlogni yozing." },
+      hint = { en = "Write the preposition that always follows wait before a person.", ru = "Напишите предлог, который ставится после *wait* перед тем, кого ждут.", uz = "Kutilayotgan odamdan oldin *wait* dan keyin keladigan predlogni yozing." },
       why = { en = "Wait takes for before us: the driver cannot wait for us.", ru = "После *wait* перед *us* используется *for*: *the driver cannot wait for us.*", uz = "*us* dan oldin *wait* feʼlidan keyin *for* ishlatiladi: *the driver cannot wait for us.*" },
     },
     b.bank_task "gap_fill" {
@@ -167,7 +167,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["to", "with"],
       expected_wrong = [{ pattern = "on", misconception = "en.mis.verb-prep.wrong-preposition" }, { pattern = "in", misconception = "en.mis.verb-prep.wrong-preposition" }],
-      hint = { en = "Write the preposition used after talk before a listener.", ru = "Напишите предлог, который используется после talk перед собеседником.", uz = "Suhbatdoshdan oldin *talk* feʼlidan keyin keladigan predlogni yozing." },
+      hint = { en = "Write the preposition used after talk before a listener.", ru = "Напишите предлог, который используется после *talk* перед собеседником.", uz = "Suhbatdoshdan oldin *talk* feʼlidan keyin keladigan predlogni yozing." },
       why = { en = "Talk takes to (or with) before you: Can I talk to you for a minute after the lesson?", ru = "После *talk* перед *you* ставится *to* (или *with*): *Can I talk to you for a minute after the lesson?*", uz = "*you* dan oldin *talk* feʼlidan keyin *to* (yoki *with*) qoʻyiladi: *Can I talk to you for a minute after the lesson?*" },
     },
     b.bank_task "gap_fill" {
@@ -181,7 +181,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["at"],
       expected_wrong = [{ pattern = "on", misconception = "en.mis.verb-prep.wrong-preposition" }, { pattern = "in", misconception = "en.mis.verb-prep.wrong-preposition" }],
-      hint = { en = "Even in the -ing form, looking takes the same preposition before an object.", ru = "Даже в форме с -ing глагол looking требует того же предлога перед предметом.", uz = "*-ing* shaklida ham *looking* feʼli narsadan oldin oʻsha predlogni oladi." },
+      hint = { en = "Even in the -ing form, looking takes the same preposition before an object.", ru = "Даже в форме с *-ing* глагол *looking* требует того же предлога перед предметом.", uz = "*-ing* shaklida ham *looking* feʼli narsadan oldin oʻsha predlogni oladi." },
       why = { en = "Use at after looking when viewing something: Why are you looking at your watch every two minutes?", ru = "После *looking* перед *your watch* ставится *at*: *Why are you looking at your watch every two minutes?*", uz = "*your watch* dan oldin *looking* feʼlidan keyin *at* ishlatiladi: *Why are you looking at your watch every two minutes?*" },
     },
     b.bank_task "gap_fill" {
@@ -195,7 +195,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["for"],
       expected_wrong = [{ pattern = "to", misconception = "en.mis.verb-prep.wrong-preposition" }, { pattern = "at", misconception = "en.mis.verb-prep.wrong-preposition" }],
-      hint = { en = "Waiting still takes the same preposition before the person you expect.", ru = "Форма waiting требует того же предлога перед человеком, которого ждут.", uz = "*waiting* shakli ham kutilayotgan odamdan oldin oʻsha predlogni oladi." },
+      hint = { en = "Waiting still takes the same preposition before the person you expect.", ru = "Форма *waiting* требует того же предлога перед человеком, которого ждут.", uz = "*waiting* shakli ham kutilayotgan odamdan oldin oʻsha predlogni oladi." },
       why = { en = "Use for after waiting: Ali is at the train station waiting for his aunt from Samarkand.", ru = "После *waiting* используется *for*: *Ali is at the train station waiting for his aunt from Samarkand.*", uz = "*waiting* dan keyin *for* predlogi ishlatiladi: *Ali is at the train station waiting for his aunt from Samarkand.*" },
     },
   ],

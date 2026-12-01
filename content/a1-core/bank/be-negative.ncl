@@ -51,7 +51,7 @@ in
       stimulus = "I ___ hungry now, thank you.",
       answer = "am not",
       options = [{ text = "not", misconception = "en.mis.be.drop-copula" }, { text = "don't", misconception = "en.mis.be.do-support-negative" }, { text = "isn't", misconception = "en.mis.be.wrong-person" }],
-      hint = { en = "Hungry is an adjective, and the subject is I. Which negative form of be fits here?", ru = "Hungry — это прилагательное, а подлежащее — I. Какая отрицательная форма be здесь нужна?", uz = "*Hungry* — sifat, ega esa *I*. Bu yerda *be* ning qaysi inkor shakli kerak?" },
+      hint = { en = "Hungry is an adjective, and the subject is I. Which negative form of be fits here?", ru = "*Hungry* — это прилагательное, а подлежащее — *I*. Какая отрицательная форма *be* здесь нужна?", uz = "*Hungry* — sifat, ega esa *I*. Bu yerda *be* ning qaysi inkor shakli kerak?" },
       why = { en = "With I before an adjective, use am not: I am not hungry now, thank you.", ru = "С местоимением *I* перед прилагательным ставится *am not*: *I am not hungry now, thank you.*", uz = "*I* olmoshi bilan sifatdan oldin *am not* ishlatiladi: *I am not hungry now, thank you.*" },
     },
     b.bank_task "choice" {
@@ -63,7 +63,7 @@ in
       stimulus = "My father ___ at work on Sunday.",
       answer = "isn't",
       options = [{ text = "aren't", misconception = "en.mis.be.wrong-person" }, { text = "doesn't", misconception = "en.mis.be.do-support-negative" }, { text = "not", misconception = "en.mis.be.drop-copula" }],
-      hint = { en = "My father is he, and there is no action verb after the blank.", ru = "My father — это he, а после пропуска нет глагола действия.", uz = "*My father* — bu *he*, boʻsh joydan keyin esa harakat feʼli yoʻq." },
+      hint = { en = "My father is he, and there is no action verb after the blank.", ru = "*My father* — это *he*, а после пропуска нет глагола действия.", uz = "*My father* — bu *he*, boʻsh joydan keyin esa harakat feʼli yoʻq." },
       why = { en = "My father equals he, so use isn't: My father isn't at work on Sunday.", ru = "*My father* — это *he*, поэтому используется *isn't*: *My father isn't at work on Sunday.*", uz = "*My father* — bu *he*, shuning uchun *isn't* ishlatiladi: *My father isn't at work on Sunday.*" },
     },
     b.bank_task "choice" {
@@ -75,7 +75,7 @@ in
       stimulus = "The buses ___ cheap in this city.",
       answer = "aren't",
       options = [{ text = "isn't", misconception = "en.mis.be.wrong-person" }, { text = "don't", misconception = "en.mis.be.do-support-negative" }, { text = "not", misconception = "en.mis.be.drop-copula" }],
-      hint = { en = "The words *the buses* are plural (they), and cheap is an adjective.", ru = "The buses — множественное число (they), а cheap — прилагательное.", uz = "*The buses* — koʻplik (*they*), *cheap* esa sifat." },
+      hint = { en = "The words *the buses* are plural (they), and cheap is an adjective.", ru = "*The buses* — множественное число (*they*), а *cheap* — прилагательное.", uz = "*The buses* — koʻplik (*they*), *cheap* esa sifat." },
       why = { en = "With plural subjects like The buses, use aren't: The buses aren't cheap in this city.", ru = "С подлежащим во множественном числе *The buses* ставится *aren't*: *The buses aren't cheap in this city.*", uz = "Koʻplikdagi *The buses* egasi bilan *aren't* ishlatiladi: *The buses aren't cheap in this city.*" },
     },
     b.bank_task "choice" {
@@ -87,7 +87,7 @@ in
       stimulus = "This shop ___ open in the evening.",
       answer = "is not",
       options = [{ text = "not", misconception = "en.mis.be.drop-copula" }, { text = "not is", misconception = "en.mis.be.not-before-be" }, { text = "are not", misconception = "en.mis.be.wrong-person" }],
-      hint = { en = "This shop is one thing. Which form of be goes with it, and where does not go?", ru = "This shop — это одна вещь. Какая форма be подходит и где стоит not?", uz = "*This shop* — bitta narsa. Unga *be* ning qaysi shakli mos keladi va *not* qayerda turadi?" },
+      hint = { en = "This shop is one thing. Which form of be goes with it, and where does not go?", ru = "*This shop* — это одна вещь. Какая форма *be* подходит и где стоит *not*?", uz = "*This shop* — bitta narsa. Unga *be* ning qaysi shakli mos keladi va *not* qayerda turadi?" },
       why = { en = "This shop is singular (it), and not comes after is: This shop is not open in the evening.", ru = "*This shop* — единственное число (*it*), а частица *not* ставится после *is*: *This shop is not open in the evening.*", uz = "*This shop* — birlikda (*it*), *not* esa *is* dan keyin keladi: *This shop is not open in the evening.*" },
     },
     b.bank_task "choice" {
@@ -99,7 +99,7 @@ in
       stimulus = "Timur and I ___ in the same football team.",
       answer = "aren't",
       options = [{ text = "am not", misconception = "en.mis.be.wrong-person" }, { text = "isn't", misconception = "en.mis.be.wrong-person" }, { text = "don't", misconception = "en.mis.be.do-support-negative" }],
-      hint = { en = "Look at the whole subject Timur and I: together they equal we.", ru = "Посмотрите на всё подлежащее Timur and I: вместе это местоимение we.", uz = "Butun *Timur and I* egasiga qarang: birgalikda bu *we* olmoshiga teng." },
+      hint = { en = "Look at the whole subject Timur and I: together they equal we.", ru = "Посмотрите на всё подлежащее *Timur and I*: вместе это местоимение *we*.", uz = "Butun *Timur and I* egasiga qarang: birgalikda bu *we* olmoshiga teng." },
       why = { en = "Timur and I equals we, which takes aren't: Timur and I aren't in the same football team.", ru = "*Timur and I* — это *we* («мы»), поэтому используется *aren't*: *Timur and I aren't in the same football team.*", uz = "*Timur and I* — bu *we* («biz»), shuning uchun *aren't* ishlatiladi: *Timur and I aren't in the same football team.*" },
     },
     b.bank_task "choice" {
@@ -111,7 +111,7 @@ in
       stimulus = "The weather in Tashkent ___ cold in May.",
       answer = "isn't",
       options = [{ text = "doesn't", misconception = "en.mis.be.do-support-negative" }, { text = "aren't", misconception = "en.mis.be.wrong-person" }, { text = "not", misconception = "en.mis.be.drop-copula" }],
-      hint = { en = "The main subject is The weather (it), followed by the adjective cold.", ru = "Главное слово в подлежащем — The weather (it), а дальше стоит прилагательное cold.", uz = "Egadagi asosiy soʻz *The weather* (*it*), undan keyin esa *cold* sifati kelgan." },
+      hint = { en = "The main subject is The weather (it), followed by the adjective cold.", ru = "Главное слово в подлежащем — *The weather* (*it*), а дальше стоит прилагательное *cold*.", uz = "Egadagi asosiy soʻz *The weather* (*it*), undan keyin esa *cold* sifati kelgan." },
       why = { en = "The weather is singular (it), so use isn't before cold: The weather in Tashkent isn't cold in May.", ru = "*The weather* — единственное число (*it*), поэтому перед прилагательным *cold* ставится *isn't*: *The weather in Tashkent isn't cold in May.*", uz = "*The weather* — birlikda (*it*), shuning uchun *cold* sifatidan oldin *isn't* ishlatiladi: *The weather in Tashkent isn't cold in May.*" },
     },
     b.bank_task "gap_fill" {
@@ -124,7 +124,7 @@ in
       answer = "isn't",
       accepted = ["isn't", "is not", "'s not"],
       expected_wrong = [{ pattern = "not", misconception = "en.mis.be.drop-copula" }, { pattern = "aren't", misconception = "en.mis.be.wrong-person" }],
-      hint = { en = "Combine the form of be for she with not.", ru = "Соедините форму глагола be для she с частицей not.", uz = "*she* uchun *be* shaklini *not* bilan birga yozing." },
+      hint = { en = "Combine the form of be for she with not.", ru = "Соедините форму глагола *be* для *she* с частицей *not*.", uz = "*she* uchun *be* shaklini *not* bilan birga yozing." },
       why = { en = "With she use isn't (or is not): She isn't at home now.", ru = "С местоимением *she* используется *isn't* или *is not*: *She isn't at home now.*", uz = "*she* olmoshi bilan *isn't* yoki *is not* ishlatiladi: *She isn't at home now.*" },
     },
     b.bank_task "gap_fill" {
@@ -137,7 +137,7 @@ in
       answer = "am not",
       accepted = ["am not", "'m not"],
       expected_wrong = [{ pattern = "not", misconception = "en.mis.be.drop-copula" }, { pattern = "don't", misconception = "en.mis.be.do-support-negative" }],
-      hint = { en = "Use the present form of be for I and put not after it.", ru = "Возьмите форму be для I и поставьте not после неё.", uz = "*I* uchun *be* shaklini oling va *not* ni undan keyin qoʻying." },
+      hint = { en = "Use the present form of be for I and put not after it.", ru = "Возьмите форму *be* для *I* и поставьте *not* после неё.", uz = "*I* uchun *be* shaklini oling va *not* ni undan keyin qoʻying." },
       why = { en = "With I, put not after am: I am not late for school today.", ru = "С местоимением *I* частица *not* ставится после *am*: *I am not late for school today.*", uz = "*I* bilan *not* yuklamasi *am* dan keyin qoʻyiladi: *I am not late for school today.*" },
     },
     b.bank_task "gap_fill" {
@@ -150,7 +150,7 @@ in
       answer = "aren't",
       accepted = ["aren't", "are not", "'re not"],
       expected_wrong = [{ pattern = "isn't", misconception = "en.mis.be.wrong-person" }, { pattern = "not are", misconception = "en.mis.be.not-before-be" }],
-      hint = { en = "Check the subject They and place not after the right form of be.", ru = "Проверьте подлежащее They и поставьте not после нужной формы be.", uz = "*They* egasini tekshiring va *not* ni *be* ning mos shaklidan keyin qoʻying." },
+      hint = { en = "Check the subject They and place not after the right form of be.", ru = "Проверьте подлежащее *They* и поставьте *not* после нужной формы *be*.", uz = "*They* egasini tekshiring va *not* ni *be* ning mos shaklidan keyin qoʻying." },
       why = { en = "With they use aren't (or are not): They aren't from Samarkand.", ru = "С местоимением *they* используется *aren't* или *are not*: *They aren't from Samarkand.*", uz = "*they* bilan *aren't* yoki *are not* ishlatiladi: *They aren't from Samarkand.*" },
     },
     b.bank_task "gap_fill" {
@@ -163,7 +163,7 @@ in
       answer = "isn't",
       accepted = ["isn't", "is not"],
       expected_wrong = [{ pattern = "aren't", misconception = "en.mis.be.wrong-person" }, { pattern = "doesn't", misconception = "en.mis.be.do-support-negative" }],
-      hint = { en = "My school bag is singular (it), and heavy is an adjective.", ru = "My school bag — единственное число (it), а heavy — прилагательное.", uz = "*My school bag* — birlikda (*it*), *heavy* esa sifat." },
+      hint = { en = "My school bag is singular (it), and heavy is an adjective.", ru = "*My school bag* — единственное число (*it*), а *heavy* — прилагательное.", uz = "*My school bag* — birlikda (*it*), *heavy* esa sifat." },
       why = { en = "My school bag equals it, so use isn't: My school bag isn't very heavy today.", ru = "*My school bag* — это *it*, поэтому ставится *isn't*: *My school bag isn't very heavy today.*", uz = "*My school bag* — bu *it*, shuning uchun *isn't* ishlatiladi: *My school bag isn't very heavy today.*" },
     },
     b.bank_task "gap_fill" {
@@ -176,7 +176,7 @@ in
       answer = "aren't",
       accepted = ["aren't", "are not"],
       expected_wrong = [{ pattern = "isn't", misconception = "en.mis.be.wrong-person" }, { pattern = "don't", misconception = "en.mis.be.do-support-negative" }],
-      hint = { en = "Check the ending of lessons: is the subject singular or plural?", ru = "Посмотрите на окончание слова lessons: подлежащее в единственном или множественном числе?", uz = "*lessons* soʻzining oxiriga qarang: ega birlikdami yoki koʻplikdami?" },
+      hint = { en = "Check the ending of lessons: is the subject singular or plural?", ru = "Посмотрите на окончание слова *lessons*: подлежащее в единственном или множественном числе?", uz = "*lessons* soʻzining oxiriga qarang: ega birlikdami yoki koʻplikdami?" },
       why = { en = "The words *our English lessons* are plural (they), so use aren't: Our English lessons aren't difficult.", ru = "*Our English lessons* — множественное число (*they*), поэтому ставится *aren't*: *Our English lessons aren't difficult.*", uz = "*Our English lessons* — koʻplik (*they*), shuning uchun *aren't* ishlatiladi: *Our English lessons aren't difficult.*" },
     },
     b.bank_task "gap_fill" {
@@ -189,7 +189,7 @@ in
       answer = "isn't",
       accepted = ["isn't", "is not"],
       expected_wrong = [{ pattern = "aren't", misconception = "en.mis.be.wrong-person" }, { pattern = "not is", misconception = "en.mis.be.not-before-be" }],
-      hint = { en = "Find the main noun in the subject: The red bus.", ru = "Найдите главное слово в подлежащем: The red bus.", uz = "Egadagi asosiy soʻzni toping: *The red bus*." },
+      hint = { en = "Find the main noun in the subject: The red bus.", ru = "Найдите главное слово в подлежащем: *The red bus*.", uz = "Egadagi asosiy soʻzni toping: *The red bus*." },
       why = { en = "The main subject is The red bus (singular, it), so use isn't: The red bus at the stop isn't full now.", ru = "Главное слово в подлежащем — *The red bus* (единственное число), поэтому используется *isn't*: *The red bus at the stop isn't full now.*", uz = "Eganing asosiy soʻzi *The red bus* (birlikda), shuning uchun *isn't* ishlatiladi: *The red bus at the stop isn't full now.*" },
     },
   ],

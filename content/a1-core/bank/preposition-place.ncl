@@ -153,7 +153,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["at"],
       expected_wrong = [{ pattern = "in", misconception = "en.mis.preposition.place-at-vs-in-on" }, { pattern = "on", misconception = "en.mis.preposition.place-at-vs-in-on" }],
-      hint = { en = "Home without the is a special case, like work and school.", ru = "home без the — особый случай, как work и school.", uz = "*the*siz *home* — *work* va *school* kabi alohida holat." },
+      hint = { en = "Home without the is a special case, like work and school.", ru = "*home* без *the* — особый случай, как *work* и *school*.", uz = "*the*siz *home* — *work* va *school* kabi alohida holat." },
       why = { en = "The fixed expression for being in your house is at home: My little sister is at home today.", ru = "Устойчивое выражение для нахождения дома — *at home*: *My little sister is at home today.*", uz = "Uyda ekanini bildirish uchun *at home* birikmasi ishlatiladi: *My little sister is at home today.*" },
     },
     b.bank_task "gap_fill" {
@@ -181,7 +181,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["at"],
       expected_wrong = [{ pattern = "on", misconception = "en.mis.preposition.place-at-vs-in-on", confuses_with = "en.gram.preposition.time" }, { pattern = "in", misconception = "en.mis.preposition.place-at-vs-in-on" }],
-      hint = { en = "Work without the is a special case, like home and school.", ru = "work без the — особый случай, как home и school.", uz = "*the*siz *work* — *home* va *school* kabi alohida holat." },
+      hint = { en = "Work without the is a special case, like home and school.", ru = "*work* без *the* — особый случай, как *home* и *school*.", uz = "*the*siz *work* — *home* va *school* kabi alohida holat." },
       why = { en = "Use at with work, home and school without the: Timur is at work now; he finishes at six.", ru = "С work, home и school без the ставится *at*: *Timur is at work now; he finishes at six.*", uz = "*the*siz *work*, *home* va *school* bilan *at* ishlatiladi: *Timur is at work now; he finishes at six.*" },
     },
     b.bank_task "gap_fill" {

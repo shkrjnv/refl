@@ -75,7 +75,7 @@ in
       stimulus = "I have three English ___ in my school bag.",
       answer = "books",
       options = [{ text = "book", misconception = "en.mis.noun.singular-after-number" }, { text = "bookes", misconception = "en.mis.plural.unnecessary-es" }, { text = "book's", misconception = null }],
-      hint = { en = "Look at the number three and check the last letter of book.", ru = "Посмотрите на число three и на последнюю букву слова book.", uz = "*three* soniga va *book* soʻzining oxirgi harfiga qarang." },
+      hint = { en = "Look at the number three and check the last letter of book.", ru = "Посмотрите на число *three* и на последнюю букву слова *book*.", uz = "*three* soniga va *book* soʻzining oxirgi harfiga qarang." },
       why = { en = "After three, use the plural books: I have three English books in my school bag. Add only -s after -k.", ru = "После числа *three* нужно множественное число *books*: *I have three English books in my school bag.* После *-k* добавляется только *-s*.", uz = "*three* sonidan keyin koʻplik shakli *books* ishlatiladi: *I have three English books in my school bag.* *-k* dan keyin faqat *-s* qoʻshiladi." },
     },
     b.bank_task "choice" {
@@ -87,7 +87,7 @@ in
       stimulus = "Two red ___ stop near our school every morning.",
       answer = "buses",
       options = [{ text = "bus", misconception = "en.mis.noun.singular-after-number" }, { text = "buss", misconception = "en.mis.plural.es-after-sibilant" }, { text = "bus's", misconception = null }],
-      hint = { en = "The word bus ends in -s. What ending do you add for plural?", ru = "Слово bus заканчивается на -s. Какое окончание добавляется во множественном числе?", uz = "*bus* soʻzi *-s* bilan tugaydi. Koʻplik uchun qanday qoʻshimcha qoʻshiladi?" },
+      hint = { en = "The word bus ends in -s. What ending do you add for plural?", ru = "Слово *bus* заканчивается на *-s*. Какое окончание добавляется во множественном числе?", uz = "*bus* soʻzi *-s* bilan tugaydi. Koʻplik uchun qanday qoʻshimcha qoʻshiladi?" },
       why = { en = "Nouns ending in -s take -es in the plural: Two red buses stop near our school every morning.", ru = "К словам на *-s* во множественном числе добавляется *-es*: *Two red buses stop near our school every morning.*", uz = "*-s* bilan tugagan otlarga koʻplikda *-es* qoʻshiladi: *Two red buses stop near our school every morning.*" },
     },
     b.bank_task "choice" {
@@ -99,7 +99,7 @@ in
       stimulus = "Uzbekistan has many big ___.",
       answer = "cities",
       options = [{ text = "citys", misconception = "en.mis.plural.y-to-ies" }, { text = "city", misconception = "en.mis.noun.singular-after-number" }, { text = "cityes", misconception = "en.mis.plural.unnecessary-es" }],
-      hint = { en = "Look at the letter before -y in city: is it a vowel or a consonant?", ru = "Посмотрите на букву перед -y в слове city: это гласная или согласная?", uz = "*city* soʻzidagi *-y* dan oldingi harfga qarang: u unlimi yoki undoshmi?" },
+      hint = { en = "Look at the letter before -y in city: is it a vowel or a consonant?", ru = "Посмотрите на букву перед *-y* в слове *city*: это гласная или согласная?", uz = "*city* soʻzidagi *-y* dan oldingi harfga qarang: u unlimi yoki undoshmi?" },
       why = { en = "After many use the plural, and in city -y follows the consonant t, so it becomes -ies: Uzbekistan has many big cities.", ru = "После *many* нужно множественное число, а в *city* перед *-y* стоит согласная *t*, поэтому *-y* меняется на *-ies*: *Uzbekistan has many big cities.*", uz = "*many* dan keyin koʻplik kerak, *city* da *-y* dan oldin *t* undoshi bor, shuning uchun *-ies* boʻladi: *Uzbekistan has many big cities.*" },
     },
     b.bank_task "choice" {
@@ -111,7 +111,7 @@ in
       stimulus = "There are four heavy ___ on the office desk.",
       answer = "boxes",
       options = [{ text = "boxs", misconception = "en.mis.plural.es-after-sibilant" }, { text = "box", misconception = "en.mis.noun.singular-after-number" }, { text = "box's", misconception = null }],
-      hint = { en = "Check the last letter of box: nouns ending in -x need an extra letter before -s.", ru = "Посмотрите на последнюю букву слова box: после -x перед -s нужна гласная.", uz = "*box* soʻzining oxirgi harfiga qarang: *-x* bilan tugagan otlarga *-s* dan oldin yana bir harf kerak." },
+      hint = { en = "Check the last letter of box: nouns ending in -x need an extra letter before -s.", ru = "Посмотрите на последнюю букву слова *box*: после *-x* перед *-s* нужна гласная.", uz = "*box* soʻzining oxirgi harfiga qarang: *-x* bilan tugagan otlarga *-s* dan oldin yana bir harf kerak." },
       why = { en = "Box ends in -x, so add -es after four: four heavy boxes on the office desk.", ru = "Слово *box* оканчивается на *-x*, поэтому после *four* пишется *-es*: *four heavy boxes on the office desk.*", uz = "*box* soʻzi *-x* bilan tugaydi, shuning uchun *four* dan keyin *-es* qoʻshiladi: *four heavy boxes on the office desk.*" },
     },
     b.bank_task "choice" {
@@ -123,7 +123,7 @@ in
       stimulus = "Five ___ play football in the school yard after school.",
       answer = "boys",
       options = [{ text = "boies", misconception = "en.mis.plural.vowel-y-to-ies" }, { text = "boy", misconception = "en.mis.noun.singular-after-number" }, { text = "boyes", misconception = "en.mis.plural.unnecessary-es" }],
-      hint = { en = "In boy, the letter before -y is the vowel o. Keep -y or change it?", ru = "В слове boy перед -y стоит гласная o. Нужно сохранить -y или заменить?", uz = "*boy* soʻzida *-y* dan oldin *o* unlisi bor. *-y* saqlanadimi yoki oʻzgaradimi?" },
+      hint = { en = "In boy, the letter before -y is the vowel o. Keep -y or change it?", ru = "В слове *boy* перед *-y* стоит гласная *o*. Нужно сохранить *-y* или заменить?", uz = "*boy* soʻzida *-y* dan oldin *o* unlisi bor. *-y* saqlanadimi yoki oʻzgaradimi?" },
       why = { en = "Because -y follows the vowel o in boy, just add -s: Five boys play football in the school yard after school.", ru = "В слове *boy* перед *-y* стоит гласная *o*, поэтому *-y* остаётся и добавляется *-s*: *Five boys play football in the school yard after school.*", uz = "*boy* soʻzida *-y* dan oldin *o* unlisi kelgani uchun *-y* saqlanadi va faqat *-s* qoʻshiladi: *Five boys play football in the school yard after school.*" },
     },
     b.bank_task "choice" {
@@ -135,7 +135,7 @@ in
       stimulus = "My mother washes all the dirty ___ after family dinner.",
       answer = "dishes",
       options = [{ text = "dishs", misconception = "en.mis.plural.es-after-sibilant" }, { text = "dish", misconception = "en.mis.noun.singular-after-number" }, { text = "dish's", misconception = null }],
-      hint = { en = "All the dirty points to plural, and dish ends in -sh.", ru = "Слова all the dirty указывают на множественное число, а слово dish оканчивается на -sh.", uz = "*all the dirty* koʻplikni bildiradi, *dish* soʻzi esa *-sh* bilan tugaydi." },
+      hint = { en = "All the dirty points to plural, and dish ends in -sh.", ru = "Слова *all the dirty* указывают на множественное число, а слово *dish* оканчивается на *-sh*.", uz = "*all the dirty* koʻplikni bildiradi, *dish* soʻzi esa *-sh* bilan tugaydi." },
       why = { en = "Dish ends in -sh, so add -es for the plural: all the dirty dishes after family dinner.", ru = "Слово *dish* заканчивается на *-sh*, поэтому во множественном числе добавляется *-es*: *all the dirty dishes after family dinner.*", uz = "*dish* soʻzi *-sh* bilan tugagani uchun koʻplikda *-es* qoʻshiladi: *all the dirty dishes after family dinner.*" },
     },
     b.bank_task "gap_fill" {
@@ -148,7 +148,7 @@ in
       answer = "students",
       accepted = ["students"],
       expected_wrong = [{ pattern = "student", misconception = "en.mis.noun.singular-after-number" }, { pattern = "studentes", misconception = "en.mis.plural.unnecessary-es" }],
-      hint = { en = "Write the plural form of student after twenty.", ru = "Напишите форму множественного числа от слова student после twenty.", uz = "*twenty* dan keyin *student* soʻzining koʻplik shaklini yozing." },
+      hint = { en = "Write the plural form of student after twenty.", ru = "Напишите форму множественного числа от слова *student* после *twenty*.", uz = "*twenty* dan keyin *student* soʻzining koʻplik shaklini yozing." },
       why = { en = "Add -s to student after twenty: There are twenty students in our English class.", ru = "После *twenty* к слову *student* добавляется *-s*: *There are twenty students in our English class.*", uz = "*twenty* sonidan keyin *student* soʻziga *-s* qoʻshiladi: *There are twenty students in our English class.*" },
     },
     b.bank_task "gap_fill" {
@@ -161,7 +161,7 @@ in
       answer = "watches",
       accepted = ["watches"],
       expected_wrong = [{ pattern = "watchs", misconception = "en.mis.plural.es-after-sibilant" }, { pattern = "watch", misconception = "en.mis.noun.singular-after-number" }],
-      hint = { en = "A shop sells many of them, so use the plural. Watch ends in -ch.", ru = "Магазин продаёт много таких вещей, поэтому нужно множественное число. Watch оканчивается на -ch.", uz = "Doʻkon bunday narsalardan koʻp sotadi, shuning uchun koʻplik kerak. *watch* *-ch* bilan tugaydi." },
+      hint = { en = "A shop sells many of them, so use the plural. Watch ends in -ch.", ru = "Магазин продаёт много таких вещей, поэтому нужно множественное число. *Watch* оканчивается на *-ch*.", uz = "Doʻkon bunday narsalardan koʻp sotadi, shuning uchun koʻplik kerak. *watch* *-ch* bilan tugaydi." },
       why = { en = "Watch ends in -ch, so add -es for the plural: sells expensive watches.", ru = "Слово *watch* заканчивается на *-ch*, поэтому во множественном числе добавляется *-es*: *sells expensive watches.*", uz = "*watch* soʻzi *-ch* bilan tugagani uchun koʻplikda *-es* qoʻshiladi: *sells expensive watches.*" },
     },
     b.bank_task "gap_fill" {
@@ -174,7 +174,7 @@ in
       answer = "families",
       accepted = ["families"],
       expected_wrong = [{ pattern = "familys", misconception = "en.mis.plural.y-to-ies" }, { pattern = "family", misconception = "en.mis.noun.singular-after-number" }],
-      hint = { en = "In family, -y comes after the consonant l. Change the ending for plural.", ru = "В слове family буква -y стоит после согласной l. Измените окончание для множественного числа.", uz = "*family* soʻzida *-y* harfi *l* undoshidan keyin kelgan. Koʻplik uchun qoʻshimchani oʻzgartiring." },
+      hint = { en = "In family, -y comes after the consonant l. Change the ending for plural.", ru = "В слове *family* буква *-y* стоит после согласной *l*. Измените окончание для множественного числа.", uz = "*family* soʻzida *-y* harfi *l* undoshidan keyin kelgan. Koʻplik uchun qoʻshimchani oʻzgartiring." },
       why = { en = "Because -y follows the consonant l in family, change -y to -ies: Three families live in this new apartment building.", ru = "В слове *family* перед *-y* стоит согласная *l*, поэтому *-y* меняется на *-ies*: *Three families live in this new apartment building.*", uz = "*family* soʻzida *-y* dan oldin *l* undoshi kelgani uchun *-y* harfi *-ies* ga oʻzgaradi: *Three families live in this new apartment building.*" },
     },
     b.bank_task "gap_fill" {
@@ -187,7 +187,7 @@ in
       answer = "days",
       accepted = ["days"],
       expected_wrong = [{ pattern = "daies", misconception = "en.mis.plural.vowel-y-to-ies" }, { pattern = "day", misconception = "en.mis.noun.singular-after-number" }],
-      hint = { en = "Check the letter before -y in day: a is a vowel.", ru = "Посмотрите на букву перед -y в слове day: a — это гласная.", uz = "*day* soʻzidagi *-y* dan oldingi harfga qarang: *a* — unli harf." },
+      hint = { en = "Check the letter before -y in day: a is a vowel.", ru = "Посмотрите на букву перед *-y* в слове *day*: *a* — это гласная.", uz = "*day* soʻzidagi *-y* dan oldingi harfga qarang: *a* — unli harf." },
       why = { en = "In day, -y follows the vowel a, so keep -y and add -s: five days a week.", ru = "В слове *day* перед *-y* стоит гласная *a*, поэтому *-y* сохраняется и добавляется *-s*: *five days a week.*", uz = "*day* soʻzida *-y* dan oldin *a* unlisi bor, shuning uchun *-y* saqlanadi va faqat *-s* qoʻshiladi: *five days a week.*" },
     },
     b.bank_task "gap_fill" {
@@ -200,7 +200,7 @@ in
       answer = "glasses",
       accepted = ["glasses"],
       expected_wrong = [{ pattern = "glasss", misconception = "en.mis.plural.es-after-sibilant" }, { pattern = "glass", misconception = "en.mis.noun.singular-after-number" }],
-      hint = { en = "Glass ends in -s. Add the plural ending used after s, x, ch, and sh.", ru = "Слово glass оканчивается на -s. Добавьте окончание множественного числа, которое пишется после s, x, ch и sh.", uz = "*glass* soʻzi *-s* bilan tugaydi. *s*, *x*, *ch* va *sh* dan keyin qoʻshiladigan koʻplik qoʻshimchasini yozing." },
+      hint = { en = "Glass ends in -s. Add the plural ending used after s, x, ch, and sh.", ru = "Слово *glass* оканчивается на *-s*. Добавьте окончание множественного числа, которое пишется после *s*, *x*, *ch* и *sh*.", uz = "*glass* soʻzi *-s* bilan tugaydi. *s*, *x*, *ch* va *sh* dan keyin qoʻshiladigan koʻplik qoʻshimchasini yozing." },
       why = { en = "Glass ends in -s, so add -es after two: two clean glasses on the kitchen table.", ru = "Слово *glass* заканчивается на *-s*, поэтому после *two* добавляется *-es*: *two clean glasses on the kitchen table.*", uz = "*glass* soʻzi *-s* bilan tugaydi, shuning uchun *two* dan keyin *-es* qoʻshiladi: *two clean glasses on the kitchen table.*" },
     },
     b.bank_task "gap_fill" {
@@ -213,7 +213,7 @@ in
       answer = "stories",
       accepted = ["stories"],
       expected_wrong = [{ pattern = "storys", misconception = "en.mis.plural.y-to-ies" }, { pattern = "story", misconception = "en.mis.noun.singular-after-number" }],
-      hint = { en = "Look at the letter before -y in story and apply the consonant + y rule.", ru = "Посмотрите на букву перед -y в слове story и примените правило для согласной + y.", uz = "*story* soʻzidagi *-y* dan oldingi harfga qarang va undosh + *y* qoidasini qoʻllang." },
+      hint = { en = "Look at the letter before -y in story and apply the consonant + y rule.", ru = "Посмотрите на букву перед *-y* в слове *story* и примените правило для согласной + *y*.", uz = "*story* soʻzidagi *-y* dan oldingi harfga qarang va undosh + *y* qoidasini qoʻllang." },
       why = { en = "In story, -y follows the consonant r, so change -y to -ies: two short stories in every lesson.", ru = "В слове *story* перед *-y* стоит согласная *r*, поэтому *-y* меняется на *-ies*: *two short stories in every lesson.*", uz = "*story* soʻzida *-y* dan oldin *r* undoshi kelgani uchun *-y* harfi *-ies* ga oʻzgaradi: *two short stories in every lesson.*" },
     },
   ],

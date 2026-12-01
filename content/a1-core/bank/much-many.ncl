@@ -39,7 +39,7 @@ in
       stimulus = "How ___ do you have?",
       answer = "many brothers and sisters",
       options = [{ text = "much brothers and sisters", misconception = "en.mis.quantifier.much-many" }, { text = "many brother and sister", misconception = "en.mis.noun.singular-after-number" }, { text = "much brother and sister", misconception = "en.mis.quantifier.much-many" }],
-      hint = { en = "Can you count brothers and sisters?", ru = "Можно ли посчитать brothers and sisters?", uz = "*brothers and sisters* ni sanash mumkinmi?" },
+      hint = { en = "Can you count brothers and sisters?", ru = "Можно ли посчитать *brothers and sisters*?", uz = "*brothers and sisters* ni sanash mumkinmi?" },
       why = { en = "With plural countable nouns (brothers and sisters), use many: How many brothers and sisters do you have?", ru = "С исчисляемыми во множественном числе (*brothers and sisters*) используется *many*: *How many brothers and sisters do you have?*", uz = "Koʻplikdagi sanaladigan otlar (*brothers and sisters*) bilan *many* ishlatiladi: *How many brothers and sisters do you have?*" },
     },
     b.bank_task "choice" {
@@ -51,7 +51,7 @@ in
       stimulus = "How ___ do you drink every day?",
       answer = "much water",
       options = [{ text = "many water", misconception = "en.mis.quantifier.much-many" }, { text = "many waters", misconception = "en.mis.noun.plural-uncountable" }, { text = "a water", misconception = "en.mis.quantifier.a-instead-of-much-many" }],
-      hint = { en = "Can you count water?", ru = "Можно ли посчитать water?", uz = "*water* ni sanash mumkinmi?" },
+      hint = { en = "Can you count water?", ru = "Можно ли посчитать *water*?", uz = "*water* ni sanash mumkinmi?" },
       why = { en = "With an uncountable noun (water), use much: How much water do you drink every day?", ru = "С неисчисляемым существительным (*water*) ставится *much*: *How much water do you drink every day?*", uz = "Sanalmaydigan ot (*water*) bilan *much* qoʻyiladi: *How much water do you drink every day?*" },
     },
     b.bank_task "choice" {
@@ -63,7 +63,7 @@ in
       stimulus = "Hurry up! We don't have ___ before the lesson starts.",
       answer = "much time",
       options = [{ text = "many time", misconception = "en.mis.quantifier.much-many" }, { text = "much times", misconception = "en.mis.noun.plural-uncountable" }, { text = "a time", misconception = "en.mis.quantifier.a-instead-of-much-many" }],
-      hint = { en = "Here time means time in general, not times (occasions). Can you count it in this meaning?", ru = "Здесь time — время вообще. Можно ли его посчитать?", uz = "Bu yerda *time* — umuman vaqt. Uni sanash mumkinmi?" },
+      hint = { en = "Here time means time in general, not times (occasions). Can you count it in this meaning?", ru = "Здесь *time* — время вообще. Можно ли его посчитать?", uz = "Bu yerda *time* — umuman vaqt. Uni sanash mumkinmi?" },
       why = { en = "For uncountable time in a negative sentence, use much: We don't have much time before the lesson starts.", ru = "С неисчисляемым *time* в отрицании используется *much*: *We don't have much time before the lesson starts.*", uz = "Boʻlishsiz gapda sanalmaydigan *time* bilan *much* ishlatiladi: *We don't have much time before the lesson starts.*" },
     },
     b.bank_task "choice" {
@@ -75,7 +75,7 @@ in
       stimulus = "There aren't ___ in the library on Sunday.",
       answer = "many students",
       options = [{ text = "much students", misconception = "en.mis.quantifier.much-many" }, { text = "many student", misconception = "en.mis.noun.singular-after-number" }, { text = "much student", misconception = "en.mis.quantifier.much-many" }],
-      hint = { en = "Can you count students?", ru = "Можно ли посчитать students?", uz = "*students* ni sanash mumkinmi?" },
+      hint = { en = "Can you count students?", ru = "Можно ли посчитать *students*?", uz = "*students* ni sanash mumkinmi?" },
       why = { en = "With plural countable students, use many: There aren't many students in the library on Sunday.", ru = "С исчисляемым во множественном числе (*students*) ставится *many*: *There aren't many students in the library on Sunday.*", uz = "Koʻplikdagi sanaladigan *students* oti bilan *many* ishlatiladi: *There aren't many students in the library on Sunday.*" },
     },
     b.bank_task "choice" {
@@ -87,7 +87,7 @@ in
       stimulus = "How ___ do you need to buy this English dictionary?",
       answer = "much money",
       options = [{ text = "many money", misconception = "en.mis.quantifier.much-many" }, { text = "many moneys", misconception = "en.mis.noun.plural-uncountable" }, { text = "a money", misconception = "en.mis.quantifier.a-instead-of-much-many" }],
-      hint = { en = "In English, can you say one money, two moneys?", ru = "Можно ли по-английски сказать one money, two moneys?", uz = "Inglizchada *one money, two moneys* deyish mumkinmi?" },
+      hint = { en = "In English, can you say one money, two moneys?", ru = "Можно ли по-английски сказать *one money, two moneys*?", uz = "Inglizchada *one money, two moneys* deyish mumkinmi?" },
       why = { en = "Because money is uncountable in English, use much: How much money do you need to buy this English dictionary?", ru = "Слово *money* в английском неисчисляемое, поэтому используется *much*: *How much money do you need to buy this English dictionary?*", uz = "Ingliz tilida *money* sanalmaydigan ot boʻlgani uchun *much* ishlatiladi: *How much money do you need to buy this English dictionary?*" },
     },
     b.bank_task "choice" {
@@ -99,7 +99,7 @@ in
       stimulus = "Are there ___ in the park near your house?",
       answer = "many tall trees",
       options = [{ text = "much tall trees", misconception = "en.mis.quantifier.much-many" }, { text = "many tall tree", misconception = "en.mis.noun.singular-after-number" }, { text = "a tall trees", misconception = "en.mis.quantifier.a-instead-of-much-many" }],
-      hint = { en = "Can you count tall trees?", ru = "Можно ли посчитать tall trees?", uz = "*tall trees* ni sanash mumkinmi?" },
+      hint = { en = "Can you count tall trees?", ru = "Можно ли посчитать *tall trees*?", uz = "*tall trees* ni sanash mumkinmi?" },
       why = { en = "With plural countable tall trees, use many: Are there many tall trees in the park near your house?", ru = "С исчисляемым во множественном числе (*tall trees*) используется *many*: *Are there many tall trees in the park near your house?*", uz = "Koʻplikdagi sanaladigan *tall trees* bilan *many* ishlatiladi: *Are there many tall trees in the park near your house?*" },
     },
     b.bank_task "gap_fill" {
@@ -113,7 +113,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["many"],
       expected_wrong = [{ pattern = "much", misconception = "en.mis.quantifier.much-many" }, { pattern = "a", misconception = "en.mis.quantifier.a-instead-of-much-many" }],
-      hint = { en = "Can you count English books?", ru = "Можно ли посчитать English books?", uz = "*English books* ni sanash mumkinmi?" },
+      hint = { en = "Can you count English books?", ru = "Можно ли посчитать *English books*?", uz = "*English books* ni sanash mumkinmi?" },
       why = { en = "For plural countable English books, use many: How many English books are on your desk?", ru = "Для исчисляемого во множественном числе (*English books*) используется *many*: *How many English books are on your desk?*", uz = "Koʻplikdagi sanaladigan *English books* uchun *many* ishlatiladi: *How many English books are on your desk?*" },
     },
     b.bank_task "gap_fill" {
@@ -127,7 +127,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["much"],
       expected_wrong = [{ pattern = "many", misconception = "en.mis.quantifier.much-many" }, { pattern = "a", misconception = "en.mis.quantifier.a-instead-of-much-many" }],
-      hint = { en = "Can you count sugar?", ru = "Можно ли посчитать sugar?", uz = "*sugar* ni sanash mumkinmi?" },
+      hint = { en = "Can you count sugar?", ru = "Можно ли посчитать *sugar*?", uz = "*sugar* ni sanash mumkinmi?" },
       why = { en = "For uncountable sugar, use much: How much sugar do you put in your tea?", ru = "Для неисчисляемого *sugar* используется *much*: *How much sugar do you put in your tea?*", uz = "Sanalmaydigan *sugar* uchun *much* ishlatiladi: *How much sugar do you put in your tea?*" },
     },
     b.bank_task "gap_fill" {
@@ -141,7 +141,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["much"],
       expected_wrong = [{ pattern = "many", misconception = "en.mis.quantifier.much-many" }, { pattern = "a", misconception = "en.mis.quantifier.a-instead-of-much-many" }],
-      hint = { en = "Can you count milk?", ru = "Можно ли посчитать milk?", uz = "*milk* ni sanash mumkinmi?" },
+      hint = { en = "Can you count milk?", ru = "Можно ли посчитать *milk*?", uz = "*milk* ni sanash mumkinmi?" },
       why = { en = "Uncountable noun, so much: How much milk is left in the fridge?", ru = "Неисчисляемое — значит *much*: *How much milk is left in the fridge?*", uz = "Sanalmaydigan ot, shuning uchun *much*: *How much milk is left in the fridge?*" },
     },
     b.bank_task "gap_fill" {
@@ -155,7 +155,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["many"],
       expected_wrong = [{ pattern = "much", misconception = "en.mis.quantifier.much-many" }, { pattern = "a", misconception = "en.mis.quantifier.a-instead-of-much-many" }],
-      hint = { en = "Can you count free days?", ru = "Можно ли посчитать free days?", uz = "*free days* ni sanash mumkinmi?" },
+      hint = { en = "Can you count free days?", ru = "Можно ли посчитать *free days*?", uz = "*free days* ni sanash mumkinmi?" },
       why = { en = "Plural countable noun, so many: How many free days does Lola have this month?", ru = "Исчисляемое во множественном числе — значит *many*: *How many free days does Lola have this month?*", uz = "Koʻplikdagi sanaladigan ot, shuning uchun *many*: *How many free days does Lola have this month?*" },
     },
     b.bank_task "gap_fill" {
@@ -169,7 +169,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["much"],
       expected_wrong = [{ pattern = "many", misconception = "en.mis.quantifier.much-many" }, { pattern = "a", misconception = "en.mis.quantifier.a-instead-of-much-many" }],
-      hint = { en = "Can you count homework?", ru = "Можно ли посчитать homework?", uz = "*homework* ni sanash mumkinmi?" },
+      hint = { en = "Can you count homework?", ru = "Можно ли посчитать *homework*?", uz = "*homework* ni sanash mumkinmi?" },
       why = { en = "Because homework is uncountable in English, use much: How much homework does your teacher give you?", ru = "Существительное *homework* неисчисляемое, поэтому ставится *much*: *How much homework does your teacher give you?*", uz = "*homework* sanalmaydigan ot boʻlgani uchun *much* qoʻyiladi: *How much homework does your teacher give you?*" },
     },
     b.bank_task "gap_fill" {
@@ -183,7 +183,7 @@ in
       instruction = "instr.gap-fill-word",
       accepted = ["many"],
       expected_wrong = [{ pattern = "much", misconception = "en.mis.quantifier.much-many" }, { pattern = "a", misconception = "en.mis.quantifier.a-instead-of-much-many" }],
-      hint = { en = "Can you count people?", ru = "Можно ли посчитать people?", uz = "*people* ni sanash mumkinmi?" },
+      hint = { en = "Can you count people?", ru = "Можно ли посчитать *people*?", uz = "*people* ni sanash mumkinmi?" },
       why = { en = "Because the word *people* is plural countable, use many: How many people work at your father's office?", ru = "Слово *people* — исчисляемое во множественном числе, поэтому ставится *many*: *How many people work at your father's office?*", uz = "*people* koʻplikdagi sanaladigan ot boʻlgani uchun *many* ishlatiladi: *How many people work at your father's office?*" },
     },
   ],

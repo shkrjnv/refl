@@ -50,7 +50,7 @@ in
     micro "en.mis.present.simple-vs-continuous" "present-simple-vs-continuous" "ru" "Для регулярных действий со словами *every day* или *usually* нужна простая форма (*I go*, *they play*), а не *am/is/are + -ing*.",
     micro "en.mis.present.simple-vs-continuous" "present-simple-vs-continuous" "uz" "*every day* yoki *usually* kabi soʻzlar bilan muntazam harakatlar uchun *am/is/are + -ing* emas, oddiy shakl (*I go*, *they play*) ishlatiladi.",
     micro "en.mis.present.bare-ing-without-be" "present-bare-ing-without-be" "en" "A verb with -ing needs am, is or are before it: *Our teacher is speaking*, not *Our teacher speaking*. For a habit, use the simple form: *We live here*.",
-    micro "en.mis.present.bare-ing-without-be" "present-bare-ing-without-be" "ru" "Глаголу с -ing нужен am, is или are: *Our teacher is speaking*, а не *Our teacher speaking*. Для привычки — простая форма: *We live here*.",
+    micro "en.mis.present.bare-ing-without-be" "present-bare-ing-without-be" "ru" "Глаголу с *-ing* нужен *am*, *is* или *are*: *Our teacher is speaking*, а не *Our teacher speaking*. Для привычки — простая форма: *We live here*.",
     micro "en.mis.present.bare-ing-without-be" "present-bare-ing-without-be" "uz" "-ing li feʼldan oldin am, is yoki are kerak: *Our teacher speaking* emas, *Our teacher is speaking*. Odatiy ish uchun oddiy shakl: *We live here*.",
   ],
   items = [
@@ -63,7 +63,7 @@ in
       stimulus = "I ___ to school by bus every day.",
       answer = "go",
       options = [{ text = "goes", misconception = "en.mis.present.overuse-third-person-s" }, { text = "am going", misconception = "en.mis.present.simple-vs-continuous", confuses_with = "en.gram.present-continuous.affirmative" }, { text = "going", misconception = "en.mis.present.bare-ing-without-be" }],
-      hint = { en = "Look at the subject I and the habit marker every day.", ru = "Посмотрите на подлежащее I и указатель регулярности every day.", uz = "*I* egasiga va doimiylikni bildiruvchi *every day* soʻziga qarang." },
+      hint = { en = "Look at the subject I and the habit marker every day.", ru = "Посмотрите на подлежащее *I* и указатель регулярности *every day*.", uz = "*I* egasiga va doimiylikni bildiruvchi *every day* soʻziga qarang." },
       why = { en = "With I and the habit marker every day, use the base verb go: I go to school by bus every day.", ru = "С местоимением *I* для регулярного действия (*every day*) используется начальная форма *go*: *I go to school by bus every day.*", uz = "*I* olmoshi bilan doimiy harakat (*every day*) uchun feʼlning asosiy shakli *go* ishlatiladi: *I go to school by bus every day.*" },
     },
     b.bank_task "choice" {
@@ -75,7 +75,7 @@ in
       stimulus = "We ___ in a small house near the park.",
       answer = "live",
       options = [{ text = "lives", misconception = "en.mis.present.overuse-third-person-s" }, { text = "living", misconception = "en.mis.present.bare-ing-without-be" }, { text = "are live", misconception = "en.mis.be.am-agree" }],
-      hint = { en = "The subject is We. Does the verb take -s here?", ru = "Подлежащее — We. Нужна ли глаголу буква -s?", uz = "Ega — *We*. Bu yerda feʼlga *-s* qoʻshiladimi?" },
+      hint = { en = "The subject is We. Does the verb take -s here?", ru = "Подлежащее — *We*. Нужна ли глаголу буква *-s*?", uz = "Ega — *We*. Bu yerda feʼlga *-s* qoʻshiladimi?" },
       why = { en = "With we, use the base form live without -s: We live in a small house near the park.", ru = "С *we* ставится начальная форма *live* без *-s*: *We live in a small house near the park.*", uz = "*we* bilan *-s* qoʻshimchasisiz asosiy shakl *live* ishlatiladi: *We live in a small house near the park.*" },
     },
     b.bank_task "choice" {
@@ -87,7 +87,7 @@ in
       stimulus = "They usually ___ football in the yard after school.",
       answer = "play",
       options = [{ text = "plays", misconception = "en.mis.present.overuse-third-person-s" }, { text = "are playing", misconception = "en.mis.present.simple-vs-continuous", confuses_with = "en.gram.present-continuous.affirmative" }, { text = "playing", misconception = "en.mis.present.bare-ing-without-be" }],
-      hint = { en = "Usually marks a regular habit, and the subject is They.", ru = "Слово usually указывает на привычку, а подлежащее — They.", uz = "*usually* soʻzi odatni bildiradi, ega esa *They*." },
+      hint = { en = "Usually marks a regular habit, and the subject is They.", ru = "Слово *usually* указывает на привычку, а подлежащее — *They*.", uz = "*usually* soʻzi odatni bildiradi, ega esa *They*." },
       why = { en = "With They and usually, use the base verb play: They usually play football in the yard after school.", ru = "С *They* и наречием *usually* нужна начальная форма *play*: *They usually play football in the yard after school.*", uz = "*They* va *usually* bilan feʼlning asosiy shakli *play* ishlatiladi: *They usually play football in the yard after school.*" },
     },
     b.bank_task "choice" {
@@ -99,7 +99,7 @@ in
       stimulus = "You ___ English and Uzbek very well.",
       answer = "speak",
       options = [{ text = "speaks", misconception = "en.mis.present.overuse-third-person-s" }, { text = "are speak", misconception = "en.mis.be.am-agree" }, { text = "speaking", misconception = "en.mis.present.bare-ing-without-be" }],
-      hint = { en = "This is about what is always true. Which form of the verb goes with You?", ru = "Речь о том, что верно всегда. Какая форма глагола нужна после You?", uz = "Gap doim toʻgʻri boʻlgan narsa haqida. *You* bilan feʼlning qaysi shakli keladi?" },
+      hint = { en = "This is about what is always true. Which form of the verb goes with You?", ru = "Речь о том, что верно всегда. Какая форма глагола нужна после *You*?", uz = "Gap doim toʻgʻri boʻlgan narsa haqida. *You* bilan feʼlning qaysi shakli keladi?" },
       why = { en = "With You, use the base verb speak: You speak English and Uzbek very well.", ru = "С местоимением *You* используется начальная форма *speak*: *You speak English and Uzbek very well.*", uz = "*You* olmoshi bilan feʼlning asosiy shakli *speak* ishlatiladi: *You speak English and Uzbek very well.*" },
     },
     b.bank_task "choice" {
@@ -111,7 +111,7 @@ in
       stimulus = "My parents ___ at a big hospital in Tashkent.",
       answer = "work",
       options = [{ text = "works", misconception = "en.mis.present.overuse-third-person-s" }, { text = "working", misconception = "en.mis.present.bare-ing-without-be" }, { text = "are work", misconception = "en.mis.be.am-agree" }],
-      hint = { en = "The words *my parents* are plural (they). Choose the verb form for they.", ru = "My parents — множественное число (they). Выберите форму глагола для they.", uz = "*My parents* — koʻplikda (*they*). *they* uchun mos feʼl shaklini tanlang." },
+      hint = { en = "The words *my parents* are plural (they). Choose the verb form for they.", ru = "*My parents* — множественное число (*they*). Выберите форму глагола для *they*.", uz = "*My parents* — koʻplikda (*they*). *they* uchun mos feʼl shaklini tanlang." },
       why = { en = "My parents equals they, so use the base form work: My parents work at a big hospital in Tashkent.", ru = "*My parents* — это *they*, поэтому используется начальная форма *work*: *My parents work at a big hospital in Tashkent.*", uz = "*My parents* — bu *they*, shuning uchun asosiy shakl *work* ishlatiladi: *My parents work at a big hospital in Tashkent.*" },
     },
     b.bank_task "choice" {
@@ -123,7 +123,7 @@ in
       stimulus = "Ali and Timur ___ green tea every morning.",
       answer = "drink",
       options = [{ text = "drinks", misconception = "en.mis.present.overuse-third-person-s" }, { text = "are drinking", misconception = "en.mis.present.simple-vs-continuous", confuses_with = "en.gram.present-continuous.affirmative" }, { text = "drinking", misconception = "en.mis.present.bare-ing-without-be" }],
-      hint = { en = "Ali and Timur are two people (they), and every morning shows a daily habit.", ru = "Ali and Timur — это два человека (they), а every morning указывает на ежедневную привычку.", uz = "*Ali and Timur* — ikki kishi (*they*), *every morning* esa har kungi odatni bildiradi." },
+      hint = { en = "Ali and Timur are two people (they), and every morning shows a daily habit.", ru = "*Ali and Timur* — это два человека (*they*), а *every morning* указывает на ежедневную привычку.", uz = "*Ali and Timur* — ikki kishi (*they*), *every morning* esa har kungi odatni bildiradi." },
       why = { en = "Ali and Timur equals they, and every morning marks a habit, so use drink: Ali and Timur drink green tea every morning.", ru = "*Ali and Timur* — это *they*, а *every morning* обозначает привычку, поэтому нужна форма *drink*: *Ali and Timur drink green tea every morning.*", uz = "*Ali and Timur* — bu *they*, *every morning* esa odatni bildiradi, shuning uchun *drink* ishlatiladi: *Ali and Timur drink green tea every morning.*" },
     },
     b.bank_task "gap_fill" {
@@ -149,7 +149,7 @@ in
       answer = "read",
       accepted = ["read"],
       expected_wrong = [{ pattern = "reads", misconception = "en.mis.present.overuse-third-person-s" }, { pattern = "reading", misconception = "en.mis.present.bare-ing-without-be" }],
-      hint = { en = "Check the subject They: do you add -s or keep the base verb?", ru = "Проверьте подлежащее They: нужно добавить -s или оставить начальную форму?", uz = "*They* egasini tekshiring: *-s* qoʻshiladimi yoki feʼlning asosiy shakli qoladimi?" },
+      hint = { en = "Check the subject They: do you add -s or keep the base verb?", ru = "Проверьте подлежащее *They*: нужно добавить *-s* или оставить начальную форму?", uz = "*They* egasini tekshiring: *-s* qoʻshiladimi yoki feʼlning asosiy shakli qoladimi?" },
       why = { en = "With They, keep the base form read: They read English books at school every week.", ru = "С *They* сохраняется начальная форма *read*: *They read English books at school every week.*", uz = "*They* bilan asosiy shakl *read* qoladi: *They read English books at school every week.*" },
     },
     b.bank_task "gap_fill" {
@@ -162,7 +162,7 @@ in
       answer = "walk",
       accepted = ["walk"],
       expected_wrong = [{ pattern = "walks", misconception = "en.mis.present.overuse-third-person-s" }, { pattern = "are walking", misconception = "en.mis.present.simple-vs-continuous", confuses_with = "en.gram.present-continuous.affirmative" }],
-      hint = { en = "On Mondays shows a repeated habit, and the subject is We.", ru = "Слова on Mondays указывают на повторяющееся действие, а подлежащее — We.", uz = "*on Mondays* takrorlanuvchi odatni bildiradi, ega esa *We*." },
+      hint = { en = "On Mondays shows a repeated habit, and the subject is We.", ru = "Слова *on Mondays* указывают на повторяющееся действие, а подлежащее — *We*.", uz = "*on Mondays* takrorlanuvchi odatni bildiradi, ega esa *We*." },
       why = { en = "With We and on Mondays, use the base verb walk: We walk to the market on Mondays.", ru = "С *We* для регулярного действия (*on Mondays*) нужна начальная форма *walk*: *We walk to the market on Mondays.*", uz = "*We* bilan muntazam harakat (*on Mondays*) uchun *walk* asosiy shakli ishlatiladi: *We walk to the market on Mondays.*" },
     },
     b.bank_task "gap_fill" {
@@ -175,7 +175,7 @@ in
       answer = "know",
       accepted = ["know"],
       expected_wrong = [{ pattern = "knows", misconception = "en.mis.present.overuse-third-person-s" }, { pattern = "knowing", misconception = "en.mis.present.bare-ing-without-be" }],
-      hint = { en = "Does the verb change after You?", ru = "Меняется ли глагол после You?", uz = "*You* dan keyin feʼl oʻzgaradimi?" },
+      hint = { en = "Does the verb change after You?", ru = "Меняется ли глагол после *You*?", uz = "*You* dan keyin feʼl oʻzgaradimi?" },
       why = { en = "With You, use the base form know: You know my older brother from school.", ru = "С *You* используется начальная форма *know*: *You know my older brother from school.*", uz = "*You* bilan asosiy shakl *know* ishlatiladi: *You know my older brother from school.*" },
     },
     b.bank_task "gap_fill" {
@@ -188,7 +188,7 @@ in
       answer = "study",
       accepted = ["study"],
       expected_wrong = [{ pattern = "studies", misconception = "en.mis.present.overuse-third-person-s" }, { pattern = "are studying", misconception = "en.mis.present.simple-vs-continuous", confuses_with = "en.gram.present-continuous.affirmative" }],
-      hint = { en = "The words *the students* are plural (they), and every evening marks a routine.", ru = "The students — множественное число (they), а every evening указывает на регулярность.", uz = "*The students* — koʻplikda (*they*), *every evening* esa doimiylikni bildiradi." },
+      hint = { en = "The words *the students* are plural (they), and every evening marks a routine.", ru = "*The students* — множественное число (*they*), а *every evening* указывает на регулярность.", uz = "*The students* — koʻplikda (*they*), *every evening* esa doimiylikni bildiradi." },
       why = { en = "The students equals they, and every evening marks a habit, so use study: The students in our class study every evening.", ru = "*The students* — это *they*, а *every evening* указывает на привычку, поэтому ставится *study*: *The students in our class study every evening.*", uz = "*The students* — bu *they*, *every evening* esa odatni bildiradi, shuning uchun *study* ishlatiladi: *The students in our class study every evening.*" },
     },
     b.bank_task "gap_fill" {
@@ -201,7 +201,7 @@ in
       answer = "help",
       accepted = ["help"],
       expected_wrong = [{ pattern = "helps", misconception = "en.mis.present.overuse-third-person-s" }, { pattern = "helping", misconception = "en.mis.present.bare-ing-without-be" }],
-      hint = { en = "Count how many people are in the subject Lola and Anna.", ru = "Посчитайте, сколько человек в подлежащем Lola and Anna.", uz = "*Lola and Anna* egasida nechta odam borligini sanang." },
+      hint = { en = "Count how many people are in the subject Lola and Anna.", ru = "Посчитайте, сколько человек в подлежащем *Lola and Anna*.", uz = "*Lola and Anna* egasida nechta odam borligini sanang." },
       why = { en = "Lola and Anna are two people (they), so use the base verb help: Lola and Anna help their mother at home on Sundays.", ru = "*Lola and Anna* — это два человека (*they*), поэтому используется начальная форма *help*: *Lola and Anna help their mother at home on Sundays.*", uz = "*Lola and Anna* — ikki kishi (*they*), shuning uchun feʼlning asosiy shakli *help* ishlatiladi: *Lola and Anna help their mother at home on Sundays.*" },
     },
   ],
