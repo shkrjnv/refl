@@ -94,5 +94,20 @@ pkgs.testers.nixosTest {
         f"-d '{{\"email\":\"admin@example.com\",\"code\":\"{code}\"}}' "
         "| grep -q '\"access_token\"'"
     )
+
+    # nginx limits /v1/auth/ per IP to 10 requests a minute with a burst of 5
+    # (docs/13, «Ограничения входа по коду»): 16 rapid requests, each for a
+    # fresh address so no server-side limit fires, must produce at least one
+    # 429.
+    statuses = [
+        machine.succeed(
+            "curl -s -o /dev/null -w '%{http_code}' -X POST "
+            "http://127.0.0.1/v1/auth/request-code "
+            "-H 'content-type: application/json' "
+            f"-d '{{\"email\":\"burst{i}@example.com\"}}'"
+        ).strip()
+        for i in range(16)
+    ]
+    assert "429" in statuses, statuses
   '';
 }
