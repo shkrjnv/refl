@@ -314,6 +314,12 @@ seed-content:
 bindings:
     UPDATE_TS_BINDINGS=1 cargo test --locked -p refl-core --all-features --test ts_bindings
 
-# Full local CI: Rust/WASM, content, native = WASM hashes, and the web client
-# (unit/component tests plus the production build). Run inside `nix develop`.
-ci: fmt-check lint test wasm wasm-hash content web
+# The web client as Nix builds it: fails when web/package.json or the lockfile
+# changed without a new pnpmDeps hash in flake.nix.
+web-nix:
+    nix build --no-link .#refl-web
+
+# Full local CI: Rust/WASM, content, native = WASM hashes, the web client
+# (unit/component tests plus the production build) and its Nix build. Run
+# inside `nix develop`.
+ci: fmt-check lint test wasm wasm-hash content web web-nix
