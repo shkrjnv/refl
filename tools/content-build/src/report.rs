@@ -77,11 +77,16 @@ pub enum Code {
     /// Items of one family have different instructions: fluency reads the
     /// instruction of the family (docs/02, «Таблица семей»).
     FamilyInstruction,
+    /// Two or more Latin letters outside `*…*` in a ru explanation or hint
+    /// (docs/02, «Разметка текста»).
+    EnglishOutsideMarkup,
+    /// An unpaired `*` or `**` in an explanation or hint, any language.
+    MarkupUnbalanced,
 }
 
 impl Code {
     /// Every check; tests require a negative fixture named after each one.
-    pub const ALL: [Self; 36] = [
+    pub const ALL: [Self; 38] = [
         Self::Nickel,
         Self::Schema,
         Self::DuplicateId,
@@ -118,6 +123,8 @@ impl Code {
         Self::RedundantSupports,
         Self::SecondaryDownstream,
         Self::FamilyInstruction,
+        Self::EnglishOutsideMarkup,
+        Self::MarkupUnbalanced,
     ];
 
     pub fn as_str(self) -> &'static str {
@@ -158,6 +165,8 @@ impl Code {
             Self::RedundantSupports => "redundant-supports",
             Self::SecondaryDownstream => "secondary-downstream",
             Self::FamilyInstruction => "family-instruction",
+            Self::EnglishOutsideMarkup => "english-outside-markup",
+            Self::MarkupUnbalanced => "markup-unbalanced",
         }
     }
 }

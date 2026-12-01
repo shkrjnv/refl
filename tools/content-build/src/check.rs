@@ -575,6 +575,132 @@ pub fn family_instruction(c: &Content, diags: &mut Vec<Diagnostic>) {
     }
 }
 
+/// What `RichText` (web) reads of a learner text: the text outside `*…*`,
+/// marks removed and each English fragment replaced by a line break, or the
+/// byte offset of the first mark left open. `**` toggles the key part, a
+/// single `*` the English fragment, so `***` toggles both.
+fn outside_english(text: &str) -> Result<String, usize> {
+    let mut plain = String::new();
+    let mut em: Option<usize> = None;
+    let mut strong: Option<usize> = None;
+    let mut chars = text.char_indices().peekable();
+    while let Some((i, ch)) = chars.next() {
+        if ch != '*' {
+            if em.is_none() {
+                plain.push(ch);
+            }
+        } else if chars.next_if(|&(_, c)| c == '*').is_some() {
+            strong = if strong.is_some() { None } else { Some(i) };
+        } else if em.take().is_none() {
+            em = Some(i);
+            plain.push('\n');
+        }
+    }
+    match em.into_iter().chain(strong).min() {
+        None => Ok(plain),
+        Some(at) => Err(at),
+    }
+}
+
+/// Runs of two or more Latin letters, joined across the spaces between Latin
+/// words: in `С I — am` only `am` counts, `There is` stays one fragment.
+fn latin_fragments(plain: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut fragment = String::new();
+    let mut letters = 0;
+    let mut space = false;
+    let mut flush = |fragment: &mut String, letters: &mut usize| {
+        if *letters >= 2 {
+            out.push(fragment.trim_end_matches(['\'', '’', '-']).to_owned());
+        }
+        fragment.clear();
+        *letters = 0;
+    };
+    for ch in plain.chars() {
+        let inner = !fragment.is_empty() && !space && matches!(ch, '\'' | '’' | '-');
+        if ch.is_ascii_alphabetic() || inner {
+            if space {
+                fragment.push(' ');
+                space = false;
+            }
+            fragment.push(ch);
+            letters += usize::from(ch.is_ascii_alphabetic());
+        } else if ch == ' ' && !fragment.is_empty() {
+            space = true;
+        } else {
+            flush(&mut fragment, &mut letters);
+            space = false;
+        }
+    }
+    flush(&mut fragment, &mut letters);
+    out
+}
+
+/// `markup-unbalanced` in every language and `english-outside-markup` in
+/// ru (docs/02, «Разметка текста»), on the texts `RichText` shows: the body
+/// and contrast of every explanation and every slot hint, whatever the
+/// status. uz is written in Latin script and en is English: review covers
+/// them.
+pub fn markup(c: &Content, diags: &mut Vec<Diagnostic>) {
+    let mut check = |file: &Path, subject: &str, lang: Lang, field: &str, text: &str| {
+        let name = format!("{lang:?}").to_lowercase();
+        match outside_english(text) {
+            Err(at) => {
+                let open: String = text[at..].chars().take(40).collect();
+                let more = if open.len() < text.len() - at {
+                    "…"
+                } else {
+                    ""
+                };
+                diags.push(diag(
+                    Code::MarkupUnbalanced,
+                    file,
+                    subject.to_owned(),
+                    format!(
+                        "language {name}, {field}: a `*` or `**` is not closed: \"{open}{more}\""
+                    ),
+                ));
+            }
+            Ok(plain) if lang == Lang::Ru => {
+                let found: Vec<String> = latin_fragments(&plain)
+                    .iter()
+                    .map(|f| format!("\"{f}\""))
+                    .collect();
+                if !found.is_empty() {
+                    diags.push(diag(
+                        Code::EnglishOutsideMarkup,
+                        file,
+                        subject.to_owned(),
+                        format!(
+                            "language {name}, {field}: English outside `*…*`: {}; wrap it in `*…*`",
+                            found.join(", ")
+                        ),
+                    ));
+                }
+            }
+            Ok(_) => {}
+        }
+    };
+    for e in &c.explanations {
+        let subject = format!("explanation `{}`", e.value.id);
+        check(&e.file, &subject, e.value.lang, "body", &e.value.body);
+        if let Some(contrast) = &e.value.l1_contrast {
+            check(&e.file, &subject, e.value.lang, "l1_contrast", contrast);
+        }
+    }
+    for it in &c.items {
+        let subject = format!("item `{}`", it.value.id);
+        for (j, slot) in it.value.body.slots().iter().enumerate() {
+            let Some(hint) = &slot.hint else { continue };
+            for lang in [Lang::Uz, Lang::Ru, Lang::En] {
+                if let Some(text) = hint.get(lang) {
+                    check(&it.file, &subject, lang, &format!("slots[{j}].hint"), text);
+                }
+            }
+        }
+    }
+}
+
 pub fn secondary_downstream(
     c: &Content,
     closure: &BTreeMap<KcId, Vec<Required>>,

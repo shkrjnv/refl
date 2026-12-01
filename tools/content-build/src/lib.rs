@@ -152,6 +152,7 @@ pub fn build_with_content(opts: &Options) -> std::io::Result<(Output, load::Cont
     check::instruction_text(&content, &mut diags);
     check::reviewers(&content, &mut diags);
     check::reviewed_texts(&content, &mut diags);
+    check::markup(&content, &mut diags);
     let requires = graph::Requires::new(&content, &ids);
     requires.check_acyclic(&mut diags);
     let compiled = templates::compile(&content.items, &mut diags);
