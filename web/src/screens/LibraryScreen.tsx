@@ -22,6 +22,7 @@ import {
 import type { BookCoverageResult } from "../wasm/types";
 import { BookReader } from "./BookReader";
 import { NotesWorkspace } from "./NotesWorkspace";
+import { ResourcesBack } from "./ResourcesScreen";
 
 export interface LibraryScreenProps {
   content: PrototypeContent;
@@ -39,6 +40,8 @@ export interface LibraryScreenProps {
   onOpenNotes?: (noteId?: string) => void;
   /** Built-in books; loaded lazily by the screen when not passed in. */
   books?: LoadedBook[];
+  /** Back to Resources, where the library is opened from. */
+  onBack?: () => void;
 }
 
 type Tab = "reference" | "traps" | "books" | "notes";
@@ -74,6 +77,7 @@ export function LibraryScreen({
   storage = null,
   onOpenNotes,
   books,
+  onBack,
 }: LibraryScreenProps) {
   const { t } = useTranslation();
   const lazyBooks = useBuiltInBooks();
@@ -258,6 +262,7 @@ export function LibraryScreen({
 
   return (
     <section className="screen library-screen" aria-labelledby="library-title">
+      {onBack ? <ResourcesBack onBack={onBack} /> : null}
       <header className="screen-head">
         <div>
           <p className="eyebrow">{t("library-eyebrow")}</p>

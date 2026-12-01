@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { AuthTokens } from "../api/client";
 import { LearnerStorage } from "../db/storage";
-import { useTranslation, type Locale } from "../i18n";
+import { readStoredLocale, useTranslation, type Locale } from "../i18n";
 import {
   readSessionOwner,
   restorePersistedSession,
@@ -15,6 +15,7 @@ import {
   type AuthApi,
   type PendingNotice,
 } from "./AuthScreen";
+import { LanguageScreen } from "./LanguageScreen";
 import { PendingScreen, type AccessState } from "./PendingScreen";
 
 export interface AuthGateProps {
@@ -45,6 +46,10 @@ export function AuthGate({
   const [pending, setPending] = useState<PendingNotice | null>(null);
   const [restoring, setRestoring] = useState(
     () => readSessionOwner() !== null,
+  );
+  // A device without a stored UI language asks for one before sign-in, once.
+  const [chooseLanguage, setChooseLanguage] = useState(
+    () => readStoredLocale() === null,
   );
   const authenticatedRef = useRef(onAuthenticated);
   authenticatedRef.current = onAuthenticated;
@@ -100,6 +105,19 @@ export function AuthGate({
       <div className="startup-screen" role="status">
         <p>{t("auth-refreshing")}</p>
       </div>
+    );
+  }
+
+  if (chooseLanguage) {
+    return (
+      <LanguageScreen
+        locales={locales}
+        onChoose={(next) => {
+          // The same path as the language menu, so the choice is stored once.
+          onLocaleChange(next);
+          setChooseLanguage(false);
+        }}
+      />
     );
   }
 

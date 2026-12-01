@@ -126,7 +126,6 @@
   transform: scale(0.97);
 }
 
-/* Iella tour focus staging: no backdrop blur or layered shade seams. */
 @media (prefers-reduced-motion: reduce) {
   .crossfade-icon-state,
   .ui-disclosure-body,
@@ -146,10 +145,7 @@
   .chart-area,
   .chart-curve,
   .iso-body,
-  .mastery-row-bar .ui-progress-fill,
-  .iella-tour-card,
-  .iella-tour-mask,
-  .iella-tour-blocker {
+  .mastery-row-bar .ui-progress-fill {
     animation: none;
     clip-path: none;
     opacity: 1;

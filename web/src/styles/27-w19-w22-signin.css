@@ -143,7 +143,13 @@
   background: var(--surface);
   box-shadow: var(--shadow-card);
   padding: 12px 12px 12px 10px;
-  animation: iella-tour-card-in 160ms ease-out both;
+  animation: iella-tip-in 160ms ease-out both;
+}
+
+@keyframes iella-tip-in {
+  from {
+    opacity: 0;
+  }
 }
 
 .iella-tip-sprite {

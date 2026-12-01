@@ -1,8 +1,9 @@
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 
 import { IellaTip } from "../components/IellaTip";
 import { NotesPanel } from "../components/NotesPanel";
-import { Button, Card, StatusMeta } from "../components/ui";
+import { StudioIcon } from "../components/StudioIcons";
+import { Button, Card, Modal, StatusMeta } from "../components/ui";
 import type { Locale } from "../i18n";
 import { useTranslation } from "../i18n";
 import type { PrototypeContent } from "../prototype/content";
@@ -183,6 +184,11 @@ export function VocabularyScreen({
   const [importDone, setImportDone] = useState<number | null>(null);
   const fileInput = useRef<HTMLInputElement | null>(null);
   const [noteTarget, setNoteTarget] = useState<WordView | null>(null);
+  const [ioOpen, setIoOpen] = useState(false);
+  // Stable, so the dialog does not move focus back to Close on every render.
+  const closeIo = useCallback(() => setIoOpen(false), []);
+  // One word card is open at a time.
+  const [openWord, setOpenWord] = useState<string | null>(null);
 
   const filtered = words.filter((word) => {
     const needle = query.trim().toLocaleLowerCase();
@@ -418,153 +424,171 @@ export function VocabularyScreen({
           <h1 id="vocab-title">{t("vocab-title")}</h1>
           <p className="screen-note">{t("vocab-note", { count: words.length })}</p>
         </div>
-        <Button
-          type="button"
-          variant="primary"
-          disabled={due.length === 0}
-          onClick={startReview}
-        >
-          {t("vocab-review-start", { count: due.length })}
-        </Button>
-      </header>
-      <div className="vocab-io" aria-label={t("vocab-io-label")}>
-        <div className="vocab-io-row">
-          <div className="vocab-io-field">
-            <span className="vocab-io-label">{t("vocab-export-format")}</span>
-            <select
-              className="answer-input vocab-format"
-              aria-label={t("vocab-export-format")}
-              value={exportFormat}
-              onChange={(event) =>
-                setExportFormat(event.currentTarget.value as VocabularyFormat)
-              }
-            >
-              <option value="tsv">TSV</option>
-              <option value="csv">CSV</option>
-              <option value="json">JSON</option>
-            </select>
-          </div>
-          <div className="vocab-io-scope">
-            <label className="vocab-check">
-              <input
-                type="checkbox"
-                checked={includeCourse}
-                onChange={(event) => setIncludeCourse(event.currentTarget.checked)}
-              />
-              {t("vocab-export-course")}
-            </label>
-            <label className="vocab-check">
-              <input
-                type="checkbox"
-                checked={includePersonal}
-                onChange={(event) => setIncludePersonal(event.currentTarget.checked)}
-              />
-              {t("vocab-export-personal")}
-            </label>
-          </div>
-          <div className="vocab-io-actions">
-            <Button
-              type="button"
-              variant="secondary"
-              disabled={!includeCourse && !includePersonal}
-              onClick={downloadExport}
-            >
-              {t("vocab-export-action")}
-            </Button>
-            <input
-              ref={fileInput}
-              type="file"
-              accept=".tsv,.csv,.json,.txt,text/tab-separated-values,text/csv,application/json"
-              className="vocab-file-input"
-              onChange={(event) => {
-                const file = event.currentTarget.files?.[0];
-                if (file) {
-                  void chooseImport(file);
-                }
-              }}
-            />
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() => fileInput.current?.click()}
-            >
-              {t("vocab-import")}
-            </Button>
-          </div>
+        <div className="vocab-head-actions">
+          <Button
+            type="button"
+            variant="secondary"
+            aria-haspopup="dialog"
+            onClick={() => setIoOpen(true)}
+          >
+            {t("vocab-io-open")}
+          </Button>
+          <Button
+            type="button"
+            variant="primary"
+            disabled={due.length === 0}
+            onClick={startReview}
+          >
+            {t("vocab-review-start", { count: due.length })}
+          </Button>
         </div>
-        <p className="vocab-io-help">{t("vocab-import-hint")}</p>
-      </div>
-      {importDone !== null ? (
-        <p className="inline-alert" role="status">
-          {t("vocab-import-done", { count: importDone })}
-        </p>
-      ) : null}
-      {importError ? (
-        <p className="inline-alert danger" role="alert">
-          {importError}
-        </p>
-      ) : null}
-      {importPreview ? (
-        <Card tone="plain" className="vocab-import-preview">
-          <div className="vocab-form-head">
-            <div className="vocab-form-heading">
-              <p className="eyebrow">{t("vocab-import-preview-eyebrow")}</p>
-              <h2>{t("vocab-import-preview-title")}</h2>
-              <p className="bento-note">
-                {t("vocab-import-summary", {
-                  valid: importPreview.valid.length,
-                  duplicates: importPreview.duplicates,
-                  invalid: importPreview.invalid,
-                  tooLarge: importPreview.tooLarge,
-                })}
-              </p>
+      </header>
+      <Modal
+        open={ioOpen}
+        sheet
+        title={t("vocab-io-open")}
+        onClose={closeIo}
+        className="vocab-io-sheet"
+      >
+        <div className="vocab-io" aria-label={t("vocab-io-label")}>
+          <div className="vocab-io-row">
+            <div className="vocab-io-field">
+              <span className="vocab-io-label">{t("vocab-export-format")}</span>
+              <select
+                className="answer-input vocab-format"
+                aria-label={t("vocab-export-format")}
+                value={exportFormat}
+                onChange={(event) =>
+                  setExportFormat(event.currentTarget.value as VocabularyFormat)
+                }
+              >
+                <option value="tsv">TSV</option>
+                <option value="csv">CSV</option>
+                <option value="json">JSON</option>
+              </select>
             </div>
-            <div className="vocab-import-actions">
+            <div className="vocab-io-scope">
+              <label className="vocab-check">
+                <input
+                  type="checkbox"
+                  checked={includeCourse}
+                  onChange={(event) => setIncludeCourse(event.currentTarget.checked)}
+                />
+                {t("vocab-export-course")}
+              </label>
+              <label className="vocab-check">
+                <input
+                  type="checkbox"
+                  checked={includePersonal}
+                  onChange={(event) => setIncludePersonal(event.currentTarget.checked)}
+                />
+                {t("vocab-export-personal")}
+              </label>
+            </div>
+            <div className="vocab-io-actions">
               <Button
                 type="button"
-                variant="ghost"
-                size="sm"
-                onClick={() => setImportPreview(null)}
+                variant="secondary"
+                disabled={!includeCourse && !includePersonal}
+                onClick={downloadExport}
               >
-                {t("vocab-import-cancel")}
+                {t("vocab-export-action")}
               </Button>
+              <input
+                ref={fileInput}
+                type="file"
+                accept=".tsv,.csv,.json,.txt,text/tab-separated-values,text/csv,application/json"
+                className="vocab-file-input"
+                onChange={(event) => {
+                  const file = event.currentTarget.files?.[0];
+                  if (file) {
+                    void chooseImport(file);
+                  }
+                }}
+              />
               <Button
                 type="button"
-                variant="primary"
-                disabled={busy || importPreview.valid.length === 0}
-                onClick={() => void confirmImport()}
+                variant="secondary"
+                onClick={() => fileInput.current?.click()}
               >
-                {t("vocab-import-confirm", { count: importPreview.valid.length })}
+                {t("vocab-import")}
               </Button>
             </div>
           </div>
-          {importPreview.warnings.length > 0 ? (
-            <ul className="vocab-import-warnings">
-              {importPreview.warnings.map((warning) => (
-                <li key={warning}>{warning}</li>
+          <p className="vocab-io-help">{t("vocab-import-hint")}</p>
+        </div>
+        {importDone !== null ? (
+          <p className="inline-alert" role="status">
+            {t("vocab-import-done", { count: importDone })}
+          </p>
+        ) : null}
+        {importError ? (
+          <p className="inline-alert danger" role="alert">
+            {importError}
+          </p>
+        ) : null}
+        {importPreview ? (
+          <Card tone="plain" className="vocab-import-preview">
+            <div className="vocab-form-head">
+              <div className="vocab-form-heading">
+                <p className="eyebrow">{t("vocab-import-preview-eyebrow")}</p>
+                <h2>{t("vocab-import-preview-title")}</h2>
+                <p className="bento-note">
+                  {t("vocab-import-summary", {
+                    valid: importPreview.valid.length,
+                    duplicates: importPreview.duplicates,
+                    invalid: importPreview.invalid,
+                    tooLarge: importPreview.tooLarge,
+                  })}
+                </p>
+              </div>
+              <div className="vocab-import-actions">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setImportPreview(null)}
+                >
+                  {t("vocab-import-cancel")}
+                </Button>
+                <Button
+                  type="button"
+                  variant="primary"
+                  disabled={busy || importPreview.valid.length === 0}
+                  onClick={() => void confirmImport()}
+                >
+                  {t("vocab-import-confirm", { count: importPreview.valid.length })}
+                </Button>
+              </div>
+            </div>
+            {importPreview.warnings.length > 0 ? (
+              <ul className="vocab-import-warnings">
+                {importPreview.warnings.map((warning) => (
+                  <li key={warning}>{warning}</li>
+                ))}
+              </ul>
+            ) : null}
+            <ul className="vocab-import-rows">
+              {importPreview.rows.slice(0, 12).map((row) => (
+                <li
+                  key={`${row.line}-${row.candidate?.lemma ?? ""}`}
+                  className={`vocab-import-row status-${row.status}`}
+                >
+                  <span>{t("vocab-import-line", { line: row.line })}</span>
+                  <strong>{row.candidate?.lemma ?? "—"}</strong>
+                  <span>{t(`vocab-import-status-${row.status}`)}</span>
+                  {row.message ? <small>{row.message}</small> : null}
+                </li>
               ))}
             </ul>
-          ) : null}
-          <ul className="vocab-import-rows">
-            {importPreview.rows.slice(0, 12).map((row) => (
-              <li
-                key={`${row.line}-${row.candidate?.lemma ?? ""}`}
-                className={`vocab-import-row status-${row.status}`}
-              >
-                <span>{t("vocab-import-line", { line: row.line })}</span>
-                <strong>{row.candidate?.lemma ?? "—"}</strong>
-                <span>{t(`vocab-import-status-${row.status}`)}</span>
-                {row.message ? <small>{row.message}</small> : null}
-              </li>
-            ))}
-          </ul>
-          {importPreview.rows.length > 12 ? (
-            <p className="bento-note">
-              {t("vocab-import-more", { count: importPreview.rows.length - 12 })}
-            </p>
-          ) : null}
-        </Card>
-      ) : null}
+            {importPreview.rows.length > 12 ? (
+              <p className="bento-note">
+                {t("vocab-import-more", { count: importPreview.rows.length - 12 })}
+              </p>
+            ) : null}
+          </Card>
+        ) : null}
+      </Modal>
       <div className="vocab-tools">
         <label className="field vocab-search">
           <span>{t("vocab-search-label")}</span>
@@ -599,94 +623,116 @@ export function VocabularyScreen({
         ) : (
           filtered.map((word) => {
             const wordStatus = statusOf(word.card, now);
+            // The gloss in the UI language; English has none, so the English
+            // definition stands in and is not repeated when the card opens.
             const wordGloss = gloss(word, locale);
+            const summary = wordGloss || word.definition;
+            const expanded = openWord === word.id;
+            const detailsId = `vocab-details-${word.id}`;
             return (
-              <article className="vocab-card" key={word.id}>
-                <div className="vocab-card-head">
-                  <div>
-                    <h2>{word.lemma}</h2>
+              <article
+                className="vocab-card"
+                key={word.id}
+                data-expanded={expanded ? "true" : "false"}
+              >
+                <h2 className="vocab-card-heading">
+                  <button
+                    type="button"
+                    className="vocab-card-toggle"
+                    aria-expanded={expanded}
+                    aria-controls={detailsId}
+                    onClick={() => setOpenWord(expanded ? null : word.id)}
+                  >
+                    <span className="vocab-card-word">
+                      <span className="vocab-lemma">{word.lemma}</span>
+                      {word.ipa ? <span className="vocab-ipa">/{word.ipa}/</span> : null}
+                    </span>
+                    {summary ? <span className="vocab-summary">{summary}</span> : null}
+                    <StatusMeta
+                      tone={
+                        wordStatus === "in_memory"
+                          ? "success"
+                          : wordStatus === "due"
+                            ? "danger"
+                            : wordStatus === "learning"
+                              ? "accent"
+                              : "neutral"
+                      }
+                    >
+                      {t(STATUS_KEYS[wordStatus])}
+                    </StatusMeta>
+                    <StudioIcon
+                      name="chevron-down"
+                      size={16}
+                      className="vocab-card-chevron"
+                    />
+                  </button>
+                </h2>
+                <div id={detailsId} className="vocab-card-details" hidden={!expanded}>
+                  {[word.pos, word.level].some(Boolean) ? (
                     <p className="vocab-meta">
                       {[word.pos, word.level].filter(Boolean).join(" · ")}
-                      {word.ipa ? <span className="vocab-ipa">/{word.ipa}/</span> : null}
                     </p>
-                  </div>
-                  <StatusMeta
-                    tone={
-                      wordStatus === "in_memory"
-                        ? "success"
-                        : wordStatus === "due"
-                          ? "danger"
-                          : wordStatus === "learning"
-                            ? "accent"
-                            : "neutral"
-                    }
-                  >
-                    {t(STATUS_KEYS[wordStatus])}
-                  </StatusMeta>
-                </div>
-                <p className="vocab-definition">{word.definition}</p>
-                {wordGloss ? <p className="vocab-gloss">{wordGloss}</p> : null}
-                {word.examples.length > 0 ? (
-                  <ul className="vocab-examples">
-                    {word.examples.slice(0, 2).map((example) => (
-                      <li key={example}>{example}</li>
-                    ))}
-                  </ul>
-                ) : null}
-                {word.collocations.length > 0 ? (
-                  <p className="vocab-collocations">
-                    {word.collocations.slice(0, 4).join(" · ")}
-                  </p>
-                ) : null}
-                <div className="vocab-card-actions">
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setNoteTarget(word)}
-                  >
-                    {t("graph-note-action")}
-                  </Button>
-                </div>
-                {word.custom ? (
+                  ) : null}
+                  {wordGloss ? <p className="vocab-definition">{word.definition}</p> : null}
+                  {word.examples[0] ? (
+                    <p className="vocab-example">{word.examples[0]}</p>
+                  ) : null}
+                  {word.collocations.length > 0 ? (
+                    <p className="vocab-collocations">
+                      {word.collocations.slice(0, 4).join(" · ")}
+                    </p>
+                  ) : null}
                   <div className="vocab-card-actions">
                     <Button
                       type="button"
                       variant="ghost"
                       size="sm"
-                      onClick={() => {
-                        setForm({
-                          id: word.custom?.custom_id,
-                          lemma: word.custom?.lemma ?? "",
-                          definition: word.custom?.definition_en ?? "",
-                          glossUz: word.custom?.gloss_uz ?? "",
-                          glossRu: word.custom?.gloss_ru ?? "",
-                          examples: (word.custom?.examples ?? []).join("\n"),
-                          collocations: (word.custom?.collocations ?? []).join(", "),
-                        });
-                        setFormOpen(true);
-                      }}
+                      onClick={() => setNoteTarget(word)}
                     >
-                      {t("vocab-edit-word")}
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      disabled={busy}
-                      onClick={() => {
-                        setBusy(true);
-                        void recordsWriter
-                          .archiveCustomWord(stateJson, word.custom?.custom_id ?? "")
-                          .then(onStateChange)
-                          .catch(() => setError(t("vocab-error-save")))
-                          .finally(() => setBusy(false));
-                      }}
-                    >
-                      {t("vocab-archive-word")}
+                      {t("graph-note-action")}
                     </Button>
                   </div>
-                ) : null}
+                  {word.custom ? (
+                    <div className="vocab-card-actions">
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => {
+                          setForm({
+                            id: word.custom?.custom_id,
+                            lemma: word.custom?.lemma ?? "",
+                            definition: word.custom?.definition_en ?? "",
+                            glossUz: word.custom?.gloss_uz ?? "",
+                            glossRu: word.custom?.gloss_ru ?? "",
+                            examples: (word.custom?.examples ?? []).join("\n"),
+                            collocations: (word.custom?.collocations ?? []).join(", "),
+                          });
+                          setFormOpen(true);
+                        }}
+                      >
+                        {t("vocab-edit-word")}
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        disabled={busy}
+                        onClick={() => {
+                          setBusy(true);
+                          void recordsWriter
+                            .archiveCustomWord(stateJson, word.custom?.custom_id ?? "")
+                            .then(onStateChange)
+                            .catch(() => setError(t("vocab-error-save")))
+                            .finally(() => setBusy(false));
+                        }}
+                      >
+                        {t("vocab-archive-word")}
+                      </Button>
+                    </div>
+                  ) : null}
+                </div>
               </article>
             );
           })

@@ -408,6 +408,43 @@ export function levelView(
   };
 }
 
+/**
+ * The CEFR level the learner has reached, for unlocks. Not `levelView().current`:
+ * that is the band on the level card, the placement band or, without a
+ * placement, the first band still being studied. A level is reached when the
+ * placement put the learner at it or higher, or when every topic of it and of
+ * every band below it is mastered; the higher of the two counts.
+ */
+export function levelReached(
+  progress: readonly KcProgress[],
+  startLevel: number | null,
+): (typeof CEFR_LABELS)[number] {
+  let index =
+    startLevel === null
+      ? 0
+      : Math.floor(Math.max(0, Math.min(CEFR_LABELS.length - 1, startLevel)));
+  const levels = levelBreakdown(progress);
+  for (const band of CEFR_ORDER) {
+    const entry = levels.find((candidate) => candidate.level === band);
+    if (!entry || entry.total === 0 || entry.mastered < entry.total) {
+      break;
+    }
+    index = Math.max(index, CEFR_LABELS.indexOf(band));
+  }
+  return CEFR_LABELS[index] ?? "Pre-A1";
+}
+
+/** The knowledge map opens from level A2 reached (docs/16, "Навигация ученика"). */
+export function graphUnlocked(
+  progress: readonly KcProgress[],
+  startLevel: number | null,
+): boolean {
+  return (
+    CEFR_LABELS.indexOf(levelReached(progress, startLevel)) >=
+    CEFR_LABELS.indexOf("A2")
+  );
+}
+
 export function domainBreakdown(
   progress: readonly KcProgress[],
 ): DomainBreakdown[] {

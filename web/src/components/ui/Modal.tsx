@@ -9,6 +9,8 @@ export interface ModalProps {
   onClose: () => void;
   children: ReactNode;
   className?: string;
+  /** A bottom sheet on phones; the same centred dialog from 640 px. */
+  sheet?: boolean;
 }
 
 export function Modal({
@@ -17,6 +19,7 @@ export function Modal({
   onClose,
   children,
   className = "",
+  sheet = false,
 }: ModalProps) {
   const { t } = useTranslation();
   const titleId = useId();
@@ -70,7 +73,7 @@ export function Modal({
 
   return createPortal(
     <div
-      className="ui-modal-backdrop"
+      className={`ui-modal-backdrop${sheet ? " ui-modal-backdrop-sheet" : ""}`}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -79,7 +82,7 @@ export function Modal({
     >
       <div
         ref={panelRef}
-        className={`ui-modal ${className}`.trim()}
+        className={`ui-modal${sheet ? " ui-modal-sheet" : ""} ${className}`.trim()}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}

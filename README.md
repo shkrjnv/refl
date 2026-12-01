@@ -339,7 +339,9 @@ The design code is in [docs/08](docs/08-design.md) and is being revised; until t
 
 **Companions** (docs/06) are pixel characters with their own story: **Iella**, a swallow mail carrier, and **Sendo**, keeper of the library. The story only advances on real milestones (level, mastered topics), never on streaks or time in the app. A companion never scolds or pressures, and stays still while the learner answers.
 
-**First run**: a short tour over the real interface, led by a companion; skippable and replayable from settings.
+**First run**: the interface language is chosen before sign-in; after sign-in, four short pages with Iella explain the companion, a session, spaced review and how mistakes are used ([design/intro/SPEC.md](design/intro/SPEC.md)). They can be skipped in one tap, swiped, and shown again from settings.
+
+**Navigation** has five sections on a phone and a computer alike: Today, Vocabulary, Resources (library, notes, and the knowledge map from level A2), Progress and Profile. A session is started from Today.
 
 **Accessibility:** WCAG AA contrast in every theme, "correct / wrong" never by colour alone, respect for "reduce motion", fonts with full Cyrillic, Uzbek Latin (oʻ, gʻ) and IPA.
 

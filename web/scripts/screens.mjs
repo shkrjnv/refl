@@ -135,7 +135,7 @@ function stem(screen, viewport, theme) {
 }
 
 async function waitForApp(page) {
-  await page.waitForSelector(".auth-screen, .studio-shell", {
+  await page.waitForSelector(".language-gate, .auth-screen, .studio-shell", {
     timeout: 90_000,
   });
 }
@@ -161,7 +161,7 @@ async function login(page) {
     await slots.nth(index).fill(code[index]);
   }
   await page.getByRole("button", { name: "Sign in" }).click();
-  await page.waitForSelector(".studio-shell, .access-screen", {
+  await page.waitForSelector(".studio-shell, .access-screen, .intro-pages", {
     timeout: 90_000,
   });
 }
@@ -171,10 +171,11 @@ const PALETTE_FOR_THEME = {
   dark: "deep-umber",
 };
 
-async function setTheme(page, theme, force = false) {
+async function setTheme(page, theme) {
   const trigger = page.locator(".theme-menu-trigger").first();
+  // An open dialog covers the theme menu; set the palette directly then.
   if (
-    !force &&
+    !(await page.locator(".ui-modal-backdrop").count()) &&
     (await trigger.count()) &&
     (await trigger.isVisible().catch(() => false))
   ) {
@@ -186,7 +187,7 @@ async function setTheme(page, theme, force = false) {
     await page.waitForTimeout(250);
     return;
   }
-  // Screens outside the shell (entry, placement) and the tour overlay have no
+  // Screens outside the shell (language, intro, entry, placement) have no
   // theme control; apply the same appearance the app itself would apply.
   await page.evaluate(
     ({ name, dark }) => {
@@ -201,12 +202,23 @@ async function setTheme(page, theme, force = false) {
   await page.waitForTimeout(150);
 }
 
-async function skipTour(page) {
-  const skip = page.getByRole("button", { name: "Skip" });
-  if ((await skip.count()) && (await skip.first().isVisible())) {
-    await skip.first().click();
-    await page.waitForTimeout(500);
+/** Captures the four intro pages (reduced motion: their final frames). */
+async function captureIntro(page, report) {
+  if (!(await page.locator(".intro-pages").count())) {
+    return;
   }
+  for (let index = 1; index <= 4; index += 1) {
+    await page.waitForSelector(`.intro-page[data-page="${index}"]`, {
+      timeout: 30_000,
+    });
+    await page.waitForTimeout(500);
+    await capture(page, `intro-${index}`, report);
+    await page
+      .getByRole("button", { name: index === 4 ? "Start" : "Continue" })
+      .click();
+  }
+  await page.waitForSelector(".intro-pages", { state: "detached", timeout: 30_000 });
+  await page.waitForTimeout(500);
 }
 
 async function setViewport(page, viewport) {
@@ -282,6 +294,8 @@ async function measure(page) {
 async function capture(page, screen, report) {
   for (const viewport of VIEWPORTS) {
     await setViewport(page, viewport);
+    // Some screens swap controls at 640 px (the sign-in theme menu); let them settle.
+    await page.waitForTimeout(300);
     for (const theme of THEMES) {
       await setTheme(page, theme);
       await page.evaluate(async () => {
@@ -341,26 +355,29 @@ async function navigate(page, label, root) {
   if ((await side.count()) && (await side.first().isVisible())) {
     await side.first().click();
   } else {
-    const direct = page
+    await page
       .locator(".mobile-nav")
-      .getByRole("button", { name: label });
-    if ((await direct.count()) && (await direct.first().isVisible())) {
-      await direct.first().click();
-    } else {
-      await page
-        .locator(".mobile-nav")
-        .getByRole("button", { name: "More" })
-        .click();
-      await page
-        .getByRole("navigation", { name: "More sections" })
-        .getByRole("button", { name: label })
-        .click();
-    }
+      .getByRole("button", { name: label })
+      .first()
+      .click();
   }
   if (root) {
     await page.waitForSelector(root, { timeout: 60_000 });
   }
   await page.waitForTimeout(700);
+}
+
+/** Opens Library, Notes or the map from Resources; false when it is not offered. */
+async function openResource(page, resource, root) {
+  await navigate(page, "Resources", ".resources-screen");
+  const card = page.locator(`.resources-card[data-resource="${resource}"]`);
+  if (!(await card.count())) {
+    return false;
+  }
+  await card.first().click();
+  await page.waitForSelector(root, { timeout: 60_000 });
+  await page.waitForTimeout(700);
+  return true;
 }
 
 async function answerCurrentItem(page) {
@@ -445,7 +462,7 @@ The North Wind blew with all his might, but the more he blew, the more closely t
 Gentle persuasion is stronger than force.`;
 
 async function ensureBook(page) {
-  await navigate(page, "Library", ".library-screen");
+  await openResource(page, "library", ".library-screen");
   if (await page.getByRole("button", { name: "Open book" }).count()) {
     return;
   }
@@ -512,8 +529,8 @@ async function main() {
     reducedMotion: "reduce",
     locale: "en-US",
   });
+  // No stored locale: the run starts on the language screen and picks English.
   await context.addInitScript(() => {
-    localStorage.setItem("refl.locale", "en");
     localStorage.setItem("refl.palette", "cream-paper");
     localStorage.setItem("refl.theme", "cream-paper");
     localStorage.setItem("refl.skin", "living-studio");
@@ -538,10 +555,18 @@ async function main() {
     await waitForApp(page);
     await page.waitForTimeout(800);
 
-    // Sign-in, first entry and placement all happen before the shell.
+    // Language, sign-in, the intro, first entry and placement all happen
+    // before the shell.
+    if (await page.locator(".language-gate").count()) {
+      await capture(page, "language", report);
+      await page.getByRole("button", { name: /English/ }).click();
+      await page.waitForSelector(".auth-screen", { timeout: 30_000 });
+      await page.waitForTimeout(500);
+    }
     await capture(page, "sign-in", report);
     await login(page);
     await page.waitForTimeout(500);
+    await captureIntro(page, report);
     const beforeShell = await page.locator(".studio-shell").count();
     if (!beforeShell) {
       await page.waitForSelector(".access-screen", { timeout: 90_000 });
@@ -570,11 +595,8 @@ async function main() {
         .click();
       await page.waitForSelector(".today-screen", { timeout: 90_000 });
       await page.waitForTimeout(900);
-      await skipTour(page);
     }
 
-    // The first-entry tour is captured through a replay at the end.
-    await skipTour(page);
     await navigate(page, "Today", ".today-screen");
     await capture(page, "today", report);
 
@@ -596,18 +618,32 @@ async function main() {
 
     await navigate(page, "Vocabulary", ".vocab-screen");
     await capture(page, "vocabulary", report);
+    await page.locator(".vocab-card-toggle").first().click();
+    await page.waitForTimeout(300);
+    await capture(page, "vocabulary-card", report);
+    await page.getByRole("button", { name: "Import and export" }).click();
+    await page.getByRole("dialog", { name: "Import and export" }).waitFor();
+    await page.waitForTimeout(300);
+    await capture(page, "vocabulary-import", report);
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(300);
 
-    await navigate(page, "Library", ".library-screen");
+    await navigate(page, "Resources", ".resources-screen");
+    await capture(page, "resources", report);
+
+    await openResource(page, "library", ".library-screen");
     await capture(page, "library", report);
 
     await openReader(page);
     await capture(page, "reader", report);
     await closeReader(page);
 
-    await navigate(page, "Graph", ".graph-screen");
-    await capture(page, "graph", report);
+    // The map is offered from level A2; a fresh account usually has no card.
+    if (await openResource(page, "graph", ".graph-screen")) {
+      await capture(page, "graph", report);
+    }
 
-    await navigate(page, "Notes", ".notes-workspace");
+    await openResource(page, "notes", ".notes-workspace");
     await capture(page, "notes", report);
 
     await navigate(page, "Progress", ".progress-screen");
@@ -619,50 +655,6 @@ async function main() {
     await page.waitForSelector(".settings-screen", { timeout: 30_000 });
     await page.waitForTimeout(700);
     await capture(page, "settings", report);
-
-    // Replay the tour from the sidebar to capture the first-entry overlay at
-    // every width. The tour has a click blocker, so this is done last and the
-    // theme is applied directly.
-    await setViewport(page, { width: 1440, height: 900 });
-    await page.waitForTimeout(400);
-    await page.locator(".iella-card-action").first().click();
-    await page.waitForSelector(".iella-tour", { timeout: 30_000 });
-    await page.waitForTimeout(700);
-    for (const viewport of VIEWPORTS) {
-      await setViewport(page, viewport);
-      for (const theme of THEMES) {
-        await setTheme(page, theme, true);
-        await page.waitForTimeout(500);
-        const name = stem("onboarding", viewport, theme);
-        const metrics = await measure(page);
-        const dir = resolve(options.out, "screens");
-        mkdirSync(dir, { recursive: true });
-        await page.screenshot({
-          path: resolve(dir, `${name}.png`),
-          animations: "disabled",
-          caret: "hide",
-        });
-        report.push({
-          screen: "onboarding",
-          viewport: `${viewport.width}x${viewport.height}`,
-          width: viewport.width,
-          height: viewport.height,
-          theme: theme.name,
-          screenshot: `screens/${name}.png`,
-          horizontalScroll: metrics.horizontalScroll,
-          scrollWidth: metrics.scrollWidth,
-          clientWidth: metrics.clientWidth,
-          bodyScrollWidth: metrics.bodyScrollWidth,
-          smallTargets: metrics.smallTargets,
-        });
-        console.log(
-          `${name}: ${
-            metrics.smallTargets.length
-          } small target(s)${metrics.horizontalScroll ? ", horizontal scroll" : ""}`,
-        );
-      }
-    }
-    await page.getByRole("button", { name: "Skip" }).click().catch(() => {});
 
     mkdirSync(options.out, { recursive: true });
     writeFileSync(

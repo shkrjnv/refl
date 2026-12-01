@@ -68,12 +68,12 @@ describe("vocabulary screen", () => {
     expect(
       screen.getByRole("button", { name: "All" }).getAttribute("aria-pressed"),
     ).toBe("true");
-    expect(screen.getByRole("heading", { name: "cat" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /^cat/ })).toBeTruthy();
     expect(screen.getByText("a small animal with soft fur")).toBeTruthy();
     fireEvent.change(screen.getByLabelText("Find a word"), {
       target: { value: "zzz" },
     });
-    expect(screen.queryByRole("heading", { name: "cat" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /^cat/ })).toBeNull();
     expect(screen.getByText("No word matches this filter.")).toBeTruthy();
   });
 
@@ -117,9 +117,80 @@ describe("vocabulary screen", () => {
   });
 });
 
+const twoWords = JSON.stringify({
+  custom_lexemes: {
+    "custom-1": {
+      lemma: "harbour",
+      definition_en: "a sheltered place for ships",
+      gloss_ru: "гавань",
+      examples: ["The boat stayed in the harbour.", "A second example."],
+      collocations: ["safe harbour"],
+    },
+  },
+});
+
+describe("vocabulary word cards", () => {
+  it("shows word, IPA, gloss and status, and opens one card at a time", () => {
+    render(
+      <I18nProvider initialLocale="ru">
+        <VocabularyScreen
+          content={testContent()}
+          stateJson={twoWords}
+          locale="ru"
+          recordsWriter={fakeStore()}
+          onStateChange={() => undefined}
+        />
+      </I18nProvider>,
+    );
+    const harbour = screen.getByRole("button", { name: /^harbour/ });
+    const cat = screen.getByRole("button", { name: /^cat/ });
+    expect(harbour.getAttribute("aria-expanded")).toBe("false");
+    expect(harbour.textContent).toContain("гавань");
+    expect(cat.textContent).toContain("/kæt/");
+    expect(harbour.querySelector(".status-meta")).toBeTruthy();
+    // Collapsed: definition, example and collocations stay hidden.
+    const details = document.getElementById(harbour.getAttribute("aria-controls") ?? "");
+    expect(details?.hidden).toBe(true);
+    expect(details?.textContent).toContain("a sheltered place for ships");
+
+    fireEvent.click(harbour);
+    expect(harbour.getAttribute("aria-expanded")).toBe("true");
+    expect(details?.hidden).toBe(false);
+    expect(screen.getByText("a sheltered place for ships")).toBeTruthy();
+    expect(screen.getByText("The boat stayed in the harbour.")).toBeTruthy();
+    expect(screen.queryByText("A second example.")).toBeNull();
+    expect(screen.getByText("safe harbour")).toBeTruthy();
+
+    fireEvent.click(cat);
+    expect(cat.getAttribute("aria-expanded")).toBe("true");
+    expect(harbour.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(cat);
+    expect(cat.getAttribute("aria-expanded")).toBe("false");
+  });
+});
+
 describe("vocabulary import UI", () => {
+  it("keeps import and export in a sheet with the same controls", () => {
+    renderScreen("{}");
+    expect(document.querySelector(".vocab-io")).toBeNull();
+    expect(screen.queryByLabelText("Export format")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Import and export" }));
+    const sheet = screen.getByRole("dialog", { name: "Import and export" });
+    expect(sheet.classList.contains("ui-modal-sheet")).toBe(true);
+    expect(sheet.querySelector("select.vocab-format")).toBeTruthy();
+    expect(sheet.querySelectorAll('input[type="checkbox"]')).toHaveLength(2);
+    expect(sheet.querySelector(".vocab-file-input")).toBeTruthy();
+    expect(
+      Array.from(sheet.querySelectorAll(".ui-button")).map((button) => button.textContent),
+    ).toEqual(["Download", "Import"]);
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog", { name: "Import and export" })).toBeNull();
+  });
+
   it("previews a TSV file and imports only valid rows", async () => {
-    const { container } = render(
+    render(
       <I18nProvider initialLocale="en">
         <VocabularyScreen
           content={testContent()}
@@ -130,7 +201,8 @@ describe("vocabulary import UI", () => {
         />
       </I18nProvider>,
     );
-    const input = container.querySelector(".vocab-file-input") as HTMLInputElement;
+    fireEvent.click(screen.getByRole("button", { name: "Import and export" }));
+    const input = document.querySelector(".vocab-file-input") as HTMLInputElement;
     const file = new File(
       ["Lemma\tDefinition\nmira\ta name\ncat\ta duplicate\n"],
       "deck.tsv",

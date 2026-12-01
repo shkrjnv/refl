@@ -196,11 +196,6 @@
   background: var(--info-surface);
 }
 
-.iella-card-sprite {
-  width: 36px;
-  height: 33px;
-}
-
 /* Profile screen ---------------------------------------------------------- */
 
 .profile-personal {
@@ -429,46 +424,6 @@
   font-size: 11px;
 }
 
-/* Iella: canonical 12 x 11 grid, integer CSS scale, only breathing and blink. */
-
-.iella-sprite[data-mood] .iella-body,
-.iella-sprite[data-mood] .iella-head,
-.iella-sprite[data-mood] .iella-tail,
-.iella-sprite[data-mood] .iella-wing-left {
-  animation: none;
-}
-
-.iella-sprite[data-mood] .iella-feet {
-  opacity: 1;
-  transform: none;
-}
-
-.iella-sprite[data-mood] .iella-eye {
-  animation: iella-calm-blink 6.4s steps(1, end) infinite;
-}
-
-@keyframes iella-calm-breathe {
-  0%,
-  50% {
-    transform: translateY(0);
-  }
-  50.01%,
-  100% {
-    transform: translateY(-1px);
-  }
-}
-
-@keyframes iella-calm-blink {
-  0%,
-  92%,
-  100% {
-    opacity: 1;
-  }
-  93%,
-  97% {
-    opacity: 0;
-  }
-}
 
 @media (max-width: 1080px) {
   .palette-options {

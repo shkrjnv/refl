@@ -19,10 +19,6 @@
   border-color: var(--border);
 }
 
-.iella-tour-highlight {
-  box-shadow: none;
-}
-
 /* Laboratory: calm graph paper and room to breathe. */
 [data-skin="laboratory"] .studio-content {
   padding: 28px 48px 64px;

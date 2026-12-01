@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Введение refl</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0A6C6A}a:hover{color:#085E5C}
+@keyframes inR{from{opacity:0;transform:translateX(32px)}}@keyframes inL{from{opacity:0;transform:translateX(-32px)}}
+@keyframes outL{to{opacity:0;transform:translateX(-20px)}}@keyframes outR{to{opacity:0;transform:translateX(20px)}}
+@keyframes fade{from{opacity:0}}@keyframes up{from{opacity:0;transform:translateY(10px)}}@keyframes pop{from{opacity:0;transform:scale(.9)}}
+@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}@keyframes land{0%{transform:scale(1.08,.88)}100%{transform:scale(1,1)}}
+@keyframes fa{0%,49.9%{opacity:1}50%,100%{opacity:0}}@keyframes fb{0%,49.9%{opacity:0}50%,100%{opacity:1}}
+@keyframes show{0%,100%{opacity:1}}@keyframes hide{0%,100%{opacity:0}}
+@keyframes blink{0%,94%,100%{opacity:0}95%,98%{opacity:1}}@keyframes breathe{50%{transform:translateY(-1px)}}
+@keyframes dip{40%{transform:translateY(5px)}}@keyframes bob{50%{transform:translateY(-5px)}}@keyframes bob2{50%{transform:translateY(-3px)}}
+@keyframes drift{from{transform:translateX(-26px)}to{transform:translateX(26px)}}@keyframes cross{from{transform:translateX(-60px)}to{transform:translateX(420px)}}
+@keyframes gust{0%{stroke-dashoffset:160;opacity:0}15%{opacity:1}70%{opacity:1}100%{stroke-dashoffset:-160;opacity:0}}
+@keyframes shadow{from{opacity:0;transform:scale(.3)}}@keyframes draw{from{stroke-dashoffset:var(--len)}}@keyframes grow{from{transform:scaleX(0)}}
+@keyframes sway{50%{transform:rotate(4deg)}}
+.btn{border:0;cursor:pointer;font-family:Geologica,system-ui,sans-serif;transition:transform 140ms ease,box-shadow 140ms ease}
+.btn:active{transform:translateY(var(--d))!important;box-shadow:0 0 0 transparent!important;transition-duration:70ms}
+.btn:focus-visible{outline:3px solid #0D7A78;outline-offset:2px}
+.px{transform-box:fill-box}
+.rm .mv{animation-name:fade!important}.rm .lp,.rm .fl,.rm .fr{animation:none!important}
+@media (prefers-reduced-motion:reduce){.mv{animation-name:fade!important}.lp,.fl,.fr{animation:none!important}}
+</style>
+</helmet>
+<div class="{{rmClass}}" style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;font-family:Geologica,system-ui,sans-serif;background-color:{{t.bg}};background-image:radial-gradient({{t.dot}} 1px,transparent 1px);background-size:18px 18px;color:{{t.text}}">
+
+<sc-if value="{{isLang}}" hint-placeholder-val="{{true}}">
+<div class="mv" style="height:100%;box-sizing:border-box;padding:52px 20px 32px;display:flex;flex-direction:column;gap:24px;animation:fade 320ms cubic-bezier(.23,1,.32,1) both">
+<div style="display:flex;align-items:center;gap:10px">
+<div style="width:30px;height:30px;border-radius:10px;background:{{t.primary}};color:{{t.primaryText}};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px">r</div>
+<span style="font-weight:700;font-size:19px">refl</span>
+</div>
+<div style="position:relative;height:200px;border:1px solid {{t.border}};border-radius:20px;overflow:hidden;background:linear-gradient({{t.skyTop}},{{t.skyBottom}})">
+<svg width="100%" height="200" viewBox="0 0 348 200" preserveAspectRatio="xMidYMid slice" style="position:absolute;left:0;top:0" aria-hidden="true">
+<circle cx="292" cy="44" r="30" fill="{{t.sunRing}}"></circle><circle cx="292" cy="44" r="17" fill="{{t.sunCore}}"></circle>
+<g class="lp" style="animation:bob2 7s ease-in-out infinite"><path d="M34 84 q26 -7 52 0 l-8 9 q-18 10 -36 0 z" fill="{{t.far2}}"></path><path d="M34 84 q26 -7 52 0 q-26 5 -52 0z" fill="{{t.far1}}"></path></g>
+<g class="lp" style="animation:bob2 9s -3s ease-in-out infinite"><path d="M236 60 q18 -5 36 0 l-6 7 q-12 7 -24 0 z" fill="{{t.far2}}"></path><path d="M236 60 q18 -5 36 0 q-18 4 -36 0z" fill="{{t.far1}}"></path></g>
+<g class="lp" style="animation:drift 14s ease-in-out infinite alternate"><g transform="translate(40 34)"><rect x="0" y="10" width="78" height="14" rx="7" fill="{{t.cloud}}"></rect><circle cx="24" cy="12" r="11" fill="{{t.cloud}}"></circle><circle cx="46" cy="8" r="14" fill="{{t.cloud}}"></circle><rect x="6" y="20" width="66" height="4" rx="2" fill="{{t.cloudShade}}"></rect></g></g>
+<g class="lp" style="animation:drift 11s -5s ease-in-out infinite alternate-reverse"><g transform="translate(206 80)"><rect x="0" y="8" width="60" height="12" rx="6" fill="{{t.cloud}}"></rect><circle cx="20" cy="9" r="9" fill="{{t.cloud}}"></circle><circle cx="38" cy="7" r="10" fill="{{t.cloud}}"></circle><rect x="5" y="16" width="50" height="4" rx="2" fill="{{t.cloudShade}}"></rect></g></g>
+<g class="lp" style="animation:cross 26s -8s linear infinite"><g fill="none" stroke="{{t.birds}}" stroke-width="1.6" stroke-linecap="round"><path d="M0 40 l4 -3 l4 3"></path><path d="M12 46 l3 -2 l3 2"></path><path d="M-9 48 l3 -2 l3 2"></path></g></g>
+<path class="lp" d="M-10 110 C 60 94, 120 124, 200 104" fill="none" stroke="{{t.wind}}" stroke-width="2.5" stroke-linecap="round" style="stroke-dasharray:60 420;animation:gust 3600ms 400ms cubic-bezier(.77,0,.175,1) infinite;opacity:0"></path>
+<path class="lp" d="M150 72 C 210 60, 270 84, 360 66" fill="none" stroke="{{t.wind}}" stroke-width="2" stroke-linecap="round" style="stroke-dasharray:50 420;animation:gust 3600ms 2100ms cubic-bezier(.77,0,.175,1) infinite;opacity:0"></path>
+</svg>
+<div class="lp" style="position:absolute;left:50%;bottom:12px;width:200px;margin-left:-100px;animation:bob 5s ease-in-out infinite">
+<svg width="64" height="56" viewBox="0 -1 32 29" shape-rendering="crispEdges" overflow="visible" aria-hidden="true" style="position:absolute;left:68px;top:-40px"><g class="lp" style="animation:breathe 2600ms ease-in-out infinite"><g class="fr"><path d="{{sp.perch.K}}" fill="{{t.pK}}"></path><path d="{{sp.perch.N}}" fill="{{t.pN}}"></path><path d="{{sp.perch.n}}" fill="{{t.pn}}"></path><path d="{{sp.perch.M}}" fill="{{t.pM}}"></path><path d="{{sp.perch.C}}" fill="{{t.pC}}"></path><path d="{{sp.perch.c}}" fill="{{t.pc}}"></path><path d="{{sp.perch.O}}" fill="{{t.pO}}"></path><path d="{{sp.perch.Y}}" fill="{{t.pY}}"></path><path d="{{sp.perch.E}}" fill="{{t.pE}}"></path><path d="{{sp.perch.W}}" fill="{{t.pW}}"></path><path d="{{sp.perch.B}}" fill="{{t.pB}}"></path><path d="{{sp.perch.b}}" fill="{{t.pb}}"></path><path d="{{sp.perch.S}}" fill="{{t.pS}}"></path></g><g class="lp" style="opacity:0;animation:blink 4200ms 900ms infinite"><path d="{{sp.blink.K}}" fill="{{t.pK}}"></path><path d="{{sp.blink.N}}" fill="{{t.pN}}"></path><path d="{{sp.blink.n}}" fill="{{t.pn}}"></path><path d="{{sp.blink.M}}" fill="{{t.pM}}"></path><path d="{{sp.blink.C}}" fill="{{t.pC}}"></path><path d="{{sp.blink.c}}" fill="{{t.pc}}"></path><path d="{{sp.blink.O}}" fill="{{t.pO}}"></path><path d="{{sp.blink.Y}}" fill="{{t.pY}}"></path><path d="{{sp.blink.E}}" fill="{{t.pE}}"></path><path d="{{sp.blink.W}}" fill="{{t.pW}}"></path><path d="{{sp.blink.B}}" fill="{{t.pB}}"></path><path d="{{sp.blink.b}}" fill="{{t.pb}}"></path><path d="{{sp.blink.S}}" fill="{{t.pS}}"></path></g></g></svg>
+<svg width="200" height="74" viewBox="0 0 250 92" overflow="visible" aria-hidden="true" style="display:block">
+<path d="M8 22 Q125 4 242 22 L206 52 Q176 86 125 88 Q74 86 44 52 Z" fill="{{t.rock}}"></path>
+<path d="M44 52 Q74 86 125 88 Q176 86 206 52 Q125 72 44 52 Z" fill="{{t.rockDark}}"></path>
+<g stroke="{{t.root}}" stroke-width="2" stroke-linecap="round" fill="none"><path d="M96 84 q-3 8 1 14"></path><path d="M140 86 q4 7 0 12"></path><path d="M170 72 q5 6 2 11"></path></g>
+<g class="lp" style="animation:bob2 4s -1s ease-in-out infinite"><path d="M196 96 l10 -2 l-3 7 z" fill="{{t.rockDark}}"></path></g>
+<path d="M8 22 Q125 4 242 22 Q125 40 8 22 Z" fill="{{t.grass}}"></path>
+<path d="M8 22 Q125 40 242 22 Q125 34 8 22 Z" fill="{{t.grassDark}}"></path>
+<g fill="{{t.grassDark}}"><path d="M40 18 l3 -7 l3 7z"></path><path d="M46 18 l2 -5 l2 5z"></path><path d="M92 13 l3 -7 l3 7z"></path><path d="M168 13 l3 -6 l3 6z"></path><path d="M174 14 l2 -5 l2 5z"></path><path d="M214 19 l3 -7 l3 7z"></path></g>
+<g fill="{{t.flower}}"><circle cx="60" cy="15" r="2.2"></circle><circle cx="150" cy="11" r="2.2"></circle><circle cx="200" cy="15" r="2.2"></circle></g>
+<g class="lp" style="transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.4s ease-in-out infinite"><rect x="207" y="-6" width="3" height="20" fill="{{t.root}}"></rect><rect x="199" y="-16" width="19" height="12" rx="5" fill="{{t.primary}}"></rect><rect x="203" y="-12" width="8" height="2" rx="1" fill="{{t.primaryText}}"></rect><rect x="216" y="-22" width="2" height="8" fill="{{t.root}}"></rect><rect x="216" y="-22" width="7" height="5" fill="{{t.seal}}"></rect></g>
+</svg>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<h1 style="margin:0;font-size:26px;line-height:1.2;font-weight:700">Tilni tanlang</h1>
+<p style="margin:0;font-size:19px;line-height:1.3;font-weight:600;color:{{t.muted}}">Выберите язык · Choose a language</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<sc-for list="{{langs}}" as="l" hint-placeholder-count="3">
+<button type="button" class="btn" onClick="{{l.pick}}" style="--d:5px;min-height:58px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-radius:14px;background:{{t.surface}};color:{{t.text}};font-size:17px;font-weight:700;box-shadow:0 5px 0 {{t.borderStrong}}">
+<span>{{l.name}}</span><span style="font-size:13px;font-weight:600;color:{{t.muted}}">{{l.code}}</span>
+</button>
+</sc-for>
+</div>
+<p style="margin:auto 0 0;font-size:13px;line-height:1.45;color:{{t.muted}}">Tilni sozlamalarda oʻzgartirish mumkin · Язык можно сменить в настройках</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isIntro}}" hint-placeholder-val="{{false}}">
+<div style="height:100%;box-sizing:border-box;padding:16px 20px 30px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;align-items:center;justify-content:space-between;min-height:44px">
+<div role="img" aria-label="{{c.stepLabel}}" style="position:relative;width:62px;height:8px">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="4">
+<span style="position:absolute;top:0;left:{{d.x}};width:8px;height:8px;border-radius:4px;background:{{t.border}}"></span>
+</sc-for>
+<span style="position:absolute;top:0;left:0;width:20px;height:8px;border-radius:4px;background:{{t.primary}};transform:translateX({{dotX}});transition:transform 260ms cubic-bezier(.23,1,.32,1)"></span>
+</div>
+<button type="button" onClick="{{skip}}" style="min-height:44px;padding:0 10px;border:0;background:none;color:{{t.muted}};font:600 15px Geologica,system-ui,sans-serif;cursor:pointer">{{c.skip}}</button>
+</div>
+
+<div class="mv" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:18px;animation:{{pageAnim}}">
+<div style="position:relative;height:340px;flex-shrink:0;border:1px solid {{t.border}};border-radius:20px;overflow:hidden;background:linear-gradient({{t.skyTop}},{{t.skyBottom}})">
+
+<sc-if value="{{isP1}}" hint-placeholder-val="{{true}}">
+<svg width="100%" height="340" viewBox="0 0 348 340" preserveAspectRatio="xMidYMid slice" style="position:absolute;left:0;top:0" aria-hidden="true">
+<circle cx="292" cy="44" r="30" fill="{{t.sunRing}}"></circle><circle cx="292" cy="44" r="17" fill="{{t.sunCore}}"></circle>
+<g class="lp" style="animation:bob2 7s ease-in-out infinite"><path d="M34 142 q26 -7 52 0 l-8 9 q-18 10 -36 0 z" fill="{{t.far2}}"></path><path d="M34 142 q26 -7 52 0 q-26 5 -52 0z" fill="{{t.far1}}"></path></g>
+<g class="lp" style="animation:bob2 9s -3s ease-in-out infinite"><path d="M236 102 q18 -5 36 0 l-6 7 q-12 7 -24 0 z" fill="{{t.far2}}"></path><path d="M236 102 q18 -5 36 0 q-18 4 -36 0z" fill="{{t.far1}}"></path></g>
+<g class="lp" style="animation:drift 14s ease-in-out infinite alternate"><g transform="translate(40 34)"><rect x="0" y="10" width="78" height="14" rx="7" fill="{{t.cloud}}"></rect><circle cx="24" cy="12" r="11" fill="{{t.cloud}}"></circle><circle cx="46" cy="8" r="14" fill="{{t.cloud}}"></circle><rect x="6" y="20" width="66" height="4" rx="2" fill="{{t.cloudShade}}"></rect></g></g>
+<g class="lp" style="animation:drift 11s -5s ease-in-out infinite alternate-reverse"><g transform="translate(206 136)"><rect x="0" y="8" width="60" height="12" rx="6" fill="{{t.cloud}}"></rect><circle cx="20" cy="9" r="9" fill="{{t.cloud}}"></circle><circle cx="38" cy="7" r="10" fill="{{t.cloud}}"></circle><rect x="5" y="16" width="50" height="4" rx="2" fill="{{t.cloudShade}}"></rect></g></g>
+<g class="lp" style="animation:cross 26s -8s linear infinite"><g fill="none" stroke="{{t.birds}}" stroke-width="1.6" stroke-linecap="round"><path d="M0 68 l4 -3 l4 3"></path><path d="M12 74 l3 -2 l3 2"></path><path d="M-9 76 l3 -2 l3 2"></path></g></g>
+<path class="lp" d="M-10 187 C 60 159, 120 210, 200 176" fill="none" stroke="{{t.wind}}" stroke-width="2.5" stroke-linecap="round" style="stroke-dasharray:60 420;animation:gust 3600ms 400ms cubic-bezier(.77,0,.175,1) infinite;opacity:0"></path>
+<path class="lp" d="M150 122 C 210 102, 270 142, 360 112" fill="none" stroke="{{t.wind}}" stroke-width="2" stroke-linecap="round" style="stroke-dasharray:50 420;animation:gust 3600ms 2100ms cubic-bezier(.77,0,.175,1) infinite;opacity:0"></path>
+</svg>
+<div style="position:absolute;left:35px;bottom:22px;width:250px">
+<div class="lp" style="animation:dip 420ms 1250ms cubic-bezier(.23,1,.32,1) both,bob 5s 1700ms ease-in-out infinite">
+<div class="mv" style="position:absolute;left:93px;top:9px;width:64px;height:10px;border-radius:50%;background:{{t.shadow}};animation:shadow 1300ms cubic-bezier(.77,0,.175,1) both"></div>
+<svg width="250" height="92" viewBox="0 0 250 92" overflow="visible" aria-hidden="true" style="display:block">
+<path d="M8 22 Q125 4 242 22 L206 52 Q176 86 125 88 Q74 86 44 52 Z" fill="{{t.rock}}"></path>
+<path d="M44 52 Q74 86 125 88 Q176 86 206 52 Q125 72 44 52 Z" fill="{{t.rockDark}}"></path>
+<g stroke="{{t.root}}" stroke-width="2" stroke-linecap="round" fill="none"><path d="M96 84 q-3 8 1 14"></path><path d="M140 86 q4 7 0 12"></path><path d="M170 72 q5 6 2 11"></path></g>
+<g class="lp" style="animation:bob2 4s -1s ease-in-out infinite"><path d="M196 96 l10 -2 l-3 7 z" fill="{{t.rockDark}}"></path></g>
+<path d="M8 22 Q125 4 242 22 Q125 40 8 22 Z" fill="{{t.grass}}"></path>
+<path d="M8 22 Q125 40 242 22 Q125 34 8 22 Z" fill="{{t.grassDark}}"></path>
+<g fill="{{t.grassDark}}"><path d="M40 18 l3 -7 l3 7z"></path><path d="M46 18 l2 -5 l2 5z"></path><path d="M92 13 l3 -7 l3 7z"></path><path d="M168 13 l3 -6 l3 6z"></path><path d="M174 14 l2 -5 l2 5z"></path><path d="M214 19 l3 -7 l3 7z"></path></g>
+<g fill="{{t.flower}}"><circle cx="60" cy="15" r="2.2"></circle><circle cx="150" cy="11" r="2.2"></circle><circle cx="200" cy="15" r="2.2"></circle></g>
+<g class="lp" style="transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.4s ease-in-out infinite"><rect x="207" y="-6" width="3" height="20" fill="{{t.root}}"></rect><rect x="199" y="-16" width="19" height="12" rx="5" fill="{{t.primary}}"></rect><rect x="203" y="-12" width="8" height="2" rx="1" fill="{{t.primaryText}}"></rect><rect x="216" y="-22" width="2" height="8" fill="{{t.root}}"></rect><rect x="216" y="-22" width="7" height="5" fill="{{t.seal}}"></rect></g>
+</svg>
+</div>
+</div>
+<div class="fl" style="position:absolute;left:0;top:0;offset-path:path('M -110 30 C 30 -20, 60 150, 130 222 S 165 250, 160 250');offset-distance:100%;offset-rotate:0deg;offset-anchor:50% 100%;animation:fly 1300ms cubic-bezier(.33,0,.2,1) both">
+<div class="mv" style="transform-origin:50% 100%;animation:land 260ms 1300ms cubic-bezier(.23,1,.32,1) both">
+<svg width="96" height="87" viewBox="0 -1 32 29" shape-rendering="crispEdges" overflow="visible" aria-hidden="true" style="display:block">
+<g class="fr" style="opacity:0;animation:fa 200ms linear 4"><path d="{{sp.up.K}}" fill="{{t.pK}}"></path><path d="{{sp.up.N}}" fill="{{t.pN}}"></path><path d="{{sp.up.n}}" fill="{{t.pn}}"></path><path d="{{sp.up.M}}" fill="{{t.pM}}"></path><path d="{{sp.up.C}}" fill="{{t.pC}}"></path><path d="{{sp.up.c}}" fill="{{t.pc}}"></path><path d="{{sp.up.O}}" fill="{{t.pO}}"></path><path d="{{sp.up.Y}}" fill="{{t.pY}}"></path><path d="{{sp.up.E}}" fill="{{t.pE}}"></path><path d="{{sp.up.W}}" fill="{{t.pW}}"></path><path d="{{sp.up.B}}" fill="{{t.pB}}"></path><path d="{{sp.up.b}}" fill="{{t.pb}}"></path><path d="{{sp.up.S}}" fill="{{t.pS}}"></path></g>
+<g class="fr" style="opacity:0;animation:fb 200ms linear 4"><path d="{{sp.down.K}}" fill="{{t.pK}}"></path><path d="{{sp.down.N}}" fill="{{t.pN}}"></path><path d="{{sp.down.n}}" fill="{{t.pn}}"></path><path d="{{sp.down.M}}" fill="{{t.pM}}"></path><path d="{{sp.down.C}}" fill="{{t.pC}}"></path><path d="{{sp.down.c}}" fill="{{t.pc}}"></path><path d="{{sp.down.O}}" fill="{{t.pO}}"></path><path d="{{sp.down.Y}}" fill="{{t.pY}}"></path><path d="{{sp.down.E}}" fill="{{t.pE}}"></path><path d="{{sp.down.W}}" fill="{{t.pW}}"></path><path d="{{sp.down.B}}" fill="{{t.pB}}"></path><path d="{{sp.down.b}}" fill="{{t.pb}}"></path><path d="{{sp.down.S}}" fill="{{t.pS}}"></path></g>
+<g class="fr" style="opacity:0;animation:show 500ms 800ms linear"><path d="{{sp.glide.K}}" fill="{{t.pK}}"></path><path d="{{sp.glide.N}}" fill="{{t.pN}}"></path><path d="{{sp.glide.n}}" fill="{{t.pn}}"></path><path d="{{sp.glide.M}}" fill="{{t.pM}}"></path><path d="{{sp.glide.C}}" fill="{{t.pC}}"></path><path d="{{sp.glide.c}}" fill="{{t.pc}}"></path><path d="{{sp.glide.O}}" fill="{{t.pO}}"></path><path d="{{sp.glide.Y}}" fill="{{t.pY}}"></path><path d="{{sp.glide.E}}" fill="{{t.pE}}"></path><path d="{{sp.glide.W}}" fill="{{t.pW}}"></path><path d="{{sp.glide.B}}" fill="{{t.pB}}"></path><path d="{{sp.glide.b}}" fill="{{t.pb}}"></path><path d="{{sp.glide.S}}" fill="{{t.pS}}"></path></g>
+<g class="lp" style="animation:breathe 2600ms 1700ms ease-in-out infinite"><g class="fr" style="animation:hide 1300ms linear"><g class="fr"><path d="{{sp.perch.K}}" fill="{{t.pK}}"></path><path d="{{sp.perch.N}}" fill="{{t.pN}}"></path><path d="{{sp.perch.n}}" fill="{{t.pn}}"></path><path d="{{sp.perch.M}}" fill="{{t.pM}}"></path><path d="{{sp.perch.C}}" fill="{{t.pC}}"></path><path d="{{sp.perch.c}}" fill="{{t.pc}}"></path><path d="{{sp.perch.O}}" fill="{{t.pO}}"></path><path d="{{sp.perch.Y}}" fill="{{t.pY}}"></path><path d="{{sp.perch.E}}" fill="{{t.pE}}"></path><path d="{{sp.perch.W}}" fill="{{t.pW}}"></path><path d="{{sp.perch.B}}" fill="{{t.pB}}"></path><path d="{{sp.perch.b}}" fill="{{t.pb}}"></path><path d="{{sp.perch.S}}" fill="{{t.pS}}"></path></g></g><g class="lp" style="opacity:0;animation:blink 4200ms 2600ms infinite"><path d="{{sp.blink.K}}" fill="{{t.pK}}"></path><path d="{{sp.blink.N}}" fill="{{t.pN}}"></path><path d="{{sp.blink.n}}" fill="{{t.pn}}"></path><path d="{{sp.blink.M}}" fill="{{t.pM}}"></path><path d="{{sp.blink.C}}" fill="{{t.pC}}"></path><path d="{{sp.blink.c}}" fill="{{t.pc}}"></path><path d="{{sp.blink.O}}" fill="{{t.pO}}"></path><path d="{{sp.blink.Y}}" fill="{{t.pY}}"></path><path d="{{sp.blink.E}}" fill="{{t.pE}}"></path><path d="{{sp.blink.W}}" fill="{{t.pW}}"></path><path d="{{sp.blink.B}}" fill="{{t.pB}}"></path><path d="{{sp.blink.b}}" fill="{{t.pb}}"></path><path d="{{sp.blink.S}}" fill="{{t.pS}}"></path></g></g>
+</svg>
+</div>
+</div>
+<div class="mv" style="position:absolute;left:20px;top:86px;max-width:160px;padding:10px 13px;border:1px solid {{t.border}};border-radius:16px 16px 16px 4px;background:{{t.surface}};font-size:15px;line-height:1.35;font-weight:600;transform-origin:0 100%;animation:pop 240ms 1550ms cubic-bezier(.23,1,.32,1) both">{{c.bubble}}</div>
+</sc-if>
+
+<sc-if value="{{isP2}}" hint-placeholder-val="{{false}}">
+<svg width="100%" height="340" viewBox="0 0 348 340" preserveAspectRatio="xMidYMid slice" style="position:absolute;left:0;top:0" aria-hidden="true">
+<circle cx="292" cy="44" r="30" fill="{{t.sunRing}}"></circle><circle cx="292" cy="44" r="17" fill="{{t.sunCore}}"></circle>
+<g class="lp" style="animation:bob2 7s ease-in-out infinite"><path d="M34 142 q26 -7 52 0 l-8 9 q-18 10 -36 0 z" fill="{{t.far2}}"></path><path d="M34 142 q26 -7 52 0 q-26 5 -52 0z" fill="{{t.far1}}"></path></g>
+<g class="lp" style="animation:bob2 9s -3s ease-in-out infinite"><path d="M236 102 q18 -5 36 0 l-6 7 q-12 7 -24 0 z" fill="{{t.far2}}"></path><path d="M236 102 q18 -5 36 0 q-18 4 -36 0z" fill="{{t.far1}}"></path></g>
+<g class="lp" style="animation:drift 14s ease-in-out infinite alternate"><g transform="translate(40 34)"><rect x="0" y="10" width="78" height="14" rx="7" fill="{{t.cloud}}"></rect><circle cx="24" cy="12" r="11" fill="{{t.cloud}}"></circle><circle cx="46" cy="8" r="14" fill="{{t.cloud}}"></circle><rect x="6" y="20" width="66" height="4" rx="2" fill="{{t.cloudShade}}"></rect></g></g>
+<g class="lp" style="animation:drift 11s -5s ease-in-out infinite alternate-reverse"><g transform="translate(206 136)"><rect x="0" y="8" width="60" height="12" rx="6" fill="{{t.cloud}}"></rect><circle cx="20" cy="9" r="9" fill="{{t.cloud}}"></circle><circle cx="38" cy="7" r="10" fill="{{t.cloud}}"></circle><rect x="5" y="16" width="50" height="4" rx="2" fill="{{t.cloudShade}}"></rect></g></g>
+<g class="lp" style="animation:cross 26s -8s linear infinite"><g fill="none" stroke="{{t.birds}}" stroke-width="1.6" stroke-linecap="round"><path d="M0 68 l4 -3 l4 3"></path><path d="M12 74 l3 -2 l3 2"></path><path d="M-9 76 l3 -2 l3 2"></path></g></g>
+<path class="lp" d="M-10 187 C 60 159, 120 210, 200 176" fill="none" stroke="{{t.wind}}" stroke-width="2.5" stroke-linecap="round" style="stroke-dasharray:60 420;animation:gust 3600ms 400ms cubic-bezier(.77,0,.175,1) infinite;opacity:0"></path>
+<path class="lp" d="M150 122 C 210 102, 270 142, 360 112" fill="none" stroke="{{t.wind}}" stroke-width="2" stroke-linecap="round" style="stroke-dasharray:50 420;animation:gust 3600ms 2100ms cubic-bezier(.77,0,.175,1) infinite;opacity:0"></path>
+</svg>
+<svg width="348" height="338" viewBox="0 0 348 338" style="position:absolute;left:0;top:0" aria-hidden="true">
+<path d="M44 270 C100 270 96 196 150 188 S226 160 232 118 S274 64 300 62" fill="none" stroke="{{t.borderStrong}}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"></path>
+<path class="mv" d="M44 270 C100 270 96 196 150 188 S226 160 232 118 S274 64 300 62" fill="none" stroke="{{t.primary}}" stroke-width="3.5" stroke-linecap="round" style="--len:420;stroke-dasharray:420;animation:draw 1800ms 200ms cubic-bezier(.77,0,.175,1) both"></path>
+<g class="mv px" style="transform-origin:center;animation:pop 220ms 200ms cubic-bezier(.34,1.4,.64,1) both"><circle cx="44" cy="270" r="19" fill="{{t.sun}}"></circle><text x="44" y="276" text-anchor="middle" font-size="16" font-weight="700" fill="#1D2424" font-family="Geologica,sans-serif">1</text></g>
+<g class="mv px" style="transform-origin:center;animation:pop 220ms 1000ms cubic-bezier(.34,1.4,.64,1) both"><circle cx="150" cy="188" r="19" fill="{{t.grass}}"></circle><text x="150" y="194" text-anchor="middle" font-size="16" font-weight="700" fill="#1D2424" font-family="Geologica,sans-serif">2</text></g>
+<g class="mv px" style="transform-origin:center;animation:pop 220ms 1400ms cubic-bezier(.34,1.4,.64,1) both"><circle cx="232" cy="118" r="19" fill="{{t.lilac}}"></circle><text x="232" y="124" text-anchor="middle" font-size="16" font-weight="700" fill="#1D2424" font-family="Geologica,sans-serif">3</text></g>
+<g class="mv px" style="transform-origin:50% 100%;animation:pop 240ms 1950ms cubic-bezier(.34,1.4,.64,1) both"><path d="M300 62 L300 24" stroke="{{t.text}}" stroke-width="2.5"></path><path d="M300 24 L324 31 L300 38 Z" fill="{{t.seal}}"></path></g>
+<text class="mv" x="70" y="276" font-size="15" font-weight="600" fill="{{t.text}}" font-family="Geologica,sans-serif" style="animation:fade 240ms 300ms both">{{c.s1}}</text>
+<text class="mv" x="176" y="194" font-size="15" font-weight="600" fill="{{t.text}}" font-family="Geologica,sans-serif" style="animation:fade 240ms 1100ms both">{{c.s2}}</text>
+<text class="mv" x="152" y="110" font-size="15" font-weight="600" fill="{{t.text}}" font-family="Geologica,sans-serif" style="animation:fade 240ms 1500ms both">{{c.s3}}</text>
+</svg>
+<div class="fl" style="position:absolute;left:0;top:0;offset-path:path('M44 262 C100 262 96 188 150 180 S226 152 232 110 S274 56 300 54');offset-distance:100%;offset-rotate:0deg;offset-anchor:50% 100%;animation:fly 1800ms 200ms cubic-bezier(.77,0,.175,1) both">
+<svg width="56" height="51" viewBox="0 -1 32 29" shape-rendering="crispEdges" overflow="visible" aria-hidden="true" style="display:block">
+<g class="fr" style="opacity:0;animation:fa 200ms 200ms linear 8"><path d="{{sp.up.K}}" fill="{{t.pK}}"></path><path d="{{sp.up.N}}" fill="{{t.pN}}"></path><path d="{{sp.up.n}}" fill="{{t.pn}}"></path><path d="{{sp.up.M}}" fill="{{t.pM}}"></path><path d="{{sp.up.C}}" fill="{{t.pC}}"></path><path d="{{sp.up.c}}" fill="{{t.pc}}"></path><path d="{{sp.up.O}}" fill="{{t.pO}}"></path><path d="{{sp.up.Y}}" fill="{{t.pY}}"></path><path d="{{sp.up.E}}" fill="{{t.pE}}"></path><path d="{{sp.up.W}}" fill="{{t.pW}}"></path><path d="{{sp.up.B}}" fill="{{t.pB}}"></path><path d="{{sp.up.b}}" fill="{{t.pb}}"></path><path d="{{sp.up.S}}" fill="{{t.pS}}"></path></g>
+<g class="fr" style="opacity:0;animation:fb 200ms 200ms linear 8"><path d="{{sp.down.K}}" fill="{{t.pK}}"></path><path d="{{sp.down.N}}" fill="{{t.pN}}"></path><path d="{{sp.down.n}}" fill="{{t.pn}}"></path><path d="{{sp.down.M}}" fill="{{t.pM}}"></path><path d="{{sp.down.C}}" fill="{{t.pC}}"></path><path d="{{sp.down.c}}" fill="{{t.pc}}"></path><path d="{{sp.down.O}}" fill="{{t.pO}}"></path><path d="{{sp.down.Y}}" fill="{{t.pY}}"></path><path d="{{sp.down.E}}" fill="{{t.pE}}"></path><path d="{{sp.down.W}}" fill="{{t.pW}}"></path><path d="{{sp.down.B}}" fill="{{t.pB}}"></path><path d="{{sp.down.b}}" fill="{{t.pb}}"></path><path d="{{sp.down.S}}" fill="{{t.pS}}"></path></g>
+<g class="fr" style="animation:hide 1800ms linear"><g class="fr"><path d="{{sp.perch.K}}" fill="{{t.pK}}"></path><path d="{{sp.perch.N}}" fill="{{t.pN}}"></path><path d="{{sp.perch.n}}" fill="{{t.pn}}"></path><path d="{{sp.perch.M}}" fill="{{t.pM}}"></path><path d="{{sp.perch.C}}" fill="{{t.pC}}"></path><path d="{{sp.perch.c}}" fill="{{t.pc}}"></path><path d="{{sp.perch.O}}" fill="{{t.pO}}"></path><path d="{{sp.perch.Y}}" fill="{{t.pY}}"></path><path d="{{sp.perch.E}}" fill="{{t.pE}}"></path><path d="{{sp.perch.W}}" fill="{{t.pW}}"></path><path d="{{sp.perch.B}}" fill="{{t.pB}}"></path><path d="{{sp.perch.b}}" fill="{{t.pb}}"></path><path d="{{sp.perch.S}}" fill="{{t.pS}}"></path></g></g>
+</svg>
+</div>
+<div class="mv" style="position:absolute;left:16px;bottom:16px;display:flex;gap:8px;animation:up 280ms 2100ms cubic-bezier(.23,1,.32,1) both">
+<sc-for list="{{lens}}" as="m" hint-placeholder-count="3">
+<span style="padding:7px 12px;border-radius:10px;background:{{m.bg}};color:{{m.fg}};font-size:14px;font-weight:700">{{m.label}}</span>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isP3}}" hint-placeholder-val="{{false}}">
+<svg width="348" height="338" viewBox="0 0 348 338" style="position:absolute;left:0;top:0" aria-hidden="true">
+<path d="M34 54 L34 214 L320 214" fill="none" stroke="{{t.borderStrong}}" stroke-width="2"></path>
+<text x="42" y="50" font-size="13" font-weight="600" fill="{{t.muted}}" font-family="Geologica,sans-serif">{{c.yAxis}}</text>
+<text x="318" y="234" text-anchor="end" font-size="13" font-weight="600" fill="{{t.muted}}" font-family="Geologica,sans-serif">{{c.xAxis}}</text>
+<path d="M34 120 L320 120" stroke="{{t.seal}}" stroke-width="1.5" stroke-dasharray="4 6"></path>
+<text x="40" y="140" font-size="12" font-weight="600" fill="{{t.sealText}}" font-family="Geologica,sans-serif">{{c.threshold}}</text>
+<path class="mv" d="M36 64 C58 84 74 106 92 120" fill="none" stroke="{{t.primary}}" stroke-width="3.5" stroke-linecap="round" style="--len:100;stroke-dasharray:100;animation:draw 650ms 250ms cubic-bezier(.77,0,.175,1) both"></path>
+<path class="mv" d="M92 64 C126 82 150 104 180 120" fill="none" stroke="{{t.primary}}" stroke-width="3.5" stroke-linecap="round" style="--len:120;stroke-dasharray:120;animation:draw 700ms 1250ms cubic-bezier(.77,0,.175,1) both"></path>
+<path class="mv" d="M180 64 C232 78 276 94 318 106" fill="none" stroke="{{t.primary}}" stroke-width="3.5" stroke-linecap="round" style="--len:160;stroke-dasharray:160;animation:draw 800ms 2300ms cubic-bezier(.77,0,.175,1) both"></path>
+<g class="mv px" style="transform-origin:50% 100%;animation:pop 220ms 900ms cubic-bezier(.34,1.4,.64,1) both"><path d="M92 120 L92 64" stroke="{{t.primary}}" stroke-width="1.5" stroke-dasharray="3 4"></path><circle cx="92" cy="64" r="8" fill="{{t.sun}}"></circle><path d="M88 64 L91 67 L96 61" fill="none" stroke="#1D2424" stroke-width="2"></path></g>
+<g class="mv px" style="transform-origin:50% 100%;animation:pop 220ms 1950ms cubic-bezier(.34,1.4,.64,1) both"><path d="M180 120 L180 64" stroke="{{t.primary}}" stroke-width="1.5" stroke-dasharray="3 4"></path><circle cx="180" cy="64" r="8" fill="{{t.sun}}"></circle><path d="M176 64 L179 67 L184 61" fill="none" stroke="#1D2424" stroke-width="2"></path></g>
+</svg>
+<div class="mv" style="position:absolute;left:16px;right:16px;bottom:16px;padding:12px 14px;border:1px solid {{t.border}};border-radius:14px;background:{{t.surface}};animation:up 280ms 3150ms cubic-bezier(.23,1,.32,1) both">
+<div style="font-size:15px;font-weight:700">{{c.gap1}}</div>
+<div style="font-size:14px;color:{{t.muted}}">{{c.gap2}}</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isP4}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;inset:0;background:{{t.panel}}"></div>
+<div style="position:absolute;inset:16px;display:flex;flex-direction:column;gap:12px">
+<div style="padding:16px;border:1px solid {{t.border}};border-radius:16px;background:{{t.surface}}">
+<div style="font-size:13px;font-weight:600;color:{{t.muted}};margin-bottom:10px">{{c.taskLabel}}</div>
+<div style="font-size:21px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+<span>I have</span>
+<span style="position:relative;padding:3px 10px;border-radius:10px;background:{{t.badBg}};color:{{t.badText}}">cat<span class="mv" style="position:absolute;left:6px;right:6px;top:50%;height:2px;margin-top:-1px;background:{{t.badText}};transform-origin:0 50%;animation:grow 220ms 500ms cubic-bezier(.23,1,.32,1) both"></span></span>
+<span class="mv" style="padding:3px 10px;border-radius:10px;background:{{t.okBg}};color:{{t.okText}};animation:inR 280ms 760ms cubic-bezier(.23,1,.32,1) both"><b>a</b> cat</span>
+</div>
+</div>
+<div class="mv" style="padding:12px 14px;border:1px solid {{t.noteBorder}};border-radius:14px;background:{{t.note}};font-size:15px;line-height:1.4;animation:up 280ms 1150ms cubic-bezier(.23,1,.32,1) both">{{c.note}}</div>
+<div class="mv" style="margin-top:auto;padding:14px;border:1px solid {{t.border}};border-radius:14px;background:{{t.surface}};animation:up 280ms 1550ms cubic-bezier(.23,1,.32,1) both">
+<div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:8px"><span>{{c.kcName}}</span><span style="color:{{t.muted}}">{{c.kcState}}</span></div>
+<div style="height:10px;border-radius:5px;background:{{t.track}};overflow:hidden"><div class="mv" style="height:100%;width:100%;background:{{t.primary}};transform:scaleX(.62);transform-origin:0 50%;animation:grow 700ms 1700ms cubic-bezier(.23,1,.32,1) both"></div></div>
+</div>
+</div>
+</sc-if>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<h1 style="margin:0;font-size:25px;line-height:1.2;font-weight:700;letter-spacing:-.01em">{{c.title}}</h1>
+<p style="margin:0;font-size:16px;line-height:1.5;color:{{t.muted}}">{{c.body}}</p>
+</div>
+</div>
+
+<div style="display:flex;gap:12px;padding-bottom:7px">
+<button type="button" class="btn" onClick="{{back}}" style="--d:5px;min-height:52px;padding:0 18px;border-radius:14px;background:{{t.surface}};color:{{t.text}};font-size:16px;font-weight:700;box-shadow:0 5px 0 {{t.borderStrong}}">{{c.back}}</button>
+<button type="button" class="btn" onClick="{{next}}" style="--d:7px;flex:1;min-height:52px;border-radius:14px;background:{{t.primary}};color:{{t.primaryText}};font-size:17px;font-weight:700;box-shadow:0 7px 0 {{t.primaryDepth}}">{{c.nextLabel}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isEntry}}" hint-placeholder-val="{{false}}">
+<div class="mv" style="height:100%;box-sizing:border-box;padding:56px 20px 30px;display:flex;flex-direction:column;gap:16px;animation:inR 300ms cubic-bezier(.23,1,.32,1) both">
+<h1 style="margin:0;font-size:27px;line-height:1.2;font-weight:700">{{c.entryTitle}}</h1>
+<p style="margin:0 0 8px;font-size:16px;line-height:1.5;color:{{t.muted}}">{{c.entryBody}}</p>
+<button type="button" class="btn" style="--d:7px;text-align:left;padding:18px 20px;border-radius:20px;background:{{t.primary}};color:{{t.primaryText}};box-shadow:0 7px 0 {{t.primaryDepth}}">
+<div style="font-size:18px;font-weight:700">{{c.zero}}</div>
+<div style="font-size:14px;margin-top:4px;opacity:.86;font-weight:500">{{c.zeroBody}}</div>
+</button>
+<button type="button" class="btn" style="--d:5px;margin-top:6px;text-align:left;padding:18px 20px;border-radius:20px;background:{{t.surface}};color:{{t.text}};box-shadow:0 5px 0 {{t.borderStrong}}">
+<div style="font-size:18px;font-weight:700">{{c.check}}</div>
+<div style="font-size:14px;margin-top:4px;color:{{t.muted}};font-weight:500">{{c.checkBody}}</div>
+</button>
+<button type="button" onClick="{{restart}}" style="margin-top:auto;min-height:44px;border:0;background:none;color:{{t.muted}};font:600 14px Geologica,system-ui,sans-serif;cursor:pointer">{{c.replay}}</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"motion":{"editor":"boolean","default":true},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { screen: 'lang', lang: 'ru', dir: 'f', leaving: false }; }
+  componentWillUnmount() { clearTimeout(this.timer); }
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const motion = this.props.motion ?? true;
+    const L = {
+      bg: '#FAF4E8', dot: 'rgba(29,36,36,.055)', surface: '#FFFDF8', border: '#DCCFB8', borderStrong: '#C4B298',
+      text: '#1D2424', muted: '#5F665F', primary: '#0D7A78', primaryDepth: '#085E5C', primaryText: '#FAF4E8',
+      skyTop: '#CFE6E1', skyBottom: '#F6EEDC', panel: '#EEF4F1', sunCore: '#F4C784', sunRing: 'rgba(244,199,132,.28)',
+      far1: '#B7D2CA', far2: '#9DC1B6', cloud: '#FFFDF8', cloudShade: '#EBE3D2', wind: 'rgba(255,255,255,.95)', birds: '#5F665F',
+      grass: '#8FCDB2', grassDark: '#5FAE8F', rock: '#E6D5B4', rockDark: '#CDB68E', root: '#B39A70', flower: '#F2A7B8', shadow: 'rgba(29,36,36,.18)',
+      sun: '#E9B472', lilac: '#C9C2EC', seal: '#D99B52', sealText: '#A96F2F', track: '#F2E8D5',
+      badBg: '#FFE6EF', badText: '#C00058', okBg: '#E3F1EA', okText: '#1F6B57', note: '#F7EAD7', noteBorder: '#E3C79E',
+      pK: '#1F2E34', pN: '#2B4A45', pn: '#426A62', pM: '#1E3733', pC: '#F5E6C8', pc: '#E2CCA4', pO: '#D7763A', pY: '#E9AA46',
+      pE: '#17201E', pW: '#FFFFFF', pB: '#966237', pb: '#6E4626', pS: '#C44034'
+    };
+    const D = {
+      bg: '#161210', dot: 'rgba(239,230,213,.05)', surface: '#201A17', border: '#45382E', borderStrong: '#6A5644',
+      text: '#EFE6D5', muted: '#C8B89F', primary: '#0D7A78', primaryDepth: '#085E5C', primaryText: '#FAF4E8',
+      skyTop: '#0F1C27', skyBottom: '#2A2224', panel: '#1B2C3B', sunCore: '#EFE6D5', sunRing: 'rgba(239,230,213,.10)',
+      far1: '#1F3437', far2: '#27403F', cloud: '#2E2621', cloudShade: '#241D19', wind: 'rgba(239,230,213,.35)', birds: '#C8B89F',
+      grass: '#2D6B57', grassDark: '#215443', rock: '#4A3B2F', rockDark: '#3A2E25', root: '#5A4636', flower: '#C76A86', shadow: 'rgba(0,0,0,.35)',
+      sun: '#D99B52', lilac: '#8E7DFF', seal: '#D99B52', sealText: '#E0A35C', track: '#2E2621',
+      badBg: '#351F25', badText: '#FF7A9E', okBg: '#17332B', okText: '#4CC9A0', note: '#332717', noteBorder: '#5D4622',
+      pK: '#0C1311', pN: '#3E6E66', pn: '#5C918A', pM: '#2E5651', pC: '#EFE6D5', pc: '#D3C3A5', pO: '#E08A4E', pY: '#EDB55B',
+      pE: '#0C1311', pW: '#FFFFFF', pB: '#9C6A40', pb: '#71492A', pS: '#D25546'
+    };
+    const t = dark ? D : L;
+    const SPRITE = {"perch":{"K":"M18 3h6v1h-6zM16 4h2v1h-2zM24 4h2v1h-2zM15 5h1v1h-1zM26 5h1v1h-1zM15 6h1v1h-1zM26 6h1v1h-1zM14 7h1v1h-1zM27 7h1v1h-1zM14 8h1v1h-1zM27 8h1v1h-1zM14 9h1v1h-1zM28 9h2v1h-2zM12 10h3v1h-3zM30 10h1v1h-1zM11 11h1v1h-1zM29 11h1v1h-1zM10 12h1v1h-1zM26 12h3v1h-3zM9 13h1v1h-1zM26 13h1v1h-1zM8 14h1v1h-1zM24 14h2v1h-2zM7 15h1v1h-1zM25 15h1v1h-1zM5 16h3v1h-3zM25 16h1v1h-1zM3 17h2v1h-2zM25 17h1v1h-1zM2 18h1v1h-1zM25 18h1v1h-1zM2 19h1v1h-1zM6 19h2v1h-2zM25 19h1v1h-1zM3 20h4v1h-4zM24 20h1v1h-1zM5 21h1v1h-1zM23 21h1v1h-1zM4 22h1v1h-1zM8 22h1v1h-1zM22 22h1v1h-1zM3 23h1v1h-1zM7 23h2v1h-2zM21 23h1v1h-1zM4 24h3v1h-3zM8 24h1v1h-1zM17 24h3v1h-3zM21 24h1v1h-1zM9 25h7v1h-7zM18 25h2v1h-2zM22 25h1v1h-1zM16 26h2v1h-2zM20 26h2v1h-2z","N":"M18 4h6v1h-6zM16 5h3v1h-3zM20 5h6v1h-6zM23 6h3v1h-3zM15 7h1v1h-1zM23 7h4v1h-4zM15 8h1v1h-1zM24 8h3v1h-3zM15 9h4v1h-4zM20 9h2v1h-2zM25 9h1v1h-1zM15 10h5v1h-5zM12 11h3v1h-3zM18 11h2v1h-2zM11 12h1v1h-1zM20 13h1v1h-1zM22 14h1v1h-1zM24 15h1v1h-1zM8 18h2v1h-2zM13 18h1v1h-1zM8 19h1v1h-1zM16 23h2v1h-2z","n":"M19 5h1v1h-1zM16 6h7v1h-7zM16 7h7v1h-7zM16 8h6v1h-6zM19 9h1v1h-1zM10 15h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1z","E":"M22 8h1v1h-1zM22 9h2v1h-2z","W":"M23 8h1v1h-1z","C":"M24 9h1v1h-1zM20 10h6v1h-6zM20 11h6v1h-6zM20 12h3v1h-3zM25 12h1v1h-1zM21 13h1v1h-1zM20 14h2v1h-2zM19 15h3v1h-3zM23 15h1v1h-1zM18 16h3v1h-3zM22 16h3v1h-3zM16 17h4v1h-4zM21 17h4v1h-4zM14 18h4v1h-4zM20 18h5v1h-5zM16 19h1v1h-1zM21 19h4v1h-4zM23 20h1v1h-1z","Y":"M26 9h2v1h-2zM26 10h4v1h-4zM26 11h1v1h-1z","M":"M15 11h3v1h-3zM12 12h8v1h-8zM10 13h10v1h-10zM9 14h11v1h-11zM8 15h2v1h-2zM11 15h8v1h-8zM8 16h4v1h-4zM13 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM5 17h11v1h-11zM3 18h5v1h-5zM10 18h3v1h-3zM3 19h3v1h-3zM7 20h2v1h-2zM6 21h3v1h-3zM5 22h3v1h-3zM4 23h3v1h-3z","O":"M27 11h2v1h-2zM23 12h2v1h-2zM22 13h4v1h-4zM16 24h1v1h-1zM20 24h1v1h-1zM16 25h2v1h-2zM20 25h2v1h-2z","b":"M23 14h1v1h-1zM22 15h1v1h-1zM21 16h1v1h-1zM20 17h1v1h-1zM18 18h2v1h-2zM9 19h7v1h-7zM17 19h1v1h-1zM11 20h4v1h-4zM16 20h1v1h-1zM12 21h2v1h-2z","c":"M18 19h3v1h-3zM17 20h6v1h-6zM16 21h7v1h-7zM16 22h6v1h-6zM18 23h3v1h-3z","B":"M9 20h2v1h-2zM15 20h1v1h-1zM9 21h3v1h-3zM14 21h2v1h-2zM9 22h3v1h-3zM14 22h2v1h-2zM9 23h7v1h-7zM9 24h7v1h-7z","S":"M12 22h2v1h-2z"},"blink":{"K":"M18 3h6v1h-6zM16 4h2v1h-2zM24 4h2v1h-2zM15 5h1v1h-1zM26 5h1v1h-1zM15 6h1v1h-1zM26 6h1v1h-1zM14 7h1v1h-1zM27 7h1v1h-1zM14 8h1v1h-1zM27 8h1v1h-1zM14 9h1v1h-1zM28 9h2v1h-2zM12 10h3v1h-3zM30 10h1v1h-1zM11 11h1v1h-1zM29 11h1v1h-1zM10 12h1v1h-1zM26 12h3v1h-3zM9 13h1v1h-1zM26 13h1v1h-1zM8 14h1v1h-1zM24 14h2v1h-2zM7 15h1v1h-1zM25 15h1v1h-1zM5 16h3v1h-3zM25 16h1v1h-1zM3 17h2v1h-2zM25 17h1v1h-1zM2 18h1v1h-1zM25 18h1v1h-1zM2 19h1v1h-1zM6 19h2v1h-2zM25 19h1v1h-1zM3 20h4v1h-4zM24 20h1v1h-1zM5 21h1v1h-1zM23 21h1v1h-1zM4 22h1v1h-1zM8 22h1v1h-1zM22 22h1v1h-1zM3 23h1v1h-1zM7 23h2v1h-2zM21 23h1v1h-1zM4 24h3v1h-3zM8 24h1v1h-1zM17 24h3v1h-3zM21 24h1v1h-1zM9 25h7v1h-7zM18 25h2v1h-2zM22 25h1v1h-1zM16 26h2v1h-2zM20 26h2v1h-2z","N":"M18 4h6v1h-6zM16 5h3v1h-3zM20 5h6v1h-6zM23 6h3v1h-3zM15 7h1v1h-1zM23 7h4v1h-4zM15 8h1v1h-1zM23 8h4v1h-4zM15 9h4v1h-4zM20 9h2v1h-2zM25 9h1v1h-1zM15 10h5v1h-5zM12 11h3v1h-3zM18 11h2v1h-2zM11 12h1v1h-1zM20 13h1v1h-1zM22 14h1v1h-1zM24 15h1v1h-1zM8 18h2v1h-2zM13 18h1v1h-1zM8 19h1v1h-1zM16 23h2v1h-2z","n":"M19 5h1v1h-1zM16 6h7v1h-7zM16 7h7v1h-7zM16 8h7v1h-7zM19 9h1v1h-1zM10 15h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1z","E":"M22 9h3v1h-3z","Y":"M26 9h2v1h-2zM26 10h4v1h-4zM26 11h1v1h-1z","C":"M20 10h6v1h-6zM20 11h6v1h-6zM20 12h3v1h-3zM25 12h1v1h-1zM21 13h1v1h-1zM20 14h2v1h-2zM19 15h3v1h-3zM23 15h1v1h-1zM18 16h3v1h-3zM22 16h3v1h-3zM16 17h4v1h-4zM21 17h4v1h-4zM14 18h4v1h-4zM20 18h5v1h-5zM16 19h1v1h-1zM21 19h4v1h-4zM23 20h1v1h-1z","M":"M15 11h3v1h-3zM12 12h8v1h-8zM10 13h10v1h-10zM9 14h11v1h-11zM8 15h2v1h-2zM11 15h8v1h-8zM8 16h4v1h-4zM13 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM5 17h11v1h-11zM3 18h5v1h-5zM10 18h3v1h-3zM3 19h3v1h-3zM7 20h2v1h-2zM6 21h3v1h-3zM5 22h3v1h-3zM4 23h3v1h-3z","O":"M27 11h2v1h-2zM23 12h2v1h-2zM22 13h4v1h-4zM16 24h1v1h-1zM20 24h1v1h-1zM16 25h2v1h-2zM20 25h2v1h-2z","b":"M23 14h1v1h-1zM22 15h1v1h-1zM21 16h1v1h-1zM20 17h1v1h-1zM18 18h2v1h-2zM9 19h7v1h-7zM17 19h1v1h-1zM11 20h4v1h-4zM16 20h1v1h-1zM12 21h2v1h-2z","c":"M18 19h3v1h-3zM17 20h6v1h-6zM16 21h7v1h-7zM16 22h6v1h-6zM18 23h3v1h-3z","B":"M9 20h2v1h-2zM15 20h1v1h-1zM9 21h3v1h-3zM14 21h2v1h-2zM9 22h3v1h-3zM14 22h2v1h-2zM9 23h7v1h-7zM9 24h7v1h-7z","S":"M12 22h2v1h-2z","W":""},"up":{"K":"M4 0h5v1h-5zM3 1h1v1h-1zM9 1h2v1h-2zM2 2h1v1h-1zM11 2h1v1h-1zM3 3h1v1h-1zM12 3h1v1h-1zM18 3h6v1h-6zM4 4h1v1h-1zM13 4h1v1h-1zM16 4h2v1h-2zM24 4h2v1h-2zM4 5h1v1h-1zM14 5h2v1h-2zM26 5h1v1h-1zM5 6h1v1h-1zM15 6h1v1h-1zM26 6h1v1h-1zM6 7h1v1h-1zM27 7h1v1h-1zM6 8h1v1h-1zM27 8h1v1h-1zM7 9h1v1h-1zM28 9h2v1h-2zM8 10h1v1h-1zM30 10h1v1h-1zM8 11h1v1h-1zM29 11h1v1h-1zM9 12h1v1h-1zM26 12h3v1h-3zM9 13h1v1h-1zM26 13h1v1h-1zM8 14h1v1h-1zM24 14h2v1h-2zM7 15h1v1h-1zM25 15h1v1h-1zM5 16h3v1h-3zM25 16h1v1h-1zM3 17h2v1h-2zM25 17h1v1h-1zM2 18h1v1h-1zM25 18h1v1h-1zM2 19h1v1h-1zM6 19h2v1h-2zM25 19h1v1h-1zM3 20h4v1h-4zM24 20h1v1h-1zM5 21h1v1h-1zM23 21h1v1h-1zM4 22h1v1h-1zM8 22h1v1h-1zM22 22h1v1h-1zM3 23h1v1h-1zM7 23h2v1h-2zM21 23h1v1h-1zM4 24h3v1h-3zM8 24h1v1h-1zM16 24h5v1h-5zM9 25h7v1h-7z","M":"M4 1h5v1h-5zM3 2h8v1h-8zM4 3h2v1h-2zM7 3h2v1h-2zM10 3h2v1h-2zM5 4h2v1h-2zM8 4h2v1h-2zM11 4h2v1h-2zM5 5h3v1h-3zM9 5h2v1h-2zM12 5h2v1h-2zM6 6h3v1h-3zM10 6h2v1h-2zM13 6h2v1h-2zM7 7h2v1h-2zM10 7h3v1h-3zM14 7h2v1h-2zM7 8h3v1h-3zM11 8h3v1h-3zM15 8h2v1h-2zM8 9h3v1h-3zM12 9h3v1h-3zM16 9h1v1h-1zM9 10h3v1h-3zM13 10h5v1h-5zM9 11h10v1h-10zM10 12h7v1h-7zM11 13h2v1h-2zM5 17h3v1h-3zM3 18h5v1h-5zM3 19h3v1h-3zM7 20h2v1h-2zM6 21h3v1h-3zM5 22h3v1h-3zM4 23h3v1h-3z","n":"M6 3h1v1h-1zM9 3h1v1h-1zM7 4h1v1h-1zM10 4h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM19 5h1v1h-1zM9 6h1v1h-1zM12 6h1v1h-1zM16 6h7v1h-7zM9 7h1v1h-1zM13 7h1v1h-1zM16 7h7v1h-7zM10 8h1v1h-1zM14 8h1v1h-1zM17 8h5v1h-5zM11 9h1v1h-1zM15 9h1v1h-1zM19 9h1v1h-1zM12 10h1v1h-1z","N":"M18 4h6v1h-6zM16 5h3v1h-3zM20 5h6v1h-6zM23 6h3v1h-3zM23 7h4v1h-4zM24 8h3v1h-3zM17 9h2v1h-2zM20 9h2v1h-2zM25 9h1v1h-1zM18 10h2v1h-2zM19 11h1v1h-1zM17 12h3v1h-3zM10 13h1v1h-1zM13 13h8v1h-8zM9 14h9v1h-9zM22 14h1v1h-1zM8 15h8v1h-8zM24 15h1v1h-1zM8 16h7v1h-7zM8 17h7v1h-7zM8 18h6v1h-6zM8 19h1v1h-1zM16 23h2v1h-2z","E":"M22 8h1v1h-1zM22 9h2v1h-2z","W":"M23 8h1v1h-1z","C":"M24 9h1v1h-1zM20 10h6v1h-6zM20 11h6v1h-6zM20 12h3v1h-3zM25 12h1v1h-1zM21 13h1v1h-1zM18 14h4v1h-4zM16 15h6v1h-6zM23 15h1v1h-1zM15 16h6v1h-6zM22 16h3v1h-3zM15 17h5v1h-5zM21 17h4v1h-4zM14 18h4v1h-4zM20 18h5v1h-5zM16 19h1v1h-1zM21 19h4v1h-4zM23 20h1v1h-1z","Y":"M26 9h2v1h-2zM26 10h4v1h-4zM26 11h1v1h-1z","O":"M27 11h2v1h-2zM23 12h2v1h-2zM22 13h4v1h-4z","b":"M23 14h1v1h-1zM22 15h1v1h-1zM21 16h1v1h-1zM20 17h1v1h-1zM18 18h2v1h-2zM9 19h7v1h-7zM17 19h1v1h-1zM11 20h4v1h-4zM16 20h1v1h-1zM12 21h2v1h-2z","c":"M18 19h3v1h-3zM17 20h6v1h-6zM16 21h7v1h-7zM16 22h6v1h-6zM18 23h3v1h-3z","B":"M9 20h2v1h-2zM15 20h1v1h-1zM9 21h3v1h-3zM14 21h2v1h-2zM9 22h3v1h-3zM14 22h2v1h-2zM9 23h7v1h-7zM9 24h7v1h-7z","S":"M12 22h2v1h-2z"},"down":{"K":"M18 3h6v1h-6zM16 4h2v1h-2zM24 4h2v1h-2zM15 5h1v1h-1zM26 5h1v1h-1zM15 6h1v1h-1zM26 6h1v1h-1zM14 7h1v1h-1zM27 7h1v1h-1zM14 8h1v1h-1zM27 8h1v1h-1zM14 9h1v1h-1zM28 9h2v1h-2zM12 10h3v1h-3zM30 10h1v1h-1zM11 11h1v1h-1zM29 11h1v1h-1zM10 12h1v1h-1zM26 12h3v1h-3zM9 13h1v1h-1zM26 13h1v1h-1zM8 14h1v1h-1zM24 14h2v1h-2zM7 15h1v1h-1zM25 15h1v1h-1zM5 16h3v1h-3zM25 16h1v1h-1zM3 17h2v1h-2zM25 17h1v1h-1zM2 18h1v1h-1zM25 18h1v1h-1zM2 19h1v1h-1zM6 19h1v1h-1zM25 19h1v1h-1zM3 20h4v1h-4zM24 20h1v1h-1zM5 21h1v1h-1zM23 21h1v1h-1zM4 22h1v1h-1zM22 22h1v1h-1zM3 23h1v1h-1zM21 23h1v1h-1zM3 24h1v1h-1zM16 24h5v1h-5zM4 25h2v1h-2zM8 25h8v1h-8zM6 26h2v1h-2z","N":"M18 4h6v1h-6zM16 5h3v1h-3zM20 5h6v1h-6zM23 6h3v1h-3zM15 7h1v1h-1zM23 7h4v1h-4zM15 8h1v1h-1zM24 8h3v1h-3zM15 9h4v1h-4zM20 9h2v1h-2zM25 9h1v1h-1zM15 10h5v1h-5zM12 11h8v1h-8zM11 12h9v1h-9zM10 13h11v1h-11zM9 14h2v1h-2zM13 14h5v1h-5zM22 14h1v1h-1zM8 15h2v1h-2zM24 15h1v1h-1zM8 16h1v1h-1zM8 17h1v1h-1zM16 23h2v1h-2z","n":"M19 5h1v1h-1zM16 6h7v1h-7zM16 7h7v1h-7zM16 8h6v1h-6zM19 9h1v1h-1zM13 16h1v1h-1zM12 17h1v1h-1zM11 18h1v1h-1zM10 19h1v1h-1zM10 20h1v1h-1zM9 21h1v1h-1zM8 22h1v1h-1zM7 23h1v1h-1z","E":"M22 8h1v1h-1zM22 9h2v1h-2z","W":"M23 8h1v1h-1z","C":"M24 9h1v1h-1zM20 10h6v1h-6zM20 11h6v1h-6zM20 12h3v1h-3zM25 12h1v1h-1zM21 13h1v1h-1zM18 14h4v1h-4zM16 15h6v1h-6zM23 15h1v1h-1zM17 16h4v1h-4zM22 16h3v1h-3zM16 17h4v1h-4zM21 17h4v1h-4zM15 18h3v1h-3zM20 18h5v1h-5zM16 19h1v1h-1zM21 19h4v1h-4zM23 20h1v1h-1z","Y":"M26 9h2v1h-2zM26 10h4v1h-4zM26 11h1v1h-1z","O":"M27 11h2v1h-2zM23 12h2v1h-2zM22 13h4v1h-4z","M":"M11 14h2v1h-2zM10 15h6v1h-6zM9 16h4v1h-4zM14 16h3v1h-3zM5 17h3v1h-3zM9 17h3v1h-3zM13 17h3v1h-3zM3 18h8v1h-8zM12 18h3v1h-3zM3 19h3v1h-3zM7 19h3v1h-3zM11 19h3v1h-3zM7 20h3v1h-3zM11 20h2v1h-2zM6 21h3v1h-3zM10 21h2v1h-2zM5 22h3v1h-3zM9 22h2v1h-2zM4 23h3v1h-3zM8 23h2v1h-2zM4 24h5v1h-5zM6 25h2v1h-2z","b":"M23 14h1v1h-1zM22 15h1v1h-1zM21 16h1v1h-1zM20 17h1v1h-1zM18 18h2v1h-2zM14 19h2v1h-2zM17 19h1v1h-1zM13 20h2v1h-2zM16 20h1v1h-1zM12 21h2v1h-2z","c":"M18 19h3v1h-3zM17 20h6v1h-6zM16 21h7v1h-7zM16 22h6v1h-6zM18 23h3v1h-3z","B":"M15 20h1v1h-1zM14 21h2v1h-2zM11 22h1v1h-1zM14 22h2v1h-2zM10 23h6v1h-6zM9 24h7v1h-7z","S":"M12 22h2v1h-2z"},"glide":{"K":"M18 3h6v1h-6zM16 4h2v1h-2zM24 4h2v1h-2zM15 5h1v1h-1zM26 5h1v1h-1zM15 6h1v1h-1zM26 6h1v1h-1zM14 7h1v1h-1zM27 7h1v1h-1zM14 8h1v1h-1zM27 8h1v1h-1zM14 9h1v1h-1zM28 9h2v1h-2zM12 10h3v1h-3zM30 10h1v1h-1zM11 11h1v1h-1zM29 11h1v1h-1zM10 12h1v1h-1zM26 12h3v1h-3zM9 13h1v1h-1zM26 13h1v1h-1zM8 14h1v1h-1zM24 14h2v1h-2zM7 15h1v1h-1zM25 15h1v1h-1zM5 16h3v1h-3zM25 16h1v1h-1zM3 17h2v1h-2zM25 17h1v1h-1zM2 18h1v1h-1zM25 18h1v1h-1zM2 19h1v1h-1zM6 19h2v1h-2zM25 19h1v1h-1zM3 20h4v1h-4zM24 20h1v1h-1zM5 21h1v1h-1zM23 21h1v1h-1zM4 22h1v1h-1zM8 22h1v1h-1zM22 22h1v1h-1zM3 23h1v1h-1zM7 23h2v1h-2zM21 23h1v1h-1zM4 24h3v1h-3zM8 24h1v1h-1zM16 24h5v1h-5zM9 25h7v1h-7z","N":"M18 4h6v1h-6zM16 5h3v1h-3zM20 5h6v1h-6zM23 6h3v1h-3zM15 7h1v1h-1zM23 7h4v1h-4zM15 8h1v1h-1zM24 8h3v1h-3zM15 9h4v1h-4zM20 9h2v1h-2zM25 9h1v1h-1zM15 10h5v1h-5zM12 11h3v1h-3zM18 11h2v1h-2zM11 12h1v1h-1zM20 13h1v1h-1zM22 14h1v1h-1zM24 15h1v1h-1zM8 18h2v1h-2zM13 18h1v1h-1zM8 19h1v1h-1zM16 23h2v1h-2z","n":"M19 5h1v1h-1zM16 6h7v1h-7zM16 7h7v1h-7zM16 8h6v1h-6zM19 9h1v1h-1zM10 15h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1z","E":"M22 8h1v1h-1zM22 9h2v1h-2z","W":"M23 8h1v1h-1z","C":"M24 9h1v1h-1zM20 10h6v1h-6zM20 11h6v1h-6zM20 12h3v1h-3zM25 12h1v1h-1zM21 13h1v1h-1zM20 14h2v1h-2zM19 15h3v1h-3zM23 15h1v1h-1zM18 16h3v1h-3zM22 16h3v1h-3zM16 17h4v1h-4zM21 17h4v1h-4zM14 18h4v1h-4zM20 18h5v1h-5zM16 19h1v1h-1zM21 19h4v1h-4zM23 20h1v1h-1z","Y":"M26 9h2v1h-2zM26 10h4v1h-4zM26 11h1v1h-1z","M":"M15 11h3v1h-3zM12 12h8v1h-8zM10 13h10v1h-10zM9 14h11v1h-11zM8 15h2v1h-2zM11 15h8v1h-8zM8 16h4v1h-4zM13 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM5 17h11v1h-11zM3 18h5v1h-5zM10 18h3v1h-3zM3 19h3v1h-3zM7 20h2v1h-2zM6 21h3v1h-3zM5 22h3v1h-3zM4 23h3v1h-3z","O":"M27 11h2v1h-2zM23 12h2v1h-2zM22 13h4v1h-4z","b":"M23 14h1v1h-1zM22 15h1v1h-1zM21 16h1v1h-1zM20 17h1v1h-1zM18 18h2v1h-2zM9 19h7v1h-7zM17 19h1v1h-1zM11 20h4v1h-4zM16 20h1v1h-1zM12 21h2v1h-2z","c":"M18 19h3v1h-3zM17 20h6v1h-6zM16 21h7v1h-7zM16 22h6v1h-6zM18 23h3v1h-3z","B":"M9 20h2v1h-2zM15 20h1v1h-1zM9 21h3v1h-3zM14 21h2v1h-2zM9 22h3v1h-3zM14 22h2v1h-2zM9 23h7v1h-7zM9 24h7v1h-7z","S":"M12 22h2v1h-2z"}};
+    const C = {
+      ru: {
+        skip: 'Пропустить', back: 'Назад', next: 'Продолжить', start: 'Начать', replay: 'Показать введение снова',
+        p: [
+          { title: 'Это Иелла', body: 'Почтовая ласточка с Ветреного архипелага. Буря унесла её слова, а здешний ветер слушается только слов. Каждое слово, которое вы выучите, поднимает её выше.' },
+          { title: 'Занятие — от 10 до 25 минут', body: 'Новое правило с примерами, практика, потом повторение пройденного. Длину выбираете вы.' },
+          { title: 'Тема возвращается, когда начинает забываться', body: 'refl следит, что вы помните, и ставит повторение на нужный день. Чем крепче тема, тем реже она возвращается.' },
+          { title: 'Ошибка показывает, что разобрать', body: 'Если ошибка типична для говорящих по-русски, refl её заметит и даст задание именно на неё. В прогрессе — только то, что вы действительно знаете.' }
+        ],
+        bubble: 'Поможешь мне долететь?', s1: 'правило', s2: 'практика', s3: 'повторение', min: 'мин',
+        yAxis: 'помню', xAxis: 'дни', threshold: 'пора повторить', gap1: 'Повторений всё меньше,', gap2: 'а помнится всё дольше.',
+        taskLabel: 'Вставьте артикль', note: 'В русском нет артиклей, поэтому их легко пропустить. Перед одним предметом нужен a.',
+        kcName: 'Артикль a / an', kcState: 'изучается', step: 'Шаг {n} из 4',
+        entryTitle: 'С чего начнём?', entryBody: 'Начните с первого правила или пройдите короткую проверку, чтобы курс стартовал в нужном месте.',
+        zero: 'Начать с начала', zeroBody: 'Вы начнёте с первого правила.', check: 'Проверить уровень', checkBody: 'До 10 вопросов. Во время проверки ответы не показываются.'
+      },
+      uz: {
+        skip: 'Oʻtkazib yuborish', back: 'Orqaga', next: 'Davom etish', start: 'Boshlash', replay: 'Kirishni qayta koʻrsatish',
+        p: [
+          { title: 'Bu — Iella', body: 'Shamolli orollardan kelgan pochtachi qaldirgʻoch. Boʻron uning soʻzlarini uchirib ketdi, bu yerdagi shamol esa faqat soʻzlarga boʻysunadi. Siz oʻrgangan har bir soʻz uni yuqoriroq koʻtaradi.' },
+          { title: 'Bir mashgʻulot — 10–25 daqiqa', body: 'Misollar bilan yangi qoida, mashq, soʻng oʻtilganni takrorlash. Davomiylikni oʻzingiz tanlaysiz.' },
+          { title: 'Mavzu unutila boshlaganda qaytadi', body: 'refl nimani eslab qolganingizni kuzatadi va takrorlashni kerakli kunga qoʻyadi. Mavzu qanchalik mustahkam boʻlsa, shunchalik kam qaytadi.' },
+          { title: 'Xato nimani oʻrganishni koʻrsatadi', body: 'Agar bu oʻzbekcha soʻzlashuvchilarda koʻp uchraydigan xato boʻlsa, refl uni sezadi va aynan shunga topshiriq beradi. Natijada faqat haqiqatan bilganingiz koʻrinadi.' }
+        ],
+        bubble: 'Uchishimga yordam berasanmi?', s1: 'qoida', s2: 'mashq', s3: 'takrorlash', min: 'daq',
+        yAxis: 'eslayman', xAxis: 'kunlar', threshold: 'takrorlash vaqti', gap1: 'Takrorlash kamayadi,', gap2: 'esda qolishi esa uzayadi.',
+        taskLabel: 'Artiklni qoʻying', note: 'Oʻzbek tilida artikl yoʻq, shuning uchun uni tushirib qoldirish oson. Bitta narsa oldidan a kerak.',
+        kcName: 'Artikl a / an', kcState: 'oʻrganilmoqda', step: '{n}-qadam, jami 4',
+        entryTitle: 'Nimadan boshlaymiz?', entryBody: 'Birinchi qoidadan boshlang yoki kurs kerakli joydan boshlanishi uchun qisqa tekshiruvdan oʻting.',
+        zero: 'Boshidan boshlash', zeroBody: 'Birinchi qoidadan boshlaysiz.', check: 'Darajani tekshirish', checkBody: '10 tagacha savol. Tekshiruv paytida javoblar koʻrsatilmaydi.'
+      },
+      en: {
+        skip: 'Skip', back: 'Back', next: 'Continue', start: 'Start', replay: 'Show the intro again',
+        p: [
+          { title: 'This is Iella', body: 'A mail swallow from the Windy Archipelago. A storm took her words, and the winds here only listen to words. Every word you learn lifts her higher.' },
+          { title: 'A session takes 10 to 25 minutes', body: 'A new rule with examples, practice, then a review of earlier topics. You choose the length.' },
+          { title: 'A topic comes back as you start to forget it', body: 'refl tracks what you remember and puts the review on the right day. The firmer a topic, the less often it returns.' },
+          { title: 'A mistake shows what to work on', body: 'If it is a mistake many Russian or Uzbek speakers make, refl notices it and gives you a task on exactly that. Progress shows only what you really know.' }
+        ],
+        bubble: 'Will you help me fly?', s1: 'rule', s2: 'practice', s3: 'review', min: 'min',
+        yAxis: 'remember', xAxis: 'days', threshold: 'time to review', gap1: 'Fewer reviews each time,', gap2: 'and it stays longer.',
+        taskLabel: 'Add the article', note: 'Russian and Uzbek have no articles, so they are easy to drop. One thing needs a.',
+        kcName: 'Article a / an', kcState: 'learning', step: 'Step {n} of 4',
+        entryTitle: 'Where shall we start?', entryBody: 'Start from the first rule, or take a short check so the course starts in the right place.',
+        zero: 'Start from the beginning', zeroBody: 'You begin with the first rule.', check: 'Check my level', checkBody: 'Up to 10 questions. Answers are not shown during the check.'
+      }
+    };
+    const st = this.state;
+    const base = C[st.lang];
+    const s = st.screen;
+    const idx = typeof s === 'number' ? s : 0;
+    const c = Object.assign({}, base, base.p[Math.max(0, idx - 1)], {
+      nextLabel: idx === 4 ? base.start : base.next,
+      stepLabel: base.step.replace('{n}', String(idx))
+    });
+    const move = (target, dir) => {
+      if (st.leaving) return;
+      if (!motion) { this.setState({ screen: target, dir }); return; }
+      clearTimeout(this.timer);
+      this.setState({ leaving: true, dir });
+      this.timer = setTimeout(() => this.setState({ screen: target, leaving: false }), 150);
+    };
+    const ease = 'cubic-bezier(.23,1,.32,1)';
+    const pageAnim = st.leaving
+      ? (st.dir === 'f' ? 'outL 150ms cubic-bezier(.4,0,1,1) both' : 'outR 150ms cubic-bezier(.4,0,1,1) both')
+      : (st.dir === 'f' ? 'inR 320ms ' + ease + ' both' : 'inL 320ms ' + ease + ' both');
+    const langs = [['uz', 'Oʻzbekcha'], ['ru', 'Русский'], ['en', 'English']].map(([code, name]) => ({
+      code: code.toUpperCase(), name, pick: () => this.setState({ lang: code, screen: 1, dir: 'f' })
+    }));
+    const dots = [0, 1, 2, 3].map((i) => ({ x: (i * 18) + 'px' }));
+    const dotX = (Math.max(0, idx - 1) * 18 - 6) + 'px';
+    const lens = [10, 15, 25].map((m) => ({
+      label: m + ' ' + base.min,
+      bg: m === 15 ? t.primary : t.surface,
+      fg: m === 15 ? t.primaryText : t.text
+    }));
+    return {
+      t, c, langs, dots, dotX, lens, pageAnim, sp: SPRITE,
+      rmClass: motion ? '' : 'rm',
+      isLang: s === 'lang', isIntro: typeof s === 'number', isEntry: s === 'entry',
+      isP1: idx === 1, isP2: idx === 2, isP3: idx === 3, isP4: idx === 4,
+      next: () => move(idx >= 4 ? 'entry' : idx + 1, 'f'),
+      back: () => move(idx <= 1 ? 'lang' : idx - 1, 'b'),
+      skip: () => move('entry', 'f'),
+      restart: () => this.setState({ screen: 'lang', dir: 'f', leaving: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

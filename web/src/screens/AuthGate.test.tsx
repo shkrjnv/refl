@@ -12,7 +12,7 @@ import {
   within,
 } from "@testing-library/react";
 import { useState } from "react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import type { AuthTokens, VerifyCodeResponse } from "../api/client";
 import { deleteLearnerStorage, LearnerStorage } from "../db/storage";
@@ -23,8 +23,17 @@ import { applyTheme, storeTheme, type ThemeName } from "../theme/tokens";
 import { confirmationHoldMs, type AuthApi } from "./AuthScreen";
 import { AuthGate } from "./AuthGate";
 
+let restoreMatchMedia: (() => void) | null = null;
+
+beforeEach(() => {
+  // The device already has a UI language unless a test says otherwise.
+  window.localStorage.setItem("refl.locale", "en");
+});
+
 afterEach(() => {
   cleanup();
+  restoreMatchMedia?.();
+  restoreMatchMedia = null;
   window.localStorage.clear();
   window.history.replaceState({}, "", "/");
   document.documentElement.removeAttribute("data-theme");
@@ -44,6 +53,128 @@ function cssRule(css: string, selector: string): string {
   const close = css.indexOf("}", open);
   return css.slice(open + 1, close);
 }
+
+/** Pretends the window is at least 640 px wide until the test ends. */
+function atMediumWidth(): void {
+  const original = window.matchMedia;
+  window.matchMedia = ((query: string): MediaQueryList => ({
+    matches: query.includes("min-width: 640px"),
+    media: query,
+    onchange: null,
+    addListener: () => undefined,
+    removeListener: () => undefined,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+    dispatchEvent: () => false,
+  })) as typeof window.matchMedia;
+  restoreMatchMedia = () => {
+    window.matchMedia = original;
+  };
+}
+
+const quietApi: AuthApi = {
+  requestCode: async () => ({ sent: true, expires_in: 600 }),
+  verifyCode: async () => ({
+    access_token: "a",
+    refresh_token: "r",
+    learner_id: "learner-42",
+    expires_in: 900,
+  }),
+  telegramLogin: async () => ({
+    access_token: "a",
+    refresh_token: "r",
+    learner_id: "learner-42",
+    expires_in: 900,
+  }),
+};
+
+function renderGate(onLocaleChange: (locale: "en" | "ru" | "uz") => void = () => undefined) {
+  return render(
+    <I18nProvider initialLocale="en">
+      <AuthGate
+        api={quietApi}
+        inviteCode={null}
+        theme="deep-umber"
+        skin="living-studio"
+        locale="en"
+        locales={["en", "ru", "uz"]}
+        onLocaleChange={onLocaleChange}
+        onThemeChange={() => undefined}
+        onAuthenticated={() => undefined}
+      />
+    </I18nProvider>,
+  );
+}
+
+describe("language before sign-in", () => {
+  it("asks for the language once when the device has none", () => {
+    window.localStorage.removeItem("refl.locale");
+    const chosen: string[] = [];
+    renderGate((locale) => {
+      chosen.push(locale);
+      // The app's setLocale stores the choice, as the language menu does.
+      window.localStorage.setItem("refl.locale", locale);
+    });
+
+    expect(screen.getByRole("heading", { name: "Tilni tanlang" })).toBeTruthy();
+    expect(screen.getByText("Выберите язык · Choose a language")).toBeTruthy();
+    expect(screen.queryByLabelText("Email")).toBeNull();
+    const options = screen
+      .getAllByRole("button")
+      .map((button) => button.textContent);
+    expect(options).toEqual(["OʻzbekchaUZ", "РусскийRU", "EnglishEN"]);
+
+    fireEvent.click(screen.getByRole("button", { name: /Русский/ }));
+    expect(chosen).toEqual(["ru"]);
+    expect(window.localStorage.getItem("refl.locale")).toBe("ru");
+    expect(screen.getByLabelText("Email")).toBeTruthy();
+
+    cleanup();
+    renderGate();
+    expect(screen.queryByRole("heading", { name: "Tilni tanlang" })).toBeNull();
+    expect(screen.getByLabelText("Email")).toBeTruthy();
+  });
+
+  it("goes straight to sign-in when a language is stored", () => {
+    renderGate();
+    expect(screen.queryByRole("heading", { name: "Tilni tanlang" })).toBeNull();
+    expect(screen.getByLabelText("Email")).toBeTruthy();
+    // The language stays changeable from the sign-in header.
+    expect(document.querySelector(".auth-header-controls .language-menu")).toBeTruthy();
+  });
+});
+
+describe("calm sign-in on phones", () => {
+  it("renders no backdrop, canvas or theme menu below 640 px", () => {
+    renderGate();
+    const screenRoot = document.querySelector(".auth-screen");
+    expect(screenRoot?.getAttribute("data-layout")).toBe("compact");
+    expect(document.querySelector(".auth-visual")).toBeNull();
+    expect(document.querySelector("canvas")).toBeNull();
+    expect(document.querySelector(".auth-iella-scene")).toBeNull();
+    expect(document.querySelector(".theme-menu")).toBeNull();
+
+    expect(document.querySelector(".auth-brand")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Step into the studio" })).toBeTruthy();
+    expect(screen.getByLabelText("Email")).toBeTruthy();
+    expect(document.querySelector(".auth-form-email .ui-button-primary")).toBeTruthy();
+    expect(screen.getByText("or")).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Telegram/ })).toBeTruthy();
+    expect(document.querySelector(".auth-legal")).toBeTruthy();
+
+    const css = readAppCss();
+    const compact = cssRule(css, '.auth-screen[data-layout="compact"] .auth-panel {');
+    expect(compact).toContain("background-image: none");
+  });
+
+  it("keeps the studio backdrop from 640 px", () => {
+    atMediumWidth();
+    renderGate();
+    expect(document.querySelector(".auth-screen")?.hasAttribute("data-layout")).toBe(false);
+    expect(document.querySelector(".auth-visual")).toBeTruthy();
+    expect(document.querySelector(".theme-menu")).toBeTruthy();
+  });
+});
 
 describe("auth and access flow", () => {
   it("holds the confirmation check long enough, shorter under reduced motion", () => {
@@ -372,6 +503,7 @@ describe("auth and access flow", () => {
   });
 
   it("persists the palette chosen before sign-in", () => {
+    atMediumWidth();
     let selected: ThemeName = "deep-umber";
     function Harness() {
       const [theme, setTheme] = useState<ThemeName>("deep-umber");
@@ -421,6 +553,7 @@ describe("auth and access flow", () => {
   });
 
   it("groups language and the compact palette menu on the right", () => {
+    atMediumWidth();
     render(
       <I18nProvider initialLocale="en">
         <AuthGate

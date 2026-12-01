@@ -12,6 +12,7 @@ import { IellaTip } from "../components/IellaTip";
 import { NotesPanel } from "../components/NotesPanel";
 import { StudioIcon } from "../components/StudioIcons";
 import { Button, Card, StatusMeta } from "../components/ui";
+import { ResourcesBack } from "./ResourcesScreen";
 import {
   CARD,
   edgeGeometry,
@@ -47,6 +48,8 @@ export interface GraphScreenProps {
   onStateChange: (stateJson: string) => void;
   onPractice: (kcId: string) => void;
   onOpenNotes?: (noteId?: string) => void;
+  /** Back to Resources, where the map is opened from. */
+  onBack?: () => void;
 }
 
 type NodeStatus = "not-started" | "learning" | "mastered" | "fading" | "blocked";
@@ -118,6 +121,7 @@ export function GraphScreen({
   onStateChange,
   onPractice,
   onOpenNotes,
+  onBack,
 }: GraphScreenProps) {
   const { t } = useTranslation();
   const learner = useMemo(() => parseLearnerState(stateJson), [stateJson]);
@@ -464,6 +468,7 @@ export function GraphScreen({
         }
       }}
     >
+      {onBack ? <ResourcesBack onBack={onBack} /> : null}
       <header className="screen-head">
         <div>
           <p className="eyebrow">{t("graph-eyebrow")}</p>

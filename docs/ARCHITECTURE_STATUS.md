@@ -155,12 +155,15 @@ unless `just book-relock` is run explicitly.
 
 | Route | Screen |
 | --- | --- |
-| Today | first-run entry, placement, Iella tour, level, session, activity, error notebook, private notes |
-| Vocabulary | search, FSRS status filters, senses, glosses, IPA, examples, focused review, personal words |
+| Before sign-in | language screen when the device has no stored UI locale; on phones a calm sign-in without the thermal backdrop |
+| Intro | four pages after the first sign-in (Iella, session, memory, mistakes), Motion page changes, CSS scenes, replay from Settings |
+| Today | first-run entry, placement, level, session, activity, error notebook, private notes |
+| Vocabulary | search, FSRS status filters, word cards that open in place (gloss, IPA, definition, example), focused review, personal words; import/export in a sheet |
+| Resources | cards for Library, Notes and, from level A2 reached, the knowledge graph; each opened screen leads back here |
 | Library | live grammar reference (short/why/deep + L1 contrast), L1 traps & refutations, cover-first bookshelf with personal EPUB/PDF/TXT/Markdown uploads and compressed covers, full-screen themed reader with Pages (CSS-column pagination, page turns by button, arrow keys and swipe, `Page X of Y`) or Scroll mode, a chapters-and-sections contents drawer, and annotations |
-| Notes | top-level section: explorer (search, anchor filters), tabbed Markdown editor/preview with a formatting toolbar and status bar, inspector with outline, backlinks & properties and a radial local graph; also opened from Today, Library, Graph or an anchored drawer, which adds a Back button |
+| Notes | opened from Resources: explorer (search, anchor filters), tabbed Markdown editor/preview with a formatting toolbar and status bar, inspector with outline, backlinks & properties and a radial local graph; also opened from Today, Library, Graph or an anchored drawer, which adds a Back button |
 | Graph | layered map and web explorer on one pixel stage (text-sized cards, pan/zoom, legend), neighbourhood focus, back trail, model numbers, notes, practice |
-| Practice | lesson runner |
+| Practice | lesson runner, started from Today (not a navigation section) |
 | Progress | isometric CEFR chart, stats |
 | Profile / Settings | level, milestones, companion picker, appearance, sync, export/erase |
 

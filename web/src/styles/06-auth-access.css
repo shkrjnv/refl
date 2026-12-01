@@ -194,6 +194,24 @@
   opacity: var(--felt-weave-opacity, 0.78);
 }
 
+/* Phones (AuthScreen sets data-layout="compact" below 640 px): the calm form
+   on the app background, with the app's own text colours; the felt, the
+   thermal field and the Iella scene are not rendered at all. */
+.auth-screen[data-layout="compact"] {
+  --auth-panel: var(--bg);
+  --auth-panel-text: var(--text);
+  --auth-panel-muted: var(--text-muted);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.auth-screen[data-layout="compact"] .auth-panel {
+  background-image: none;
+}
+
+.auth-screen[data-layout="compact"] .auth-panel::before {
+  content: none;
+}
+
 .auth-panel > :not(.auth-panel-topbar) {
   position: relative;
   z-index: 2;

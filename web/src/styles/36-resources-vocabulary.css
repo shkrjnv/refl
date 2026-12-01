@@ -1,0 +1,209 @@
+/* Resources: one card per resource (docs/16, "Навигация ученика"). */
+
+.resources-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resources-card {
+  display: flex;
+  width: 100%;
+  min-height: 72px;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  padding: 16px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.resources-card:hover {
+  border-color: var(--border-strong);
+}
+
+.resources-card:focus-visible,
+.resources-back:focus-visible,
+.vocab-card-toggle:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.resources-card-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--info-surface);
+  color: var(--text);
+}
+
+.resources-card-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.resources-card-copy strong {
+  font-size: 17px;
+}
+
+.resources-card-copy span {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.resources-back {
+  display: inline-flex;
+  min-height: var(--tap);
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  border: 0;
+  background: none;
+  color: var(--action-ghost-text);
+  padding: 0 4px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Vocabulary: import and export live in a sheet; word cards open in place. */
+
+.vocab-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ui-modal-backdrop-sheet {
+  padding: 0;
+  place-items: end stretch;
+}
+
+.ui-modal-sheet {
+  width: 100%;
+  max-height: 88dvh;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  padding-bottom: max(22px, env(safe-area-inset-bottom));
+}
+
+@media (min-width: 640px) {
+  .ui-modal-backdrop-sheet {
+    padding: 20px;
+    place-items: center;
+  }
+
+  .ui-modal-sheet {
+    width: min(560px, 100%);
+    border-radius: var(--radius-xl);
+  }
+}
+
+.vocab-io-sheet .vocab-io {
+  margin-top: 16px;
+}
+
+.vocab-io-sheet .inline-alert,
+.vocab-io-sheet .vocab-import-preview {
+  margin-top: 12px;
+}
+
+.vocab-card {
+  padding: 0;
+}
+
+.vocab-card .vocab-card-heading {
+  margin: 0;
+  font-size: inherit;
+}
+
+.vocab-card-toggle {
+  display: grid;
+  width: 100%;
+  min-height: 56px;
+  grid-template-areas:
+    "word status chevron"
+    "summary summary summary";
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 4px 10px;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: var(--text);
+  padding: 14px 16px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.vocab-card-word {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  grid-area: word;
+}
+
+.vocab-lemma {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.vocab-card-toggle .status-meta {
+  grid-area: status;
+}
+
+.vocab-card-chevron {
+  grid-area: chevron;
+  color: var(--text-muted);
+  transition: transform 160ms ease;
+}
+
+.vocab-card[data-expanded="true"] .vocab-card-chevron {
+  transform: rotate(180deg);
+}
+
+.vocab-summary {
+  overflow: hidden;
+  grid-area: summary;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vocab-card[data-expanded="true"] .vocab-summary {
+  white-space: normal;
+}
+
+.vocab-card-details {
+  padding: 0 16px 14px;
+}
+
+.vocab-card-details > :first-child {
+  margin-top: 0;
+}
+
+.vocab-example {
+  margin: 8px 0 0;
+  font-style: italic;
+}
+
+.vocab-card-details .vocab-card-actions {
+  margin-top: 10px;
+}

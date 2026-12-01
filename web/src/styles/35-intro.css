@@ -1,0 +1,744 @@
+/* Language before sign-in and the four intro pages (design/intro/SPEC.md).
+   Illustration colours are mixes of the theme tokens, so every palette and
+   both schemes repaint the scenes without new colour values. Base styles are
+   the final frame: without animation nothing stays hidden. */
+
+.intro-root {
+  --intro-primary: var(--action-primary-bg);
+  --intro-primary-text: var(--action-primary-text);
+  --intro-sky-top: color-mix(in srgb, var(--blue) 14%, var(--info-surface));
+  --intro-sky-bottom: color-mix(in srgb, var(--sun) 10%, var(--bg));
+  --intro-panel: var(--info-surface);
+  --intro-sun-core: color-mix(in srgb, var(--sun) 70%, var(--surface));
+  --intro-sun-ring: color-mix(in srgb, var(--sun) 28%, transparent);
+  --intro-far-1: color-mix(in srgb, var(--green) 25%, var(--info-surface));
+  --intro-far-2: color-mix(in srgb, var(--green) 40%, var(--info-surface));
+  --intro-cloud: var(--surface);
+  --intro-cloud-shade: var(--surface-muted);
+  --intro-wind: color-mix(in srgb, var(--surface) 90%, transparent);
+  --intro-birds: var(--text-muted);
+  --intro-grass: color-mix(in srgb, var(--green) 50%, var(--surface));
+  --intro-grass-dark: color-mix(in srgb, var(--green) 75%, var(--surface));
+  --intro-rock: color-mix(in srgb, var(--sun) 25%, var(--surface-muted));
+  --intro-rock-dark: color-mix(in srgb, var(--sun) 35%, var(--border-strong));
+  --intro-root: color-mix(in srgb, var(--sun-deep) 40%, var(--border-strong));
+  --intro-flower: color-mix(in srgb, var(--coral) 40%, var(--surface));
+  --intro-shadow: color-mix(in srgb, var(--text) 18%, transparent);
+  --intro-seal: var(--sun);
+  --intro-seal-text: var(--sun-deep);
+  --intro-stop-1: var(--sun);
+  --intro-stop-2: var(--intro-grass);
+  --intro-stop-3: color-mix(in srgb, var(--purp) 40%, var(--surface));
+  --intro-stop-text: var(--ink);
+  --intro-bad-bg: var(--danger-surface);
+  --intro-bad-text: color-mix(in srgb, var(--coral-deep) 75%, var(--text));
+  --intro-ok-bg: var(--success-surface);
+  --intro-ok-text: color-mix(in srgb, var(--green-deep) 75%, var(--text));
+  min-height: 100dvh;
+  background-color: var(--bg);
+  background-image: var(--bg-image);
+  background-size: var(--bg-size);
+  color: var(--text);
+}
+
+/* Motion roles ------------------------------------------------------------ */
+
+.intro-mv {
+  animation: var(--mv, intro-fade) var(--mv-dur, 240ms)
+    var(--mv-ease, cubic-bezier(0.23, 1, 0.32, 1)) var(--mv-delay, 0ms) both;
+}
+
+.intro-px {
+  transform-box: fill-box;
+}
+
+.intro-frame-off,
+.intro-gust {
+  opacity: 0;
+}
+
+.intro-mailbox {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: intro-sway 3.4s ease-in-out infinite;
+}
+
+.intro-root[data-paused="true"] .intro-lp {
+  animation-play-state: paused;
+}
+
+/* Reduced motion: entrances keep their timing as a fade; flights, wings,
+   bobbing, breathing, wind and birds stop at their final frame. The selectors
+   outrank the global reduced-motion reset on purpose. */
+@media (prefers-reduced-motion: reduce) {
+  .intro-root .intro-mv {
+    animation: intro-fade var(--mv-dur, 240ms) linear var(--mv-delay, 0ms) both !important;
+  }
+
+  .intro-root .intro-lp,
+  .intro-root .intro-fl,
+  .intro-root .intro-fr,
+  .intro-root .intro-fx {
+    animation: none !important;
+  }
+}
+
+.intro-root[data-reduced="true"] .intro-mv {
+  animation: intro-fade var(--mv-dur, 240ms) linear var(--mv-delay, 0ms) both !important;
+}
+
+.intro-root[data-reduced="true"] .intro-lp,
+.intro-root[data-reduced="true"] .intro-fl,
+.intro-root[data-reduced="true"] .intro-fr,
+.intro-root[data-reduced="true"] .intro-fx {
+  animation: none !important;
+}
+
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+
+@keyframes intro-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes intro-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes intro-fly {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes intro-land {
+  0% {
+    transform: scale(1.08, 0.88);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes intro-fa {
+  0%,
+  49.9% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-fb {
+  0%,
+  49.9% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes intro-show {
+  0%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes intro-hide {
+  0%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-blink {
+  0%,
+  94%,
+  100% {
+    opacity: 0;
+  }
+  95%,
+  98% {
+    opacity: 1;
+  }
+}
+
+@keyframes intro-breathe {
+  50% {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes intro-dip {
+  40% {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes intro-bob {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes intro-bob2 {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes intro-drift {
+  from {
+    transform: translateX(-26px);
+  }
+  to {
+    transform: translateX(26px);
+  }
+}
+
+@keyframes intro-cross {
+  from {
+    transform: translateX(-60px);
+  }
+  to {
+    transform: translateX(420px);
+  }
+}
+
+@keyframes intro-gust {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 160;
+  }
+  15%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -160;
+  }
+}
+
+@keyframes intro-shadow {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+@keyframes intro-draw {
+  from {
+    stroke-dashoffset: var(--len);
+  }
+}
+
+@keyframes intro-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes intro-sway {
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+/* Shared pieces ----------------------------------------------------------- */
+
+.intro-card {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(var(--intro-sky-top), var(--intro-sky-bottom));
+}
+
+.intro-sky,
+.intro-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.intro-scene text {
+  font-family: var(--font-family);
+}
+
+.intro-island {
+  display: block;
+}
+
+.intro-scene-frame {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 348px;
+  height: 340px;
+  transform: translateX(-50%) scale(var(--scene-scale, 1));
+  transform-origin: top center;
+}
+
+/* Language screen --------------------------------------------------------- */
+
+.language-gate-column {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0 auto;
+  padding: max(52px, env(safe-area-inset-top)) 20px 32px;
+}
+
+.language-gate-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.language-gate-brand .brand-name {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.language-gate-scene {
+  height: 200px;
+}
+
+.language-gate-island {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  width: 200px;
+  margin-left: -100px;
+  animation: intro-bob 5s ease-in-out infinite;
+}
+
+.language-gate-iella {
+  position: absolute;
+  top: -40px;
+  left: 68px;
+}
+
+.language-gate-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.language-gate-heading h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.language-gate-heading p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.language-gate-options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.language-gate-options .ui-button {
+  --ui-button-depth: var(--button-depth);
+  min-height: 58px;
+  justify-content: space-between;
+  padding: 0 20px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.intro-choice-code {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.language-gate-note {
+  margin: auto 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* Intro pages ------------------------------------------------------------- */
+
+.intro-column {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 20px
+    max(30px, env(safe-area-inset-bottom));
+}
+
+.intro-top {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.intro-steps {
+  position: relative;
+  width: 62px;
+  height: 8px;
+}
+
+.intro-step-dot,
+.intro-step-pill {
+  position: absolute;
+  top: 0;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.intro-step-dot {
+  width: 8px;
+  background: var(--border);
+}
+
+.intro-step-pill {
+  left: 0;
+  width: 20px;
+  background: var(--intro-primary);
+  transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.intro-skip {
+  min-height: var(--tap);
+  border: 0;
+  padding: 0 10px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font: 600 15px var(--font-family);
+}
+
+.intro-stage {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  touch-action: pan-y;
+}
+
+.intro-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.intro-illustration {
+  height: 340px;
+}
+
+.intro-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.intro-copy h1 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.intro-copy p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.intro-actions {
+  display: flex;
+  gap: 12px;
+  padding-bottom: var(--button-depth-lg);
+}
+
+.intro-actions .ui-button-secondary {
+  --ui-button-depth: var(--button-depth);
+}
+
+.intro-actions .intro-next {
+  flex: 1;
+}
+
+/* Page 1 */
+
+.intro-p1-island {
+  position: absolute;
+  bottom: 22px;
+  left: 35px;
+  width: 250px;
+}
+
+.intro-p1-shadow {
+  position: absolute;
+  top: 9px;
+  left: 93px;
+  width: 64px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--intro-shadow);
+}
+
+.intro-p1-flight,
+.intro-p2-flight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  offset-anchor: 50% 100%;
+  offset-distance: 100%;
+  offset-rotate: 0deg;
+}
+
+.intro-p1-flight {
+  offset-path: path("M -110 30 C 30 -20, 60 150, 130 222 S 165 250, 160 250");
+}
+
+.intro-p1-flight svg,
+.intro-p2-flight svg {
+  display: block;
+}
+
+.intro-p1-land {
+  transform-origin: 50% 100%;
+}
+
+.intro-bubble {
+  position: absolute;
+  top: 86px;
+  left: 20px;
+  max-width: 160px;
+  border: 1px solid var(--border);
+  border-radius: 16px 16px 16px 4px;
+  padding: 10px 13px;
+  background: var(--surface);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  transform-origin: 0 100%;
+}
+
+/* Page 2 */
+
+.intro-p2-flight {
+  offset-path: path("M44 262 C100 262 96 188 150 180 S226 152 232 110 S274 56 300 54");
+}
+
+.intro-lengths {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+.intro-lengths span {
+  border-radius: var(--radius-sm);
+  padding: 7px 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.intro-lengths .is-picked {
+  background: var(--intro-primary);
+  color: var(--intro-primary-text);
+}
+
+/* Page 3 */
+
+.intro-conclusion {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  background: var(--surface);
+}
+
+.intro-conclusion strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.intro-conclusion span {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Page 4: text, so the card grows with it instead of clipping. */
+
+.intro-page[data-page="4"] .intro-illustration {
+  height: auto;
+  min-height: 340px;
+  background: var(--intro-panel);
+}
+
+.intro-p4 {
+  display: flex;
+  box-sizing: border-box;
+  min-height: inherit;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.intro-p4-task {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  background: var(--surface);
+}
+
+.intro-p4-label {
+  margin-bottom: 10px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.intro-p4-sentence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.intro-p4-wrong,
+.intro-p4-right {
+  border-radius: var(--radius-sm);
+  padding: 3px 10px;
+}
+
+.intro-p4-wrong {
+  position: relative;
+  background: var(--intro-bad-bg);
+  color: var(--intro-bad-text);
+}
+
+.intro-p4-strike {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  left: 6px;
+  height: 2px;
+  margin-top: -1px;
+  background: currentColor;
+  transform-origin: 0 50%;
+}
+
+.intro-p4-right {
+  display: inline-block;
+  background: var(--intro-ok-bg);
+  color: var(--intro-ok-text);
+}
+
+.intro-p4-note {
+  border: 1px solid var(--warning-border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  background: var(--warning-surface);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.intro-p4-topic {
+  margin-top: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  background: var(--surface);
+}
+
+.intro-p4-topic-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.intro-p4-topic-head span:last-child {
+  color: var(--text-muted);
+}
+
+.intro-p4-track {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--surface-muted);
+}
+
+.intro-p4-bar {
+  width: 100%;
+  height: 100%;
+  background: var(--intro-primary);
+  transform: scaleX(0.62);
+  transform-origin: 0 50%;
+}
+
+/* Short screens: the illustration shrinks before any text does. */
+@media (max-height: 699px) {
+  .intro-illustration {
+    height: 280px;
+  }
+
+  .intro-page[data-page="4"] .intro-illustration {
+    min-height: 280px;
+  }
+}
