@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { I18nProvider, type Locale } from "../i18n";
 import { isTourComplete, tourEvents } from "../prototype/onboarding";
 import { readAppCss } from "../test/appCss";
-import { IntroPages } from "./IntroPages";
+import { EXIT_MS, IntroPages } from "./IntroPages";
 
 afterEach(() => {
   cleanup();
@@ -35,8 +35,11 @@ const TITLES = [
   "A mistake shows what to work on",
 ];
 
+/** Waits for the page, then for the tap lock of the page change to end: a
+ *  tap sooner is ignored on purpose (`EXIT_MS`). */
 async function onPage(index: number) {
   await waitFor(() => expect(title()).toBe(TITLES[index]));
+  await new Promise((resolve) => setTimeout(resolve, EXIT_MS + 20));
 }
 
 describe("first-run intro", () => {

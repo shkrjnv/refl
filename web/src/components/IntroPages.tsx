@@ -37,7 +37,7 @@ export interface IntroPagesProps {
 const PAGE_COUNT = 4;
 const SWIPE_DISTANCE = 48;
 /** The old page leaves in 150 ms; a second tap meanwhile is ignored. */
-const EXIT_MS = 150;
+export const EXIT_MS = 150;
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 const EASE_EXIT = [0.4, 0, 1, 1] as const;
 const EASE_IN_OUT = "cubic-bezier(.77,0,.175,1)";
