@@ -142,7 +142,10 @@ unless `just book-relock` is run explicitly.
 
 ## 6. Content (`content/`)
 
-- Five live Articles KCs, 27 draft A1 KCs, 18 misconceptions.
+- 37 grammar KCs (5 Articles, 32 A1), all draft since 2026-12-01: the A1
+  explanations v2 and the markup-only `*…*` fixes reset their reviews until
+  Hara re-reads them. content-build checks the explanation markup
+  (`english-outside-markup`, `markup-unbalanced`).
 - 13 reviewed A1–A2 starter lexemes with senses, definitions, glosses,
   examples, collocations and IPA.
 - Three public-domain graded readers at A1, A2 and B1 (`book.aesop-lion-mouse`,
