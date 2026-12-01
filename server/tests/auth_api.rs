@@ -118,6 +118,25 @@ fn test_app(pool: PgPool, dev_auth: bool) -> Router {
     })
 }
 
+/// A deployment with the Telegram bot configured, for the signature checks.
+fn telegram_app(pool: PgPool) -> Router {
+    router(AppState {
+        pool,
+        config: Config {
+            allow_header_learner_id: false,
+            dev_auth: false,
+            registration_mode: RegistrationMode::Open,
+            telegram_bot_token: Some("123:test".into()),
+            admin_telegram_chat_id: None,
+            admin_email: None,
+            admin_telegram_id: None,
+            min_core_version: "0.0.0".into(),
+            smtp: None,
+        },
+        telegram: Arc::new(MockTelegramGateway::default()),
+    })
+}
+
 /// The operator command runs against a closed deployment with one bootstrap
 /// admin, like the pilot host.
 fn operator_app(pool: PgPool) -> Router {
@@ -520,6 +539,35 @@ async fn old_rows_are_purged(c: &Cluster) {
     db.close().await;
 }
 
+async fn telegram_bad_hash_is_unauthorized(c: &Cluster) {
+    let db = migrated(c, "auth_telegram_hash").await;
+    let app = telegram_app(db.clone());
+
+    // A non-hex Login Widget hash and a valid-hex one of the wrong length.
+    for hash in ["not-hex", "abcd"] {
+        let payload = json!({
+            "id": 1,
+            "first_name": "T",
+            "auth_date": 0,
+            "hash": hash,
+        });
+        let (status, _) = post(app.clone(), "/v1/auth/telegram", payload, None).await;
+        assert_eq!(status, StatusCode::UNAUTHORIZED, "hash {hash:?}");
+    }
+
+    // The Mini App path decodes the hash from initData the same way.
+    let mini_app = json!({
+        "id": 1,
+        "first_name": "T",
+        "auth_date": 0,
+        "hash": "abcd",
+        "init_data": "auth_date=0&hash=not-hex",
+    });
+    let (status, _) = post(app, "/v1/auth/telegram", mini_app, None).await;
+    assert_eq!(status, StatusCode::UNAUTHORIZED);
+    db.close().await;
+}
+
 async fn access_expiry_and_refresh(c: &Cluster) {
     let db = migrated(c, "auth_refresh").await;
     let app = test_app(db.clone(), true);
@@ -918,6 +966,7 @@ fn auth_api() {
         global_cap(&cluster).await;
         new_code_supersedes_old(&cluster).await;
         old_rows_are_purged(&cluster).await;
+        telegram_bad_hash_is_unauthorized(&cluster).await;
         access_expiry_and_refresh(&cluster).await;
         non_dev_never_returns_code(&cluster).await;
         export_and_erase_account(&cluster).await;

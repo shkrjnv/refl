@@ -18,6 +18,7 @@ use refl_core::ids::LearnerId;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use sqlx::{PgPool, Postgres, Transaction};
+use subtle::ConstantTimeEq;
 use uuid::Uuid;
 
 use crate::access::{self, AccessDecision, AccessStatus, RegistrationMode, notify_pending};
@@ -685,7 +686,11 @@ pub async fn verify_code(
     if failed >= FAILED_ATTEMPTS_PER_EMAIL_PER_HOUR {
         return Err(AppError::Unauthorized);
     }
-    if stored_hash != code_hash(&email, &payload.code) {
+    if !bool::from(
+        stored_hash
+            .as_slice()
+            .ct_eq(code_hash(&email, &payload.code).as_slice()),
+    ) {
         let next = attempts.saturating_add(1);
         if next >= MAX_CODE_ATTEMPTS {
             sqlx::query(
@@ -781,12 +786,15 @@ fn hmac_sha256(key: &[u8], message: &[u8]) -> [u8; 32] {
     outer.finalize().into()
 }
 
-fn hex(bytes: &[u8]) -> String {
-    bytes.iter().fold(String::new(), |mut output, byte| {
-        use std::fmt::Write as _;
-        let _ = write!(output, "{byte:02x}");
-        output
-    })
+fn decode_hex(value: &str) -> Option<Vec<u8>> {
+    if !value.len().is_multiple_of(2) {
+        return None;
+    }
+    let mut decoded = Vec::with_capacity(value.len() / 2);
+    for chunk in value.as_bytes().as_chunks::<2>().0 {
+        decoded.push(u8::from_str_radix(std::str::from_utf8(chunk).ok()?, 16).ok()?);
+    }
+    Some(decoded)
 }
 
 fn telegram_data_check(login: &TelegramLogin) -> String {
@@ -875,8 +883,9 @@ fn verified_web_app_identity(init_data: &str, token: &str) -> Result<TelegramIde
         .collect::<Vec<_>>()
         .join("\n");
     let secret = hmac_sha256(b"WebAppData", token.as_bytes());
-    let expected = hex(&hmac_sha256(&secret, data_check.as_bytes()));
-    if !expected.eq_ignore_ascii_case(hash) {
+    let expected = hmac_sha256(&secret, data_check.as_bytes());
+    let received = decode_hex(hash).ok_or(AppError::Unauthorized)?;
+    if !bool::from(expected.as_slice().ct_eq(received.as_slice())) {
         return Err(AppError::Unauthorized);
     }
     let field = |name: &str| {
@@ -968,11 +977,9 @@ pub async fn telegram(
             return Err(AppError::BadRequest("invalid telegram identity".into()));
         }
         let secret = Sha256::digest(token.as_bytes());
-        let expected = hex(&hmac_sha256(
-            &secret,
-            telegram_data_check(&payload).as_bytes(),
-        ));
-        if !expected.eq_ignore_ascii_case(&payload.hash) {
+        let expected = hmac_sha256(&secret, telegram_data_check(&payload).as_bytes());
+        let received = decode_hex(&payload.hash).ok_or(AppError::Unauthorized)?;
+        if !bool::from(expected.as_slice().ct_eq(received.as_slice())) {
             return Err(AppError::Unauthorized);
         }
         identity_from_login(&payload)
