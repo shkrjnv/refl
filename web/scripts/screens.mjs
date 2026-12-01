@@ -600,21 +600,31 @@ async function main() {
     await navigate(page, "Today", ".today-screen");
     await capture(page, "today", report);
 
-    // Lesson task and feedback share one live session.
+    // Lesson task and feedback share one live session. With no live topic
+    // (every text waiting for review) there is no session to capture.
     await page.getByRole("button", { name: "10 min" }).click();
     await page.getByRole("button", { name: "Start session" }).click();
-    await page.waitForSelector(".lesson-screen", { timeout: 90_000 });
-    await page.waitForTimeout(900);
-    await capture(page, "lesson-task", report);
-    await openFeedback(page);
-    await page.waitForTimeout(500);
-    await capture(page, "lesson-feedback", report);
-    await completeLesson(page);
-    await page.waitForTimeout(700);
-    await capture(page, "summary", report);
-    await page.getByRole("button", { name: "Back to today" }).click();
-    await page.waitForSelector(".today-screen", { timeout: 30_000 });
-    await page.waitForTimeout(700);
+    const started = await page
+      .waitForSelector(".lesson-screen", { timeout: 15_000 })
+      .then(
+        () => true,
+        () => false,
+      );
+    if (started) {
+      await page.waitForTimeout(900);
+      await capture(page, "lesson-task", report);
+      await openFeedback(page);
+      await page.waitForTimeout(500);
+      await capture(page, "lesson-feedback", report);
+      await completeLesson(page);
+      await page.waitForTimeout(700);
+      await capture(page, "summary", report);
+      await page.getByRole("button", { name: "Back to today" }).click();
+      await page.waitForSelector(".today-screen", { timeout: 30_000 });
+      await page.waitForTimeout(700);
+    } else {
+      console.warn("No session started (no live topic?): lesson, feedback and summary skipped.");
+    }
 
     await navigate(page, "Vocabulary", ".vocab-screen");
     await capture(page, "vocabulary", report);
