@@ -13,6 +13,7 @@ use refl_server::access::{MockTelegramGateway, RegistrationMode};
 use refl_server::routes::{AppState, Config, router};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
+use sqlx::migrate::Migrator;
 use sqlx::postgres::{PgConnectOptions, PgPoolOptions};
 use sqlx::{Executor, PgPool};
 use tower::ServiceExt;
@@ -565,6 +566,54 @@ async fn duplicate_code_hash_is_allowed(c: &Cluster) {
     db.close().await;
 }
 
+/// The production path: a database at 0020 (applied with the original file,
+/// which keyed `login_tokens` by `token_hash`) upgrades to 0021, and an
+/// existing code row gets an `id`. The full migrator then also checks that
+/// 0001–0020 still have the checksums they were applied with.
+async fn upgrade_from_0020_keys_rows_by_id(c: &Cluster) {
+    let db = c.fresh_db("auth_upgrade_0021").await;
+    let dir = c.dir.join("migrations-to-0020");
+    std::fs::create_dir_all(&dir).unwrap();
+    let source = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("migrations");
+    for entry in std::fs::read_dir(&source).unwrap() {
+        let path = entry.unwrap().path();
+        let name = path.file_name().unwrap().to_str().unwrap().to_owned();
+        let version: u32 = name[..4].parse().unwrap();
+        if version <= 20 {
+            std::fs::copy(&path, dir.join(&name)).unwrap();
+        }
+    }
+    let to_0020 = Migrator::new(dir.as_path()).await.unwrap();
+    to_0020.run(&db).await.unwrap();
+    let applied: i64 = sqlx::query_scalar("SELECT max(version) FROM _sqlx_migrations")
+        .fetch_one(&db)
+        .await
+        .unwrap();
+    assert_eq!(applied, 20);
+    sqlx::query(
+        "INSERT INTO login_tokens (token_hash, email, created_at, expires_at) \
+         VALUES ('old-hash', 'upgrade@example.com', now(), now() + interval '10 minutes')",
+    )
+    .execute(&db)
+    .await
+    .unwrap();
+
+    MIGRATOR.run(&db).await.unwrap();
+    let id: Option<i64> =
+        sqlx::query_scalar("SELECT id FROM login_tokens WHERE token_hash = 'old-hash'")
+            .fetch_one(&db)
+            .await
+            .unwrap();
+    assert!(id.is_some(), "the existing row got an id");
+    let asc: Option<String> =
+        sqlx::query_scalar("SELECT to_regclass('login_tokens_email_created_asc')::text")
+            .fetch_one(&db)
+            .await
+            .unwrap();
+    assert_eq!(asc, None, "0021 drops the ASC email index");
+    db.close().await;
+}
+
 async fn telegram_bad_hash_is_unauthorized(c: &Cluster) {
     let db = migrated(c, "auth_telegram_hash").await;
     let app = telegram_app(db.clone());
@@ -993,6 +1042,7 @@ fn auth_api() {
         new_code_supersedes_old(&cluster).await;
         old_rows_are_purged(&cluster).await;
         duplicate_code_hash_is_allowed(&cluster).await;
+        upgrade_from_0020_keys_rows_by_id(&cluster).await;
         telegram_bad_hash_is_unauthorized(&cluster).await;
         access_expiry_and_refresh(&cluster).await;
         non_dev_never_returns_code(&cluster).await;
