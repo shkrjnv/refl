@@ -173,7 +173,9 @@ const PALETTE_FOR_THEME = {
 
 async function setTheme(page, theme) {
   const trigger = page.locator(".theme-menu-trigger").first();
+  // An open dialog covers the theme menu; set the palette directly then.
   if (
+    !(await page.locator(".ui-modal-backdrop").count()) &&
     (await trigger.count()) &&
     (await trigger.isVisible().catch(() => false))
   ) {
@@ -292,6 +294,8 @@ async function measure(page) {
 async function capture(page, screen, report) {
   for (const viewport of VIEWPORTS) {
     await setViewport(page, viewport);
+    // Some screens swap controls at 640 px (the sign-in theme menu); let them settle.
+    await page.waitForTimeout(300);
     for (const theme of THEMES) {
       await setTheme(page, theme);
       await page.evaluate(async () => {
