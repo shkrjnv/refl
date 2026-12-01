@@ -18,6 +18,7 @@ describe("Telegram Login Widget", () => {
           received = payload;
         }}
         onError={() => undefined}
+        onUnavailable={() => undefined}
       />,
     );
 
@@ -48,7 +49,8 @@ describe("Telegram Login Widget", () => {
     await waitFor(() => expect(received).toEqual(payload));
   });
 
-  it("reports an invalid username instead of injecting an unusable widget", async () => {
+  it("reports an invalid username as unavailable instead of injecting an unusable widget", async () => {
+    let unavailable = false;
     let failed = false;
     render(
       <TelegramLoginWidget
@@ -57,9 +59,36 @@ describe("Telegram Login Widget", () => {
         onError={() => {
           failed = true;
         }}
+        onUnavailable={() => {
+          unavailable = true;
+        }}
       />,
     );
-    await waitFor(() => expect(failed).toBe(true));
+    await waitFor(() => expect(unavailable).toBe(true));
+    expect(failed).toBe(false);
     expect(document.querySelector("script[data-telegram-login]")).toBeNull();
+  });
+
+  it("reports a script that does not load as unavailable, not as a failed sign-in", async () => {
+    let unavailable = false;
+    let failed = false;
+    render(
+      <TelegramLoginWidget
+        username="refl_bot"
+        onAuth={() => undefined}
+        onError={() => {
+          failed = true;
+        }}
+        onUnavailable={() => {
+          unavailable = true;
+        }}
+      />,
+    );
+    const script = document.querySelector<HTMLScriptElement>(
+      'script[data-telegram-login="refl_bot"]',
+    );
+    script?.dispatchEvent(new Event("error"));
+    await waitFor(() => expect(unavailable).toBe(true));
+    expect(failed).toBe(false);
   });
 });

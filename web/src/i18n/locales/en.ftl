@@ -34,7 +34,7 @@ language-en = English
 language-ru = Russian
 language-uz = Uzbek
 
-auth-title = Step into the studio
+auth-title = Sign in to refl
 auth-email-label = Email
 auth-email-placeholder = you@example.com
 auth-code-label = Code from the email
@@ -634,7 +634,7 @@ vocab-title = Vocabulary
 vocab-note = { $count } words from the course and your own list.
 vocab-review-start = Review { $count } due
 vocab-search-label = Find a word
-vocab-search-placeholder = lemma, meaning or collocation
+vocab-search-placeholder = Word or translation
 vocab-filter-label = Vocabulary status
 vocab-filter-all = All
 vocab-status-new = New

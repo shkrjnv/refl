@@ -12,7 +12,7 @@ import {
   within,
 } from "@testing-library/react";
 import { useState } from "react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { AuthTokens, VerifyCodeResponse } from "../api/client";
 import { deleteLearnerStorage, LearnerStorage } from "../db/storage";
@@ -155,7 +155,7 @@ describe("calm sign-in on phones", () => {
     expect(document.querySelector(".theme-menu")).toBeNull();
 
     expect(document.querySelector(".auth-brand")).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Step into the studio" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Sign in to refl" })).toBeTruthy();
     expect(screen.getByLabelText("Email")).toBeTruthy();
     expect(document.querySelector(".auth-form-email .ui-button-primary")).toBeTruthy();
     expect(screen.getByText("or")).toBeTruthy();
@@ -165,6 +165,26 @@ describe("calm sign-in on phones", () => {
     const css = readAppCss();
     const compact = cssRule(css, '.auth-screen[data-layout="compact"] .auth-panel {');
     expect(compact).toContain("background-image: none");
+  });
+
+  it("shows no Telegram error when the widget cannot load on a fresh screen", async () => {
+    // A network that blocks telegram.org: the widget script fails before
+    // anyone has tried to sign in, so the screen falls back to the button.
+    vi.stubEnv("VITE_TELEGRAM_BOT_USERNAME", "refl_bot");
+    try {
+      renderGate();
+      const script = document.querySelector<HTMLScriptElement>(
+        'script[data-telegram-login="refl_bot"]',
+      );
+      expect(script).toBeTruthy();
+      script?.dispatchEvent(new Event("error"));
+      expect(await screen.findByRole("button", { name: /Telegram/ })).toBeTruthy();
+      expect(document.querySelector("script[data-telegram-login]")).toBeNull();
+      expect(screen.queryByRole("alert")).toBeNull();
+      expect(screen.queryByText(/Telegram could not confirm/)).toBeNull();
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it("keeps the studio backdrop from 640 px", () => {
@@ -585,7 +605,7 @@ describe("auth and access flow", () => {
     );
 
     expect(
-      screen.getByRole("heading", { name: "Step into the studio" }),
+      screen.getByRole("heading", { name: "Sign in to refl" }),
     ).toBeTruthy();
     expect(
       screen.queryByText(
@@ -593,7 +613,7 @@ describe("auth and access flow", () => {
       ),
     ).toBeNull();
     const title = document.querySelector(".auth-form-header h2");
-    expect(title?.textContent).toBe("Step into the studio");
+    expect(title?.textContent).toBe("Sign in to refl");
     expect(title?.classList.contains("auth-title-liquid")).toBe(false);
     expect(title?.classList.contains("auth-form-title")).toBe(true);
     expect(document.querySelector(".auth-form-header .auth-card-subtitle")).toBeNull();
