@@ -539,6 +539,32 @@ async fn old_rows_are_purged(c: &Cluster) {
     db.close().await;
 }
 
+/// `token_hash` is SHA-256(email ":" code); with rows kept for a day, a
+/// repeated code for one address must not collide on a row key.
+async fn duplicate_code_hash_is_allowed(c: &Cluster) {
+    let db = migrated(c, "auth_duplicate_hash").await;
+    let app = test_app(db.clone(), true);
+    let email = "duplicate@example.com";
+
+    let (status, body) = request_code(&app, email).await;
+    assert_eq!(status, StatusCode::OK);
+    let code = body["code"].as_str().unwrap().to_owned();
+    sqlx::query(
+        "INSERT INTO login_tokens (token_hash, email, created_at, expires_at, consumed_at) \
+         SELECT token_hash, email, now() - interval '2 hours', \
+         now() - interval '2 hours' + interval '10 minutes', \
+         now() - interval '2 hours' \
+         FROM login_tokens WHERE email = $1",
+    )
+    .bind(email)
+    .execute(&db)
+    .await
+    .unwrap();
+    let (status, _) = verify_code(&app, email, &code).await;
+    assert_eq!(status, StatusCode::OK);
+    db.close().await;
+}
+
 async fn telegram_bad_hash_is_unauthorized(c: &Cluster) {
     let db = migrated(c, "auth_telegram_hash").await;
     let app = telegram_app(db.clone());
@@ -966,6 +992,7 @@ fn auth_api() {
         global_cap(&cluster).await;
         new_code_supersedes_old(&cluster).await;
         old_rows_are_purged(&cluster).await;
+        duplicate_code_hash_is_allowed(&cluster).await;
         telegram_bad_hash_is_unauthorized(&cluster).await;
         access_expiry_and_refresh(&cluster).await;
         non_dev_never_returns_code(&cluster).await;

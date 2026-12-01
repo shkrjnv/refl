@@ -663,15 +663,15 @@ pub async fn verify_code(
         return Err(AppError::Unauthorized);
     }
     let mut tx = state.pool.begin().await?;
-    let row: Option<(Vec<u8>, i32)> = sqlx::query_as(
-        "SELECT token_hash, attempts FROM login_tokens \
+    let row: Option<(i64, Vec<u8>, i32)> = sqlx::query_as(
+        "SELECT id, token_hash, attempts FROM login_tokens \
          WHERE email = $1 AND consumed_at IS NULL AND expires_at > now() \
          ORDER BY created_at DESC LIMIT 1 FOR UPDATE",
     )
     .bind(&email)
     .fetch_optional(&mut *tx)
     .await?;
-    let Some((stored_hash, attempts)) = row else {
+    let Some((id, stored_hash, attempts)) = row else {
         return Err(AppError::Unauthorized);
     };
     let failed: i64 = sqlx::query_scalar(
@@ -695,15 +695,15 @@ pub async fn verify_code(
         if next >= MAX_CODE_ATTEMPTS {
             sqlx::query(
                 "UPDATE login_tokens SET attempts = $2, consumed_at = now() \
-                 WHERE token_hash = $1",
+                 WHERE id = $1",
             )
-            .bind(&stored_hash)
+            .bind(id)
             .bind(next)
             .execute(&mut *tx)
             .await?;
         } else {
-            sqlx::query("UPDATE login_tokens SET attempts = $2 WHERE token_hash = $1")
-                .bind(&stored_hash)
+            sqlx::query("UPDATE login_tokens SET attempts = $2 WHERE id = $1")
+                .bind(id)
                 .bind(next)
                 .execute(&mut *tx)
                 .await?;
@@ -712,8 +712,8 @@ pub async fn verify_code(
         return Err(AppError::Unauthorized);
     }
 
-    sqlx::query("UPDATE login_tokens SET consumed_at = now() WHERE token_hash = $1")
-        .bind(&stored_hash)
+    sqlx::query("UPDATE login_tokens SET consumed_at = now() WHERE id = $1")
+        .bind(id)
         .execute(&mut *tx)
         .await?;
 
