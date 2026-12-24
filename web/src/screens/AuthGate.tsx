@@ -47,9 +47,10 @@ export function AuthGate({
   const [restoring, setRestoring] = useState(
     () => readSessionOwner() !== null,
   );
-  // A device without a stored UI language asks for one before sign-in, once.
+  // A new device asks for the UI language before sign-in, once. A device that
+  // someone was already signed in on is not new, even if the session is gone.
   const [chooseLanguage, setChooseLanguage] = useState(
-    () => readStoredLocale() === null,
+    () => readStoredLocale() === null && readSessionOwner() === null,
   );
   const authenticatedRef = useRef(onAuthenticated);
   authenticatedRef.current = onAuthenticated;
