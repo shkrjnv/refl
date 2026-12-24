@@ -127,7 +127,7 @@ impl Irregular {
             let body = line.trim();
             match indent {
                 0 => {
-                    word = unquote(body.trim_end_matches(':')).to_owned();
+                    unquote(body.trim_end_matches(':')).clone_into(&mut word);
                     in_forms = false;
                 }
                 2 => {

@@ -91,9 +91,18 @@ pub struct WordReport<'a> {
     pub queue: Vec<(&'a Entry, usize)>,
 }
 
-/// Compares the bank and the tasks of `content` with `catalogue`.
-#[must_use]
-pub fn word_report<'a>(content: &Content, catalogue: &'a [Entry]) -> WordReport<'a> {
+/// What the tasks say about the words of the catalogue.
+#[derive(Debug, Default)]
+struct TaskWords<'a> {
+    tasks: usize,
+    /// Catalogue index → tasks that use the word.
+    used: BTreeMap<usize, usize>,
+    /// Word → its level and the tasks below that level.
+    above: BTreeMap<String, (&'a str, Vec<&'a str>)>,
+    unknown: BTreeMap<String, usize>,
+}
+
+fn scan_tasks<'a>(content: &'a Content, catalogue: &'a [Entry]) -> TaskWords<'a> {
     let mut by_form: BTreeMap<String, BTreeSet<usize>> = BTreeMap::new();
     for (i, e) in catalogue.iter().enumerate() {
         for form in std::iter::once(&e.word).chain(&e.forms) {
@@ -106,17 +115,13 @@ pub fn word_report<'a>(content: &Content, catalogue: &'a [Entry]) -> WordReport<
         .map(|e| (&e.value.id, level_rank(e.value.level.as_str())))
         .collect();
 
-    let mut used: BTreeMap<usize, usize> = BTreeMap::new();
-    // Word → its level and the tasks below that level.
-    let mut above: BTreeMap<String, (&str, Vec<&str>)> = BTreeMap::new();
-    let mut unknown: BTreeMap<String, usize> = BTreeMap::new();
-    let mut tasks = 0;
+    let mut out = TaskWords::default();
     for entry in &content.items {
         let item = &entry.value;
         if item.status == ItemStatus::Retired {
             continue;
         }
-        tasks += 1;
+        out.tasks += 1;
         let level = item
             .body
             .slots()
@@ -141,11 +146,11 @@ pub fn word_report<'a>(content: &Content, catalogue: &'a [Entry]) -> WordReport<
             .collect();
         for word in words {
             let Some(entries) = by_form.get(&word) else {
-                *unknown.entry(word).or_default() += 1;
+                *out.unknown.entry(word).or_default() += 1;
                 continue;
             };
             for &i in entries {
-                *used.entry(i).or_default() += 1;
+                *out.used.entry(i).or_default() += 1;
             }
             // The task does not say which part of speech it means: the
             // easiest one counts.
@@ -155,7 +160,7 @@ pub fn word_report<'a>(content: &Content, catalogue: &'a [Entry]) -> WordReport<
                 .min_by_key(|l| level_rank(l))
                 .unwrap_or_default();
             if level.is_some_and(|l| level_rank(easiest) > l) {
-                above
+                out.above
                     .entry(word)
                     .or_insert((easiest, Vec::new()))
                     .1
@@ -163,7 +168,13 @@ pub fn word_report<'a>(content: &Content, catalogue: &'a [Entry]) -> WordReport<
             }
         }
     }
+    out
+}
 
+/// Compares the bank and the tasks of `content` with `catalogue`.
+#[must_use]
+pub fn word_report<'a>(content: &Content, catalogue: &'a [Entry]) -> WordReport<'a> {
+    let tasks = scan_tasks(content, catalogue);
     let bank: BTreeMap<(String, String), bool> = content
         .lexemes
         .iter()
@@ -178,7 +189,7 @@ pub fn word_report<'a>(content: &Content, catalogue: &'a [Entry]) -> WordReport<
         .iter()
         .enumerate()
         .filter(|(_, e)| in_bank(e).is_none())
-        .map(|(i, e)| (e, used.get(&i).copied().unwrap_or(0)))
+        .map(|(i, e)| (e, tasks.used.get(&i).copied().unwrap_or(0)))
         .collect();
     queue.sort_by(|(a, m), (b, n)| {
         level_rank(&a.level)
@@ -219,7 +230,24 @@ pub fn word_report<'a>(content: &Content, catalogue: &'a [Entry]) -> WordReport<
         );
     }
 
-    let mismatched: Vec<String> = content
+    let mismatched = mismatches(content, catalogue);
+    if !mismatched.is_empty() {
+        let _ = writeln!(out, "\nBank words that differ from the catalogue:");
+        for line in mismatched {
+            let _ = writeln!(out, "  {line}");
+        }
+    }
+
+    out.push_str(&task_lines(tasks));
+    WordReport {
+        summary: out,
+        queue,
+    }
+}
+
+/// Words of the bank that the catalogue lacks or gives another level.
+fn mismatches(content: &Content, catalogue: &[Entry]) -> Vec<String> {
+    content
         .lexemes
         .iter()
         .filter_map(|e| {
@@ -239,20 +267,19 @@ pub fn word_report<'a>(content: &Content, catalogue: &'a [Entry]) -> WordReport<
                 Some(_) => None,
             }
         })
-        .collect();
-    if !mismatched.is_empty() {
-        let _ = writeln!(out, "\nBank words that differ from the catalogue:");
-        for line in mismatched {
-            let _ = writeln!(out, "  {line}");
-        }
-    }
+        .collect()
+}
 
-    let mut above: Vec<_> = above.into_iter().collect();
+/// Task words above their task's level, and those the catalogue lacks.
+fn task_lines(tasks: TaskWords<'_>) -> String {
+    let mut out = String::new();
+    let mut above: Vec<_> = tasks.above.into_iter().collect();
     above.sort_by(|a, b| b.1.1.len().cmp(&a.1.1.len()).then(a.0.cmp(&b.0)));
     let _ = writeln!(
         out,
-        "\nWords above the level of their task: {} words in {tasks} tasks",
-        above.len()
+        "\nWords above the level of their task: {} words in {} tasks",
+        above.len(),
+        tasks.tasks
     );
     for (word, (level, items)) in &above {
         let _ = writeln!(
@@ -262,7 +289,7 @@ pub fn word_report<'a>(content: &Content, catalogue: &'a [Entry]) -> WordReport<
             items.iter().take(3).copied().collect::<Vec<_>>().join(", ")
         );
     }
-    let mut unknown: Vec<_> = unknown.into_iter().collect();
+    let mut unknown: Vec<_> = tasks.unknown.into_iter().collect();
     unknown.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
     let _ = writeln!(
         out,
@@ -274,10 +301,7 @@ pub fn word_report<'a>(content: &Content, catalogue: &'a [Entry]) -> WordReport<
             .collect::<Vec<_>>()
             .join(", ")
     );
-    WordReport {
-        summary: out,
-        queue,
-    }
+    out
 }
 
 /// The next `count` words as rows for a file of `lexemes/`: what the

@@ -69,12 +69,11 @@ fn syllables(phones: &[String]) -> Vec<Syllable<'_>> {
 
 fn vowel(name: &str, stressed: bool, next: Option<&str>) -> &'static str {
     match name {
-        "AA" => "ɑː",
         "AE" => "æ",
         "AH" if stressed => "ʌ",
         "AO" if next == Some("R") => "ɔː",
         // Most Americans say `cot` and `caught` alike; so does the bank.
-        "AO" => "ɑː",
+        "AA" | "AO" => "ɑː",
         "AW" => "aʊ",
         "AY" => "aɪ",
         "EH" => "e",
