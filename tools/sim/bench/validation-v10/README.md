@@ -61,3 +61,37 @@ R30 on − off: hetero −0.005, bkt +0.005, actr 0.000, wrong-graph −0.009. T
 last is close to the bound of rule 2; its graph is wrong by construction, so
 waiting for a prerequisite cannot help there. False mastery 2.5–7.5%, with
 intervals up to 13.8%.
+
+---
+
+## Results, seed 10
+
+| learner | S4 R30: off → on | C1 | C2 | C3 | C4 (off = on) | hard topics per learner, ever / at the end (off) | never practised: off → on |
+|---|--:|:-:|:-:|:-:|:-:|--:|--:|
+| hetero | 0.853 → 0.850 | pass | pass | pass | pass | 2.23 / 0.31 | 0.00 → 0.14 |
+| bkt | 0.401 → 0.399 | pass | pass | pass | pass | 2.01 / 0.40 | 0.00 → 0.10 |
+| actr | 0.832 → 0.832 | pass | pass | pass | FAIL | 0.01 / 0.00 | 0.00 → 0.00 |
+| wrong-graph | 0.377 → **0.357** | pass | pass → **FAIL** | pass | pass | 7.84 / 2.13 | 0.06 → 1.60 |
+
+**Hard topics: off by default.** Both conditions fail: C2 drops from 4/4 to
+3/4, and under wrong-graph S4 R30 is 0.020 lower (bound 0.010). No learner
+type gains. Most hard topics recover on their own (three right in a row come
+later in reviews), so waiting buys little; when the graph is wrong, it holds
+back topics that did not need the prerequisite. The mark itself stays in the
+state. The run does not separate waiting from reviewing hard topics first.
+
+**False mastery is within the 10% limit** for every learner type (rule off):
+
+| learner | mastered of 32 | answers to mastery, median | false mastery [95% CI] | false pass, course rule |
+|---|--:|--:|--:|--:|
+| hetero | 14.2 | 39 | 8.2% [6.5, 9.9] | 66.8% |
+| bkt | 9.8 | 35 | 4.8% [4.1, 5.7] | 10.8% |
+| actr | 11.3 | 46 | 4.0% [3.2, 4.8] | 99.6% |
+| wrong-graph | 6.2 | 35 | 6.9% [5.9, 7.9] | 28.8% |
+
+The last column is not a criterion but matters for the interface: "passed"
+only means that the course moves on. Three right in a row say little about a
+week later, so a passed topic must not be shown as learned.
+
+These are synthetic learners. The limit holds for them; whether it holds for
+people is for the pilot.

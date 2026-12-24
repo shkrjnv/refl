@@ -237,6 +237,9 @@ Four criteria, fixed since v1 and never changed after a result. "Ahead" means th
 | [v7](tools/sim/bench/validation-v7/README.md), seed 7 | pace by retention (`session-prototype-7`, below) | 4/4 | 4/4 | 4/4 | 2/4 |
 | [v8](tools/sim/bench/validation-v8/README.md), seed 8 | personal slip (model 1.6, below); its rule compared across seeds and tripped | 4/4 | 3/4 | 4/4 | 3/4 |
 | [v9](tools/sim/bench/validation-v9/README.md), seed 9 | personal slip against 1.5 on the same learners; adopted | 4/4 | 4/4 | 4/4 | **3/4** |
+| [v10](tools/sim/bench/validation-v10/README.md), seed 10 | simulated answer times fixed; hard topics (40 answers without three right in a row) tested and left off | 4/4 | 4/4 | 4/4 | 3/4 |
+
+v10 also measured **false mastery** for the first time on this graph: of the topics the model calls mastered, 4.0–8.2% would be answered right less than 70% of the time a week later without practice (limit 10%, docs/03). Earlier runs could not show it: the simulated times of typed answers contradicted each other, and almost no topic could be mastered.
 
 v6 numbers (v7 repeats them within 0.02; see its README). Difference in R30, S4 minus the other strategy (share of topics remembered after 30 days, 95% CI):
 
@@ -584,7 +587,7 @@ Every stage has a measurable exit criterion. Value starts after stage 1, not at 
 | Stage | Scope | Status |
 | --- | --- | --- |
 | 0. Foundation | monorepo, Nix flake, CI; domain types; content-build with checks; DB schema and event log | in progress: 0.1–0.3 done, unknown events and schema-1 additions done |
-| 1. Learning core | item kinds, checking pipeline, learner model v1 + FSRS, lessons, offline PWA, sync, Telegram bot; grammar A1–A2 (~60 KCs) | in progress: learner model v1.5, the course session builder with pace by retention (`session-prototype-7`), 37 live A1 topics, the pilot server module done |
+| 1. Learning core | item kinds, checking pipeline, learner model v1 + FSRS, lessons, offline PWA, sync, Telegram bot; grammar A1–A2 (~60 KCs) | in progress: learner model v1.7, the course session builder with pace by retention (`session-prototype-8`), 37 live A1 topics, the pilot server module done |
 | 2. Placement and planner | adaptive placement, planner, knowledge map, "why this task", mentor, teams and friends, error notebook; up to B1 (~120 KCs) | — |
 | 3. Vocabulary, reading, library | vocabulary model, FSRS for words, texts, personal dictionary, notes graph, achievements, cosmetics, cards | in progress: lexical cards and passive credit, personal words, notes/bookmarks, graded reader, library, graph and Sendo registry done; reviewed bank, server book delivery, achievements and cosmetics pending |
 | 4. Listening | audio pipeline, player, dictation with error classification, shadowing | — |

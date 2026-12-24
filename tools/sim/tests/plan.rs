@@ -2984,9 +2984,10 @@ fn the_course_takes_the_next_kc_in_graph_order_and_skips_passed_ones() {
 fn a_hard_topic_is_not_known_and_is_reviewed_first() {
     let b = bundle(8, 8, &[]);
     let model = KnowledgeModel::default();
-    let params = Params::default();
-    let old = Params {
-        hard_topics: false,
+    let old = Params::default();
+    assert!(!old.hard_topics, "off by default since validation v10");
+    let params = Params {
+        hard_topics: true,
         ..Params::default()
     };
     let now = Timestamp(refl_sim::T0.0 + 60 * DAY_MS);
