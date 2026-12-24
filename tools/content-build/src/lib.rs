@@ -74,7 +74,8 @@ impl Options {
             .map_err(|e| e.to_string())
             .and_then(|text| words::parse_catalogue(&text))
             .map_err(|e| std::io::Error::other(format!("{}: {e}", path.display())))?;
-        Ok(sentences::from_tasks(content, &entries))
+        let skip = sentences::Skip::load(&self.content)?;
+        sentences::from_tasks(content, &entries, &skip).map_err(std::io::Error::other)
     }
 }
 

@@ -4,6 +4,7 @@
 //! level and what may use the word in another part of speech.
 
 use std::collections::{BTreeMap, BTreeSet};
+use std::path::Path;
 
 use refl_core::content::{Lexeme, LexemePos};
 use refl_core::ids::LexemeId;
@@ -11,6 +12,39 @@ use refl_core::item::{Item, ItemBody, ItemStatus};
 
 use crate::load::Content;
 use crate::words::{Entry, level_rank, pos_name};
+
+/// Sentences the author took out of a card, in the content directory.
+const SKIP_FILE: &str = "lexemes/skip-sentences.tsv";
+
+/// (sense id, sentence) pairs that are not shown.
+#[derive(Debug, Default)]
+pub struct Skip(BTreeSet<(String, String)>);
+
+impl Skip {
+    /// A missing file skips nothing.
+    ///
+    /// # Errors
+    /// A line without two columns.
+    pub fn load(content: &Path) -> std::io::Result<Self> {
+        let Ok(text) = std::fs::read_to_string(content.join(SKIP_FILE)) else {
+            return Ok(Self::default());
+        };
+        text.lines()
+            .filter(|l| !l.starts_with('#'))
+            .skip(1)
+            .map(|line| {
+                line.split_once('\t')
+                    .map(|(sense, text)| (sense.to_owned(), text.to_owned()))
+                    .ok_or_else(|| {
+                        std::io::Error::other(format!(
+                            "{SKIP_FILE}: expected 2 columns in `{line}`"
+                        ))
+                    })
+            })
+            .collect::<Result<_, _>>()
+            .map(Self)
+    }
+}
 
 /// Enough for a few reviews without a repeat.
 const MAX: usize = 12;
@@ -56,6 +90,28 @@ impl<'a> Forms<'a> {
             .iter()
             .any(|e| e.pos != pos && level_rank(&e.level) <= level)
     }
+}
+
+/// Has the sentence one of the `forms` as the part of speech of the card? A
+/// form that is also another part of speech counts only for an adjective
+/// right before a noun: `a new blue bicycle`.
+fn shows(
+    known: &Forms<'_>,
+    sentence: &str,
+    forms: &BTreeSet<String>,
+    pos: LexemePos,
+    level: usize,
+) -> bool {
+    let words: Vec<String> = crate::words(sentence).collect();
+    (0..words.len()).any(|i| {
+        let before_noun = || {
+            words
+                .get(i + 1)
+                .is_some_and(|next| known.of(next).iter().any(|e| e.pos == "noun"))
+        };
+        forms.contains(&words[i])
+            && (!known.ambiguous(&words[i], pos, level) || (pos == LexemePos::Adj && before_noun()))
+    })
 }
 
 /// `Where do your parents shop?`: a noun right after a subject or `to` is a
@@ -130,8 +186,15 @@ fn split(text: &str) -> Vec<&str> {
 /// Sense id → sentences, at most twelve, none of them the sense's own
 /// example. Families take turns, so that the first ones differ in more than
 /// a word.
-#[must_use]
-pub fn from_tasks(content: &Content, catalogue: &[Entry]) -> BTreeMap<LexemeId, Vec<String>> {
+///
+/// # Errors
+/// A skipped sentence that no task has: the task was edited, and the line
+/// has to be looked at again.
+pub fn from_tasks(
+    content: &Content,
+    catalogue: &[Entry],
+    skip: &Skip,
+) -> Result<BTreeMap<LexemeId, Vec<String>>, String> {
     let known = Forms::new(catalogue);
     let mut by_family: BTreeMap<&str, Vec<String>> = BTreeMap::new();
     for entry in &content.items {
@@ -145,6 +208,12 @@ pub fn from_tasks(content: &Content, catalogue: &[Entry]) -> BTreeMap<LexemeId, 
     let pool: Vec<&String> = (0..rounds)
         .flat_map(|i| by_family.values().filter_map(move |s| s.get(i)))
         .collect();
+
+    if let Some((sense, text)) = skip.0.iter().find(|(_, text)| !pool.contains(&text)) {
+        return Err(format!(
+            "{SKIP_FILE}: no task has the sentence `{text}` ({sense})"
+        ));
+    }
 
     // A form that two words of the bank share says nothing about which.
     let mut owners: BTreeMap<String, usize> = BTreeMap::new();
@@ -160,7 +229,7 @@ pub fn from_tasks(content: &Content, catalogue: &[Entry]) -> BTreeMap<LexemeId, 
         let level = level_rank(lexeme.level.as_str());
         let forms: BTreeSet<String> = forms(lexeme)
             .into_iter()
-            .filter(|f| owners[f] == 1 && !known.ambiguous(f, lexeme.pos, level))
+            .filter(|f| owners[f] == 1)
             .collect();
         let [sense] = lexeme.senses.as_slice() else {
             continue;
@@ -168,7 +237,11 @@ pub fn from_tasks(content: &Content, catalogue: &[Entry]) -> BTreeMap<LexemeId, 
         let mut seen: BTreeSet<&str> = sense.examples.iter().map(|x| x.text.as_str()).collect();
         let sentences: Vec<String> = pool
             .iter()
-            .filter(|s| crate::words(s).any(|w| forms.contains(&w)) && known.fits(s, level))
+            .filter(|s| known.fits(s, level) && shows(&known, s, &forms, lexeme.pos, level))
+            .filter(|s| {
+                let pair = (sense.id.as_str().to_owned(), (**s).clone());
+                !skip.0.contains(&pair)
+            })
             .filter(|s| lexeme.pos != LexemePos::Noun || !is_verb_here(&known, s, &forms))
             .filter(|s| seen.insert(s.as_str()))
             .take(MAX)
@@ -178,7 +251,7 @@ pub fn from_tasks(content: &Content, catalogue: &[Entry]) -> BTreeMap<LexemeId, 
             out.insert(sense.id.clone(), sentences);
         }
     }
-    out
+    Ok(out)
 }
 
 fn forms(lexeme: &Lexeme) -> BTreeSet<String> {

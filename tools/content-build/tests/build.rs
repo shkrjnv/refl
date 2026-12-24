@@ -1273,10 +1273,15 @@ fn words_get_sentences_from_the_tasks() {
     };
     let easy = catalogue("have\tverb\tA1\t1\t\t\n");
     let texts = |content: &content_build::load::Content, words| {
-        content_build::sentences::from_tasks(content, words)
-            .into_values()
-            .flatten()
-            .collect::<Vec<_>>()
+        content_build::sentences::from_tasks(
+            content,
+            words,
+            &content_build::sentences::Skip::default(),
+        )
+        .unwrap()
+        .into_values()
+        .flatten()
+        .collect::<Vec<_>>()
     };
     assert_eq!(texts(&content, &easy), [""; 0], "the word's own example");
     for lexeme in &mut content.lexemes {
