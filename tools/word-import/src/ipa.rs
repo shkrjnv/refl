@@ -9,6 +9,10 @@ const ONSETS: [&str; 48] = [
     "S P R", "S P Y", "S T R", "S T Y", "S K R", "S K W", "S K Y", "S K L", "Z Y",
 ];
 
+/// `interact` and `overeat` keep the `ɚ` of the prefix before a vowel;
+/// `arrive` and `decoration` are split as `əˈraɪv`.
+const PREFIXES: [&str; 4] = ["ɪn.t", "oʊ.v", "ʌn.d", "suː.p"];
+
 struct Syllable<'a> {
     onset: Vec<&'a str>,
     vowel: &'a str,
@@ -49,6 +53,10 @@ fn syllables(phones: &[String]) -> Vec<Syllable<'_>> {
             // A stressed short vowel keeps a consonant: `ˈsɪs.tɚ`.
             let short = matches!(last.vowel, "AE" | "EH" | "IH" | "AH" | "UH");
             if cut == 0 && short && last.stress > 0 && !pending.is_empty() && stress == 0 {
+                cut = 1;
+            }
+            // So does the vowel of `story`, or it would sound like `starry`.
+            if cut == 0 && last.vowel == "AO" && pending == ["R"] {
                 cut = 1;
             }
             last.coda.extend(&pending[..cut]);
@@ -126,10 +134,13 @@ pub fn american(phones: &[String]) -> String {
     let parts = syllables(phones);
     let mut out = String::new();
     let mut primary_seen = false;
+    let mut moved = false;
     for (i, s) in parts.iter().enumerate() {
         // A secondary stress after the main one is not written.
         let mark = match s.stress {
             1 => "ˈ",
+            // Nor on `im-` and `in-` right before the main one: `important`.
+            2 if s.vowel == "IH" && parts.get(i + 1).is_some_and(|n| n.stress == 1) => "",
             2 if !primary_seen => "ˌ",
             _ => "",
         };
@@ -137,22 +148,44 @@ pub fn american(phones: &[String]) -> String {
         if parts.len() > 1 {
             out.push_str(if mark.is_empty() && i > 0 { "." } else { mark });
         }
-        // A voiced t between a vowel (or r) and an unstressed vowel.
+        // A voiced t between a vowel (or r) and an unstressed vowel, but not
+        // before `ən`: `button` has no d in it.
+        let before_n = |s: &Syllable<'_>| s.vowel == "AH" && s.coda.first() == Some(&"N");
         let after_vowel = i > 0 && {
             let p = &parts[i - 1];
             p.coda.is_empty() || p.coda == ["R"]
         };
+        if moved {
+            out.push('r');
+        }
         for (k, c) in s.onset.iter().enumerate() {
-            let flap = *c == "T" && k == 0 && s.onset.len() == 1 && s.stress == 0 && after_vowel;
+            let flap = *c == "T"
+                && k == 0
+                && s.onset.len() == 1
+                && s.stress == 0
+                && after_vowel
+                && !before_n(s);
             out.push_str(if flap { "t̬" } else { consonant(c) });
         }
         let next = s.coda.first().copied();
-        out.push_str(vowel(s.vowel, s.stress > 0, next));
+        let r_moves = s.vowel == "ER"
+            && s.stress == 0
+            && next.is_none()
+            && parts
+                .get(i + 1)
+                .is_some_and(|n| n.onset.is_empty() && n.stress > 0)
+            && !PREFIXES.iter().any(|p| out.ends_with(p));
+        moved = r_moves;
+        out.push_str(if r_moves {
+            "ə"
+        } else {
+            vowel(s.vowel, s.stress > 0, next)
+        });
         for c in &s.coda {
             let flap = s.coda == ["T"]
                 && parts
                     .get(i + 1)
-                    .is_some_and(|n| n.onset.is_empty() && n.stress == 0);
+                    .is_some_and(|n| n.onset.is_empty() && n.stress == 0 && !before_n(n));
             out.push_str(if flap { "t̬" } else { consonant(c) });
         }
     }
@@ -182,6 +215,14 @@ mod tests {
             ("T IY1 CH ER0", "ˈtiː.tʃɚ"),
             ("K L AE1 S R UW2 M", "ˈklæs.ruːm"),
             ("AH0 B AW1 T", "əˈbaʊt"),
+            ("S T AO1 R IY0", "ˈstɔːr.i"),
+            ("ER0 AY1 V", "əˈraɪv"),
+            ("IH2 N T ER0 AE1 K T", "ˌɪn.tɚˈækt"),
+            ("M EH1 M ER0 IY0", "ˈmem.ɚ.i"),
+            ("IH2 M P AO1 R T AH0 N T", "ɪmˈpɔːr.tənt"),
+            ("S AA1 R IY0", "ˈsɑː.ri"),
+            ("B AH1 T AH0 N", "ˈbʌt.ən"),
+            ("T AY1 T AH0 N", "ˈtaɪ.tən"),
         ] {
             assert_eq!(ipa(phones), expected, "{phones}");
         }

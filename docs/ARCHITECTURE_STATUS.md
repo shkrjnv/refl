@@ -147,16 +147,18 @@ unless `just book-relock` is run explicitly.
   (`english-outside-markup`, `markup-unbalanced`).
 - 61 lexemes with senses, definitions, glosses, examples, collocations and
   IPA: 13 starter words and 48 A1 words that the grammar tasks use most. All
-  are draft until read (`words:a1-starter`, `words:a1-1`), so the bundle holds
-  none; with them, 408 of 510 tasks contain a word of the bank.
+  are reviewed by Claude at the author's request, not yet by a person
+  (docs/02, «Вычитка и показ»); with them, 408 of 510 tasks contain a word of the bank.
 - `data/words.tsv`, 7,796 words A1–B2 with level, rank, pronunciation and
   forms (`tools/word-import`), orders the words still to write: `just words`,
   `just words-next`. The tasks use 357 more A1 words that need a card, and 64
   words above the level of their task.
 - The reference dictionary, 151,379 words of Open English WordNet in 695
   files under `/reference/`, opens on a tapped reader word that has no card.
-- All 61 words have a recording (`content/audio/words`, `tools/speech`); 57 of
-  them get more example sentences from the tasks, 51 at least three.
+- 6,872 recordings (`content/audio/words`, `tools/speech`, 31 MB) cover the
+  bank and the catalogue except 19 words; the reader finds them through the
+  reference dictionary, and a saved word keeps its own. 59 of
+  the 61 words get more example sentences from the tasks, 52 at least three.
 - Three public-domain graded readers at A1, A2 and B1 (`book.aesop-lion-mouse`,
   `book.aesop-north-wind-sun`, `book.ohenry-gift-magi`), compiled with stable
   chapter/paragraph/sentence/token ids and attributed in `THIRD_PARTY.md`.

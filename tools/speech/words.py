@@ -2,7 +2,7 @@
 
     content-build words --to-speak content | python3 tools/speech/words.py \
         --model kokoro-v1.0.onnx --voices voices-v1.0.bin \
-        --whisper sherpa-onnx-whisper-base.en --out content/audio
+        --whisper sherpa-onnx-whisper-small.en --out content/audio
 
 Reads `lemma<TAB>American IPA` lines. Each word is spoken from the IPA of its
 card, so the button and the transcription cannot disagree. The recording is
@@ -56,6 +56,21 @@ def phonemes(ipa: str) -> str:
     # The stress mark stands before the vowel, not before the syllable. The
     # final period makes a word on its own end like one.
     return re.sub(rf"([ˈˌ])([^{VOWELS}ˈˌ ]*)", r"\2\1", text) + "."
+
+
+# Sounds that Americans do not tell apart, or that espeak writes in two ways.
+SAME = [
+    ("[ˈˌː .,]", ""), ("ʤ", "dʒ"), ("ʧ", "tʃ"), ("A", "eɪ"), ("I", "aɪ"), ("O", "oʊ"),
+    ("W", "aʊ"), ("Y", "ɔɪ"), ("ɾ", "d"), ("ɚ", "əɹ"), ("ɜɹ?", "əɹ"), ("ᵻ", "ɪ"), ("ɐ", "ə"),
+    ("ɹ+", "ɹ"), ("ʊɹ", "ɔɹ"), ("æɹ", "ɛɹ"), ("ɔ(?![ɹɪ])", "ɑ"),
+]
+
+
+def ear(sounds: str) -> str:
+    """How the sounds of a word are compared: `marry` and `Mary` are one."""
+    for written, same in SAME:
+        sounds = re.sub(written, same, sounds)
+    return sounds
 
 
 def trim(audio: np.ndarray) -> np.ndarray:
@@ -138,9 +153,7 @@ class Studio:
         )
 
     def spelled(self, text: str) -> str:
-        """How the text sounds, without stress and length marks."""
-        sound = self.kokoro.tokenizer.phonemize(text, "en-us")
-        return re.sub(r"[ˈˌː .,]", "", sound)
+        return ear(self.kokoro.tokenizer.phonemize(text, "en-us"))
 
     def script(self, lemma: str, ipa: str) -> str:
         """The symbols to read. A phrase without a transcription is read
@@ -149,15 +162,16 @@ class Studio:
             return phonemes(ipa)
         return self.kokoro.tokenizer.phonemize(lemma, "en-us").rstrip(" .") + "."
 
-    def sounds_like(self, text: str, lemma: str) -> bool:
+    def sounds_like(self, text: str, lemma: str, ipa: str) -> bool:
         """`write` may be heard as `right`, and `see` as the letter C. In a
         longer word one sound may differ: the recogniser guesses the spelling."""
         if not text:
             return False
         if text == lemma.lower():
             return True
-        ours, theirs = self.spelled(lemma), self.spelled(text)
-        return distance(ours, theirs) <= (1 if len(ours) >= 5 else 0)
+        ours = {self.spelled(lemma)} | ({ear(phonemes(ipa))} if ipa else set())
+        theirs = self.spelled(text)
+        return any(distance(o, theirs) <= (1 if len(o) >= 5 else 0) for o in ours)
 
     def speak(self, scripts: list[str], speed: float) -> list[np.ndarray]:
         """The scripts in one reading, cut apart."""
@@ -187,8 +201,8 @@ class Studio:
         """Several words in one reading, much faster than one by one."""
         parts = self.speak([LEAD, *(self.script(*word) for word in words)], SPEEDS[0])
         return [
-            part if self.sounds_like(heard(self.recognizer, part), lemma) else None
-            for part, (lemma, _) in zip(parts[1:], words, strict=True)
+            part if self.sounds_like(heard(self.recognizer, part), *word) else None
+            for part, word in zip(parts[1:], words, strict=True)
         ]
 
     def alone(self, lemma: str, ipa: str) -> tuple[np.ndarray | None, list[str]]:
@@ -197,7 +211,7 @@ class Studio:
         for lead, speed in [(lead, speed) for lead in ([LEAD], []) for speed in SPEEDS]:
             audio = self.speak([*lead, self.script(lemma, ipa)], speed)[-1]
             said.append(heard(self.recognizer, audio))
-            if self.sounds_like(said[-1], lemma):
+            if self.sounds_like(said[-1], lemma, ipa):
                 return audio, said
         return None, said
 
