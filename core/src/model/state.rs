@@ -218,6 +218,11 @@ pub struct KcState {
     /// `attempts ≥ pass_attempts` (docs/04, «Курс»). Never reset.
     #[serde(default)]
     pub passed: bool,
+    /// A hard topic: it passed only by the number of answers, and
+    /// `pass_streak` right in a row has not happened since (docs/04,
+    /// «Трудная тема»).
+    #[serde(default)]
+    pub hard: bool,
 }
 
 /// Beta belief about one misconception.

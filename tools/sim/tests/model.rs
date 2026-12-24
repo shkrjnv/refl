@@ -275,6 +275,44 @@ fn fsrs_counts_the_first_answer_per_kc_per_day() {
     assert!(later.stability > card.stability);
 }
 
+/// docs/04, «Трудная тема»: 40 answers without three right in a row pass the
+/// topic as hard; three right in a row later clear the mark, and a topic that
+/// passed by three in a row never gets it.
+#[test]
+fn a_topic_passed_by_the_number_of_answers_is_hard_until_three_in_a_row() {
+    let b = bundle();
+    let limit = usize::try_from(KnowledgeModel::default().params.pass_attempts).unwrap();
+    // `pattern(n)`: is answer n right?
+    let log = |count: usize, pattern: &dyn Fn(usize) -> bool| -> Vec<Decoded> {
+        (0..count)
+            .map(|n| {
+                let mut a = chosen(0, 2 * (n % 3));
+                if !pattern(n) {
+                    a.verdict = Verdict::Wrong;
+                    a.response = Response::Option(1);
+                }
+                ev(
+                    at(0, i64::try_from(n).unwrap() * 60_000),
+                    u64::try_from(n).unwrap() + 1,
+                    a,
+                )
+            })
+            .collect()
+    };
+    let marks = |events: &[Decoded]| {
+        let s = fold(&b, events);
+        let k = &s.kcs[&kc_id(0)];
+        (k.passed, k.hard)
+    };
+    let struggling = |n: usize| n % 3 != 2;
+    assert_eq!(marks(&log(limit - 1, &struggling)), (false, false));
+    assert_eq!(marks(&log(limit, &struggling)), (true, true));
+    let recovers = |n: usize| n >= limit || struggling(n);
+    assert_eq!(marks(&log(limit + 3, &recovers)), (true, false));
+    let early = |n: usize| n < 3;
+    assert_eq!(marks(&log(limit + 5, &early)), (true, false));
+}
+
 #[test]
 fn success_propagates_down_requires_and_errors_do_not() {
     let b = bundle();
@@ -539,6 +577,7 @@ fn level_counts_empty_lower_levels_as_covered() {
                 streak: 0,
                 attempts: 0,
                 passed: false,
+                hard: false,
             },
         );
     }
@@ -728,7 +767,7 @@ fn process_noise_widens_the_belief_before_the_update_and_changes_the_version() {
         },
     };
     let v11 = KnowledgeModel::default();
-    assert!(v11.version().starts_with("knowledge-v1.6+"));
+    assert!(v11.version().starts_with("knowledge-v1.7+"));
     assert_ne!(v1.version(), v11.version());
     let first = ev(at(0, 0), 1, chosen(0, 0));
     let shown = Timestamp(at(0, 0).0 - 8_000);

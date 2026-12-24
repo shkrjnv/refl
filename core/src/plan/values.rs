@@ -106,7 +106,7 @@ impl<'a> Planner<'a> {
 
     /// `P(μ_j > θ_ready) = Φ((μ_j − θ_ready)/σ_j)` of one prerequisite.
     fn prerequisite_known(&self, s: &State, kc: &KcId, now: Timestamp) -> f64 {
-        if self.passed(s, kc) {
+        if self.passed(s, kc) && !self.hard(s, kc) {
             return 1.0;
         }
         self.belief(s, kc, now).map_or(0.0, |b| {
@@ -143,6 +143,11 @@ impl<'a> Planner<'a> {
     /// In course mode, the KC passed the course rule.
     pub(super) fn passed(&self, s: &State, kc: &KcId) -> bool {
         self.params.course && s.kcs.get(kc).is_some_and(|k| k.passed)
+    }
+
+    /// In course mode, `kc` passed only by the number of answers.
+    pub(super) fn hard(&self, s: &State, kc: &KcId) -> bool {
+        self.params.course && self.params.hard_topics && s.kcs.get(kc).is_some_and(|k| k.hard)
     }
 
     /// Learning is over for `kc`: mastered, or passed in course mode. It goes

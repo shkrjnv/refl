@@ -53,7 +53,7 @@ events are added by the server only.
 | `bundle` | implemented | Immutable compiled content, lexeme bank, item→sense index, live-KC layout |
 | `event` | implemented | Schema 2 envelope, payload variants, decode/upcast, per-record limits |
 | `model::state` | implemented | Canonical learner state: KC beliefs, FSRS, fluency, misconceptions, lexical cards, private records |
-| `model::v1` | implemented | `knowledge-v1.5` fold: answers, passive lexical credit, lexical review, LWW records, profile |
+| `model::v1` | implemented | `knowledge-v1.7` fold: answers, passive lexical credit, lexical review, LWW records, profile |
 | `model::fold_version` | implemented | Canonical hash of everything the fold reads from a bundle (format 3) |
 | `placement` | implemented | Deterministic adaptive placement over live checked items |
 | `plan` | implemented | Session planner and validator used by the prototype |
@@ -61,7 +61,7 @@ events are added by the server only.
 | `quality`, `stats`, `unlock` | implemented | Quality report, period stats, unlock/milestone types |
 | `book::coverage` | implemented | A token counts when the recognize card has direct evidence and `R ≥ 0.8` |
 
-**State version.** `knowledge-v1.5+<parameter hash>` (v1.5: course pass rule — `streak`, `attempts`, `passed` per KC). Adding lexemes and the
+**State version.** `knowledge-v1.7+<parameter hash>` (v1.5: course pass rule — `streak`, `attempts`, `passed` per KC; v1.6: personal slip; v1.7: `hard`, a topic passed only by the number of answers). Known gap: the web client keeps a snapshot folded by an older model; docs/13 asks for a full refold. Adding lexemes and the
 item→sense index changed `fold_version`; layout and book text do not.
 
 **Event schema.** `schema_version = 2`. Known payloads include answers,

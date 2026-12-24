@@ -27,9 +27,9 @@ use refl_core::value::Timestamp;
 
 use crate::hetero::{
     BOOTSTRAP_RESAMPLES, BootstrapMean, ProductPlanner, SimLearner, SlotSpec, bootstrap_mean,
-    learning_kcs, pick, slots,
+    learning_kcs, pick, slots, typed_time,
 };
-use crate::{DAY_MS, T0, event_in, session};
+use crate::{DAY_MS, T0, event_in, learner_cluster_bootstrap, session};
 
 /// A KC already at this true recall is not a target for the learner.
 const TARGET_BELOW: f64 = 0.85;
@@ -375,10 +375,10 @@ impl Synthetic {
             .is_none_or(|reqs| reqs.iter().all(|r| self.recall(r, at) >= 0.5))
     }
 
-    fn respond(&mut self, bundle: &Bundle, spec: &SlotSpec, at: Timestamp) -> (AnswerEvent, bool) {
-        for kc in spec.primary.iter().chain(&spec.secondary) {
-            self.refresh(kc, at);
-        }
+    /// The chance of a right answer to `spec` at `at`. Pure: under BKT the
+    /// forgetting since the last look is an expectation, exact right after
+    /// [`Self::refresh`].
+    fn chance(&self, bundle: &Bundle, spec: &SlotSpec, at: Timestamp) -> f64 {
         let g = guessing(bundle, spec);
         let mut x = 1.0;
         for kc in &spec.primary {
@@ -387,13 +387,19 @@ impl Synthetic {
         for kc in &spec.secondary {
             let r = self.recall(kc, at);
             x *= if self.bkt() {
-                if r > 0.0 { 1.0 } else { 0.5 }
+                0.5 + 0.5 * r
             } else {
                 libm::sqrt(r)
             };
         }
-        let p = g + (1.0 - g - self.slip) * x;
-        let correct = self.rng.next_f64() < p;
+        g + (1.0 - g - self.slip) * x
+    }
+
+    fn respond(&mut self, bundle: &Bundle, spec: &SlotSpec, at: Timestamp) -> (AnswerEvent, bool) {
+        for kc in spec.primary.iter().chain(&spec.secondary) {
+            self.refresh(kc, at);
+        }
+        let correct = self.rng.next_f64() < self.chance(bundle, spec, at);
         let event = answer_event(spec, correct, &mut self.rng);
         // Feedback follows every answer, so practice teaches either way.
         for kc in &spec.primary {
@@ -463,6 +469,11 @@ fn answer_event(spec: &SlotSpec, correct: bool, rng: &mut SplitMix64) -> AnswerE
         (Response::Text("xx".into()), Verdict::Wrong, None)
     };
     let latency = (spec.expected_time * 1000 * 3 / 5).max(2_600);
+    let (latency, first_input, typing) = if spec.typed {
+        typed_time(latency, &spec.answer)
+    } else {
+        (latency, latency, 0)
+    };
     AnswerEvent {
         item: spec.item.clone(),
         slot: spec.slot,
@@ -473,12 +484,8 @@ fn answer_event(spec: &SlotSpec, correct: bool, rng: &mut SplitMix64) -> AnswerE
         verdict,
         misconception,
         latency_ms: latency,
-        first_input_ms: Some(latency),
-        typing_ms: Some(if spec.typed {
-            latency.saturating_sub(400)
-        } else {
-            0
-        }),
+        first_input_ms: Some(first_input),
+        typing_ms: Some(typing),
         chars_typed: Some(if spec.typed {
             u32::try_from(spec.answer.chars().count()).unwrap_or(0)
         } else {
@@ -523,6 +530,19 @@ impl Learner {
             Self::Hetero(l) => l.mastery(bundle, specs, kc, at),
             Self::Synthetic(l) => l.recall(kc, at),
         }
+    }
+
+    /// Mean chance of a right answer over the tasks where `kc` is primary,
+    /// secondary KCs, guessing and slips included.
+    fn rate(&self, bundle: &Bundle, tasks: &[&SlotSpec], at: Timestamp) -> f64 {
+        let sum: f64 = tasks
+            .iter()
+            .map(|spec| match self {
+                Self::Hetero(l) => l.chance(bundle, spec, at),
+                Self::Synthetic(l) => l.chance(bundle, spec, at),
+            })
+            .sum();
+        sum / tasks.len().max(1) as f64
     }
 
     fn profile(&self) -> Profile {
@@ -902,6 +922,15 @@ pub struct LearnerRun {
     /// Answers on a slot whose first primary KC is a target, by KC, per
     /// study day (diagnostic).
     pub kc_days: BTreeMap<KcId, Vec<u32>>,
+    /// Topics this run called mastered, each read at the answer that did it.
+    pub mastered: Vec<Verdict7>,
+    /// The same for the course rule (three right in a row, or 40 answers).
+    pub passed: Vec<Verdict7>,
+    /// Topics that ever passed only by the number of answers, and those of
+    /// them still hard at the end.
+    pub hard: [usize; 2],
+    /// Topics never practised.
+    pub untouched: usize,
     /// End of each study day, per target KC: (model progress, model R,
     /// model mastery probability, true recall). Diagnostic.
     pub trace: Vec<BTreeMap<KcId, (String, f64, f64, f64)>>,
@@ -913,6 +942,20 @@ pub struct Cell {
     pub strategy: Strategy,
     pub runs: Vec<LearnerRun>,
 }
+
+/// A topic at the answer that made the core call it learned.
+#[derive(Debug, Clone, Copy)]
+pub struct Verdict7 {
+    /// Answers on the topic up to then.
+    pub answers: usize,
+    /// The learner's true share right on the topic's tasks 7 days later,
+    /// with no practice in between.
+    pub rate: f64,
+}
+
+/// Below this share right after 7 days a mastered topic was mastered falsely
+/// (docs/03, «Ложное освоение»).
+const FALSE_BELOW: f64 = 0.7;
 
 /// Answer counts after which R30 is also measured, as if study stopped
 /// there: how fast each strategy gets to lasting recall.
@@ -1020,6 +1063,9 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
     {
         params.course_learn_max = v;
     }
+    if std::env::var("REFL_VALIDATE_HARD").is_ok_and(|v| v == "0") {
+        params.hard_topics = false;
+    }
     if std::env::var("REFL_VALIDATE_OPEN_NEXT").is_ok_and(|v| v == "0") {
         params.open_next_first = false;
     }
@@ -1088,6 +1134,9 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                 let mut counts: BTreeMap<KcId, usize> = BTreeMap::new();
                 let mut peak: BTreeMap<KcId, f64> = BTreeMap::new();
                 let mut cursor: BTreeMap<KcId, usize> = BTreeMap::new();
+                let mut mastered = Vec::new();
+                let mut passed = Vec::new();
+                let mut ever_hard = 0;
                 let mut trace = Vec::new();
                 let mut checkpoints = Vec::new();
                 for step in 0..spec.steps {
@@ -1197,10 +1246,35 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                         step as u64,
                         EventPayload::Answer(answer),
                     );
+                    let before: Vec<(bool, bool, bool)> = slot
+                        .primary
+                        .iter()
+                        .chain(&slot.secondary)
+                        .map(|kc| flags(&state, kc))
+                        .collect();
                     let applied = model
                         .apply(&mut state, &event, &ctx)
                         .expect("events are folded in order");
                     answered += 1;
+                    for (kc, was) in slot.primary.iter().chain(&slot.secondary).zip(before) {
+                        let now = flags(&state, kc);
+                        ever_hard += usize::from(now.2 && !was.2 && !was.1);
+                        if !(now.0 && !was.0 || now.1 && !was.1) {
+                            continue;
+                        }
+                        let tasks: Vec<&SlotSpec> =
+                            specs.iter().filter(|s| s.primary.contains(kc)).collect();
+                        let verdict = Verdict7 {
+                            answers: state.kcs.get(kc).map_or(0, |k| k.attempts as usize),
+                            rate: learner.rate(bundle, &tasks, Timestamp(at.0 + 7 * DAY_MS)),
+                        };
+                        if now.0 && !was.0 {
+                            mastered.push(verdict);
+                        }
+                        if now.1 && !was.1 {
+                            passed.push(verdict);
+                        }
+                    }
                     let day = ((at.0 - T0.0) / DAY_MS).clamp(0, study_days - 1) as usize;
                     per_day[day] += 1;
                     if let Some(kc) = slot.primary.first() {
@@ -1335,6 +1409,13 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                     to_level,
                     early,
                     early_phases,
+                    hard: [ever_hard, state.kcs.values().filter(|k| k.hard).count()],
+                    untouched: targets
+                        .iter()
+                        .filter(|kc| !counts.contains_key(*kc))
+                        .count(),
+                    mastered,
+                    passed,
                     kc_days,
                     trace,
                 });
@@ -1348,6 +1429,13 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
     }
     let _ = SubjectId::new("en");
     cells
+}
+
+/// (mastered, passed, hard) of `kc` in the core's state.
+fn flags(state: &State, kc: &KcId) -> (bool, bool, bool) {
+    state.kcs.get(kc).map_or((false, false, false), |k| {
+        (k.ever_mastered, k.passed, k.hard)
+    })
 }
 
 // ---------------------------------------------------------------------------
@@ -1546,7 +1634,64 @@ pub fn report(cells: &[Cell], spec: Spec) -> String {
         "- C4 model informative, ≥3 of {n}: {c4}/{n} → {}",
         if c4 >= 3 { "PASS" } else { "FAIL" }
     );
+    out.push_str(&learned_report(cells));
     out.push_str(&checkpoint_report(cells, spec));
+    out
+}
+
+/// How often the core calls a topic learned when it is not: false mastery
+/// per answer (docs/03), and the same for the course rule. S4 answers; the
+/// interval resamples learners.
+fn learned_report(cells: &[Cell]) -> String {
+    let mut out = String::from(
+        "\n## False mastery on S4 (docs/03: true share right 7 days later below 0.7)\n\n\
+         | learner | mastered per learner | answers to mastery, median | false mastery [95% CI] | passed per learner | false pass [95% CI] | hard: ever / at the end | never practised |\n\
+         |---|--:|--:|--:|--:|--:|--:|--:|\n",
+    );
+    for truth in Truth::ALL {
+        let s4 = cell(cells, truth, Strategy::Product);
+        let n = s4.runs.len().max(1) as f64;
+        let share = |of: &dyn Fn(&LearnerRun) -> &Vec<Verdict7>| {
+            let rows: Vec<(usize, bool)> = s4
+                .runs
+                .iter()
+                .enumerate()
+                .flat_map(|(i, r)| of(r).iter().map(move |v| (i, v.rate < FALSE_BELOW)))
+                .collect();
+            let bad = rows.iter().filter(|r| r.1).count() as f64;
+            let (low, high) = learner_cluster_bootstrap(&rows);
+            (
+                rows.len() as f64 / n,
+                format!(
+                    "{:.1}% [{:.1}, {:.1}]",
+                    100.0 * bad / rows.len().max(1) as f64,
+                    100.0 * low,
+                    100.0 * high
+                ),
+            )
+        };
+        let mut answers: Vec<usize> = s4
+            .runs
+            .iter()
+            .flat_map(|r| r.mastered.iter().map(|v| v.answers))
+            .collect();
+        answers.sort_unstable();
+        let median = answers
+            .get(answers.len() / 2)
+            .map_or("—".to_owned(), ToString::to_string);
+        let (mastered, false_mastery) = share(&|r| &r.mastered);
+        let (passed, false_pass) = share(&|r| &r.passed);
+        let mean =
+            |f: &dyn Fn(&LearnerRun) -> usize| s4.runs.iter().map(|r| f(r) as f64).sum::<f64>() / n;
+        let _ = writeln!(
+            out,
+            "| {} | {mastered:.1} | {median} | {false_mastery} | {passed:.1} | {false_pass} | {:.2} / {:.2} | {:.2} |",
+            truth.name(),
+            mean(&|r| r.hard[0]),
+            mean(&|r| r.hard[1]),
+            mean(&|r| r.untouched),
+        );
+    }
     out
 }
 
@@ -2190,4 +2335,53 @@ fn c4_breakdown(s4: &Cell) -> String {
         );
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn bundle() -> Bundle {
+        let path = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../content/bench/v4/bundle.json"
+        );
+        serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap()
+    }
+
+    /// v1–v9 sent typed answers whose time to the first character plus
+    /// typing exceeded the whole: the core counted none of them for fluency,
+    /// so almost no topic could be mastered.
+    #[test]
+    fn answer_times_add_up() {
+        let bundle = bundle();
+        let specs = slots(&bundle);
+        for truth in Truth::ALL {
+            let mut learner = Learner::new(truth, &bundle, &specs, 0, 1);
+            for spec in &specs {
+                let (a, _) = learner.respond(&bundle, spec, T0);
+                let parts = a.first_input_ms.unwrap() + a.typing_ms.unwrap();
+                assert!(parts <= a.latency_ms, "{truth:?} {}: {a:?}", spec.item.id);
+            }
+        }
+    }
+
+    /// The chance that false mastery is judged by is the one answers are
+    /// drawn with.
+    #[test]
+    fn answers_come_at_the_stated_chance() {
+        let bundle = bundle();
+        let specs = slots(&bundle);
+        let spec = &specs[0];
+        for truth in Truth::ALL {
+            let (mut right, mut expected) = (0.0, 0.0);
+            for index in 0..4_000 {
+                let mut learner = Learner::new(truth, &bundle, &specs, index, 7);
+                expected += learner.rate(&bundle, &[spec], T0);
+                right += f64::from(u8::from(learner.respond(&bundle, spec, T0).1));
+            }
+            let gap = (right - expected) / 4_000.0;
+            assert!(gap.abs() < 0.03, "{truth:?}: {gap:+.3}");
+        }
+    }
 }

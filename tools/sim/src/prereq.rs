@@ -54,6 +54,7 @@ fn learning_state(now: Timestamp) -> State {
                 streak: 0,
                 attempts: 0,
                 passed: false,
+                hard: false,
             },
         );
     }
