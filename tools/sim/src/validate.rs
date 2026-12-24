@@ -1259,7 +1259,8 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                     for (kc, was) in slot.primary.iter().chain(&slot.secondary).zip(before) {
                         let now = flags(&state, kc);
                         ever_hard += usize::from(now.2 && !was.2 && !was.1);
-                        if !(now.0 && !was.0 || now.1 && !was.1) {
+                        let first = (now.0 && !was.0, now.1 && !was.1);
+                        if first == (false, false) {
                             continue;
                         }
                         let tasks: Vec<&SlotSpec> =
@@ -1268,10 +1269,10 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
                             answers: state.kcs.get(kc).map_or(0, |k| k.attempts as usize),
                             rate: learner.rate(bundle, &tasks, Timestamp(at.0 + 7 * DAY_MS)),
                         };
-                        if now.0 && !was.0 {
+                        if first.0 {
                             mastered.push(verdict);
                         }
-                        if now.1 && !was.1 {
+                        if first.1 {
                             passed.push(verdict);
                         }
                     }
