@@ -1,0 +1,9 @@
+[package]
+name = "word-import"
+version = "0.0.0"
+description = "Joins open word lists into data/words.tsv, the catalogue the lexical bank is written from."
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

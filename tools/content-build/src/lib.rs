@@ -14,6 +14,7 @@ pub mod review;
 pub mod status;
 pub mod subjects;
 pub mod templates;
+pub mod words;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;

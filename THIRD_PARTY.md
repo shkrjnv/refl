@@ -35,6 +35,19 @@ Every dataset, dictionary, voice or model that refl uses but did not write is li
 | License | the package is MIT; Google Books Ngram data is CC BY 3.0 |
 | What it requires | attribution, given here |
 
+## Word catalogue
+
+`data/words.tsv` joins four lists; `tools/word-import` builds it, and [docs/16](docs/16-vocabulary-library-notes-graph.md), «Каталог слов», says what it is for. It is an author's tool: it is not in the content bundle and learners do not see it.
+
+| Source | What is taken | License and what it requires |
+| --- | --- | --- |
+| *The CEFR-J Wordlist Version 1.5*, compiled by Yukio Tono, Tokyo University of Foreign Studies, retrieved from <http://www.cefr-j.org/download.html>; the CSV of [Open Language Profiles](https://github.com/openlanguageprofiles/olp-en-cefrj) | the words, parts of speech and levels A1–B2 | free for research and commercial use if cited as here; © Tono Laboratory, TUFS |
+| The frequency list described above | the rank, and whether a regular form exists | as above |
+| [Open English WordNet](https://github.com/globalwordnet/english-wordnet) | irregular forms | CC BY 4.0: attribution, given here; it is derived from Princeton WordNet, © Princeton University |
+| [CMUdict](https://github.com/cmusphinx/cmudict) | American pronunciation, rewritten as IPA | BSD-style: the copyright notice stays with copies; full text in [`licenses/CMUdict.txt`](licenses/CMUdict.txt) |
+
+The Octanove C1/C2 list published beside CEFR-J is CC BY-SA 4.0 and is not used.
+
 ## Graded readers
 
 | | |

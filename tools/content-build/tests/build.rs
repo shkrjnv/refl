@@ -8,7 +8,8 @@ use std::path::{Path, PathBuf};
 
 use content_build::lock::Lock;
 use content_build::report::{Code, Severity};
-use content_build::{Options, Output, build, to_bytes};
+use content_build::words::{parse_catalogue, word_report};
+use content_build::{Options, Output, build, build_with_content, to_bytes};
 use refl_core::bundle::KcStatus;
 use refl_core::content::{MisconceptionOrigin, Refutation, Representation};
 use refl_core::ids::{ItemId, ItemRef, ItemVersion};
@@ -1057,6 +1058,37 @@ mod review_hash {
 fn the_content_build_is_deterministic() {
     let bytes = || to_bytes(&run(&repo().join("content")).bundle.expect("bundle"));
     assert_eq!(bytes(), bytes());
+}
+
+/// docs/16, «Каталог слов»: the queue is by level, then by the tasks that
+/// use the word; a word of the bank leaves it, and a task word above the
+/// task's level is reported.
+#[test]
+fn the_word_queue_follows_the_catalogue_and_the_tasks() {
+    let (_, content) = build_with_content(&Options::new(fixtures().join("words"))).unwrap();
+    let stimulus = content.items[0].value.body.stimulus().text.clone();
+    let used: Vec<String> = content_build::words(&stimulus).collect();
+    let bank = |w: &String| w == "cat" || w == "dog";
+    let word = used
+        .iter()
+        .find(|w| !bank(w))
+        .expect("a word outside the bank");
+    let tsv = format!(
+        "word\tpos\tlevel\trank\tipa_us\tforms\n\
+         cat\tnoun\tA1\t9\t\t\n\
+         zebra\tnoun\tA1\t1\t\t\n\
+         {word}\tverb\tA1\t9000\t\t\n"
+    );
+    let catalogue = parse_catalogue(&tsv).unwrap();
+    let report = word_report(&content, &catalogue);
+    let queue: Vec<&str> = report.queue.iter().map(|(e, _)| e.word.as_str()).collect();
+    assert_eq!(queue, [word.as_str(), "zebra"]);
+    assert!(report.queue[0].1 > 0 && report.queue[1].1 == 0);
+    assert!(report.summary.contains("dog (noun): not in the catalogue"));
+
+    let hard = parse_catalogue(&tsv.replace("verb\tA1", "verb\tC2")).unwrap();
+    let report = word_report(&content, &hard);
+    assert!(report.summary.contains(&format!("{word} (C2)")));
 }
 
 /// docs/16, «Вычитка и показ»: a word whose English is not reviewed is not in

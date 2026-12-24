@@ -284,6 +284,14 @@ mark-reviewed *args:
 missing:
     cargo run --locked --quiet -p content-build -- report --missing content
 
+# The lexical bank against the word catalogue: coverage by level, task words above their level
+words:
+    cargo run --locked --quiet -p content-build -- words content
+
+# Drafts of the next words to write, the ones the tasks use most first
+words-next count="50" level="A1":
+    cargo run --locked --quiet -p content-build -- words --next {{count}} --level {{level}} content
+
 # Check content/ and write the bundle to target/bundle.json
 content:
     cargo run --locked --quiet -p content-build -- content --out target/bundle.json
