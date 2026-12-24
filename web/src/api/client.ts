@@ -140,18 +140,22 @@ export class ApiError extends Error {
   readonly status: number;
   readonly code: string;
   readonly minCoreVersion?: string;
+  /** How long the server asked to wait (`Retry-After`), if it did. */
+  readonly retryAfterMs?: number;
 
   constructor(
     status: number,
     code: string,
     message: string,
     minCoreVersion?: string,
+    retryAfterMs?: number,
   ) {
     super(message);
     this.name = "ApiError";
     this.status = status;
     this.code = code;
     this.minCoreVersion = minCoreVersion;
+    this.retryAfterMs = retryAfterMs;
   }
 }
 
@@ -160,8 +164,17 @@ export interface ApiClientOptions {
   fetchImpl?: typeof globalThis.fetch;
   getSession?: () => Promise<AuthSessionRecord | null>;
   setSession?: (session: AuthSessionRecord | null) => Promise<void>;
+  /**
+   * The session as last written by any tab. Tabs share one refresh token, so
+   * the copy in this tab's memory may already be spent.
+   */
+  readStoredSession?: () => Promise<AuthSessionRecord | null>;
   now?: () => number;
 }
+
+/** A token this close to expiry is refreshed before it is used. */
+const EXPIRY_MARGIN_MS = 30_000;
+const REFRESH_LOCK = "refl.auth-refresh";
 
 type FetchBody = string | undefined;
 
@@ -182,9 +195,42 @@ function isErasedResponse(value: unknown): value is ErasedResponse {
   return isJsonObject(value) && value["erased"] === true;
 }
 
+function retryAfterMs(headers: Headers, now: number): number | undefined {
+  const value = headers.get("retry-after")?.trim();
+  if (!value) {
+    return undefined;
+  }
+  const ms = /^\d+$/.test(value)
+    ? Number(value) * 1000
+    : Date.parse(value) - now;
+  return Number.isFinite(ms) ? Math.max(0, ms) : undefined;
+}
+
+/** nginx answers 429 and 502 with an HTML page, not with our JSON. */
+function parseBody(text: string, ok: boolean): unknown {
+  if (text.length === 0) {
+    return null;
+  }
+  try {
+    return JSON.parse(text) as unknown;
+  } catch (error) {
+    if (ok) {
+      throw error;
+    }
+    return null;
+  }
+}
+
+/** One refresh at a time across tabs, where the browser has Web Locks. */
+async function withRefreshLock<T>(run: () => Promise<T>): Promise<T> {
+  const locks = typeof navigator === "undefined" ? undefined : navigator.locks;
+  return locks ? await locks.request(REFRESH_LOCK, run) : run();
+}
+
 function errorFromBody(
   status: number,
   body: unknown,
+  retryAfter?: number,
 ): ApiError {
   if (isJsonObject(body)) {
     const code = body["error"];
@@ -195,14 +241,24 @@ function errorFromBody(
       typeof code === "string" ? code : "http_error",
       typeof message === "string" ? message : `HTTP ${status}`,
       typeof min === "string" ? min : undefined,
+      retryAfter,
     );
   }
-  return new ApiError(status, "http_error", `HTTP ${status}`);
+  return new ApiError(
+    status,
+    "http_error",
+    `HTTP ${status}`,
+    undefined,
+    retryAfter,
+  );
 }
 
 export function createStoredApiClient(
   storage: LearnerStorage,
-  options: Omit<ApiClientOptions, "getSession" | "setSession"> = {},
+  options: Omit<
+    ApiClientOptions,
+    "getSession" | "setSession" | "readStoredSession"
+  > = {},
 ): ApiClient {
   return new ApiClient({
     ...options,
@@ -216,13 +272,16 @@ export class ApiClient {
   readonly #fetch: typeof globalThis.fetch;
   readonly #getSession: () => Promise<AuthSessionRecord | null>;
   readonly #setSession: (session: AuthSessionRecord | null) => Promise<void>;
+  readonly #readStoredSession: () => Promise<AuthSessionRecord | null>;
   readonly #now: () => number;
+  #refreshing: Promise<AuthSessionRecord> | null = null;
 
   constructor(options: ApiClientOptions = {}) {
     this.#baseUrl = (options.baseUrl ?? "").replace(/\/$/, "");
     this.#fetch = options.fetchImpl ?? globalThis.fetch.bind(globalThis);
     this.#getSession = options.getSession ?? (async () => null);
     this.#setSession = options.setSession ?? (async () => undefined);
+    this.#readStoredSession = options.readStoredSession ?? this.#getSession;
     this.#now = options.now ?? Date.now;
   }
 
@@ -271,10 +330,31 @@ export class ApiClient {
     return response;
   }
 
-  async refreshSession(): Promise<AuthSessionRecord> {
-    const session = await this.#getSession();
+  /**
+   * The server spends a refresh token on first use, so parallel callers share
+   * one request; a second one would be answered 401 and look like a sign-out.
+   */
+  refreshSession(): Promise<AuthSessionRecord> {
+    this.#refreshing ??= withRefreshLock(() => this.#refreshOnce()).finally(
+      () => {
+        this.#refreshing = null;
+      },
+    );
+    return this.#refreshing;
+  }
+
+  async #refreshOnce(): Promise<AuthSessionRecord> {
+    let session = await this.#getSession();
     if (!session || session.refresh_token.length === 0) {
       throw new ApiError(401, "unauthorized", "no refresh token");
+    }
+    const newer = await this.#sessionFromAnotherTab(session);
+    if (newer) {
+      await this.#setSession(newer);
+      if (!this.#expiresSoon(newer)) {
+        return newer;
+      }
+      session = newer;
     }
     try {
       const tokens = await this.#requestJson<AuthTokens>(
@@ -286,19 +366,55 @@ export class ApiClient {
         false,
         false,
       );
+      // Signing out or in while the request was on its way wins over it.
+      if (!(await this.#isCurrent(session))) {
+        throw new ApiError(401, "unauthorized", "the session has changed");
+      }
       return await this.#adoptTokens(tokens);
     } catch (error) {
       if (
         error instanceof ApiError &&
-        (error.status === 401 || error.status === 403)
+        (error.status === 401 || error.status === 403) &&
+        (await this.#isCurrent(session))
       ) {
+        // Without Web Locks another tab may have refreshed in the meantime:
+        // then the spent token was rejected, not this learner's session.
+        const current = await this.#sessionFromAnotherTab(session);
+        if (current) {
+          await this.#setSession(current);
+          return current;
+        }
         await this.#setSession(null);
       }
       throw error;
     }
   }
 
+  async #sessionFromAnotherTab(
+    known: AuthSessionRecord,
+  ): Promise<AuthSessionRecord | null> {
+    const stored = await this.#readStoredSession().catch(() => null);
+    return stored &&
+      stored.learner_id === known.learner_id &&
+      stored.refresh_token !== known.refresh_token &&
+      stored.expires_at > known.expires_at
+      ? stored
+      : null;
+  }
+
+  async #isCurrent(session: AuthSessionRecord): Promise<boolean> {
+    return (
+      (await this.#getSession())?.refresh_token === session.refresh_token
+    );
+  }
+
+  #expiresSoon(session: AuthSessionRecord): boolean {
+    return session.expires_at - this.#now() <= EXPIRY_MARGIN_MS;
+  }
+
   async logout(): Promise<{ logged_out: boolean }> {
+    // A refresh in flight replaces the token this call has to revoke.
+    await this.#refreshing?.catch(() => undefined);
     const session = await this.#getSession();
     if (!session) {
       return { logged_out: true };
@@ -417,12 +533,7 @@ export class ApiClient {
     allowRefresh = true,
   ): Promise<T> {
     let session = authenticated ? await this.#getSession() : null;
-    if (
-      authenticated &&
-      session &&
-      session.expires_at - this.#now() <= 30_000 &&
-      allowRefresh
-    ) {
+    if (session && allowRefresh && this.#expiresSoon(session)) {
       session = await this.refreshSession();
     }
     const headers = new Headers();
@@ -438,16 +549,22 @@ export class ApiClient {
       body: init.body,
     });
     const text = await response.text();
-    let body: unknown = null;
-    if (text.length > 0) {
-      body = JSON.parse(text) as unknown;
-    }
+    const body = parseBody(text, response.ok);
     if (!response.ok) {
       if (response.status === 401 && authenticated && allowRefresh) {
-        await this.refreshSession();
+        // The token may have been replaced while this request was on its way;
+        // then the current one is enough and nothing has to be refreshed.
+        const current = await this.#getSession();
+        if (!current || current.access_token === session?.access_token) {
+          await this.refreshSession();
+        }
         return this.#requestJson<T>(path, init, authenticated, false);
       }
-      throw errorFromBody(response.status, body);
+      throw errorFromBody(
+        response.status,
+        body,
+        retryAfterMs(response.headers, this.#now()),
+      );
     }
     return body as T;
   }

@@ -22,6 +22,11 @@ let
     types
     ;
 
+  signInLocation = {
+    proxyPass = "http://${cfg.bindAddr}";
+    extraConfig = "limit_req zone=refl_auth burst=5 nodelay;";
+  };
+
   # The local PostgreSQL is reachable only over the Unix socket. The service
   # user and the database role share the name `refl`, so peer authentication
   # needs no password anywhere.
@@ -535,8 +540,9 @@ in
       recommendedProxySettings = true;
       recommendedGzipSettings = true;
       recommendedOptimisation = true;
-      # Per-IP limit for the sign-in endpoints (docs/13, «Ограничения входа
-      # по коду»). /v1/ stays unlimited: sync must not be throttled.
+      # Per-IP limit for the three sign-in endpoints (docs/13, «Ограничения
+      # входа по коду»). The rest of /v1/ stays unlimited: throttling sync,
+      # refresh or logout would hit learners who are already signed in.
       appendHttpConfig = ''
         limit_req_zone $binary_remote_addr zone=refl_auth:10m rate=10r/m;
         limit_req_status 429;
@@ -546,10 +552,9 @@ in
         enableACME = cfg.nginx.enableACME;
         forceSSL = cfg.nginx.forceSSL;
         locations = {
-          "/v1/auth/" = {
-            proxyPass = "http://${cfg.bindAddr}";
-            extraConfig = "limit_req zone=refl_auth burst=5 nodelay;";
-          };
+          "= /v1/auth/request-code" = signInLocation;
+          "= /v1/auth/verify-code" = signInLocation;
+          "= /v1/auth/telegram" = signInLocation;
           "/v1/" = {
             proxyPass = "http://${cfg.bindAddr}";
           };

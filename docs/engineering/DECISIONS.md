@@ -1,5 +1,13 @@
 # Engineering decisions
 
+## Session refresh, retries and the sign-in limit (2026-12-24)
+
+- **Why learners were signed out.** The server spends a refresh token on first use. After the 15-minute access token expired, the start-up requests (`profile`, `admin/requests`, `sync`) each refreshed on their own; the first got new tokens, the others got 401, and a 401 cleared the session. `App.test.tsx` reproduces it with a server that rotates tokens. "Erase account" sent nothing for the same reason: the request died in the refresh before it.
+- **One refresh, also across tabs.** `ApiClient` keeps one refresh in flight. Tabs share the stored token but keep their own copy in memory, so a refresh runs under a Web Lock and first takes a newer stored session if there is one.
+- **Retries belong to sync, not to every request.** A retry loop inside the API client would hold up the entry screen and signing out for up to 30 s and could repeat calls that are not idempotent (an invite). `sync` is idempotent and runs in the background, so only it retries (`sync/backoff.ts`).
+- **Open: a lost refresh response.** If the server rotates the token and the answer never arrives, the device holds a spent token and the learner has to sign in again. Closing this needs a short grace period for the previous token on the server.
+- **Tests on frozen content.** The placement tests read `content/bench/v4`, the layout test a five-topic fixture; neither depends on the review state of `content/`.
+
 ## M1 — mobile-first shell, sign-in, and tactile buttons
 
 - **Three widths, mobile-first.** The base stylesheet is the phone (`compact`); wider layouts are added with `@media (min-width: 640px)` (`medium`) and `@media (min-width: 1024px)` (`wide`). Migrated files contain no `max-width` queries; `prefers-*` queries stay allowed. The convention is documented in `web/src/theme/tokens.css` and checked by `src/theme/breakpoints.test.ts`. The migrated list starts with `00-primitives.css`, `01-shell.css`, `06-auth-access.css`, `27-w19-w22-signin.css` and `theme/tokens.css`; M2 extends the list while the remaining screen files still use their old widths.

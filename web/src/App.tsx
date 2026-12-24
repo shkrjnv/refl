@@ -25,7 +25,7 @@ import {
   requestPersistentStorage,
   type OutboxRecord,
 } from "./db/storage";
-import { useTranslation } from "./i18n";
+import { readStoredLocale, useTranslation } from "./i18n";
 import { applyServiceWorkerUpdate } from "./pwa/serviceWorker";
 import { LessonRunner, type LessonSummary, type LessonView } from "./prototype/lesson";
 import {
@@ -80,6 +80,7 @@ import {
   sessionRecordFromTokens,
   storeSessionOwner,
 } from "./sync/session";
+import { RetryTimer } from "./sync/backoff";
 import { SyncEngine } from "./sync/engine";
 import { ContentUpdateManager } from "./sync/content";
 import { ClientClock } from "./sync/uuidv7";
@@ -238,6 +239,11 @@ export function App({ initialTheme, initialSkin }: AppProps) {
   const contentUpdatesRef = useRef<ContentUpdateManager | null>(null);
   const clockRef = useRef(new ClientClock());
   const syncingRef = useRef(false);
+  const syncRetryRef = useRef(new RetryTimer());
+  // Timers and window listeners outlive a render; they call the latest sync.
+  const syncNowRef = useRef<(isRetry?: boolean) => Promise<boolean>>(
+    async () => false,
+  );
   const placementActiveRef = useRef(false);
   const apiRef = useRef<ApiClient | null>(null);
   if (!apiRef.current) {
@@ -266,6 +272,8 @@ export function App({ initialTheme, initialSkin }: AppProps) {
           setRoute("today");
         }
       },
+      readStoredSession: async () =>
+        (await storageRef.current?.getAuthSession()) ?? null,
     });
   }
   const api = apiRef.current;
@@ -352,9 +360,14 @@ export function App({ initialTheme, initialSkin }: AppProps) {
   );
 
   useEffect(() => {
-    const markOnline = () => setStatus((current) => ({ ...current, online: true }));
-    const markOffline = () =>
+    const markOnline = () => {
+      setStatus((current) => ({ ...current, online: true }));
+      void syncNowRef.current();
+    };
+    const markOffline = () => {
+      syncRetryRef.current.cancel();
       setStatus((current) => ({ ...current, online: false, syncing: false }));
+    };
     window.addEventListener("online", markOnline);
     window.addEventListener("offline", markOffline);
     return () => {
@@ -370,6 +383,8 @@ export function App({ initialTheme, initialSkin }: AppProps) {
     void syncNow();
     // The sync loop is intentionally re-run when the authenticated learner
     // or the active bundle changes.
+    const retry = syncRetryRef.current;
+    return () => retry.cancel();
   }, [identity, storage, content]);
 
   useEffect(() => {
@@ -483,7 +498,7 @@ export function App({ initialTheme, initialSkin }: AppProps) {
     setRoute(next);
   };
 
-  const syncNow = async (): Promise<boolean> => {
+  const syncNow = async (isRetry = false): Promise<boolean> => {
     const store = storageRef.current;
     const loaded = contentRef.current;
     const core = coreRef.current;
@@ -498,6 +513,9 @@ export function App({ initialTheme, initialSkin }: AppProps) {
       return false;
     }
     syncingRef.current = true;
+    if (!isRetry) {
+      syncRetryRef.current.reset();
+    }
     setStatus((current) => ({ ...current, syncing: true }));
     try {
       const info = await core.coreInfo();
@@ -515,6 +533,7 @@ export function App({ initialTheme, initialSkin }: AppProps) {
         },
       });
       const result = await engine.run();
+      syncRetryRef.current.reset();
       await refreshLocalState(store);
       const selection = await store.getThemeSelection();
       if (selection !== null && isSkinName(selection.theme)) {
@@ -530,15 +549,22 @@ export function App({ initialTheme, initialSkin }: AppProps) {
         lastSyncedAt: Date.now(),
       }));
       return true;
-    } catch {
+    } catch (error) {
       await refreshLocalState(store).catch(() => undefined);
       setStatus((current) => ({ ...current, syncing: false, online: false }));
+      // Without a network the `online` event starts the next sync instead.
+      if (navigator.onLine && storageRef.current === store) {
+        syncRetryRef.current.schedule(error, () => {
+          void syncNowRef.current(true);
+        });
+      }
       return false;
     } finally {
       syncingRef.current = false;
       setInitialSyncSettled(true);
     }
   };
+  syncNowRef.current = syncNow;
 
   const handleAuthenticated = async (
     tokens: AuthTokens,
@@ -546,6 +572,11 @@ export function App({ initialTheme, initialSkin }: AppProps) {
   ) => {
     const learnerId = tokens.learner_id;
     setActionError(null);
+    if (readStoredLocale() === null) {
+      // This learner has been using the language the browser suggested. Keep
+      // it, so signing out does not lead back to the language screen.
+      setLocale(locale);
+    }
     setEntryState("pending");
     setInitialSyncSettled(false);
     setEntryBusy(false);

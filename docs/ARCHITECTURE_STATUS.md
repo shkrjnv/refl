@@ -160,7 +160,7 @@ unless `just book-relock` is run explicitly.
 
 | Route | Screen |
 | --- | --- |
-| Before sign-in | language screen when the device has no stored UI locale; on phones a calm sign-in without the thermal backdrop |
+| Before sign-in | language screen on a new device (no stored UI locale and nobody signed in here before); on phones a calm sign-in without the thermal backdrop |
 | Intro | four pages after the first sign-in (Iella, session, memory, mistakes), Motion page changes, CSS scenes, replay from Settings |
 | Today | first-run entry, placement, level, session, activity, error notebook, private notes |
 | Vocabulary | search, FSRS status filters, word cards that open in place (gloss, IPA, definition, example), focused review, personal words; import/export in a sheet |

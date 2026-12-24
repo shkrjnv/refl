@@ -867,6 +867,107 @@ async fn export_and_erase_account(c: &Cluster) {
     db.close().await;
 }
 
+/// Every column that references `users`, as `table.column`.
+async fn user_references(db: &PgPool) -> Vec<(String, String)> {
+    sqlx::query_as(
+        "SELECT c.conrelid::regclass::text, a.attname::text FROM pg_constraint c \
+         JOIN pg_attribute a ON a.attrelid = c.conrelid AND a.attnum = c.conkey[1] \
+         WHERE c.contype = 'f' AND c.confrelid = 'users'::regclass ORDER BY 1, 2",
+    )
+    .fetch_all(db)
+    .await
+    .unwrap()
+}
+
+async fn rows_naming(db: &PgPool, table: &str, column: &str, user: Uuid) -> i64 {
+    sqlx::query_scalar(&format!("SELECT count(*) FROM {table} WHERE {column} = $1"))
+        .bind(user)
+        .fetch_one(db)
+        .await
+        .unwrap()
+}
+
+/// Erasure must work for an account that has been used for everything, and
+/// leave its id in no table. The list of tables comes from the schema: a new
+/// reference to `users` fails here until the seed and `erase_account` know it.
+async fn erase_leaves_no_reference_to_the_user(c: &Cluster) {
+    let db = migrated(c, "auth_erase_everything").await;
+    let app = test_app(db.clone(), true);
+    let (learner, access, _) = login(&app, "everything@example.com").await;
+    let (friend, _, _) = login(&app, "friend@example.com").await;
+    let mut sync = sync_body(learner);
+    sync["events"] = json!([lesson_event(learner)]);
+    let (status, _) = post(app.clone(), "/v1/sync", sync, Some(&access)).await;
+    assert_eq!(status, StatusCode::OK);
+    db.execute(
+        format!(
+            "INSERT INTO login_methods (id, user_id, kind, identifier, verified_at) \
+               VALUES (gen_random_uuid(), '{learner}', 'telegram', '4242', now()); \
+             INSERT INTO invites (id, code_hash, created_by) \
+               VALUES (gen_random_uuid(), repeat('a', 64), '{learner}'); \
+             INSERT INTO model_snapshots \
+               (learner_id, model_version, parameters, parameters_hash, state, last_event_id, fold_version) \
+               VALUES ('{learner}', 'test', '{{}}', 'test', 'x', gen_random_uuid(), 'test'); \
+             INSERT INTO user_roles VALUES ('{learner}', 'mentor'); \
+             INSERT INTO mentor_links (mentor_id, learner_id, status) \
+               VALUES ('{learner}', '{friend}', 'pending'), ('{friend}', '{learner}', 'pending'); \
+             INSERT INTO teams (id, public_code, name, owner_id) \
+               VALUES ('{learner}', '0123ABCD', 'team', '{learner}'); \
+             INSERT INTO team_members (team_id, user_id, role) \
+               VALUES ('{learner}', '{learner}', 'owner'), ('{learner}', '{friend}', 'member'); \
+             INSERT INTO team_invites (token_hash, team_id, created_by) \
+               VALUES ('x', '{learner}', '{learner}'); \
+             INSERT INTO friend_requests (requester_id, addressee_id, status) \
+               VALUES ('{learner}', '{friend}', 'pending'); \
+             INSERT INTO blocks (blocker_id, blocked_id) \
+               VALUES ('{learner}', '{friend}'), ('{friend}', '{learner}'); \
+             INSERT INTO reports (id, reporter_id, reported_id, reason) \
+               VALUES (gen_random_uuid(), '{learner}', '{friend}', 'r'), \
+                      (gen_random_uuid(), '{friend}', '{learner}', 'r'); \
+             INSERT INTO reports (id, reporter_id, reported_id, reason, status, resolved_by, resolved_at) \
+               SELECT gen_random_uuid(), '{friend}', id, 'r', 'resolved', '{learner}', now() \
+               FROM users WHERE id = '{learner}'; \
+             INSERT INTO notification_channels (id, user_id, channel, target) \
+               VALUES (gen_random_uuid(), '{learner}', 'push', '{{}}'); \
+             INSERT INTO notification_preferences VALUES ('{learner}', 'daily_summary', 'push', true); \
+             INSERT INTO notification_outbox (user_id, channel, kind, payload) \
+               VALUES ('{learner}', 'push', 'daily_summary', '{{}}');"
+        )
+        .as_str(),
+    )
+    .await
+    .unwrap();
+
+    let references = user_references(&db).await;
+    let mut unseeded = Vec::new();
+    for (table, column) in &references {
+        if rows_naming(&db, table, column, learner).await == 0 {
+            // A friend request exists once per pair: only one side can be set.
+            unseeded.push(format!("{table}.{column}"));
+        }
+    }
+    assert_eq!(unseeded, ["friend_requests.addressee_id"]);
+
+    let (status, body) = post(app.clone(), "/v1/erase", json!({}), Some(&access)).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    for (table, column) in &references {
+        assert_eq!(
+            rows_naming(&db, table, column, learner).await,
+            0,
+            "{table}.{column}"
+        );
+    }
+    assert_eq!(rows_naming(&db, "users", "id", learner).await, 0);
+    assert_eq!(rows_naming(&db, "users", "id", friend).await, 1);
+    // The invite itself stays valid; it no longer says who made it.
+    let invites: i64 = sqlx::query_scalar("SELECT count(*) FROM invites")
+        .fetch_one(&db)
+        .await
+        .unwrap();
+    assert_eq!(invites, 1);
+    db.close().await;
+}
+
 async fn minor_policy_is_exposed(c: &Cluster) {
     let db = migrated(c, "auth_minor").await;
     let app = test_app(db.clone(), true);
@@ -1047,6 +1148,7 @@ fn auth_api() {
         access_expiry_and_refresh(&cluster).await;
         non_dev_never_returns_code(&cluster).await;
         export_and_erase_account(&cluster).await;
+        erase_leaves_no_reference_to_the_user(&cluster).await;
         minor_policy_is_exposed(&cluster).await;
         erased_account(&cluster).await;
         operator_login_code_signs_in_and_expires(&cluster).await;

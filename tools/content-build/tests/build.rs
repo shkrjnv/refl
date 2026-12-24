@@ -1116,36 +1116,21 @@ fn an_edited_word_needs_a_new_review() {
     assert!(report.contains("sense:en.lex.cat.animal"), "{report}");
 }
 
+/// Live KCs get distinct coordinates. Checked on a fixture, because which KCs
+/// of `content/` are live follows its review state (docs/02).
 #[test]
 fn live_kcs_have_distinct_places_in_the_layout() {
-    // Which KCs are live follows the review state of the content, which an
-    // edit resets (docs/02: tests do not read it). The layout is checked on a
-    // copy whose every text is marked reviewed in ru and en.
-    let root = std::env::temp_dir().join(format!("refl-layout-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&root);
-    copy_dir(&repo().join("content"), &root);
-    let opts = Options::new(&root);
-    for lang in [Lang::Ru, Lang::En] {
-        let (content, diags) = content_build::load::load(&opts.content, &opts.nickel).unwrap();
-        assert!(diags.is_empty(), "{diags:?}");
-        content_build::ledger::mark_reviewed(
-            &content,
-            &opts.reviews,
-            "test",
-            lang,
-            &content_build::ledger::Selection::All,
-        )
-        .unwrap();
-    }
-    let marked = run(&root).bundle.expect("bundle");
-    let _ = std::fs::remove_dir_all(&root);
-    let live: Vec<_> = marked
+    let fx = Marked::new("layout", &[]);
+    let out = run(fx.path());
+    assert!(!out.report.has_errors(), "{}", out.report);
+    let bundle = out.bundle.expect("bundle");
+    let live: Vec<_> = bundle
         .content
         .kcs
         .iter()
         .filter(|entry| entry.status == KcStatus::Live)
         .collect();
-    assert_ne!(live.len(), 0);
+    assert_eq!(live.len(), 5, "{}", out.report);
     for entry in &live {
         assert!(
             entry.layout_x <= 1000 && entry.layout_y <= 1000,
