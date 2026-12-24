@@ -28,3 +28,34 @@ The candidate becomes the default only if all hold, S4 against S4:
 
 A miss of any one keeps the current rules. No second try with other numbers
 on this seed.
+
+---
+
+## Results, seed 12
+
+S4, 2000 answers: R30 / answers to 70% (share who got there).
+
+| learner | S0 ideal textbook | current rules | candidate |
+|---|--:|--:|--:|
+| hetero | 0.748 / 580 (80%) | 0.854 / 140 (100%) | 0.844 / 180 (100%) |
+| bkt | 0.382 / 320 (95%) | 0.406 / 520 (94%) | 0.403 / **440** (92%) |
+| actr | 0.818 / 560 (100%) | 0.825 / 480 (100%) | 0.827 / 460 (100%) |
+| wrong-graph | 0.377 / 1100 (73%) | 0.386 / 1420 (71%) | 0.392 / **1220** (74%) |
+
+1. Fewer answers to 70% under bkt and wrong-graph: **holds**.
+2. R30 lower by at most 0.015: **holds** (−0.010, −0.003, +0.002, +0.006).
+3. Share reaching 70% down by at most 3 points: **holds** (0, −2, 0, +3).
+4. Hetero still faster than S0: **holds** (180 against 580).
+5. No passing criterion fails: **holds**; the verdicts of the two runs are
+   the same for every learner.
+
+All five hold.
+
+**A flaw of this design, found after the run.** v1–v10 read C1–C4 after 2000
+answers; here they were read after 400, where fewer than one topic per
+learner is mastered, so the table of false mastery says nothing. Before the
+default changes, one more pair of runs on the same seed:
+`validate run … 500 2000 12`. Written before it starts: it can only cancel
+the change. The candidate is dropped if a criterion that passes with the
+current rules fails with it, or if false mastery rises above the 10% limit
+for a learner that is below it now.

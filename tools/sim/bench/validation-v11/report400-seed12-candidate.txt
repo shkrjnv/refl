@@ -1,0 +1,93 @@
+Offline validation: 500 learners per true learner, 400 answers (20 per day), seed 12.
+
+## hetero
+
+| strategy | answered | R0 | R7 | R30 |
+|---|--:|--:|--:|--:|
+| S0 textbook | 400 | 0.424 | 0.393 | 0.372 |
+| S1 Leitner | 400 | 0.575 | 0.551 | 0.535 |
+| S4 product | 400 | 0.671 | 0.630 | 0.552 |
+
+Paired differences, mean [95% CI]:
+
+| | R0 | R7 | R30 |
+|---|--:|--:|--:|
+| S4 − S1 | +0.095 [+0.087, +0.104] | +0.078 [+0.069, +0.088] | +0.017 [+0.008, +0.027] |
+| S4 − S0 | +0.246 [+0.235, +0.258] | +0.237 [+0.226, +0.249] | +0.180 [+0.169, +0.191] |
+
+Calibration on S4 answers (192144): Brier core 0.2107 vs naive 0.2148; AUC core 0.724 vs naive 0.726.
+
+C1 pass · C2 pass · C3 pass · C4 FAIL
+
+## bkt
+
+| strategy | answered | R0 | R7 | R30 |
+|---|--:|--:|--:|--:|
+| S0 textbook | 400 | 0.730 | 0.627 | 0.396 |
+| S1 Leitner | 400 | 0.206 | 0.176 | 0.110 |
+| S4 product | 400 | 0.634 | 0.546 | 0.347 |
+
+Paired differences, mean [95% CI]:
+
+| | R0 | R7 | R30 |
+|---|--:|--:|--:|
+| S4 − S1 | +0.428 [+0.413, +0.442] | +0.370 [+0.356, +0.383] | +0.237 [+0.225, +0.248] |
+| S4 − S0 | -0.096 [-0.112, -0.080] | -0.081 [-0.095, -0.068] | -0.049 [-0.058, -0.041] |
+
+Calibration on S4 answers (200000): Brier core 0.2187 vs naive 0.2185; AUC core 0.711 vs naive 0.729.
+
+C1 pass · C2 FAIL · C3 pass · C4 FAIL
+
+## actr
+
+| strategy | answered | R0 | R7 | R30 |
+|---|--:|--:|--:|--:|
+| S0 textbook | 400 | 0.342 | 0.252 | 0.157 |
+| S1 Leitner | 400 | 0.205 | 0.181 | 0.133 |
+| S4 product | 400 | 0.591 | 0.469 | 0.306 |
+
+Paired differences, mean [95% CI]:
+
+| | R0 | R7 | R30 |
+|---|--:|--:|--:|
+| S4 − S1 | +0.386 [+0.374, +0.400] | +0.289 [+0.276, +0.302] | +0.173 [+0.162, +0.184] |
+| S4 − S0 | +0.249 [+0.237, +0.261] | +0.217 [+0.208, +0.226] | +0.150 [+0.144, +0.155] |
+
+Calibration on S4 answers (200000): Brier core 0.2735 vs naive 0.2664; AUC core 0.498 vs naive 0.528.
+
+C1 pass · C2 pass · C3 pass · C4 FAIL
+
+## wrong-graph
+
+| strategy | answered | R0 | R7 | R30 |
+|---|--:|--:|--:|--:|
+| S0 textbook | 400 | 0.354 | 0.305 | 0.194 |
+| S1 Leitner | 400 | 0.140 | 0.120 | 0.076 |
+| S4 product | 400 | 0.328 | 0.282 | 0.179 |
+
+Paired differences, mean [95% CI]:
+
+| | R0 | R7 | R30 |
+|---|--:|--:|--:|
+| S4 − S1 | +0.188 [+0.176, +0.201] | +0.162 [+0.151, +0.174] | +0.103 [+0.095, +0.112] |
+| S4 − S0 | -0.026 [-0.038, -0.014] | -0.023 [-0.033, -0.012] | -0.015 [-0.022, -0.008] |
+
+Calibration on S4 answers (200000): Brier core 0.1725 vs naive 0.1774; AUC core 0.774 vs naive 0.742.
+
+C1 pass · C2 FAIL · C3 pass · C4 pass
+
+## Verdict (criteria in README)
+
+- C1 non-inferiority to Leitner, all 4 required: 4/4 → PASS
+- C2 better than textbook, ≥3 of 4: 2/4 → FAIL
+- C3 better than Leitner, ≥3 of 4: 4/4 → PASS
+- C4 model informative, ≥3 of 4: 1/4 → FAIL
+
+## False mastery on S4 (docs/03: true share right 7 days later below 0.7)
+
+| learner | mastered per learner | answers to mastery, median | false mastery [95% CI] | passed per learner | false pass [95% CI] | hard: ever / at the end | never practised |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| hetero | 0.5 | 15 | 7.3% [4.2, 10.7] | 23.6 | 58.7% [55.3, 62.3] | 0.89 / 0.58 | 6.80 |
+| bkt | 0.5 | 16 | 10.4% [7.0, 14.0] | 23.6 | 8.5% [7.6, 9.5] | 0.54 / 0.44 | 4.25 |
+| actr | 0.7 | 18 | 15.8% [11.9, 19.9] | 27.1 | 99.2% [99.0, 99.4] | 0.01 / 0.01 | 3.92 |
+| wrong-graph | 0.3 | 15 | 17.1% [11.1, 23.7] | 14.3 | 23.1% [21.6, 24.6] | 2.24 / 1.95 | 11.51 |
