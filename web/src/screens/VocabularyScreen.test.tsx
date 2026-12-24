@@ -218,6 +218,55 @@ describe("vocabulary word cards", () => {
   });
 });
 
+describe("editing a personal word", () => {
+  const saved = JSON.stringify({
+    custom_lexemes: {
+      "custom-1": {
+        lemma: "record",
+        pos: "verb",
+        definition_en: "to write down",
+        ipa: "rɪˈkɔːrd",
+        audio_key: "words/record-2",
+        source: "book",
+        context: { text: "They record it.", book_id: "b", sentence_id: "s1" },
+      },
+    },
+  });
+
+  it("keeps the sound and the source that the form does not show", async () => {
+    const store = fakeStore();
+    render(
+      <I18nProvider initialLocale="en">
+        <VocabularyScreen
+          content={testContent()}
+          stateJson={saved}
+          locale="en"
+          recordsWriter={store}
+          onStateChange={() => undefined}
+        />
+      </I18nProvider>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /^record/ }));
+    expect(screen.getByRole("button", { name: /Play .*record/ })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Edit word" }));
+    fireEvent.change(screen.getByLabelText("English definition"), {
+      target: { value: "to write down facts" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
+    await waitFor(() => {
+      expect(store.saveCustomWord).toHaveBeenCalled();
+    });
+    expect(vi.mocked(store.saveCustomWord).mock.calls[0]?.[1]).toMatchObject({
+      customId: "custom-1",
+      definitionEn: "to write down facts",
+      pos: "verb",
+      audioKey: "words/record-2",
+      source: "book",
+      context: { bookId: "b", sentenceId: "s1" },
+    });
+  });
+});
+
 describe("vocabulary import UI", () => {
   it("keeps import and export in a sheet with the same controls", () => {
     renderScreen("{}");

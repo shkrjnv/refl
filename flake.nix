@@ -151,7 +151,8 @@
           # The reference dictionary as the web client loads it (docs/16).
           reference = pkgs.runCommand "refl-reference" { } ''
             ${word-import}/bin/word-import reference --wordnet ${wordnet}/src/yaml \
-              --catalogue ${./data/words.tsv} --out $out
+              --catalogue ${./data/words.tsv} --audio ${./content/audio/words.tsv} \
+              --pronunciation ${./data/pronunciation.tsv} --out $out
           '';
           fmt = craneLib.cargoFmt {
             inherit src;

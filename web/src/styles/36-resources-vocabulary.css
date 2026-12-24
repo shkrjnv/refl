@@ -223,15 +223,30 @@
   background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
 }
 
-.vocab-review-word,
-.reader-word-title {
+.vocab-review-word {
   display: flex;
   align-items: center;
   gap: 4px;
 }
 
-.reader-word-title .speak-button {
-  margin: -8px 0;
+.reader-word-sounds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin: 0 0 0 -10px;
+  padding: 0;
+  list-style: none;
+}
+
+.reader-word-sounds li,
+.reader-word-sounds li > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.reader-word-ipa {
+  font-family: var(--font-ipa, var(--font-family));
 }
 
 .vocab-meta-row {

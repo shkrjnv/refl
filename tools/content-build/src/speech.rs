@@ -7,6 +7,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 use crate::load::Content;
+use crate::words::Entry;
 
 /// Relative to the audio root.
 pub const FILE: &str = "words.tsv";
@@ -45,17 +46,28 @@ impl Recordings {
     }
 }
 
-/// Words of the bank that have no recording of their transcription.
+/// Words of the bank and of the catalogue that have no recording of their
+/// transcription. A catalogue phrase may have no transcription: the voice
+/// then reads its spelling.
 #[must_use]
-pub fn missing(content: &Content, recordings: &Recordings) -> BTreeSet<(String, String)> {
-    content
+pub fn missing(
+    content: &Content,
+    catalogue: &[Entry],
+    recordings: &Recordings,
+) -> BTreeSet<(String, String)> {
+    let bank = content
         .lexemes
         .iter()
         .flat_map(|e| {
             let lemma = &e.value.lemma;
             e.value.senses.iter().map(move |s| (lemma, &s.ipa_us))
         })
-        .filter(|(lemma, ipa)| !ipa.is_empty() && recordings.key(lemma, ipa).is_none())
+        .filter(|(_, ipa)| !ipa.is_empty());
+    catalogue
+        .iter()
+        .map(|e| (&e.word, &e.ipa_us))
+        .chain(bank)
+        .filter(|(lemma, ipa)| recordings.key(lemma, ipa).is_none())
         .map(|(lemma, ipa)| (lemma.clone(), ipa.clone()))
         .collect()
 }

@@ -299,7 +299,7 @@ web-assets:
     mkdir -p web/public/audio
     cp -r content/audio/words web/public/audio/words
 
-# Speak the words of the bank that have no recording; models: docs/05, «Озвучка»
+# Speak the words of the bank and the catalogue that have no recording; models: docs/05, «Озвучка»
 speak models:
     cargo run --locked --quiet -p content-build -- words --to-speak content | python3 tools/speech/words.py \
         --model {{models}}/kokoro-v1.0.onnx --voices {{models}}/voices-v1.0.bin \

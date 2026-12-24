@@ -7,22 +7,53 @@
 
 export type ReferencePos = "noun" | "verb" | "adj" | "adv";
 
+const PARTS: readonly string[] = ["noun", "verb", "adj", "adv"];
+
+export function isReferencePos(pos: string): pos is ReferencePos {
+  return PARTS.includes(pos);
+}
+
 export interface ReferenceSense {
   pos: ReferencePos;
   def: string;
   ex?: string[];
 }
 
+/** How a word sounds as the given parts of speech. */
+export interface Pronunciation {
+  ipa?: string;
+  /** Path under /audio/ without the extension. */
+  audio: string;
+  /** Parts of speech of the word catalogue: more of them than here. */
+  pos: string[];
+  /** Other parts of speech sound differently. */
+  only?: boolean;
+}
+
 interface ReferenceEntry {
   word?: string;
   senses?: ReferenceSense[];
+  say?: Pronunciation[];
   /** The words this is an irregular form of: `went` → the verb `go`. */
   of?: Array<[string, ReferencePos]>;
 }
 
 export interface ReferenceWord {
   word: string;
+  /** Empty for a word that is only recorded: `the`. */
   senses: ReferenceSense[];
+  say: Pronunciation[];
+}
+
+/** The recording that goes with a meaning: `record` the noun or the verb. */
+export function pronunciationOf(
+  word: ReferenceWord,
+  pos: string,
+): Pronunciation | undefined {
+  return (
+    word.say.find((say) => say.pos.includes(pos)) ??
+    word.say.find((say) => !say.only)
+  );
 }
 
 type Shard = Record<string, ReferenceEntry>;
@@ -111,8 +142,12 @@ export class ReferenceDictionary {
       const senses = (entry?.senses ?? []).filter(
         (sense) => parts === null || parts.includes(sense.pos),
       );
-      if (senses.length > 0) {
-        out.push({ word: entry?.word ?? name, senses });
+      const say = (entry?.say ?? []).filter(
+        (item) =>
+          parts === null || item.pos.some((pos) => isReferencePos(pos) && parts.includes(pos)),
+      );
+      if (senses.length > 0 || (parts === null && say.length > 0)) {
+        out.push({ word: entry?.word ?? name, senses, say });
       }
       return senses.length > 0;
     };
@@ -164,3 +199,19 @@ export class ReferenceDictionary {
 }
 
 export const referenceDictionary = new ReferenceDictionary();
+
+/** The recording of a word typed by hand, when it can sound only one way.
+ * No network is no reason to refuse the word, so a failure gives nothing. */
+export async function recordingOf(
+  lemma: string,
+  dictionary: ReferenceDictionary = referenceDictionary,
+): Promise<Pronunciation | undefined> {
+  try {
+    const wanted = lemma.trim().toLowerCase();
+    const [own] = await dictionary.lookup(wanted);
+    const [say, ...others] = own?.word.toLowerCase() === wanted ? own.say : [];
+    return others.length === 0 && !say?.only ? say : undefined;
+  } catch {
+    return undefined;
+  }
+}

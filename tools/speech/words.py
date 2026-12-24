@@ -1,4 +1,4 @@
-"""Speak the words of the lexical bank (docs/05, «Озвучка»).
+"""Speak the words of the lexical bank and the catalogue (docs/05, «Озвучка»).
 
     content-build words --to-speak content | python3 tools/speech/words.py \
         --model kokoro-v1.0.onnx --voices voices-v1.0.bin \
@@ -13,13 +13,14 @@ reads.
 
 Python, because Kokoro ships as a Python package; this runs by hand and is not
 part of any build. Needs ffmpeg and:
-    pip install kokoro-onnx==0.6.1 sherpa-onnx==2.0.4 numpy
+    pip install kokoro-onnx==0.6.1 sherpa-onnx==2.0.4 onnx numpy
 """
 
 import argparse
 import re
 import subprocess
 import sys
+import tempfile
 import wave
 from pathlib import Path
 
@@ -28,10 +29,14 @@ import numpy as np
 VOICE = "af_heart"
 MODEL = "kokoro-v1.0"
 RATE = 24_000
-SPEEDS = (0.9, 0.8, 1.0, 0.7)
+SPEEDS = (0.9, 0.8, 1.0)
 # «Listen.»: the voice slurs a short word at the very start of a recording,
 # so the word is spoken after a lead that is then cut off.
-LEAD = "lˈɪsən. "
+LEAD = "lˈɪsən."
+# Frames per symbol, inside the model.
+FRAMES = "/encoder/Clip_output_0"
+# Words in one reading.
+BATCH = 20
 # The bank's IPA in the symbols the American voices were trained on.
 SYMBOLS = [
     (".", ""), ("t̬", "ɾ"), ("tʃ", "ʧ"), ("dʒ", "ʤ"), ("r", "ɹ"),
@@ -53,24 +58,6 @@ def phonemes(ipa: str) -> str:
     return re.sub(rf"([ˈˌ])([^{VOWELS}ˈˌ ]*)", r"\2\1", text) + "."
 
 
-def after_lead(audio: np.ndarray) -> np.ndarray | None:
-    """What follows the last pause of 120 ms or more; None without one."""
-    frame = RATE // 100
-    level = np.array(
-        [np.abs(audio[i : i + frame]).max() for i in range(0, len(audio) - frame, frame)]
-    )
-    quiet = level < 0.02 * level.max()
-    end = len(quiet) - 1
-    while end > 0 and quiet[end]:
-        end -= 1
-    run = 0
-    for i in range(end, 0, -1):
-        run = run + 1 if quiet[i] else 0
-        if run >= 12:
-            return trim(audio[(i + run - 6) * frame :])
-    return None
-
-
 def trim(audio: np.ndarray) -> np.ndarray:
     """Cuts the silence, leaving 60 ms before and 120 ms after the word."""
     loud = np.flatnonzero(np.abs(audio) > 0.01 * np.abs(audio).max())
@@ -87,7 +74,7 @@ def heard(recognizer, audio: np.ndarray) -> str:
     stream = recognizer.create_stream()
     stream.accept_waveform(16_000, audio)
     recognizer.decode_stream(stream)
-    return re.sub(r"[^a-z' -]", "", stream.result.text.lower()).strip()
+    return re.sub(r"[^a-z0-9' -]", "", stream.result.text.lower()).strip(" -")
 
 
 def write_mp3(audio: np.ndarray, path: Path) -> None:
@@ -111,23 +98,117 @@ def write_mp3(audio: np.ndarray, path: Path) -> None:
     wav.unlink()
 
 
+def distance(a: str, b: str) -> int:
+    row = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        last, row[0] = row[0], i
+        for j, y in enumerate(b, 1):
+            last, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, last + (x != y))
+    return row[-1]
+
+
+class Studio:
+    def __init__(self, args: argparse.Namespace) -> None:
+        import sherpa_onnx
+        import onnx
+        import onnxruntime
+        from kokoro_onnx import Kokoro
+
+        # The model knows how long every symbol lasts but does not say so:
+        # its duration tensor becomes a second output, and words are cut out
+        # of a reading exactly, without looking for pauses.
+        model = onnx.load(str(args.model))
+        frames = onnx.helper.make_tensor_value_info(FRAMES, onnx.TensorProto.FLOAT, None)
+        model.graph.output.append(frames)
+        options = onnxruntime.SessionOptions()
+        options.intra_op_num_threads = args.threads
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "model.onnx"
+            onnx.save(model, path)
+            self.session = onnxruntime.InferenceSession(str(path), options)
+            self.kokoro = Kokoro.from_session(self.session, str(args.voices))
+        self.style = self.kokoro.get_voice_style(VOICE)
+        name = args.whisper.name.removeprefix("sherpa-onnx-whisper-")
+        self.recognizer = sherpa_onnx.OfflineRecognizer.from_whisper(
+            encoder=str(args.whisper / f"{name}-encoder.int8.onnx"),
+            decoder=str(args.whisper / f"{name}-decoder.int8.onnx"),
+            tokens=str(args.whisper / f"{name}-tokens.txt"),
+            language="en",
+            num_threads=args.threads,
+        )
+
+    def spelled(self, text: str) -> str:
+        """How the text sounds, without stress and length marks."""
+        sound = self.kokoro.tokenizer.phonemize(text, "en-us")
+        return re.sub(r"[ˈˌː .,]", "", sound)
+
+    def script(self, lemma: str, ipa: str) -> str:
+        """The symbols to read. A phrase without a transcription is read
+        from its spelling."""
+        if ipa:
+            return phonemes(ipa)
+        return self.kokoro.tokenizer.phonemize(lemma, "en-us").rstrip(" .") + "."
+
+    def sounds_like(self, text: str, lemma: str) -> bool:
+        """`write` may be heard as `right`, and `see` as the letter C. In a
+        longer word one sound may differ: the recogniser guesses the spelling."""
+        if not text:
+            return False
+        if text == lemma.lower():
+            return True
+        ours, theirs = self.spelled(lemma), self.spelled(text)
+        return distance(ours, theirs) <= (1 if len(ours) >= 5 else 0)
+
+    def speak(self, scripts: list[str], speed: float) -> list[np.ndarray]:
+        """The scripts in one reading, cut apart."""
+        ids = [self.kokoro.tokenizer.tokenize(script + " ") for script in scripts]
+        tokens = [0, *(i for part in ids for i in part), 0]
+        audio, frames = self.session.run(
+            None,
+            {
+                "tokens": np.array([tokens], dtype=np.int64),
+                "style": np.asarray(self.style[len(tokens) - 3], dtype=np.float32),
+                "speed": np.array([speed], dtype=np.float32),
+            },
+        )
+        audio = np.asarray(audio, dtype=np.float32).reshape(-1)
+        edges = np.concatenate([[0], np.cumsum(frames.reshape(-1))])
+        edges = (edges * len(audio) / edges[-1]).astype(int)
+        # A word is cut from the middle of the pause before it to the middle of
+        # the pause after it: the consonants at its ends start early and end
+        # late. A script ends with a period and a space, the pause.
+        pauses, at = [0], 1
+        for part in ids:
+            at += len(part)
+            pauses.append((edges[at - 2] + edges[at]) // 2)
+        return [trim(audio[a:b]) for a, b in zip(pauses, pauses[1:], strict=False)]
+
+    def together(self, words: list[tuple[str, str]]) -> list[np.ndarray | None]:
+        """Several words in one reading, much faster than one by one."""
+        parts = self.speak([LEAD, *(self.script(*word) for word in words)], SPEEDS[0])
+        return [
+            part if self.sounds_like(heard(self.recognizer, part), lemma) else None
+            for part, (lemma, _) in zip(parts[1:], words, strict=True)
+        ]
+
+    def alone(self, lemma: str, ipa: str) -> tuple[np.ndarray | None, list[str]]:
+        said = []
+        # With the lead first; the few words it spoils are tried without.
+        for lead, speed in [(lead, speed) for lead in ([LEAD], []) for speed in SPEEDS]:
+            audio = self.speak([*lead, self.script(lemma, ipa)], speed)[-1]
+            said.append(heard(self.recognizer, audio))
+            if self.sounds_like(said[-1], lemma):
+                return audio, said
+        return None, said
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     for name in ("model", "voices", "whisper", "out"):
         parser.add_argument(f"--{name}", type=Path, required=True)
+    parser.add_argument("--threads", type=int, default=2)
     args = parser.parse_args()
-
-    import sherpa_onnx
-    from kokoro_onnx import Kokoro
-
-    kokoro = Kokoro(str(args.model), str(args.voices))
-    name = args.whisper.name.removeprefix("sherpa-onnx-whisper-")
-    recognizer = sherpa_onnx.OfflineRecognizer.from_whisper(
-        encoder=str(args.whisper / f"{name}-encoder.int8.onnx"),
-        decoder=str(args.whisper / f"{name}-decoder.int8.onnx"),
-        tokens=str(args.whisper / f"{name}-tokens.txt"),
-        language="en",
-    )
+    studio = Studio(args)
 
     manifest = args.out / "words.tsv"
     rows = {}
@@ -135,46 +216,37 @@ def main() -> int:
         for line in manifest.read_text().splitlines()[1:]:
             lemma, ipa, key = line.split("\t")
             rows[lemma, ipa] = key
+    taken = set(rows.values())
     (args.out / "words").mkdir(parents=True, exist_ok=True)
 
-    def sounds_like(text: str, lemma: str) -> bool:
-        """`write` may be heard as `right`, and `see` as the letter C."""
-        speak = kokoro.tokenizer.phonemize
-        return text == lemma or speak(text, "en-us") == speak(lemma, "en-us")
-
-    failed = []
-    for line in sys.stdin.read().splitlines():
-        lemma, ipa = line.split("\t")
+    def keep(lemma: str, ipa: str, audio: np.ndarray) -> None:
         slug = re.sub(r"[^a-z0-9]+", "-", lemma.lower()).strip("-")
-        # `live` and `read` sound by meaning: a second IPA is a second file.
+        # `live` and `record` sound by meaning: a second IPA is a second file.
         key, n = f"words/{slug}", 2
-        while key in rows.values() and rows.get((lemma, ipa)) != key:
+        while key in taken:
             key, n = f"words/{slug}-{n}", n + 1
-        said = []
-        # With the lead first; the few words it spoils are tried without.
-        for lead, speed in [(lead, speed) for lead in (LEAD, "") for speed in SPEEDS]:
-            audio, _ = kokoro.create(
-                lead + phonemes(ipa),
-                voice=VOICE,
-                speed=speed,
-                lang="en-us",
-                is_phonemes=True,
-            )
-            audio = np.asarray(audio, dtype=np.float32)
-            audio = after_lead(audio) if lead else trim(audio)
-            if audio is None:
-                said.append("no pause after the lead")
-                continue
-            said.append(heard(recognizer, audio))
-            if said[-1] and sounds_like(said[-1], lemma.lower()):
-                write_mp3(audio, args.out / f"{key}.mp3")
-                rows[lemma, ipa] = key
-                break
-        else:
-            failed.append(f"{lemma} /{ipa}/: heard {said}")
+        write_mp3(audio, args.out / f"{key}.mp3")
+        taken.add(key)
+        rows[lemma, ipa] = key
 
-    body = "".join(f"{l}\t{i}\t{k}\n" for (l, i), k in sorted(rows.items()))
-    manifest.write_text("lemma\tipa_us\tfile\n" + body)
+    # `'s` and `'re` are endings, not words.
+    todo = [tuple(line.split("\t")) for line in sys.stdin.read().splitlines()]
+    todo = [w for w in todo if w not in rows and not w[0].startswith("'")]
+    failed = []
+    for start in range(0, len(todo), BATCH):
+        batch = todo[start : start + BATCH]
+        for word, audio in zip(batch, studio.together(batch), strict=True):
+            if audio is None:
+                audio, said = studio.alone(*word)
+            if audio is None:
+                failed.append(f"{word[0]} /{word[1]}/: heard {said}")
+            else:
+                keep(*word, audio)
+        # After every batch, so that an interrupted run goes on from here.
+        body = "".join(f"{l}\t{i}\t{k}\n" for (l, i), k in sorted(rows.items()))
+        manifest.write_text("lemma\tipa_us\tfile\n" + body)
+        print(f"{start + len(batch)}/{len(todo)}, {len(failed)} failed", flush=True)
+
     print(f"{len(rows)} words in {manifest}; voice {VOICE}, model {MODEL}")
     for line in failed:
         print("not added:", line)

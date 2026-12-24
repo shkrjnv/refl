@@ -67,6 +67,7 @@ describe("reader word popover", () => {
         words: [
           {
             word: "go",
+            say: [],
             senses: ["one", "two", "three", "four"].map((def) => ({
               pos: "verb" as const,
               def,
@@ -83,6 +84,31 @@ describe("reader word popover", () => {
     fireEvent.click(screen.getByRole("button", { name: /1/ }));
     expect(screen.getAllByRole("radio")).toHaveLength(4);
     expect(screen.getByText(/Open English WordNet/)).toBeTruthy();
+  });
+
+  it("says a word in each way it sounds, and names the base form", () => {
+    renderPopover(undefined, {
+      status: "ready",
+      words: [
+        {
+          word: "record",
+          senses: [],
+          say: [
+            { ipa: "ˈrek.ɚd", audio: "words/record", pos: ["noun"], only: true },
+            { ipa: "rɪˈkɔːrd", audio: "words/record-2", pos: ["verb"], only: true },
+          ],
+        },
+        { word: "his", senses: [], say: [{ audio: "words/his", pos: ["det"] }] },
+      ],
+    });
+    expect(screen.getAllByRole("button", { name: /record/ })).toHaveLength(2);
+    expect(screen.getAllByText("record")).toHaveLength(2);
+    expect(screen.getByText("/rɪˈkɔːrd/")).toBeTruthy();
+    expect(screen.getByText("verb")).toBeTruthy();
+    // The tapped word is in the title already.
+    expect(screen.getAllByText("his")).toHaveLength(1);
+    // A word with a sound and no meaning still takes the learner's own.
+    expect(screen.getByRole("textbox")).toBeTruthy();
   });
 
   it("tells no network from no such word", () => {

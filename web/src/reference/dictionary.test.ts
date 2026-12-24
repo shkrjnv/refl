@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { baseForms, ReferenceDictionary, shardName } from "./dictionary";
+import {
+  baseForms,
+  pronunciationOf,
+  recordingOf,
+  ReferenceDictionary,
+  shardName,
+} from "./dictionary";
 
 const FILES: Record<string, unknown> = {
   go: {
@@ -12,6 +18,20 @@ const FILES: Record<string, unknown> = {
       ],
     },
   },
+  re: {
+    record: {
+      word: "record",
+      senses: [
+        { pos: "noun", def: "a list" },
+        { pos: "verb", def: "write down" },
+      ],
+      say: [
+        { ipa: "N", audio: "words/record", pos: ["noun"], only: true },
+        { ipa: "V", audio: "words/record-2", pos: ["verb"], only: true },
+      ],
+    },
+  },
+  th: { the: { word: "the", say: [{ audio: "words/the", pos: ["det"] }] } },
   we: { went: { of: [["go", "verb"]] } },
   st: {
     stop: { word: "stop", senses: [{ pos: "verb", def: "come to a halt" }] },
@@ -77,6 +97,28 @@ describe("reference dictionary", () => {
     expect(go?.senses.map((sense) => sense.pos)).toEqual(["verb"]);
     const [own] = await dictionary().open.lookup("go");
     expect(own?.senses).toHaveLength(2);
+  });
+
+  it("gives a meaning its own sound", async () => {
+    const { open } = dictionary();
+    const [record] = await open.lookup("record");
+    expect(pronunciationOf(record!, "verb")?.audio).toBe("words/record-2");
+    expect(pronunciationOf(record!, "adj")).toBeUndefined();
+    const [form] = await open.lookup("recorded");
+    expect(form?.say.map((say) => say.audio)).toEqual(["words/record-2"]);
+    // A recorded word without a definition is found by itself.
+    const [the] = await open.lookup("the");
+    expect(the?.senses).toEqual([]);
+    expect(pronunciationOf(the!, "adv")?.audio).toBe("words/the");
+  });
+
+  it("finds the sound of a typed word when there is only one", async () => {
+    const { open, setDown } = dictionary();
+    expect((await recordingOf(" The ", open))?.audio).toBe("words/the");
+    expect(await recordingOf("record", open)).toBeUndefined();
+    expect(await recordingOf("recorded", open)).toBeUndefined();
+    setDown(true);
+    expect(await recordingOf("stop", open)).toBeUndefined();
   });
 
   it("does not take a built-in property for a word", async () => {

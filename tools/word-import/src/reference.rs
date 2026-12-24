@@ -134,6 +134,21 @@ pub struct Sense {
     ex: Vec<String>,
 }
 
+/// How a word sounds, as one or several parts of speech: the noun and the
+/// verb `record` differ, the noun and the verb `walk` do not.
+#[derive(Debug, PartialEq, Eq, Serialize)]
+struct Say {
+    #[serde(skip_serializing_if = "String::is_empty")]
+    ipa: String,
+    /// Path under `/audio/` without the extension.
+    audio: String,
+    pos: Vec<String>,
+    /// Other parts of speech sound differently: `desert` the noun is
+    /// recorded, the verb is not.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    only: bool,
+}
+
 #[derive(Debug, Default, Serialize)]
 struct Entry {
     /// The spelling to show: `London`, not `london`.
@@ -141,6 +156,8 @@ struct Entry {
     word: String,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     senses: Vec<Sense>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    say: Vec<Say>,
     /// The words this is an irregular form of, with the part of speech:
     /// `went` leads to the verb `go`, not to the noun.
     #[serde(skip_serializing_if = "BTreeSet::is_empty")]
@@ -154,6 +171,12 @@ pub struct Source {
     /// Level of a word and part of speech in the word catalogue: the part of
     /// speech a learner meets first is shown first.
     levels: BTreeMap<(String, String), String>,
+    /// Word, part of speech and American transcription of each catalogue row.
+    sounds: Vec<(String, String, String)>,
+    /// Word and transcription → recording.
+    recordings: BTreeMap<(String, String), String>,
+    /// Words that sound differently as different parts of speech.
+    pub differ: BTreeSet<String>,
 }
 
 impl Source {
@@ -189,8 +212,53 @@ impl Source {
             if let (Some(word), Some(pos), Some(level)) =
                 (fields.next(), fields.next(), fields.next())
             {
+                let ipa = fields.nth(1).unwrap_or_default();
+                self.sounds
+                    .push((word.to_owned(), pos.to_owned(), ipa.to_owned()));
                 self.levels
                     .insert((word.to_lowercase(), pos.to_owned()), level.to_owned());
+            }
+        }
+    }
+
+    /// Reads `content/audio/words.tsv`.
+    pub fn add_recordings(&mut self, tsv: &str) {
+        for line in tsv.lines().skip(1) {
+            if let [word, ipa, key] = line.split('\t').collect::<Vec<_>>()[..] {
+                self.recordings
+                    .insert((word.to_owned(), ipa.to_owned()), key.to_owned());
+            }
+        }
+    }
+
+    /// The recorded words of the catalogue. Some have no definition here:
+    /// `WordNet` has no `the` and no `with`.
+    fn add_sounds(
+        &self,
+        out: &mut BTreeMap<String, BTreeMap<String, Entry>>,
+        clean: impl Fn(&str) -> bool,
+    ) {
+        for (word, pos, ipa) in &self.sounds {
+            let key = word.to_lowercase();
+            let Some(audio) = self.recordings.get(&(word.clone(), ipa.clone())) else {
+                continue;
+            };
+            if !clean(&key) {
+                continue;
+            }
+            let entry = out.entry(shard(&key)).or_default().entry(key).or_default();
+            if entry.word.is_empty() {
+                entry.word.clone_from(word);
+            }
+            if let Some(say) = entry.say.iter_mut().find(|s| s.audio == *audio) {
+                say.pos.push(pos.clone());
+            } else {
+                entry.say.push(Say {
+                    ipa: ipa.clone(),
+                    audio: audio.clone(),
+                    pos: vec![pos.clone()],
+                    only: self.differ.contains(word),
+                });
             }
         }
     }
@@ -293,12 +361,13 @@ impl Source {
                 }
             }
         }
+        self.add_sounds(&mut out, clean);
         // A word may lose every sense above; then it is not in the dictionary.
         for words in out.values_mut() {
             for (word, entry) in words.iter_mut() {
                 self.sort_senses(word, &mut entry.senses);
             }
-            words.retain(|_, e| !e.senses.is_empty() || !e.of.is_empty());
+            words.retain(|_, e| !(e.senses.is_empty() && e.of.is_empty() && e.say.is_empty()));
         }
         let defined = out
             .values()
@@ -392,6 +461,36 @@ mod tests {
         let body = &source.files().0["ru"];
         let at = |pos: &str| body.find(pos).unwrap();
         assert!(at("verb") < at("noun") && at("noun") < at("adj"), "{body}");
+    }
+
+    #[test]
+    fn a_recording_goes_with_its_part_of_speech() {
+        let mut source = Source::default();
+        source
+            .add_entries("record:\n  n:\n    sense:\n    - synset: 1\n")
+            .unwrap();
+        source.add_synsets("'1':\n  definition:\n  - x\n").unwrap();
+        source.add_catalogue(
+            "word\tpos\tlevel\trank\tipa_us\tforms\n\
+             record\tnoun\tA2\t1\tN\t\nrecord\tverb\tA2\t1\tV\t\n\
+             the\tdeterminer\tA1\t1\tT\t\nthe\tadverb\tA1\t1\tT\t\n\
+             silent\tadj\tB1\t1\tS\t\n",
+        );
+        source.add_recordings(
+            "lemma\tipa_us\tfile\nrecord\tN\twords/record\n\
+             record\tV\twords/record-2\nthe\tT\twords/the\n",
+        );
+        source.differ.insert("record".to_owned());
+        let (files, _) = source.files();
+        assert_eq!(files.keys().collect::<Vec<_>>(), ["re", "th"]);
+        assert_eq!(
+            files["re"],
+            r#"{"record":{"word":"record","senses":[{"pos":"noun","def":"x"}],"say":[{"ipa":"N","audio":"words/record","pos":["noun"],"only":true},{"ipa":"V","audio":"words/record-2","pos":["verb"],"only":true}]}}"#
+        );
+        assert_eq!(
+            files["th"],
+            r#"{"the":{"word":"the","say":[{"ipa":"T","audio":"words/the","pos":["determiner","adverb"]}]}}"#
+        );
     }
 
     #[test]

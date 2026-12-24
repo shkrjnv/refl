@@ -324,32 +324,10 @@ fn usage_error(msg: &str) -> ExitCode {
     ExitCode::from(2)
 }
 
-/// `content-build words --to-speak <content-dir>`: the words without a
-/// recording of their transcription, for `tools/speech/words.py`.
-fn to_speak_command(content: &std::path::Path) -> ExitCode {
-    let opts = Options::new(content);
-    let words = build_with_content(&opts).and_then(|(_, loaded)| {
-        let recordings = content_build::speech::Recordings::load(&opts.audio_root)
-            .map_err(std::io::Error::other)?;
-        Ok(content_build::speech::missing(&loaded, &recordings))
-    });
-    match words {
-        Ok(words) => {
-            for (lemma, ipa) in words {
-                println!("{lemma}\t{ipa}");
-            }
-            ExitCode::SUCCESS
-        }
-        Err(e) => {
-            eprintln!("content-build: {e}");
-            ExitCode::from(2)
-        }
-    }
-}
-
 /// `content-build words [--catalogue <tsv>] [--next <n>] [--level <level>] <content-dir>`:
 /// the bank against the word catalogue; with `--next`, drafts of the next
-/// words to write instead.
+/// words to write instead; with `--to-speak`, the words without a recording,
+/// for `tools/speech/words.py`.
 fn words_command(mut args: impl Iterator<Item = std::ffi::OsString>) -> ExitCode {
     let (mut content, mut catalogue) = (None, PathBuf::from("data/words.tsv"));
     let (mut next, mut level, mut to_speak) = (None, "A1".to_owned(), false);
@@ -378,9 +356,6 @@ fn words_command(mut args: impl Iterator<Item = std::ffi::OsString>) -> ExitCode
     let Some(content) = content else {
         return usage_error("missing content directory");
     };
-    if to_speak {
-        return to_speak_command(&content);
-    }
     let entries = match std::fs::read_to_string(&catalogue)
         .map_err(|e| e.to_string())
         .and_then(|text| content_build::words::parse_catalogue(&text))
@@ -398,6 +373,19 @@ fn words_command(mut args: impl Iterator<Item = std::ffi::OsString>) -> ExitCode
             return ExitCode::from(2);
         }
     };
+    if to_speak {
+        let recordings = match content_build::speech::Recordings::load(&content.join("audio")) {
+            Ok(recordings) => recordings,
+            Err(e) => {
+                eprintln!("content-build: {e}");
+                return ExitCode::from(2);
+            }
+        };
+        for (lemma, ipa) in content_build::speech::missing(&loaded, &entries, &recordings) {
+            println!("{lemma}\t{ipa}");
+        }
+        return ExitCode::SUCCESS;
+    }
     let report = content_build::words::word_report(&loaded, &entries);
     match next {
         Some(n) => print!(

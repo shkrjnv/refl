@@ -6,7 +6,11 @@ import {
 } from "react";
 
 import type { LexemeSense } from "../generated/core/LexemeSense";
-import type { ReferenceWord } from "../reference/dictionary";
+import {
+  isReferencePos,
+  type Pronunciation,
+  type ReferenceWord,
+} from "../reference/dictionary";
 import type { Locale } from "../i18n";
 import { useTranslation } from "../i18n";
 import { SpeakButton } from "./SpeakButton";
@@ -45,6 +49,38 @@ export interface ReaderWordPopoverProps {
   inVocabulary: boolean;
   onAdd: () => void;
   onClose: () => void;
+}
+
+interface Spoken extends Pronunciation {
+  word: string;
+}
+
+/** Each recording once, with its word when that is not the tapped form, and
+ * its part of speech when others sound differently. */
+function Pronunciations({ items, tapped }: { items: Spoken[]; tapped: string }) {
+  const { t } = useTranslation();
+  return (
+    <ul className="reader-word-sounds" lang="en">
+      {items.map((item) => (
+        <li key={item.audio}>
+          <SpeakButton audioKey={item.audio} word={item.word} />
+          <span>
+            {item.word.toLowerCase() === tapped.toLowerCase() ? null : (
+              <strong>{item.word}</strong>
+            )}
+            {item.ipa ? <span className="reader-word-ipa">/{item.ipa}/</span> : null}
+            {item.only ? (
+              <small>
+                {item.pos
+                  .flatMap((pos) => (isReferencePos(pos) ? [t(`vocab-pos-${pos}`)] : []))
+                  .join(", ")}
+              </small>
+            ) : null}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 type Placement = "above" | "below";
@@ -86,6 +122,16 @@ export function ReaderWordPopover({
     !sense && reference.status === "ready"
       ? reference.words.flatMap((entry) =>
           entry.senses.map((item) => ({ ...item, word: entry.word })),
+        )
+      : [];
+  const ipa = sense ? sense.ipa_us || sense.ipa_uk : null;
+  const spoken: Spoken[] = sense
+    ? sense.audio_key
+      ? [{ word: lemma ?? word, ipa: ipa ?? "", audio: sense.audio_key, pos: [] }]
+      : []
+    : reference.status === "ready"
+      ? reference.words.flatMap((entry) =>
+          entry.say.map((say) => ({ ...say, word: entry.word })),
         )
       : [];
   const shownSenses = expanded ? senses : senses.slice(0, SHOWN_SENSES);
@@ -176,13 +222,7 @@ export function ReaderWordPopover({
       />
       <div className="reader-word-body">
         <header className="reader-word-head">
-          <div className="reader-word-title">
-            <h3>{word}</h3>
-            {/* The recording says the base form, so a form has no button. */}
-            {sense && lemma?.toLowerCase() === word.toLowerCase() ? (
-              <SpeakButton audioKey={sense.audio_key} word={word} />
-            ) : null}
-          </div>
+          <h3>{word}</h3>
           <button
             type="button"
             className="reader-word-close"
@@ -192,11 +232,13 @@ export function ReaderWordPopover({
             <StudioIcon name="close" size={18} />
           </button>
         </header>
+        {spoken.length > 0 ? (
+          <Pronunciations items={spoken} tapped={word} />
+        ) : ipa ? (
+          <p className="vocab-ipa">/{ipa}/</p>
+        ) : null}
         {sense ? (
           <>
-            {sense.ipa_us || sense.ipa_uk ? (
-              <p className="vocab-ipa">/{sense.ipa_us || sense.ipa_uk}/</p>
-            ) : null}
             <p>{sense.definition_en}</p>
             {locale === "uz" && sense.gloss_uz ? (
               <p className="vocab-gloss">{sense.gloss_uz}</p>

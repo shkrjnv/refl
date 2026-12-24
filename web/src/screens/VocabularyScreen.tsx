@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 
 import { IellaTip } from "../components/IellaTip";
+import { recordingOf } from "../reference/dictionary";
 import { SpeakButton } from "../components/SpeakButton";
 import { NotesPanel } from "../components/NotesPanel";
 import { StudioIcon } from "../components/StudioIcons";
@@ -188,7 +189,7 @@ export function VocabularyScreen({
         forms: [record.lemma],
         collocations: record.collocations,
         ipa: record.ipa ?? "",
-        audioKey: null,
+        audioKey: record.audio_key ?? null,
         card: records.lexicalCards[record.custom_id]?.recognize ?? null,
         custom: record,
         bundleId: null,
@@ -279,6 +280,10 @@ export function VocabularyScreen({
     setError(null);
     try {
       const match = content.senseForForm(form.lemma);
+      const edited = form.id ? records.customLexemes[form.id] : undefined;
+      const sameWord = edited?.lemma === form.lemma.trim() ? edited : undefined;
+      const said =
+        match || sameWord?.audio_key ? undefined : await recordingOf(form.lemma);
       const next = await recordsWriter.saveCustomWord(stateJson, {
         customId: form.id,
         lemma: form.lemma,
@@ -292,6 +297,22 @@ export function VocabularyScreen({
               bundleLexemeId: match.sense.id,
               ipa: match.sense.ipa_us || match.sense.ipa_uk,
               audioKey: match.sense.audio_key,
+            }
+          : {
+              // The event replaces the whole record: what the form does not
+              // show has to be sent again.
+              pos: sameWord?.pos ?? undefined,
+              ipa: sameWord?.ipa || said?.ipa,
+              audioKey: sameWord?.audio_key || said?.audio,
+            }),
+        ...(edited ? { source: edited.source } : {}),
+        ...(edited?.context
+          ? {
+              context: {
+                text: edited.context.text,
+                bookId: edited.context.book_id ?? undefined,
+                sentenceId: edited.context.sentence_id ?? undefined,
+              },
             }
           : {}),
       });

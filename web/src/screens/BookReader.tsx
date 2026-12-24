@@ -25,7 +25,7 @@ import type { LoadedBook } from "../prototype/books";
 import type { PrototypeContent } from "../prototype/content";
 import { localizedText } from "../prototype/content";
 import { noteTitle } from "../prototype/notes";
-import { referenceDictionary } from "../reference/dictionary";
+import { pronunciationOf, referenceDictionary } from "../reference/dictionary";
 import {
   activeMarks,
   activeNotes,
@@ -249,7 +249,9 @@ export function BookReader({
         }
         setReference({ status: "ready", words });
         // The usual meaning comes first; the learner may pick another.
-        setCustomDefinition(words[0]?.senses[0]?.def ?? "");
+        setCustomDefinition(
+          words.find((entry) => entry.senses.length > 0)?.senses[0]?.def ?? "",
+        );
       },
       () => {
         if (!stale) {
@@ -635,15 +637,16 @@ export function BookReader({
         setError(t("reader-definition-required"));
         return;
       }
+      // `went` is saved as `go` when that is where the meaning came from.
+      const found = (
+        !sense && reference.status === "ready" ? reference.words : []
+      )
+        .flatMap((entry) => entry.senses.map((item) => ({ entry, item })))
+        .find(({ item }) => item.def === definition);
+      const said = found && pronunciationOf(found.entry, found.item.pos);
       const next = await recordsWriter.saveCustomWord(stateJson, {
-        // `went` is saved as `go` when that is where the meaning came from.
-        lemma:
-          (reference.status === "ready" &&
-            !sense &&
-            reference.words.find((entry) =>
-              entry.senses.some((item) => item.def === definition),
-            )?.word) ||
-          word.text,
+        lemma: found?.entry.word ?? word.text,
+        pos: sense ? undefined : found?.item.pos,
         definitionEn: definition,
         glossUz: sense?.gloss_uz ?? "",
         glossRu: sense?.gloss_ru ?? "",
@@ -655,7 +658,9 @@ export function BookReader({
               ipa: sense.ipa_us || sense.ipa_uk,
               audioKey: sense.audio_key,
             }
-          : {}),
+          : said
+            ? { ipa: said.ipa, audioKey: said.audio }
+            : {}),
         context: {
           text: word.sentence.text,
           bookId: book.meta.id,
