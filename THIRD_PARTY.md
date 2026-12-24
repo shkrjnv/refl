@@ -25,6 +25,16 @@ Every dataset, dictionary, voice or model that refl uses but did not write is li
 | What it requires | the copyright and permission notices appear with every copy of the word list and in supporting documentation; the UKACD notice must be displayed prominently with the text of its license. Nothing restricts commercial use, and the lexicon does not make our content a derivative work |
 | How we comply | `licenses/SCOWL.txt` lives in the repository; the server serves it next to every lexicon file, and the client shows it on its licenses screen (both from stage 1, when the lexicon is first shipped to devices) |
 
+## Word frequency ranks
+
+| | |
+| --- | --- |
+| What | `frequency_dictionary_en_82_765.txt` from SymSpell by Wolf Garbe, as shipped in the Python package `symspellpy` 6.10.2: English words with counts from Google Books Ngram, cut to the words of SCOWL |
+| Used for | the number `frequency_rank` of the words in `content/lexemes/a1-1.ncl`: the position of the word in that list |
+| How it is changed | only the position is taken; neither the list nor its counts are in the repository |
+| License | the package is MIT; Google Books Ngram data is CC BY 3.0 |
+| What it requires | attribution, given here |
+
 ## Graded readers
 
 | | |

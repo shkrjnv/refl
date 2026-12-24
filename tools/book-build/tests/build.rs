@@ -29,6 +29,43 @@ fn content_bundle(dir: &Path, tag: &str) -> PathBuf {
     path
 }
 
+/// A copy of the content with every word reviewed in English: which words
+/// reach the real bundle follows the review state, which tests do not read
+/// (docs/02).
+fn content_with_words() -> PathBuf {
+    fn copy(from: &Path, to: &Path) {
+        std::fs::create_dir_all(to).unwrap();
+        for entry in std::fs::read_dir(from).unwrap() {
+            let entry = entry.unwrap();
+            let target = to.join(entry.file_name());
+            if entry.file_type().unwrap().is_dir() {
+                copy(&entry.path(), &target);
+            } else {
+                std::fs::copy(entry.path(), target).unwrap();
+            }
+        }
+    }
+    let root = unique("content");
+    copy(&repo().join("content"), &root);
+    let opts = content_build::Options::new(&root);
+    let (content, diags) = content_build::load::load(&opts.content, &opts.nickel).unwrap();
+    assert!(diags.is_empty(), "{diags:?}");
+    let words = content_build::review::covered(&content)
+        .into_iter()
+        .filter(|c| c.lang == refl_core::value::Lang::En && c.key.starts_with("sense:"))
+        .map(|c| c.key)
+        .collect();
+    content_build::ledger::mark_reviewed(
+        &content,
+        &opts.reviews,
+        "test",
+        refl_core::value::Lang::En,
+        &content_build::ledger::Selection::Records(words),
+    )
+    .unwrap();
+    root
+}
+
 fn options(bundle: &Path, tag: &str) -> Options {
     let root = repo();
     let mut opts = Options::new(root.join("tools/book-build/tests/fixtures/books"));
@@ -42,7 +79,9 @@ fn options(bundle: &Path, tag: &str) -> Options {
 #[allow(clippy::assert_is_empty)]
 #[test]
 fn the_graded_readers_are_deterministic_and_linked() {
-    let bundle_path = content_bundle(&repo().join("content"), "linked");
+    let content = content_with_words();
+    let bundle_path = content_bundle(&content, "linked");
+    std::fs::remove_dir_all(&content).unwrap();
     let bundle: refl_core::bundle::Bundle =
         serde_json::from_slice(&std::fs::read(&bundle_path).unwrap()).unwrap();
     let senses: BTreeSet<LexemeId> = bundle

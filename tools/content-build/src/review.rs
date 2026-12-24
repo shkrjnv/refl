@@ -37,7 +37,8 @@ pub struct ReviewFiles {
     pub tasks: String,
     /// `hashes.txt`.
     pub hashes: String,
-    /// `topics/<lang>/<kc>.md` and `topics/<lang>/README.md`.
+    /// `topics/<lang>/<kc>.md`, `topics/<lang>/README.md` and
+    /// `words/<file>.md`.
     pub topics: Vec<(PathBuf, String)>,
 }
 
@@ -129,6 +130,7 @@ fn reviewed(reviews: &LangReviews, lang: Lang) -> bool {
 ///
 /// # Panics
 /// Never: writing to a `String` does not fail.
+#[allow(clippy::too_many_lines)] // one record kind after another
 pub fn review_files(root: &Path, content: &Content) -> ReviewFiles {
     let mut sources = Sources::new(root);
     let mut queue = Queue::new();
@@ -214,6 +216,20 @@ pub fn review_files(root: &Path, content: &Content) -> ReviewFiles {
         }
     }
 
+    for e in &content.lexemes {
+        for sense in &e.value.senses {
+            for lang in LANGS {
+                let text = sense.covered_text(lang)[0];
+                if text.is_empty() || reviewed(&sense.review, lang) {
+                    continue;
+                }
+                let place = sources.place(&e.file, &[text]);
+                let what = format!("word {}: {}", e.value.lemma, quote(text));
+                push_entry(&mut queue, lang, format!("{}#word", sense.id), place, what);
+            }
+        }
+    }
+
     let mut out = String::new();
     for lang in LANGS {
         let _ = writeln!(out, "== {}", name(lang));
@@ -229,7 +245,10 @@ pub fn review_files(root: &Path, content: &Content) -> ReviewFiles {
         queue: out,
         tasks: tasks_file(content),
         hashes: hashes_file(content),
-        topics: topic_files(content),
+        topics: topic_files(content)
+            .into_iter()
+            .chain(word_files(content))
+            .collect(),
     }
 }
 
@@ -238,7 +257,7 @@ pub fn review_files(root: &Path, content: &Content) -> ReviewFiles {
 #[derive(Debug)]
 pub struct Covered<'a> {
     /// `explanation:<id>`, `instruction:<id>`, `kc:<id>`, `misconception:<id>`,
-    /// `item:<id>`, or `group:<name>` for a shared task review.
+    /// `item:<id>`, `sense:<id>`, or `group:<name>` for a shared task review.
     pub key: String,
     pub lang: Lang,
     pub file: PathBuf,
@@ -250,6 +269,7 @@ pub struct Covered<'a> {
 /// Every review-covered text of the content, hashed in the fixed order of
 /// `docs/02-layer1-content.md`, «Вычитка и показ». Records without text in
 /// a language are left out.
+#[allow(clippy::too_many_lines)] // one record kind after another
 pub fn covered(content: &Content) -> Vec<Covered<'_>> {
     fn push<'a>(
         out: &mut Vec<Covered<'a>>,
@@ -315,6 +335,19 @@ pub fn covered(content: &Content) -> Vec<Covered<'_>> {
                 &e.value.covered_text(lang),
                 reviews,
             );
+        }
+        for e in &content.lexemes {
+            for sense in &e.value.senses {
+                let reviews = sense.review.get(lang).into_iter().collect();
+                push(
+                    &mut out,
+                    format!("sense:{}", sense.id),
+                    lang,
+                    &e.file,
+                    &sense.covered_text(lang),
+                    reviews,
+                );
+            }
         }
         // Items: alone, or together with the others of their group, in id order.
         let mut groups: BTreeMap<String, Vec<&Sourced<Item>>> = BTreeMap::new();
@@ -634,6 +667,60 @@ pub fn topic(content: &Content, kc: &KcId, lang: Lang) -> Topic {
         text,
         done,
     }
+}
+
+/// `words/<file>.md`: the words of one file of `lexemes/`, all languages
+/// together, with the commands that confirm them.
+#[must_use]
+pub fn word_files(content: &Content) -> Vec<(PathBuf, String)> {
+    let mut files: BTreeMap<String, String> = BTreeMap::new();
+    for e in &content.lexemes {
+        let stem = e
+            .file
+            .file_stem()
+            .map_or_else(String::new, |s| s.to_string_lossy().into_owned());
+        let text = files.entry(stem.clone()).or_insert_with(|| {
+            let mut head = format!(
+                "# Words: {stem}\n\nRead every word, then confirm each language you have read:\n\n"
+            );
+            for lang in ["en", "ru", "uz"] {
+                let _ = writeln!(
+                    head,
+                    "    just mark-reviewed --by <your name> --lang {lang} words:{stem}"
+                );
+            }
+            head
+        });
+        let w = &e.value;
+        for sense in &w.senses {
+            let _ = writeln!(
+                text,
+                "\n## {} ({}) [{}] /{}/, US /{}/\n\n`{}`\n",
+                w.lemma,
+                format!("{:?}", w.pos).to_lowercase(),
+                status_label(sense.review.get(Lang::En)),
+                sense.ipa_uk,
+                sense.ipa_us,
+                sense.id
+            );
+            if !w.forms.is_empty() {
+                let _ = writeln!(text, "- Forms: {}", w.forms.join(", "));
+            }
+            let _ = writeln!(text, "- Definition: {}", sense.definition_en);
+            for (lang, gloss) in [(Lang::Ru, &sense.gloss_ru), (Lang::Uz, &sense.gloss_uz)] {
+                let label = status_label(sense.review.get(lang));
+                let _ = writeln!(text, "- {} [{label}]: {gloss}", name(lang));
+            }
+            for x in &sense.examples {
+                let _ = writeln!(text, "- Example: {}", x.text);
+            }
+            let _ = writeln!(text, "- Phrases: {}", sense.collocations.join("; "));
+        }
+    }
+    files
+        .into_iter()
+        .map(|(stem, text)| (PathBuf::from(format!("words/{stem}.md")), text))
+        .collect()
 }
 
 /// Every topic (KCs that are not observed-only) in every language, and an

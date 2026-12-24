@@ -146,8 +146,10 @@ unless `just book-relock` is run explicitly.
   explanations v2 and the markup-only `*…*` fixes reset their reviews until
   Hara re-reads them. content-build checks the explanation markup
   (`english-outside-markup`, `markup-unbalanced`).
-- 13 reviewed A1–A2 starter lexemes with senses, definitions, glosses,
-  examples, collocations and IPA.
+- 61 lexemes with senses, definitions, glosses, examples, collocations and
+  IPA: 13 starter words and 48 A1 words that the grammar tasks use most. All
+  are draft until read (`words:a1-starter`, `words:a1-1`), so the bundle holds
+  none; with them, 408 of 510 tasks contain a word of the bank.
 - Three public-domain graded readers at A1, A2 and B1 (`book.aesop-lion-mouse`,
   `book.aesop-north-wind-sun`, `book.ohenry-gift-magi`), compiled with stable
   chapter/paragraph/sentence/token ids and attributed in `THIRD_PARTY.md`.
