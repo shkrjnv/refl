@@ -570,6 +570,14 @@ in
               try_files $uri =404;
             '';
           };
+          # The reference dictionary: a missing file means «no such word»,
+          # not a page of the app.
+          "/reference/" = {
+            extraConfig = ''
+              add_header Cache-Control "public, max-age=604800";
+              try_files $uri =404;
+            '';
+          };
           "= /index.html" = {
             extraConfig = ''
               add_header Cache-Control "no-cache";

@@ -153,6 +153,8 @@ unless `just book-relock` is run explicitly.
   forms (`tools/word-import`), orders the words still to write: `just words`,
   `just words-next`. The tasks use 357 more A1 words that need a card, and 64
   words above the level of their task.
+- The reference dictionary, 151,379 words of Open English WordNet in 695
+  files under `/reference/`, opens on a tapped reader word that has no card.
 - Three public-domain graded readers at A1, A2 and B1 (`book.aesop-lion-mouse`,
   `book.aesop-north-wind-sun`, `book.ohenry-gift-magi`), compiled with stable
   chapter/paragraph/sentence/token ids and attributed in `THIRD_PARTY.md`.

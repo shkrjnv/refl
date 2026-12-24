@@ -12,3 +12,6 @@ CLAUDE.md
 # visual-diff.mjs and screens.mjs output
 web/scripts/visual-output/
 web/scripts/screens-output/
+
+# The reference dictionary, built by `just reference`
+web/public/reference/

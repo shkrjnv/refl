@@ -6,6 +6,7 @@ import {
 } from "react";
 
 import type { LexemeSense } from "../generated/core/LexemeSense";
+import type { ReferenceWord } from "../reference/dictionary";
 import type { Locale } from "../i18n";
 import { useTranslation } from "../i18n";
 import { StudioIcon } from "./StudioIcons";
@@ -19,10 +20,20 @@ export interface ReaderWordAnchor {
   left: number;
 }
 
+/** What the reference dictionary says about a word outside the bank. */
+export type ReferenceState =
+  | { status: "loading" }
+  | { status: "failed" }
+  | { status: "ready"; words: ReferenceWord[] };
+
+/** Definitions shown before «show more». */
+const SHOWN_SENSES = 3;
+
 export interface ReaderWordPopoverProps {
   word: string;
   anchor: ReaderWordAnchor;
   sense: LexemeSense | null;
+  reference: ReferenceState;
   locale: Locale;
   sentenceText: string;
   customDefinition: string;
@@ -53,6 +64,7 @@ export function ReaderWordPopover({
   word,
   anchor,
   sense,
+  reference,
   locale,
   sentenceText,
   customDefinition,
@@ -65,6 +77,14 @@ export function ReaderWordPopover({
   const { t } = useTranslation();
   const panelRef = useRef<HTMLElement | null>(null);
   const [layout, setLayout] = useState<PopoverLayout | null>(null);
+  const [expanded, setExpanded] = useState(false);
+  const senses =
+    !sense && reference.status === "ready"
+      ? reference.words.flatMap((entry) =>
+          entry.senses.map((item) => ({ ...item, word: entry.word })),
+        )
+      : [];
+  const shownSenses = expanded ? senses : senses.slice(0, SHOWN_SENSES);
 
   // Measure the rendered card and choose the side with room, so the card
   // never sits on top of the word it explains and never leaves the viewport.
@@ -123,6 +143,8 @@ export function ReaderWordPopover({
     anchor.top,
     customDefinition,
     sense,
+    reference,
+    expanded,
   ]);
 
   const style: CSSProperties = layout
@@ -173,14 +195,62 @@ export function ReaderWordPopover({
               <p className="vocab-gloss">{sense.gloss_ru}</p>
             ) : null}
           </>
+        ) : senses.length > 0 ? (
+          <fieldset className="reader-reference">
+            <legend>{t("reader-reference-title")}</legend>
+            {shownSenses.map((item, index) => (
+              <label key={`${item.word}-${index}`}>
+                <input
+                  type="radio"
+                  name="reader-reference"
+                  checked={customDefinition === item.def}
+                  onChange={() => onCustomDefinitionChange(item.def)}
+                />
+                <span lang="en">
+                  <small>
+                    {item.word} · {t(`vocab-pos-${item.pos}`)}
+                  </small>
+                  {item.def}
+                  {item.ex?.[0] ? <em>{item.ex[0]}</em> : null}
+                </span>
+              </label>
+            ))}
+            {senses.length > shownSenses.length ? (
+              <button
+                type="button"
+                className="reader-reference-more"
+                onClick={() => setExpanded(true)}
+              >
+                {t("reader-reference-more", {
+                  count: senses.length - shownSenses.length,
+                })}
+              </button>
+            ) : null}
+            <a
+              className="reader-reference-source"
+              href="https://en-word.net/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open English WordNet, CC BY 4.0
+            </a>
+          </fieldset>
         ) : (
-          <p className="reader-word-hint">{t("reader-not-in-dictionary")}</p>
+          <p className="reader-word-hint">
+            {t(
+              reference.status === "loading"
+                ? "reader-reference-loading"
+                : reference.status === "failed"
+                  ? "reader-reference-failed"
+                  : "reader-not-in-dictionary",
+            )}
+          </p>
         )}
         <figure className="reader-word-example">
           <figcaption>{t("reader-word-example")}</figcaption>
           <blockquote lang="en">{sentenceText}</blockquote>
         </figure>
-        {sense ? null : (
+        {sense || senses.length > 0 || reference.status === "loading" ? null : (
           <label className="field reader-word-field">
             <span>{t("vocab-form-definition")}</span>
             <textarea

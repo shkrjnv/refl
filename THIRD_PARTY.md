@@ -48,6 +48,17 @@ Every dataset, dictionary, voice or model that refl uses but did not write is li
 
 The Octanove C1/C2 list published beside CEFR-J is CC BY-SA 4.0 and is not used.
 
+## Reference dictionary
+
+| | |
+| --- | --- |
+| What | [Open English WordNet](https://github.com/globalwordnet/english-wordnet), the revision pinned in `flake.lock` |
+| Used for | definitions and examples of words outside the lexical bank, shown when a learner taps a word in the reader ([docs/16](docs/16-vocabulary-library-notes-graph.md), «Справочник») |
+| How it is changed | `tools/word-import reference` keeps up to five senses per part of speech and two examples, reorders the parts of speech, leaves out obscene, insulting, slang and sexually explicit senses, and cuts the result into small JSON files |
+| License | CC BY 4.0; derived from Princeton WordNet, © Princeton University |
+| What it requires | attribution, a link to the license and a note of changes |
+| How we comply | this record, and the source and license under every list of definitions in the client |
+
 ## Graded readers
 
 | | |

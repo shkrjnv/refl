@@ -292,6 +292,11 @@ words:
 words-next count="50" level="A1":
     cargo run --locked --quiet -p content-build -- words --next {{count}} --level {{level}} content
 
+# Build the reference dictionary for local development into web/public/reference/
+reference:
+    rm -rf web/public/reference
+    cp -rL --no-preserve=mode "$(nix build --no-link --print-out-paths .#reference)" web/public/reference
+
 # Check content/ and write the bundle to target/bundle.json
 content:
     cargo run --locked --quiet -p content-build -- content --out target/bundle.json

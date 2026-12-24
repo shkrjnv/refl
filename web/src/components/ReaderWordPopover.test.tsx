@@ -4,21 +4,26 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { I18nProvider } from "../i18n";
-import { ReaderWordPopover } from "./ReaderWordPopover";
+import { ReaderWordPopover, type ReferenceState } from "./ReaderWordPopover";
 
 afterEach(cleanup);
 
-function renderPopover(onClose = vi.fn()) {
+function renderPopover(
+  onClose = vi.fn(),
+  reference: ReferenceState = { status: "ready", words: [] },
+  onDefinition: (value: string) => void = () => undefined,
+) {
   render(
     <I18nProvider initialLocale="en">
       <ReaderWordPopover
         word="his"
         anchor={{ top: 100, right: 130, bottom: 120, left: 100 }}
         sense={null}
+        reference={reference}
         locale="en"
         sentenceText="A lion is in his house."
         customDefinition=""
-        onCustomDefinitionChange={() => undefined}
+        onCustomDefinitionChange={onDefinition}
         busy={false}
         inVocabulary={false}
         onAdd={() => undefined}
@@ -50,5 +55,38 @@ describe("reader word popover", () => {
     const close = screen.getByRole("button", { name: "Close word card" });
     fireEvent.click(close);
     expect(onClose).toHaveBeenCalled();
+  });
+
+  it("offers the meanings of the reference dictionary and names the source", () => {
+    const onDefinition = vi.fn();
+    renderPopover(
+      undefined,
+      {
+        status: "ready",
+        words: [
+          {
+            word: "go",
+            senses: ["one", "two", "three", "four"].map((def) => ({
+              pos: "verb" as const,
+              def,
+            })),
+          },
+        ],
+      },
+      onDefinition,
+    );
+    expect(screen.getAllByRole("radio")).toHaveLength(3);
+    expect(screen.queryByRole("textbox")).toBeNull();
+    fireEvent.click(screen.getByRole("radio", { name: /two/ }));
+    expect(onDefinition).toHaveBeenCalledWith("two");
+    fireEvent.click(screen.getByRole("button", { name: /1/ }));
+    expect(screen.getAllByRole("radio")).toHaveLength(4);
+    expect(screen.getByText(/Open English WordNet/)).toBeTruthy();
+  });
+
+  it("tells no network from no such word", () => {
+    renderPopover(undefined, { status: "failed" });
+    expect(screen.getByText(/could not be loaded/)).toBeTruthy();
+    expect(screen.getByRole("textbox")).toBeTruthy();
   });
 });
