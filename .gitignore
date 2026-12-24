@@ -2,7 +2,7 @@ target/
 node_modules/
 web/dist/
 web/src/generated/wasm/
-result*
+/result*
 .direnv/
 .env
 CLAUDE.md
