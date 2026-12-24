@@ -1385,6 +1385,7 @@ export function BookReader({
           word={word.text}
           anchor={word.anchor}
           sense={currentSense?.sense ?? null}
+          lemma={currentSense?.lexeme.lemma ?? null}
           reference={reference}
           locale={locale}
           sentenceText={word.sentence.text}

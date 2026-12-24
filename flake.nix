@@ -172,6 +172,7 @@
             ${content-build}/bin/content-build ${./content} --locked \
               --nickel ${pkgs.nickel}/bin/nickel \
               --scowl ${pkgs.scowl}/share/dict \
+              --catalogue ${./data/words.tsv} \
               --out $out/bundle.json > $out/report.txt \
               || { cat $out/report.txt; exit 1; }
           '';
@@ -304,6 +305,8 @@
                   cp -r ${wasm-web}/. src/generated/wasm/
                   mkdir -p public/reference
                   cp -r ${reference}/. public/reference/
+                  mkdir -p public/audio
+                  cp -r ${./content/audio/words} public/audio/words
                   pnpm build
                   runHook postBuild
                 '';

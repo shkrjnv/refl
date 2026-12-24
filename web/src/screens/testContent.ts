@@ -73,6 +73,12 @@ export function testContent(
               collocations: ["a black cat", "feed the cat"],
               ipa_uk: "kæt",
               ipa_us: "kæt",
+              audio_key: "words/cat",
+              sentences: [
+                "The cat is black.",
+                "Cats are clever animals.",
+                "Look at the cat.",
+              ],
               review: {
                 en: { status: "reviewed" },
                 ru: { status: "reviewed" },

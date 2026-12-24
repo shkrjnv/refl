@@ -16,6 +16,11 @@ id: LexemeId,
  */
 definition_en: string, gloss_uz: string, gloss_ru: string, examples: Array<LexemeExample>, collocations: Array<string>, ipa_uk: string, ipa_us: string, audio_key?: string, 
 /**
+ * More sentences with the word, from the tasks of the course. Filled by
+ * the content build, never written by hand (docs/16, «Примеры»).
+ */
+sentences?: Array<string>, 
+/**
  * Review of the definition and glosses per language.
  */
 review: LangReviews, };

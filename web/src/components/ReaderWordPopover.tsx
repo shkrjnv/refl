@@ -9,6 +9,7 @@ import type { LexemeSense } from "../generated/core/LexemeSense";
 import type { ReferenceWord } from "../reference/dictionary";
 import type { Locale } from "../i18n";
 import { useTranslation } from "../i18n";
+import { SpeakButton } from "./SpeakButton";
 import { StudioIcon } from "./StudioIcons";
 import { Button } from "./ui";
 
@@ -33,6 +34,8 @@ export interface ReaderWordPopoverProps {
   word: string;
   anchor: ReaderWordAnchor;
   sense: LexemeSense | null;
+  /** The base form of the bank word. */
+  lemma: string | null;
   reference: ReferenceState;
   locale: Locale;
   sentenceText: string;
@@ -64,6 +67,7 @@ export function ReaderWordPopover({
   word,
   anchor,
   sense,
+  lemma,
   reference,
   locale,
   sentenceText,
@@ -172,7 +176,13 @@ export function ReaderWordPopover({
       />
       <div className="reader-word-body">
         <header className="reader-word-head">
-          <h3>{word}</h3>
+          <div className="reader-word-title">
+            <h3>{word}</h3>
+            {/* The recording says the base form, so a form has no button. */}
+            {sense && lemma?.toLowerCase() === word.toLowerCase() ? (
+              <SpeakButton audioKey={sense.audio_key} word={word} />
+            ) : null}
+          </div>
           <button
             type="button"
             className="reader-word-close"
