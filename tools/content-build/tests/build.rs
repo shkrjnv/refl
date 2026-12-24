@@ -1052,84 +1052,85 @@ mod review_hash {
     }
 }
 
-/// The lexical bank and the precomputed graph layout are part of the bundle
-/// (`docs/16-vocabulary-library-notes-graph.md`, §1–3): item lexemes are
-/// sense ids, live KCs have distinct 0..=1000 coordinates, and rebuilding
-/// gives the same bytes.
+/// Rebuilding the content gives the same bytes.
 #[test]
-fn lexeme_bank_and_layout_are_compiled() {
-    let first = run(&repo().join("content"));
-    let second = run(&repo().join("content"));
-    let a = first.bundle.expect("bundle");
-    let b = second.bundle.expect("bundle");
-    assert_eq!(to_bytes(&a), to_bytes(&b), "content build is deterministic");
-    assert_eq!(a.content.lexemes.len(), 13, "the reviewed starter bank");
-    let senses: BTreeSet<_> = a
-        .content
-        .lexemes
-        .iter()
-        .flat_map(|lexeme| lexeme.senses.iter().map(|sense| sense.id.clone()))
+fn the_content_build_is_deterministic() {
+    let bytes = || to_bytes(&run(&repo().join("content")).bundle.expect("bundle"));
+    assert_eq!(bytes(), bytes());
+}
+
+/// docs/16, «Вычитка и показ»: a word whose English is not reviewed is not in
+/// the bundle at all, an unreviewed gloss is empty, and tasks point only to
+/// the words that are there.
+#[test]
+fn only_reviewed_words_reach_the_bundle() {
+    let fx = Marked::new("words", &[("sense:en.lex.dog.animal", Lang::En)]);
+    let out = run(fx.path());
+    assert!(!out.report.has_errors(), "{}", out.report);
+    let content = out.bundle.expect("bundle").content;
+    let [cat] = content.lexemes.as_slice() else {
+        panic!("{:?}", content.lexemes);
+    };
+    assert_eq!(cat.id.as_str(), "en.lex.cat");
+    assert_eq!(cat.senses[0].gloss_ru, "кошка");
+    assert_eq!(cat.senses[0].gloss_uz, "", "uz is not reviewed");
+    let linked: BTreeSet<&str> = content
+        .item_lexemes
+        .values()
+        .flatten()
+        .map(refl_core::ids::LexemeId::as_str)
         .collect();
-    assert_eq!(senses.len(), a.content.lexemes.len());
-    for lexeme in &a.content.lexemes {
-        assert!(lexeme.id.as_str().starts_with("en.lex."), "{}", lexeme.id);
-        assert!(
-            (1..=10_000).contains(&lexeme.frequency_rank),
-            "{}",
-            lexeme.id
-        );
-        assert!(!lexeme.senses.is_empty(), "{}", lexeme.id);
-        for sense in &lexeme.senses {
-            assert!(
-                sense.definition_en.split_whitespace().count() <= 25,
-                "{}",
-                sense.id
-            );
-            assert!(
-                sense.review.is_shown(refl_core::value::Lang::En),
-                "{}",
-                sense.id
-            );
-        }
-    }
-    assert!(!a.content.item_lexemes.is_empty());
-    for (item, lexemes) in &a.content.item_lexemes {
-        assert!(!lexemes.is_empty(), "{item}");
-        for lexeme in lexemes {
-            assert!(
-                senses.contains(lexeme),
-                "{item}: {lexeme} is not a sense id"
-            );
-        }
-    }
-    // Which KCs are live follows the review state of the content, which an
-    // edit resets (docs/02: tests do not read it). The layout is checked on a
-    // copy whose every text is marked reviewed in ru and en.
-    let root = std::env::temp_dir().join(format!("refl-layout-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&root);
-    copy_dir(&repo().join("content"), &root);
-    let opts = Options::new(&root);
-    for lang in [Lang::Ru, Lang::En] {
-        let (content, diags) = content_build::load::load(&opts.content, &opts.nickel).unwrap();
-        assert!(diags.is_empty(), "{diags:?}");
-        content_build::ledger::mark_reviewed(
-            &content,
-            &opts.reviews,
-            "test",
-            lang,
-            &content_build::ledger::Selection::All,
-        )
-        .unwrap();
-    }
-    let marked = run(&root).bundle.expect("bundle");
-    let _ = std::fs::remove_dir_all(&root);
-    let live: Vec<_> = marked
+    assert_eq!(linked, BTreeSet::from(["en.lex.cat.animal"]));
+}
+
+/// A word is reviewed like any other text: the review names the text it
+/// covers, `words:<file>` marks a whole file, and an edit ends the review.
+#[test]
+fn an_edited_word_needs_a_new_review() {
+    let fx = Marked::new("words", &[]);
+    let opts = Options::new(fx.path());
+    let (content, _) = content_build::load::load(&opts.content, &opts.nickel).unwrap();
+    let marked = content_build::ledger::mark_reviewed(
+        &content,
+        &opts.reviews,
+        "test",
+        Lang::Uz,
+        &content_build::ledger::Selection::Records(vec!["words:words".to_owned()]),
+    )
+    .unwrap();
+    assert_eq!(
+        marked,
+        ["sense:en.lex.cat.animal", "sense:en.lex.dog.animal"]
+    );
+    assert_eq!(
+        run(fx.path()).bundle.expect("bundle").content.lexemes.len(),
+        2
+    );
+
+    let file = fx.path().join("words.ncl");
+    let text = std::fs::read_to_string(&file).unwrap();
+    std::fs::write(&file, text.replace("a small animal", "a little animal")).unwrap();
+    let out = run(fx.path());
+    assert!(out.report.has_errors());
+    let report = out.report.to_string();
+    assert!(report.contains("sense:en.lex.cat.animal"), "{report}");
+}
+
+/// Live KCs get distinct coordinates. Checked on a fixture, because which KCs
+/// of `content/` are live follows its review state (docs/02).
+#[test]
+fn live_kcs_have_distinct_places_in_the_layout() {
+    let fx = Marked::new("layout", &[]);
+    let out = run(fx.path());
+    assert!(!out.report.has_errors(), "{}", out.report);
+    let bundle = out.bundle.expect("bundle");
+    let live: Vec<_> = bundle
         .content
         .kcs
         .iter()
         .filter(|entry| entry.status == KcStatus::Live)
         .collect();
-    assert_ne!(live.len(), 0);
+    assert_eq!(live.len(), 5, "{}", out.report);
     for entry in &live {
         assert!(
             entry.layout_x <= 1000 && entry.layout_y <= 1000,

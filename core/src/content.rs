@@ -434,6 +434,27 @@ impl Kc {
     }
 }
 
+impl LexemeSense {
+    /// What the review of `lang` covers: the gloss, and for English
+    /// everything written in English.
+    pub fn covered_text(&self, lang: Lang) -> Vec<&str> {
+        match lang {
+            Lang::Uz => alloc::vec![self.gloss_uz.as_str()],
+            Lang::Ru => alloc::vec![self.gloss_ru.as_str()],
+            Lang::En => {
+                let mut parts = alloc::vec![
+                    self.definition_en.as_str(),
+                    self.ipa_uk.as_str(),
+                    self.ipa_us.as_str()
+                ];
+                parts.extend(self.examples.iter().map(|e| e.text.as_str()));
+                parts.extend(self.collocations.iter().map(String::as_str));
+                parts
+            }
+        }
+    }
+}
+
 impl Misconception {
     /// The title a learner sees; see [`localized_for`].
     pub fn title_for(&self, interface: Lang) -> Option<(Lang, &str)> {

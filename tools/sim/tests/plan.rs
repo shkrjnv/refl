@@ -1003,6 +1003,7 @@ fn a_due_review_that_cannot_fit_ends_budget_not_nothing_due() {
             streak: 0,
             attempts: 0,
             passed: false,
+            hard: false,
         },
     );
     let session = planner.build_session(
@@ -1055,6 +1056,7 @@ fn micro_randomisation_is_seeded_and_records_the_propensity() {
                 streak: 0,
                 attempts: 0,
                 passed: false,
+                hard: false,
             },
         );
     }
@@ -1155,6 +1157,7 @@ fn reviews_done_when_no_learning_kc_is_left() {
             streak: 0,
             attempts: 0,
             passed: false,
+            hard: false,
         },
     );
     let session = planner.build_session(
@@ -1210,6 +1213,7 @@ fn mastered_state(bundle: &Bundle, now: Timestamp) -> State {
             streak: 0,
             attempts: 0,
             passed: false,
+            hard: false,
         },
     );
     s
@@ -1492,6 +1496,7 @@ fn mastered_kc_state(index: usize, now: Timestamp) -> KcState {
         streak: 0,
         attempts: 0,
         passed: false,
+        hard: false,
     }
 }
 
@@ -2086,6 +2091,7 @@ fn another_learning_kc_is_a_valid_alternative_to_a_run_limit() {
             streak: 0,
             attempts: 0,
             passed: false,
+            hard: false,
         },
     );
     let adapted = start_run_limit(&planner, &s, &plan, now);
@@ -2132,6 +2138,7 @@ fn run_limit_is_cleared_by_a_later_accepted_step_removed_by_starvation() {
             streak: 0,
             attempts: 0,
             passed: false,
+            hard: false,
         },
     );
     let adapted = start_run_limit(&planner, &s, &plan, now);
@@ -2574,6 +2581,7 @@ fn multi_prerequisite_state(now: Timestamp, values: &[(usize, f64)]) -> State {
                 streak: 0,
                 attempts: 0,
                 passed: false,
+                hard: false,
             },
         );
     }
@@ -2954,6 +2962,7 @@ fn the_course_takes_the_next_kc_in_graph_order_and_skips_passed_ones() {
             streak: 3,
             attempts: 3,
             passed: true,
+            hard: false,
         },
     );
     let plan = build(&s);
@@ -2966,6 +2975,72 @@ fn the_course_takes_the_next_kc_in_graph_order_and_skips_passed_ones() {
     // comes first, having no prerequisites.
     assert!(plan.candidates.contains(&kc_id(1)), "{:?}", plan.candidates);
     assert_eq!(plan.learn[0].kc, kc_id(4));
+}
+
+/// A hard topic (docs/04, «Трудная тема»): 40 answers move the course on,
+/// but the KCs that require it wait for the model, and its review comes
+/// before one that has waited longer.
+#[test]
+fn a_hard_topic_is_not_known_and_is_reviewed_first() {
+    let b = bundle(8, 8, &[]);
+    let model = KnowledgeModel::default();
+    let old = Params::default();
+    assert!(!old.hard_topics, "off by default since validation v10");
+    let params = Params {
+        hard_topics: true,
+        ..Params::default()
+    };
+    let now = Timestamp(refl_sim::T0.0 + 60 * DAY_MS);
+    let mut s = State::new(Profile::default());
+    // k0 took 40 answers without three right in a row; k4 passed by three
+    // in a row and was practised a week earlier. Both are due.
+    for (index, hard, mu, days_ago) in [(0, true, -1.0, 20), (4, false, 1.0, 27)] {
+        s.kcs.insert(
+            kc_id(index),
+            KcState {
+                mu,
+                var: 0.3,
+                var_at: now,
+                observations: 40,
+                card: Some(Card {
+                    stability: 2.0,
+                    difficulty: 5.0,
+                    last_review: Timestamp(now.0 - days_ago * DAY_MS),
+                }),
+                tau: 0.0,
+                counted: 0,
+                residuals: Vec::new(),
+                production: Vec::new(),
+                ever_mastered: false,
+                streak: 0,
+                attempts: 40,
+                passed: true,
+                hard,
+            },
+        );
+    }
+    let plan = |params: &Params| {
+        planner(&model, &b, params)
+            .build_session(
+                &s,
+                &History::default(),
+                now,
+                Budget::TwentyFive,
+                Lang::Ru,
+                Seed::new(7).unwrap(),
+            )
+            .plan
+    };
+    let order = |p: &Plan| p.reviews.iter().map(|r| r.kc.clone()).collect::<Vec<_>>();
+    let with = plan(&params);
+    assert_eq!(order(&with), [kc_id(0), kc_id(4)]);
+    // The hard topic is not learned again; k1, which requires it, waits.
+    assert!(!with.candidates.contains(&kc_id(0)));
+    assert!(!with.candidates.contains(&kc_id(1)));
+    // Before: the longest wait first, and k0 counted as known.
+    let without = plan(&old);
+    assert_eq!(order(&without), [kc_id(4), kc_id(0)]);
+    assert!(without.candidates.contains(&kc_id(1)));
 }
 
 /// P2 (session-prototype-7, docs/04 «Темп по удержанию»): in course mode a

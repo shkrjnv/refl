@@ -295,7 +295,13 @@ impl<'a> Planner<'a> {
                     .and_then(|k| k.card.as_ref())
                     .map_or(i64::MIN, |c| c.last_review.0)
             };
-            due.sort_by(|a, b| last(&a.kc).cmp(&last(&b.kc)).then_with(|| a.kc.cmp(&b.kc)));
+            // A hard topic first (docs/04, «Трудная тема»).
+            due.sort_by(|a, b| {
+                self.hard(s, &b.kc)
+                    .cmp(&self.hard(s, &a.kc))
+                    .then_with(|| last(&a.kc).cmp(&last(&b.kc)))
+                    .then_with(|| a.kc.cmp(&b.kc))
+            });
         } else {
             due.sort_by(|a, b| b.value.total_cmp(&a.value).then_with(|| a.kc.cmp(&b.kc)));
         }
@@ -832,7 +838,12 @@ impl<'a> Planner<'a> {
                     .and_then(|k| k.card.as_ref())
                     .map_or(i64::MIN, |c| c.last_review.0)
             };
-            pool.sort_by(|a, b| last(a.3).cmp(&last(b.3)).then_with(|| a.3.cmp(b.3)));
+            pool.sort_by(|a, b| {
+                self.hard(s, b.3)
+                    .cmp(&self.hard(s, a.3))
+                    .then_with(|| last(a.3).cmp(&last(b.3)))
+                    .then_with(|| a.3.cmp(b.3))
+            });
             return pool.into_iter().map(|(_, _, _, kc)| kc.clone()).collect();
         }
         pool.sort_by(|a, b| {

@@ -36,7 +36,7 @@ pub use validate::Violation;
 pub use values::{LearnValue, ReviewValue};
 
 /// Version of the session rules; part of every `plan_issued`.
-const PLANNER_NAME: &str = "session-prototype-7";
+const PLANNER_NAME: &str = "session-prototype-8";
 
 /// Parameters of the prototype session builder with their starting values
 /// (`docs/04-placement-planner.md`, «Сборка сессии в прототипе»). They are
@@ -115,6 +115,13 @@ pub struct Params {
     /// order, a KC that passed the course rule is learned (it goes on in
     /// review), and a passed prerequisite counts as known.
     pub course: bool,
+    /// Course mode (docs/04, «Трудная тема»): a KC that passed only by the
+    /// number of answers does not count as known for the KCs that require it
+    /// (Ready reads the model), and it comes first in reviews and spare
+    /// retrieval. Off: validation v10 found no gain and a loss when the
+    /// graph is wrong.
+    #[serde(default)]
+    pub hard_topics: bool,
     /// Due reviews in order of the longest wait instead of by V^rev.
     pub review_oldest_first: bool,
     /// Course mode, P2 (docs/04, «Темп по удержанию»): for a learner who
@@ -175,6 +182,7 @@ impl Default for Params {
             fresh_mastery_days: 7.0,
             ready_theta: 0.5,
             course: true,
+            hard_topics: false,
             review_oldest_first: true,
             open_next_first: true,
             course_learn_max: 8,

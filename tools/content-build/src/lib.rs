@@ -23,10 +23,11 @@ use refl_core::answer::normalize::NORMALIZATION_VERSION;
 use refl_core::bundle::{
     BUNDLE_FORMAT_VERSION, Bundle, BundleContent, ItemEntry, KcEntry, KcItems, KcStatus,
 };
-use refl_core::content::EdgeKind;
+use refl_core::content::{EdgeKind, Lexeme};
 use refl_core::ids::{ContentVersion, ItemId, ItemRef, KcId, LexemeId, SubjectId};
 use refl_core::item::{ItemStatus, KcRole};
 use refl_core::lexicon::Lexicon;
+use refl_core::value::Lang;
 use sha2::{Digest, Sha256};
 
 use crate::report::Report;
@@ -190,13 +191,14 @@ pub fn build_with_content(opts: &Options) -> std::io::Result<(Output, load::Cont
 
     let mut edges: Vec<_> = content.edges.iter().map(|e| e.value.clone()).collect();
     edges.sort();
+    let lexemes = shown_lexemes(&content);
     let body = BundleContent {
         normalization_version: NORMALIZATION_VERSION,
         lexicon: lexicon::reference(&lexicon),
         subjects: sorted(&content.subjects, |s| &s.id),
         kcs,
-        lexemes: sorted(&content.lexemes, |l| &l.id),
-        item_lexemes: item_lexemes(&content),
+        item_lexemes: item_lexemes(&content, &lexemes),
+        lexemes,
         edges,
         requires_closure,
         misconceptions: sorted(&content.misconceptions, |m| &m.id),
@@ -510,14 +512,33 @@ pub fn words(text: &str) -> impl Iterator<Item = String> + '_ {
     word_spans(text).map(str::to_ascii_lowercase)
 }
 
+/// The words a learner may see (docs/16, «Вычитка и показ»): senses whose
+/// English is reviewed, with only the reviewed glosses. Drafts stay out of the
+/// bundle, so no screen has to remember to hide them.
+fn shown_lexemes(content: &load::Content) -> Vec<Lexeme> {
+    let mut lexemes = sorted(&content.lexemes, |l| &l.id);
+    for lexeme in &mut lexemes {
+        lexeme.senses.retain(|s| s.review.is_shown(Lang::En));
+        for sense in &mut lexeme.senses {
+            if !sense.review.is_shown(Lang::Uz) {
+                sense.gloss_uz.clear();
+            }
+            if !sense.review.is_shown(Lang::Ru) {
+                sense.gloss_ru.clear();
+            }
+        }
+    }
+    lexemes.retain(|l| !l.senses.is_empty());
+    lexemes
+}
+
 /// Current item id → lexical senses in its stimulus and reference answers.
 /// Ids are sense ids, because a sense is the unit of a lexical card. This is
 /// intentionally a separate index, not an item projection: published
 /// projections stay append-only.
-fn item_lexemes(content: &load::Content) -> BTreeMap<ItemId, Vec<LexemeId>> {
+fn item_lexemes(content: &load::Content, lexemes: &[Lexeme]) -> BTreeMap<ItemId, Vec<LexemeId>> {
     let mut by_form: BTreeMap<String, std::collections::BTreeSet<LexemeId>> = BTreeMap::new();
-    for entry in &content.lexemes {
-        let lexeme = &entry.value;
+    for lexeme in lexemes {
         let mut forms = vec![lexeme.lemma.to_ascii_lowercase()];
         forms.extend(lexeme.forms.iter().map(|form| form.to_ascii_lowercase()));
         for form in forms {

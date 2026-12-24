@@ -498,6 +498,7 @@ impl KnowledgeModel {
                     streak: 0,
                     attempts: 0,
                     passed: false,
+                    hard: false,
                 },
             );
         }
@@ -1344,8 +1345,12 @@ impl KnowledgeModel {
             } else {
                 0
             };
-            if k.streak >= p.pass_streak || k.attempts >= p.pass_attempts {
+            if k.streak >= p.pass_streak {
                 k.passed = true;
+                k.hard = false;
+            } else if !k.passed && k.attempts >= p.pass_attempts {
+                k.passed = true;
+                k.hard = true;
             }
         }
         // A counted answer also feeds vⱼ (typed, with a measurable typing
@@ -1450,9 +1455,9 @@ impl LearnerModel for KnowledgeModel {
             s
         });
         let name = if self.params.personal {
-            "knowledge-v1.6"
+            "knowledge-v1.7"
         } else {
-            "knowledge-v1.5"
+            "knowledge-v1.7-shared-slip"
         };
         format!("{name}+{short}")
     }

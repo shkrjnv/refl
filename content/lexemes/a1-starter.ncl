@@ -1,12 +1,7 @@
 # Starter vocabulary for Batch 4A. Definitions and glosses are authored
 # content, not machine translation; the set is deliberately small while the
-# reviewed bank grows. Lexemes are outside the KC graph.
-let starter_review = {
-  en = { status = "reviewed", by = "Hara" },
-  ru = { status = "reviewed", by = "Hara" },
-  uz = { status = "reviewed", by = "Hara" },
-}
-in
+# reviewed bank grows. Lexemes are outside the KC graph. Reviews live in
+# reviews.lock, as for every other text.
 {
   lexemes = [
     {
@@ -19,7 +14,6 @@ in
       kc_ids = ["en.gram.article.a-an-sound", "en.gram.noun.countability"],
       source = "refl starter vocabulary",
       license = "original",
-      review = starter_review,
       senses = [
         {
           id = "en.lex.cat.animal",
@@ -30,7 +24,6 @@ in
           collocations = ["a black cat", "feed the cat"],
           ipa_uk = "kæt",
           ipa_us = "kæt",
-          review = starter_review,
         },
       ],
     },
@@ -44,7 +37,6 @@ in
       kc_ids = ["en.gram.article.a-an-sound"],
       source = "refl starter vocabulary",
       license = "original",
-      review = starter_review,
       senses = [
         {
           id = "en.lex.apple.fruit",
@@ -55,7 +47,6 @@ in
           collocations = ["an apple tree", "apple juice"],
           ipa_uk = "ˈæp.əl",
           ipa_us = "ˈæp.əl",
-          review = starter_review,
         },
       ],
     },
@@ -69,7 +60,6 @@ in
       kc_ids = ["en.gram.article.first-mention"],
       source = "refl starter vocabulary",
       license = "original",
-      review = starter_review,
       senses = [
         {
           id = "en.lex.book.text",
@@ -80,7 +70,6 @@ in
           collocations = ["read a book", "a good book"],
           ipa_uk = "bʊk",
           ipa_us = "bʊk",
-          review = starter_review,
         },
       ],
     },
@@ -94,7 +83,6 @@ in
       kc_ids = ["en.gram.noun.countability", "en.gram.article.zero-general"],
       source = "refl starter vocabulary",
       license = "original",
-      review = starter_review,
       senses = [
         {
           id = "en.lex.water.liquid",
@@ -105,7 +93,6 @@ in
           collocations = ["drink water", "a glass of water"],
           ipa_uk = "ˈwɔː.tə",
           ipa_us = "ˈwɑː.t̬ɚ",
-          review = starter_review,
         },
       ],
     },
@@ -119,7 +106,6 @@ in
       kc_ids = ["en.gram.article.first-mention", "en.gram.noun.countability"],
       source = "refl starter vocabulary",
       license = "original",
-      review = starter_review,
       senses = [
         {
           id = "en.lex.house.building",
@@ -130,7 +116,6 @@ in
           collocations = ["a new house", "go home"],
           ipa_uk = "haʊs",
           ipa_us = "haʊs",
-          review = starter_review,
         },
       ],
     },
@@ -144,7 +129,6 @@ in
       kc_ids = ["en.gram.article.first-mention", "en.gram.article.a-an-sound"],
       source = "refl starter vocabulary",
       license = "original",
-      review = starter_review,
       senses = [
         {
           id = "en.lex.car.vehicle",
@@ -155,7 +139,6 @@ in
           collocations = ["drive a car", "a red car"],
           ipa_uk = "kɑː",
           ipa_us = "kɑːr",
-          review = starter_review,
         },
       ],
     },
@@ -169,7 +152,6 @@ in
       kc_ids = ["en.gram.article.zero-general"],
       source = "refl starter vocabulary",
       license = "original",
-      review = starter_review,
       senses = [
         {
           id = "en.lex.school.place",
@@ -180,7 +162,6 @@ in
           collocations = ["at school", "a school day"],
           ipa_uk = "skuːl",
           ipa_us = "skuːl",
-          review = starter_review,
         },
       ],
     },
@@ -194,7 +175,6 @@ in
       kc_ids = ["en.gram.article.first-mention"],
       source = "refl starter vocabulary",
       license = "original",
-      review = starter_review,
       senses = [
         {
           id = "en.lex.teacher.person",
@@ -205,7 +185,6 @@ in
           collocations = ["an English teacher", "ask the teacher"],
           ipa_uk = "ˈtiː.tʃə",
           ipa_us = "ˈtiː.tʃɚ",
-          review = starter_review,
         },
       ],
     },
@@ -219,7 +198,6 @@ in
       kc_ids = ["en.gram.article.first-mention", "en.gram.noun.countability"],
       source = "refl starter vocabulary",
       license = "original",
-      review = starter_review,
       senses = [
         {
           id = "en.lex.family.group",
@@ -230,7 +208,6 @@ in
           collocations = ["a big family", "family time"],
           ipa_uk = "ˈfæm.əl.i",
           ipa_us = "ˈfæm.əl.i",
-          review = starter_review,
         },
       ],
     },
@@ -244,7 +221,6 @@ in
       kc_ids = ["en.gram.article.zero-general", "en.gram.noun.countability"],
       source = "refl starter vocabulary",
       license = "original",
-      review = starter_review,
       senses = [
         {
           id = "en.lex.music.sound",
@@ -255,7 +231,6 @@ in
           collocations = ["listen to music", "live music"],
           ipa_uk = "ˈmjuː.zɪk",
           ipa_us = "ˈmjuː.zɪk",
-          review = starter_review,
         },
       ],
     },
@@ -269,7 +244,6 @@ in
       kc_ids = ["en.gram.article.a-an-sound"],
       source = "refl starter vocabulary",
       license = "original",
-      review = starter_review,
       senses = [
         {
           id = "en.lex.umbrella.rain",
@@ -280,7 +254,6 @@ in
           collocations = ["open an umbrella", "under an umbrella"],
           ipa_uk = "ʌmˈbrel.ə",
           ipa_us = "ʌmˈbrel.ə",
-          review = starter_review,
         },
       ],
     },
@@ -294,7 +267,6 @@ in
       kc_ids = ["en.gram.article.a-an-sound"],
       source = "refl starter vocabulary",
       license = "original",
-      review = starter_review,
       senses = [
         {
           id = "en.lex.hour.time",
@@ -305,7 +277,6 @@ in
           collocations = ["an hour later", "half an hour"],
           ipa_uk = "aʊə",
           ipa_us = "aʊr",
-          review = starter_review,
         },
       ],
     },
@@ -319,7 +290,6 @@ in
       kc_ids = ["en.gram.article.a-an-sound"],
       source = "refl starter vocabulary",
       license = "original",
-      review = starter_review,
       senses = [
         {
           id = "en.lex.university.place",
@@ -330,7 +300,6 @@ in
           collocations = ["go to university", "a university course"],
           ipa_uk = "ˌjuː.nɪˈvɜː.sə.ti",
           ipa_us = "ˌjuː.nɪˈvɝː.sə.t̬i",
-          review = starter_review,
         },
       ],
     },

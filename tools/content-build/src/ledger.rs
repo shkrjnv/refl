@@ -21,7 +21,7 @@ pub const FILE: &str = "reviews.lock";
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub struct Entry {
     /// `explanation:<id>`, `instruction:<id>`, `kc:<id>`, `misconception:<id>`,
-    /// `item:<id>` or `group:<name>` (see [`crate::review::Covered`]).
+    /// `item:<id>`, `group:<name>` or `sense:<id>` (see [`crate::review::Covered`]).
     pub record: String,
     pub lang: Lang,
     pub by: String,
@@ -145,6 +145,17 @@ pub fn apply<'e>(content: &mut Content, entries: &'e [Entry]) -> Vec<&'e Entry> 
                     found = true;
                 }
             }
+            "sense" => {
+                for sense in content
+                    .lexemes
+                    .iter_mut()
+                    .flat_map(|x| x.value.senses.iter_mut())
+                    .filter(|s| s.id.as_str() == id)
+                {
+                    set(&mut sense.review, e.lang, e.review());
+                    found = true;
+                }
+            }
             "group" => {
                 for x in content
                     .items
@@ -171,7 +182,8 @@ pub enum Selection {
     All,
     /// Records by id (`expl.x.short.ru`, `en.gram.noun.countability`) or by
     /// full key (`kc:en.gram.noun.countability`), a `review_group` name, or
-    /// `topic:<kc>`: every record the topic file of the language shows.
+    /// `topic:<kc>`: every record the topic file of the language shows, or
+    /// `words:<file>`: every word of `lexemes/<file>.ncl`.
     Records(Vec<String>),
 }
 
@@ -215,6 +227,10 @@ pub fn mark_reviewed(
                     };
                     let keys = crate::review::topic(content, id, lang).keys;
                     chosen.extend(covered.iter().filter(|c| keys.contains(&c.key)));
+                } else if let Some(file) = s.strip_prefix("words:") {
+                    chosen.extend(covered.iter().filter(|c| {
+                        c.key.starts_with("sense:") && c.file.file_stem().is_some_and(|f| f == file)
+                    }));
                 } else {
                     chosen.extend(covered.iter().filter(|c| {
                         c.key == *s || c.key.split_once(':').is_some_and(|(_, id)| id == s)

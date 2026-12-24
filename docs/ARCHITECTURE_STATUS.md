@@ -53,7 +53,7 @@ events are added by the server only.
 | `bundle` | implemented | Immutable compiled content, lexeme bank, item→sense index, live-KC layout |
 | `event` | implemented | Schema 2 envelope, payload variants, decode/upcast, per-record limits |
 | `model::state` | implemented | Canonical learner state: KC beliefs, FSRS, fluency, misconceptions, lexical cards, private records |
-| `model::v1` | implemented | `knowledge-v1.5` fold: answers, passive lexical credit, lexical review, LWW records, profile |
+| `model::v1` | implemented | `knowledge-v1.7` fold: answers, passive lexical credit, lexical review, LWW records, profile |
 | `model::fold_version` | implemented | Canonical hash of everything the fold reads from a bundle (format 3) |
 | `placement` | implemented | Deterministic adaptive placement over live checked items |
 | `plan` | implemented | Session planner and validator used by the prototype |
@@ -61,7 +61,7 @@ events are added by the server only.
 | `quality`, `stats`, `unlock` | implemented | Quality report, period stats, unlock/milestone types |
 | `book::coverage` | implemented | A token counts when the recognize card has direct evidence and `R ≥ 0.8` |
 
-**State version.** `knowledge-v1.5+<parameter hash>` (v1.5: course pass rule — `streak`, `attempts`, `passed` per KC). Adding lexemes and the
+**State version.** `knowledge-v1.7+<parameter hash>` (v1.5: course pass rule — `streak`, `attempts`, `passed` per KC; v1.6: personal slip; v1.7: `hard`, a topic passed only by the number of answers). Known gap: the web client keeps a snapshot folded by an older model; docs/13 asks for a full refold. Adding lexemes and the
 item→sense index changed `fold_version`; layout and book text do not.
 
 **Event schema.** `schema_version = 2`. Known payloads include answers,
@@ -142,12 +142,13 @@ unless `just book-relock` is run explicitly.
 
 ## 6. Content (`content/`)
 
-- 37 grammar KCs (5 Articles, 32 A1), all draft since 2026-12-01: the A1
-  explanations v2 and the markup-only `*…*` fixes reset their reviews until
-  Hara re-reads them. content-build checks the explanation markup
+- 37 grammar KCs (5 Articles, 32 A1), all live in ru and en;
+  content-build checks the explanation markup
   (`english-outside-markup`, `markup-unbalanced`).
-- 13 reviewed A1–A2 starter lexemes with senses, definitions, glosses,
-  examples, collocations and IPA.
+- 61 lexemes with senses, definitions, glosses, examples, collocations and
+  IPA: 13 starter words and 48 A1 words that the grammar tasks use most. All
+  are draft until read (`words:a1-starter`, `words:a1-1`), so the bundle holds
+  none; with them, 408 of 510 tasks contain a word of the bank.
 - Three public-domain graded readers at A1, A2 and B1 (`book.aesop-lion-mouse`,
   `book.aesop-north-wind-sun`, `book.ohenry-gift-magi`), compiled with stable
   chapter/paragraph/sentence/token ids and attributed in `THIRD_PARTY.md`.
@@ -158,7 +159,7 @@ unless `just book-relock` is run explicitly.
 
 | Route | Screen |
 | --- | --- |
-| Before sign-in | language screen when the device has no stored UI locale; on phones a calm sign-in without the thermal backdrop |
+| Before sign-in | language screen on a new device (no stored UI locale and nobody signed in here before); on phones a calm sign-in without the thermal backdrop |
 | Intro | four pages after the first sign-in (Iella, session, memory, mistakes), Motion page changes, CSS scenes, replay from Settings |
 | Today | first-run entry, placement, level, session, activity, error notebook, private notes |
 | Vocabulary | search, FSRS status filters, word cards that open in place (gloss, IPA, definition, example), focused review, personal words; import/export in a sheet |

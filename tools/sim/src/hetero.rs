@@ -331,6 +331,17 @@ pub struct SimLearner {
     slots_by_kc: BTreeMap<KcId, Vec<usize>>,
 }
 
+/// Milliseconds of a typed answer: (whole, to the first character, typing).
+/// Typing goes at the core's prior speed; the parts add up to the whole, or
+/// the core would not count the answer for fluency (docs/03,
+/// «Согласованность времени»).
+pub(crate) fn typed_time(whole: u32, answer: &str) -> (u32, u32, u32) {
+    let chars = u32::try_from(answer.chars().count()).unwrap_or(0);
+    let typing = chars * 2_000 / 3;
+    let first = whole.saturating_sub(typing).max(300);
+    (first + typing, first, typing)
+}
+
 impl SimLearner {
     pub fn new(bundle: &Bundle, index: usize, seed: u64, specs: &[SlotSpec]) -> Self {
         let archetype = Archetype::ALL[index % Archetype::ALL.len()];
@@ -542,6 +553,31 @@ impl SimLearner {
         if n == 0.0 { 0.0 } else { sum / n }
     }
 
+    /// The chance of a right answer to `spec` at `at`, as [`Self::answer`]
+    /// draws it. Changes nothing.
+    pub(crate) fn chance(&self, bundle: &Bundle, spec: &SlotSpec, at: Timestamp) -> f64 {
+        let Some(projection) = bundle.projection(&spec.item) else {
+            return 0.0;
+        };
+        let difficulty =
+            f64::from(projection.difficulty.get()) - 3.0 + difficulty_shift(&spec.item);
+        let g = projection.guessing(spec.slot);
+        let readiness: f64 = spec
+            .primary
+            .iter()
+            .map(|kc| self.readiness(kc, at))
+            .product();
+        let skill: f64 = spec
+            .primary
+            .iter()
+            .chain(&spec.secondary)
+            .map(|kc| sigmoid(1.3 * (self.skill(kc, at) - difficulty)))
+            .product();
+        let strength = self.targeted(spec).map_or(0.0, |(_, s)| s);
+        let p = (g + (1.0 - g - self.slip) * skill * readiness) * (1.0 - 0.20 * strength);
+        (1.0 - self.rapid) * (1.0 - 0.75 * strength) * p
+    }
+
     pub(crate) fn answer(
         &mut self,
         bundle: &Bundle,
@@ -659,10 +695,10 @@ impl SimLearner {
             // 2 s typed floor), so a genuine answer updates the model.
             (spec.expected_time * 1000 * 3 / 5).max(2_600)
         };
-        let typing_ms = if spec.typed && !rapid {
-            Some(latency.saturating_sub(400))
+        let (latency, first_input, typing) = if spec.typed && !rapid {
+            typed_time(latency, &spec.answer)
         } else {
-            Some(0)
+            (latency, latency, 0)
         };
         let chars_typed = if spec.typed {
             u32::try_from(spec.answer.chars().count()).unwrap_or(0)
@@ -683,8 +719,8 @@ impl SimLearner {
             verdict,
             misconception: misconception.clone(),
             latency_ms: latency,
-            first_input_ms: Some(latency),
-            typing_ms,
+            first_input_ms: Some(first_input),
+            typing_ms: Some(typing),
             chars_typed: Some(chars_typed),
             edits: Some(0),
             input_device: Some(InputDevice::Touch),
