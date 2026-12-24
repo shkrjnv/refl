@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 
 import { IellaTip } from "../components/IellaTip";
+import { SpeakButton } from "../components/SpeakButton";
 import { NotesPanel } from "../components/NotesPanel";
 import { StudioIcon } from "../components/StudioIcons";
 import { Button, Card, Modal, StatusMeta } from "../components/ui";
@@ -8,6 +9,12 @@ import type { Locale } from "../i18n";
 import { useTranslation } from "../i18n";
 import type { PrototypeContent } from "../prototype/content";
 import { retrievability } from "../prototype/progress";
+import {
+  allExamples,
+  cardExamples,
+  reviewExamples,
+  splitAtWord,
+} from "../prototype/wordExamples";
 import {
   candidateToInput,
   exportVocabulary,
@@ -44,6 +51,8 @@ interface WordView {
   glossUz: string;
   glossRu: string;
   examples: string[];
+  /** The lemma and its forms, to find the word in a sentence. */
+  forms: string[];
   collocations: string[];
   ipa: string;
   audioKey: string | null;
@@ -78,6 +87,24 @@ function gloss(word: WordView, locale: Locale): string {
     return word.glossRu;
   }
   return "";
+}
+
+/** An example sentence with the word itself in bold. */
+function Sentence({ text, forms }: { text: string; forms: string[] }) {
+  const parts = splitAtWord(text, forms);
+  return (
+    <p className="vocab-example" lang="en">
+      {parts ? (
+        <>
+          {parts[0]}
+          <strong>{parts[1]}</strong>
+          {parts[2]}
+        </>
+      ) : (
+        text
+      )}
+    </p>
+  );
 }
 
 interface FormState {
@@ -129,16 +156,18 @@ export function VocabularyScreen({
           definition: custom?.definition_en || sense.definition_en,
           glossUz: custom?.gloss_uz || sense.gloss_uz,
           glossRu: custom?.gloss_ru || sense.gloss_ru,
-          examples:
-            custom && custom.examples.length > 0
-              ? custom.examples
-              : sense.examples.map((example) => example.text),
+          examples: allExamples(
+            custom?.examples ?? [],
+            sense.examples.map((example) => example.text),
+            sense.sentences ?? [],
+          ),
+          forms: [lexeme.lemma, ...lexeme.forms],
           collocations:
             custom && custom.collocations.length > 0
               ? custom.collocations
               : sense.collocations,
           ipa: custom?.ipa || sense.ipa_us || sense.ipa_uk,
-          audioKey: custom?.audio_key ?? sense.audio_key ?? null,
+          audioKey: sense.audio_key ?? null,
           card,
           custom,
           bundleId: sense.id,
@@ -155,10 +184,11 @@ export function VocabularyScreen({
         definition: record.definition_en,
         glossUz: record.gloss_uz,
         glossRu: record.gloss_ru,
-        examples: record.examples,
+        examples: allExamples(record.examples),
+        forms: [record.lemma],
         collocations: record.collocations,
         ipa: record.ipa ?? "",
-        audioKey: record.audio_key ?? null,
+        audioKey: null,
         card: records.lexicalCards[record.custom_id]?.recognize ?? null,
         custom: record,
         bundleId: null,
@@ -360,12 +390,19 @@ export function VocabularyScreen({
 
   const reviewWord = reviewing?.[reviewIndex] ?? null;
   if (reviewWord) {
+    const shown = reviewExamples(
+      reviewWord.examples,
+      reviewWord.card?.review_count ?? 0,
+    );
     return (
       <section className="screen vocab-screen" aria-labelledby="vocab-review-title">
         <header className="screen-head">
           <div>
             <p className="eyebrow">{t("vocab-review-eyebrow")}</p>
-            <h1 id="vocab-review-title">{reviewWord.lemma}</h1>
+            <div className="vocab-review-word">
+              <h1 id="vocab-review-title">{reviewWord.lemma}</h1>
+              <SpeakButton audioKey={reviewWord.audioKey} word={reviewWord.lemma} />
+            </div>
           </div>
           <StatusMeta tone="accent">
             {t("vocab-review-progress", {
@@ -376,7 +413,12 @@ export function VocabularyScreen({
         </header>
         {!revealed ? (
           <Card tone="plain" className="vocab-review-card">
-            <p>{t("vocab-review-prompt")}</p>
+            {shown.check ? (
+              <Sentence text={shown.check} forms={reviewWord.forms} />
+            ) : null}
+            <p>
+              {t(shown.check ? "vocab-review-prompt-sentence" : "vocab-review-prompt")}
+            </p>
             <Button type="button" variant="primary" onClick={() => setRevealed(true)}>
               {t("vocab-review-show")}
             </Button>
@@ -387,6 +429,12 @@ export function VocabularyScreen({
             {gloss(reviewWord, locale) ? (
               <p className="vocab-gloss">{gloss(reviewWord, locale)}</p>
             ) : null}
+            {shown.check ? (
+              <Sentence text={shown.check} forms={reviewWord.forms} />
+            ) : null}
+            {shown.more.map((text) => (
+              <Sentence key={text} text={text} forms={reviewWord.forms} />
+            ))}
             <div className="vocab-review-actions">
               <Button
                 type="button"
@@ -669,15 +717,20 @@ export function VocabularyScreen({
                   </button>
                 </h2>
                 <div id={detailsId} className="vocab-card-details" hidden={!expanded}>
-                  {[word.pos, word.level].some(Boolean) ? (
-                    <p className="vocab-meta">
-                      {[word.pos, word.level].filter(Boolean).join(" · ")}
-                    </p>
+                  {word.audioKey || word.pos || word.level ? (
+                    <div className="vocab-meta-row">
+                      <SpeakButton audioKey={word.audioKey} word={word.lemma} />
+                      <p className="vocab-meta">
+                        {[word.pos, word.level].filter(Boolean).join(" · ")}
+                      </p>
+                    </div>
                   ) : null}
                   {wordGloss ? <p className="vocab-definition">{word.definition}</p> : null}
-                  {word.examples[0] ? (
-                    <p className="vocab-example">{word.examples[0]}</p>
-                  ) : null}
+                  {cardExamples(word.examples, word.card?.review_count ?? 0).map(
+                    (text) => (
+                      <Sentence key={text} text={text} forms={word.forms} />
+                    ),
+                  )}
                   {word.collocations.length > 0 ? (
                     <p className="vocab-collocations">
                       {word.collocations.slice(0, 4).join(" · ")}

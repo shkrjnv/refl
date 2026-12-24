@@ -94,7 +94,7 @@ dev:
     # A fresh database has no active bundle. Build and import the current
     # content pair before the server starts, so the first visit can fetch the
     # exact bundle + SCOWL dictionary the client verifies and caches.
-    cargo run --locked --quiet -p content-build -- content --out target/bundle.json
+    cargo run --locked --quiet -p content-build -- content --catalogue data/words.tsv --out target/bundle.json
     cargo run --locked --quiet -p refl-server -- import-bundle target/bundle.json
 
     server_pid=""
@@ -266,7 +266,7 @@ m2:
 
 # Review queue (by language, path:line) and all tasks as a learner sees them, in target/review/
 review:
-    cargo run --locked --quiet -p content-build -- report --review --out target/review content
+    cargo run --locked --quiet -p content-build -- report --review --catalogue data/words.tsv --out target/review content
 
 # Read the topics one by one and confirm them (y/n/s/q); commits and pushes at the end
 read name="Hara":
@@ -292,9 +292,22 @@ words:
 words-next count="50" level="A1":
     cargo run --locked --quiet -p content-build -- words --next {{count}} --level {{level}} content
 
+# Files the web client loads on demand, for local development: the reference dictionary and the word recordings
+web-assets:
+    rm -rf web/public/reference web/public/audio
+    cp -rL --no-preserve=mode "$(nix build --no-link --print-out-paths .#reference)" web/public/reference
+    mkdir -p web/public/audio
+    cp -r content/audio/words web/public/audio/words
+
+# Speak the words of the bank that have no recording; models: docs/05, «Озвучка»
+speak models:
+    cargo run --locked --quiet -p content-build -- words --to-speak content | python3 tools/speech/words.py \
+        --model {{models}}/kokoro-v1.0.onnx --voices {{models}}/voices-v1.0.bin \
+        --whisper {{models}}/sherpa-onnx-whisper-base.en --out content/audio
+
 # Check content/ and write the bundle to target/bundle.json
 content:
-    cargo run --locked --quiet -p content-build -- content --out target/bundle.json
+    cargo run --locked --quiet -p content-build -- content --catalogue data/words.tsv --out target/bundle.json
 
 # Import an EPUB, text-layer PDF, TXT or Markdown into content/books/<slug>/source.md
 book-import *args:
@@ -315,7 +328,7 @@ seed-content:
     #!/usr/bin/env bash
     set -euo pipefail
     export DATABASE_URL="${REFL_DATABASE_URL:-postgres://refl@127.0.0.1:5433/refl}"
-    cargo run --locked --quiet -p content-build -- content --out target/bundle.json
+    cargo run --locked --quiet -p content-build -- content --catalogue data/words.tsv --out target/bundle.json
     cargo run --locked --quiet -p refl-server -- import-bundle target/bundle.json
 
 # Regenerate the committed TS types in web/src/generated/core/

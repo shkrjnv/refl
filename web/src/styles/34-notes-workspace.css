@@ -1183,6 +1183,74 @@
   line-height: 1.5;
 }
 
+.reader-reference {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.reader-reference legend {
+  margin-bottom: 4px;
+  color: var(--reader-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  padding: 0;
+}
+
+.reader-reference label {
+  display: grid;
+  min-height: var(--tap);
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: start;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  padding: 8px 6px;
+}
+
+.reader-reference label:has(input:checked) {
+  background: var(--reader-hint-surface);
+}
+
+.reader-reference input {
+  margin: 3px 0 0;
+  accent-color: var(--reader-accent);
+}
+
+.reader-reference small,
+.reader-reference em {
+  display: block;
+  color: var(--reader-muted);
+  font-size: 0.78rem;
+}
+
+.reader-reference em {
+  margin-top: 2px;
+  font-size: 0.86rem;
+}
+
+.reader-reference-more {
+  min-height: var(--tap);
+  border: 0;
+  background: none;
+  color: var(--reader-accent);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: left;
+  padding: 0 6px;
+}
+
+.reader-reference-source {
+  color: var(--reader-muted);
+  font-size: 0.72rem;
+  padding: 0 6px;
+}
+
 .reader-word-field {
   gap: 8px;
   margin-top: 2px;

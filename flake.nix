@@ -20,6 +20,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     crane.url = "github:ipetkov/crane";
+    # Open English WordNet: the reference dictionary (THIRD_PARTY.md).
+    wordnet = {
+      url = "github:globalwordnet/english-wordnet/31eff7383c1e4e23e795047ee6ffa5299cc21155";
+      flake = false;
+    };
   };
 
   outputs =
@@ -31,6 +36,7 @@
       disko,
       fenix,
       crane,
+      wordnet,
     }:
     let
       systems = [
@@ -131,8 +137,22 @@
               doCheck = false;
             }
           );
+          word-import = craneLib.buildPackage (
+            commonArgs
+            // {
+              inherit cargoArtifacts;
+              pname = "word-import";
+              cargoExtraArgs = "--locked -p word-import";
+              doCheck = false;
+            }
+          );
         in
         rec {
+          # The reference dictionary as the web client loads it (docs/16).
+          reference = pkgs.runCommand "refl-reference" { } ''
+            ${word-import}/bin/word-import reference --wordnet ${wordnet}/src/yaml \
+              --catalogue ${./data/words.tsv} --out $out
+          '';
           fmt = craneLib.cargoFmt {
             inherit src;
             inherit (commonArgs) pname version;
@@ -152,6 +172,7 @@
             ${content-build}/bin/content-build ${./content} --locked \
               --nickel ${pkgs.nickel}/bin/nickel \
               --scowl ${pkgs.scowl}/share/dict \
+              --catalogue ${./data/words.tsv} \
               --out $out/bundle.json > $out/report.txt \
               || { cat $out/report.txt; exit 1; }
           '';
@@ -282,6 +303,10 @@
                   rm -rf src/generated/wasm
                   mkdir -p src/generated/wasm
                   cp -r ${wasm-web}/. src/generated/wasm/
+                  mkdir -p public/reference
+                  cp -r ${reference}/. public/reference/
+                  mkdir -p public/audio
+                  cp -r ${./content/audio/words} public/audio/words
                   pnpm build
                   runHook postBuild
                 '';
@@ -340,6 +365,7 @@
           default = artifacts.server;
           refl-server = artifacts.server;
           refl-web = artifacts.web;
+          inherit (artifacts) reference;
         }
       );
 

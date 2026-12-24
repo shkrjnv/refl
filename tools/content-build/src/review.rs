@@ -13,7 +13,7 @@ use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
 use refl_core::content::{ExplanationTarget, LangReviews, Review, text_hash};
-use refl_core::ids::{InstructionId, KcId, MisconceptionId};
+use refl_core::ids::{InstructionId, KcId, LexemeId, MisconceptionId};
 use refl_core::item::{Item, ItemStatus, KcRole};
 use refl_core::value::{Lang, Localized};
 
@@ -131,7 +131,11 @@ fn reviewed(reviews: &LangReviews, lang: Lang) -> bool {
 /// # Panics
 /// Never: writing to a `String` does not fail.
 #[allow(clippy::too_many_lines)] // one record kind after another
-pub fn review_files(root: &Path, content: &Content) -> ReviewFiles {
+pub fn review_files(
+    root: &Path,
+    content: &Content,
+    sentences: &BTreeMap<LexemeId, Vec<String>>,
+) -> ReviewFiles {
     let mut sources = Sources::new(root);
     let mut queue = Queue::new();
 
@@ -247,7 +251,7 @@ pub fn review_files(root: &Path, content: &Content) -> ReviewFiles {
         hashes: hashes_file(content),
         topics: topic_files(content)
             .into_iter()
-            .chain(word_files(content))
+            .chain(word_files(content, sentences))
             .collect(),
     }
 }
@@ -672,7 +676,10 @@ pub fn topic(content: &Content, kc: &KcId, lang: Lang) -> Topic {
 /// `words/<file>.md`: the words of one file of `lexemes/`, all languages
 /// together, with the commands that confirm them.
 #[must_use]
-pub fn word_files(content: &Content) -> Vec<(PathBuf, String)> {
+pub fn word_files(
+    content: &Content,
+    sentences: &BTreeMap<LexemeId, Vec<String>>,
+) -> Vec<(PathBuf, String)> {
     let mut files: BTreeMap<String, String> = BTreeMap::new();
     for e in &content.lexemes {
         let stem = e
@@ -715,6 +722,9 @@ pub fn word_files(content: &Content) -> Vec<(PathBuf, String)> {
                 let _ = writeln!(text, "- Example: {}", x.text);
             }
             let _ = writeln!(text, "- Phrases: {}", sense.collocations.join("; "));
+            if let Some(more) = sentences.get(&sense.id) {
+                let _ = writeln!(text, "- From the tasks: {}", more.join(" · "));
+            }
         }
     }
     files

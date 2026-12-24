@@ -71,11 +71,11 @@ fn is_content_word(e: &Entry) -> bool {
 }
 
 /// Position on the CEFR scale; anything below A1 counts as A1.
-fn level_rank(level: &str) -> usize {
+pub(crate) fn level_rank(level: &str) -> usize {
     LEVELS.iter().position(|l| *l == level).unwrap_or(0)
 }
 
-fn pos_name(pos: LexemePos) -> String {
+pub(crate) fn pos_name(pos: LexemePos) -> String {
     serde_json::to_value(pos)
         .ok()
         .and_then(|v| v.as_str().map(str::to_owned))

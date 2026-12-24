@@ -5,5 +5,10 @@ description = "Joins open word lists into data/words.tsv, the catalogue the lexi
 edition.workspace = true
 publish.workspace = true
 
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml_ng = "0.10"
+
 [lints]
 workspace = true
