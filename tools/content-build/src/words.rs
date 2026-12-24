@@ -347,7 +347,7 @@ mod tests {
         assert_eq!(words.len(), 3);
         assert_eq!(words[0].forms, ["cats"]);
         assert_eq!(words[1].rank, None);
-        assert!(words[1].forms.is_empty());
+        assert_eq!(words[1].forms, [""; 0]);
         assert!(parse_catalogue("h\ncat\tnoun\n").is_err());
         assert!(parse_catalogue("h\ncat\tnoun\tA1\tmany\t\t\n").is_err());
     }

@@ -180,7 +180,7 @@ mod tests {
             ),
             ["had", "has", "having"]
         );
-        assert!(forms("beautiful", "adj", &[], &["beautifuler"]).is_empty());
-        assert!(forms("ice cream", "noun", &[], &["ice creams"]).is_empty());
+        assert_eq!(forms("beautiful", "adj", &[], &["beautifuler"]), [""; 0]);
+        assert_eq!(forms("ice cream", "noun", &[], &["ice creams"]), [""; 0]);
     }
 }
