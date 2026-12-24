@@ -94,6 +94,55 @@ describe("vocabulary screen", () => {
     expect(onStateChange).toHaveBeenCalledWith(dueState);
   });
 
+  it("asks about a sentence the card has not shown, once the word is known", () => {
+    const state = JSON.parse(dueState);
+    state.lexical_cards["en.lex.cat.animal"].recognize.review_count = 2;
+    renderScreen(JSON.stringify(state));
+    const details = document.querySelector(".vocab-card-details");
+    expect(details?.textContent).toContain("I have a cat.");
+    expect(details?.textContent).not.toContain("The cat is black.");
+    fireEvent.click(screen.getByRole("button", { name: /Review 1 due/ }));
+    const examples = () =>
+      [...document.querySelectorAll(".vocab-example")].map((p) => p.textContent);
+    expect(examples()).toEqual(["The cat is black."]);
+    expect(document.querySelector(".vocab-example strong")?.textContent).toBe("cat");
+    fireEvent.click(screen.getByRole("button", { name: "Show meaning" }));
+    expect(examples()).toEqual([
+      "The cat is black.",
+      "Cats are clever animals.",
+      "Look at the cat.",
+    ]);
+  });
+
+  it("plays the word, and says when the recording does not load", async () => {
+    const play = vi
+      .spyOn(HTMLMediaElement.prototype, "play")
+      .mockResolvedValue(undefined);
+    vi.spyOn(HTMLMediaElement.prototype, "pause").mockReturnValue(undefined);
+    URL.createObjectURL = vi.fn(() => "blob:cat");
+    URL.revokeObjectURL = vi.fn();
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response("", { status: 404 }))
+      .mockResolvedValue(new Response("mp3"));
+    vi.stubGlobal("fetch", fetchMock);
+    renderScreen();
+    fireEvent.click(screen.getByRole("button", { name: /^cat/ }));
+    const button = screen.getByRole("button", { name: /Play .*cat/ });
+    fireEvent.click(button);
+    expect(await screen.findByText("The recording did not load.")).toBeTruthy();
+    fireEvent.click(button);
+    await waitFor(() => expect(play).toHaveBeenCalledTimes(1));
+    fireEvent.click(button);
+    await waitFor(() => expect(play).toHaveBeenCalledTimes(2));
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
+      "/audio/words/cat.mp3",
+      "/audio/words/cat.mp3",
+    ]);
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
   it("creates a personal word and reuses the bank pronunciation", async () => {
     const { store } = renderScreen("{}");
     fireEvent.click(screen.getByRole("button", { name: "Add word" }));
@@ -157,7 +206,7 @@ describe("vocabulary word cards", () => {
     expect(harbour.getAttribute("aria-expanded")).toBe("true");
     expect(details?.hidden).toBe(false);
     expect(screen.getByText("a sheltered place for ships")).toBeTruthy();
-    expect(screen.getByText("The boat stayed in the harbour.")).toBeTruthy();
+    expect(details?.textContent).toContain("The boat stayed in the harbour.");
     expect(screen.queryByText("A second example.")).toBeNull();
     expect(screen.getByText("safe harbour")).toBeTruthy();
 

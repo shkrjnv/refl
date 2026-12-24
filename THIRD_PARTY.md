@@ -69,3 +69,7 @@ The Octanove C1/C2 list published beside CEFR-J is CC BY-SA 4.0 and is not used.
 | License | Public domain in the United States. The A1/A2 retellings remain derivative works of public-domain sources and carry no additional restriction |
 | What it requires | no permission or payment; attribution is kept here and in `content/LICENSE` as a provenance record |
 | How we comply | `book-build` refuses a book whose id has no record here and in `content/LICENSE`; `just books` compiles only checked manifests |
+
+## Word recordings
+
+`content/audio/words/*.mp3` are spoken by [Kokoro v1.0](https://huggingface.co/hexgrad/Kokoro-82M) (weights: Apache-2.0), voice `af_heart`, through [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) (MIT). They are checked with [Whisper](https://github.com/openai/whisper) base.en (MIT) through [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Apache-2.0). None of these is shipped; only the recordings are.

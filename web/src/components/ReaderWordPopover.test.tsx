@@ -19,6 +19,7 @@ function renderPopover(
         word="his"
         anchor={{ top: 100, right: 130, bottom: 120, left: 100 }}
         sense={null}
+        lemma={null}
         reference={reference}
         locale="en"
         sentenceText="A lion is in his house."

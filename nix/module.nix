@@ -578,6 +578,13 @@ in
               try_files $uri =404;
             '';
           };
+          # Recordings of words: a file changes with its word only.
+          "/audio/" = {
+            extraConfig = ''
+              add_header Cache-Control "public, max-age=604800";
+              try_files $uri =404;
+            '';
+          };
           "= /index.html" = {
             extraConfig = ''
               add_header Cache-Control "no-cache";
