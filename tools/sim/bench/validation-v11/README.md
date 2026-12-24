@@ -59,3 +59,17 @@ default changes, one more pair of runs on the same seed:
 the change. The candidate is dropped if a criterion that passes with the
 current rules fails with it, or if false mastery rises above the 10% limit
 for a learner that is below it now.
+
+## The check after 2000 answers
+
+The candidate stays. Verdicts are the same with both rules: C1 4/4, C2 4/4,
+C3 4/4, C4 3/4 (fails for actr in both). False mastery, current → candidate:
+hetero 7.3 → 8.5%, bkt 4.4 → 4.4%, actr 4.5 → 5.3%, wrong-graph 7.1 → 6.6%;
+all below 10%.
+
+**Decision: the candidate is the default from `session-prototype-9`.** What
+it costs: under hetero recall is a little lower along the way (R30 after 400
+answers 0.579 → 0.551). What stays slow: under bkt the ideal textbook still
+gets to 70% first (320 answers against 440), and under wrong-graph it is
+ahead by about 10% (1100 against 1220). Synthetic learners; no claim about
+people.

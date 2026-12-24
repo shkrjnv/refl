@@ -35,7 +35,7 @@ pub use validate::Violation;
 pub use values::{LearnValue, ReviewValue};
 
 /// Version of the session rules; part of every `plan_issued`.
-const PLANNER_NAME: &str = "session-prototype-8";
+const PLANNER_NAME: &str = "session-prototype-9";
 
 /// Parameters of the prototype session builder with their starting values
 /// (`docs/04-placement-planner.md`, «Сборка сессии в прототипе»). They are
@@ -136,20 +136,19 @@ pub struct Params {
     pub course_learn_max: usize,
     /// Adaptive pace (P2): the faster opening applies only to a learner who
     /// keeps passed KCs: at least `pace_min_retrievals` spaced retrievals of
-    /// passed KCs in the state (`State::spaced`, the latest 20), and at
-    /// least this share of them correct. The share is r*, the recall target.
+    /// passed KCs in the state (`State::spaced`, the latest 20), and a
+    /// recall of at least this behind them.
     #[serde(default)]
     pub pace_recall: f64,
     #[serde(default)]
     pub pace_min_retrievals: u32,
-    /// `pace_recall` is compared with the recall behind those retrievals,
-    /// slips and guesses taken out, instead of with the share correct.
+    /// Slips and guesses are taken out of that recall
+    /// (`KnowledgeModel::spaced_recall`); off, it is the share correct.
     #[serde(default)]
     pub pace_true_recall: bool,
-    /// Course mode (docs/04, «Свободное время по памяти»): spare retrieval
-    /// comes before the next course KC only for started KCs whose predicted
-    /// recall is below this; the pace no longer depends on the learner's
-    /// spaced retrievals. 0 turns it off.
+    /// At the fast pace a started KC whose predicted recall is below this
+    /// gets its spaced retrieval before the next course KC opens. 0: every
+    /// started KC waits for spare time.
     #[serde(default)]
     pub spare_recall: f64,
 }
@@ -193,10 +192,10 @@ impl Default for Params {
             review_oldest_first: true,
             open_next_first: true,
             course_learn_max: 8,
-            pace_recall: 0.9,
+            pace_recall: 0.7,
             pace_min_retrievals: 5,
-            pace_true_recall: false,
-            spare_recall: 0.0,
+            pace_true_recall: true,
+            spare_recall: 0.95,
         }
     }
 }

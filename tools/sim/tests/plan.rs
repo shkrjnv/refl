@@ -3117,4 +3117,17 @@ fn the_next_course_kc_opens_before_spare_retrieval_at_a_fast_pace() {
         spare_fast < spare_old,
         "steps on started KCs: fast {spare_fast}, before {spare_old}"
     );
+    // The lower the bar of fading, the more of them wait for spare time.
+    let (_, spare_all) = learns(&Params {
+        spare_recall: 1.01,
+        ..fast.clone()
+    });
+    let (_, spare_none) = learns(&Params {
+        spare_recall: 0.0,
+        ..fast.clone()
+    });
+    assert!(
+        spare_none <= spare_fast && spare_fast <= spare_all && spare_none < spare_all,
+        "steps on started KCs: {spare_none}, {spare_fast}, {spare_all}"
+    );
 }

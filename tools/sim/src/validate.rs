@@ -1069,8 +1069,8 @@ pub fn run(bundle: &Bundle, spec: Spec) -> Vec<Cell> {
     {
         params.spare_recall = v;
     }
-    if std::env::var("REFL_VALIDATE_PACE_TRUE_RECALL").is_ok_and(|v| v == "1") {
-        params.pace_true_recall = true;
+    if std::env::var("REFL_VALIDATE_PACE_TRUE_RECALL").is_ok_and(|v| v == "0") {
+        params.pace_true_recall = false;
     }
     if std::env::var("REFL_VALIDATE_HARD").is_ok_and(|v| v == "0") {
         params.hard_topics = false;
