@@ -47,6 +47,7 @@ import {
   Trash2,
   Upload,
   UserRound,
+  Volume2,
   WifiOff,
   X,
   type LucideIcon,
@@ -74,6 +75,7 @@ export type StudioIconName =
   | "arrow-up"
   | "arrow-down"
   | "chevron-down"
+  | "speaker"
   | "grip"
   | "streak"
   | "spark"
@@ -134,6 +136,7 @@ const ICONS: Record<StudioIconName, LucideIcon> = {
   "arrow-up": ArrowUp,
   "arrow-down": ArrowDown,
   "chevron-down": ChevronDown,
+  speaker: Volume2,
   grip: GripVertical,
   streak: Flame,
   spark: Sparkles,

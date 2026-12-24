@@ -19,7 +19,7 @@ use std::process::ExitCode;
 
 use content_build::{Options, build, build_with_content, to_bytes};
 
-const USAGE: &str = "usage: content-build <content-dir> [--out <bundle.json>] [--locked] [--audio-root <dir>] [--nickel <path>] [--scowl <dir>]\n       content-build report [--missing] [--review] [--out <dir>] <content-dir>\n       content-build mark-reviewed --by <name> --lang <ru|en|uz> [--content <dir>] (--all | <record>...)
+const USAGE: &str = "usage: content-build <content-dir> [--out <bundle.json>] [--locked] [--audio-root <dir>] [--nickel <path>] [--scowl <dir>] [--catalogue <tsv>]\n       content-build report [--missing] [--review] [--catalogue <tsv>] [--out <dir>] <content-dir>\n       content-build words [--catalogue <tsv>] [--next <n>] [--level <level>] [--to-speak] <content-dir>\n       content-build mark-reviewed --by <name> --lang <ru|en|uz> [--content <dir>] (--all | <record>...)
        content-build drop-stale-reviews [--content <dir>]";
 
 fn parse_args() -> Result<(Options, Option<PathBuf>), String> {
@@ -29,6 +29,7 @@ fn parse_args() -> Result<(Options, Option<PathBuf>), String> {
     let mut audio_root = None;
     let mut nickel = None;
     let mut scowl = None;
+    let mut catalogue = None;
     let mut locked = false;
     while let Some(arg) = args.next() {
         let mut value = |name: &str| {
@@ -41,6 +42,7 @@ fn parse_args() -> Result<(Options, Option<PathBuf>), String> {
             Some("--audio-root") => audio_root = Some(value("--audio-root")?),
             Some("--nickel") => nickel = Some(value("--nickel")?),
             Some("--scowl") => scowl = Some(value("--scowl")?),
+            Some("--catalogue") => catalogue = Some(value("--catalogue")?),
             Some("--locked") => locked = true,
             Some("-h" | "--help") => return Err(String::new()),
             Some(s) if s.starts_with('-') => return Err(format!("unknown option {s}")),
@@ -50,6 +52,7 @@ fn parse_args() -> Result<(Options, Option<PathBuf>), String> {
     }
     let mut opts = Options::new(content.ok_or("missing content directory")?);
     opts.locked = locked;
+    opts.catalogue = catalogue;
     if let Some(a) = audio_root {
         opts.audio_root = a;
     }
@@ -72,6 +75,7 @@ fn report_command(args: impl Iterator<Item = std::ffi::OsString>) -> ExitCode {
     let (mut missing, mut review) = (false, false);
     let (mut content, mut out) = (None, PathBuf::from("target/review"));
     let mut args = args;
+    let mut catalogue = None;
     while let Some(arg) = args.next() {
         match arg.to_str() {
             Some("--missing") => missing = true,
@@ -79,6 +83,10 @@ fn report_command(args: impl Iterator<Item = std::ffi::OsString>) -> ExitCode {
             Some("--out") => match args.next() {
                 Some(dir) => out = PathBuf::from(dir),
                 None => return usage_error("--out needs a value"),
+            },
+            Some("--catalogue") => match args.next() {
+                Some(path) => catalogue = Some(PathBuf::from(path)),
+                None => return usage_error("--catalogue needs a value"),
             },
             Some(s) if s.starts_with('-') => return usage_error(&format!("unknown option {s}")),
             _ if content.is_none() => content = Some(PathBuf::from(arg)),
@@ -91,7 +99,8 @@ fn report_command(args: impl Iterator<Item = std::ffi::OsString>) -> ExitCode {
     if !missing && !review {
         return usage_error("report needs --missing or --review");
     }
-    let opts = Options::new(&content);
+    let mut opts = Options::new(&content);
+    opts.catalogue = catalogue;
     let (output, loaded) = match build_with_content(&opts) {
         Ok(v) => v,
         Err(e) => {
@@ -108,7 +117,14 @@ fn report_command(args: impl Iterator<Item = std::ffi::OsString>) -> ExitCode {
         print!("{}", missing_report(&output.report, &bundle));
     }
     if review {
-        let files = content_build::review::review_files(&content, &loaded);
+        let sentences = match opts.sentences(&loaded) {
+            Ok(sentences) => sentences,
+            Err(e) => {
+                eprintln!("content-build: {e}");
+                return ExitCode::from(2);
+            }
+        };
+        let files = content_build::review::review_files(&content, &loaded, &sentences);
         let written = std::fs::create_dir_all(&out)
             .and_then(|()| std::fs::write(out.join("queue.txt"), &files.queue))
             .and_then(|()| std::fs::write(out.join("tasks.md"), &files.tasks))
@@ -308,11 +324,100 @@ fn usage_error(msg: &str) -> ExitCode {
     ExitCode::from(2)
 }
 
+/// `content-build words --to-speak <content-dir>`: the words without a
+/// recording of their transcription, for `tools/speech/words.py`.
+fn to_speak_command(content: &std::path::Path) -> ExitCode {
+    let opts = Options::new(content);
+    let words = build_with_content(&opts).and_then(|(_, loaded)| {
+        let recordings = content_build::speech::Recordings::load(&opts.audio_root)
+            .map_err(std::io::Error::other)?;
+        Ok(content_build::speech::missing(&loaded, &recordings))
+    });
+    match words {
+        Ok(words) => {
+            for (lemma, ipa) in words {
+                println!("{lemma}\t{ipa}");
+            }
+            ExitCode::SUCCESS
+        }
+        Err(e) => {
+            eprintln!("content-build: {e}");
+            ExitCode::from(2)
+        }
+    }
+}
+
+/// `content-build words [--catalogue <tsv>] [--next <n>] [--level <level>] <content-dir>`:
+/// the bank against the word catalogue; with `--next`, drafts of the next
+/// words to write instead.
+fn words_command(mut args: impl Iterator<Item = std::ffi::OsString>) -> ExitCode {
+    let (mut content, mut catalogue) = (None, PathBuf::from("data/words.tsv"));
+    let (mut next, mut level, mut to_speak) = (None, "A1".to_owned(), false);
+    while let Some(arg) = args.next() {
+        match arg.to_str() {
+            Some(key @ ("--catalogue" | "--next" | "--level")) => {
+                let Some(value) = args.next() else {
+                    return usage_error(&format!("{key} needs a value"));
+                };
+                let text = value.to_string_lossy().into_owned();
+                match key {
+                    "--catalogue" => catalogue = PathBuf::from(value),
+                    "--level" => level = text,
+                    _ => match text.parse::<usize>() {
+                        Ok(n) => next = Some(n),
+                        Err(_) => return usage_error("--next needs a number"),
+                    },
+                }
+            }
+            Some("--to-speak") => to_speak = true,
+            Some(s) if s.starts_with('-') => return usage_error(&format!("unknown option {s}")),
+            _ if content.is_none() => content = Some(PathBuf::from(arg)),
+            _ => return usage_error("more than one content directory"),
+        }
+    }
+    let Some(content) = content else {
+        return usage_error("missing content directory");
+    };
+    if to_speak {
+        return to_speak_command(&content);
+    }
+    let entries = match std::fs::read_to_string(&catalogue)
+        .map_err(|e| e.to_string())
+        .and_then(|text| content_build::words::parse_catalogue(&text))
+    {
+        Ok(entries) => entries,
+        Err(e) => {
+            eprintln!("content-build: {}: {e}", catalogue.display());
+            return ExitCode::from(2);
+        }
+    };
+    let loaded = match build_with_content(&Options::new(&content)) {
+        Ok((_, loaded)) => loaded,
+        Err(e) => {
+            eprintln!("content-build: {e}");
+            return ExitCode::from(2);
+        }
+    };
+    let report = content_build::words::word_report(&loaded, &entries);
+    match next {
+        Some(n) => print!(
+            "{}",
+            content_build::words::draft_rows(&report.queue, &level, n)
+        ),
+        None => print!("{}", report.summary),
+    }
+    ExitCode::SUCCESS
+}
+
 fn main() -> ExitCode {
     let mut argv = std::env::args_os().skip(1).peekable();
     if argv.peek().is_some_and(|a| a == "report") {
         argv.next();
         return report_command(argv);
+    }
+    if argv.peek().is_some_and(|a| a == "words") {
+        argv.next();
+        return words_command(argv);
     }
     if argv.peek().is_some_and(|a| a == "mark-reviewed") {
         argv.next();

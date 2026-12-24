@@ -22,10 +22,12 @@ vi.mock("./worker/client", async (importActual) => {
   const actual = await importActual<typeof import("./worker/client")>();
   return {
     ...actual,
-    // jsdom has no Worker. Nothing here folds: the log stays empty.
+    // jsdom has no Worker. Nothing here folds: the log stays empty, and
+    // the sync only asks whether the snapshot is stale.
     CoreWorkerClient: class {
       readonly updates = new actual.SessionUpdateGate();
       coreInfo = async () => ({ core_version: "1.0.0", fold_version: "f" });
+      foldState = async () => ({ stale: false });
       terminate = () => undefined;
     },
   };

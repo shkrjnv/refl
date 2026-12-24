@@ -1083,6 +1083,7 @@ mod tests {
                 collocations: Vec::new(),
                 ipa_uk: String::new(),
                 ipa_us: String::new(),
+                sentences: Vec::new(),
                 audio_key: None,
                 review: LangReviews::default(),
             }],

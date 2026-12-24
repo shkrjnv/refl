@@ -275,6 +275,46 @@ fn fsrs_counts_the_first_answer_per_kc_per_day() {
     assert!(later.stability > card.stability);
 }
 
+/// docs/04, «Темп по удержанию»: the pace reads answers on a passed KC given
+/// half a day or more after its previous one, the latest 20 of them.
+#[test]
+fn spaced_answers_of_a_passed_topic_are_kept_for_the_pace() {
+    let b = bundle();
+    let log = |times: &[(i64, i64, bool)]| -> Vec<Decoded> {
+        times
+            .iter()
+            .enumerate()
+            .map(|(n, &(day, ms, right))| {
+                let mut a = chosen(0, 2 * (n % 3));
+                if !right {
+                    a.verdict = Verdict::Wrong;
+                    a.response = Response::Option(1);
+                }
+                ev(at(day, ms), u64::try_from(n).unwrap() + 1, a)
+            })
+            .collect()
+    };
+    let minute = 60_000;
+    let mut times = vec![
+        // The third right in a row passes the KC and is not itself spaced.
+        (0, 0, true),
+        (1, 0, true),
+        (2, 0, true),
+        // Too soon after the previous one.
+        (2, minute, false),
+        (3, 0, true),
+        (4, 0, false),
+    ];
+    let s = fold(&b, &log(&times));
+    let kept: Vec<bool> = s.spaced.iter().map(|a| a.correct).collect();
+    assert_eq!(kept, [true, false]);
+    assert!(s.spaced.iter().all(|a| a.guess > 0.0));
+    times.extend((5..30).map(|day| (day, 0, true)));
+    let s = fold(&b, &log(&times));
+    assert_eq!(s.spaced.len(), 20);
+    assert!(s.spaced.iter().all(|a| a.correct));
+}
+
 /// docs/04, «Трудная тема»: 40 answers without three right in a row pass the
 /// topic as hard; three right in a row later clear the mark, and a topic that
 /// passed by three in a row never gets it.
@@ -578,6 +618,7 @@ fn level_counts_empty_lower_levels_as_covered() {
                 attempts: 0,
                 passed: false,
                 hard: false,
+                answered_at: None,
             },
         );
     }
@@ -767,7 +808,7 @@ fn process_noise_widens_the_belief_before_the_update_and_changes_the_version() {
         },
     };
     let v11 = KnowledgeModel::default();
-    assert!(v11.version().starts_with("knowledge-v1.7+"));
+    assert!(v11.version().starts_with("knowledge-v1.8+"));
     assert_ne!(v1.version(), v11.version());
     let first = ev(at(0, 0), 1, chosen(0, 0));
     let shown = Timestamp(at(0, 0).0 - 8_000);

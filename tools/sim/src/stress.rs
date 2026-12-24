@@ -339,6 +339,7 @@ pub fn plan_selection(bundle: &Bundle, state: &State, iterations: usize) -> Late
         seed: Seed::new(1).expect("small"),
         history: History::default(),
         return_check: false,
+        fast_pace: false,
         learn: Vec::new(),
         candidates: vec![kc.clone()],
         deferred_today: Vec::new(),

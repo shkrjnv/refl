@@ -110,6 +110,8 @@ class ScriptedApi implements SyncApi {
   }
 }
 
+const STALE_SNAPSHOT = '{"fold_key":"older"}';
+
 class FakeCore implements SyncCore {
   readonly foldCalls: Array<{
     snapshotJson: string | null;
@@ -142,6 +144,7 @@ class FakeCore implements SyncCore {
       state_hash: "hash",
       incomplete: false,
       last_event_id: last ? eventIdOf(last) : "",
+      stale: snapshotJson === STALE_SNAPSHOT,
     };
   }
 }
@@ -341,10 +344,58 @@ describe("sync engine", () => {
     const result = await engine.run();
 
     expect(result.folded).toBe(true);
-    expect(core.foldCalls).toHaveLength(1);
-    expect(core.foldCalls[0]?.snapshotJson).toBeNull();
-    expect(core.foldCalls[0]?.eventCount).toBe(1);
+    // The log before the snapshot is no longer on the device: it is pulled
+    // again before the fold from scratch.
+    expect(api.requests.at(-1)?.cursor).toBe(0);
+    expect(core.foldCalls.at(-1)).toEqual({ snapshotJson: null, eventCount: 1 });
     expect((await storage.getSnapshot())?.last_event_id).toBe(olderId);
+  });
+
+  it("pulls the whole log and folds again when the snapshot is stale", async () => {
+    const learnerId = "stale-learner";
+    const storage = await openStorage(learnerId);
+    const [first, second] = ids(2);
+    if (!first || !second) {
+      throw new Error("missing ids");
+    }
+    await storage.putSnapshot({
+      learner_id: learnerId,
+      core_version: "0.0.0",
+      fold_version: "fold-inputs-1",
+      content_version: "content-1",
+      last_event_id: second,
+      incomplete: false,
+      state_hash: "old",
+      state_json: STALE_SNAPSHOT,
+    });
+    await storage.setCursor(2);
+    const log = [event(learnerId, first), event(learnerId, second)];
+    const api = new ScriptedApi((request) =>
+      response(request, {
+        events: request.cursor === 0 ? log.map((entry) => entry.event) : [],
+        cursor: 2,
+      }),
+    );
+    const core = new FakeCore();
+    const engine = new SyncEngine({
+      storage,
+      api,
+      core,
+      coreVersion: "0.0.0",
+      contentVersion: "content-1",
+      clock: new ClientClock(0, () => LOCAL_TIME),
+      content: { bundleJson: "{}", lexiconJson: "{}", contentVersion: "content-1" },
+    });
+
+    await engine.run();
+
+    expect(api.requests.map((request) => request.cursor)).toEqual([0]);
+    expect(core.foldCalls.at(-1)).toEqual({ snapshotJson: null, eventCount: 2 });
+    expect((await storage.getSnapshot())?.state_json).not.toBe(STALE_SNAPSHOT);
+
+    // Fresh now: the next sync goes on from the cursor.
+    await engine.run();
+    expect(api.requests.at(-1)?.cursor).toBe(2);
   });
 
   it("persists the server clock offset and flags a large drift", async () => {

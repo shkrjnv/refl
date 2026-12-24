@@ -57,6 +57,7 @@ async function store(): Promise<{
       state_hash: "hash",
       incomplete: false,
       last_event_id: incoming[0]?.event_id ?? null,
+      stale: false,
     }),
   } as unknown as CoreWorkerClient;
   return {

@@ -111,7 +111,8 @@
         "fenix": "fenix",
         "nixpkgs": "nixpkgs",
         "nixpkgs-host": "nixpkgs-host",
-        "nixpkgs-minio": "nixpkgs-minio"
+        "nixpkgs-minio": "nixpkgs-minio",
+        "wordnet": "wordnet"
       }
     },
     "rust-analyzer-src": {
@@ -128,6 +129,23 @@
         "owner": "rust-lang",
         "ref": "nightly",
         "repo": "rust-analyzer",
+        "type": "github"
+      }
+    },
+    "wordnet": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796910785,
+        "narHash": "sha256-X1InSKjUX1m5JXat7gKi0cWCSLNgTYeCQ+NWjFGqR3Y=",
+        "owner": "globalwordnet",
+        "repo": "english-wordnet",
+        "rev": "31eff7383c1e4e23e795047ee6ffa5299cc21155",
+        "type": "github"
+      },
+      "original": {
+        "owner": "globalwordnet",
+        "repo": "english-wordnet",
+        "rev": "31eff7383c1e4e23e795047ee6ffa5299cc21155",
         "type": "github"
       }
     }

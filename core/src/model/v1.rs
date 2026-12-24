@@ -18,7 +18,7 @@ use super::fsrs::{self, Card, Grade};
 use super::math::{self, KcTerm};
 use super::state::{
     BookMarkRecord, CustomLexemeRecord, KcState, LexicalCard, LexicalDirection, LexicalSource,
-    MisconceptionState, NoteRecord, State,
+    MisconceptionState, NoteRecord, SpacedAnswer, State,
 };
 use super::{
     AnswerOutcome, Applied, FoldCtx, LearnerModel, NativeLanguage, NeedsReplay, Profile, event_id,
@@ -40,6 +40,8 @@ use crate::value::{Finite, Timestamp};
 
 pub(super) const DAY_MS: i64 = 86_400_000;
 const DAY_MS_F: f64 = 86_400_000.0;
+/// A retrieval is spaced from half a day after the KC's previous answer.
+const SPACED_GAP_MS: i64 = 43_200_000;
 
 /// Parameters of version 1 with their starting values
 /// (`docs/03-layer2-learner-model.md`, «Самопроверка и параметры»). They
@@ -87,6 +89,8 @@ pub struct Params {
     pub typing_tolerance: f64,
     /// Typing speed: samples kept per input device...
     pub typing_window: usize,
+    /// Spaced retrievals of passed KCs kept for the pace.
+    pub spaced_window: usize,
     /// ...shrunk to the prior with this many virtual samples (proposal)...
     pub typing_n0: f64,
     /// ...priors v₀, characters per second (proposal).
@@ -180,6 +184,7 @@ impl Default for Params {
             unseen_days: 3.0,
             typing_tolerance: 1.5,
             typing_window: 30,
+            spaced_window: 20,
             typing_n0: 5.0,
             typing_v0_touch: 1.5,
             typing_v0_keyboard: 3.0,
@@ -364,6 +369,30 @@ impl KnowledgeModel {
         (p.slip + excess / (f64::from(l.known_n) + p.slip_n0)).clamp(p.slip_min, p.slip_max)
     }
 
+    /// The share of correct answers among the spaced retrievals; `None`
+    /// without any.
+    #[allow(clippy::cast_precision_loss)] // at most `spaced_window`
+    pub fn spaced_share(&self, s: &State) -> Option<f64> {
+        let n = s.spaced.len();
+        (n > 0).then(|| s.spaced.iter().filter(|a| a.correct).count() as f64 / n as f64)
+    }
+
+    /// The recall behind that share, slips and guesses taken out: a learner
+    /// who recalls with chance r answers right with chance g + (1 − g − s)·r,
+    /// so r is estimated by (share − ḡ) / (1 − ḡ − s) with ḡ the mean chance
+    /// of guessing those slots (docs/04, «Темп по удержанию»).
+    #[allow(clippy::cast_precision_loss)] // at most `spaced_window`
+    pub fn spaced_recall(&self, s: &State) -> Option<f64> {
+        let share = self.spaced_share(s)?;
+        let guess = s.spaced.iter().map(|a| a.guess).sum::<f64>() / s.spaced.len() as f64;
+        let room = 1.0 - guess - self.slip_of(s);
+        Some(if room > 0.0 {
+            ((share - guess) / room).clamp(0.0, 1.0)
+        } else {
+            share
+        })
+    }
+
     /// R of a card at `now`; 1 without a card (nothing to forget).
     pub fn recall(&self, card: Option<&Card>, now: Timestamp) -> f64 {
         card.map_or(1.0, |c| {
@@ -499,6 +528,7 @@ impl KnowledgeModel {
                     attempts: 0,
                     passed: false,
                     hard: false,
+                    answered_at: None,
                 },
             );
         }
@@ -1307,6 +1337,7 @@ impl KnowledgeModel {
             Grade::Again
         };
         let today = utc_day(t);
+        let mut spaced = Vec::new();
         for kc in slot.kcs.iter().filter(|k| k.role == KcRole::Primary) {
             let may_start = a.context != AnswerContext::Lesson || s.explained.contains(&kc.kc);
             let Some(k) = s.kcs.get_mut(&kc.kc) else {
@@ -1339,6 +1370,17 @@ impl KnowledgeModel {
             {
                 k.production.push(a.item.id.clone());
             }
+            if k.passed
+                && k.answered_at
+                    .is_some_and(|last| t.0 - last.0 >= SPACED_GAP_MS)
+            {
+                spaced.push(SpacedAnswer {
+                    at: t,
+                    correct,
+                    guess: item.guessing(a.slot),
+                });
+            }
+            k.answered_at = k.answered_at.max(Some(t));
             k.attempts = k.attempts.saturating_add(1);
             k.streak = if correct {
                 k.streak.saturating_add(1)
@@ -1353,6 +1395,9 @@ impl KnowledgeModel {
                 k.hard = true;
             }
         }
+        s.spaced.append(&mut spaced);
+        let extra = s.spaced.len().saturating_sub(p.spaced_window);
+        s.spaced.drain(..extra);
         // A counted answer also feeds vⱼ (typed, with a measurable typing
         // time) and, on known KCs, bⱼ.
         if let Some(r) = residual {
@@ -1455,9 +1500,9 @@ impl LearnerModel for KnowledgeModel {
             s
         });
         let name = if self.params.personal {
-            "knowledge-v1.7"
+            "knowledge-v1.8"
         } else {
-            "knowledge-v1.7-shared-slip"
+            "knowledge-v1.8-shared-slip"
         };
         format!("{name}+{short}")
     }
@@ -1628,5 +1673,37 @@ mod personal_slip_tests {
         let mut off = KnowledgeModel::default();
         off.params.personal = false;
         assert!((off.slip_of(&s) - off.params.slip).abs() < 1e-12);
+    }
+}
+
+#[cfg(test)]
+mod spaced_tests {
+    use super::*;
+
+    fn state(right: usize, n: usize, guess: f64) -> State {
+        let mut s = State::new(Profile::default());
+        s.spaced = (0..n)
+            .map(|i| SpacedAnswer {
+                at: Timestamp(0),
+                correct: i < right,
+                guess,
+            })
+            .collect();
+        s
+    }
+
+    #[test]
+    fn spaced_recall_takes_out_slips_and_guesses() {
+        let mut model = KnowledgeModel::default();
+        model.params.personal = false;
+        model.params.slip = 0.1;
+        assert_eq!(model.spaced_recall(&state(0, 0, 0.0)), None);
+        // Everything recalled, one answer in ten slipped: 0.9 right.
+        let recall = |right| model.spaced_recall(&state(right, 20, 0.2)).unwrap();
+        assert!((recall(18) - 1.0).abs() < 1e-9);
+        // Nothing recalled: only the guesses are right.
+        assert!(recall(4).abs() < 1e-9);
+        assert!((recall(11) - 0.5).abs() < 1e-9);
+        assert_eq!(model.spaced_share(&state(11, 20, 0.2)), Some(0.55));
     }
 }

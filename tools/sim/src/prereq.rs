@@ -55,6 +55,7 @@ fn learning_state(now: Timestamp) -> State {
                 attempts: 0,
                 passed: false,
                 hard: false,
+                answered_at: None,
             },
         );
     }
@@ -73,6 +74,7 @@ fn base_plan(bundle: &Bundle, now: Timestamp, budget: Budget) -> Result<Plan, St
         seed: Seed::new(61).ok_or_else(|| "seed".to_string())?,
         history: History::default(),
         return_check: false,
+        fast_pace: false,
         learn: vec![Learn {
             kc: kc_id(5),
             contrasts: Vec::new(),

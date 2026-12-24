@@ -8,7 +8,8 @@ use std::path::{Path, PathBuf};
 
 use content_build::lock::Lock;
 use content_build::report::{Code, Severity};
-use content_build::{Options, Output, build, to_bytes};
+use content_build::words::{parse_catalogue, word_report};
+use content_build::{Options, Output, build, build_with_content, to_bytes};
 use refl_core::bundle::KcStatus;
 use refl_core::content::{MisconceptionOrigin, Refutation, Representation};
 use refl_core::ids::{ItemId, ItemRef, ItemVersion};
@@ -512,7 +513,8 @@ fn the_review_queue_lists_drafts_by_language_with_a_line() {
     let root = fx.path().to_path_buf();
     let (out, content) = content_build::build_with_content(&Options::new(&root)).unwrap();
     assert!(out.bundle.is_some());
-    let files = content_build::review::review_files(&root, &content);
+    let files =
+        content_build::review::review_files(&root, &content, &std::collections::BTreeMap::new());
     let sections: Vec<&str> = files
         .queue
         .lines()
@@ -563,7 +565,8 @@ fn the_queue_finds_the_nearest_line_of_templated_text() {
     let root = fixtures().join("templated");
     let (out, content) = content_build::build_with_content(&Options::new(&root)).unwrap();
     assert!(out.report.diagnostics.is_empty(), "{}", out.report);
-    let files = content_build::review::review_files(&root, &content);
+    let files =
+        content_build::review::review_files(&root, &content, &std::collections::BTreeMap::new());
     // The tasks are one shared review: one hash per language with text.
     for lang in ["ru", "en"] {
         let line = files
@@ -1059,6 +1062,37 @@ fn the_content_build_is_deterministic() {
     assert_eq!(bytes(), bytes());
 }
 
+/// docs/16, «Каталог слов»: the queue is by level, then by the tasks that
+/// use the word; a word of the bank leaves it, and a task word above the
+/// task's level is reported.
+#[test]
+fn the_word_queue_follows_the_catalogue_and_the_tasks() {
+    let (_, content) = build_with_content(&Options::new(fixtures().join("words"))).unwrap();
+    let stimulus = content.items[0].value.body.stimulus().text.clone();
+    let used: Vec<String> = content_build::words(&stimulus).collect();
+    let bank = |w: &String| w == "cat" || w == "dog";
+    let word = used
+        .iter()
+        .find(|w| !bank(w))
+        .expect("a word outside the bank");
+    let tsv = format!(
+        "word\tpos\tlevel\trank\tipa_us\tforms\n\
+         cat\tnoun\tA1\t9\t\t\n\
+         zebra\tnoun\tA1\t1\t\t\n\
+         {word}\tverb\tA1\t9000\t\t\n"
+    );
+    let catalogue = parse_catalogue(&tsv).unwrap();
+    let report = word_report(&content, &catalogue);
+    let queue: Vec<&str> = report.queue.iter().map(|(e, _)| e.word.as_str()).collect();
+    assert_eq!(queue, [word.as_str(), "zebra"]);
+    assert!(report.queue[0].1 > 0 && report.queue[1].1 == 0);
+    assert!(report.summary.contains("dog (noun): not in the catalogue"));
+
+    let hard = parse_catalogue(&tsv.replace("verb\tA1", "verb\tC2")).unwrap();
+    let report = word_report(&content, &hard);
+    assert!(report.summary.contains(&format!("{word} (C2)")));
+}
+
 /// docs/16, «Вычитка и показ»: a word whose English is not reviewed is not in
 /// the bundle at all, an unreviewed gloss is empty, and tasks point only to
 /// the words that are there.
@@ -1221,4 +1255,59 @@ fn dropping_stale_reviews_makes_edited_texts_draft() {
     assert_eq!(after, before - 1);
     let out = run(marked.path());
     assert!(!out.report.has_errors(), "{}", out.report);
+}
+
+/// docs/16, «Примеры»: a word gets the finished sentences of the tasks, not
+/// its own example again, nothing above its level and nothing where the form
+/// is another part of speech.
+#[test]
+fn words_get_sentences_from_the_tasks() {
+    let opts = Options::new(fixtures().join("words"));
+    let (_, mut content) = build_with_content(&opts).unwrap();
+    let catalogue = |rows: &str| {
+        parse_catalogue(&format!(
+            "word\tpos\tlevel\trank\tipa_us\tforms\n\
+             i\tpron\tA1\t1\t\t\na\tdet\tA1\t1\t\t\ncat\tnoun\tA1\t1\t\tcats\n{rows}"
+        ))
+        .unwrap()
+    };
+    let easy = catalogue("have\tverb\tA1\t1\t\t\n");
+    let texts = |content: &content_build::load::Content, words| {
+        content_build::sentences::from_tasks(content, words)
+            .into_values()
+            .flatten()
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(texts(&content, &easy), [""; 0], "the word's own example");
+    for lexeme in &mut content.lexemes {
+        for sense in &mut lexeme.value.senses {
+            sense.examples[0].text = "Another one.".to_owned();
+        }
+    }
+    assert_eq!(texts(&content, &easy), ["I have a cat."]);
+    let hard = catalogue("have\tverb\tB1\t1\t\t\n");
+    assert_eq!(texts(&content, &hard), [""; 0], "above the level");
+    let twin = catalogue("have\tverb\tA1\t1\t\t\ncat\tverb\tA1\t1\t\t\n");
+    assert_eq!(texts(&content, &twin), [""; 0], "another part of speech");
+}
+
+/// docs/05, «Озвучка»: a recording belongs to the transcription it was
+/// spoken from.
+#[test]
+fn a_recording_needs_its_transcription() {
+    let fx = Marked::new("words", &[]);
+    let audio = fx.path().join("audio");
+    std::fs::create_dir_all(audio.join("words")).unwrap();
+    std::fs::write(audio.join("words/cat.mp3"), b"x").unwrap();
+    let key = |ipa: &str| {
+        let row = format!("lemma\tipa_us\tfile\ncat\t{ipa}\twords/cat\n");
+        std::fs::write(audio.join("words.tsv"), row).unwrap();
+        let bundle = run(fx.path()).bundle.expect("bundle");
+        bundle.content.lexemes[0].senses[0].audio_key.clone()
+    };
+    // The fixture gives no transcription.
+    assert_eq!(key("").as_deref(), Some("words/cat"));
+    assert_eq!(key("kæt"), None);
+    std::fs::remove_file(audio.join("words/cat.mp3")).unwrap();
+    assert!(build(&Options::new(fx.path())).is_err(), "a lost file");
 }

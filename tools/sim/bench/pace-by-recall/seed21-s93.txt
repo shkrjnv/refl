@@ -1,0 +1,191 @@
+Extended measurement: 40 learners per true learner, 2000 answers (20 per day), seed 21.
+
+R = mean true recall over the learner's target topics, right after the study (R0) and 30 / 90 / 180 days later without study. "Answers to 50% / 70%": median answers until that mean, read at the end of each day, first reached; > 2000 when fewer than half the learners reached it; in brackets the share of learners who reached it.
+
+## hetero
+
+| strategy | answered | R0 | R30 | R90 | R180 | answers to 50% | answers to 70% |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.813 | 0.747 | 0.607 | 0.462 | 40 (79%) | 660 (79%) |
+| S4 product | 1980 | 0.833 | 0.760 | 0.594 | 0.440 | 40 (79%) | 320 (79%) |
+
+After 400 answers (diagnostic): | strategy | targets | started | passed | answers before pass | after pass | non-target |
+| S0 textbook | 30.2 | 20.0 | 14.8 | 379 | 11 | 9 |
+| S4 product | 30.2 | 22.9 | 16.4 | 309 | 77 | 14 |
+
+S4 answers on passed targets in the first 400, by phase: Audit 0, Final 16, Interleaved 56, Review 5
+
+C4 overall: Brier core 0.1697 vs naive 0.1743; AUC core 0.798 vs naive 0.797.
+
+C4 by earlier answers on the KC: | earlier | answers | Brier core | Brier naive | mean p core | correct |
+| 0 | 1280 | 0.2460 | 0.2500 | 0.664 | 0.588 |
+| 1-2 | 2560 | 0.2300 | 0.2234 | 0.556 | 0.554 |
+| 3-5 | 3840 | 0.2107 | 0.2130 | 0.506 | 0.526 |
+| 6-10 | 6400 | 0.1943 | 0.1919 | 0.493 | 0.520 |
+| 11-30 | 25568 | 0.1709 | 0.1696 | 0.564 | 0.605 |
+| 31+ | 38243 | 0.1541 | 0.1648 | 0.629 | 0.656 |
+
+C4 by days since the last answer on the KC: | gap | answers | Brier core | Brier naive | mean p core | correct |
+| same session (<0.1 d) | 16385 | 0.1797 | 0.1779 | 0.371 | 0.362 |
+| 1-3 d | 54632 | 0.1635 | 0.1697 | 0.667 | 0.714 |
+| 3-10 d | 5564 | 0.1835 | 0.1913 | 0.440 | 0.429 |
+| 10+ d | 30 | 0.2217 | 0.2712 | 0.711 | 0.667 |
+
+Core calibration: | predicted p | answers | mean p | correct |
+| 0.0-0.1 | 6745 | 0.047 | 0.085 |
+| 0.1-0.2 | 3916 | 0.146 | 0.208 |
+| 0.2-0.3 | 3913 | 0.259 | 0.282 |
+| 0.3-0.4 | 5119 | 0.349 | 0.327 |
+| 0.4-0.5 | 4703 | 0.449 | 0.479 |
+| 0.5-0.6 | 5065 | 0.551 | 0.619 |
+| 0.6-0.7 | 12247 | 0.658 | 0.717 |
+| 0.7-0.8 | 18343 | 0.748 | 0.777 |
+| 0.8-0.9 | 12683 | 0.843 | 0.852 |
+| 0.9-1.0 | 5157 | 0.929 | 0.912 |
+
+Paired differences, mean [95% CI]:
+
+| | R30 | R90 | R180 |
+|---|--:|--:|--:|
+| S4 − S0 textbook | +0.013 [+0.001, +0.028] | -0.013 [-0.032, +0.007] | -0.022 [-0.042, -0.003] |
+
+## bkt
+
+| strategy | answered | R0 | R30 | R90 | R180 | answers to 50% | answers to 70% |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.708 | 0.404 | 0.170 | 0.066 | 240 (100%) | 380 (95%) |
+| S4 product | 1980 | 0.753 | 0.425 | 0.176 | 0.067 | 260 (100%) | 440 (98%) |
+
+After 400 answers (diagnostic): | strategy | targets | started | passed | answers before pass | after pass | non-target |
+| S0 textbook | 26.8 | 24.4 | 22.1 | 336 | 30 | 34 |
+| S4 product | 26.8 | 23.0 | 18.9 | 287 | 72 | 40 |
+
+S4 answers on passed targets in the first 400, by phase: Final 19, Interleaved 50, Review 3
+
+C4 overall: Brier core 0.1812 vs naive 0.2005; AUC core 0.792 vs naive 0.764.
+
+C4 by earlier answers on the KC: | earlier | answers | Brier core | Brier naive | mean p core | correct |
+| 0 | 1280 | 0.3504 | 0.2500 | 0.670 | 0.323 |
+| 1-2 | 2560 | 0.2531 | 0.2449 | 0.523 | 0.434 |
+| 3-5 | 3840 | 0.2019 | 0.1926 | 0.442 | 0.449 |
+| 6-10 | 6400 | 0.1973 | 0.2014 | 0.439 | 0.538 |
+| 11-30 | 25600 | 0.1812 | 0.1967 | 0.532 | 0.598 |
+| 31+ | 39520 | 0.1664 | 0.1991 | 0.552 | 0.569 |
+
+C4 by days since the last answer on the KC: | gap | answers | Brier core | Brier naive | mean p core | correct |
+| same session (<0.1 d) | 16425 | 0.1975 | 0.2058 | 0.343 | 0.336 |
+| 1-3 d | 56442 | 0.1719 | 0.1959 | 0.581 | 0.622 |
+| 3-10 d | 5036 | 0.1891 | 0.2221 | 0.566 | 0.687 |
+| 10+ d | 17 | 0.2198 | 0.2597 | 0.631 | 0.588 |
+
+Core calibration: | predicted p | answers | mean p | correct |
+| 0.0-0.1 | 8772 | 0.048 | 0.098 |
+| 0.1-0.2 | 5364 | 0.146 | 0.199 |
+| 0.2-0.3 | 5086 | 0.256 | 0.294 |
+| 0.3-0.4 | 6658 | 0.349 | 0.380 |
+| 0.4-0.5 | 6063 | 0.450 | 0.476 |
+| 0.5-0.6 | 6018 | 0.552 | 0.618 |
+| 0.6-0.7 | 12157 | 0.655 | 0.705 |
+| 0.7-0.8 | 15872 | 0.748 | 0.774 |
+| 0.8-0.9 | 9912 | 0.845 | 0.818 |
+| 0.9-1.0 | 3298 | 0.930 | 0.902 |
+
+Paired differences, mean [95% CI]:
+
+| | R30 | R90 | R180 |
+|---|--:|--:|--:|
+| S4 − S0 textbook | +0.022 [+0.004, +0.040] | +0.006 [-0.000, +0.013] | +0.001 [-0.001, +0.004] |
+
+## actr
+
+| strategy | answered | R0 | R30 | R90 | R180 | answers to 50% | answers to 70% |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.933 | 0.849 | 0.733 | 0.607 | 440 (100%) | 520 (100%) |
+| S4 product | 1980 | 0.933 | 0.851 | 0.737 | 0.613 | 340 (100%) | 460 (100%) |
+
+After 400 answers (diagnostic): | strategy | targets | started | passed | answers before pass | after pass | non-target |
+| S0 textbook | 32.0 | 31.5 | 31.4 | 322 | 78 | 0 |
+| S4 product | 32.0 | 29.8 | 27.2 | 264 | 136 | 0 |
+
+S4 answers on passed targets in the first 400, by phase: Audit 0, Final 33, Interleaved 86, Review 17
+
+C4 overall: Brier core 0.1972 vs naive 0.1982; AUC core 0.659 vs naive 0.676.
+
+C4 by earlier answers on the KC: | earlier | answers | Brier core | Brier naive | mean p core | correct |
+| 0 | 1280 | 0.3652 | 0.2500 | 0.667 | 0.249 |
+| 1-2 | 2560 | 0.2680 | 0.3037 | 0.517 | 0.536 |
+| 3-5 | 3840 | 0.2791 | 0.2951 | 0.476 | 0.525 |
+| 6-10 | 6400 | 0.2779 | 0.2584 | 0.469 | 0.550 |
+| 11-30 | 25600 | 0.2171 | 0.2100 | 0.594 | 0.711 |
+| 31+ | 39520 | 0.1533 | 0.1628 | 0.740 | 0.829 |
+
+C4 by days since the last answer on the KC: | gap | answers | Brier core | Brier naive | mean p core | correct |
+| same session (<0.1 d) | 11814 | 0.2662 | 0.2728 | 0.474 | 0.651 |
+| 1-3 d | 62662 | 0.1770 | 0.1795 | 0.689 | 0.779 |
+| 3-10 d | 3426 | 0.2662 | 0.2621 | 0.532 | 0.406 |
+| 10+ d | 18 | 0.3285 | 0.2921 | 0.677 | 0.278 |
+
+Core calibration: | predicted p | answers | mean p | correct |
+| 0.0-0.1 | 741 | 0.073 | 0.447 |
+| 0.1-0.2 | 2100 | 0.152 | 0.472 |
+| 0.2-0.3 | 2493 | 0.253 | 0.544 |
+| 0.3-0.4 | 4685 | 0.353 | 0.568 |
+| 0.4-0.5 | 6371 | 0.450 | 0.611 |
+| 0.5-0.6 | 7535 | 0.554 | 0.659 |
+| 0.6-0.7 | 16729 | 0.656 | 0.726 |
+| 0.7-0.8 | 21526 | 0.747 | 0.796 |
+| 0.8-0.9 | 13007 | 0.844 | 0.855 |
+| 0.9-1.0 | 4013 | 0.926 | 0.896 |
+
+Paired differences, mean [95% CI]:
+
+| | R30 | R90 | R180 |
+|---|--:|--:|--:|
+| S4 − S0 textbook | +0.002 [+0.000, +0.003] | +0.004 [+0.002, +0.006] | +0.005 [+0.003, +0.007] |
+
+## wrong-graph
+
+| strategy | answered | R0 | R30 | R90 | R180 | answers to 50% | answers to 70% |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.645 | 0.343 | 0.126 | 0.042 | 540 (98%) | 1040 (75%) |
+| S4 product | 1980 | 0.678 | 0.364 | 0.134 | 0.045 | 520 (95%) | 880 (82%) |
+
+After 400 answers (diagnostic): | strategy | targets | started | passed | answers before pass | after pass | non-target |
+| S0 textbook | 25.4 | 17.2 | 12.2 | 359 | 2 | 39 |
+| S4 product | 25.4 | 17.5 | 10.4 | 322 | 39 | 40 |
+
+S4 answers on passed targets in the first 400, by phase: Final 11, Interleaved 26, Review 2
+
+C4 overall: Brier core 0.1768 vs naive 0.2014; AUC core 0.808 vs naive 0.765.
+
+C4 by earlier answers on the KC: | earlier | answers | Brier core | Brier naive | mean p core | correct |
+| 0 | 1280 | 0.3257 | 0.2500 | 0.663 | 0.367 |
+| 1-2 | 2560 | 0.2510 | 0.2349 | 0.524 | 0.420 |
+| 3-5 | 3840 | 0.1846 | 0.1738 | 0.423 | 0.349 |
+| 6-10 | 6400 | 0.1720 | 0.1763 | 0.386 | 0.411 |
+| 11-30 | 25592 | 0.1745 | 0.1902 | 0.433 | 0.454 |
+| 31+ | 39528 | 0.1686 | 0.2117 | 0.446 | 0.468 |
+
+C4 by days since the last answer on the KC: | gap | answers | Brier core | Brier naive | mean p core | correct |
+| same session (<0.1 d) | 20625 | 0.1718 | 0.1757 | 0.295 | 0.250 |
+| 1-3 d | 50972 | 0.1745 | 0.2090 | 0.491 | 0.519 |
+| 3-10 d | 6305 | 0.1814 | 0.2136 | 0.478 | 0.559 |
+| 10+ d | 18 | 0.2477 | 0.2717 | 0.699 | 0.667 |
+
+Core calibration: | predicted p | answers | mean p | correct |
+| 0.0-0.1 | 14347 | 0.045 | 0.080 |
+| 0.1-0.2 | 6925 | 0.145 | 0.168 |
+| 0.2-0.3 | 6935 | 0.259 | 0.260 |
+| 0.3-0.4 | 8418 | 0.348 | 0.338 |
+| 0.4-0.5 | 6271 | 0.448 | 0.436 |
+| 0.5-0.6 | 5626 | 0.551 | 0.577 |
+| 0.6-0.7 | 10816 | 0.655 | 0.681 |
+| 0.7-0.8 | 12603 | 0.747 | 0.754 |
+| 0.8-0.9 | 6134 | 0.841 | 0.790 |
+| 0.9-1.0 | 1125 | 0.923 | 0.866 |
+
+Paired differences, mean [95% CI]:
+
+| | R30 | R90 | R180 |
+|---|--:|--:|--:|
+| S4 − S0 textbook | +0.021 [+0.001, +0.041] | +0.009 [+0.003, +0.015] | +0.003 [+0.001, +0.005] |

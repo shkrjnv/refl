@@ -12,3 +12,8 @@ CLAUDE.md
 # visual-diff.mjs and screens.mjs output
 web/scripts/visual-output/
 web/scripts/screens-output/
+
+# Loaded on demand, put there by `just web-assets`
+web/public/reference/
+web/public/audio/
+__pycache__/

@@ -11,9 +11,12 @@ pub mod load;
 pub mod lock;
 pub mod report;
 pub mod review;
+pub mod sentences;
+pub mod speech;
 pub mod status;
 pub mod subjects;
 pub mod templates;
+pub mod words;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
@@ -50,6 +53,29 @@ pub struct Options {
     /// The review ledger; a missing file is an empty ledger. `mark-reviewed`
     /// writes it.
     pub reviews: PathBuf,
+    /// The word catalogue `data/words.tsv`. With it, words get more example
+    /// sentences from the tasks; without it, only their own.
+    pub catalogue: Option<PathBuf>,
+}
+
+impl Options {
+    /// The sentences of the tasks for each word; empty without a catalogue.
+    ///
+    /// # Errors
+    /// The catalogue cannot be read.
+    pub fn sentences(
+        &self,
+        content: &load::Content,
+    ) -> std::io::Result<BTreeMap<LexemeId, Vec<String>>> {
+        let Some(path) = &self.catalogue else {
+            return Ok(BTreeMap::new());
+        };
+        let entries = std::fs::read_to_string(path)
+            .map_err(|e| e.to_string())
+            .and_then(|text| words::parse_catalogue(&text))
+            .map_err(|e| std::io::Error::other(format!("{}: {e}", path.display())))?;
+        Ok(sentences::from_tasks(content, &entries))
+    }
 }
 
 impl Options {
@@ -63,6 +89,7 @@ impl Options {
             lock: content.join(lock::FILE),
             locked: false,
             reviews: content.join(ledger::FILE),
+            catalogue: None,
             content,
             nickel: PathBuf::from("nickel"),
             scowl: std::env::var_os("REFL_SCOWL_DICT").map_or_else(PathBuf::new, PathBuf::from),
@@ -191,7 +218,17 @@ pub fn build_with_content(opts: &Options) -> std::io::Result<(Output, load::Cont
 
     let mut edges: Vec<_> = content.edges.iter().map(|e| e.value.clone()).collect();
     edges.sort();
-    let lexemes = shown_lexemes(&content);
+    let mut lexemes = shown_lexemes(&content);
+    let mut sentences = opts.sentences(&content)?;
+    let recordings = speech::Recordings::load(&opts.audio_root).map_err(std::io::Error::other)?;
+    for lexeme in &mut lexemes {
+        for sense in &mut lexeme.senses {
+            sense.audio_key = recordings
+                .key(&lexeme.lemma, &sense.ipa_us)
+                .map(str::to_owned);
+            sense.sentences = sentences.remove(&sense.id).unwrap_or_default();
+        }
+    }
     let body = BundleContent {
         normalization_version: NORMALIZATION_VERSION,
         lexicon: lexicon::reference(&lexicon),
@@ -476,6 +513,14 @@ fn check_lexemes(content: &load::Content, ids: &check::Ids, diags: &mut Vec<repo
                     &entry.file,
                     format!("sense `{}`", sense.id),
                     "definition_en must be at most 25 words".to_owned(),
+                ));
+            }
+            if sense.audio_key.is_some() || !sense.sentences.is_empty() {
+                diags.push(check::diag(
+                    report::Code::Schema,
+                    &entry.file,
+                    format!("sense `{}`", sense.id),
+                    "audio_key and sentences are filled by the build".to_owned(),
                 ));
             }
             if !(1..=3).contains(&sense.examples.len()) {
