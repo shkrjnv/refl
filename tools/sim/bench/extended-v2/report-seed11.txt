@@ -1,0 +1,214 @@
+Extended measurement: 500 learners per true learner, 2000 answers (20 per day), seed 11.
+
+R = mean true recall over the learner's target topics, right after the study (R0) and 30 / 90 / 180 days later without study. "Answers to 50% / 70%": median answers until that mean, read at the end of each day, first reached; > 2000 when fewer than half the learners reached it; in brackets the share of learners who reached it.
+
+## hetero
+
+| strategy | answered | R0 | R30 | R90 | R180 | answers to 50% | answers to 70% |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.807 | 0.743 | 0.605 | 0.468 | 40 (80%) | 580 (80%) |
+| S0b fixed-pace course | 1980 | 0.581 | 0.487 | 0.425 | 0.413 | 120 (80%) | 520 (61%) |
+| S1 Leitner | 1980 | 0.741 | 0.717 | 0.596 | 0.469 | 60 (100%) | 460 (73%) |
+| S4 product | 1980 | 0.953 | 0.855 | 0.639 | 0.470 | 40 (100%) | 140 (100%) |
+
+After 400 answers (diagnostic): | strategy | targets | started | passed | answers before pass | after pass | non-target |
+| S0 textbook | 30.2 | 20.9 | 16.1 | 370 | 18 | 12 |
+| S0b fixed-pace course | 30.2 | 6.6 | 6.2 | 110 | 270 | 20 |
+| S1 Leitner | 30.2 | 5.9 | 5.4 | 105 | 279 | 16 |
+| S4 product | 30.2 | 20.4 | 17.8 | 245 | 137 | 18 |
+
+S4 answers on passed targets in the first 400, by phase: Audit 0, Final 26, Interleaved 106, Review 5
+
+C4 overall: Brier core 0.1792 vs naive 0.1879; AUC core 0.723 vs naive 0.719.
+
+C4 by earlier answers on the KC: | earlier | answers | Brier core | Brier naive | mean p core | correct |
+| 0 | 16000 | 0.2301 | 0.2500 | 0.669 | 0.634 |
+| 1-2 | 32000 | 0.2245 | 0.2254 | 0.567 | 0.606 |
+| 3-5 | 48000 | 0.2159 | 0.2186 | 0.524 | 0.591 |
+| 6-10 | 79999 | 0.2064 | 0.2035 | 0.520 | 0.598 |
+| 11-30 | 318859 | 0.1839 | 0.1829 | 0.615 | 0.684 |
+| 31+ | 478976 | 0.1631 | 0.1810 | 0.720 | 0.758 |
+
+C4 by days since the last answer on the KC: | gap | answers | Brier core | Brier naive | mean p core | correct |
+| same session (<0.1 d) | 179244 | 0.2092 | 0.2131 | 0.435 | 0.491 |
+| 1-3 d | 738972 | 0.1701 | 0.1784 | 0.706 | 0.759 |
+| 3-10 d | 39493 | 0.1932 | 0.2273 | 0.659 | 0.712 |
+| 10+ d | 125 | 0.1886 | 0.2328 | 0.704 | 0.728 |
+
+Core calibration: | predicted p | answers | mean p | correct |
+| 0.0-0.1 | 31533 | 0.055 | 0.150 |
+| 0.1-0.2 | 29693 | 0.148 | 0.289 |
+| 0.2-0.3 | 31247 | 0.256 | 0.383 |
+| 0.3-0.4 | 49090 | 0.352 | 0.435 |
+| 0.4-0.5 | 58978 | 0.451 | 0.546 |
+| 0.5-0.6 | 72929 | 0.553 | 0.663 |
+| 0.6-0.7 | 180303 | 0.657 | 0.732 |
+| 0.7-0.8 | 262311 | 0.748 | 0.780 |
+| 0.8-0.9 | 182315 | 0.844 | 0.851 |
+| 0.9-1.0 | 75435 | 0.928 | 0.909 |
+
+Paired differences, mean [95% CI]:
+
+| | R30 | R90 | R180 |
+|---|--:|--:|--:|
+| S4 − S0 textbook | +0.113 [+0.095, +0.129] | +0.034 [+0.027, +0.041] | +0.002 [-0.003, +0.007] |
+| S4 − S0b fixed-pace course | +0.368 [+0.354, +0.382] | +0.215 [+0.201, +0.228] | +0.058 [+0.050, +0.065] |
+| S4 − S1 Leitner | +0.139 [+0.133, +0.144] | +0.043 [+0.034, +0.051] | +0.001 [-0.005, +0.007] |
+
+## bkt
+
+| strategy | answered | R0 | R30 | R90 | R180 | answers to 50% | answers to 70% |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.720 | 0.410 | 0.167 | 0.061 | 220 (100%) | 320 (96%) |
+| S0b fixed-pace course | 1980 | 0.389 | 0.241 | 0.112 | 0.045 | > 2000 (33%) | > 2000 (11%) |
+| S1 Leitner | 1980 | 0.411 | 0.231 | 0.093 | 0.034 | > 2000 (16%) | > 2000 (0%) |
+| S4 product | 1980 | 0.749 | 0.427 | 0.174 | 0.064 | 280 (100%) | 520 (94%) |
+
+After 400 answers (diagnostic): | strategy | targets | started | passed | answers before pass | after pass | non-target |
+| S0 textbook | 26.4 | 25.1 | 23.5 | 329 | 34 | 38 |
+| S0b fixed-pace course | 26.4 | 5.7 | 5.6 | 77 | 249 | 74 |
+| S1 Leitner | 26.4 | 6.0 | 5.5 | 75 | 252 | 72 |
+| S4 product | 26.4 | 19.6 | 17.1 | 248 | 106 | 46 |
+
+S4 answers on passed targets in the first 400, by phase: Audit 0, Final 22, Interleaved 81, Review 3
+
+C4 overall: Brier core 0.1846 vs naive 0.2036; AUC core 0.781 vs naive 0.752.
+
+C4 by earlier answers on the KC: | earlier | answers | Brier core | Brier naive | mean p core | correct |
+| 0 | 16000 | 0.3341 | 0.2500 | 0.670 | 0.351 |
+| 1-2 | 32000 | 0.2519 | 0.2448 | 0.529 | 0.452 |
+| 3-5 | 48000 | 0.2017 | 0.1861 | 0.442 | 0.457 |
+| 6-10 | 80000 | 0.1963 | 0.1903 | 0.436 | 0.561 |
+| 11-30 | 319280 | 0.1832 | 0.1990 | 0.540 | 0.613 |
+| 31+ | 494720 | 0.1728 | 0.2063 | 0.564 | 0.578 |
+
+C4 by days since the last answer on the KC: | gap | answers | Brier core | Brier naive | mean p core | correct |
+| same session (<0.1 d) | 210263 | 0.2024 | 0.2083 | 0.354 | 0.345 |
+| 1-3 d | 719145 | 0.1760 | 0.1998 | 0.587 | 0.634 |
+| 3-10 d | 43961 | 0.1863 | 0.2266 | 0.621 | 0.767 |
+| 10+ d | 631 | 0.2077 | 0.2314 | 0.681 | 0.740 |
+
+Core calibration: | predicted p | answers | mean p | correct |
+| 0.0-0.1 | 98334 | 0.049 | 0.108 |
+| 0.1-0.2 | 66004 | 0.147 | 0.207 |
+| 0.2-0.3 | 63339 | 0.257 | 0.301 |
+| 0.3-0.4 | 81622 | 0.350 | 0.387 |
+| 0.4-0.5 | 75887 | 0.449 | 0.489 |
+| 0.5-0.6 | 77316 | 0.552 | 0.621 |
+| 0.6-0.7 | 157074 | 0.655 | 0.713 |
+| 0.7-0.8 | 204765 | 0.748 | 0.775 |
+| 0.8-0.9 | 130388 | 0.845 | 0.816 |
+| 0.9-1.0 | 35271 | 0.925 | 0.890 |
+
+Paired differences, mean [95% CI]:
+
+| | R30 | R90 | R180 |
+|---|--:|--:|--:|
+| S4 − S0 textbook | +0.017 [+0.011, +0.023] | +0.007 [+0.005, +0.009] | +0.003 [+0.002, +0.004] |
+| S4 − S0b fixed-pace course | +0.185 [+0.179, +0.192] | +0.062 [+0.058, +0.066] | +0.018 [+0.017, +0.020] |
+| S4 − S1 Leitner | +0.195 [+0.186, +0.205] | +0.081 [+0.074, +0.088] | +0.030 [+0.026, +0.034] |
+
+## actr
+
+| strategy | answered | R0 | R30 | R90 | R180 | answers to 50% | answers to 70% |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.922 | 0.827 | 0.700 | 0.567 | 460 (100%) | 540 (100%) |
+| S0b fixed-pace course | 1980 | 0.461 | 0.295 | 0.176 | 0.108 | > 2000 (44%) | > 2000 (10%) |
+| S1 Leitner | 1980 | 0.476 | 0.421 | 0.348 | 0.272 | > 2000 (36%) | > 2000 (0%) |
+| S4 product | 1980 | 0.924 | 0.834 | 0.710 | 0.577 | 280 (100%) | 460 (100%) |
+
+After 400 answers (diagnostic): | strategy | targets | started | passed | answers before pass | after pass | non-target |
+| S0 textbook | 32.0 | 31.4 | 31.2 | 330 | 70 | 0 |
+| S0b fixed-pace course | 32.0 | 7.0 | 7.0 | 40 | 360 | 0 |
+| S1 Leitner | 32.0 | 7.4 | 7.1 | 45 | 355 | 0 |
+| S4 product | 32.0 | 25.9 | 25.4 | 167 | 233 | 0 |
+
+S4 answers on passed targets in the first 400, by phase: Audit 0, Final 61, Interleaved 157, Review 15
+
+C4 overall: Brier core 0.1970 vs naive 0.1932; AUC core 0.620 vs naive 0.636.
+
+C4 by earlier answers on the KC: | earlier | answers | Brier core | Brier naive | mean p core | correct |
+| 0 | 16000 | 0.3649 | 0.2500 | 0.673 | 0.266 |
+| 1-2 | 32000 | 0.2652 | 0.3241 | 0.522 | 0.622 |
+| 3-5 | 48000 | 0.2822 | 0.3026 | 0.502 | 0.634 |
+| 6-10 | 80000 | 0.2753 | 0.2544 | 0.495 | 0.594 |
+| 11-30 | 320000 | 0.2173 | 0.2048 | 0.621 | 0.729 |
+| 31+ | 494000 | 0.1531 | 0.1549 | 0.749 | 0.828 |
+
+C4 by days since the last answer on the KC: | gap | answers | Brier core | Brier naive | mean p core | correct |
+| same session (<0.1 d) | 124245 | 0.2588 | 0.2653 | 0.520 | 0.735 |
+| 1-3 d | 831997 | 0.1835 | 0.1802 | 0.689 | 0.768 |
+| 3-10 d | 17758 | 0.2455 | 0.2476 | 0.651 | 0.589 |
+
+Core calibration: | predicted p | answers | mean p | correct |
+| 0.0-0.1 | 3032 | 0.075 | 0.508 |
+| 0.1-0.2 | 15394 | 0.156 | 0.565 |
+| 0.2-0.3 | 23963 | 0.253 | 0.614 |
+| 0.3-0.4 | 44393 | 0.355 | 0.636 |
+| 0.4-0.5 | 75107 | 0.451 | 0.655 |
+| 0.5-0.6 | 98316 | 0.554 | 0.683 |
+| 0.6-0.7 | 230330 | 0.656 | 0.723 |
+| 0.7-0.8 | 294883 | 0.746 | 0.790 |
+| 0.8-0.9 | 162704 | 0.843 | 0.851 |
+| 0.9-1.0 | 41878 | 0.923 | 0.891 |
+
+Paired differences, mean [95% CI]:
+
+| | R30 | R90 | R180 |
+|---|--:|--:|--:|
+| S4 − S0 textbook | +0.007 [+0.006, +0.007] | +0.010 [+0.009, +0.011] | +0.010 [+0.009, +0.011] |
+| S4 − S0b fixed-pace course | +0.539 [+0.531, +0.547] | +0.534 [+0.528, +0.541] | +0.469 [+0.461, +0.477] |
+| S4 − S1 Leitner | +0.413 [+0.409, +0.417] | +0.362 [+0.356, +0.367] | +0.305 [+0.297, +0.312] |
+
+## wrong-graph
+
+| strategy | answered | R0 | R30 | R90 | R180 | answers to 50% | answers to 70% |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| S0 textbook | 1980 | 0.664 | 0.367 | 0.141 | 0.048 | 580 (97%) | 1060 (74%) |
+| S0b fixed-pace course | 1980 | 0.352 | 0.206 | 0.087 | 0.032 | > 2000 (20%) | > 2000 (3%) |
+| S1 Leitner | 1980 | 0.278 | 0.156 | 0.061 | 0.021 | > 2000 (3%) | > 2000 (0%) |
+| S4 product | 1980 | 0.686 | 0.381 | 0.147 | 0.050 | 880 (93%) | 1400 (69%) |
+
+After 400 answers (diagnostic): | strategy | targets | started | passed | answers before pass | after pass | non-target |
+| S0 textbook | 26.0 | 17.4 | 12.0 | 369 | 2 | 30 |
+| S0b fixed-pace course | 26.0 | 5.7 | 4.4 | 152 | 172 | 76 |
+| S1 Leitner | 26.0 | 5.0 | 4.0 | 142 | 189 | 69 |
+| S4 product | 26.0 | 12.7 | 8.7 | 289 | 69 | 42 |
+
+S4 answers on passed targets in the first 400, by phase: Audit 0, Final 14, Interleaved 53, Review 2
+
+C4 overall: Brier core 0.1690 vs naive 0.1947; AUC core 0.824 vs naive 0.779.
+
+C4 by earlier answers on the KC: | earlier | answers | Brier core | Brier naive | mean p core | correct |
+| 0 | 15971 | 0.3319 | 0.2500 | 0.662 | 0.344 |
+| 1-2 | 31942 | 0.2525 | 0.2393 | 0.521 | 0.400 |
+| 3-5 | 47908 | 0.1856 | 0.1711 | 0.412 | 0.340 |
+| 6-10 | 79746 | 0.1652 | 0.1640 | 0.369 | 0.415 |
+| 11-30 | 310062 | 0.1676 | 0.1854 | 0.430 | 0.474 |
+| 31+ | 504371 | 0.1585 | 0.2029 | 0.428 | 0.446 |
+
+C4 by days since the last answer on the KC: | gap | answers | Brier core | Brier naive | mean p core | correct |
+| same session (<0.1 d) | 297012 | 0.1641 | 0.1714 | 0.288 | 0.242 |
+| 1-3 d | 630591 | 0.1661 | 0.2002 | 0.480 | 0.522 |
+| 3-10 d | 45937 | 0.1831 | 0.2488 | 0.580 | 0.708 |
+| 10+ d | 489 | 0.2417 | 0.2573 | 0.653 | 0.675 |
+
+Core calibration: | predicted p | answers | mean p | correct |
+| 0.0-0.1 | 203949 | 0.043 | 0.071 |
+| 0.1-0.2 | 86590 | 0.145 | 0.163 |
+| 0.2-0.3 | 85975 | 0.260 | 0.270 |
+| 0.3-0.4 | 102440 | 0.348 | 0.347 |
+| 0.4-0.5 | 76593 | 0.448 | 0.447 |
+| 0.5-0.6 | 67852 | 0.552 | 0.597 |
+| 0.6-0.7 | 121597 | 0.654 | 0.689 |
+| 0.7-0.8 | 142151 | 0.747 | 0.763 |
+| 0.8-0.9 | 81678 | 0.844 | 0.809 |
+| 0.9-1.0 | 21175 | 0.926 | 0.889 |
+
+Paired differences, mean [95% CI]:
+
+| | R30 | R90 | R180 |
+|---|--:|--:|--:|
+| S4 − S0 textbook | +0.014 [+0.007, +0.020] | +0.006 [+0.003, +0.008] | +0.002 [+0.001, +0.003] |
+| S4 − S0b fixed-pace course | +0.175 [+0.167, +0.182] | +0.060 [+0.056, +0.065] | +0.018 [+0.016, +0.020] |
+| S4 − S1 Leitner | +0.225 [+0.214, +0.236] | +0.086 [+0.078, +0.094] | +0.029 [+0.025, +0.033] |

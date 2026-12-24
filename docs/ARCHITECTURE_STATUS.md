@@ -142,9 +142,8 @@ unless `just book-relock` is run explicitly.
 
 ## 6. Content (`content/`)
 
-- 37 grammar KCs (5 Articles, 32 A1), all draft since 2026-12-01: the A1
-  explanations v2 and the markup-only `*…*` fixes reset their reviews until
-  Hara re-reads them. content-build checks the explanation markup
+- 37 grammar KCs (5 Articles, 32 A1), all live in ru and en;
+  content-build checks the explanation markup
   (`english-outside-markup`, `markup-unbalanced`).
 - 61 lexemes with senses, definitions, glosses, examples, collocations and
   IPA: 13 starter words and 48 A1 words that the grammar tasks use most. All
