@@ -284,6 +284,7 @@ fn empty_plan(now: Timestamp, budget: Budget) -> Plan {
         seed: Seed::new(0).unwrap(),
         history: History::default(),
         return_check: false,
+        fast_pace: false,
         learn: Vec::new(),
         candidates: Vec::new(),
         deferred_today: Vec::new(),
@@ -1004,6 +1005,7 @@ fn a_due_review_that_cannot_fit_ends_budget_not_nothing_due() {
             attempts: 0,
             passed: false,
             hard: false,
+            answered_at: None,
         },
     );
     let session = planner.build_session(
@@ -1057,6 +1059,7 @@ fn micro_randomisation_is_seeded_and_records_the_propensity() {
                 attempts: 0,
                 passed: false,
                 hard: false,
+                answered_at: None,
             },
         );
     }
@@ -1158,6 +1161,7 @@ fn reviews_done_when_no_learning_kc_is_left() {
             attempts: 0,
             passed: false,
             hard: false,
+            answered_at: None,
         },
     );
     let session = planner.build_session(
@@ -1214,6 +1218,7 @@ fn mastered_state(bundle: &Bundle, now: Timestamp) -> State {
             attempts: 0,
             passed: false,
             hard: false,
+            answered_at: None,
         },
     );
     s
@@ -1497,6 +1502,7 @@ fn mastered_kc_state(index: usize, now: Timestamp) -> KcState {
         attempts: 0,
         passed: false,
         hard: false,
+        answered_at: None,
     }
 }
 
@@ -2092,6 +2098,7 @@ fn another_learning_kc_is_a_valid_alternative_to_a_run_limit() {
             attempts: 0,
             passed: false,
             hard: false,
+            answered_at: None,
         },
     );
     let adapted = start_run_limit(&planner, &s, &plan, now);
@@ -2139,6 +2146,7 @@ fn run_limit_is_cleared_by_a_later_accepted_step_removed_by_starvation() {
             attempts: 0,
             passed: false,
             hard: false,
+            answered_at: None,
         },
     );
     let adapted = start_run_limit(&planner, &s, &plan, now);
@@ -2582,6 +2590,7 @@ fn multi_prerequisite_state(now: Timestamp, values: &[(usize, f64)]) -> State {
                 attempts: 0,
                 passed: false,
                 hard: false,
+                answered_at: None,
             },
         );
     }
@@ -2963,6 +2972,7 @@ fn the_course_takes_the_next_kc_in_graph_order_and_skips_passed_ones() {
             attempts: 3,
             passed: true,
             hard: false,
+            answered_at: None,
         },
     );
     let plan = build(&s);
@@ -3016,6 +3026,7 @@ fn a_hard_topic_is_not_known_and_is_reviewed_first() {
                 attempts: 40,
                 passed: true,
                 hard,
+                answered_at: None,
             },
         );
     }
