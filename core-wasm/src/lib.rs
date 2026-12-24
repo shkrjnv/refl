@@ -10,7 +10,7 @@ use refl_core::event::{CURRENT_SCHEMA_VERSION, Decoded, Response, decode_event};
 use refl_core::ids::{ItemRef, SubjectId};
 use refl_core::kind::{CheckCtx, CheckOutcome, Compiled, ItemKind};
 use refl_core::lexicon::Lexicon;
-use refl_core::model::fold_version::FOLD_INPUTS_FORMAT;
+use refl_core::model::fold_version::{FOLD_INPUTS_FORMAT, fold_version};
 use refl_core::model::{
     Families, FoldCtx, KnowledgeModel, LearnerModel, Profile, State, event_id, replay,
 };
@@ -87,6 +87,48 @@ fn parse_state(json: &str) -> Result<State, BridgeError> {
         .cloned()
         .unwrap_or(value);
     serde_json::from_value(state_value).map_err(|error| BridgeError::json(&error, "invalid_state"))
+}
+
+/// What a snapshot was folded with: the model with its parameters and
+/// everything the fold reads from the bundle. Another key means the state
+/// has to be folded again from the whole log (docs/13, «Обновление
+/// приложения»).
+fn fold_key(bundle: &Bundle) -> String {
+    format!(
+        "{}|{}",
+        KnowledgeModel::default().version(),
+        fold_version(bundle)
+    )
+}
+
+/// What travels in the snapshot JSON beside the state: the planner reads
+/// both sessions and events that the device no longer keeps in its log.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(default)]
+struct Carried {
+    /// The key of the full fold this snapshot started from; events added on
+    /// top keep it.
+    fold_key: Option<String>,
+    planner_history: History,
+}
+
+fn parse_carried(json: &str) -> Result<Carried, BridgeError> {
+    let value = parse_json(json, "invalid_state")?;
+    let value = value
+        .get("state")
+        .or_else(|| value.get("snapshot"))
+        .cloned()
+        .unwrap_or(value);
+    serde_json::from_value(value).map_err(|error| BridgeError::json(&error, "invalid_state"))
+}
+
+/// The snapshot JSON: the state with the carried fields beside its own.
+fn snapshot_value(state: &State, carried: &Carried) -> Result<Value, BridgeError> {
+    let mut snapshot = to_value(state)?;
+    if let (Value::Object(into), Value::Object(from)) = (&mut snapshot, to_value(carried)?) {
+        into.extend(from);
+    }
+    Ok(snapshot)
 }
 
 fn parse_snapshot(json: Option<&str>) -> Result<Option<State>, BridgeError> {
@@ -275,16 +317,25 @@ fn fold(
 ) -> Result<Value, BridgeError> {
     let bundle = parse_bundle(bundle_json)?;
     let families = Families::of(&bundle);
-    fold_with(&bundle, &families, snapshot_json_opt, events_json)
+    let key = fold_key(&bundle);
+    fold_with(&bundle, &families, &key, snapshot_json_opt, events_json)
 }
 
 fn fold_with(
     bundle: &Bundle,
     families: &Families,
+    key: &str,
     snapshot_json_opt: Option<&str>,
     events_json: &str,
 ) -> Result<Value, BridgeError> {
     let snapshot = parse_snapshot(snapshot_json_opt)?;
+    let mut carried = match (&snapshot, snapshot_json_opt) {
+        (Some(_), Some(json)) => parse_carried(json)?,
+        _ => Carried {
+            fold_key: Some(key.to_owned()),
+            ..Carried::default()
+        },
+    };
     let mut events = parse_events(events_json)?;
     let model = KnowledgeModel::default();
     let state = match snapshot {
@@ -300,8 +351,12 @@ fn fold_with(
             state
         }
     };
+    for event in &events {
+        carried.planner_history.record(bundle, event);
+    }
     Ok(json!({
-        "snapshot": to_value(&state)?,
+        "snapshot": snapshot_value(&state, &carried)?,
+        "stale": carried.fold_key.as_deref() != Some(key),
         "state_hash": state.hash(),
         "incomplete": state.incomplete,
         "last_event_id": to_value(&state.position)?,
@@ -345,6 +400,7 @@ pub struct WasmSession {
     state: State,
     log: Vec<Decoded>,
     from_snapshot: bool,
+    carried: Carried,
 }
 
 impl WasmSession {
@@ -368,6 +424,7 @@ impl WasmSession {
                 "event precedes the loaded snapshot; replay the full log",
             ));
         }
+        self.carried.planner_history.record(&self.bundle, &event);
         self.log.push(event);
         if older {
             self.replay_log();
@@ -405,6 +462,13 @@ impl WasmSession {
         let snapshot =
             parse_snapshot(snapshot_json.as_deref()).map_err(|error| js_error(&error))?;
         let from_snapshot = snapshot.is_some();
+        let carried = match (&snapshot, snapshot_json.as_deref()) {
+            (Some(_), Some(json)) => parse_carried(json).map_err(|error| js_error(&error))?,
+            _ => Carried {
+                fold_key: Some(fold_key(&bundle)),
+                ..Carried::default()
+            },
+        };
         let state = snapshot.unwrap_or_else(|| model.init(&Profile::default()));
         let profile = state.profile.clone();
         let families = Families::of(&bundle);
@@ -416,6 +480,7 @@ impl WasmSession {
             state,
             log: Vec::new(),
             from_snapshot,
+            carried,
         })
     }
 
@@ -464,7 +529,9 @@ impl WasmSession {
     /// Never for a state produced by the core; the state holds finite values
     /// and serializable maps.
     pub fn snapshot_json(&self) -> String {
-        serde_json::to_string(&self.state).expect("learner state serializes")
+        snapshot_value(&self.state, &self.carried)
+            .expect("learner state serializes")
+            .to_string()
     }
 
     pub fn state_hash(&self) -> String {
@@ -502,7 +569,7 @@ fn plan_with(
     let model = KnowledgeModel::default();
     let params = Params::default();
     let reading_speed = ReadingSpeed::default();
-    let history = History::default();
+    let history = parse_carried(snapshot_json)?.planner_history;
     let plan_seed =
         Seed::new(0).ok_or_else(|| BridgeError::new("invalid_seed", "seed is unsafe"))?;
     let planner = Planner::new(&model, bundle, &params, &reading_speed);
@@ -967,6 +1034,7 @@ pub fn check_answer(
 pub struct CoreContext {
     bundle: Bundle,
     families: Families,
+    fold_key: String,
     lexicon: Option<Lexicon>,
 }
 
@@ -994,9 +1062,11 @@ impl CoreContext {
             None => None,
         };
         let families = Families::of(&bundle);
+        let fold_key = fold_key(&bundle);
         Ok(Self {
             bundle,
             families,
+            fold_key,
             lexicon,
         })
     }
@@ -1007,6 +1077,7 @@ impl CoreContext {
         export(fold_with(
             &self.bundle,
             &self.families,
+            &self.fold_key,
             snapshot_json_opt.as_deref(),
             events_json,
         ))
