@@ -112,9 +112,22 @@ export interface BookCoverageResult {
   version: string;
   coverage: {
     known_tokens: number;
+    checked_tokens: number;
     total_tokens: number;
     percent: number;
   };
+}
+
+/** The covered share of a book, 0–100; null while fewer than half of its
+ * words have been checked: words nobody asked about are not unknown ones. */
+export function coveragePercent({
+  checked_tokens,
+  total_tokens,
+  percent,
+}: BookCoverageResult["coverage"]): number | null {
+  return total_tokens === 0 || checked_tokens * 2 < total_tokens
+    ? null
+    : Math.round(percent * 100);
 }
 
 /**

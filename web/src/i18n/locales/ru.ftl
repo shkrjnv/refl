@@ -732,6 +732,9 @@ library-l1-trap = Ловушка L1
 library-trap-affects = Затрагивает: { $topics }
 library-trap-remedy = Лекарство: { $topic }
 
+reader-questions-open = Вопросы к тексту ({ $count })
+reader-questions-title = Вопросы к тексту
+reader-questions-result = Верно { $right } из { $total }.
 reader-back = Все книги
 reader-select = Выделить слова
 reader-select-done = Выделение готово

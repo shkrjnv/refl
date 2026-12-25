@@ -16,6 +16,6 @@ export type Lexeme = {
  */
 id: LexemeId, lemma: string, pos: LexemePos, 
 /**
- * Frequency band, 1..=10 000.
+ * Frequency band, 1..=100 000.
  */
 frequency_rank: number, level: LevelKey, forms: Array<string>, senses: Array<LexemeSense>, kc_ids: Array<KcId>, source: string, license: string, review: LangReviews, };

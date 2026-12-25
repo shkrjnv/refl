@@ -1,0 +1,11 @@
+Put a plain square tile on the floor and close your eyes while a friend turns it by a quarter. Open them. Has anything happened? You are unable to say. Now let the friend turn it by a smaller angle, and you will notice at once.
+
+This little game contains one of the most powerful ideas in science. A symmetry is something that you can do to an object so that afterwards it looks the same as before. A square tile has several: quarter turns, half turns, and reflections. A plain white plate has infinitely many, because you may turn it by any angle at all. In this sense a circle is more symmetrical than a square, and you have probably felt that without having words for it.
+
+Notice what changed in the way we talked. Symmetry stopped being a property that a thing has, like colour, and became a collection of things that you can do. Two turns, one after the other, make another turn. Every turn can be undone. Once mathematicians started to study such collections for their own sake, they discovered the same ones in places that had apparently nothing in common: in crystals, in the solutions of equations, in the patterns on a mosque wall.
+
+The person who first saw how much could be done with this was a French student called Évariste Galois. He used symmetries to explain why some equations cannot be solved by a formula, a question that had puzzled mathematicians for centuries. In May 1832 he was wounded in a duel, and he died the next day. He was twenty. He had spent the last night before the duel writing down his ideas for a friend. It took the world more than ten years to understand them.
+
+Physics came later. The laws of nature do not depend on where you do an experiment or on whether you do it today or next Tuesday. That is a symmetry too: move the whole laboratory, and nothing changes. In 1918 Emmy Noether proved that every continuous symmetry of this kind comes with something that is preserved. Because the laws are the same today and tomorrow, energy cannot be created or destroyed. A fact about time turns out to be a fact about energy.
+
+So symmetry is more than decoration. Whenever you can change something and nobody can tell the difference, it is worth asking why. Quite often there is a law hiding behind the answer.

@@ -1,0 +1,11 @@
+You use his name nearly every day. When your phone chooses which video to show you, people say that "the algorithm" did it. The word sounds modern and cold. In fact it comes from a man who lived about twelve hundred years ago, and it tells us where his family was from.
+
+Muhammad ibn Musa al-Khwarizmi means "Muhammad, son of Musa, from Khwarazm". Khwarazm is the region around the lower Amu Darya, where the city of Khiva stands today. We know little about his life. We do know that he worked in Baghdad in the first half of the ninth century, when it was one of the largest cities in the world and its rulers collected books and scholars.
+
+Around 820 he wrote a book about solving equations. He did not write it for other mathematicians only. He explained that people needed such calculations when they divided money in a family, measured land or did business. Part of the book's Arabic title was the word al-jabr. It described one step of the method: moving something from one side of an equation to the other. In Europe the word became algebra.
+
+His second gift was the numbers themselves. He wrote a book about the way people in India wrote numbers, with only ten signs, including a sign for nothing. With this system you can write any number, however large, and calculate on paper. Try to multiply two long numbers in the Roman way, and you will understand why merchants fell in love with the new one.
+
+In the twelfth century the book was translated into Latin. The translators wrote the author's name as Algoritmi. Readers in Europe slowly forgot that this was a person. They used the word for the new way of calculating, and much later for any list of exact steps that leads to a result.
+
+So a recipe is an algorithm, and so are the instructions for tying your shoes. And when a program recommends another film about cats, it carries, without knowing it, the name of a man from Khwarazm.

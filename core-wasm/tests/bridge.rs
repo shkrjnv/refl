@@ -485,6 +485,7 @@ fn book_coverage_uses_the_folded_lexical_cards() {
         chapters: vec![BookChapter {
             id: "chapter.first-day.1".into(),
             title: Localized::default(),
+            questions: Vec::new(),
             paragraphs: vec![BookParagraph {
                 id: "para.first-day.1.1".into(),
                 sentences: vec![BookSentence {
@@ -507,6 +508,7 @@ fn book_coverage_uses_the_folded_lexical_cards() {
     .unwrap();
     assert_eq!(result["book"], json!("book.first-day"));
     assert_eq!(result["coverage"]["known_tokens"], json!(1));
+    assert_eq!(result["coverage"]["checked_tokens"], json!(1));
     assert_eq!(result["coverage"]["total_tokens"], json!(2));
     assert_eq!(result["coverage"]["percent"], json!(0.5));
 }

@@ -107,7 +107,7 @@ pub struct Lexeme {
     pub id: LexemeId,
     pub lemma: String,
     pub pos: LexemePos,
-    /// Frequency band, 1..=10 000.
+    /// Frequency band, 1..=100 000.
     pub frequency_rank: u32,
     pub level: LevelKey,
     #[serde(default)]

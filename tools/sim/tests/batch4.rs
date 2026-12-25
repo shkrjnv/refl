@@ -446,6 +446,7 @@ fn coverage_counts_only_directly_reviewed_recognize_cards() {
         chapters: vec![BookChapter {
             id: "chapter.first-day.1".into(),
             title: Localized::default(),
+            questions: Vec::new(),
             paragraphs: vec![BookParagraph {
                 id: "para.first-day.1.1".into(),
                 sentences: vec![BookSentence {
@@ -466,6 +467,7 @@ fn coverage_counts_only_directly_reviewed_recognize_cards() {
         c,
         Coverage {
             known_tokens: 2,
+            checked_tokens: 2,
             total_tokens: 3,
             percent: 2.0 / 3.0,
         }

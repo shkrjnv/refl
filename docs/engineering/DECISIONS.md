@@ -465,3 +465,12 @@
 - **The curve is centred half a level lower than in the spec.** With `L − l`, a learner whose level is exactly A1 would fail half of the A1 tasks, while the shown level A1 means the A1 topics are known. The spec is corrected.
 - **Topics below the level are checked, not taught** (`session-prototype-10`). The flag is read from the state (start level, no wrong answer, no active misconception), not stored, so the model and its version do not change.
 - **One wrong answer is enough to start teaching.** A slip costs an explanation and three answers; a second chance would give those who do not know the topic one more failure.
+
+## 2026-12-25 — texts, words of the texts, calls
+
+- **Passages from commercial books are not used.** The author's books give subjects, facts and the list of grammar points; the texts are written for refl. The repository is public, and `book-build` accepts only original, public-domain, CC0 and CC BY sources.
+- **Questions about a text are not logged.** One text measures neither a word nor a topic, so an answer would be noise in the model.
+- **The rank limit of a lexeme is 100,000**, not 10,000. Rare words such as *evaporate* are the point of a B1–B2 text.
+- **No coverage number until half of the words were checked.** A new learner saw "0% clear" on every book, which was a statement about our data, not about them. `checked_tokens` is part of `Coverage`.
+- **Calls (docs/05, «Созвоны»), nothing built.** Voice only, LiveKit on our server. A device records only its owner's microphone, so nobody is recorded by someone else and the analysis knows who speaks. A language model may suggest a phrase and sum up a meeting; it never affects mastery or level, and no recording leaves the server.
+- **Grammar A2–B1 is planned in docs/17** from the contents of Murphy and Azar: what to teach and in what order, not their wording.

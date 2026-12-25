@@ -443,12 +443,12 @@ fn check_lexemes(content: &load::Content, ids: &check::Ids, diags: &mut Vec<repo
                 "a lexeme needs at least one sense".to_owned(),
             ));
         }
-        if !(1..=10_000).contains(&lexeme.frequency_rank) {
+        if !(1..=100_000).contains(&lexeme.frequency_rank) {
             diags.push(check::diag(
                 report::Code::Schema,
                 &entry.file,
                 format!("lexeme `{}`", lexeme.id),
-                "frequency_rank must be 1..=10000".to_owned(),
+                "frequency_rank must be 1..=100000".to_owned(),
             ));
         }
         if by_subject

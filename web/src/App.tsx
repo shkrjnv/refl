@@ -94,6 +94,7 @@ import {
   type ThemeName,
 } from "./theme/tokens";
 import { CoreWorkerClient } from "./worker/client";
+import { coveragePercent } from "./wasm/types";
 
 // Screens outside the first-run path (sign-in, Today, a session) are split
 // from the main chunk. They are fetched in the background right after the
@@ -332,11 +333,7 @@ export function App({ initialTheme, initialSkin }: AppProps) {
       .bookCoverage(book.json, stateJson, Date.now())
       .then((result) => {
         if (!cancelled) {
-          setSendoCoverage(
-            result.coverage.total_tokens === 0
-              ? null
-              : Math.round(result.coverage.percent * 100),
-          );
+          setSendoCoverage(coveragePercent(result.coverage));
         }
       })
       .catch(() => {
