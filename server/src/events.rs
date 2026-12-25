@@ -212,6 +212,10 @@ pub struct StoredEvent {
 
 /// A learner's events after `cursor` in receipt order, up to `limit`.
 ///
+/// The planner's decisions stay on the server, about four times the size of
+/// the answers they led to: a device folds none of them. The exception is a
+/// deferred topic, which its next sessions read (docs/13).
+///
 /// # Errors
 /// Database errors.
 pub async fn learner_events_since(
@@ -223,6 +227,7 @@ pub async fn learner_events_since(
     let rows: Vec<StoredEventRow> = sqlx::query_as(
         "SELECT server_seq, event_id, session_id, schema_version, client_ts, server_ts, payload \
          FROM events WHERE learner_id = $1 AND server_seq > $2 \
+         AND (payload->>'type' <> 'plan_issued' OR payload->>'trigger' = 'kc_deferred') \
          ORDER BY server_seq ASC LIMIT $3",
     )
     .bind(learner)

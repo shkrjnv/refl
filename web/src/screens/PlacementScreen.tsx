@@ -243,8 +243,14 @@ export function PlacementScreen({
           disabled={busy}
           selected={selected}
           text={text}
-          onSelect={setSelected}
-          onText={setText}
+          onSelect={(canonicalIndex) => {
+            runner.noteChoice();
+            setSelected(canonicalIndex);
+          }}
+          onText={(value) => {
+            runner.noteText(value);
+            setText(value);
+          }}
         />
         <Button
           type="button"

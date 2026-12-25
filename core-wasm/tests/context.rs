@@ -31,8 +31,11 @@ fn a_whole_session_is_identical_through_the_context() {
     let snapshot = parse(&free)["snapshot"].to_string();
 
     for budget in [600_000.0, 900_000.0, 1_500_000.0] {
-        let free = refl_core_wasm::plan_session(&bundle, &snapshot, NOW, budget);
-        assert_eq!(context.plan_session(&snapshot, NOW, budget), free);
+        let free = refl_core_wasm::plan_session(&bundle, &snapshot, NOW, budget, "ru", 7.0);
+        assert_eq!(
+            context.plan_session(&snapshot, NOW, budget, "ru", 7.0),
+            free
+        );
     }
 
     let mut plan = parse(&refl_core_wasm::plan_session(
@@ -40,13 +43,15 @@ fn a_whole_session_is_identical_through_the_context() {
         &snapshot,
         NOW,
         1_500_000.0,
+        "ru",
+        7.0,
     ))["plan"]
         .to_string();
     let mut steps: u32 = 0;
     loop {
         let now = NOW + f64::from(steps) * 20_000.0;
-        let free = refl_core_wasm::next_item(&bundle, &snapshot, &plan, now);
-        assert_eq!(context.next_item(&snapshot, &plan, now), free);
+        let free = refl_core_wasm::next_item(&bundle, &snapshot, &plan, now, 5.0);
+        assert_eq!(context.next_item(&snapshot, &plan, now, 5.0), free);
         let next = parse(&free);
         let outcome = match next["kind"].as_str().unwrap() {
             "finished" => break,

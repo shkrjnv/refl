@@ -119,13 +119,19 @@ function callCore(core: WasmCore, request: CoreRequest): JsonValue {
       return parseWasm(
         content
           .context(core, request.bundleJson)
-          .planSession(request.snapshotJson, request.nowMs, request.budgetMs),
+          .planSession(
+            request.snapshotJson,
+            request.nowMs,
+            request.budgetMs,
+            request.lang,
+            request.seed,
+          ),
       );
     case "nextItem":
       return parseWasm(
         content
           .context(core, request.bundleJson)
-          .nextItem(request.snapshotJson, request.planJson, request.nowMs),
+          .nextItem(request.snapshotJson, request.planJson, request.nowMs, request.seed),
       );
     case "replanSession":
       return parseWasm(

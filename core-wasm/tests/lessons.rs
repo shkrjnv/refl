@@ -1,0 +1,293 @@
+//! Days of lessons through the bridge, with the events the browser client
+//! writes. The simulator checks the planner and the model on their own; this
+//! checks that what reaches them from the client is enough for them to work.
+
+use std::fs;
+
+use refl_core_wasm::CoreContext;
+use serde_json::{Value, json};
+
+const DAY: f64 = 86_400_000.0;
+const START: f64 = 1_700_000_000_000.0;
+
+fn bundle_json() -> String {
+    let path = std::env::var("REFL_TEST_BUNDLE").unwrap_or_else(|_| {
+        concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../content/bench/v3/bundle.json"
+        )
+        .to_owned()
+    });
+    fs::read_to_string(path).unwrap()
+}
+
+fn parse(text: &str) -> Value {
+    let value: Value = serde_json::from_str(text).unwrap();
+    assert!(value.get("error").is_none(), "{value}");
+    value
+}
+
+/// The browser client, without the screen.
+struct Client {
+    core: CoreContext,
+    bundle: Value,
+    snapshot: String,
+    now: f64,
+    events: u64,
+    session: u64,
+    /// Does the client measure the time to the first input and the typing?
+    timed: bool,
+    log: Vec<Value>,
+}
+
+impl Client {
+    fn new(timed: bool) -> Self {
+        let text = bundle_json();
+        let core = CoreContext::new(&text, None).unwrap();
+        let snapshot = parse(&core.fold_state(None, "[]"))["snapshot"].to_string();
+        Self {
+            core,
+            bundle: serde_json::from_str(&text).unwrap(),
+            snapshot,
+            now: START,
+            events: 0,
+            session: 0,
+            timed,
+            log: Vec::new(),
+        }
+    }
+
+    /// Draws a seed, as the client does for every decision.
+    fn seed(&self) -> f64 {
+        f64::from(u32::try_from(self.events * 7919 % 1_000_003).unwrap())
+    }
+
+    fn append(&mut self, payloads: Vec<Value>) -> Value {
+        let mut events = Vec::new();
+        for payload in payloads {
+            self.events += 1;
+            self.now += 1.0;
+            #[allow(clippy::cast_possible_truncation)]
+            let ts = self.now as i64;
+            events.push(json!({
+                "schema_version": 2,
+                "event_id": format!("{:08x}-{:04x}-7000-8000-{:012x}", ts >> 16, ts & 0xffff, self.events),
+                "learner_id": "01930000-0000-7000-8000-0000000000aa",
+                "session_id": format!("01930000-0000-7000-8000-{:012x}", self.session),
+                "client_ts": ts,
+                "server_ts": null,
+                "payload": payload,
+            }));
+        }
+        let folded = parse(
+            &self
+                .core
+                .fold_state(Some(self.snapshot.clone()), &json!(events).to_string()),
+        );
+        self.snapshot = folded["snapshot"].to_string();
+        self.log.extend(events);
+        folded["answer"].clone()
+    }
+
+    fn answer(&mut self, next: &Value) -> Value {
+        let item = self.bundle["content"]["items"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|entry| entry["item"]["id"] == next["item"]["id"])
+            .unwrap()["item"]
+            .clone();
+        let typed = item["type"] == json!("gap_fill");
+        // Quick but not a rapid guess.
+        let latency = item["expected_time"].as_u64().unwrap() * 1000 / 2;
+        self.now += f64::from(u32::try_from(latency).unwrap());
+        let typing = 1500.min(latency / 2);
+        let time = |ms: u64| if self.timed { json!(ms) } else { Value::Null };
+        let timed_typing = |ms: u64| if typed { time(ms) } else { Value::Null };
+        let payload = json!({
+            "type": "answer",
+            "item": next["item"],
+            "slot": next["slot"],
+            "scaffold": 0,
+            "revealed_deps": false,
+            "context": next["context"],
+            "response": if typed {
+                json!({ "kind": "text", "value": "the" })
+            } else {
+                json!({ "kind": "option", "value": 0 })
+            },
+            "verdict": "correct",
+            "misconception": null,
+            "latency_ms": latency,
+            "first_input_ms": time(latency - typing),
+            "typing_ms": timed_typing(typing),
+            "chars_typed": timed_typing(3),
+            "edits": timed_typing(0),
+            "input_device": "touch",
+            "hidden_ms": time(0),
+            "confidence": null,
+            "hints": 0,
+            "attempt": 1,
+        });
+        self.append(vec![payload])
+    }
+
+    fn lesson(&mut self) {
+        self.session += 1;
+        let started = parse(&self.core.plan_session(
+            &self.snapshot,
+            self.now,
+            1_500_000.0,
+            "ru",
+            self.seed(),
+        ));
+        let mut plan = started["plan"].to_string();
+        let mut decisions = vec![started["issued"].clone()];
+        for _ in 0..400 {
+            let next = parse(
+                &self
+                    .core
+                    .next_item(&self.snapshot, &plan, self.now, self.seed()),
+            );
+            decisions.push(next["issued"].clone());
+            decisions.retain(Value::is_object);
+            let outcome = match next["kind"].as_str().unwrap() {
+                "lesson" => {
+                    self.append(std::mem::take(&mut decisions));
+                    self.now += 30_000.0;
+                    self.append(vec![json!({
+                        "type": "explanation_viewed",
+                        "explanation": next["explanation"],
+                        "depth": "short",
+                        "seconds": 30,
+                    })]);
+                    json!({ "kind": "lesson" })
+                }
+                "item" => {
+                    self.append(std::mem::take(&mut decisions));
+                    let result = self.answer(&next);
+                    json!({
+                        "kind": "answer",
+                        "item": next["item"],
+                        "slot": next["slot"],
+                        "correct": result["correct"],
+                        "rapid": result["rapid"],
+                        "sure": false,
+                    })
+                }
+                "finished" => {
+                    self.append(std::mem::take(&mut decisions));
+                    return;
+                }
+                other => panic!("unexpected {other}"),
+            };
+            let adapted = parse(&self.core.replan_session(
+                &self.snapshot,
+                &plan,
+                &outcome.to_string(),
+                self.now,
+            ));
+            plan = adapted["plan"].to_string();
+            decisions.extend(adapted["issued"].as_array().unwrap().iter().cloned());
+        }
+        panic!("the lesson does not end");
+    }
+
+    fn days(&mut self, days: u32) {
+        for day in 0..days {
+            self.now = self.now.max(START + f64::from(day) * DAY);
+            self.lesson();
+        }
+    }
+
+    fn mastered(&self) -> usize {
+        let state: Value = serde_json::from_str(&self.snapshot).unwrap();
+        let kcs = state["kcs"].as_object().unwrap();
+        kcs.values()
+            .filter(|kc| kc["ever_mastered"] == json!(true))
+            .count()
+    }
+
+    fn of_type<'a>(&'a self, name: &'a str) -> impl Iterator<Item = &'a Value> {
+        self.log
+            .iter()
+            .map(|event| &event["payload"])
+            .filter(move |payload| payload["type"] == json!(name))
+    }
+}
+
+#[test]
+fn a_learner_who_answers_right_masters_topics() {
+    let mut client = Client::new(true);
+    client.days(20);
+    if std::env::var("REFL_TEST_BUNDLE").is_ok() {
+        for kind in ["answer", "plan_issued", "explanation_viewed"] {
+            let sizes: Vec<usize> = client
+                .of_type(kind)
+                .map(|p| p.to_string().len() + 250)
+                .collect();
+            println!(
+                "{kind}: {} events, {} bytes",
+                sizes.len(),
+                sizes.iter().sum::<usize>()
+            );
+        }
+        println!(
+            "snapshot {} mastered {}",
+            client.snapshot.len(),
+            client.mastered()
+        );
+    }
+    assert!(client.mastered() > 0);
+}
+
+/// The client once sent no times. Everything looked right, and no topic
+/// could ever be mastered: fluency counts only measured answers.
+#[test]
+fn without_measured_times_nothing_is_mastered() {
+    let mut client = Client::new(false);
+    client.days(20);
+    assert_eq!(client.mastered(), 0);
+}
+
+#[test]
+fn every_decision_of_a_lesson_is_in_the_log() {
+    let mut client = Client::new(true);
+    client.days(2);
+    let of_scope = |scope: &str| {
+        client
+            .of_type("plan_issued")
+            .filter(|p| p["scope"] == json!(scope))
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(
+        of_scope("next_item").len(),
+        client.of_type("answer").count()
+    );
+    assert!(of_scope("session").len() >= 2);
+    let seeds: std::collections::BTreeSet<u64> = of_scope("next_item")
+        .iter()
+        .map(|p| p["seed"].as_u64().unwrap())
+        .collect();
+    assert!(seeds.len() > 5, "each choice has its own seed");
+    for decision in client.of_type("plan_issued") {
+        assert_eq!(decision["violations"], json!([]));
+    }
+}
+
+#[test]
+fn a_bad_seed_or_language_is_an_error() {
+    let client = Client::new(true);
+    for (lang, seed) in [
+        ("ru", -1.0),
+        ("ru", 0.5),
+        ("ru", 1e17),
+        ("ru", f64::NAN),
+        ("de", 1.0),
+    ] {
+        let text = client
+            .core
+            .plan_session(&client.snapshot, START, 1_500_000.0, lang, seed);
+        assert!(text.contains("\"error\""), "{lang} {seed}");
+    }
+}

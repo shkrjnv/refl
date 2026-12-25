@@ -20,6 +20,7 @@ import {
   type SessionGate,
   type SessionOptions,
 } from "./session";
+import { AnswerTimer, timingFields, type AnswerTiming, type TimedPage } from "./timing";
 
 const PROGRESS_KEY = "refl.placement-progress";
 const PLANNED_ITEMS = 10;
@@ -84,6 +85,7 @@ export interface PlacementRunnerOptions {
   locale: Locale;
   clock: ClientClock;
   gate?: SessionGate;
+  page?: TimedPage;
 }
 
 interface SavedProgress {
@@ -142,7 +144,7 @@ export class PlacementRunner {
   #stateJson = "";
   #placement: Placement | null = null;
   #view: PlacementView | null = null;
-  #shownAt = 0;
+  readonly #timer: AnswerTimer;
 
   constructor(options: PlacementRunnerOptions) {
     this.#options = {
@@ -157,6 +159,7 @@ export class PlacementRunner {
     this.#locale = options.locale;
     this.#sessionId = options.clock.nextEventId();
     this.#gate = options.gate;
+    this.#timer = new AnswerTimer(options.page);
   }
 
   view(): PlacementView {
@@ -197,7 +200,16 @@ export class PlacementRunner {
 
   /** Ends the update lock when the check leaves the screen. */
   finish(): void {
+    this.#timer.dispose();
     this.#gate?.endSession();
+  }
+
+  noteChoice(): void {
+    this.#timer.choose();
+  }
+
+  noteText(value: string): void {
+    this.#timer.type(value);
   }
 
   async submit(response: JsonValue): Promise<PlacementView> {
@@ -205,17 +217,18 @@ export class PlacementRunner {
       throw new Error("there is no placement item to answer");
     }
     const view = this.#view.item;
+    const timing = this.#timer.stop();
     const result = await this.#core.checkAnswer(
       this.#content.bundleJson,
       this.#content.lexiconJson,
       view.ref as unknown as JsonValue,
       response,
-      Math.max(0, this.#options.clock.now() - this.#shownAt),
+      timing.latency_ms,
     );
     const event = buildEvent(
       this.#options.learnerId,
       this.#options.clock,
-      this.#answerPayload(view, response, result),
+      this.#answerPayload(view, response, result, timing),
       this.#sessionId,
     );
     this.#stateJson = await appendEvent(
@@ -239,6 +252,7 @@ export class PlacementRunner {
     view: ItemView,
     response: JsonValue,
     result: AnswerCheckResult,
+    timing: AnswerTiming,
   ): JsonObject {
     const misconception =
       result.kind === "checked" ? result.misconception : null;
@@ -252,13 +266,7 @@ export class PlacementRunner {
       response,
       verdict: verdictOf(result),
       misconception: misconception ?? null,
-      latency_ms: Math.max(0, this.#options.clock.now() - this.#shownAt),
-      first_input_ms: null,
-      typing_ms: null,
-      chars_typed: null,
-      edits: null,
-      input_device: view.kind === "gap_fill" ? "keyboard" : "touch",
-      hidden_ms: null,
+      ...timingFields(timing),
       confidence: null,
       hints: 0,
       attempt: 1,
@@ -280,7 +288,7 @@ export class PlacementRunner {
         this.#locale,
         `${this.#sessionId}:${step.placement.asked.length}`,
       );
-      this.#shownAt = this.#options.clock.now();
+      this.#timer.show();
       this.#view = {
         phase: "item",
         item,

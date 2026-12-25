@@ -9,6 +9,7 @@ import {
   type LessonCore,
 } from "../prototype/lesson";
 import { SyncEngine, type SyncApi, type SyncCore } from "../sync/engine";
+import { stillPage } from "../test/page";
 import { ClientClock } from "../sync/uuidv7";
 import { isJsonObject, type JsonValue } from "../types/json";
 import type {
@@ -167,6 +168,7 @@ describe("offline lesson flow", () => {
       learnerId: LEARNER,
       locale: "en",
       clock,
+      page: stillPage,
     });
 
     let view = await runner.start();
@@ -185,7 +187,8 @@ describe("offline lesson flow", () => {
 
     view = await runner.submitAnswer({ kind: "text", value: "a" });
     expect(view.phase).toBe("feedback");
-    expect(await store.listOutbox()).toHaveLength(2);
+    // Two answers and the explanation between them.
+    expect(await store.listOutbox()).toHaveLength(3);
 
     view = await runner.advanceAfterFeedback();
     expect(view.phase).toBe("summary");
@@ -199,7 +202,8 @@ describe("offline lesson flow", () => {
       const payload = isJsonObject(record.event)
         ? record.event["payload"]
         : null;
-      expect(isJsonObject(payload) ? payload["type"] : null).toBe("answer");
+      const type = isJsonObject(payload) ? payload["type"] : null;
+      expect(["answer", "explanation_viewed"]).toContain(type);
     }
 
     const api = new FakeSyncApi();
@@ -213,9 +217,9 @@ describe("offline lesson flow", () => {
     });
     const result = await engine.run();
 
-    expect(result.accepted).toHaveLength(2);
+    expect(result.accepted).toHaveLength(3);
     expect(api.requests).toHaveLength(1);
-    expect(api.requests[0]?.events).toHaveLength(2);
+    expect(api.requests[0]?.events).toHaveLength(3);
     expect(await store.listPendingOutbox()).toHaveLength(0);
   });
 });

@@ -430,5 +430,13 @@
 - **Planner `session-prototype-9`.** The pace compared the share of correct answers with a recall target; slips and guesses are now taken out, the bar is 0.7, and at the fast pace only topics whose predicted recall is below 0.95 are practised before the next topic opens. Pre-registered as `tools/sim/bench/validation-v11`, all conditions held.
 - **The browser planned with an empty history.** `core-wasm` passed `History::default()`, so the pace, the 14-day rest of item families and the audit probes worked only in the simulator. The spaced retrievals are now part of the state (`knowledge-v1.8`), and the rest of the history travels in the snapshot.
 - **Refold.** A snapshot carries the key of its fold (model and parameters, `fold_version` of the bundle). At sync a foreign key, or an event older than the snapshot, resets the cursor to 0: the device keeps only the events after its snapshot, so a fold from scratch needs the log from the server. Before, a late event from a second device was folded over the compacted log and the older progress was lost on that device.
-- **Known gap.** The client does not write `plan_issued` events (docs/11 asks for them), so «deferred today» is not remembered between sessions of one day.
 - **Word catalogue.** `data/words.tsv` decides which words to write next; it is an author's tool and is not shipped. CC BY-SA lists (Wiktionary, Wordset, Octanove C1/C2) stay out of `content/`.
+
+## 2026-12-25 — the client gives the core what the simulator gives it
+
+- **No topic could be mastered in the product.** Mastery needs six answers counted for fluency, and fluency counts only answers with measured times. The client sent `null` for all of them. The simulator, the validation runs and the unit tests were right on their own; nothing ran a lesson through the bridge with the client's events. `core-wasm/tests/lessons.rs` now does: twenty days of right answers master 17 topics of the live content, and none without the times.
+- **Draws were not random.** The bridge passed seed 0 to every plan and every choice, so the propensities in `plan_issued` would have been false. The client draws a seed for each decision.
+- **Rules that never fired.** `rapid` was always false, so the planner never saw a guess; an opened hint was logged as no hint. Reading speed was always the default: `explanation_viewed` was not written, and the bridge did not carry the views.
+- **`plan_issued` is written**, before the answer it led to. The server keeps the decisions and does not send them back to devices, except deferred topics.
+- **Every sync pulled the whole log.** The server returns the events it has just accepted; the client took them for old events of another device and folded everything again from the start.
+- **Still different from the simulator:** the client does not ask for confidence, so the rule for confident errors does not fire.

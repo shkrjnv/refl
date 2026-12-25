@@ -288,6 +288,46 @@ describe("sync engine", () => {
     expect(await reopened.listEvents()).toHaveLength(0);
   });
 
+  it("does not refold for its own events that the server returns", async () => {
+    const learnerId = "echo-learner";
+    const storage = await openStorage(learnerId);
+    const [id] = ids(1);
+    if (!id) {
+      throw new Error("missing test id");
+    }
+    const own = event(learnerId, id);
+    await storage.queueOutbox(own);
+    await storage.putSnapshot({
+      learner_id: learnerId,
+      core_version: "0.0.0",
+      fold_version: "fold-inputs-1",
+      content_version: "content-1",
+      last_event_id: id,
+      incomplete: false,
+      state_hash: "hash",
+      state_json: "{}",
+    });
+    await storage.setCursor(7);
+    const api = new ScriptedApi((request) =>
+      response(request, { accepted: [id], events: [own.event], cursor: 8 }),
+    );
+    const core = new FakeCore();
+    const result = await new SyncEngine({
+      storage,
+      api,
+      core,
+      coreVersion: "0.0.0",
+      contentVersion: "content-1",
+      clock: new ClientClock(0, () => LOCAL_TIME),
+      content: { bundleJson: "{}", lexiconJson: "{}", contentVersion: "content-1" },
+    }).run();
+
+    expect(result.accepted).toEqual([id]);
+    // One request: the log is not pulled again from the start.
+    expect(api.requests.map((request) => request.cursor)).toEqual([7]);
+    expect(core.foldCalls.some((call) => call.snapshotJson === null)).toBe(false);
+  });
+
   it("refolds from scratch when an incoming event precedes the snapshot", async () => {
     const learnerId = "refold-learner";
     const storage = await openStorage(learnerId);

@@ -4,8 +4,14 @@ import type { WasmContext, WasmCore } from "./types";
 
 interface CoreContextHandle {
   fold_state(snapshot_json: string | null | undefined, events_json: string): string;
-  plan_session(snapshot_json: string, now_ms: number, budget_ms: number): string;
-  next_item(snapshot_json: string, plan_json: string, now_ms: number): string;
+  plan_session(
+    snapshot_json: string,
+    now_ms: number,
+    budget_ms: number,
+    lang: string,
+    seed: number,
+  ): string;
+  next_item(snapshot_json: string, plan_json: string, now_ms: number, seed: number): string;
   replan_session(
     snapshot_json: string,
     plan_json: string,
@@ -34,8 +40,9 @@ type CoreContextClass = new (
 function wrapContext(handle: CoreContextHandle): WasmContext {
   return {
     foldState: (snapshot, events) => handle.fold_state(snapshot, events),
-    planSession: (snapshot, now, budget) => handle.plan_session(snapshot, now, budget),
-    nextItem: (snapshot, plan, now) => handle.next_item(snapshot, plan, now),
+    planSession: (snapshot, now, budget, lang, seed) =>
+      handle.plan_session(snapshot, now, budget, lang, seed),
+    nextItem: (snapshot, plan, now, seed) => handle.next_item(snapshot, plan, now, seed),
     replanSession: (snapshot, plan, outcome, now) =>
       handle.replan_session(snapshot, plan, outcome, now),
     checkAnswer: (itemRef, response, elapsed) =>
@@ -58,9 +65,10 @@ function statelessContext(bundleJson: string, lexiconJson: string | null): WasmC
   const lexicon = lexiconJson ?? '""';
   return {
     foldState: (snapshot, events) => wasm.fold_state(bundleJson, lexicon, snapshot, events),
-    planSession: (snapshot, now, budget) =>
-      wasm.plan_session(bundleJson, snapshot, now, budget),
-    nextItem: (snapshot, plan, now) => wasm.next_item(bundleJson, snapshot, plan, now),
+    planSession: (snapshot, now, budget, lang, seed) =>
+      wasm.plan_session(bundleJson, snapshot, now, budget, lang, seed),
+    nextItem: (snapshot, plan, now, seed) =>
+      wasm.next_item(bundleJson, snapshot, plan, now, seed),
     replanSession: (snapshot, plan, outcome, now) =>
       wasm.replan_session(bundleJson, snapshot, plan, outcome, now),
     checkAnswer: (itemRef, response, elapsed) =>

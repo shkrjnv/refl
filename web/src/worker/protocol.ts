@@ -27,6 +27,8 @@ export type CoreRequest =
       snapshotJson: string;
       nowMs: number;
       budgetMs: number;
+      lang: string;
+      seed: number;
     }
   | {
       id: number;
@@ -35,6 +37,7 @@ export type CoreRequest =
       snapshotJson: string;
       planJson: string;
       nowMs: number;
+      seed: number;
     }
   | {
       id: number;
@@ -155,14 +158,17 @@ export function isCoreRequest(value: unknown): value is CoreRequest {
         optionalString(value["bundleJson"]) &&
         typeof value["snapshotJson"] === "string" &&
         isFiniteNumber(value["nowMs"]) &&
-        isFiniteNumber(value["budgetMs"])
+        isFiniteNumber(value["budgetMs"]) &&
+        typeof value["lang"] === "string" &&
+        isFiniteNumber(value["seed"])
       );
     case "nextItem":
       return (
         optionalString(value["bundleJson"]) &&
         typeof value["snapshotJson"] === "string" &&
         typeof value["planJson"] === "string" &&
-        isFiniteNumber(value["nowMs"])
+        isFiniteNumber(value["nowMs"]) &&
+        isFiniteNumber(value["seed"])
       );
     case "replanSession":
       return (

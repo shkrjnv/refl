@@ -253,6 +253,66 @@ async fn push_is_idempotent(c: &Cluster) {
     db.close().await;
 }
 
+async fn planner_decisions_are_kept_and_not_sent_back(c: &Cluster) {
+    let db = migrated(c, "sync_decisions").await;
+    let app = test_app(db.clone());
+    let (learner, access, _refresh) = login(&app, "decisions@example.com").await;
+    let decision = |n: u128, trigger: Value| {
+        let mut value = event(event_id(n), learner, now_ms());
+        value["payload"] = json!({
+            "type": "plan_issued",
+            "planner_version": "p",
+            "model_version": "m",
+            "scope": "session",
+            "candidates": [{
+                "action": { "kind": "learn", "kc": "en.gram.article.a-an-sound" },
+                "value_per_minute": 1.0,
+                "factors": [],
+            }],
+            "chosen": 0,
+            "propensity": 1.0,
+            "seed": 1,
+            "violations": [],
+            "dominant": "gap",
+            "trigger": trigger,
+            "end": null,
+        });
+        value
+    };
+    let events = [
+        decision(1, Value::Null),
+        event(event_id(2), learner, now_ms()),
+        decision(3, json!("kc_deferred")),
+        decision(4, json!("block_closed")),
+    ];
+    let body = sync_body(learner, &events, 0);
+    let (status, response) = post(app, "/v1/sync", body, Some(&access)).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(response["rejected"], json!([]));
+    assert_eq!(response["accepted"].as_array().unwrap().len(), 4);
+    let returned: Vec<&Value> = response["events"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|e| &e["event_id"])
+        .collect();
+    // A deferred topic is what the next sessions read.
+    assert_eq!(
+        returned,
+        [
+            &json!(event_id(2).to_string()),
+            &json!(event_id(3).to_string())
+        ]
+    );
+    let stored: i64 = sqlx::query_scalar("SELECT count(*) FROM events WHERE learner_id = $1")
+        .bind(learner)
+        .fetch_one(&db)
+        .await
+        .unwrap();
+    assert_eq!(stored, 4);
+    db.close().await;
+}
+
 async fn placement_event_round_trips(c: &Cluster) {
     let db = migrated(c, "sync_placement").await;
     let app = test_app(db.clone());
@@ -600,6 +660,7 @@ fn sync_api() {
         .unwrap();
     rt.block_on(async {
         push_is_idempotent(&cluster).await;
+        planner_decisions_are_kept_and_not_sent_back(&cluster).await;
         placement_event_round_trips(&cluster).await;
         private_records_round_trip_and_size_limit(&cluster).await;
         sync_requires_access_token(&cluster).await;
