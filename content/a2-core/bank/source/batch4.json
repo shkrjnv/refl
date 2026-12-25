@@ -1,0 +1,5361 @@
+[
+ {
+  "topic": "en.gram.comparison.comparative",
+  "group": "comparative",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.comparison.double",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "More and -er together",
+     "ru": "More и -er вместе",
+     "uz": "More va -er birga"
+    },
+    "micro": {
+     "en": "*More* and *-er* mean the same, so only one of them.",
+     "ru": "*More* и *-er* значат одно и то же, нужно что-то одно.",
+     "uz": "*More* va *-er* bir xil maʼnoda, bittasi yetadi."
+    },
+    "affects": [
+     "en.gram.comparison.comparative"
+    ]
+   },
+   {
+    "id": "en.mis.comparison.wrong-form",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "Wrong way to compare",
+     "ru": "Не тот способ сравнения",
+     "uz": "Notoʻgʻri qiyos usuli"
+    },
+    "micro": {
+     "en": "Short words take *-er*, long words take *more*; *good* and *bad* become *better* and *worse*.",
+     "ru": "Короткие слова берут *-er*, длинные — *more*; *good* и *bad* превращаются в *better* и *worse*.",
+     "uz": "Qisqa soʻzlar *-er*, uzunlari *more* oladi; *good* va *bad* oʻrnida *better* va *worse*."
+    },
+    "affects": [
+     "en.gram.comparison.comparative"
+    ]
+   },
+   {
+    "id": "en.mis.comparison.base-form",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.2
+    },
+    "title": {
+     "en": "No comparative form before than",
+     "ru": "Нет сравнительной формы перед than",
+     "uz": "Than oldida qiyosiy shakl yoʻq"
+    },
+    "micro": {
+     "en": "Before *than* the word needs *-er* or *more*.",
+     "ru": "Перед *than* слову нужно *-er* или *more*.",
+     "uz": "*Than* oldida soʻzga *-er* yoki *more* kerak."
+    },
+    "affects": [
+     "en.gram.comparison.comparative"
+    ]
+   },
+   {
+    "id": "en.mis.comparison.than",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.25,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "Another word instead of than",
+     "ru": "Другое слово вместо than",
+     "uz": "Than oʻrnida boshqa soʻz"
+    },
+    "micro": {
+     "en": "After *older* or *more expensive* comes *than*.",
+     "ru": "После *older* или *more expensive* стоит *than*.",
+     "uz": "*Older* yoki *more expensive* dan keyin *than* keladi."
+    },
+    "affects": [
+     "en.gram.comparison.comparative"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "comparative.short",
+    "difficulty": 1,
+    "stimulus": "The market is ___ the supermarket.",
+    "answer": "cheaper than",
+    "options": [
+     {
+      "text": "more cheap than",
+      "misconception": "en.mis.comparison.wrong-form"
+     },
+     {
+      "text": "cheaper as",
+      "misconception": "en.mis.comparison.than"
+     }
+    ],
+    "hint": {
+     "en": "Is the word short? What does it get at the end?",
+     "ru": "Слово короткое? Что оно получает на конце?",
+     "uz": "Soʻz qisqami? Oxiriga nima qoʻshiladi?"
+    },
+    "why": {
+     "en": "A short word takes -er, without more: The market is cheaper than the supermarket.",
+     "ru": "Короткое слово получает *-er*, без *more*: *The market is cheaper than the supermarket.*",
+     "uz": "Qisqa soʻz *-er* oladi, *more* siz: *The market is cheaper than the supermarket.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "comparative.short",
+    "difficulty": 2,
+    "stimulus": "Our new flat is ___ the old one.",
+    "answer": "bigger than",
+    "options": [
+     {
+      "text": "more bigger than",
+      "misconception": "en.mis.comparison.double"
+     },
+     {
+      "text": "big than",
+      "misconception": "en.mis.comparison.base-form"
+     }
+    ],
+    "hint": {
+     "en": "Is the word short? What does it get at the end?",
+     "ru": "Слово короткое? Что оно получает на конце?",
+     "uz": "Soʻz qisqami? Oxiriga nima qoʻshiladi?"
+    },
+    "why": {
+     "en": "A short word takes -er, without more: Our new flat is bigger than the old one.",
+     "ru": "Короткое слово получает *-er*, без *more*: *Our new flat is bigger than the old one.*",
+     "uz": "Qisqa soʻz *-er* oladi, *more* siz: *Our new flat is bigger than the old one.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "comparative.long",
+    "difficulty": 1,
+    "stimulus": "Is Chinese ___ English?",
+    "answer": "more difficult than",
+    "options": [
+     {
+      "text": "difficulter than",
+      "misconception": "en.mis.comparison.wrong-form"
+     },
+     {
+      "text": "more difficult as",
+      "misconception": "en.mis.comparison.than"
+     }
+    ],
+    "hint": {
+     "en": "Is the word long? What stands in front of it?",
+     "ru": "Слово длинное? Что стоит перед ним?",
+     "uz": "Soʻz uzunmi? Oldida nima turadi?"
+    },
+    "why": {
+     "en": "A long word doesn't change, more stands in front: Is Chinese more difficult than English?",
+     "ru": "Длинное слово не меняется, перед ним *more*: *Is Chinese more difficult than English?*",
+     "uz": "Uzun soʻz oʻzgarmaydi, oldida *more* turadi: *Is Chinese more difficult than English?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "comparative.long",
+    "difficulty": 2,
+    "stimulus": "Taxis are ___ buses, but they're faster.",
+    "answer": "more expensive than",
+    "options": [
+     {
+      "text": "expensiver than",
+      "misconception": "en.mis.comparison.wrong-form"
+     },
+     {
+      "text": "expensive than",
+      "misconception": "en.mis.comparison.base-form"
+     }
+    ],
+    "hint": {
+     "en": "Is the word long? What stands in front of it?",
+     "ru": "Слово длинное? Что стоит перед ним?",
+     "uz": "Soʻz uzunmi? Oldida nima turadi?"
+    },
+    "why": {
+     "en": "A long word doesn't change, more stands in front: Taxis are more expensive than buses, but they're faster.",
+     "ru": "Длинное слово не меняется, перед ним *more*: *Taxis are more expensive than buses, but they're faster.*",
+     "uz": "Uzun soʻz oʻzgarmaydi, oldida *more* turadi: *Taxis are more expensive than buses, but they're faster.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "comparative.irregular",
+    "difficulty": 1,
+    "stimulus": "The coffee here is ___ the coffee at the station.",
+    "answer": "better than",
+    "options": [
+     {
+      "text": "gooder than",
+      "misconception": "en.mis.comparison.wrong-form"
+     },
+     {
+      "text": "more better than",
+      "misconception": "en.mis.comparison.double"
+     }
+    ],
+    "hint": {
+     "en": "Good, bad and far don't follow the rule. Do you remember their forms?",
+     "ru": "*Good, bad* и *far* правилу не подчиняются. Помните их формы?",
+     "uz": "*Good, bad* va *far* qoidaga boʻysunmaydi. Shakllari esingizdami?"
+    },
+    "why": {
+     "en": "Good – better, bad – worse, far – further: The coffee here is better than the coffee at the station.",
+     "ru": "*Good – better, bad – worse, far – further*: *The coffee here is better than the coffee at the station.*",
+     "uz": "*Good – better, bad – worse, far – further*: *The coffee here is better than the coffee at the station.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "comparative.irregular",
+    "difficulty": 2,
+    "stimulus": "The traffic is bad today, but yesterday it was ___.",
+    "answer": "worse",
+    "options": [
+     {
+      "text": "more worse",
+      "misconception": "en.mis.comparison.double"
+     },
+     {
+      "text": "badder",
+      "misconception": "en.mis.comparison.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "Good, bad and far don't follow the rule. Do you remember their forms?",
+     "ru": "*Good, bad* и *far* правилу не подчиняются. Помните их формы?",
+     "uz": "*Good, bad* va *far* qoidaga boʻysunmaydi. Shakllari esingizdami?"
+    },
+    "why": {
+     "en": "Good – better, bad – worse, far – further: The traffic is bad today, but yesterday it was worse.",
+     "ru": "*Good – better, bad – worse, far – further*: *The traffic is bad today, but yesterday it was worse.*",
+     "uz": "*Good – better, bad – worse, far – further*: *The traffic is bad today, but yesterday it was worse.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "comparative.short",
+    "difficulty": 1,
+    "stimulus": "My brother is more taller than my father.",
+    "answer": "more taller",
+    "options": [
+     {
+      "text": "My brother",
+      "misconception": "en.mis.comparison.double"
+     },
+     {
+      "text": "my father",
+      "misconception": "en.mis.comparison.double"
+     }
+    ],
+    "hint": {
+     "en": "Is the word short? What does it get at the end?",
+     "ru": "Слово короткое? Что оно получает на конце?",
+     "uz": "Soʻz qisqami? Oxiriga nima qoʻshiladi?"
+    },
+    "why": {
+     "en": "A short word takes -er, without more: My brother is taller than my father.",
+     "ru": "Короткое слово получает *-er*, без *more*: *My brother is taller than my father.*",
+     "uz": "Qisqa soʻz *-er* oladi, *more* siz: *My brother is taller than my father.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "comparative.short",
+    "difficulty": 2,
+    "stimulus": "Today is hot than yesterday.",
+    "answer": "hot",
+    "options": [
+     {
+      "text": "Today",
+      "misconception": "en.mis.comparison.base-form"
+     },
+     {
+      "text": "yesterday",
+      "misconception": "en.mis.comparison.base-form"
+     }
+    ],
+    "hint": {
+     "en": "Is the word short? What does it get at the end?",
+     "ru": "Слово короткое? Что оно получает на конце?",
+     "uz": "Soʻz qisqami? Oxiriga nima qoʻshiladi?"
+    },
+    "why": {
+     "en": "A short word takes -er, without more: Today is hotter than yesterday.",
+     "ru": "Короткое слово получает *-er*, без *more*: *Today is hotter than yesterday.*",
+     "uz": "Qisqa soʻz *-er* oladi, *more* siz: *Today is hotter than yesterday.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "comparative.long",
+    "difficulty": 2,
+    "stimulus": "This exercise is difficulter than the last one.",
+    "answer": "difficulter",
+    "options": [
+     {
+      "text": "This exercise",
+      "misconception": "en.mis.comparison.wrong-form"
+     },
+     {
+      "text": "the last one",
+      "misconception": "en.mis.comparison.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "Is the word long? What stands in front of it?",
+     "ru": "Слово длинное? Что стоит перед ним?",
+     "uz": "Soʻz uzunmi? Oldida nima turadi?"
+    },
+    "why": {
+     "en": "A long word doesn't change, more stands in front: This exercise is more difficult than the last one.",
+     "ru": "Длинное слово не меняется, перед ним *more*: *This exercise is more difficult than the last one.*",
+     "uz": "Uzun soʻz oʻzgarmaydi, oldida *more* turadi: *This exercise is more difficult than the last one.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "comparative.irregular",
+    "difficulty": 2,
+    "stimulus": "I feel more good today than yesterday.",
+    "answer": "more good",
+    "options": [
+     {
+      "text": "I feel",
+      "misconception": "en.mis.comparison.wrong-form"
+     },
+     {
+      "text": "yesterday",
+      "misconception": "en.mis.comparison.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "Good, bad and far don't follow the rule. Do you remember their forms?",
+     "ru": "*Good, bad* и *far* правилу не подчиняются. Помните их формы?",
+     "uz": "*Good, bad* va *far* qoidaga boʻysunmaydi. Shakllari esingizdami?"
+    },
+    "why": {
+     "en": "Good – better, bad – worse, far – further: I feel better today than yesterday.",
+     "ru": "*Good – better, bad – worse, far – further*: *I feel better today than yesterday.*",
+     "uz": "*Good – better, bad – worse, far – further*: *I feel better today than yesterday.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "comparative.short",
+    "difficulty": 1,
+    "stimulus": "Samarkand is ___ (old) than my town.",
+    "answer": "older",
+    "accepted": [
+     "older"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "more old",
+      "misconception": "en.mis.comparison.wrong-form"
+     },
+     {
+      "pattern": "more older",
+      "misconception": "en.mis.comparison.double"
+     }
+    ],
+    "hint": {
+     "en": "Is the word short? What does it get at the end?",
+     "ru": "Слово короткое? Что оно получает на конце?",
+     "uz": "Soʻz qisqami? Oxiriga nima qoʻshiladi?"
+    },
+    "why": {
+     "en": "A short word takes -er, without more: Samarkand is older than my town.",
+     "ru": "Короткое слово получает *-er*, без *more*: *Samarkand is older than my town.*",
+     "uz": "Qisqa soʻz *-er* oladi, *more* siz: *Samarkand is older than my town.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "comparative.short",
+    "difficulty": 1,
+    "stimulus": "It's cold today. I hope tomorrow is ___ (warm).",
+    "answer": "warmer",
+    "accepted": [
+     "warmer"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "more warm",
+      "misconception": "en.mis.comparison.wrong-form"
+     },
+     {
+      "pattern": "more warmer",
+      "misconception": "en.mis.comparison.double"
+     }
+    ],
+    "hint": {
+     "en": "Is the word short? What does it get at the end?",
+     "ru": "Слово короткое? Что оно получает на конце?",
+     "uz": "Soʻz qisqami? Oxiriga nima qoʻshiladi?"
+    },
+    "why": {
+     "en": "A short word takes -er, without more: I hope tomorrow is warmer.",
+     "ru": "Короткое слово получает *-er*, без *more*: *I hope tomorrow is warmer.*",
+     "uz": "Qisqa soʻz *-er* oladi, *more* siz: *I hope tomorrow is warmer.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "comparative.short",
+    "difficulty": 2,
+    "stimulus": "The bus is slow. Let's take the metro, it's ___ (fast).",
+    "answer": "faster",
+    "accepted": [
+     "faster"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "more fast",
+      "misconception": "en.mis.comparison.wrong-form"
+     },
+     {
+      "pattern": "more faster",
+      "misconception": "en.mis.comparison.double"
+     }
+    ],
+    "hint": {
+     "en": "Is the word short? What does it get at the end?",
+     "ru": "Слово короткое? Что оно получает на конце?",
+     "uz": "Soʻz qisqami? Oxiriga nima qoʻshiladi?"
+    },
+    "why": {
+     "en": "A short word takes -er, without more: Let's take the metro, it's faster.",
+     "ru": "Короткое слово получает *-er*, без *more*: *Let's take the metro, it's faster.*",
+     "uz": "Qisqa soʻz *-er* oladi, *more* siz: *Let's take the metro, it's faster.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "comparative.short",
+    "difficulty": 2,
+    "stimulus": "This question looks ___ (easy) than the first one.",
+    "answer": "easier",
+    "accepted": [
+     "easier"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "more easy",
+      "misconception": "en.mis.comparison.wrong-form"
+     },
+     {
+      "pattern": "more easier",
+      "misconception": "en.mis.comparison.double"
+     }
+    ],
+    "hint": {
+     "en": "Is the word short? What does it get at the end?",
+     "ru": "Слово короткое? Что оно получает на конце?",
+     "uz": "Soʻz qisqami? Oxiriga nima qoʻshiladi?"
+    },
+    "why": {
+     "en": "A short word takes -er, without more: This question looks easier than the first one.",
+     "ru": "Короткое слово получает *-er*, без *more*: *This question looks easier than the first one.*",
+     "uz": "Qisqa soʻz *-er* oladi, *more* siz: *This question looks easier than the first one.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "comparative.short",
+    "difficulty": 2,
+    "stimulus": "Your hair is ___ (long) than mine.",
+    "answer": "longer",
+    "accepted": [
+     "longer"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "more long",
+      "misconception": "en.mis.comparison.wrong-form"
+     },
+     {
+      "pattern": "more longer",
+      "misconception": "en.mis.comparison.double"
+     }
+    ],
+    "hint": {
+     "en": "Is the word short? What does it get at the end?",
+     "ru": "Слово короткое? Что оно получает на конце?",
+     "uz": "Soʻz qisqami? Oxiriga nima qoʻshiladi?"
+    },
+    "why": {
+     "en": "A short word takes -er, without more: Your hair is longer than mine.",
+     "ru": "Короткое слово получает *-er*, без *more*: *Your hair is longer than mine.*",
+     "uz": "Qisqa soʻz *-er* oladi, *more* siz: *Your hair is longer than mine.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "comparative.long",
+    "difficulty": 1,
+    "stimulus": "I think history is ___ (interesting) than maths.",
+    "answer": "more interesting",
+    "accepted": [
+     "more interesting"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "interestinger",
+      "misconception": "en.mis.comparison.wrong-form"
+     },
+     {
+      "pattern": "interesting",
+      "misconception": "en.mis.comparison.base-form"
+     }
+    ],
+    "hint": {
+     "en": "Is the word long? What stands in front of it?",
+     "ru": "Слово длинное? Что стоит перед ним?",
+     "uz": "Soʻz uzunmi? Oldida nima turadi?"
+    },
+    "why": {
+     "en": "A long word doesn't change, more stands in front: I think history is more interesting than maths.",
+     "ru": "Длинное слово не меняется, перед ним *more*: *I think history is more interesting than maths.*",
+     "uz": "Uzun soʻz oʻzgarmaydi, oldida *more* turadi: *I think history is more interesting than maths.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "comparative.long",
+    "difficulty": 2,
+    "stimulus": "This chair isn't bad, but that one is ___ (comfortable).",
+    "answer": "more comfortable",
+    "accepted": [
+     "more comfortable"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "comfortabler",
+      "misconception": "en.mis.comparison.wrong-form"
+     },
+     {
+      "pattern": "comfortable",
+      "misconception": "en.mis.comparison.base-form"
+     }
+    ],
+    "hint": {
+     "en": "Is the word long? What stands in front of it?",
+     "ru": "Слово длинное? Что стоит перед ним?",
+     "uz": "Soʻz uzunmi? Oldida nima turadi?"
+    },
+    "why": {
+     "en": "A long word doesn't change, more stands in front: This chair isn't bad, but that one is more comfortable.",
+     "ru": "Длинное слово не меняется, перед ним *more*: *This chair isn't bad, but that one is more comfortable.*",
+     "uz": "Uzun soʻz oʻzgarmaydi, oldida *more* turadi: *This chair isn't bad, but that one is more comfortable.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "comparative.long",
+    "difficulty": 2,
+    "stimulus": "I can't understand you. Can you speak ___ (slowly), please?",
+    "answer": "more slowly",
+    "accepted": [
+     "more slowly",
+     "slower"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "slowlier",
+      "misconception": "en.mis.comparison.wrong-form"
+     },
+     {
+      "pattern": "more slower",
+      "misconception": "en.mis.comparison.double"
+     }
+    ],
+    "hint": {
+     "en": "Is the word long? What stands in front of it?",
+     "ru": "Слово длинное? Что стоит перед ним?",
+     "uz": "Soʻz uzunmi? Oldida nima turadi?"
+    },
+    "why": {
+     "en": "A long word doesn't change, more stands in front: Can you speak more slowly, please?",
+     "ru": "Длинное слово не меняется, перед ним *more*: *Can you speak more slowly, please?*",
+     "uz": "Uzun soʻz oʻzgarmaydi, oldida *more* turadi: *Can you speak more slowly, please?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "comparative.irregular",
+    "difficulty": 1,
+    "stimulus": "Your English is ___ (good) than mine.",
+    "answer": "better",
+    "accepted": [
+     "better"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "gooder",
+      "misconception": "en.mis.comparison.wrong-form"
+     },
+     {
+      "pattern": "more better",
+      "misconception": "en.mis.comparison.double"
+     }
+    ],
+    "hint": {
+     "en": "Good, bad and far don't follow the rule. Do you remember their forms?",
+     "ru": "*Good, bad* и *far* правилу не подчиняются. Помните их формы?",
+     "uz": "*Good, bad* va *far* qoidaga boʻysunmaydi. Shakllari esingizdami?"
+    },
+    "why": {
+     "en": "Good – better, bad – worse, far – further: Your English is better than mine.",
+     "ru": "*Good – better, bad – worse, far – further*: *Your English is better than mine.*",
+     "uz": "*Good – better, bad – worse, far – further*: *Your English is better than mine.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "comparative.irregular",
+    "difficulty": 3,
+    "stimulus": "We live ___ (far) from the school than you do.",
+    "answer": "further",
+    "accepted": [
+     "further",
+     "farther"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "more far",
+      "misconception": "en.mis.comparison.wrong-form"
+     },
+     {
+      "pattern": "more further",
+      "misconception": "en.mis.comparison.double"
+     }
+    ],
+    "hint": {
+     "en": "Good, bad and far don't follow the rule. Do you remember their forms?",
+     "ru": "*Good, bad* и *far* правилу не подчиняются. Помните их формы?",
+     "uz": "*Good, bad* va *far* qoidaga boʻysunmaydi. Shakllari esingizdami?"
+    },
+    "why": {
+     "en": "Good – better, bad – worse, far – further: We live further from the school than you do.",
+     "ru": "*Good – better, bad – worse, far – further*: *We live further from the school than you do.*",
+     "uz": "*Good – better, bad – worse, far – further*: *We live further from the school than you do.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.comparison.superlative",
+  "group": "superlative",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.superlative.no-the",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.45
+    },
+    "title": {
+     "en": "Superlative without the",
+     "ru": "Превосходная степень без the",
+     "uz": "The siz orttirma daraja"
+    },
+    "micro": {
+     "en": "Before *oldest* or *most expensive* with a noun we need *the*.",
+     "ru": "Перед *oldest* или *most expensive* с существительным нужно *the*.",
+     "uz": "Ot bilan kelgan *oldest* yoki *most expensive* oldida *the* kerak."
+    },
+    "affects": [
+     "en.gram.comparison.superlative"
+    ]
+   },
+   {
+    "id": "en.mis.superlative.wrong-form",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "Wrong superlative form",
+     "ru": "Не та форма превосходной степени",
+     "uz": "Notoʻgʻri orttirma shakl"
+    },
+    "micro": {
+     "en": "Short words take *-est*, long words take *most*; *good* and *bad* become *the best* and *the worst*.",
+     "ru": "Короткие слова берут *-est*, длинные — *most*; *good* и *bad* превращаются в *the best* и *the worst*.",
+     "uz": "Qisqa soʻzlar *-est*, uzunlari *most* oladi; *good* va *bad* oʻrnida *the best* va *the worst*."
+    },
+    "affects": [
+     "en.gram.comparison.superlative"
+    ]
+   },
+   {
+    "id": "en.mis.superlative.comparative-form",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.25,
+     "ru": 0.25
+    },
+    "title": {
+     "en": "Comparative about a whole group",
+     "ru": "Сравнительная степень о целой группе",
+     "uz": "Butun guruh haqida qiyosiy daraja"
+    },
+    "micro": {
+     "en": "It is about a whole group, not about two, so *-est* or *most*.",
+     "ru": "Речь о целой группе, а не о двоих, поэтому *-est* или *most*.",
+     "uz": "Gap ikkitasi emas, butun guruh haqida, shuning uchun *-est* yoki *most*."
+    },
+    "affects": [
+     "en.gram.comparison.superlative"
+    ]
+   },
+   {
+    "id": "en.mis.superlative.place-of",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.2
+    },
+    "title": {
+     "en": "Of or from before a place",
+     "ru": "Of или from перед местом",
+     "uz": "Joy oldida of yoki from"
+    },
+    "micro": {
+     "en": "A place takes *in*: *in the world, in our family*.",
+     "ru": "С местом нужно *in*: *in the world, in our family*.",
+     "uz": "Joy bilan *in* keladi: *in the world, in our family*."
+    },
+    "affects": [
+     "en.gram.comparison.superlative"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "superlative.short",
+    "difficulty": 1,
+    "stimulus": "Lola is ___ girl in our class.",
+    "answer": "the tallest",
+    "options": [
+     {
+      "text": "tallest",
+      "misconception": "en.mis.superlative.no-the"
+     },
+     {
+      "text": "the most tall",
+      "misconception": "en.mis.superlative.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "One is above the whole group. Which word stands first, and what does a short word get?",
+     "ru": "Один выше всей группы. Какое слово стоит впереди и что получает короткое слово?",
+     "uz": "Bittasi butun guruhdan ustun. Boshida qaysi soʻz turadi, qisqa soʻz nima oladi?"
+    },
+    "why": {
+     "en": "One in the whole group, so the tallest: Lola is the tallest girl in our class.",
+     "ru": "Один во всей группе, поэтому *the tallest*: *Lola is the tallest girl in our class.*",
+     "uz": "Butun guruhda bitta, shuning uchun *the tallest*: *Lola is the tallest girl in our class.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "superlative.short",
+    "difficulty": 2,
+    "stimulus": "January is usually ___ month here.",
+    "answer": "the coldest",
+    "options": [
+     {
+      "text": "the colder",
+      "misconception": "en.mis.superlative.comparative-form"
+     },
+     {
+      "text": "coldest",
+      "misconception": "en.mis.superlative.no-the"
+     }
+    ],
+    "hint": {
+     "en": "One is above the whole group. Which word stands first, and what does a short word get?",
+     "ru": "Один выше всей группы. Какое слово стоит впереди и что получает короткое слово?",
+     "uz": "Bittasi butun guruhdan ustun. Boshida qaysi soʻz turadi, qisqa soʻz nima oladi?"
+    },
+    "why": {
+     "en": "One in the whole group, so the coldest: January is usually the coldest month here.",
+     "ru": "Один во всей группе, поэтому *the coldest*: *January is usually the coldest month here.*",
+     "uz": "Butun guruhda bitta, shuning uchun *the coldest*: *January is usually the coldest month here.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "superlative.short",
+    "difficulty": 2,
+    "stimulus": "I think it was ___ film of the year.",
+    "answer": "the best",
+    "options": [
+     {
+      "text": "the goodest",
+      "misconception": "en.mis.superlative.wrong-form"
+     },
+     {
+      "text": "best",
+      "misconception": "en.mis.superlative.no-the"
+     }
+    ],
+    "hint": {
+     "en": "One is above the whole group. Which word stands first, and what does a short word get?",
+     "ru": "Один выше всей группы. Какое слово стоит впереди и что получает короткое слово?",
+     "uz": "Bittasi butun guruhdan ustun. Boshida qaysi soʻz turadi, qisqa soʻz nima oladi?"
+    },
+    "why": {
+     "en": "One in the whole group, so the best: I think it was the best film of the year.",
+     "ru": "Один во всей группе, поэтому *the best*: *I think it was the best film of the year.*",
+     "uz": "Butun guruhda bitta, shuning uchun *the best*: *I think it was the best film of the year.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "superlative.long",
+    "difficulty": 1,
+    "stimulus": "This is ___ restaurant in the city.",
+    "answer": "the most expensive",
+    "options": [
+     {
+      "text": "most expensive",
+      "misconception": "en.mis.superlative.no-the"
+     },
+     {
+      "text": "the expensivest",
+      "misconception": "en.mis.superlative.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "A long word doesn't change. Which two words stand in front of it?",
+     "ru": "Длинное слово не меняется. Какие два слова стоят перед ним?",
+     "uz": "Uzun soʻz oʻzgarmaydi. Oldida qaysi ikki soʻz turadi?"
+    },
+    "why": {
+     "en": "Before a long word, the most: This is the most expensive restaurant in the city.",
+     "ru": "Перед длинным словом *the most*: *This is the most expensive restaurant in the city.*",
+     "uz": "Uzun soʻz oldida *the most*: *This is the most expensive restaurant in the city.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "superlative.long",
+    "difficulty": 2,
+    "stimulus": "What was ___ day of your life?",
+    "answer": "the most important",
+    "options": [
+     {
+      "text": "the more important",
+      "misconception": "en.mis.superlative.comparative-form"
+     },
+     {
+      "text": "most important",
+      "misconception": "en.mis.superlative.no-the"
+     }
+    ],
+    "hint": {
+     "en": "A long word doesn't change. Which two words stand in front of it?",
+     "ru": "Длинное слово не меняется. Какие два слова стоят перед ним?",
+     "uz": "Uzun soʻz oʻzgarmaydi. Oldida qaysi ikki soʻz turadi?"
+    },
+    "why": {
+     "en": "Before a long word, the most: What was the most important day of your life?",
+     "ru": "Перед длинным словом *the most*: *What was the most important day of your life?*",
+     "uz": "Uzun soʻz oldida *the most*: *What was the most important day of your life?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "superlative.place",
+    "difficulty": 2,
+    "stimulus": "Everest is the highest mountain ___.",
+    "answer": "in the world",
+    "options": [
+     {
+      "text": "of the world",
+      "misconception": "en.mis.superlative.place-of"
+     },
+     {
+      "text": "from the world",
+      "misconception": "en.mis.superlative.place-of"
+     }
+    ],
+    "hint": {
+     "en": "Is it a place or a group of people that lives like one place?",
+     "ru": "Это место или круг людей, внутри которого сравнивают?",
+     "uz": "Bu joymi yoki ichida solishtiriladigan davrami?"
+    },
+    "why": {
+     "en": "The place where we compare takes in: Everest is the highest mountain in the world.",
+     "ru": "Место, внутри которого сравнивают, стоит с *in*: *Everest is the highest mountain in the world.*",
+     "uz": "Ichida solishtiriladigan joy *in* bilan keladi: *Everest is the highest mountain in the world.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "superlative.short",
+    "difficulty": 1,
+    "stimulus": "My grandmother is oldest person in our family.",
+    "answer": "oldest",
+    "options": [
+     {
+      "text": "My grandmother",
+      "misconception": "en.mis.superlative.no-the"
+     },
+     {
+      "text": "in our family",
+      "misconception": "en.mis.superlative.no-the"
+     }
+    ],
+    "hint": {
+     "en": "One is above the whole group. Which word stands first, and what does a short word get?",
+     "ru": "Один выше всей группы. Какое слово стоит впереди и что получает короткое слово?",
+     "uz": "Bittasi butun guruhdan ustun. Boshida qaysi soʻz turadi, qisqa soʻz nima oladi?"
+    },
+    "why": {
+     "en": "One in the whole group, so the oldest: My grandmother is the oldest person in our family.",
+     "ru": "Один во всей группе, поэтому *the oldest*: *My grandmother is the oldest person in our family.*",
+     "uz": "Butun guruhda bitta, shuning uchun *the oldest*: *My grandmother is the oldest person in our family.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "superlative.short",
+    "difficulty": 2,
+    "stimulus": "It's the most big market in Tashkent.",
+    "answer": "the most big",
+    "options": [
+     {
+      "text": "It's",
+      "misconception": "en.mis.superlative.wrong-form"
+     },
+     {
+      "text": "in Tashkent",
+      "misconception": "en.mis.superlative.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "One is above the whole group. Which word stands first, and what does a short word get?",
+     "ru": "Один выше всей группы. Какое слово стоит впереди и что получает короткое слово?",
+     "uz": "Bittasi butun guruhdan ustun. Boshida qaysi soʻz turadi, qisqa soʻz nima oladi?"
+    },
+    "why": {
+     "en": "One in the whole group, so the biggest: It's the biggest market in Tashkent.",
+     "ru": "Один во всей группе, поэтому *the biggest*: *It's the biggest market in Tashkent.*",
+     "uz": "Butun guruhda bitta, shuning uchun *the biggest*: *It's the biggest market in Tashkent.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "superlative.long",
+    "difficulty": 3,
+    "stimulus": "Which is the more expensive of these three phones?",
+    "answer": "the more",
+    "options": [
+     {
+      "text": "Which is",
+      "misconception": "en.mis.superlative.comparative-form"
+     },
+     {
+      "text": "three phones",
+      "misconception": "en.mis.superlative.comparative-form"
+     }
+    ],
+    "hint": {
+     "en": "A long word doesn't change. Which two words stand in front of it?",
+     "ru": "Длинное слово не меняется. Какие два слова стоят перед ним?",
+     "uz": "Uzun soʻz oʻzgarmaydi. Oldida qaysi ikki soʻz turadi?"
+    },
+    "why": {
+     "en": "Before a long word, the most: Which is the most expensive of these three phones?",
+     "ru": "Перед длинным словом *the most*: *Which is the most expensive of these three phones?*",
+     "uz": "Uzun soʻz oldida *the most*: *Which is the most expensive of these three phones?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "superlative.place",
+    "difficulty": 2,
+    "stimulus": "This is the oldest building of the city.",
+    "answer": "of",
+    "options": [
+     {
+      "text": "This is",
+      "misconception": "en.mis.superlative.place-of"
+     },
+     {
+      "text": "oldest building",
+      "misconception": "en.mis.superlative.place-of"
+     }
+    ],
+    "hint": {
+     "en": "Is it a place or a group of people that lives like one place?",
+     "ru": "Это место или круг людей, внутри которого сравнивают?",
+     "uz": "Bu joymi yoki ichida solishtiriladigan davrami?"
+    },
+    "why": {
+     "en": "The place where we compare takes in: This is the oldest building in the city.",
+     "ru": "Место, внутри которого сравнивают, стоит с *in*: *This is the oldest building in the city.*",
+     "uz": "Ichida solishtiriladigan joy *in* bilan keladi: *This is the oldest building in the city.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "superlative.short",
+    "difficulty": 1,
+    "stimulus": "This is ___ (old) house in the street.",
+    "answer": "the oldest",
+    "accepted": [
+     "the oldest"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "oldest",
+      "misconception": "en.mis.superlative.no-the"
+     },
+     {
+      "pattern": "the most old",
+      "misconception": "en.mis.superlative.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "One is above the whole group. Which word stands first, and what does a short word get?",
+     "ru": "Один выше всей группы. Какое слово стоит впереди и что получает короткое слово?",
+     "uz": "Bittasi butun guruhdan ustun. Boshida qaysi soʻz turadi, qisqa soʻz nima oladi?"
+    },
+    "why": {
+     "en": "One in the whole group, so the oldest: This is the oldest house in the street.",
+     "ru": "Один во всей группе, поэтому *the oldest*: *This is the oldest house in the street.*",
+     "uz": "Butun guruhda bitta, shuning uchun *the oldest*: *This is the oldest house in the street.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "superlative.short",
+    "difficulty": 1,
+    "stimulus": "February is ___ (short) month of the year.",
+    "answer": "the shortest",
+    "accepted": [
+     "the shortest"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "shortest",
+      "misconception": "en.mis.superlative.no-the"
+     },
+     {
+      "pattern": "the most short",
+      "misconception": "en.mis.superlative.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "One is above the whole group. Which word stands first, and what does a short word get?",
+     "ru": "Один выше всей группы. Какое слово стоит впереди и что получает короткое слово?",
+     "uz": "Bittasi butun guruhdan ustun. Boshida qaysi soʻz turadi, qisqa soʻz nima oladi?"
+    },
+    "why": {
+     "en": "One in the whole group, so the shortest: February is the shortest month of the year.",
+     "ru": "Один во всей группе, поэтому *the shortest*: *February is the shortest month of the year.*",
+     "uz": "Butun guruhda bitta, shuning uchun *the shortest*: *February is the shortest month of the year.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "superlative.short",
+    "difficulty": 2,
+    "stimulus": "Who is ___ (young) player in the team?",
+    "answer": "the youngest",
+    "accepted": [
+     "the youngest"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "youngest",
+      "misconception": "en.mis.superlative.no-the"
+     },
+     {
+      "pattern": "the younger",
+      "misconception": "en.mis.superlative.comparative-form"
+     }
+    ],
+    "hint": {
+     "en": "One is above the whole group. Which word stands first, and what does a short word get?",
+     "ru": "Один выше всей группы. Какое слово стоит впереди и что получает короткое слово?",
+     "uz": "Bittasi butun guruhdan ustun. Boshida qaysi soʻz turadi, qisqa soʻz nima oladi?"
+    },
+    "why": {
+     "en": "One in the whole group, so the youngest: Who is the youngest player in the team?",
+     "ru": "Один во всей группе, поэтому *the youngest*: *Who is the youngest player in the team?*",
+     "uz": "Butun guruhda bitta, shuning uchun *the youngest*: *Who is the youngest player in the team?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "superlative.short",
+    "difficulty": 2,
+    "stimulus": "The food was cold and the waiter was rude. It was ___ (bad) restaurant in town.",
+    "answer": "the worst",
+    "accepted": [
+     "the worst"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "worst",
+      "misconception": "en.mis.superlative.no-the"
+     },
+     {
+      "pattern": "the baddest",
+      "misconception": "en.mis.superlative.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "One is above the whole group. Which word stands first, and what does a short word get?",
+     "ru": "Один выше всей группы. Какое слово стоит впереди и что получает короткое слово?",
+     "uz": "Bittasi butun guruhdan ustun. Boshida qaysi soʻz turadi, qisqa soʻz nima oladi?"
+    },
+    "why": {
+     "en": "One in the whole group, so the worst: It was the worst restaurant in town.",
+     "ru": "Один во всей группе, поэтому *the worst*: *It was the worst restaurant in town.*",
+     "uz": "Butun guruhda bitta, shuning uchun *the worst*: *It was the worst restaurant in town.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "superlative.short",
+    "difficulty": 3,
+    "stimulus": "Saturday is ___ (busy) day of the week for us.",
+    "answer": "the busiest",
+    "accepted": [
+     "the busiest"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "busiest",
+      "misconception": "en.mis.superlative.no-the"
+     },
+     {
+      "pattern": "the most busy",
+      "misconception": "en.mis.superlative.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "One is above the whole group. Which word stands first, and what does a short word get?",
+     "ru": "Один выше всей группы. Какое слово стоит впереди и что получает короткое слово?",
+     "uz": "Bittasi butun guruhdan ustun. Boshida qaysi soʻz turadi, qisqa soʻz nima oladi?"
+    },
+    "why": {
+     "en": "One in the whole group, so the busiest: Saturday is the busiest day of the week for us.",
+     "ru": "Один во всей группе, поэтому *the busiest*: *Saturday is the busiest day of the week for us.*",
+     "uz": "Butun guruhda bitta, shuning uchun *the busiest*: *Saturday is the busiest day of the week for us.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "superlative.long",
+    "difficulty": 1,
+    "stimulus": "Football is ___ (popular) sport in my country.",
+    "answer": "the most popular",
+    "accepted": [
+     "the most popular"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "most popular",
+      "misconception": "en.mis.superlative.no-the"
+     },
+     {
+      "pattern": "the popularest",
+      "misconception": "en.mis.superlative.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "A long word doesn't change. Which two words stand in front of it?",
+     "ru": "Длинное слово не меняется. Какие два слова стоят перед ним?",
+     "uz": "Uzun soʻz oʻzgarmaydi. Oldida qaysi ikki soʻz turadi?"
+    },
+    "why": {
+     "en": "Before a long word, the most: Football is the most popular sport in my country.",
+     "ru": "Перед длинным словом *the most*: *Football is the most popular sport in my country.*",
+     "uz": "Uzun soʻz oldida *the most*: *Football is the most popular sport in my country.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "superlative.long",
+    "difficulty": 2,
+    "stimulus": "Nobody could answer the last question. It was ___ (difficult) question in the test.",
+    "answer": "the most difficult",
+    "accepted": [
+     "the most difficult"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "most difficult",
+      "misconception": "en.mis.superlative.no-the"
+     },
+     {
+      "pattern": "the more difficult",
+      "misconception": "en.mis.superlative.comparative-form"
+     }
+    ],
+    "hint": {
+     "en": "A long word doesn't change. Which two words stand in front of it?",
+     "ru": "Длинное слово не меняется. Какие два слова стоят перед ним?",
+     "uz": "Uzun soʻz oʻzgarmaydi. Oldida qaysi ikki soʻz turadi?"
+    },
+    "why": {
+     "en": "Before a long word, the most: It was the most difficult question in the test.",
+     "ru": "Перед длинным словом *the most*: *It was the most difficult question in the test.*",
+     "uz": "Uzun soʻz oldida *the most*: *It was the most difficult question in the test.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "superlative.long",
+    "difficulty": 2,
+    "stimulus": "She bought ___ (beautiful) flowers in the shop.",
+    "answer": "the most beautiful",
+    "accepted": [
+     "the most beautiful"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "most beautiful",
+      "misconception": "en.mis.superlative.no-the"
+     },
+     {
+      "pattern": "the beautifulest",
+      "misconception": "en.mis.superlative.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "A long word doesn't change. Which two words stand in front of it?",
+     "ru": "Длинное слово не меняется. Какие два слова стоят перед ним?",
+     "uz": "Uzun soʻz oʻzgarmaydi. Oldida qaysi ikki soʻz turadi?"
+    },
+    "why": {
+     "en": "Before a long word, the most: She bought the most beautiful flowers in the shop.",
+     "ru": "Перед длинным словом *the most*: *She bought the most beautiful flowers in the shop.*",
+     "uz": "Uzun soʻz oldida *the most*: *She bought the most beautiful flowers in the shop.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "superlative.place",
+    "difficulty": 2,
+    "stimulus": "Baikal is the deepest lake ___ the world.",
+    "answer": "in",
+    "accepted": [
+     "in"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "of",
+      "misconception": "en.mis.superlative.place-of"
+     },
+     {
+      "pattern": "from",
+      "misconception": "en.mis.superlative.place-of"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it a place or a group of people that lives like one place?",
+     "ru": "Это место или круг людей, внутри которого сравнивают?",
+     "uz": "Bu joymi yoki ichida solishtiriladigan davrami?"
+    },
+    "why": {
+     "en": "The place where we compare takes in: Baikal is the deepest lake in the world.",
+     "ru": "Место, внутри которого сравнивают, стоит с *in*: *Baikal is the deepest lake in the world.*",
+     "uz": "Ichida solishtiriladigan joy *in* bilan keladi: *Baikal is the deepest lake in the world.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "superlative.place",
+    "difficulty": 2,
+    "stimulus": "My uncle is the best cook ___ our family.",
+    "answer": "in",
+    "accepted": [
+     "in"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "of",
+      "misconception": "en.mis.superlative.place-of"
+     },
+     {
+      "pattern": "from",
+      "misconception": "en.mis.superlative.place-of"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it a place or a group of people that lives like one place?",
+     "ru": "Это место или круг людей, внутри которого сравнивают?",
+     "uz": "Bu joymi yoki ichida solishtiriladigan davrami?"
+    },
+    "why": {
+     "en": "The place where we compare takes in: My uncle is the best cook in our family.",
+     "ru": "Место, внутри которого сравнивают, стоит с *in*: *My uncle is the best cook in our family.*",
+     "uz": "Ichida solishtiriladigan joy *in* bilan keladi: *My uncle is the best cook in our family.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.comparison.as-as",
+  "group": "as-as",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.as-as.than",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "As … than",
+     "ru": "As … than",
+     "uz": "As … than"
+    },
+    "micro": {
+     "en": "*As* goes with *as*. *Than* comes only after *-er* or *more*.",
+     "ru": "*As* ходит в паре с *as*. *Than* стоит только после *-er* или *more*.",
+     "uz": "*As* ning jufti *as*. *Than* faqat *-er* yoki *more* dan keyin keladi."
+    },
+    "affects": [
+     "en.gram.comparison.as-as"
+    ]
+   },
+   {
+    "id": "en.mis.as-as.comparative",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.25
+    },
+    "title": {
+     "en": "Comparative between as and as",
+     "ru": "Сравнительная форма между as и as",
+     "uz": "As va as orasida qiyosiy shakl"
+    },
+    "micro": {
+     "en": "Between *as* and *as* the word stays plain: *as good as*.",
+     "ru": "Между *as* и *as* слово остаётся простым: *as good as*.",
+     "uz": "*As* va *as* orasida soʻz oʻzgarmaydi: *as good as*."
+    },
+    "affects": [
+     "en.gram.comparison.as-as"
+    ]
+   },
+   {
+    "id": "en.mis.as-as.one-as",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.25
+    },
+    "title": {
+     "en": "Only one as",
+     "ru": "Только одно as",
+     "uz": "Faqat bitta as"
+    },
+    "micro": {
+     "en": "*As* is needed twice: before the word and after it.",
+     "ru": "*As* нужно дважды: перед словом и после него.",
+     "uz": "*As* ikki marta kerak: soʻzdan oldin va keyin."
+    },
+    "affects": [
+     "en.gram.comparison.as-as"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "as-as.same",
+    "difficulty": 1,
+    "stimulus": "I'm ___ my father now.",
+    "answer": "as tall as",
+    "options": [
+     {
+      "text": "as tall than",
+      "misconception": "en.mis.as-as.than"
+     },
+     {
+      "text": "as taller as",
+      "misconception": "en.mis.as-as.comparative"
+     }
+    ],
+    "hint": {
+     "en": "Two things are equal. Which word stands on both sides?",
+     "ru": "Двое равны. Какое слово стоит с обеих сторон?",
+     "uz": "Ikkisi teng. Ikki tomonda qaysi soʻz turadi?"
+    },
+    "why": {
+     "en": "Equal, so as … as and the plain word: I'm as tall as my father now.",
+     "ru": "Равны, поэтому *as … as* и простая форма: *I'm as tall as my father now.*",
+     "uz": "Teng, shuning uchun *as … as* va oddiy shakl: *I'm as tall as my father now.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "as-as.same",
+    "difficulty": 2,
+    "stimulus": "Her Russian is ___ her English.",
+    "answer": "as good as",
+    "options": [
+     {
+      "text": "as better as",
+      "misconception": "en.mis.as-as.comparative"
+     },
+     {
+      "text": "as good than",
+      "misconception": "en.mis.as-as.than"
+     }
+    ],
+    "hint": {
+     "en": "Two things are equal. Which word stands on both sides?",
+     "ru": "Двое равны. Какое слово стоит с обеих сторон?",
+     "uz": "Ikkisi teng. Ikki tomonda qaysi soʻz turadi?"
+    },
+    "why": {
+     "en": "Equal, so as … as and the plain word: Her Russian is as good as her English.",
+     "ru": "Равны, поэтому *as … as* и простая форма: *Her Russian is as good as her English.*",
+     "uz": "Teng, shuning uchun *as … as* va oddiy shakl: *Her Russian is as good as her English.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "as-as.same",
+    "difficulty": 2,
+    "stimulus": "It's urgent. Come ___ you can.",
+    "answer": "as soon as",
+    "options": [
+     {
+      "text": "as soon than",
+      "misconception": "en.mis.as-as.than"
+     },
+     {
+      "text": "soon as",
+      "misconception": "en.mis.as-as.one-as"
+     }
+    ],
+    "hint": {
+     "en": "Two things are equal. Which word stands on both sides?",
+     "ru": "Двое равны. Какое слово стоит с обеих сторон?",
+     "uz": "Ikkisi teng. Ikki tomonda qaysi soʻz turadi?"
+    },
+    "why": {
+     "en": "Equal, so as … as and the plain word: Come as soon as you can.",
+     "ru": "Равны, поэтому *as … as* и простая форма: *Come as soon as you can.*",
+     "uz": "Teng, shuning uchun *as … as* va oddiy shakl: *Come as soon as you can.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "as-as.not",
+    "difficulty": 1,
+    "stimulus": "The film isn't ___ the book.",
+    "answer": "as good as",
+    "options": [
+     {
+      "text": "as good than",
+      "misconception": "en.mis.as-as.than"
+     },
+     {
+      "text": "good as",
+      "misconception": "en.mis.as-as.one-as"
+     }
+    ],
+    "hint": {
+     "en": "With not it means less, but does the word itself change?",
+     "ru": "С *not* получается «меньше», но меняется ли само слово?",
+     "uz": "*Not* bilan *kamroq* chiqadi, lekin soʻzning oʻzi oʻzgaradimi?"
+    },
+    "why": {
+     "en": "Not as … as means less, and the word stays plain: The film isn't as good as the book.",
+     "ru": "*Not as … as* значит «меньше», а слово остаётся простым: *The film isn't as good as the book.*",
+     "uz": "*Not as … as* *kamroq* degani, soʻz esa oʻzgarmaydi: *The film isn't as good as the book.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "as-as.not",
+    "difficulty": 2,
+    "stimulus": "You can swim here. The river isn't ___ it looks.",
+    "answer": "as deep as",
+    "options": [
+     {
+      "text": "as deeper as",
+      "misconception": "en.mis.as-as.comparative"
+     },
+     {
+      "text": "as deep than",
+      "misconception": "en.mis.as-as.than"
+     }
+    ],
+    "hint": {
+     "en": "With not it means less, but does the word itself change?",
+     "ru": "С *not* получается «меньше», но меняется ли само слово?",
+     "uz": "*Not* bilan *kamroq* chiqadi, lekin soʻzning oʻzi oʻzgaradimi?"
+    },
+    "why": {
+     "en": "Not as … as means less, and the word stays plain: The river isn't as deep as it looks.",
+     "ru": "*Not as … as* значит «меньше», а слово остаётся простым: *The river isn't as deep as it looks.*",
+     "uz": "*Not as … as* *kamroq* degani, soʻz esa oʻzgarmaydi: *The river isn't as deep as it looks.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "as-as.not",
+    "difficulty": 3,
+    "stimulus": "I don't have ___ you.",
+    "answer": "as much work as",
+    "options": [
+     {
+      "text": "as more work as",
+      "misconception": "en.mis.as-as.comparative"
+     },
+     {
+      "text": "as much work than",
+      "misconception": "en.mis.as-as.than"
+     }
+    ],
+    "hint": {
+     "en": "With not it means less, but does the word itself change?",
+     "ru": "С *not* получается «меньше», но меняется ли само слово?",
+     "uz": "*Not* bilan *kamroq* chiqadi, lekin soʻzning oʻzi oʻzgaradimi?"
+    },
+    "why": {
+     "en": "Not as … as means less, and the word stays plain: I don't have as much work as you.",
+     "ru": "*Not as … as* значит «меньше», а слово остаётся простым: *I don't have as much work as you.*",
+     "uz": "*Not as … as* *kamroq* degani, soʻz esa oʻzgarmaydi: *I don't have as much work as you.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "as-as.same",
+    "difficulty": 1,
+    "stimulus": "My bag is as heavy than yours.",
+    "answer": "than",
+    "options": [
+     {
+      "text": "My bag",
+      "misconception": "en.mis.as-as.than"
+     },
+     {
+      "text": "yours",
+      "misconception": "en.mis.as-as.than"
+     }
+    ],
+    "hint": {
+     "en": "Two things are equal. Which word stands on both sides?",
+     "ru": "Двое равны. Какое слово стоит с обеих сторон?",
+     "uz": "Ikkisi teng. Ikki tomonda qaysi soʻz turadi?"
+    },
+    "why": {
+     "en": "Equal, so as … as and the plain word: My bag is as heavy as yours.",
+     "ru": "Равны, поэтому *as … as* и простая форма: *My bag is as heavy as yours.*",
+     "uz": "Teng, shuning uchun *as … as* va oddiy shakl: *My bag is as heavy as yours.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "as-as.same",
+    "difficulty": 2,
+    "stimulus": "Timur can run as faster as Aziz.",
+    "answer": "faster",
+    "options": [
+     {
+      "text": "Timur",
+      "misconception": "en.mis.as-as.comparative"
+     },
+     {
+      "text": "can run",
+      "misconception": "en.mis.as-as.comparative"
+     }
+    ],
+    "hint": {
+     "en": "Two things are equal. Which word stands on both sides?",
+     "ru": "Двое равны. Какое слово стоит с обеих сторон?",
+     "uz": "Ikkisi teng. Ikki tomonda qaysi soʻz turadi?"
+    },
+    "why": {
+     "en": "Equal, so as … as and the plain word: Timur can run as fast as Aziz.",
+     "ru": "Равны, поэтому *as … as* и простая форма: *Timur can run as fast as Aziz.*",
+     "uz": "Teng, shuning uchun *as … as* va oddiy shakl: *Timur can run as fast as Aziz.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "as-as.not",
+    "difficulty": 2,
+    "stimulus": "This winter isn't cold as the last one.",
+    "answer": "cold as",
+    "options": [
+     {
+      "text": "This winter",
+      "misconception": "en.mis.as-as.one-as"
+     },
+     {
+      "text": "the last one",
+      "misconception": "en.mis.as-as.one-as"
+     }
+    ],
+    "hint": {
+     "en": "With not it means less, but does the word itself change?",
+     "ru": "С *not* получается «меньше», но меняется ли само слово?",
+     "uz": "*Not* bilan *kamroq* chiqadi, lekin soʻzning oʻzi oʻzgaradimi?"
+    },
+    "why": {
+     "en": "Not as … as means less, and the word stays plain: This winter isn't as cold as the last one.",
+     "ru": "*Not as … as* значит «меньше», а слово остаётся простым: *This winter isn't as cold as the last one.*",
+     "uz": "*Not as … as* *kamroq* degani, soʻz esa oʻzgarmaydi: *This winter isn't as cold as the last one.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "as-as.not",
+    "difficulty": 2,
+    "stimulus": "I don't read as much than my sister.",
+    "answer": "than",
+    "options": [
+     {
+      "text": "I don't read",
+      "misconception": "en.mis.as-as.than"
+     },
+     {
+      "text": "my sister",
+      "misconception": "en.mis.as-as.than"
+     }
+    ],
+    "hint": {
+     "en": "With not it means less, but does the word itself change?",
+     "ru": "С *not* получается «меньше», но меняется ли само слово?",
+     "uz": "*Not* bilan *kamroq* chiqadi, lekin soʻzning oʻzi oʻzgaradimi?"
+    },
+    "why": {
+     "en": "Not as … as means less, and the word stays plain: I don't read as much as my sister.",
+     "ru": "*Not as … as* значит «меньше», а слово остаётся простым: *I don't read as much as my sister.*",
+     "uz": "*Not as … as* *kamroq* degani, soʻz esa oʻzgarmaydi: *I don't read as much as my sister.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "as-as.same",
+    "difficulty": 1,
+    "stimulus": "We're both fourteen. She's ___ (as / old) me.",
+    "answer": "as old as",
+    "accepted": [
+     "as old as"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "as old than",
+      "misconception": "en.mis.as-as.than"
+     },
+     {
+      "pattern": "as older as",
+      "misconception": "en.mis.as-as.comparative"
+     }
+    ],
+    "hint": {
+     "en": "Two things are equal. Which word stands on both sides?",
+     "ru": "Двое равны. Какое слово стоит с обеих сторон?",
+     "uz": "Ikkisi teng. Ikki tomonda qaysi soʻz turadi?"
+    },
+    "why": {
+     "en": "Equal, so as … as and the plain word: She's as old as me.",
+     "ru": "Равны, поэтому *as … as* и простая форма: *She's as old as me.*",
+     "uz": "Teng, shuning uchun *as … as* va oddiy shakl: *She's as old as me.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "as-as.same",
+    "difficulty": 2,
+    "stimulus": "You can keep the book ___ (as / long) you like.",
+    "answer": "as long as",
+    "accepted": [
+     "as long as"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "as long than",
+      "misconception": "en.mis.as-as.than"
+     },
+     {
+      "pattern": "as longer as",
+      "misconception": "en.mis.as-as.comparative"
+     }
+    ],
+    "hint": {
+     "en": "Two things are equal. Which word stands on both sides?",
+     "ru": "Двое равны. Какое слово стоит с обеих сторон?",
+     "uz": "Ikkisi teng. Ikki tomonda qaysi soʻz turadi?"
+    },
+    "why": {
+     "en": "Equal, so as … as and the plain word: You can keep the book as long as you like.",
+     "ru": "Равны, поэтому *as … as* и простая форма: *You can keep the book as long as you like.*",
+     "uz": "Teng, shuning uchun *as … as* va oddiy shakl: *You can keep the book as long as you like.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "as-as.same",
+    "difficulty": 2,
+    "stimulus": "Please answer ___ (as / soon) you can.",
+    "answer": "as soon as",
+    "accepted": [
+     "as soon as"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "as soon than",
+      "misconception": "en.mis.as-as.than"
+     },
+     {
+      "pattern": "as sooner as",
+      "misconception": "en.mis.as-as.comparative"
+     }
+    ],
+    "hint": {
+     "en": "Two things are equal. Which word stands on both sides?",
+     "ru": "Двое равны. Какое слово стоит с обеих сторон?",
+     "uz": "Ikkisi teng. Ikki tomonda qaysi soʻz turadi?"
+    },
+    "why": {
+     "en": "Equal, so as … as and the plain word: Please answer as soon as you can.",
+     "ru": "Равны, поэтому *as … as* и простая форма: *Please answer as soon as you can.*",
+     "uz": "Teng, shuning uchun *as … as* va oddiy shakl: *Please answer as soon as you can.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "as-as.same",
+    "difficulty": 2,
+    "stimulus": "My little sister eats ___ (as / much) I do.",
+    "answer": "as much as",
+    "accepted": [
+     "as much as"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "as much than",
+      "misconception": "en.mis.as-as.than"
+     },
+     {
+      "pattern": "as more as",
+      "misconception": "en.mis.as-as.comparative"
+     }
+    ],
+    "hint": {
+     "en": "Two things are equal. Which word stands on both sides?",
+     "ru": "Двое равны. Какое слово стоит с обеих сторон?",
+     "uz": "Ikkisi teng. Ikki tomonda qaysi soʻz turadi?"
+    },
+    "why": {
+     "en": "Equal, so as … as and the plain word: My little sister eats as much as I do.",
+     "ru": "Равны, поэтому *as … as* и простая форма: *My little sister eats as much as I do.*",
+     "uz": "Teng, shuning uchun *as … as* va oddiy shakl: *My little sister eats as much as I do.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "as-as.same",
+    "difficulty": 3,
+    "stimulus": "The metro is ___ (as / quick) a taxi, and it costs less.",
+    "answer": "as quick as",
+    "accepted": [
+     "as quick as"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "as quick than",
+      "misconception": "en.mis.as-as.than"
+     },
+     {
+      "pattern": "as quicker as",
+      "misconception": "en.mis.as-as.comparative"
+     }
+    ],
+    "hint": {
+     "en": "Two things are equal. Which word stands on both sides?",
+     "ru": "Двое равны. Какое слово стоит с обеих сторон?",
+     "uz": "Ikkisi teng. Ikki tomonda qaysi soʻz turadi?"
+    },
+    "why": {
+     "en": "Equal, so as … as and the plain word: The metro is as quick as a taxi, and it costs less.",
+     "ru": "Равны, поэтому *as … as* и простая форма: *The metro is as quick as a taxi, and it costs less.*",
+     "uz": "Teng, shuning uchun *as … as* va oddiy shakl: *The metro is as quick as a taxi, and it costs less.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "as-as.not",
+    "difficulty": 1,
+    "stimulus": "I'm not ___ (as / strong) my brother.",
+    "answer": "as strong as",
+    "accepted": [
+     "as strong as"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "as strong than",
+      "misconception": "en.mis.as-as.than"
+     },
+     {
+      "pattern": "as stronger as",
+      "misconception": "en.mis.as-as.comparative"
+     }
+    ],
+    "hint": {
+     "en": "With not it means less, but does the word itself change?",
+     "ru": "С *not* получается «меньше», но меняется ли само слово?",
+     "uz": "*Not* bilan *kamroq* chiqadi, lekin soʻzning oʻzi oʻzgaradimi?"
+    },
+    "why": {
+     "en": "Not as … as means less, and the word stays plain: I'm not as strong as my brother.",
+     "ru": "*Not as … as* значит «меньше», а слово остаётся простым: *I'm not as strong as my brother.*",
+     "uz": "*Not as … as* *kamroq* degani, soʻz esa oʻzgarmaydi: *I'm not as strong as my brother.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "as-as.not",
+    "difficulty": 1,
+    "stimulus": "The shops aren't ___ (as / busy) they were on Saturday.",
+    "answer": "as busy as",
+    "accepted": [
+     "as busy as"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "as busy than",
+      "misconception": "en.mis.as-as.than"
+     },
+     {
+      "pattern": "as busier as",
+      "misconception": "en.mis.as-as.comparative"
+     }
+    ],
+    "hint": {
+     "en": "With not it means less, but does the word itself change?",
+     "ru": "С *not* получается «меньше», но меняется ли само слово?",
+     "uz": "*Not* bilan *kamroq* chiqadi, lekin soʻzning oʻzi oʻzgaradimi?"
+    },
+    "why": {
+     "en": "Not as … as means less, and the word stays plain: The shops aren't as busy as they were on Saturday.",
+     "ru": "*Not as … as* значит «меньше», а слово остаётся простым: *The shops aren't as busy as they were on Saturday.*",
+     "uz": "*Not as … as* *kamroq* degani, soʻz esa oʻzgarmaydi: *The shops aren't as busy as they were on Saturday.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "as-as.not",
+    "difficulty": 2,
+    "stimulus": "It isn't ___ (as / far) you think. We can walk.",
+    "answer": "as far as",
+    "accepted": [
+     "as far as"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "as far than",
+      "misconception": "en.mis.as-as.than"
+     },
+     {
+      "pattern": "as further as",
+      "misconception": "en.mis.as-as.comparative"
+     }
+    ],
+    "hint": {
+     "en": "With not it means less, but does the word itself change?",
+     "ru": "С *not* получается «меньше», но меняется ли само слово?",
+     "uz": "*Not* bilan *kamroq* chiqadi, lekin soʻzning oʻzi oʻzgaradimi?"
+    },
+    "why": {
+     "en": "Not as … as means less, and the word stays plain: It isn't as far as you think.",
+     "ru": "*Not as … as* значит «меньше», а слово остаётся простым: *It isn't as far as you think.*",
+     "uz": "*Not as … as* *kamroq* degani, soʻz esa oʻzgarmaydi: *It isn't as far as you think.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "as-as.not",
+    "difficulty": 2,
+    "stimulus": "The exam wasn't ___ (as / difficult) I thought.",
+    "answer": "as difficult as",
+    "accepted": [
+     "as difficult as"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "as difficult than",
+      "misconception": "en.mis.as-as.than"
+     },
+     {
+      "pattern": "as more difficult as",
+      "misconception": "en.mis.as-as.comparative"
+     }
+    ],
+    "hint": {
+     "en": "With not it means less, but does the word itself change?",
+     "ru": "С *not* получается «меньше», но меняется ли само слово?",
+     "uz": "*Not* bilan *kamroq* chiqadi, lekin soʻzning oʻzi oʻzgaradimi?"
+    },
+    "why": {
+     "en": "Not as … as means less, and the word stays plain: The exam wasn't as difficult as I thought.",
+     "ru": "*Not as … as* значит «меньше», а слово остаётся простым: *The exam wasn't as difficult as I thought.*",
+     "uz": "*Not as … as* *kamroq* degani, soʻz esa oʻzgarmaydi: *The exam wasn't as difficult as I thought.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "as-as.not",
+    "difficulty": 3,
+    "stimulus": "Nobody can cook ___ (as / well) my grandmother.",
+    "answer": "as well as",
+    "accepted": [
+     "as well as"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "as well than",
+      "misconception": "en.mis.as-as.than"
+     },
+     {
+      "pattern": "as better as",
+      "misconception": "en.mis.as-as.comparative"
+     }
+    ],
+    "hint": {
+     "en": "With not it means less, but does the word itself change?",
+     "ru": "С *not* получается «меньше», но меняется ли само слово?",
+     "uz": "*Not* bilan *kamroq* chiqadi, lekin soʻzning oʻzi oʻzgaradimi?"
+    },
+    "why": {
+     "en": "Not as … as means less, and the word stays plain: Nobody can cook as well as my grandmother.",
+     "ru": "*Not as … as* значит «меньше», а слово остаётся простым: *Nobody can cook as well as my grandmother.*",
+     "uz": "*Not as … as* *kamroq* degani, soʻz esa oʻzgarmaydi: *Nobody can cook as well as my grandmother.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.comparison.much-bigger",
+  "group": "much-bigger",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.comparison.very",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "Very with a comparative",
+     "ru": "Very со сравнительной степенью",
+     "uz": "Qiyosiy daraja bilan very"
+    },
+    "micro": {
+     "en": "With *bigger* or *more expensive* use *much*, *a lot* or *a bit*, not *very*.",
+     "ru": "С *bigger* или *more expensive* нужно *much*, *a lot* или *a bit*, а не *very*.",
+     "uz": "*Bigger* yoki *more expensive* bilan *very* emas, *much*, *a lot* yoki *a bit* keladi."
+    },
+    "affects": [
+     "en.gram.comparison.much-bigger"
+    ]
+   },
+   {
+    "id": "en.mis.comparison.much-adjective",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.25,
+     "ru": 0.25
+    },
+    "title": {
+     "en": "Much with a plain adjective",
+     "ru": "Much с простой формой",
+     "uz": "Oddiy shakl bilan much"
+    },
+    "micro": {
+     "en": "A plain word takes *very*; *much* needs *-er* or *more* after it.",
+     "ru": "С простой формой стоит *very*; после *much* нужно *-er* или *more*.",
+     "uz": "Oddiy shakl bilan *very* keladi; *much* dan keyin *-er* yoki *more* kerak."
+    },
+    "affects": [
+     "en.gram.comparison.much-bigger"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "much-bigger.much",
+    "difficulty": 1,
+    "stimulus": "The new road is ___ than the old one.",
+    "answer": "much better",
+    "options": [
+     {
+      "text": "very better",
+      "misconception": "en.mis.comparison.very"
+     },
+     {
+      "text": "much good",
+      "misconception": "en.mis.comparison.much-adjective"
+     }
+    ],
+    "hint": {
+     "en": "Is there -er or more in the next word? Then measure the difference.",
+     "ru": "Есть ли дальше *-er* или *more*? Тогда нужно слово, которое измеряет разницу.",
+     "uz": "Keyin *-er* yoki *more* bormi? Unda farqni oʻlchaydigan soʻz kerak."
+    },
+    "why": {
+     "en": "We measure the difference, so much, a lot or far: The new road is much better than the old one.",
+     "ru": "Измеряем разницу, поэтому *much, a lot* или *far*: *The new road is much better than the old one.*",
+     "uz": "Farqni oʻlchaymiz, shuning uchun *much, a lot* yoki *far*: *The new road is much better than the old one.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "much-bigger.much",
+    "difficulty": 2,
+    "stimulus": "It's ___ by train than by bus.",
+    "answer": "a lot quicker",
+    "options": [
+     {
+      "text": "very quicker",
+      "misconception": "en.mis.comparison.very"
+     },
+     {
+      "text": "a lot quick",
+      "misconception": "en.mis.comparison.much-adjective"
+     }
+    ],
+    "hint": {
+     "en": "Is there -er or more in the next word? Then measure the difference.",
+     "ru": "Есть ли дальше *-er* или *more*? Тогда нужно слово, которое измеряет разницу.",
+     "uz": "Keyin *-er* yoki *more* bormi? Unda farqni oʻlchaydigan soʻz kerak."
+    },
+    "why": {
+     "en": "We measure the difference, so much, a lot or far: It's a lot quicker by train than by bus.",
+     "ru": "Измеряем разницу, поэтому *much, a lot* или *far*: *It's a lot quicker by train than by bus.*",
+     "uz": "Farqni oʻlchaymiz, shuning uchun *much, a lot* yoki *far*: *It's a lot quicker by train than by bus.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "much-bigger.much",
+    "difficulty": 3,
+    "stimulus": "Houses are ___ here than in the capital.",
+    "answer": "far cheaper",
+    "options": [
+     {
+      "text": "very cheaper",
+      "misconception": "en.mis.comparison.very"
+     },
+     {
+      "text": "far more cheaper",
+      "misconception": "en.mis.comparison.double"
+     }
+    ],
+    "hint": {
+     "en": "Is there -er or more in the next word? Then measure the difference.",
+     "ru": "Есть ли дальше *-er* или *more*? Тогда нужно слово, которое измеряет разницу.",
+     "uz": "Keyin *-er* yoki *more* bormi? Unda farqni oʻlchaydigan soʻz kerak."
+    },
+    "why": {
+     "en": "We measure the difference, so much, a lot or far: Houses are far cheaper here than in the capital.",
+     "ru": "Измеряем разницу, поэтому *much, a lot* или *far*: *Houses are far cheaper here than in the capital.*",
+     "uz": "Farqni oʻlchaymiz, shuning uchun *much, a lot* yoki *far*: *Houses are far cheaper here than in the capital.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "much-bigger.little",
+    "difficulty": 2,
+    "stimulus": "Can you come ___ tomorrow than you did today?",
+    "answer": "a little earlier",
+    "options": [
+     {
+      "text": "very earlier",
+      "misconception": "en.mis.comparison.very"
+     },
+     {
+      "text": "a little early",
+      "misconception": "en.mis.comparison.much-adjective"
+     }
+    ],
+    "hint": {
+     "en": "The difference is small. What form follows a bit and a little?",
+     "ru": "Разница маленькая. Какая форма идёт после *a bit* и *a little*?",
+     "uz": "Farq kichik. *A bit* va *a little* dan keyin qaysi shakl keladi?"
+    },
+    "why": {
+     "en": "A small difference: a bit or a little and one comparative. Can you come a little earlier tomorrow than you did today?",
+     "ru": "Маленькая разница: *a bit* или *a little* и одна сравнительная форма. *Can you come a little earlier tomorrow than you did today?*",
+     "uz": "Kichik farq: *a bit* yoki *a little* va bitta qiyosiy shakl. *Can you come a little earlier tomorrow than you did today?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "much-bigger.very",
+    "difficulty": 1,
+    "stimulus": "Be careful, the soup is ___.",
+    "answer": "very hot",
+    "options": [
+     {
+      "text": "very hotter",
+      "misconception": "en.mis.comparison.very"
+     },
+     {
+      "text": "much hot",
+      "misconception": "en.mis.comparison.much-adjective"
+     }
+    ],
+    "hint": {
+     "en": "Nothing is compared here. Which word makes a plain adjective stronger?",
+     "ru": "Здесь ничего не сравнивают. Какое слово усиливает простое прилагательное?",
+     "uz": "Bu yerda hech narsa solishtirilmayapti. Oddiy sifatni qaysi soʻz kuchaytiradi?"
+    },
+    "why": {
+     "en": "Nothing is compared, so very: Be careful, the soup is very hot.",
+     "ru": "Сравнения нет, поэтому *very*: *Be careful, the soup is very hot.*",
+     "uz": "Qiyos yoʻq, shuning uchun *very*: *Be careful, the soup is very hot.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "much-bigger.very",
+    "difficulty": 2,
+    "stimulus": "Your English is ___! Did you live in London?",
+    "answer": "very good",
+    "options": [
+     {
+      "text": "much good",
+      "misconception": "en.mis.comparison.much-adjective"
+     },
+     {
+      "text": "very better",
+      "misconception": "en.mis.comparison.very"
+     }
+    ],
+    "hint": {
+     "en": "Nothing is compared here. Which word makes a plain adjective stronger?",
+     "ru": "Здесь ничего не сравнивают. Какое слово усиливает простое прилагательное?",
+     "uz": "Bu yerda hech narsa solishtirilmayapti. Oddiy sifatni qaysi soʻz kuchaytiradi?"
+    },
+    "why": {
+     "en": "Nothing is compared, so very: Your English is very good!",
+     "ru": "Сравнения нет, поэтому *very*: *Your English is very good!*",
+     "uz": "Qiyos yoʻq, shuning uchun *very*: *Your English is very good!*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "much-bigger.much",
+    "difficulty": 1,
+    "stimulus": "My brother is very taller than me.",
+    "answer": "very",
+    "options": [
+     {
+      "text": "My brother",
+      "misconception": "en.mis.comparison.very"
+     },
+     {
+      "text": "than me",
+      "misconception": "en.mis.comparison.very"
+     }
+    ],
+    "hint": {
+     "en": "Is there -er or more in the next word? Then measure the difference.",
+     "ru": "Есть ли дальше *-er* или *more*? Тогда нужно слово, которое измеряет разницу.",
+     "uz": "Keyin *-er* yoki *more* bormi? Unda farqni oʻlchaydigan soʻz kerak."
+    },
+    "why": {
+     "en": "We measure the difference, so much, a lot or far: My brother is much taller than me.",
+     "ru": "Измеряем разницу, поэтому *much, a lot* или *far*: *My brother is much taller than me.*",
+     "uz": "Farqni oʻlchaymiz, shuning uchun *much, a lot* yoki *far*: *My brother is much taller than me.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "much-bigger.much",
+    "difficulty": 2,
+    "stimulus": "The second exercise was much difficult than the first.",
+    "answer": "difficult",
+    "options": [
+     {
+      "text": "second exercise",
+      "misconception": "en.mis.comparison.much-adjective"
+     },
+     {
+      "text": "the first",
+      "misconception": "en.mis.comparison.much-adjective"
+     }
+    ],
+    "hint": {
+     "en": "Is there -er or more in the next word? Then measure the difference.",
+     "ru": "Есть ли дальше *-er* или *more*? Тогда нужно слово, которое измеряет разницу.",
+     "uz": "Keyin *-er* yoki *more* bormi? Unda farqni oʻlchaydigan soʻz kerak."
+    },
+    "why": {
+     "en": "We measure the difference, so much, a lot or far: The second exercise was much more difficult than the first.",
+     "ru": "Измеряем разницу, поэтому *much, a lot* или *far*: *The second exercise was much more difficult than the first.*",
+     "uz": "Farqni oʻlchaymiz, shuning uchun *much, a lot* yoki *far*: *The second exercise was much more difficult than the first.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "much-bigger.very",
+    "difficulty": 2,
+    "stimulus": "The mountains are much beautiful in spring.",
+    "answer": "much",
+    "options": [
+     {
+      "text": "The mountains",
+      "misconception": "en.mis.comparison.much-adjective"
+     },
+     {
+      "text": "in spring",
+      "misconception": "en.mis.comparison.much-adjective"
+     }
+    ],
+    "hint": {
+     "en": "Nothing is compared here. Which word makes a plain adjective stronger?",
+     "ru": "Здесь ничего не сравнивают. Какое слово усиливает простое прилагательное?",
+     "uz": "Bu yerda hech narsa solishtirilmayapti. Oddiy sifatni qaysi soʻz kuchaytiradi?"
+    },
+    "why": {
+     "en": "Nothing is compared, so very: The mountains are very beautiful in spring.",
+     "ru": "Сравнения нет, поэтому *very*: *The mountains are very beautiful in spring.*",
+     "uz": "Qiyos yoʻq, shuning uchun *very*: *The mountains are very beautiful in spring.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "much-bigger.little",
+    "difficulty": 2,
+    "stimulus": "I feel a bit more better today.",
+    "answer": "more better",
+    "options": [
+     {
+      "text": "I feel",
+      "misconception": "en.mis.comparison.double"
+     },
+     {
+      "text": "today",
+      "misconception": "en.mis.comparison.double"
+     }
+    ],
+    "hint": {
+     "en": "The difference is small. What form follows a bit and a little?",
+     "ru": "Разница маленькая. Какая форма идёт после *a bit* и *a little*?",
+     "uz": "Farq kichik. *A bit* va *a little* dan keyin qaysi shakl keladi?"
+    },
+    "why": {
+     "en": "A small difference: a bit or a little and one comparative. I feel a bit better today.",
+     "ru": "Маленькая разница: *a bit* или *a little* и одна сравнительная форма. *I feel a bit better today.*",
+     "uz": "Kichik farq: *a bit* yoki *a little* va bitta qiyosiy shakl. *I feel a bit better today.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "much-bigger.much",
+    "difficulty": 1,
+    "stimulus": "Today is ___ (very / much) warmer than yesterday.",
+    "answer": "much",
+    "accepted": [
+     "much"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "very",
+      "misconception": "en.mis.comparison.very"
+     },
+     {
+      "pattern": "more",
+      "misconception": "en.mis.comparison.double"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there -er or more in the next word? Then measure the difference.",
+     "ru": "Есть ли дальше *-er* или *more*? Тогда нужно слово, которое измеряет разницу.",
+     "uz": "Keyin *-er* yoki *more* bormi? Unda farqni oʻlchaydigan soʻz kerak."
+    },
+    "why": {
+     "en": "We measure the difference, so much, a lot or far: Today is much warmer than yesterday.",
+     "ru": "Измеряем разницу, поэтому *much, a lot* или *far*: *Today is much warmer than yesterday.*",
+     "uz": "Farqni oʻlchaymiz, shuning uchun *much, a lot* yoki *far*: *Today is much warmer than yesterday.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "much-bigger.much",
+    "difficulty": 1,
+    "stimulus": "The plane is ___ (very / much) faster than the train.",
+    "answer": "much",
+    "accepted": [
+     "much"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "very",
+      "misconception": "en.mis.comparison.very"
+     },
+     {
+      "pattern": "more",
+      "misconception": "en.mis.comparison.double"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there -er or more in the next word? Then measure the difference.",
+     "ru": "Есть ли дальше *-er* или *more*? Тогда нужно слово, которое измеряет разницу.",
+     "uz": "Keyin *-er* yoki *more* bormi? Unda farqni oʻlchaydigan soʻz kerak."
+    },
+    "why": {
+     "en": "We measure the difference, so much, a lot or far: The plane is much faster than the train.",
+     "ru": "Измеряем разницу, поэтому *much, a lot* или *far*: *The plane is much faster than the train.*",
+     "uz": "Farqni oʻlchaymiz, shuning uchun *much, a lot* yoki *far*: *The plane is much faster than the train.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "much-bigger.much",
+    "difficulty": 2,
+    "stimulus": "I slept for ten hours, and I feel ___ (very / much) better.",
+    "answer": "much",
+    "accepted": [
+     "much"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "very",
+      "misconception": "en.mis.comparison.very"
+     },
+     {
+      "pattern": "more",
+      "misconception": "en.mis.comparison.double"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there -er or more in the next word? Then measure the difference.",
+     "ru": "Есть ли дальше *-er* или *more*? Тогда нужно слово, которое измеряет разницу.",
+     "uz": "Keyin *-er* yoki *more* bormi? Unda farqni oʻlchaydigan soʻz kerak."
+    },
+    "why": {
+     "en": "We measure the difference, so much, a lot or far: I slept for ten hours, and I feel much better.",
+     "ru": "Измеряем разницу, поэтому *much, a lot* или *far*: *I slept for ten hours, and I feel much better.*",
+     "uz": "Farqni oʻlchaymiz, shuning uchun *much, a lot* yoki *far*: *I slept for ten hours, and I feel much better.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "much-bigger.much",
+    "difficulty": 2,
+    "stimulus": "This bag is ___ (very / much) more expensive than that one.",
+    "answer": "much",
+    "accepted": [
+     "much"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "very",
+      "misconception": "en.mis.comparison.very"
+     },
+     {
+      "pattern": "more",
+      "misconception": "en.mis.comparison.double"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there -er or more in the next word? Then measure the difference.",
+     "ru": "Есть ли дальше *-er* или *more*? Тогда нужно слово, которое измеряет разницу.",
+     "uz": "Keyin *-er* yoki *more* bormi? Unda farqni oʻlchaydigan soʻz kerak."
+    },
+    "why": {
+     "en": "We measure the difference, so much, a lot or far: This bag is much more expensive than that one.",
+     "ru": "Измеряем разницу, поэтому *much, a lot* или *far*: *This bag is much more expensive than that one.*",
+     "uz": "Farqni oʻlchaymiz, shuning uchun *much, a lot* yoki *far*: *This bag is much more expensive than that one.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "much-bigger.much",
+    "difficulty": 3,
+    "stimulus": "Her new job is ___ (very / much) more interesting.",
+    "answer": "much",
+    "accepted": [
+     "much"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "very",
+      "misconception": "en.mis.comparison.very"
+     },
+     {
+      "pattern": "more",
+      "misconception": "en.mis.comparison.double"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there -er or more in the next word? Then measure the difference.",
+     "ru": "Есть ли дальше *-er* или *more*? Тогда нужно слово, которое измеряет разницу.",
+     "uz": "Keyin *-er* yoki *more* bormi? Unda farqni oʻlchaydigan soʻz kerak."
+    },
+    "why": {
+     "en": "We measure the difference, so much, a lot or far: Her new job is much more interesting.",
+     "ru": "Измеряем разницу, поэтому *much, a lot* или *far*: *Her new job is much more interesting.*",
+     "uz": "Farqni oʻlchaymiz, shuning uchun *much, a lot* yoki *far*: *Her new job is much more interesting.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "much-bigger.very",
+    "difficulty": 1,
+    "stimulus": "The water in this lake is ___ (very / much) cold.",
+    "answer": "very",
+    "accepted": [
+     "very"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "much",
+      "misconception": "en.mis.comparison.much-adjective"
+     },
+     {
+      "pattern": "more",
+      "misconception": "en.mis.comparison.much-adjective"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Nothing is compared here. Which word makes a plain adjective stronger?",
+     "ru": "Здесь ничего не сравнивают. Какое слово усиливает простое прилагательное?",
+     "uz": "Bu yerda hech narsa solishtirilmayapti. Oddiy sifatni qaysi soʻz kuchaytiradi?"
+    },
+    "why": {
+     "en": "Nothing is compared, so very: The water in this lake is very cold.",
+     "ru": "Сравнения нет, поэтому *very*: *The water in this lake is very cold.*",
+     "uz": "Qiyos yoʻq, shuning uchun *very*: *The water in this lake is very cold.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "much-bigger.very",
+    "difficulty": 1,
+    "stimulus": "We're ___ (very / much) tired. Let's go home.",
+    "answer": "very",
+    "accepted": [
+     "very"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "much",
+      "misconception": "en.mis.comparison.much-adjective"
+     },
+     {
+      "pattern": "more",
+      "misconception": "en.mis.comparison.much-adjective"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Nothing is compared here. Which word makes a plain adjective stronger?",
+     "ru": "Здесь ничего не сравнивают. Какое слово усиливает простое прилагательное?",
+     "uz": "Bu yerda hech narsa solishtirilmayapti. Oddiy sifatni qaysi soʻz kuchaytiradi?"
+    },
+    "why": {
+     "en": "Nothing is compared, so very: We're very tired.",
+     "ru": "Сравнения нет, поэтому *very*: *We're very tired.*",
+     "uz": "Qiyos yoʻq, shuning uchun *very*: *We're very tired.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "much-bigger.very",
+    "difficulty": 2,
+    "stimulus": "It was a ___ (very / much) long film.",
+    "answer": "very",
+    "accepted": [
+     "very"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "much",
+      "misconception": "en.mis.comparison.much-adjective"
+     },
+     {
+      "pattern": "more",
+      "misconception": "en.mis.comparison.much-adjective"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Nothing is compared here. Which word makes a plain adjective stronger?",
+     "ru": "Здесь ничего не сравнивают. Какое слово усиливает простое прилагательное?",
+     "uz": "Bu yerda hech narsa solishtirilmayapti. Oddiy sifatni qaysi soʻz kuchaytiradi?"
+    },
+    "why": {
+     "en": "Nothing is compared, so very: It was a very long film.",
+     "ru": "Сравнения нет, поэтому *very*: *It was a very long film.*",
+     "uz": "Qiyos yoʻq, shuning uchun *very*: *It was a very long film.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "much-bigger.very",
+    "difficulty": 2,
+    "stimulus": "My grandfather is ___ (very / much) old, but he still works.",
+    "answer": "very",
+    "accepted": [
+     "very"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "much",
+      "misconception": "en.mis.comparison.much-adjective"
+     },
+     {
+      "pattern": "more",
+      "misconception": "en.mis.comparison.much-adjective"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Nothing is compared here. Which word makes a plain adjective stronger?",
+     "ru": "Здесь ничего не сравнивают. Какое слово усиливает простое прилагательное?",
+     "uz": "Bu yerda hech narsa solishtirilmayapti. Oddiy sifatni qaysi soʻz kuchaytiradi?"
+    },
+    "why": {
+     "en": "Nothing is compared, so very: My grandfather is very old, but he still works.",
+     "ru": "Сравнения нет, поэтому *very*: *My grandfather is very old, but he still works.*",
+     "uz": "Qiyos yoʻq, shuning uchun *very*: *My grandfather is very old, but he still works.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "much-bigger.very",
+    "difficulty": 3,
+    "stimulus": "The first question was ___ (very / much) easy, and everybody answered it.",
+    "answer": "very",
+    "accepted": [
+     "very"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "much",
+      "misconception": "en.mis.comparison.much-adjective"
+     },
+     {
+      "pattern": "more",
+      "misconception": "en.mis.comparison.much-adjective"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Nothing is compared here. Which word makes a plain adjective stronger?",
+     "ru": "Здесь ничего не сравнивают. Какое слово усиливает простое прилагательное?",
+     "uz": "Bu yerda hech narsa solishtirilmayapti. Oddiy sifatni qaysi soʻz kuchaytiradi?"
+    },
+    "why": {
+     "en": "Nothing is compared, so very: The first question was very easy, and everybody answered it.",
+     "ru": "Сравнения нет, поэтому *very*: *The first question was very easy, and everybody answered it.*",
+     "uz": "Qiyos yoʻq, shuning uchun *very*: *The first question was very easy, and everybody answered it.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.quantifier.few-little",
+  "group": "few-little",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.quantifier.few-little-kind",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "Few and little mixed up",
+     "ru": "Перепутаны few и little",
+     "uz": "Few va little almashib ketgan"
+    },
+    "micro": {
+     "en": "*Few* is for things we count, *little* for things we don't.",
+     "ru": "*Few* — о том, что считают, *little* — о том, что не считают.",
+     "uz": "*Few* sanaladigan, *little* sanalmaydigan narsa uchun."
+    },
+    "affects": [
+     "en.gram.quantifier.few-little"
+    ]
+   },
+   {
+    "id": "en.mis.quantifier.few-vs-a-few",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "Few and a few mixed up",
+     "ru": "Перепутаны few и a few",
+     "uz": "Few va a few almashib ketgan"
+    },
+    "micro": {
+     "en": "With *a* it means *some*, without *a* it means *almost none*.",
+     "ru": "С *a* это «немного есть», без *a* — «почти нет».",
+     "uz": "*A* bilan *ozgina bor*, *a* siz *deyarli yoʻq*."
+    },
+    "affects": [
+     "en.gram.quantifier.few-little"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "few-little.kind",
+    "difficulty": 1,
+    "stimulus": "I need ___ eggs for the cake.",
+    "answer": "a few",
+    "options": [
+     {
+      "text": "a little",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     },
+     {
+      "text": "little",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     }
+    ],
+    "hint": {
+     "en": "Do we count it: one, two, three?",
+     "ru": "Это считают: один, два, три?",
+     "uz": "Buni sanaymizmi: bitta, ikkita, uchta?"
+    },
+    "why": {
+     "en": "Few counts, little measures: I need a few eggs for the cake.",
+     "ru": "*Few* — о том, что считают, *little* — о том, что не считают: *I need a few eggs for the cake.*",
+     "uz": "*Few* sanaladigan, *little* sanalmaydigan narsa uchun: *I need a few eggs for the cake.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "few-little.kind",
+    "difficulty": 1,
+    "stimulus": "Would you like ___ milk in your tea?",
+    "answer": "a little",
+    "options": [
+     {
+      "text": "a few",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     },
+     {
+      "text": "few",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     }
+    ],
+    "hint": {
+     "en": "Do we count it: one, two, three?",
+     "ru": "Это считают: один, два, три?",
+     "uz": "Buni sanaymizmi: bitta, ikkita, uchta?"
+    },
+    "why": {
+     "en": "Few counts, little measures: Would you like a little milk in your tea?",
+     "ru": "*Few* — о том, что считают, *little* — о том, что не считают: *Would you like a little milk in your tea?*",
+     "uz": "*Few* sanaladigan, *little* sanalmaydigan narsa uchun: *Would you like a little milk in your tea?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "few-little.some",
+    "difficulty": 2,
+    "stimulus": "I speak ___ Turkish, so I can help you in Istanbul.",
+    "answer": "a little",
+    "options": [
+     {
+      "text": "little",
+      "misconception": "en.mis.quantifier.few-vs-a-few"
+     },
+     {
+      "text": "a few",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     }
+    ],
+    "hint": {
+     "en": "Is there something, and is it good news?",
+     "ru": "Что-то есть, и это хорошая новость?",
+     "uz": "Nimadir bormi va bu yaxshi xabarmi?"
+    },
+    "why": {
+     "en": "There is something, so with a: I speak a little Turkish, so I can help you in Istanbul.",
+     "ru": "Немного есть, поэтому с *a*: *I speak a little Turkish, so I can help you in Istanbul.*",
+     "uz": "Ozgina bor, shuning uchun *a* bilan: *I speak a little Turkish, so I can help you in Istanbul.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "few-little.some",
+    "difficulty": 2,
+    "stimulus": "We have ___ minutes. Let's have a coffee.",
+    "answer": "a few",
+    "options": [
+     {
+      "text": "few",
+      "misconception": "en.mis.quantifier.few-vs-a-few"
+     },
+     {
+      "text": "a little",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     }
+    ],
+    "hint": {
+     "en": "Is there something, and is it good news?",
+     "ru": "Что-то есть, и это хорошая новость?",
+     "uz": "Nimadir bormi va bu yaxshi xabarmi?"
+    },
+    "why": {
+     "en": "There is something, so with a: We have a few minutes.",
+     "ru": "Немного есть, поэтому с *a*: *We have a few minutes.*",
+     "uz": "Ozgina bor, shuning uchun *a* bilan: *We have a few minutes.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "few-little.none",
+    "difficulty": 2,
+    "stimulus": "He's new in this town, and he's lonely. He has ___ friends.",
+    "answer": "few",
+    "options": [
+     {
+      "text": "a few",
+      "misconception": "en.mis.quantifier.few-vs-a-few"
+     },
+     {
+      "text": "little",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     }
+    ],
+    "hint": {
+     "en": "Is it enough? Read the whole sentence.",
+     "ru": "Этого хватает? Прочитайте фразу целиком.",
+     "uz": "Bu yetadimi? Gapni toʻliq oʻqing."
+    },
+    "why": {
+     "en": "Almost none, not enough, so without a: He has few friends.",
+     "ru": "Почти нет, не хватает, поэтому без *a*: *He has few friends.*",
+     "uz": "Deyarli yoʻq, yetmaydi, shuning uchun *a* siz: *He has few friends.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "few-little.none",
+    "difficulty": 3,
+    "stimulus": "Hurry up! There's ___ time.",
+    "answer": "little",
+    "options": [
+     {
+      "text": "a little",
+      "misconception": "en.mis.quantifier.few-vs-a-few"
+     },
+     {
+      "text": "few",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     }
+    ],
+    "hint": {
+     "en": "Is it enough? Read the whole sentence.",
+     "ru": "Этого хватает? Прочитайте фразу целиком.",
+     "uz": "Bu yetadimi? Gapni toʻliq oʻqing."
+    },
+    "why": {
+     "en": "Almost none, not enough, so without a: There's little time.",
+     "ru": "Почти нет, не хватает, поэтому без *a*: *There's little time.*",
+     "uz": "Deyarli yoʻq, yetmaydi, shuning uchun *a* siz: *There's little time.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "few-little.kind",
+    "difficulty": 1,
+    "stimulus": "There are a little apples on the table.",
+    "answer": "a little",
+    "options": [
+     {
+      "text": "There are",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     },
+     {
+      "text": "on the table",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     }
+    ],
+    "hint": {
+     "en": "Do we count it: one, two, three?",
+     "ru": "Это считают: один, два, три?",
+     "uz": "Buni sanaymizmi: bitta, ikkita, uchta?"
+    },
+    "why": {
+     "en": "Few counts, little measures: There are a few apples on the table.",
+     "ru": "*Few* — о том, что считают, *little* — о том, что не считают: *There are a few apples on the table.*",
+     "uz": "*Few* sanaladigan, *little* sanalmaydigan narsa uchun: *There are a few apples on the table.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "few-little.kind",
+    "difficulty": 2,
+    "stimulus": "Can I have a few water, please?",
+    "answer": "a few",
+    "options": [
+     {
+      "text": "Can I",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     },
+     {
+      "text": "please",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     }
+    ],
+    "hint": {
+     "en": "Do we count it: one, two, three?",
+     "ru": "Это считают: один, два, три?",
+     "uz": "Buni sanaymizmi: bitta, ikkita, uchta?"
+    },
+    "why": {
+     "en": "Few counts, little measures: Can I have a little water, please?",
+     "ru": "*Few* — о том, что считают, *little* — о том, что не считают: *Can I have a little water, please?*",
+     "uz": "*Few* sanaladigan, *little* sanalmaydigan narsa uchun: *Can I have a little water, please?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "few-little.some",
+    "difficulty": 2,
+    "stimulus": "I know few words in Korean, so I can say hello.",
+    "answer": "few",
+    "options": [
+     {
+      "text": "in Korean",
+      "misconception": "en.mis.quantifier.few-vs-a-few"
+     },
+     {
+      "text": "say hello",
+      "misconception": "en.mis.quantifier.few-vs-a-few"
+     }
+    ],
+    "hint": {
+     "en": "Is there something, and is it good news?",
+     "ru": "Что-то есть, и это хорошая новость?",
+     "uz": "Nimadir bormi va bu yaxshi xabarmi?"
+    },
+    "why": {
+     "en": "There is something, so with a: I know a few words in Korean, so I can say hello.",
+     "ru": "Немного есть, поэтому с *a*: *I know a few words in Korean, so I can say hello.*",
+     "uz": "Ozgina bor, shuning uchun *a* bilan: *I know a few words in Korean, so I can say hello.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "few-little.none",
+    "difficulty": 3,
+    "stimulus": "A few people come to this museum, so it's always empty.",
+    "answer": "A few",
+    "options": [
+     {
+      "text": "to this museum",
+      "misconception": "en.mis.quantifier.few-vs-a-few"
+     },
+     {
+      "text": "always empty",
+      "misconception": "en.mis.quantifier.few-vs-a-few"
+     }
+    ],
+    "hint": {
+     "en": "Is it enough? Read the whole sentence.",
+     "ru": "Этого хватает? Прочитайте фразу целиком.",
+     "uz": "Bu yetadimi? Gapni toʻliq oʻqing."
+    },
+    "why": {
+     "en": "Almost none, not enough, so without a: Few people come to this museum, so it's always empty.",
+     "ru": "Почти нет, не хватает, поэтому без *a*: *Few people come to this museum, so it's always empty.*",
+     "uz": "Deyarli yoʻq, yetmaydi, shuning uchun *a* siz: *Few people come to this museum, so it's always empty.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "few-little.kind",
+    "difficulty": 1,
+    "stimulus": "I have ___ (a few / a little) questions.",
+    "answer": "a few",
+    "accepted": [
+     "a few"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a little",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     },
+     {
+      "pattern": "little",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Do we count it: one, two, three?",
+     "ru": "Это считают: один, два, три?",
+     "uz": "Buni sanaymizmi: bitta, ikkita, uchta?"
+    },
+    "why": {
+     "en": "Few counts, little measures: I have a few questions.",
+     "ru": "*Few* — о том, что считают, *little* — о том, что не считают: *I have a few questions.*",
+     "uz": "*Few* sanaladigan, *little* sanalmaydigan narsa uchun: *I have a few questions.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "few-little.kind",
+    "difficulty": 1,
+    "stimulus": "Put ___ (a few / a little) salt in the soup.",
+    "answer": "a little",
+    "accepted": [
+     "a little"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a few",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     },
+     {
+      "pattern": "few",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Do we count it: one, two, three?",
+     "ru": "Это считают: один, два, три?",
+     "uz": "Buni sanaymizmi: bitta, ikkita, uchta?"
+    },
+    "why": {
+     "en": "Few counts, little measures: Put a little salt in the soup.",
+     "ru": "*Few* — о том, что считают, *little* — о том, что не считают: *Put a little salt in the soup.*",
+     "uz": "*Few* sanaladigan, *little* sanalmaydigan narsa uchun: *Put a little salt in the soup.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "few-little.kind",
+    "difficulty": 2,
+    "stimulus": "We stayed in Bukhara for ___ (a few / a little) days.",
+    "answer": "a few",
+    "accepted": [
+     "a few"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a little",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     },
+     {
+      "pattern": "little",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Do we count it: one, two, three?",
+     "ru": "Это считают: один, два, три?",
+     "uz": "Buni sanaymizmi: bitta, ikkita, uchta?"
+    },
+    "why": {
+     "en": "Few counts, little measures: We stayed in Bukhara for a few days.",
+     "ru": "*Few* — о том, что считают, *little* — о том, что не считают: *We stayed in Bukhara for a few days.*",
+     "uz": "*Few* sanaladigan, *little* sanalmaydigan narsa uchun: *We stayed in Bukhara for a few days.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "few-little.kind",
+    "difficulty": 2,
+    "stimulus": "There's ___ (a few / a little) bread left. Do you want it?",
+    "answer": "a little",
+    "accepted": [
+     "a little"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a few",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     },
+     {
+      "pattern": "few",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Do we count it: one, two, three?",
+     "ru": "Это считают: один, два, три?",
+     "uz": "Buni sanaymizmi: bitta, ikkita, uchta?"
+    },
+    "why": {
+     "en": "Few counts, little measures: There's a little bread left.",
+     "ru": "*Few* — о том, что считают, *little* — о том, что не считают: *There's a little bread left.*",
+     "uz": "*Few* sanaladigan, *little* sanalmaydigan narsa uchun: *There's a little bread left.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "few-little.some",
+    "difficulty": 2,
+    "stimulus": "I'm not hungry. I had ___ (few / a few) biscuits an hour ago.",
+    "answer": "a few",
+    "accepted": [
+     "a few"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "few",
+      "misconception": "en.mis.quantifier.few-vs-a-few"
+     },
+     {
+      "pattern": "a little",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there something, and is it good news?",
+     "ru": "Что-то есть, и это хорошая новость?",
+     "uz": "Nimadir bormi va bu yaxshi xabarmi?"
+    },
+    "why": {
+     "en": "There is something, so with a: I had a few biscuits an hour ago.",
+     "ru": "Немного есть, поэтому с *a*: *I had a few biscuits an hour ago.*",
+     "uz": "Ozgina bor, shuning uchun *a* bilan: *I had a few biscuits an hour ago.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "few-little.some",
+    "difficulty": 2,
+    "stimulus": "Don't go yet! We still have ___ (little / a little) time.",
+    "answer": "a little",
+    "accepted": [
+     "a little"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "little",
+      "misconception": "en.mis.quantifier.few-vs-a-few"
+     },
+     {
+      "pattern": "a few",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there something, and is it good news?",
+     "ru": "Что-то есть, и это хорошая новость?",
+     "uz": "Nimadir bormi va bu yaxshi xabarmi?"
+    },
+    "why": {
+     "en": "There is something, so with a: We still have a little time.",
+     "ru": "Немного есть, поэтому с *a*: *We still have a little time.*",
+     "uz": "Ozgina bor, shuning uchun *a* bilan: *We still have a little time.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "few-little.some",
+    "difficulty": 3,
+    "stimulus": "I have ___ (few / a few) friends in Nukus, so I can stay with them.",
+    "answer": "a few",
+    "accepted": [
+     "a few"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "few",
+      "misconception": "en.mis.quantifier.few-vs-a-few"
+     },
+     {
+      "pattern": "a little",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there something, and is it good news?",
+     "ru": "Что-то есть, и это хорошая новость?",
+     "uz": "Nimadir bormi va bu yaxshi xabarmi?"
+    },
+    "why": {
+     "en": "There is something, so with a: I have a few friends in Nukus, so I can stay with them.",
+     "ru": "Немного есть, поэтому с *a*: *I have a few friends in Nukus, so I can stay with them.*",
+     "uz": "Ozgina bor, shuning uchun *a* bilan: *I have a few friends in Nukus, so I can stay with them.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "few-little.none",
+    "difficulty": 2,
+    "stimulus": "It's a very quiet village. ___ (few / a few) tourists come here.",
+    "answer": "Few",
+    "accepted": [
+     "Few"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "A few",
+      "misconception": "en.mis.quantifier.few-vs-a-few"
+     },
+     {
+      "pattern": "Little",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it enough? Read the whole sentence.",
+     "ru": "Этого хватает? Прочитайте фразу целиком.",
+     "uz": "Bu yetadimi? Gapni toʻliq oʻqing."
+    },
+    "why": {
+     "en": "Almost none, not enough, so without a: Few tourists come here.",
+     "ru": "Почти нет, не хватает, поэтому без *a*: *Few tourists come here.*",
+     "uz": "Deyarli yoʻq, yetmaydi, shuning uchun *a* siz: *Few tourists come here.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "few-little.none",
+    "difficulty": 2,
+    "stimulus": "There was ___ (little / a little) food in the house, so we went to the shop.",
+    "answer": "little",
+    "accepted": [
+     "little"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a little",
+      "misconception": "en.mis.quantifier.few-vs-a-few"
+     },
+     {
+      "pattern": "few",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it enough? Read the whole sentence.",
+     "ru": "Этого хватает? Прочитайте фразу целиком.",
+     "uz": "Bu yetadimi? Gapni toʻliq oʻqing."
+    },
+    "why": {
+     "en": "Almost none, not enough, so without a: There was little food in the house, so we went to the shop.",
+     "ru": "Почти нет, не хватает, поэтому без *a*: *There was little food in the house, so we went to the shop.*",
+     "uz": "Deyarli yoʻq, yetmaydi, shuning uchun *a* siz: *There was little food in the house, so we went to the shop.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "few-little.none",
+    "difficulty": 3,
+    "stimulus": "The test was very hard, and ___ (few / a few) students passed it.",
+    "answer": "few",
+    "accepted": [
+     "few"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a few",
+      "misconception": "en.mis.quantifier.few-vs-a-few"
+     },
+     {
+      "pattern": "little",
+      "misconception": "en.mis.quantifier.few-little-kind"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it enough? Read the whole sentence.",
+     "ru": "Этого хватает? Прочитайте фразу целиком.",
+     "uz": "Bu yetadimi? Gapni toʻliq oʻqing."
+    },
+    "why": {
+     "en": "Almost none, not enough, so without a: The test was very hard, and few students passed it.",
+     "ru": "Почти нет, не хватает, поэтому без *a*: *The test was very hard, and few students passed it.*",
+     "uz": "Deyarli yoʻq, yetmaydi, shuning uchun *a* siz: *The test was very hard, and few students passed it.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.degree.too-enough",
+  "group": "too-enough",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.degree.enough-order",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.5
+    },
+    "title": {
+     "en": "Enough before an adjective",
+     "ru": "Enough перед прилагательным",
+     "uz": "Sifat oldida enough"
+    },
+    "micro": {
+     "en": "*Enough* comes after the adjective: *old enough*.",
+     "ru": "*Enough* стоит после прилагательного: *old enough*.",
+     "uz": "*Enough* sifatdan keyin keladi: *old enough*."
+    },
+    "affects": [
+     "en.gram.degree.too-enough"
+    ]
+   },
+   {
+    "id": "en.mis.degree.too-much-adjective",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "Too and too much mixed up",
+     "ru": "Перепутаны too и too much",
+     "uz": "Too va too much almashib ketgan"
+    },
+    "micro": {
+     "en": "Before an adjective only *too*; *too much* goes with a noun: *too much sugar*.",
+     "ru": "Перед прилагательным только *too*; *too much* — с существительным: *too much sugar*.",
+     "uz": "Sifat oldida faqat *too*; *too much* ot bilan: *too much sugar*."
+    },
+    "affects": [
+     "en.gram.degree.too-enough"
+    ]
+   },
+   {
+    "id": "en.mis.degree.enough-for-verb",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "For before a verb after too and enough",
+     "ru": "For перед глаголом после too и enough",
+     "uz": "Too va enough dan keyin feʼl oldida for"
+    },
+    "micro": {
+     "en": "After *too* and *enough* a verb takes *to*: *too tired to go*.",
+     "ru": "После *too* и *enough* перед глаголом стоит *to*: *too tired to go*.",
+     "uz": "*Too* va *enough* dan keyin feʼl oldida *to* turadi: *too tired to go*."
+    },
+    "affects": [
+     "en.gram.degree.too-enough"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "too-enough.too",
+    "difficulty": 1,
+    "stimulus": "I can't drink this tea. It's ___ hot.",
+    "answer": "too",
+    "options": [
+     {
+      "text": "too much",
+      "misconception": "en.mis.degree.too-much-adjective"
+     },
+     {
+      "text": "enough",
+      "misconception": "en.mis.degree.enough-order"
+     }
+    ],
+    "hint": {
+     "en": "There is a problem: more than we need. Is the next word an adjective or a noun?",
+     "ru": "Есть проблема: больше, чем нужно. Дальше прилагательное или существительное?",
+     "uz": "Muammo bor: keragidan ortiq. Keyingi soʻz sifatmi yoki otmi?"
+    },
+    "why": {
+     "en": "Too before an adjective, too much before a noun we don't count: It's too hot.",
+     "ru": "*Too* перед прилагательным, *too much* перед тем, что не считают: *It's too hot.*",
+     "uz": "Sifat oldida *too*, sanalmaydigan ot oldida *too much*: *It's too hot.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "too-enough.too",
+    "difficulty": 2,
+    "stimulus": "These shoes are ___. Do you have a bigger pair?",
+    "answer": "too small",
+    "options": [
+     {
+      "text": "too much small",
+      "misconception": "en.mis.degree.too-much-adjective"
+     },
+     {
+      "text": "enough small",
+      "misconception": "en.mis.degree.enough-order"
+     }
+    ],
+    "hint": {
+     "en": "There is a problem: more than we need. Is the next word an adjective or a noun?",
+     "ru": "Есть проблема: больше, чем нужно. Дальше прилагательное или существительное?",
+     "uz": "Muammo bor: keragidan ortiq. Keyingi soʻz sifatmi yoki otmi?"
+    },
+    "why": {
+     "en": "Too before an adjective, too much before a noun we don't count: These shoes are too small.",
+     "ru": "*Too* перед прилагательным, *too much* перед тем, что не считают: *These shoes are too small.*",
+     "uz": "Sifat oldida *too*, sanalmaydigan ot oldida *too much*: *These shoes are too small.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "too-enough.enough",
+    "difficulty": 1,
+    "stimulus": "She can't drive yet. She isn't ___.",
+    "answer": "old enough",
+    "options": [
+     {
+      "text": "enough old",
+      "misconception": "en.mis.degree.enough-order"
+     },
+     {
+      "text": "too much old",
+      "misconception": "en.mis.degree.too-much-adjective"
+     }
+    ],
+    "hint": {
+     "en": "Where does enough stand: before the adjective or after it?",
+     "ru": "Где стоит *enough*: перед прилагательным или после?",
+     "uz": "*Enough* qayerda turadi: sifatdan oldinmi yoki keyinmi?"
+    },
+    "why": {
+     "en": "Enough comes after the adjective, old enough: She isn't old enough.",
+     "ru": "*Enough* стоит после прилагательного, *old enough*: *She isn't old enough.*",
+     "uz": "*Enough* sifatdan keyin turadi, *old enough*: *She isn't old enough.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "too-enough.enough",
+    "difficulty": 2,
+    "stimulus": "Is the water ___ to swim?",
+    "answer": "warm enough",
+    "options": [
+     {
+      "text": "enough warm",
+      "misconception": "en.mis.degree.enough-order"
+     },
+     {
+      "text": "too much warm",
+      "misconception": "en.mis.degree.too-much-adjective"
+     }
+    ],
+    "hint": {
+     "en": "Where does enough stand: before the adjective or after it?",
+     "ru": "Где стоит *enough*: перед прилагательным или после?",
+     "uz": "*Enough* qayerda turadi: sifatdan oldinmi yoki keyinmi?"
+    },
+    "why": {
+     "en": "Enough comes after the adjective, warm enough: Is the water warm enough to swim?",
+     "ru": "*Enough* стоит после прилагательного, *warm enough*: *Is the water warm enough to swim?*",
+     "uz": "*Enough* sifatdan keyin turadi, *warm enough*: *Is the water warm enough to swim?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "too-enough.todo",
+    "difficulty": 2,
+    "stimulus": "It's too far ___ from here.",
+    "answer": "to walk",
+    "options": [
+     {
+      "text": "for walking",
+      "misconception": "en.mis.degree.enough-for-verb"
+     },
+     {
+      "text": "for walk",
+      "misconception": "en.mis.degree.enough-for-verb"
+     }
+    ],
+    "hint": {
+     "en": "Which little word joins the verb after too and enough?",
+     "ru": "Какое маленькое слово присоединяет глагол после *too* и *enough*?",
+     "uz": "*Too* va *enough* dan keyin feʼlni qaysi kichik soʻz ulaydi?"
+    },
+    "why": {
+     "en": "After too and enough comes to and the verb: It's too far to walk from here.",
+     "ru": "После *too* и *enough* идёт *to* и глагол: *It's too far to walk from here.*",
+     "uz": "*Too* va *enough* dan keyin *to* va feʼl keladi: *It's too far to walk from here.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "too-enough.todo",
+    "difficulty": 3,
+    "stimulus": "I'm not strong enough ___ this table.",
+    "answer": "to move",
+    "options": [
+     {
+      "text": "for moving",
+      "misconception": "en.mis.degree.enough-for-verb"
+     },
+     {
+      "text": "for move",
+      "misconception": "en.mis.degree.enough-for-verb"
+     }
+    ],
+    "hint": {
+     "en": "Which little word joins the verb after too and enough?",
+     "ru": "Какое маленькое слово присоединяет глагол после *too* и *enough*?",
+     "uz": "*Too* va *enough* dan keyin feʼlni qaysi kichik soʻz ulaydi?"
+    },
+    "why": {
+     "en": "After too and enough comes to and the verb: I'm not strong enough to move this table.",
+     "ru": "После *too* и *enough* идёт *to* и глагол: *I'm not strong enough to move this table.*",
+     "uz": "*Too* va *enough* dan keyin *to* va feʼl keladi: *I'm not strong enough to move this table.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "too-enough.enough",
+    "difficulty": 1,
+    "stimulus": "My English isn't enough good for this job.",
+    "answer": "enough good",
+    "options": [
+     {
+      "text": "My English",
+      "misconception": "en.mis.degree.enough-order"
+     },
+     {
+      "text": "this job",
+      "misconception": "en.mis.degree.enough-order"
+     }
+    ],
+    "hint": {
+     "en": "Where does enough stand: before the adjective or after it?",
+     "ru": "Где стоит *enough*: перед прилагательным или после?",
+     "uz": "*Enough* qayerda turadi: sifatdan oldinmi yoki keyinmi?"
+    },
+    "why": {
+     "en": "Enough comes after the adjective, good enough: My English isn't good enough for this job.",
+     "ru": "*Enough* стоит после прилагательного, *good enough*: *My English isn't good enough for this job.*",
+     "uz": "*Enough* sifatdan keyin turadi, *good enough*: *My English isn't good enough for this job.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "too-enough.enough",
+    "difficulty": 2,
+    "stimulus": "Are you enough tall to reach that shelf?",
+    "answer": "enough tall",
+    "options": [
+     {
+      "text": "Are you",
+      "misconception": "en.mis.degree.enough-order"
+     },
+     {
+      "text": "that shelf",
+      "misconception": "en.mis.degree.enough-order"
+     }
+    ],
+    "hint": {
+     "en": "Where does enough stand: before the adjective or after it?",
+     "ru": "Где стоит *enough*: перед прилагательным или после?",
+     "uz": "*Enough* qayerda turadi: sifatdan oldinmi yoki keyinmi?"
+    },
+    "why": {
+     "en": "Enough comes after the adjective, tall enough: Are you tall enough to reach that shelf?",
+     "ru": "*Enough* стоит после прилагательного, *tall enough*: *Are you tall enough to reach that shelf?*",
+     "uz": "*Enough* sifatdan keyin turadi, *tall enough*: *Are you tall enough to reach that shelf?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "too-enough.too",
+    "difficulty": 2,
+    "stimulus": "The hotel was too much expensive for us.",
+    "answer": "too much",
+    "options": [
+     {
+      "text": "The hotel",
+      "misconception": "en.mis.degree.too-much-adjective"
+     },
+     {
+      "text": "for us",
+      "misconception": "en.mis.degree.too-much-adjective"
+     }
+    ],
+    "hint": {
+     "en": "There is a problem: more than we need. Is the next word an adjective or a noun?",
+     "ru": "Есть проблема: больше, чем нужно. Дальше прилагательное или существительное?",
+     "uz": "Muammo bor: keragidan ortiq. Keyingi soʻz sifatmi yoki otmi?"
+    },
+    "why": {
+     "en": "Too before an adjective, too much before a noun we don't count: The hotel was too expensive for us.",
+     "ru": "*Too* перед прилагательным, *too much* перед тем, что не считают: *The hotel was too expensive for us.*",
+     "uz": "Sifat oldida *too*, sanalmaydigan ot oldida *too much*: *The hotel was too expensive for us.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "too-enough.todo",
+    "difficulty": 2,
+    "stimulus": "We're too tired for going out tonight.",
+    "answer": "for going",
+    "options": [
+     {
+      "text": "We're",
+      "misconception": "en.mis.degree.enough-for-verb"
+     },
+     {
+      "text": "tonight",
+      "misconception": "en.mis.degree.enough-for-verb"
+     }
+    ],
+    "hint": {
+     "en": "Which little word joins the verb after too and enough?",
+     "ru": "Какое маленькое слово присоединяет глагол после *too* и *enough*?",
+     "uz": "*Too* va *enough* dan keyin feʼlni qaysi kichik soʻz ulaydi?"
+    },
+    "why": {
+     "en": "After too and enough comes to and the verb: We're too tired to go out tonight.",
+     "ru": "После *too* и *enough* идёт *to* и глагол: *We're too tired to go out tonight.*",
+     "uz": "*Too* va *enough* dan keyin *to* va feʼl keladi: *We're too tired to go out tonight.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "too-enough.too",
+    "difficulty": 1,
+    "stimulus": "It's ___ (too / too much) dark in here. I can't see anything.",
+    "answer": "too",
+    "accepted": [
+     "too"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "too much",
+      "misconception": "en.mis.degree.too-much-adjective"
+     },
+     {
+      "pattern": "enough",
+      "misconception": "en.mis.degree.enough-order"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "There is a problem: more than we need. Is the next word an adjective or a noun?",
+     "ru": "Есть проблема: больше, чем нужно. Дальше прилагательное или существительное?",
+     "uz": "Muammo bor: keragidan ortiq. Keyingi soʻz sifatmi yoki otmi?"
+    },
+    "why": {
+     "en": "Too before an adjective, too much before a noun we don't count: It's too dark in here.",
+     "ru": "*Too* перед прилагательным, *too much* перед тем, что не считают: *It's too dark in here.*",
+     "uz": "Sifat oldida *too*, sanalmaydigan ot oldida *too much*: *It's too dark in here.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "too-enough.too",
+    "difficulty": 2,
+    "stimulus": "Slow down! You're driving ___ (too / too much) fast.",
+    "answer": "too",
+    "accepted": [
+     "too"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "too much",
+      "misconception": "en.mis.degree.too-much-adjective"
+     },
+     {
+      "pattern": "enough",
+      "misconception": "en.mis.degree.enough-order"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "There is a problem: more than we need. Is the next word an adjective or a noun?",
+     "ru": "Есть проблема: больше, чем нужно. Дальше прилагательное или существительное?",
+     "uz": "Muammo bor: keragidan ortiq. Keyingi soʻz sifatmi yoki otmi?"
+    },
+    "why": {
+     "en": "Too before an adjective, too much before a noun we don't count: You're driving too fast.",
+     "ru": "*Too* перед прилагательным, *too much* перед тем, что не считают: *You're driving too fast.*",
+     "uz": "Sifat oldida *too*, sanalmaydigan ot oldida *too much*: *You're driving too fast.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "too-enough.too",
+    "difficulty": 2,
+    "stimulus": "There's ___ (too / too much) sugar in this tea. I can't drink it.",
+    "answer": "too much",
+    "accepted": [
+     "too much"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "too",
+      "misconception": "en.mis.degree.too-much-adjective"
+     },
+     {
+      "pattern": "too many",
+      "misconception": "en.mis.quantifier.much-many"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "There is a problem: more than we need. Is the next word an adjective or a noun?",
+     "ru": "Есть проблема: больше, чем нужно. Дальше прилагательное или существительное?",
+     "uz": "Muammo bor: keragidan ortiq. Keyingi soʻz sifatmi yoki otmi?"
+    },
+    "why": {
+     "en": "Too before an adjective, too much before a noun we don't count: There's too much sugar in this tea.",
+     "ru": "*Too* перед прилагательным, *too much* перед тем, что не считают: *There's too much sugar in this tea.*",
+     "uz": "Sifat oldida *too*, sanalmaydigan ot oldida *too much*: *There's too much sugar in this tea.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "too-enough.enough",
+    "difficulty": 1,
+    "stimulus": "This box isn't ___ (big / enough). The books don't fit.",
+    "answer": "big enough",
+    "accepted": [
+     "big enough"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "enough big",
+      "misconception": "en.mis.degree.enough-order"
+     },
+     {
+      "pattern": "too much big",
+      "misconception": "en.mis.degree.too-much-adjective"
+     }
+    ],
+    "hint": {
+     "en": "Where does enough stand: before the adjective or after it?",
+     "ru": "Где стоит *enough*: перед прилагательным или после?",
+     "uz": "*Enough* qayerda turadi: sifatdan oldinmi yoki keyinmi?"
+    },
+    "why": {
+     "en": "Enough comes after the adjective, big enough: This box isn't big enough.",
+     "ru": "*Enough* стоит после прилагательного, *big enough*: *This box isn't big enough.*",
+     "uz": "*Enough* sifatdan keyin turadi, *big enough*: *This box isn't big enough.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "too-enough.enough",
+    "difficulty": 1,
+    "stimulus": "Are you ___ (warm / enough), or do you want my coat?",
+    "answer": "warm enough",
+    "accepted": [
+     "warm enough"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "enough warm",
+      "misconception": "en.mis.degree.enough-order"
+     },
+     {
+      "pattern": "too much warm",
+      "misconception": "en.mis.degree.too-much-adjective"
+     }
+    ],
+    "hint": {
+     "en": "Where does enough stand: before the adjective or after it?",
+     "ru": "Где стоит *enough*: перед прилагательным или после?",
+     "uz": "*Enough* qayerda turadi: sifatdan oldinmi yoki keyinmi?"
+    },
+    "why": {
+     "en": "Enough comes after the adjective, warm enough: Are you warm enough, or do you want my coat?",
+     "ru": "*Enough* стоит после прилагательного, *warm enough*: *Are you warm enough, or do you want my coat?*",
+     "uz": "*Enough* sifatdan keyin turadi, *warm enough*: *Are you warm enough, or do you want my coat?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "too-enough.enough",
+    "difficulty": 2,
+    "stimulus": "He didn't run ___ (fast / enough), and he missed the bus.",
+    "answer": "fast enough",
+    "accepted": [
+     "fast enough"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "enough fast",
+      "misconception": "en.mis.degree.enough-order"
+     },
+     {
+      "pattern": "too much fast",
+      "misconception": "en.mis.degree.too-much-adjective"
+     }
+    ],
+    "hint": {
+     "en": "Where does enough stand: before the adjective or after it?",
+     "ru": "Где стоит *enough*: перед прилагательным или после?",
+     "uz": "*Enough* qayerda turadi: sifatdan oldinmi yoki keyinmi?"
+    },
+    "why": {
+     "en": "Enough comes after the adjective, fast enough: He didn't run fast enough, and he missed the bus.",
+     "ru": "*Enough* стоит после прилагательного, *fast enough*: *He didn't run fast enough, and he missed the bus.*",
+     "uz": "*Enough* sifatdan keyin turadi, *fast enough*: *He didn't run fast enough, and he missed the bus.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "too-enough.enough",
+    "difficulty": 3,
+    "stimulus": "The soup isn't ___ (hot / enough). Heat it up again, please.",
+    "answer": "hot enough",
+    "accepted": [
+     "hot enough"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "enough hot",
+      "misconception": "en.mis.degree.enough-order"
+     },
+     {
+      "pattern": "too much hot",
+      "misconception": "en.mis.degree.too-much-adjective"
+     }
+    ],
+    "hint": {
+     "en": "Where does enough stand: before the adjective or after it?",
+     "ru": "Где стоит *enough*: перед прилагательным или после?",
+     "uz": "*Enough* qayerda turadi: sifatdan oldinmi yoki keyinmi?"
+    },
+    "why": {
+     "en": "Enough comes after the adjective, hot enough: The soup isn't hot enough.",
+     "ru": "*Enough* стоит после прилагательного, *hot enough*: *The soup isn't hot enough.*",
+     "uz": "*Enough* sifatdan keyin turadi, *hot enough*: *The soup isn't hot enough.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "too-enough.todo",
+    "difficulty": 2,
+    "stimulus": "Sorry, I'm too busy ___ (help) you now.",
+    "answer": "to help",
+    "accepted": [
+     "to help"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "for help",
+      "misconception": "en.mis.degree.enough-for-verb"
+     },
+     {
+      "pattern": "for helping",
+      "misconception": "en.mis.degree.enough-for-verb"
+     }
+    ],
+    "hint": {
+     "en": "Which little word joins the verb after too and enough?",
+     "ru": "Какое маленькое слово присоединяет глагол после *too* и *enough*?",
+     "uz": "*Too* va *enough* dan keyin feʼlni qaysi kichik soʻz ulaydi?"
+    },
+    "why": {
+     "en": "After too and enough comes to and the verb: Sorry, I'm too busy to help you now.",
+     "ru": "После *too* и *enough* идёт *to* и глагол: *Sorry, I'm too busy to help you now.*",
+     "uz": "*Too* va *enough* dan keyin *to* va feʼl keladi: *Sorry, I'm too busy to help you now.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "too-enough.todo",
+    "difficulty": 2,
+    "stimulus": "Is your brother old enough ___ (go) to school?",
+    "answer": "to go",
+    "accepted": [
+     "to go"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "for go",
+      "misconception": "en.mis.degree.enough-for-verb"
+     },
+     {
+      "pattern": "for going",
+      "misconception": "en.mis.degree.enough-for-verb"
+     }
+    ],
+    "hint": {
+     "en": "Which little word joins the verb after too and enough?",
+     "ru": "Какое маленькое слово присоединяет глагол после *too* и *enough*?",
+     "uz": "*Too* va *enough* dan keyin feʼlni qaysi kichik soʻz ulaydi?"
+    },
+    "why": {
+     "en": "After too and enough comes to and the verb: Is your brother old enough to go to school?",
+     "ru": "После *too* и *enough* идёт *to* и глагол: *Is your brother old enough to go to school?*",
+     "uz": "*Too* va *enough* dan keyin *to* va feʼl keladi: *Is your brother old enough to go to school?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "too-enough.todo",
+    "difficulty": 3,
+    "stimulus": "It was too cold ___ (swim) in the sea.",
+    "answer": "to swim",
+    "accepted": [
+     "to swim"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "for swim",
+      "misconception": "en.mis.degree.enough-for-verb"
+     },
+     {
+      "pattern": "for swimming",
+      "misconception": "en.mis.degree.enough-for-verb"
+     }
+    ],
+    "hint": {
+     "en": "Which little word joins the verb after too and enough?",
+     "ru": "Какое маленькое слово присоединяет глагол после *too* и *enough*?",
+     "uz": "*Too* va *enough* dan keyin feʼlni qaysi kichik soʻz ulaydi?"
+    },
+    "why": {
+     "en": "After too and enough comes to and the verb: It was too cold to swim in the sea.",
+     "ru": "После *too* и *enough* идёт *to* и глагол: *It was too cold to swim in the sea.*",
+     "uz": "*Too* va *enough* dan keyin *to* va feʼl keladi: *It was too cold to swim in the sea.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.pronoun.indefinite",
+  "group": "indefinite",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.indefinite.double-negative",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.55,
+     "ru": 0.55
+    },
+    "title": {
+     "en": "Two negatives",
+     "ru": "Два отрицания",
+     "uz": "Ikkita inkor"
+    },
+    "micro": {
+     "en": "One negative is enough: *I didn't see anybody* or *I saw nobody*.",
+     "ru": "Хватает одного отрицания: *I didn't see anybody* или *I saw nobody*.",
+     "uz": "Bitta inkor yetadi: *I didn't see anybody* yoki *I saw nobody*."
+    },
+    "affects": [
+     "en.gram.pronoun.indefinite"
+    ]
+   },
+   {
+    "id": "en.mis.indefinite.any-in-positive",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "Any- where some- or no- is needed",
+     "ru": "Any- вместо some- или no-",
+     "uz": "Some- yoki no- oʻrnida any-"
+    },
+    "micro": {
+     "en": "*Any-* needs *not* or a question. Here use *some-*, or *no-* if there is nobody or nothing.",
+     "ru": "*Any-* нужно *not* или вопрос. Здесь подходит *some-*, а если никого и ничего нет — *no-*.",
+     "uz": "*Any-* ga *not* yoki savol kerak. Bu yerda *some-*, hech kim yoki hech narsa boʻlmasa *no-*."
+    },
+    "affects": [
+     "en.gram.pronoun.indefinite"
+    ]
+   },
+   {
+    "id": "en.mis.indefinite.some-in-negative",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.25,
+     "ru": 0.25
+    },
+    "title": {
+     "en": "Some- after not",
+     "ru": "Some- после not",
+     "uz": "Not dan keyin some-"
+    },
+    "micro": {
+     "en": "After *not* and *never* use *any-*: *I don't want anything*.",
+     "ru": "После *not* и *never* нужно *any-*: *I don't want anything*.",
+     "uz": "*Not* va *never* dan keyin *any-* kerak: *I don't want anything*."
+    },
+    "affects": [
+     "en.gram.pronoun.indefinite"
+    ]
+   },
+   {
+    "id": "en.mis.indefinite.person-thing",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.15,
+     "ru": 0.15
+    },
+    "title": {
+     "en": "-body and -thing mixed up",
+     "ru": "Перепутаны -body и -thing",
+     "uz": "-body va -thing almashib ketgan"
+    },
+    "micro": {
+     "en": "*-body* is a person, *-thing* is a thing.",
+     "ru": "*-body* — человек, *-thing* — вещь.",
+     "uz": "*-body* — odam, *-thing* — narsa."
+    },
+    "affects": [
+     "en.gram.pronoun.indefinite"
+    ]
+   },
+   {
+    "id": "en.mis.indefinite.plural-verb",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "Plural verb after everybody",
+     "ru": "Глагол во множественном числе после everybody",
+     "uz": "Everybody dan keyin koʻplikdagi feʼl"
+    },
+    "micro": {
+     "en": "*Everybody, somebody, nobody* take the verb of *he* and *she*.",
+     "ru": "После *everybody, somebody, nobody* глагол такой же, как с *he* и *she*.",
+     "uz": "*Everybody, somebody, nobody* dan keyin feʼl *he* va *she* bilan boʻlgandek."
+    },
+    "affects": [
+     "en.gram.pronoun.indefinite"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "indefinite.neg",
+    "difficulty": 1,
+    "stimulus": "I'm not hungry. I don't want ___.",
+    "answer": "anything",
+    "options": [
+     {
+      "text": "nothing",
+      "misconception": "en.mis.indefinite.double-negative"
+     },
+     {
+      "text": "something",
+      "misconception": "en.mis.indefinite.some-in-negative"
+     }
+    ],
+    "hint": {
+     "en": "Is there already a no in the sentence: not, never?",
+     "ru": "Есть ли во фразе уже «нет»: *not, never*?",
+     "uz": "Gapda inkor allaqachon bormi: *not, never*?"
+    },
+    "why": {
+     "en": "One negative in a sentence is enough: I don't want anything.",
+     "ru": "Одного отрицания на фразу достаточно: *I don't want anything.*",
+     "uz": "Bitta gapga bitta inkor yetadi: *I don't want anything.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "indefinite.neg",
+    "difficulty": 2,
+    "stimulus": "___ knows the answer. Even the teacher isn't sure.",
+    "answer": "Nobody",
+    "options": [
+     {
+      "text": "Anybody",
+      "misconception": "en.mis.indefinite.any-in-positive"
+     },
+     {
+      "text": "Nothing",
+      "misconception": "en.mis.indefinite.person-thing"
+     }
+    ],
+    "hint": {
+     "en": "Is there already a no in the sentence: not, never?",
+     "ru": "Есть ли во фразе уже «нет»: *not, never*?",
+     "uz": "Gapda inkor allaqachon bormi: *not, never*?"
+    },
+    "why": {
+     "en": "One negative in a sentence is enough: Nobody knows the answer.",
+     "ru": "Одного отрицания на фразу достаточно: *Nobody knows the answer.*",
+     "uz": "Bitta gapga bitta inkor yetadi: *Nobody knows the answer.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "indefinite.neg",
+    "difficulty": 2,
+    "stimulus": "The lights are off. There's ___ at home.",
+    "answer": "nobody",
+    "options": [
+     {
+      "text": "anybody",
+      "misconception": "en.mis.indefinite.any-in-positive"
+     },
+     {
+      "text": "nothing",
+      "misconception": "en.mis.indefinite.person-thing"
+     }
+    ],
+    "hint": {
+     "en": "Is there already a no in the sentence: not, never?",
+     "ru": "Есть ли во фразе уже «нет»: *not, never*?",
+     "uz": "Gapda inkor allaqachon bormi: *not, never*?"
+    },
+    "why": {
+     "en": "One negative in a sentence is enough: There's nobody at home.",
+     "ru": "Одного отрицания на фразу достаточно: *There's nobody at home.*",
+     "uz": "Bitta gapga bitta inkor yetadi: *There's nobody at home.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "indefinite.some",
+    "difficulty": 1,
+    "stimulus": "There's ___ at the door. Can you open it?",
+    "answer": "somebody",
+    "options": [
+     {
+      "text": "anybody",
+      "misconception": "en.mis.indefinite.any-in-positive"
+     },
+     {
+      "text": "something",
+      "misconception": "en.mis.indefinite.person-thing"
+     }
+    ],
+    "hint": {
+     "en": "Is it a person or a thing? Does the speaker know that it is there?",
+     "ru": "Это человек или вещь? Говорящий знает, что он там есть?",
+     "uz": "Bu odammi yoki narsami? Gapiruvchi u borligini biladimi?"
+    },
+    "why": {
+     "en": "We know it is there: some-; we ask: any-. There's somebody at the door.",
+     "ru": "Знаем, что есть, — *some-*; спрашиваем — *any-*. *There's somebody at the door.*",
+     "uz": "Borligini bilamiz — *some-*; soʻraymiz — *any-*. *There's somebody at the door.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "indefinite.some",
+    "difficulty": 2,
+    "stimulus": "I have ___ for you. Close your eyes.",
+    "answer": "something",
+    "options": [
+     {
+      "text": "anything",
+      "misconception": "en.mis.indefinite.any-in-positive"
+     },
+     {
+      "text": "somebody",
+      "misconception": "en.mis.indefinite.person-thing"
+     }
+    ],
+    "hint": {
+     "en": "Is it a person or a thing? Does the speaker know that it is there?",
+     "ru": "Это человек или вещь? Говорящий знает, что он там есть?",
+     "uz": "Bu odammi yoki narsami? Gapiruvchi u borligini biladimi?"
+    },
+    "why": {
+     "en": "We know it is there: some-; we ask: any-. I have something for you.",
+     "ru": "Знаем, что есть, — *some-*; спрашиваем — *any-*. *I have something for you.*",
+     "uz": "Borligini bilamiz — *some-*; soʻraymiz — *any-*. *I have something for you.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "indefinite.sing",
+    "difficulty": 2,
+    "stimulus": "Everybody ___ here. We can start.",
+    "answer": "is",
+    "options": [
+     {
+      "text": "are",
+      "misconception": "en.mis.indefinite.plural-verb"
+     },
+     {
+      "text": "be",
+      "misconception": "en.mis.be.uninflected-base"
+     }
+    ],
+    "hint": {
+     "en": "Everybody and somebody take the same verb as he or she.",
+     "ru": "*Everybody* и *somebody* берут такой же глагол, как *he* или *she*.",
+     "uz": "*Everybody* va *somebody* feʼlni *he* yoki *she* kabi oladi."
+    },
+    "why": {
+     "en": "Everybody, somebody and nobody are singular, so is: Everybody is here.",
+     "ru": "*Everybody, somebody, nobody* — единственное число, поэтому *is*: *Everybody is here.*",
+     "uz": "*Everybody, somebody, nobody* — birlik, shuning uchun *is*: *Everybody is here.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "indefinite.neg",
+    "difficulty": 1,
+    "stimulus": "I didn't buy nothing at the market.",
+    "answer": "nothing",
+    "options": [
+     {
+      "text": "I didn't buy",
+      "misconception": "en.mis.indefinite.double-negative"
+     },
+     {
+      "text": "at the market",
+      "misconception": "en.mis.indefinite.double-negative"
+     }
+    ],
+    "hint": {
+     "en": "Is there already a no in the sentence: not, never?",
+     "ru": "Есть ли во фразе уже «нет»: *not, never*?",
+     "uz": "Gapda inkor allaqachon bormi: *not, never*?"
+    },
+    "why": {
+     "en": "One negative in a sentence is enough: I didn't buy anything at the market.",
+     "ru": "Одного отрицания на фразу достаточно: *I didn't buy anything at the market.*",
+     "uz": "Bitta gapga bitta inkor yetadi: *I didn't buy anything at the market.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "indefinite.neg",
+    "difficulty": 2,
+    "stimulus": "Nobody didn't call you this morning.",
+    "answer": "didn't call",
+    "options": [
+     {
+      "text": "you",
+      "misconception": "en.mis.indefinite.double-negative"
+     },
+     {
+      "text": "this morning",
+      "misconception": "en.mis.indefinite.double-negative"
+     }
+    ],
+    "hint": {
+     "en": "Is there already a no in the sentence: not, never?",
+     "ru": "Есть ли во фразе уже «нет»: *not, never*?",
+     "uz": "Gapda inkor allaqachon bormi: *not, never*?"
+    },
+    "why": {
+     "en": "One negative in a sentence is enough: Nobody called you this morning.",
+     "ru": "Одного отрицания на фразу достаточно: *Nobody called you this morning.*",
+     "uz": "Bitta gapga bitta inkor yetadi: *Nobody called you this morning.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "indefinite.some",
+    "difficulty": 2,
+    "stimulus": "There is anybody in the kitchen. I can hear a noise.",
+    "answer": "anybody",
+    "options": [
+     {
+      "text": "in the kitchen",
+      "misconception": "en.mis.indefinite.any-in-positive"
+     },
+     {
+      "text": "a noise",
+      "misconception": "en.mis.indefinite.any-in-positive"
+     }
+    ],
+    "hint": {
+     "en": "Is it a person or a thing? Does the speaker know that it is there?",
+     "ru": "Это человек или вещь? Говорящий знает, что он там есть?",
+     "uz": "Bu odammi yoki narsami? Gapiruvchi u borligini biladimi?"
+    },
+    "why": {
+     "en": "We know it is there: some-; we ask: any-. There is somebody in the kitchen.",
+     "ru": "Знаем, что есть, — *some-*; спрашиваем — *any-*. *There is somebody in the kitchen.*",
+     "uz": "Borligini bilamiz — *some-*; soʻraymiz — *any-*. *There is somebody in the kitchen.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "indefinite.sing",
+    "difficulty": 2,
+    "stimulus": "Somebody have left an umbrella on the bus.",
+    "answer": "have",
+    "options": [
+     {
+      "text": "an umbrella",
+      "misconception": "en.mis.indefinite.plural-verb"
+     },
+     {
+      "text": "on the bus",
+      "misconception": "en.mis.indefinite.plural-verb"
+     }
+    ],
+    "hint": {
+     "en": "Everybody and somebody take the same verb as he or she.",
+     "ru": "*Everybody* и *somebody* берут такой же глагол, как *he* или *she*.",
+     "uz": "*Everybody* va *somebody* feʼlni *he* yoki *she* kabi oladi."
+    },
+    "why": {
+     "en": "Everybody, somebody and nobody are singular, so has: Somebody has left an umbrella on the bus.",
+     "ru": "*Everybody, somebody, nobody* — единственное число, поэтому *has*: *Somebody has left an umbrella on the bus.*",
+     "uz": "*Everybody, somebody, nobody* — birlik, shuning uchun *has*: *Somebody has left an umbrella on the bus.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "indefinite.neg",
+    "difficulty": 1,
+    "stimulus": "We can't buy ___ (anything / nothing) today. The shops are closed.",
+    "answer": "anything",
+    "accepted": [
+     "anything"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "nothing",
+      "misconception": "en.mis.indefinite.double-negative"
+     },
+     {
+      "pattern": "something",
+      "misconception": "en.mis.indefinite.some-in-negative"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there already a no in the sentence: not, never?",
+     "ru": "Есть ли во фразе уже «нет»: *not, never*?",
+     "uz": "Gapda inkor allaqachon bormi: *not, never*?"
+    },
+    "why": {
+     "en": "One negative in a sentence is enough: We can't buy anything today.",
+     "ru": "Одного отрицания на фразу достаточно: *We can't buy anything today.*",
+     "uz": "Bitta gapga bitta inkor yetadi: *We can't buy anything today.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "indefinite.neg",
+    "difficulty": 2,
+    "stimulus": "She's very quiet. She never says ___ (anything / nothing).",
+    "answer": "anything",
+    "accepted": [
+     "anything"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "nothing",
+      "misconception": "en.mis.indefinite.double-negative"
+     },
+     {
+      "pattern": "something",
+      "misconception": "en.mis.indefinite.some-in-negative"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there already a no in the sentence: not, never?",
+     "ru": "Есть ли во фразе уже «нет»: *not, never*?",
+     "uz": "Gapda inkor allaqachon bormi: *not, never*?"
+    },
+    "why": {
+     "en": "One negative in a sentence is enough: She never says anything.",
+     "ru": "Одного отрицания на фразу достаточно: *She never says anything.*",
+     "uz": "Bitta gapga bitta inkor yetadi: *She never says anything.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "indefinite.neg",
+    "difficulty": 2,
+    "stimulus": "I looked in the box, but there was ___ (anything / nothing) in it.",
+    "answer": "nothing",
+    "accepted": [
+     "nothing"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "anything",
+      "misconception": "en.mis.indefinite.any-in-positive"
+     },
+     {
+      "pattern": "nobody",
+      "misconception": "en.mis.indefinite.person-thing"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there already a no in the sentence: not, never?",
+     "ru": "Есть ли во фразе уже «нет»: *not, never*?",
+     "uz": "Gapda inkor allaqachon bormi: *not, never*?"
+    },
+    "why": {
+     "en": "One negative in a sentence is enough: I looked in the box, but there was nothing in it.",
+     "ru": "Одного отрицания на фразу достаточно: *I looked in the box, but there was nothing in it.*",
+     "uz": "Bitta gapga bitta inkor yetadi: *I looked in the box, but there was nothing in it.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "indefinite.neg",
+    "difficulty": 2,
+    "stimulus": "I'm new here. I don't know ___ (anybody / nobody) in this town.",
+    "answer": "anybody",
+    "accepted": [
+     "anybody"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "nobody",
+      "misconception": "en.mis.indefinite.double-negative"
+     },
+     {
+      "pattern": "somebody",
+      "misconception": "en.mis.indefinite.some-in-negative"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there already a no in the sentence: not, never?",
+     "ru": "Есть ли во фразе уже «нет»: *not, never*?",
+     "uz": "Gapda inkor allaqachon bormi: *not, never*?"
+    },
+    "why": {
+     "en": "One negative in a sentence is enough: I don't know anybody in this town.",
+     "ru": "Одного отрицания на фразу достаточно: *I don't know anybody in this town.*",
+     "uz": "Bitta gapga bitta inkor yetadi: *I don't know anybody in this town.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "indefinite.some",
+    "difficulty": 1,
+    "stimulus": "Listen! ___ (somebody / anybody) is singing.",
+    "answer": "Somebody",
+    "accepted": [
+     "Somebody"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Anybody",
+      "misconception": "en.mis.indefinite.any-in-positive"
+     },
+     {
+      "pattern": "Something",
+      "misconception": "en.mis.indefinite.person-thing"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it a person or a thing? Does the speaker know that it is there?",
+     "ru": "Это человек или вещь? Говорящий знает, что он там есть?",
+     "uz": "Bu odammi yoki narsami? Gapiruvchi u borligini biladimi?"
+    },
+    "why": {
+     "en": "We know it is there: some-; we ask: any-. Somebody is singing.",
+     "ru": "Знаем, что есть, — *some-*; спрашиваем — *any-*. *Somebody is singing.*",
+     "uz": "Borligini bilamiz — *some-*; soʻraymiz — *any-*. *Somebody is singing.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "indefinite.some",
+    "difficulty": 2,
+    "stimulus": "I'm thirsty. I want ___ (something / anything) to drink.",
+    "answer": "something",
+    "accepted": [
+     "something"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "anything",
+      "misconception": "en.mis.indefinite.any-in-positive"
+     },
+     {
+      "pattern": "somebody",
+      "misconception": "en.mis.indefinite.person-thing"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it a person or a thing? Does the speaker know that it is there?",
+     "ru": "Это человек или вещь? Говорящий знает, что он там есть?",
+     "uz": "Bu odammi yoki narsami? Gapiruvchi u borligini biladimi?"
+    },
+    "why": {
+     "en": "We know it is there: some-; we ask: any-. I want something to drink.",
+     "ru": "Знаем, что есть, — *some-*; спрашиваем — *any-*. *I want something to drink.*",
+     "uz": "Borligini bilamiz — *some-*; soʻraymiz — *any-*. *I want something to drink.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "indefinite.some",
+    "difficulty": 2,
+    "stimulus": "Has ___ (anybody / nobody) seen my glasses? I can't find them.",
+    "answer": "anybody",
+    "accepted": [
+     "anybody",
+     "somebody"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "nobody",
+      "misconception": "en.mis.indefinite.double-negative"
+     },
+     {
+      "pattern": "anything",
+      "misconception": "en.mis.indefinite.person-thing"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it a person or a thing? Does the speaker know that it is there?",
+     "ru": "Это человек или вещь? Говорящий знает, что он там есть?",
+     "uz": "Bu odammi yoki narsami? Gapiruvchi u borligini biladimi?"
+    },
+    "why": {
+     "en": "We know it is there: some-; we ask: any-. Has anybody seen my glasses?",
+     "ru": "Знаем, что есть, — *some-*; спрашиваем — *any-*. *Has anybody seen my glasses?*",
+     "uz": "Borligini bilamiz — *some-*; soʻraymiz — *any-*. *Has anybody seen my glasses?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "indefinite.sing",
+    "difficulty": 1,
+    "stimulus": "Everybody in my family ___ (like) fish.",
+    "answer": "likes",
+    "accepted": [
+     "likes"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "like",
+      "misconception": "en.mis.indefinite.plural-verb"
+     },
+     {
+      "pattern": "are like",
+      "misconception": "en.mis.indefinite.plural-verb"
+     }
+    ],
+    "hint": {
+     "en": "Everybody and somebody take the same verb as he or she.",
+     "ru": "*Everybody* и *somebody* берут такой же глагол, как *he* или *she*.",
+     "uz": "*Everybody* va *somebody* feʼlni *he* yoki *she* kabi oladi."
+    },
+    "why": {
+     "en": "Everybody, somebody and nobody are singular, so likes: Everybody in my family likes fish.",
+     "ru": "*Everybody, somebody, nobody* — единственное число, поэтому *likes*: *Everybody in my family likes fish.*",
+     "uz": "*Everybody, somebody, nobody* — birlik, shuning uchun *likes*: *Everybody in my family likes fish.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "indefinite.sing",
+    "difficulty": 2,
+    "stimulus": "Somebody ___ (be) in the garden. Can you hear that noise?",
+    "answer": "is",
+    "accepted": [
+     "is"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "are",
+      "misconception": "en.mis.indefinite.plural-verb"
+     },
+     {
+      "pattern": "be",
+      "misconception": "en.mis.be.uninflected-base"
+     }
+    ],
+    "hint": {
+     "en": "Everybody and somebody take the same verb as he or she.",
+     "ru": "*Everybody* и *somebody* берут такой же глагол, как *he* или *she*.",
+     "uz": "*Everybody* va *somebody* feʼlni *he* yoki *she* kabi oladi."
+    },
+    "why": {
+     "en": "Everybody, somebody and nobody are singular, so is: Somebody is in the garden.",
+     "ru": "*Everybody, somebody, nobody* — единственное число, поэтому *is*: *Somebody is in the garden.*",
+     "uz": "*Everybody, somebody, nobody* — birlik, shuning uchun *is*: *Somebody is in the garden.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "indefinite.sing",
+    "difficulty": 2,
+    "stimulus": "Nobody ___ (live) in that old house.",
+    "answer": "lives",
+    "accepted": [
+     "lives"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "live",
+      "misconception": "en.mis.indefinite.plural-verb"
+     },
+     {
+      "pattern": "doesn't live",
+      "misconception": "en.mis.indefinite.double-negative"
+     }
+    ],
+    "hint": {
+     "en": "Everybody and somebody take the same verb as he or she.",
+     "ru": "*Everybody* и *somebody* берут такой же глагол, как *he* или *she*.",
+     "uz": "*Everybody* va *somebody* feʼlni *he* yoki *she* kabi oladi."
+    },
+    "why": {
+     "en": "Everybody, somebody and nobody are singular, so lives: Nobody lives in that old house.",
+     "ru": "*Everybody, somebody, nobody* — единственное число, поэтому *lives*: *Nobody lives in that old house.*",
+     "uz": "*Everybody, somebody, nobody* — birlik, shuning uchun *lives*: *Nobody lives in that old house.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.adverb.manner",
+  "group": "manner",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.adverb.adjective-for-adverb",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.5,
+     "ru": 0.25
+    },
+    "title": {
+     "en": "Adjective about an action",
+     "ru": "Прилагательное о действии",
+     "uz": "Harakat haqida sifat"
+    },
+    "micro": {
+     "en": "The word says how it is done, so it needs *-ly*: *carefully*.",
+     "ru": "Слово говорит, как это делают, поэтому нужно *-ly*: *carefully*.",
+     "uz": "Soʻz ish qanday bajarilishini aytadi, shuning uchun *-ly* kerak: *carefully*."
+    },
+    "affects": [
+     "en.gram.adverb.manner"
+    ]
+   },
+   {
+    "id": "en.mis.adverb.good-for-well",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.5,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "Good instead of well",
+     "ru": "Good вместо well",
+     "uz": "Well oʻrnida good"
+    },
+    "micro": {
+     "en": "How somebody does something is *well*: *She sings well*.",
+     "ru": "О том, как делают, говорят *well*: *She sings well*.",
+     "uz": "Qanday bajarilishi haqida *well* deyiladi: *She sings well*."
+    },
+    "affects": [
+     "en.gram.adverb.manner"
+    ]
+   },
+   {
+    "id": "en.mis.adverb.adverb-for-adjective",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.25,
+     "ru": 0.25
+    },
+    "title": {
+     "en": "Adverb before a noun",
+     "ru": "Наречие перед существительным",
+     "uz": "Ot oldida ravish"
+    },
+    "micro": {
+     "en": "The word describes a thing or a person, so no *-ly*: *a quick answer*.",
+     "ru": "Слово описывает вещь или человека, поэтому без *-ly*: *a quick answer*.",
+     "uz": "Soʻz narsa yoki odamni tasvirlaydi, shuning uchun *-ly* siz: *a quick answer*."
+    },
+    "affects": [
+     "en.gram.adverb.manner"
+    ]
+   },
+   {
+    "id": "en.mis.adverb.hardly",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "Hardly, fastly",
+     "ru": "Hardly, fastly",
+     "uz": "Hardly, fastly"
+    },
+    "micro": {
+     "en": "*Hard* and *fast* don't change: *work hard, run fast*.",
+     "ru": "*Hard* и *fast* не меняются: *work hard, run fast*.",
+     "uz": "*Hard* va *fast* oʻzgarmaydi: *work hard, run fast*."
+    },
+    "affects": [
+     "en.gram.adverb.manner"
+    ]
+   },
+   {
+    "id": "en.mis.adverb.between-verb-object",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.45
+    },
+    "title": {
+     "en": "Adverb between the verb and its object",
+     "ru": "Наречие между глаголом и дополнением",
+     "uz": "Feʼl va toʻldiruvchi orasida ravish"
+    },
+    "micro": {
+     "en": "Nothing stands between the verb and its object: *speak English well*.",
+     "ru": "Между глаголом и дополнением ничего не ставят: *speak English well*.",
+     "uz": "Feʼl bilan toʻldiruvchi orasiga hech narsa qoʻyilmaydi: *speak English well*."
+    },
+    "affects": [
+     "en.gram.adverb.manner"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "manner.how",
+    "difficulty": 1,
+    "stimulus": "She sings ___. I love her voice.",
+    "answer": "beautifully",
+    "options": [
+     {
+      "text": "beautiful",
+      "misconception": "en.mis.adverb.adjective-for-adverb"
+     },
+     {
+      "text": "very beautiful",
+      "misconception": "en.mis.adverb.adjective-for-adverb"
+     }
+    ],
+    "hint": {
+     "en": "What does the word describe: a person or a thing, or how something is done?",
+     "ru": "Что описывает слово: человека или вещь или то, как это делают?",
+     "uz": "Soʻz nimani tasvirlaydi: odam yoki narsanimi yoki ish qanday bajarilishinimi?"
+    },
+    "why": {
+     "en": "A thing or a person takes the plain word, an action takes -ly: She sings beautifully.",
+     "ru": "О вещи и человеке — простая форма, о действии — с *-ly*: *She sings beautifully.*",
+     "uz": "Narsa va odam haqida oddiy shakl, harakat haqida *-ly* bilan: *She sings beautifully.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "manner.how",
+    "difficulty": 2,
+    "stimulus": "He's a ___ driver.",
+    "answer": "careful",
+    "options": [
+     {
+      "text": "carefully",
+      "misconception": "en.mis.adverb.adverb-for-adjective"
+     },
+     {
+      "text": "very carefully",
+      "misconception": "en.mis.adverb.adverb-for-adjective"
+     }
+    ],
+    "hint": {
+     "en": "What does the word describe: a person or a thing, or how something is done?",
+     "ru": "Что описывает слово: человека или вещь или то, как это делают?",
+     "uz": "Soʻz nimani tasvirlaydi: odam yoki narsanimi yoki ish qanday bajarilishinimi?"
+    },
+    "why": {
+     "en": "A thing or a person takes the plain word, an action takes -ly: He's a careful driver.",
+     "ru": "О вещи и человеке — простая форма, о действии — с *-ly*: *He's a careful driver.*",
+     "uz": "Narsa va odam haqida oddiy shakl, harakat haqida *-ly* bilan: *He's a careful driver.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "manner.well",
+    "difficulty": 1,
+    "stimulus": "My sister speaks French very ___.",
+    "answer": "well",
+    "options": [
+     {
+      "text": "good",
+      "misconception": "en.mis.adverb.good-for-well"
+     },
+     {
+      "text": "goodly",
+      "misconception": "en.mis.adverb.good-for-well"
+     }
+    ],
+    "hint": {
+     "en": "Is it about a thing or about an action? Good and well share the work.",
+     "ru": "Речь о вещи или о действии? *Good* и *well* делят работу.",
+     "uz": "Gap narsa haqidami yoki harakat haqidami? *Good* va *well* ishni boʻlib oladi."
+    },
+    "why": {
+     "en": "Good is about a thing, well is about an action: My sister speaks French very well.",
+     "ru": "*Good* — о вещи, *well* — о действии: *My sister speaks French very well.*",
+     "uz": "*Good* — narsa haqida, *well* — harakat haqida: *My sister speaks French very well.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "manner.well",
+    "difficulty": 2,
+    "stimulus": "I didn't sleep ___ last night.",
+    "answer": "well",
+    "options": [
+     {
+      "text": "good",
+      "misconception": "en.mis.adverb.good-for-well"
+     },
+     {
+      "text": "very good",
+      "misconception": "en.mis.adverb.good-for-well"
+     }
+    ],
+    "hint": {
+     "en": "Is it about a thing or about an action? Good and well share the work.",
+     "ru": "Речь о вещи или о действии? *Good* и *well* делят работу.",
+     "uz": "Gap narsa haqidami yoki harakat haqidami? *Good* va *well* ishni boʻlib oladi."
+    },
+    "why": {
+     "en": "Good is about a thing, well is about an action: I didn't sleep well last night.",
+     "ru": "*Good* — о вещи, *well* — о действии: *I didn't sleep well last night.*",
+     "uz": "*Good* — narsa haqida, *well* — harakat haqida: *I didn't sleep well last night.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "manner.hard",
+    "difficulty": 2,
+    "stimulus": "He works very ___, six days a week.",
+    "answer": "hard",
+    "options": [
+     {
+      "text": "hardly",
+      "misconception": "en.mis.adverb.hardly"
+     },
+     {
+      "text": "heavy",
+      "misconception": "en.mis.adverb.adjective-for-adverb"
+     }
+    ],
+    "hint": {
+     "en": "Some words are the same in both roles. Is this one of them?",
+     "ru": "Некоторые слова одинаковы в обеих ролях. Это одно из них?",
+     "uz": "Baʼzi soʻzlar ikkala vazifada bir xil. Bu ulardan birimi?"
+    },
+    "why": {
+     "en": "Hard and fast don't change: He works very hard, six days a week.",
+     "ru": "*Hard* и *fast* не меняются: *He works very hard, six days a week.*",
+     "uz": "*Hard* va *fast* oʻzgarmaydi: *He works very hard, six days a week.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "manner.order",
+    "difficulty": 3,
+    "stimulus": "You speak ___!",
+    "answer": "English very well",
+    "options": [
+     {
+      "text": "very well English",
+      "misconception": "en.mis.adverb.between-verb-object"
+     },
+     {
+      "text": "English very good",
+      "misconception": "en.mis.adverb.good-for-well"
+     }
+    ],
+    "hint": {
+     "en": "What may stand between a verb and its object?",
+     "ru": "Что может стоять между глаголом и дополнением?",
+     "uz": "Feʼl bilan toʻldiruvchi orasida nima turishi mumkin?"
+    },
+    "why": {
+     "en": "The object comes right after the verb, how it is done goes to the end: You speak English very well!",
+     "ru": "Дополнение идёт сразу за глаголом, а «как» — в конце: *You speak English very well!*",
+     "uz": "Toʻldiruvchi feʼldan keyin darhol, *qanday* esa oxirida keladi: *You speak English very well!*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "manner.how",
+    "difficulty": 1,
+    "stimulus": "Please read the text careful.",
+    "answer": "careful",
+    "options": [
+     {
+      "text": "Please",
+      "misconception": "en.mis.adverb.adjective-for-adverb"
+     },
+     {
+      "text": "the text",
+      "misconception": "en.mis.adverb.adjective-for-adverb"
+     }
+    ],
+    "hint": {
+     "en": "What does the word describe: a person or a thing, or how something is done?",
+     "ru": "Что описывает слово: человека или вещь или то, как это делают?",
+     "uz": "Soʻz nimani tasvirlaydi: odam yoki narsanimi yoki ish qanday bajarilishinimi?"
+    },
+    "why": {
+     "en": "A thing or a person takes the plain word, an action takes -ly: Please read the text carefully.",
+     "ru": "О вещи и человеке — простая форма, о действии — с *-ly*: *Please read the text carefully.*",
+     "uz": "Narsa va odam haqida oddiy shakl, harakat haqida *-ly* bilan: *Please read the text carefully.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "manner.how",
+    "difficulty": 2,
+    "stimulus": "We had a quickly lunch between two lessons.",
+    "answer": "quickly",
+    "options": [
+     {
+      "text": "We had",
+      "misconception": "en.mis.adverb.adverb-for-adjective"
+     },
+     {
+      "text": "two lessons",
+      "misconception": "en.mis.adverb.adverb-for-adjective"
+     }
+    ],
+    "hint": {
+     "en": "What does the word describe: a person or a thing, or how something is done?",
+     "ru": "Что описывает слово: человека или вещь или то, как это делают?",
+     "uz": "Soʻz nimani tasvirlaydi: odam yoki narsanimi yoki ish qanday bajarilishinimi?"
+    },
+    "why": {
+     "en": "A thing or a person takes the plain word, an action takes -ly: We had a quick lunch between two lessons.",
+     "ru": "О вещи и человеке — простая форма, о действии — с *-ly*: *We had a quick lunch between two lessons.*",
+     "uz": "Narsa va odam haqida oddiy shakl, harakat haqida *-ly* bilan: *We had a quick lunch between two lessons.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "manner.well",
+    "difficulty": 1,
+    "stimulus": "Our team played good, but we lost.",
+    "answer": "good",
+    "options": [
+     {
+      "text": "Our team",
+      "misconception": "en.mis.adverb.good-for-well"
+     },
+     {
+      "text": "we lost",
+      "misconception": "en.mis.adverb.good-for-well"
+     }
+    ],
+    "hint": {
+     "en": "Is it about a thing or about an action? Good and well share the work.",
+     "ru": "Речь о вещи или о действии? *Good* и *well* делят работу.",
+     "uz": "Gap narsa haqidami yoki harakat haqidami? *Good* va *well* ishni boʻlib oladi."
+    },
+    "why": {
+     "en": "Good is about a thing, well is about an action: Our team played well, but we lost.",
+     "ru": "*Good* — о вещи, *well* — о действии: *Our team played well, but we lost.*",
+     "uz": "*Good* — narsa haqida, *well* — harakat haqida: *Our team played well, but we lost.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "manner.order",
+    "difficulty": 3,
+    "stimulus": "I like very much this song, and my sister likes it too.",
+    "answer": "very much this song",
+    "options": [
+     {
+      "text": "I like",
+      "misconception": "en.mis.adverb.between-verb-object"
+     },
+     {
+      "text": "my sister",
+      "misconception": "en.mis.adverb.between-verb-object"
+     }
+    ],
+    "hint": {
+     "en": "What may stand between a verb and its object?",
+     "ru": "Что может стоять между глаголом и дополнением?",
+     "uz": "Feʼl bilan toʻldiruvchi orasida nima turishi mumkin?"
+    },
+    "why": {
+     "en": "The object comes right after the verb, how it is done goes to the end: I like this song very much, and my sister likes it too.",
+     "ru": "Дополнение идёт сразу за глаголом, а «как» — в конце: *I like this song very much, and my sister likes it too.*",
+     "uz": "Toʻldiruvchi feʼldan keyin darhol, *qanday* esa oxirida keladi: *I like this song very much, and my sister likes it too.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "manner.how",
+    "difficulty": 1,
+    "stimulus": "He closed the door ___ (quiet) because the baby was asleep.",
+    "answer": "quietly",
+    "accepted": [
+     "quietly"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "quiet",
+      "misconception": "en.mis.adverb.adjective-for-adverb"
+     },
+     {
+      "pattern": "very quiet",
+      "misconception": "en.mis.adverb.adjective-for-adverb"
+     }
+    ],
+    "hint": {
+     "en": "What does the word describe: a person or a thing, or how something is done?",
+     "ru": "Что описывает слово: человека или вещь или то, как это делают?",
+     "uz": "Soʻz nimani tasvirlaydi: odam yoki narsanimi yoki ish qanday bajarilishinimi?"
+    },
+    "why": {
+     "en": "A thing or a person takes the plain word, an action takes -ly: He closed the door quietly because the baby was asleep.",
+     "ru": "О вещи и человеке — простая форма, о действии — с *-ly*: *He closed the door quietly because the baby was asleep.*",
+     "uz": "Narsa va odam haqida oddiy shakl, harakat haqida *-ly* bilan: *He closed the door quietly because the baby was asleep.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "manner.how",
+    "difficulty": 1,
+    "stimulus": "The children are playing ___ (happy) in the yard.",
+    "answer": "happily",
+    "accepted": [
+     "happily"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "happy",
+      "misconception": "en.mis.adverb.adjective-for-adverb"
+     },
+     {
+      "pattern": "very happy",
+      "misconception": "en.mis.adverb.adjective-for-adverb"
+     }
+    ],
+    "hint": {
+     "en": "What does the word describe: a person or a thing, or how something is done?",
+     "ru": "Что описывает слово: человека или вещь или то, как это делают?",
+     "uz": "Soʻz nimani tasvirlaydi: odam yoki narsanimi yoki ish qanday bajarilishinimi?"
+    },
+    "why": {
+     "en": "A thing or a person takes the plain word, an action takes -ly: The children are playing happily in the yard.",
+     "ru": "О вещи и человеке — простая форма, о действии — с *-ly*: *The children are playing happily in the yard.*",
+     "uz": "Narsa va odam haqida oddiy shakl, harakat haqida *-ly* bilan: *The children are playing happily in the yard.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "manner.how",
+    "difficulty": 2,
+    "stimulus": "It's snowing ___ (heavy). Drive slowly!",
+    "answer": "heavily",
+    "accepted": [
+     "heavily"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "heavy",
+      "misconception": "en.mis.adverb.adjective-for-adverb"
+     },
+     {
+      "pattern": "very heavy",
+      "misconception": "en.mis.adverb.adjective-for-adverb"
+     }
+    ],
+    "hint": {
+     "en": "What does the word describe: a person or a thing, or how something is done?",
+     "ru": "Что описывает слово: человека или вещь или то, как это делают?",
+     "uz": "Soʻz nimani tasvirlaydi: odam yoki narsanimi yoki ish qanday bajarilishinimi?"
+    },
+    "why": {
+     "en": "A thing or a person takes the plain word, an action takes -ly: It's snowing heavily.",
+     "ru": "О вещи и человеке — простая форма, о действии — с *-ly*: *It's snowing heavily.*",
+     "uz": "Narsa va odam haqida oddiy shakl, harakat haqida *-ly* bilan: *It's snowing heavily.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "manner.how",
+    "difficulty": 2,
+    "stimulus": "I asked her a question, and she gave me a ___ (quick) answer.",
+    "answer": "quick",
+    "accepted": [
+     "quick"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "quickly",
+      "misconception": "en.mis.adverb.adverb-for-adjective"
+     },
+     {
+      "pattern": "very quickly",
+      "misconception": "en.mis.adverb.adverb-for-adjective"
+     }
+    ],
+    "hint": {
+     "en": "What does the word describe: a person or a thing, or how something is done?",
+     "ru": "Что описывает слово: человека или вещь или то, как это делают?",
+     "uz": "Soʻz nimani tasvirlaydi: odam yoki narsanimi yoki ish qanday bajarilishinimi?"
+    },
+    "why": {
+     "en": "A thing or a person takes the plain word, an action takes -ly: I asked her a question, and she gave me a quick answer.",
+     "ru": "О вещи и человеке — простая форма, о действии — с *-ly*: *I asked her a question, and she gave me a quick answer.*",
+     "uz": "Narsa va odam haqida oddiy shakl, harakat haqida *-ly* bilan: *I asked her a question, and she gave me a quick answer.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "manner.how",
+    "difficulty": 2,
+    "stimulus": "She opened the letter ___ (nervous).",
+    "answer": "nervously",
+    "accepted": [
+     "nervously"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "nervous",
+      "misconception": "en.mis.adverb.adjective-for-adverb"
+     },
+     {
+      "pattern": "very nervous",
+      "misconception": "en.mis.adverb.adjective-for-adverb"
+     }
+    ],
+    "hint": {
+     "en": "What does the word describe: a person or a thing, or how something is done?",
+     "ru": "Что описывает слово: человека или вещь или то, как это делают?",
+     "uz": "Soʻz nimani tasvirlaydi: odam yoki narsanimi yoki ish qanday bajarilishinimi?"
+    },
+    "why": {
+     "en": "A thing or a person takes the plain word, an action takes -ly: She opened the letter nervously.",
+     "ru": "О вещи и человеке — простая форма, о действии — с *-ly*: *She opened the letter nervously.*",
+     "uz": "Narsa va odam haqida oddiy shakl, harakat haqida *-ly* bilan: *She opened the letter nervously.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "manner.well",
+    "difficulty": 1,
+    "stimulus": "Can your brother cook ___ (good)?",
+    "answer": "well",
+    "accepted": [
+     "well"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "good",
+      "misconception": "en.mis.adverb.good-for-well"
+     },
+     {
+      "pattern": "goodly",
+      "misconception": "en.mis.adverb.good-for-well"
+     }
+    ],
+    "hint": {
+     "en": "Is it about a thing or about an action? Good and well share the work.",
+     "ru": "Речь о вещи или о действии? *Good* и *well* делят работу.",
+     "uz": "Gap narsa haqidami yoki harakat haqidami? *Good* va *well* ishni boʻlib oladi."
+    },
+    "why": {
+     "en": "Good is about a thing, well is about an action: Can your brother cook well?",
+     "ru": "*Good* — о вещи, *well* — о действии: *Can your brother cook well?*",
+     "uz": "*Good* — narsa haqida, *well* — harakat haqida: *Can your brother cook well?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "manner.well",
+    "difficulty": 2,
+    "stimulus": "This is a ___ (good) photo of you.",
+    "answer": "good",
+    "accepted": [
+     "good"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "well",
+      "misconception": "en.mis.adverb.adverb-for-adjective"
+     },
+     {
+      "pattern": "goodly",
+      "misconception": "en.mis.adverb.adverb-for-adjective"
+     }
+    ],
+    "hint": {
+     "en": "Is it about a thing or about an action? Good and well share the work.",
+     "ru": "Речь о вещи или о действии? *Good* и *well* делят работу.",
+     "uz": "Gap narsa haqidami yoki harakat haqidami? *Good* va *well* ishni boʻlib oladi."
+    },
+    "why": {
+     "en": "Good is about a thing, well is about an action: This is a good photo of you.",
+     "ru": "*Good* — о вещи, *well* — о действии: *This is a good photo of you.*",
+     "uz": "*Good* — narsa haqida, *well* — harakat haqida: *This is a good photo of you.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "manner.well",
+    "difficulty": 2,
+    "stimulus": "I know her very ___ (good). We went to school together.",
+    "answer": "well",
+    "accepted": [
+     "well"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "good",
+      "misconception": "en.mis.adverb.good-for-well"
+     },
+     {
+      "pattern": "goodly",
+      "misconception": "en.mis.adverb.good-for-well"
+     }
+    ],
+    "hint": {
+     "en": "Is it about a thing or about an action? Good and well share the work.",
+     "ru": "Речь о вещи или о действии? *Good* и *well* делят работу.",
+     "uz": "Gap narsa haqidami yoki harakat haqidami? *Good* va *well* ishni boʻlib oladi."
+    },
+    "why": {
+     "en": "Good is about a thing, well is about an action: I know her very well.",
+     "ru": "*Good* — о вещи, *well* — о действии: *I know her very well.*",
+     "uz": "*Good* — narsa haqida, *well* — harakat haqida: *I know her very well.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "manner.hard",
+    "difficulty": 2,
+    "stimulus": "She studied ___ (hard) for the exam and passed it.",
+    "answer": "hard",
+    "accepted": [
+     "hard"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "hardly",
+      "misconception": "en.mis.adverb.hardly"
+     },
+     {
+      "pattern": "very hardly",
+      "misconception": "en.mis.adverb.hardly"
+     }
+    ],
+    "hint": {
+     "en": "Some words are the same in both roles. Is this one of them?",
+     "ru": "Некоторые слова одинаковы в обеих ролях. Это одно из них?",
+     "uz": "Baʼzi soʻzlar ikkala vazifada bir xil. Bu ulardan birimi?"
+    },
+    "why": {
+     "en": "Hard and fast don't change: She studied hard for the exam and passed it.",
+     "ru": "*Hard* и *fast* не меняются: *She studied hard for the exam and passed it.*",
+     "uz": "*Hard* va *fast* oʻzgarmaydi: *She studied hard for the exam and passed it.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "manner.hard",
+    "difficulty": 2,
+    "stimulus": "Don't eat so ___ (fast)!",
+    "answer": "fast",
+    "accepted": [
+     "fast"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "fastly",
+      "misconception": "en.mis.adverb.hardly"
+     },
+     {
+      "pattern": "very fastly",
+      "misconception": "en.mis.adverb.hardly"
+     }
+    ],
+    "hint": {
+     "en": "Some words are the same in both roles. Is this one of them?",
+     "ru": "Некоторые слова одинаковы в обеих ролях. Это одно из них?",
+     "uz": "Baʼzi soʻzlar ikkala vazifada bir xil. Bu ulardan birimi?"
+    },
+    "why": {
+     "en": "Hard and fast don't change: Don't eat so fast!",
+     "ru": "*Hard* и *fast* не меняются: *Don't eat so fast!*",
+     "uz": "*Hard* va *fast* oʻzgarmaydi: *Don't eat so fast!*"
+    }
+   }
+  ]
+ }
+]

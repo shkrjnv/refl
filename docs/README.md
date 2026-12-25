@@ -23,6 +23,7 @@
 | 16-vocabulary-library-notes-graph.md | Batch 4: lexical layer and personal words, library and books A1–C1, knowledge map, offline notes and bookmarks, Sendo, new events and rollout order | — |
 | 17-grammar-map.md | карта грамматики: 65 тем до B1 в десяти партиях, пререквизиты, трудности для uz и ru, черновой список B2–C1 | — |
 | 18-writing-topics.md | как писать темы и задания: на какие учебники опираться, что из них брать, что обязательно своё, проверка на дословные повторы | — |
+| 19-checking-tasks.md | проверка заданий другой моделью: порядок, запрос целиком, строгость, пробный запуск, чего она не даёт | — |
 | [ARCHITECTURE_STATUS.md](ARCHITECTURE_STATUS.md) | implementation map: system data flows, schema-2 event set, module status across core/wasm/server/tools/content/web, quality gates and deferred gaps | — |
 
 **README.md в корне — на английском** (публичное лицо репозитория); спецификации в `docs/` — на русском. **README дополняется вместе со спекой:** всё, что появляется в `docs/` как сделанное или запланированное, в том же изменении отражается в README.
