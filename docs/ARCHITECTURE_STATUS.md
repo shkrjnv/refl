@@ -157,8 +157,10 @@ unless `just book-relock` is run explicitly.
   files under `/reference/`, opens on a tapped reader word that has no card.
 - 6,872 recordings (`content/audio/words`, `tools/speech`, 31 MB) cover the
   bank and the catalogue except 19 words; the reader finds them through the
-  reference dictionary, and a saved word keeps its own. 59 of
-  the 61 words get more example sentences from the tasks, 52 at least three.
+  reference dictionary, and a saved word keeps its own. 142,953 more, the
+  words of the reference dictionary, are in the release `dictionary-audio-1`
+  (1 GB, `nix build .#dictionary-audio`), served by nginx; 65,007 of them are
+  read from the spelling and marked so. 59 of the 61 words get more example sentences from the tasks, 52 at least three.
 - Three public-domain graded readers at A1, A2 and B1 (`book.aesop-lion-mouse`,
   `book.aesop-north-wind-sun`, `book.ohenry-gift-magi`), compiled with stable
   chapter/paragraph/sentence/token ids and attributed in `THIRD_PARTY.md`.

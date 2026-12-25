@@ -131,6 +131,17 @@ in
       description = "The built static web client (a directory with index.html).";
     };
 
+    dictionaryAudio = mkOption {
+      type = types.nullOr types.package;
+      default = self.packages.${pkgs.stdenv.hostPlatform.system}.dictionary-audio;
+      defaultText = lib.literalExpression "self.packages.\${system}.dictionary-audio";
+      description = ''
+        Recordings of the reference dictionary (docs/05, «Озвучка»), about a
+        gigabyte. Without them the client has the words of the catalogue only,
+        and a tap on another word's button says that there is no sound.
+      '';
+    };
+
     domain = mkOption {
       type = types.str;
       example = "refl.example";
@@ -583,6 +594,12 @@ in
             extraConfig = ''
               add_header Cache-Control "public, max-age=604800";
               try_files $uri =404;
+            '';
+          };
+          "/audio/dictionary/" = mkIf (cfg.dictionaryAudio != null) {
+            alias = "${cfg.dictionaryAudio}/";
+            extraConfig = ''
+              add_header Cache-Control "public, max-age=604800";
             '';
           };
           "= /index.html" = {

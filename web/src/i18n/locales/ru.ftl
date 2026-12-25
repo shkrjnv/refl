@@ -712,6 +712,7 @@ reader-word-card = Карточка слова
 reader-word-card-close = Закрыть карточку слова
 reader-word-example = Пример
 reader-not-in-dictionary = Этого слова нет в банке курса. Добавьте его со своим определением.
+reader-word-guess = Прочитано по написанию, не проверено
 reader-reference-title = Значения из открытого словаря, refl их не проверял
 reader-reference-more = Показать ещё: { $count }
 reader-reference-loading = Ищем слово…

@@ -72,4 +72,4 @@ The Octanove C1/C2 list published beside CEFR-J is CC BY-SA 4.0 and is not used.
 
 ## Word recordings
 
-`content/audio/words/*.mp3` are spoken by [Kokoro v1.0](https://huggingface.co/hexgrad/Kokoro-82M) (weights: Apache-2.0), voice `af_heart`, through [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) (MIT). They are checked with [Whisper](https://github.com/openai/whisper) base.en and small.en (MIT) through [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Apache-2.0). None of these is shipped; only the recordings are.
+`content/audio/words/*.mp3` and the release `dictionary-audio-1` are spoken by [Kokoro v1.0](https://huggingface.co/hexgrad/Kokoro-82M) (weights: Apache-2.0), voice `af_heart`, through [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) (MIT). They are checked with [Whisper](https://github.com/openai/whisper) base.en and small.en (MIT) through [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Apache-2.0). None of these is shipped; only the recordings are.

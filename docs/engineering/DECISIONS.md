@@ -427,6 +427,7 @@
 
 ## 2026-12-24 — pace by recall, history on the device, word catalogue
 
+- **Dictionary recordings are a release, not git.** 142,953 files, a gigabyte: `dictionary-audio-1`, pinned by hash in `flake.nix` and served by nginx from `/audio/dictionary/`. The reference is built from the list alone, so a client build does not fetch the sound. 1,820 words were not recognised and have no button; 65,007 readings are guesses from the spelling and say so.
 - **Planner `session-prototype-9`.** The pace compared the share of correct answers with a recall target; slips and guesses are now taken out, the bar is 0.7, and at the fast pace only topics whose predicted recall is below 0.95 are practised before the next topic opens. Pre-registered as `tools/sim/bench/validation-v11`, all conditions held.
 - **The browser planned with an empty history.** `core-wasm` passed `History::default()`, so the pace, the 14-day rest of item families and the audit probes worked only in the simulator. The spaced retrievals are now part of the state (`knowledge-v1.8`), and the rest of the history travels in the snapshot.
 - **Refold.** A snapshot carries the key of its fold (model and parameters, `fold_version` of the bundle). At sync a foreign key, or an event older than the snapshot, resets the cursor to 0: the device keeps only the events after its snapshot, so a fold from scratch needs the log from the server. Before, a late event from a second device was folded over the compacted log and the older progress was lost on that device.

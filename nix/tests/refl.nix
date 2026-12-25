@@ -31,6 +31,11 @@ pkgs.testers.nixosTest {
         # Created below with the bootstrap admin; the operator command reads
         # the same environment as the server.
         environmentFile = "/var/lib/refl-secrets/refl.env";
+        # One file in place of the archive.
+        dictionaryAudio = pkgs.runCommand "dictionary-audio-test" { } ''
+          mkdir -p $out/ab
+          echo sound > $out/ab/abacus.mp3
+        '';
         nginx.enableACME = false;
         nginx.forceSSL = false;
       };
@@ -57,6 +62,9 @@ pkgs.testers.nixosTest {
     machine.succeed(
         "curl -fsS http://127.0.0.1/ | grep -q '<div id=\"root\"></div>'"
     )
+    machine.succeed("curl -fsS http://127.0.0.1/audio/dictionary/ab/abacus.mp3 | grep -q sound")
+    # A missing recording is not a page of the app.
+    machine.fail("curl -fsS http://127.0.0.1/audio/dictionary/ab/none.mp3")
     # import-bundle ran in ExecStartPre and activated the bench content.
     machine.succeed(
         "curl -fsS http://127.0.0.1/v1/content/active | grep -q '${bench.content_version}'"

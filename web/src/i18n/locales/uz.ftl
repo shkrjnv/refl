@@ -698,6 +698,7 @@ reader-word-card = Soʻz kartasi
 reader-word-card-close = Soʻz kartasini yopish
 reader-word-example = Misol
 reader-not-in-dictionary = Bu soʻz kurs bankida yoʻq. Uni oʻz taʼrifingiz bilan qoʻshing.
+reader-word-guess = Yozilishiga qarab oʻqilgan, tekshirilmagan
 reader-reference-title = Ochiq lugʻatdagi maʼnolar, refl ularni tekshirmagan
 reader-reference-more = Yana { $count } ta
 reader-reference-loading = Soʻz qidirilmoqda…

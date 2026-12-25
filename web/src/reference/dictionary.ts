@@ -28,6 +28,8 @@ export interface Pronunciation {
   pos: string[];
   /** Other parts of speech sound differently. */
   only?: boolean;
+  /** Read from the spelling: a rare word that no source transcribes. */
+  guess?: boolean;
 }
 
 interface ReferenceEntry {

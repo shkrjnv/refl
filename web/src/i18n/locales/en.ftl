@@ -701,6 +701,7 @@ reader-word-card = Word card
 reader-word-card-close = Close word card
 reader-word-example = Example
 reader-not-in-dictionary = This word is not in the course bank. Add it with your own definition.
+reader-word-guess = Read from the spelling, not checked
 reader-reference-title = Meanings from an open dictionary. refl has not checked them.
 reader-reference-more = Show { $count } more
 reader-reference-loading = Looking the word up…
