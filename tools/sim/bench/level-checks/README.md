@@ -77,3 +77,25 @@ The checks are on by default only if, under each of the four true learners:
 
 The thresholds are those of the first decision. If this one misses too, the
 checks stay off and there is no third reading.
+
+---
+
+## Results, seed 14: accepted
+
+Full table: [`results-seed14.md`](results-seed14.md). Off → on.
+
+1. **Holds.** Over 70% known, lessons on known topics: hetero 22.8 → 14.2,
+   bkt 21.4 → 10.3, actr 22.0 → 13.8, wrong-graph 21.3 → 10.0 (−37 to −53%).
+2. **Holds.** Unknown topics met in the first 100 answers fall in no group.
+3. **Holds.** The largest loss is 0.001; actr over 70% gains 0.040 over
+   unknown topics.
+4. **Holds.** Under 40% known, 1–5% start at 1.5 or higher.
+
+**Decision: the checks are on by default from `session-prototype-10`.**
+
+What stays weak: 15–32% of the learners who know over 70% still start below
+1.5, and even with the checks they see 10–14 lessons on topics they knew: a
+slip in the check, a low start level, or a topic forgotten since. The share of
+early answers on known topics hardly moves (0.82 → 0.81 under bkt), because
+the bank has almost nothing above A1. That is a matter of content, not of the
+planner. Synthetic learners; no claim about people.
