@@ -272,6 +272,12 @@ review:
 read name="Hara":
     tools/review-topics.sh {{name}}
 
+# Make today's issue of the magazine into target/magazine (docs/16, «Журнал»); GitHub Actions does it daily
+magazine: content
+    cargo build --locked --quiet -p book-build
+    nix shell nixpkgs#python3 --command python3 -m unittest discover tools/magazine/tests
+    nix shell nixpkgs#python3 --command python3 tools/magazine/magazine.py target/magazine --book-build "${CARGO_TARGET_DIR:-target}/debug/book-build"
+
 # Text of the reference books in refs/ (PDF to .txt, scans are recognised); see docs/18
 refs-text:
     nix shell nixpkgs#poppler-utils nixpkgs#tesseract --command tools/refs-check/extract.sh refs

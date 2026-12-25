@@ -13,6 +13,11 @@ const proxy = {
     target: apiTarget,
     changeOrigin: true,
   },
+  // On a server nginx has its own copy of this branch (nix/module.nix).
+  "/magazine": {
+    target: "https://raw.githubusercontent.com/shkrjnv/refl",
+    changeOrigin: true,
+  },
 };
 
 export default defineConfig({

@@ -717,6 +717,7 @@ library-title = Библиотека
 library-note = Живые правила, ловушки L1 и ваши книги с вашим покрытием.
 library-tabs-label = Разделы библиотеки
 library-tab-books = Книги
+library-tab-magazine = Журнал
 library-tab-reference = Грамматика
 library-tab-traps = Ловушки L1
 library-coverage = Понятно { $percent }%
@@ -1007,3 +1008,11 @@ reader-chapter-position = Глава { $chapter } из { $total }
 reader-page-prev = Предыдущая страница
 reader-page-next = Следующая страница
 reader-next-chapter = Следующая глава
+
+# The daily magazine (docs/16, «Журнал»)
+magazine-note = Каждый день новые статьи на английском. Они из открытых источников, refl их не проверял.
+magazine-article = · { $section } · { $source } · { $minutes } мин
+magazine-open = Читать выпуск
+magazine-unavailable = Журнал не загрузился. Проверьте связь; открытые раньше выпуски остаются на устройстве.
+magazine-empty = Выпусков пока нет. Первый появится в течение суток.
+magazine-retry = Повторить

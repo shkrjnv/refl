@@ -142,6 +142,16 @@ in
       '';
     };
 
+    magazine = {
+      enable = mkEnableOption "the daily magazine (docs/16, «Журнал»): a copy of the branch `magazine`, refreshed every hour";
+
+      repository = mkOption {
+        type = types.str;
+        default = "https://github.com/shkrjnv/refl.git";
+        description = "The repository whose branch `magazine` holds the issues.";
+      };
+    };
+
     domain = mkOption {
       type = types.str;
       example = "refl.example";
@@ -526,23 +536,20 @@ in
       };
     };
 
-    systemd.timers = mkIf cfg.backup.enable {
-      pgbackrest-full = {
-        wantedBy = [ "timers.target" ];
-        timerConfig = {
-          OnCalendar = "Sun *-*-* 02:00:00";
-          Persistent = true;
-          RandomizedDelaySec = "30m";
-        };
+    systemd.timers.pgbackrest-full = mkIf cfg.backup.enable {
+      wantedBy = [ "timers.target" ];
+      timerConfig = {
+        OnCalendar = "Sun *-*-* 02:00:00";
+        Persistent = true;
+        RandomizedDelaySec = "30m";
       };
-
-      pgbackrest-diff = {
-        wantedBy = [ "timers.target" ];
-        timerConfig = {
-          OnCalendar = "*-*-* 04:00:00";
-          Persistent = true;
-          RandomizedDelaySec = "30m";
-        };
+    };
+    systemd.timers.pgbackrest-diff = mkIf cfg.backup.enable {
+      wantedBy = [ "timers.target" ];
+      timerConfig = {
+        OnCalendar = "*-*-* 04:00:00";
+        Persistent = true;
+        RandomizedDelaySec = "30m";
       };
     };
 
@@ -593,6 +600,22 @@ in
           "/audio/" = {
             extraConfig = ''
               add_header Cache-Control "public, max-age=604800";
+              try_files $uri =404;
+            '';
+          };
+          # Issues made every day by GitHub Actions. Their names carry the
+          # version; the list changes with every issue.
+          "/magazine/" = {
+            extraConfig = ''
+              ${optionalString cfg.magazine.enable "root /var/lib/refl-magazine;"}
+              add_header Cache-Control "public, max-age=604800";
+              try_files $uri =404;
+            '';
+          };
+          "= /magazine/index.json" = {
+            extraConfig = ''
+              ${optionalString cfg.magazine.enable "root /var/lib/refl-magazine;"}
+              add_header Cache-Control "no-cache";
               try_files $uri =404;
             '';
           };
@@ -705,6 +728,50 @@ in
     ];
 
     environment.systemPackages = [ loginCode ];
+
+    # A new copy is made aside and put in place by a rename, so a reader never
+    # meets half of it. Without the network the old copy stays.
+    systemd.services.refl-magazine = mkIf cfg.magazine.enable {
+      description = "Refresh the refl magazine";
+      after = [ "network-online.target" ];
+      wants = [ "network-online.target" ];
+      path = [
+        pkgs.git
+        pkgs.coreutils
+      ];
+      script = ''
+        rm -rf next
+        git clone --quiet --depth 1 --branch magazine ${lib.escapeShellArg cfg.magazine.repository} next
+        test -s next/index.json
+        rm -rf next/.git old
+        if [ -e magazine ]; then mv magazine old; fi
+        mv next magazine
+        rm -rf old
+      '';
+      serviceConfig = {
+        Type = "oneshot";
+        # nginx reads the folder, so it cannot belong to a dynamic user.
+        User = "refl";
+        Group = "refl";
+        ProtectSystem = "strict";
+        PrivateTmp = true;
+        StateDirectory = "refl-magazine";
+        StateDirectoryMode = "0755";
+        WorkingDirectory = "/var/lib/refl-magazine";
+        UMask = "0022";
+        ProtectHome = true;
+        PrivateDevices = true;
+        NoNewPrivileges = true;
+        CapabilityBoundingSet = "";
+      };
+    };
+    systemd.timers.refl-magazine = mkIf cfg.magazine.enable {
+      wantedBy = [ "timers.target" ];
+      timerConfig = {
+        OnBootSec = "1min";
+        OnUnitActiveSec = "1h";
+      };
+    };
 
     systemd.services.refl-server = {
       description = "refl server";

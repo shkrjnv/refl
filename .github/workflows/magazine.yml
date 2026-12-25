@@ -1,0 +1,68 @@
+# Makes an issue of the magazine every day (docs/16, «Журнал»): new articles
+# under open licences, checked by rules and compiled like books. The result
+# goes to the branch `magazine`, which holds only issues; no build of refl
+# depends on it. A schedule runs from the default branch only.
+name: magazine
+
+on:
+  schedule:
+    # 06:17 in Tashkent. Not on the hour: GitHub is busy then.
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: magazine
+
+permissions:
+  contents: write
+
+jobs:
+  issue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+      # Only reads what ci has stored.
+      - uses: nix-community/cache-nix-action/restore@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.lock', 'web/pnpm-lock.yaml', 'Cargo.lock') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: cargo-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+          restore-keys: cargo-${{ runner.os }}-
+      - name: Issues that are out
+        run: |
+          if git ls-remote --exit-code --heads origin magazine; then
+            git fetch --depth 1 origin magazine
+            git worktree add -B magazine published FETCH_HEAD
+          else
+            git worktree add --orphan -b magazine published
+          fi
+      - name: Make the issue
+        # Named, so that a failure before `tee` is not lost.
+        shell: bash
+        run: |
+          python3 -m unittest discover tools/magazine/tests
+          nix develop --command just content
+          nix develop --command cargo build --locked --quiet -p book-build
+          nix develop --command python3 tools/magazine/magazine.py published --book-build target/debug/book-build | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Publish
+        working-directory: published
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to publish"
+            exit 0
+          fi
+          git -c user.name="refl magazine" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Issue of $(date -u +%F)"
+          git push origin magazine

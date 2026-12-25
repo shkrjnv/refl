@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Shaped like the feed of Global Voices; the texts are ours. -->
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel><title>Test</title>
+<item><title>The bakers who open at four</title><link>https://globalvoices.org/2026/12/20/bakers/</link>
+<pubDate>Sun, 20 Dec 2026 08:06:07 +0000</pubDate><dc:creator>Guest Contributor</dc:creator><category>Food</category><category>English</category>
+<content:encoded><![CDATA[<p><big class='tagline'>Bread before sunrise</big></p><p class='originally-published'>Originally published on Global Voices</p>
+<div class="wp-caption"><img src="x.jpg"><p class="wp-caption-text">Photo by somebody</p></div>
+<p><em>This story was first published by our partner and is republished here.</em></p>
+REPEAT
+<h3>A new oven</h3><p>The old oven was built by his grandfather, <a href="#">who came to the city in 1950</a>.<br>It is still warm.</p>
+<h3>Pictures</h3><ul><li>One</li></ul>
+<div class='gv-rss-footer'><span class='credit-label'>Written by <a href="#">Nodira Karimova</a></span></div>]]></content:encoded></item>
+<item><title>An election nobody expected</title><link>https://globalvoices.org/2026/12/21/election/</link>
+<pubDate>Mon, 21 Dec 2026 08:06:07 +0000</pubDate><dc:creator>A B</dc:creator><category>Elections</category>
+<content:encoded><![CDATA[<p>Text.</p><div class='gv-rss-footer'></div>]]></content:encoded></item>
+</channel></rss>

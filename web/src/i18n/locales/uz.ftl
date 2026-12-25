@@ -695,6 +695,7 @@ library-title = Kutubxona
 library-note = Jonli qoidalar, L1 tuzoqlari va qamrovingiz bilan oʻz kitoblaringiz.
 library-tabs-label = Kutubxona boʻlimlari
 library-tab-books = Kitoblar
+library-tab-magazine = Jurnal
 library-tab-reference = Grammatika
 library-tab-traps = L1 tuzoqlari
 library-coverage = { $percent }% tushunarli
@@ -973,3 +974,11 @@ reader-chapter-position = { $total } bobdan { $chapter }-bob
 reader-page-prev = Oldingi sahifa
 reader-page-next = Keyingi sahifa
 reader-next-chapter = Keyingi bob
+
+# The daily magazine (docs/16, «Журнал»)
+magazine-note = Har kuni ingliz tilida yangi maqolalar. Ular ochiq manbalardan olinadi, refl ularni tekshirmagan.
+magazine-article = · { $section } · { $source } · { $minutes } daqiqa
+magazine-open = Sonni oʻqish
+magazine-unavailable = Jurnal yuklanmadi. Aloqani tekshiring; oldin ochilgan sonlar qurilmada qoladi.
+magazine-empty = Hozircha sonlar yoʻq. Birinchisi bir sutka ichida chiqadi.
+magazine-retry = Qayta urinish
