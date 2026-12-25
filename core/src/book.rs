@@ -80,6 +80,9 @@ pub struct BookToken {
 #[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub struct Coverage {
     pub known_tokens: u32,
+    /// Tokens whose word the learner was asked about at least once. While
+    /// they are few, `percent` says what was measured, not what is known.
+    pub checked_tokens: u32,
     pub total_tokens: u32,
     /// `known_tokens / total_tokens`, 0 for a book with no lexical tokens.
     pub percent: f64,
@@ -91,6 +94,7 @@ pub struct Coverage {
 #[allow(clippy::cast_precision_loss)]
 pub fn coverage(book: &Book, state: &State, model: &KnowledgeModel, now: Timestamp) -> Coverage {
     let mut known = 0u32;
+    let mut checked = 0u32;
     let mut total = 0u32;
     for chapter in &book.chapters {
         for paragraph in &chapter.paragraphs {
@@ -101,9 +105,11 @@ pub fn coverage(book: &Book, state: &State, model: &KnowledgeModel, now: Timesta
                     };
                     total = total.saturating_add(1);
                     let card = state.lexical_card(lexeme, LexicalDirection::Recognize);
-                    if card.is_some_and(|card| card.review_count > 0)
-                        && model.lexical_recall(state, lexeme, LexicalDirection::Recognize, now)
-                            >= 0.8
+                    if card.is_none_or(|card| card.review_count == 0) {
+                        continue;
+                    }
+                    checked = checked.saturating_add(1);
+                    if model.lexical_recall(state, lexeme, LexicalDirection::Recognize, now) >= 0.8
                     {
                         known = known.saturating_add(1);
                     }
@@ -113,6 +119,7 @@ pub fn coverage(book: &Book, state: &State, model: &KnowledgeModel, now: Timesta
     }
     Coverage {
         known_tokens: known,
+        checked_tokens: checked,
         total_tokens: total,
         percent: if total == 0 {
             0.0

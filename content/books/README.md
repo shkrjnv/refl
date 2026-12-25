@@ -1,6 +1,6 @@
 # Built-in books
 
-The app currently ships no built-in books; the Library shows the learner's own uploads.
+Five collections, 25 original texts for A2–B2 (300–400 words each) with four questions about each text. All are written for refl; `THIRD_PARTY.md` says what the facts were checked against. Texts and close paraphrases of books under copyright do not go here: the repository is public.
 
 To add a graded reader, put it in `content/books/<slug>/` (`source.md` or `book.ncl`). Add its license record to `THIRD_PARTY.md` and `content/LICENSE`, then run `just books`. `book-build` skips files in this folder and reads only subfolders.
 

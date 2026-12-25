@@ -57,7 +57,7 @@ function coverage(): Promise<BookCoverageResult> {
   return Promise.resolve({
     book: "book.first-day",
     version: "v",
-    coverage: { known_tokens: 23, total_tokens: 25, percent: 0.92 },
+    coverage: { known_tokens: 23, checked_tokens: 24, total_tokens: 25, percent: 0.92 },
   });
 }
 

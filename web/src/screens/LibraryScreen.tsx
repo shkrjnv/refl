@@ -19,7 +19,7 @@ import {
   type PersonalRecords,
   type RecordStore,
 } from "../prototype/records";
-import type { BookCoverageResult } from "../wasm/types";
+import { coveragePercent, type BookCoverageResult } from "../wasm/types";
 import { BookReader } from "./BookReader";
 import { NotesWorkspace } from "./NotesWorkspace";
 import { ResourcesBack } from "./ResourcesScreen";
@@ -167,9 +167,7 @@ export function LibraryScreen({
           const result = await bookCoverage(book.json, stateJson, Date.now());
           return [
             book.meta.id,
-            result.coverage.total_tokens === 0
-              ? null
-              : Math.round(result.coverage.percent * 100),
+            coveragePercent(result.coverage),
           ] as const;
         } catch {
           return [book.meta.id, null] as const;

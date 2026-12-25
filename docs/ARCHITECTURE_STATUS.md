@@ -145,10 +145,11 @@ unless `just book-relock` is run explicitly.
 - 37 grammar KCs (5 Articles, 32 A1), all live in ru and en;
   content-build checks the explanation markup
   (`english-outside-markup`, `markup-unbalanced`).
-- 260 lexemes (61 of A1 tasks, 199 of B1) with senses, definitions, glosses, examples, collocations and
-  IPA: 13 starter words and 48 A1 words that the grammar tasks use most. All
-  are reviewed by Claude at the author's request, not yet by a person
-  (docs/02, «Вычитка и показ»); with them, 408 of 510 tasks contain a word of the bank.
+- 445 lexemes (A1 58, A2 93, B1 276, B2 18) with senses, definitions,
+  glosses, examples, collocations and IPA: the words the A1 tasks use most,
+  frequent B1 words, and the words of the built-in texts. All are reviewed by
+  Claude at the author's request, not yet by a person (docs/02, «Вычитка и
+  показ»).
 - `data/words.tsv`, 7,796 words A1–B2 with level, rank, pronunciation and
   forms (`tools/word-import`), orders the words still to write: `just words`,
   `just words-next`. The tasks use 357 more A1 words that need a card, and 64
@@ -161,9 +162,10 @@ unless `just book-relock` is run explicitly.
   words of the reference dictionary, are in the release `dictionary-audio-1`
   (1 GB, `nix build .#dictionary-audio`), served by nginx; 65,007 of them are
   read from the spelling and marked so. 59 of the 61 A1 words get more example sentences from the tasks, 52 at least three.
-- Three public-domain graded readers at A1, A2 and B1 (`book.aesop-lion-mouse`,
-  `book.aesop-north-wind-sun`, `book.ohenry-gift-magi`), compiled with stable
-  chapter/paragraph/sentence/token ids and attributed in `THIRD_PARTY.md`.
+- Five collections of original texts, 25 chapters for A2–B2 with 100
+  questions (`content/books/`), compiled with stable
+  chapter/paragraph/sentence/token ids. Answers to the questions are not
+  logged and do not touch the learner model.
 - Every learner-facing text remains review-gated: draft KCs do not enter a
   session, and only reviewed explanations appear in the library.
 
