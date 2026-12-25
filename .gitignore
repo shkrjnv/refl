@@ -7,6 +7,9 @@ web/src/generated/wasm/
 .env
 CLAUDE.md
 .pgdata/
+
+# Reference books of the author: under copyright, never in git (docs/18)
+/refs/
 .env.local
 
 # visual-diff.mjs and screens.mjs output
