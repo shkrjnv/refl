@@ -89,6 +89,15 @@ The Octanove C1/C2 list published beside CEFR-J is CC BY-SA 4.0 and is not used.
 
 The other texts rest on general knowledge and have not been checked against a named source.
 
+### Articles of Frontiers for Young Minds
+
+36 articles in five collections, B2: `book.how-the-mind-works`, `book.living-world`, `book.from-earth-to-stars`, `book.our-planet`, `book.choices-and-machines`. Scientists write them for readers of 8–15, and children of that age review them.
+
+- Source: <https://kids.frontiersin.org>, downloaded on 25 December 2026. The list with DOIs is `tools/articles-import/frontiers.tsv`.
+- Licence: Creative Commons Attribution 4.0. The importer stops if a page does not name it.
+- Changes: the abstract, figures, footnotes and references are left out, and so are sentences that only point to a figure. The other words are the authors'.
+- Credit: the reader shows the citation, the link, the licence and the changes after each text. `book-build` refuses a CC BY text without them.
+
 ## Word recordings
 
 `content/audio/words/*.mp3` and the release `dictionary-audio-1` are spoken by [Kokoro v1.0](https://huggingface.co/hexgrad/Kokoro-82M) (weights: Apache-2.0), voice `af_heart`, through [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) (MIT). They are checked with [Whisper](https://github.com/openai/whisper) base.en and small.en (MIT) through [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Apache-2.0). None of these is shipped; only the recordings are.

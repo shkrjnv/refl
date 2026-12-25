@@ -733,6 +733,8 @@ library-trap-affects = Затрагивает: { $topics }
 library-trap-remedy = Лекарство: { $topic }
 
 reader-questions-open = Вопросы к тексту ({ $count })
+reader-credit-title = Источник текста
+reader-credit-original = Оригинал статьи
 reader-questions-title = Вопросы к тексту
 reader-questions-result = Верно { $right } из { $total }.
 reader-back = Все книги

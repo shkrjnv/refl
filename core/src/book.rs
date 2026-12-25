@@ -33,6 +33,23 @@ pub struct BookChapter {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     #[cfg_attr(feature = "ts", ts(optional, as = "Option<Vec<ChapterQuestion>>"))]
     pub questions: Vec<ChapterQuestion>,
+    /// Who wrote the chapter and under which licence, shown after the text.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "ts", ts(optional))]
+    pub credit: Option<ChapterCredit>,
+}
+
+/// What a licence such as CC BY asks to show next to the text.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
+pub struct ChapterCredit {
+    /// Authors, title and place of the first publication.
+    pub text: String,
+    pub url: String,
+    pub license: String,
+    pub license_url: String,
+    /// What was changed in the text.
+    pub changes: String,
 }
 
 /// One question with its right answer and the wrong ones; the reader shows
@@ -49,6 +66,10 @@ pub struct ChapterQuestion {
 #[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 pub struct BookParagraph {
     pub id: String,
+    /// The paragraph is a heading of the text after it.
+    #[serde(default, skip_serializing_if = "core::ops::Not::not")]
+    #[cfg_attr(feature = "ts", ts(optional, as = "Option<bool>"))]
+    pub heading: bool,
     pub sentences: Vec<BookSentence>,
 }
 

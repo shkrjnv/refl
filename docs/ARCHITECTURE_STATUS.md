@@ -167,6 +167,9 @@ unless `just book-relock` is run explicitly.
   questions (`content/books/`), compiled with stable
   chapter/paragraph/sentence/token ids. Answers to the questions are not
   logged and do not touch the learner model.
+- Five collections of open articles, 36 texts, B2, about 56,000 words
+  (Frontiers for Young Minds, CC BY 4.0), imported by `tools/articles-import`;
+  the reader shows the credit after each text. No questions yet.
 - Every learner-facing text remains review-gated: draft KCs do not enter a
   session, and only reviewed explanations appear in the library.
 

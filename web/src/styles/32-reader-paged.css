@@ -305,6 +305,22 @@
   break-inside: avoid;
 }
 
+.reader-heading {
+  margin-top: 1.4em;
+  font-weight: 700;
+  text-indent: 0;
+  break-after: avoid;
+}
+
+.reader-credit {
+  margin-top: 24px;
+  font-size: 0.8em;
+  line-height: 1.5;
+  opacity: 0.8;
+  break-inside: avoid;
+  overflow-wrap: anywhere;
+}
+
 /* The reader lies above the page, so its dialog has to lie above the reader. */
 .ui-modal-backdrop:has(.reader-questions-sheet) {
   z-index: 240;

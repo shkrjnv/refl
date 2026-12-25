@@ -444,10 +444,12 @@ fn coverage_counts_only_directly_reviewed_recognize_cards() {
         license: "original".into(),
         source: "test".into(),
         chapters: vec![BookChapter {
+            credit: None,
             id: "chapter.first-day.1".into(),
             title: Localized::default(),
             questions: Vec::new(),
             paragraphs: vec![BookParagraph {
+                heading: false,
                 id: "para.first-day.1.1".into(),
                 sentences: vec![BookSentence {
                     id: "sentence.first-day.1.1.1".into(),

@@ -11,7 +11,9 @@ use std::fmt::Write as _;
 use std::path::{Component, Path, PathBuf};
 use std::process::Command;
 
-use refl_core::book::{Book, BookChapter, BookParagraph, BookSentence, BookToken, ChapterQuestion};
+use refl_core::book::{
+    Book, BookChapter, BookParagraph, BookSentence, BookToken, ChapterCredit, ChapterQuestion,
+};
 use refl_core::bundle::Bundle;
 use refl_core::content::Lexeme;
 use refl_core::ids::{BookId, KcId, LexemeId};
@@ -91,6 +93,8 @@ pub struct ChapterSource {
     pub file: Option<String>,
     #[serde(default)]
     pub questions: Vec<ChapterQuestion>,
+    #[serde(default)]
+    pub credit: Option<ChapterCredit>,
 }
 
 /// One compiled book plus its byte digest.
@@ -542,6 +546,7 @@ fn markdown_chapters(body: &str, book_title: &str) -> Result<Vec<ChapterSource>,
     Ok(chapters
         .into_iter()
         .map(|(title, paragraphs)| ChapterSource {
+            credit: None,
             id: None,
             title: Localized {
                 uz: None,
@@ -966,6 +971,12 @@ fn compile_book(
             }
         };
         check_questions(&generated, &chapter.questions, &mut errors);
+        check_credit(
+            &generated,
+            &source.license,
+            chapter.credit.as_ref(),
+            &mut errors,
+        );
         let mut built = build_chapter(
             &book_slug,
             number,
@@ -975,6 +986,7 @@ fn compile_book(
             &mut errors,
         );
         built.questions.clone_from(&chapter.questions);
+        built.credit.clone_from(&chapter.credit);
         chapters.push(built);
     }
     if !errors.is_empty() {
@@ -1010,6 +1022,9 @@ fn build_chapter(
     for (p, paragraph) in paragraphs.iter().enumerate() {
         let paragraph_number = p + 1;
         let paragraph_id = format!("para.{book}.{number}.{paragraph_number}");
+        let (heading, paragraph) = paragraph
+            .strip_prefix("## ")
+            .map_or((false, paragraph.as_str()), |title| (true, title));
         let sentences = sentence_texts(paragraph);
         if sentences.is_empty() {
             errors.push(format!("{paragraph_id}: paragraph has no sentences"));
@@ -1048,6 +1063,7 @@ fn build_chapter(
         }
         built.push(BookParagraph {
             id: paragraph_id,
+            heading,
             sentences: built_sentences,
         });
     }
@@ -1056,6 +1072,38 @@ fn build_chapter(
         title,
         paragraphs: built,
         questions: Vec::new(),
+        credit: None,
+    }
+}
+
+/// A text under an attribution licence names its author, link, licence and
+/// changes; a text of ours has nobody to credit.
+fn check_credit(
+    chapter: &str,
+    license: &str,
+    credit: Option<&ChapterCredit>,
+    errors: &mut Vec<String>,
+) {
+    let needed = license.to_ascii_lowercase().starts_with("cc-by");
+    match credit {
+        None if needed => errors.push(format!("{chapter}: a {license} text needs `credit`")),
+        Some(credit) => {
+            for (field, value) in [
+                ("text", &credit.text),
+                ("license", &credit.license),
+                ("changes", &credit.changes),
+            ] {
+                if value.trim().is_empty() {
+                    errors.push(format!("{chapter}: credit.{field} is empty"));
+                }
+            }
+            for (field, value) in [("url", &credit.url), ("license_url", &credit.license_url)] {
+                if !value.starts_with("https://") {
+                    errors.push(format!("{chapter}: credit.{field} must be an https link"));
+                }
+            }
+        }
+        None => {}
     }
 }
 
@@ -1150,6 +1198,31 @@ mod tests {
     }
 
     #[test]
+    fn a_cc_by_text_names_its_author() {
+        let problems = |license: &str, credit: Option<&ChapterCredit>| {
+            let mut errors = Vec::new();
+            check_credit("chapter.x.1", license, credit, &mut errors);
+            errors
+        };
+        let credit = ChapterCredit {
+            text: "Author A (2020) Title.".into(),
+            url: "https://doi.org/10.1/x".into(),
+            license: "CC BY 4.0".into(),
+            license_url: "https://creativecommons.org/licenses/by/4.0/".into(),
+            changes: "Shortened.".into(),
+        };
+        assert_eq!(problems("original", None), [] as [String; 0]);
+        assert_eq!(problems("cc-by-4.0", Some(&credit)), [] as [String; 0]);
+        assert_eq!(problems("cc-by-4.0", None).len(), 1);
+        let nameless = ChapterCredit {
+            text: " ".into(),
+            url: "doi.org/10.1/x".into(),
+            ..credit
+        };
+        assert_eq!(problems("cc-by-4.0", Some(&nameless)).len(), 2);
+    }
+
+    #[test]
     fn allowed_and_rejected_licenses() {
         assert!(license_allowed("original"));
         assert!(license_allowed("Public-Domain"));
@@ -1211,6 +1284,7 @@ A dog naps.
             license: "original".into(),
             source: "refl test".into(),
             chapters: vec![ChapterSource {
+                credit: None,
                 id: Some("chapter.test.1".into()),
                 title: localized("One"),
                 text: Some("A cat sits. A cat naps.".into()),
@@ -1235,6 +1309,7 @@ A dog naps.
             license: "original".into(),
             source: "refl test".into(),
             chapters: vec![ChapterSource {
+                credit: None,
                 id: Some("chapter.test.1".into()),
                 title: localized("One"),
                 text: Some("A cat sits. A cat naps.".into()),
