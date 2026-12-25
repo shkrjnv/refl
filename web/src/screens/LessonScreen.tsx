@@ -380,12 +380,6 @@ export function LessonScreen({
           }
           label={t("lesson-progress-label")}
         />
-        <span>
-          {t("lesson-progress", {
-            answered: view.answered,
-            planned: view.planned,
-          })}
-        </span>
       </div>
 
       {error ? (
@@ -558,7 +552,7 @@ export function LessonScreen({
           ) : null}
           {!view.feedback.correct ? (
             <p className="feedback-answer">
-              {t("lesson-correct-answer", {
+              {t(item?.kind === "find_error" ? "lesson-error-here" : "lesson-correct-answer", {
                 answer: view.feedback.correctAnswer,
               })}
             </p>

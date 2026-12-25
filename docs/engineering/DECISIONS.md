@@ -440,3 +440,6 @@
 - **`plan_issued` is written**, before the answer it led to. The server keeps the decisions and does not send them back to devices, except deferred topics.
 - **Every sync pulled the whole log.** The server returns the events it has just accepted; the client took them for old events of another device and folded everything again from the start.
 - **Still different from the simulator:** the client does not ask for confidence, so the rule for confident errors does not fire.
+- **A session has no navigation.** The dock covered the button under the explanation, and the counter promised 8 tasks where 25 followed: the plan is rebuilt after each answer. The shell hides its bars on the lesson route, and only the progress bar stays.
+- **`find_error` feedback.** The slot's answer is the wrong span, and the feedback printed it as the correct answer. It now says where the mistake is; the explanation gives the right form.
+- **Learner texts.** "KC", "local log", "folded state" and "the model" are gone from the learner's screens in all three languages. The Uzbek and Russian wording waits for the author.

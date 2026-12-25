@@ -214,7 +214,7 @@ describe("Today fixed bento", () => {
       "Today's route",
       "Level progress",
       "Reviews and observations",
-      "Articles mastery",
+      "Rules at this level",
       "Weekly activity",
       "Error notebook",
       "Notes and route focus",
