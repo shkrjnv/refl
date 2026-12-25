@@ -11,7 +11,7 @@ use refl_core::value::Lang;
 
 use crate::load::Content;
 
-const MAX_RANK: u32 = 10_000;
+const MAX_RANK: u32 = 100_000;
 const LEVELS: [&str; 6] = ["A1", "A2", "B1", "B2", "C1", "C2"];
 
 /// One line of the catalogue.
@@ -323,7 +323,7 @@ pub fn draft_rows(queue: &[(&Entry, usize)], level: &str, count: usize) -> Strin
             "        # in {tasks} task(s)\n        {{\n          lemma = {},\n          pos = {},\n          rank = {},\n          forms = [{}],\n          sense = \"\",\n          en = \"\",\n          uz = \"\",\n          ru = \"\",\n          example = \"\",\n          with = [],\n          uk = \"\",\n          us = {},\n        }},",
             quote(&e.word),
             quote(&e.pos),
-            // The bank keeps ranks up to 10 000; a phrase has none.
+            // The bank keeps ranks up to 100 000; a phrase has none.
             e.rank.unwrap_or(MAX_RANK).min(MAX_RANK),
             forms.join(", "),
             quote(&e.ipa_us),
@@ -359,7 +359,7 @@ mod tests {
         let rows = draft_rows(&queue, "A1", 5);
         assert!(rows.contains("lemma = \"cat\"") && rows.contains("forms = [\"cats\"]"));
         assert!(!rows.contains("\"the\""), "grammar words get no card");
-        assert!(draft_rows(&queue, "A2", 5).contains("rank = 10000"));
+        assert!(draft_rows(&queue, "A2", 5).contains("rank = 100000"));
         assert_eq!(draft_rows(&queue, "A1", 0), "");
     }
 }
