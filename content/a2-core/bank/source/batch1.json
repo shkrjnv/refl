@@ -1,0 +1,3830 @@
+[
+ {
+  "topic": "en.gram.be.past",
+  "group": "be-past",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.be-past.was-were",
+    "affects": [
+     "en.gram.be.past",
+     "en.gram.past-continuous.form"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": false,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.5
+    },
+    "title": {
+     "en": "Was and were mixed up",
+     "ru": "Перепутаны was и were",
+     "uz": "Was va were almashib ketgan"
+    },
+    "micro": {
+     "en": "*Was* goes with *I, he, she, it*; *were* goes with *you, we, they*.",
+     "ru": "*Was* — с *I, he, she, it*; *were* — с *you, we, they*.",
+     "uz": "*Was* — *I, he, she, it* bilan; *were* — *you, we, they* bilan."
+    }
+   },
+   {
+    "id": "en.mis.be-past.present-form",
+    "affects": [
+     "en.gram.be.past",
+     "en.gram.past-continuous.form",
+     "en.gram.past-continuous.when-while"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "Present be about the past",
+     "ru": "Настоящее be вместо прошедшего",
+     "uz": "Oʻtgan zamon oʻrnida hozirgi be"
+    },
+    "micro": {
+     "en": "The time is over, so *am* and *is* become *was*, *are* becomes *were*.",
+     "ru": "Это время уже прошло, поэтому *am* и *is* превращаются в *was*, а *are* — в *were*.",
+     "uz": "Bu vaqt oʻtib ketgan, shuning uchun *am* va *is* — *was* ga, *are* — *were* ga aylanadi."
+    }
+   },
+   {
+    "id": "en.mis.be-past.did-be",
+    "affects": [
+     "en.gram.be.past"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "Did used with be",
+     "ru": "Did вместе с be",
+     "uz": "Be bilan did ishlatilgan"
+    },
+    "micro": {
+     "en": "*Be* needs no *did*: *Were you there?*, *I wasn't there*.",
+     "ru": "Глаголу *be* не нужен *did*: *Were you there?*, *I wasn't there*.",
+     "uz": "*Be* feʼliga *did* kerak emas: *Were you there?*, *I wasn't there*."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "be-past.form",
+    "difficulty": 1,
+    "stimulus": "I ___ at home yesterday evening.",
+    "answer": "was",
+    "options": [
+     {
+      "text": "were",
+      "misconception": "en.mis.be-past.was-were"
+     },
+     {
+      "text": "am",
+      "misconception": "en.mis.be-past.present-form"
+     },
+     {
+      "text": "did be",
+      "misconception": "en.mis.be-past.did-be"
+     }
+    ],
+    "hint": {
+     "en": "Who is it about: I / he / she / it, or you / we / they?",
+     "ru": "О ком речь: *I / he / she / it* или *you / we / they*?",
+     "uz": "Gap kim haqida: *I / he / she / it* mi yoki *you / we / they* mi?"
+    },
+    "why": {
+     "en": "With I the past of be is was: I was at home yesterday evening.",
+     "ru": "С *I* в прошедшем — *was*: *I was at home yesterday evening.*",
+     "uz": "*I* bilan oʻtgan zamonda *was* keladi: *I was at home yesterday evening.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "be-past.form",
+    "difficulty": 1,
+    "stimulus": "My parents ___ at a wedding last Saturday.",
+    "answer": "were",
+    "options": [
+     {
+      "text": "was",
+      "misconception": "en.mis.be-past.was-were"
+     },
+     {
+      "text": "are",
+      "misconception": "en.mis.be-past.present-form"
+     },
+     {
+      "text": "did be",
+      "misconception": "en.mis.be-past.did-be"
+     }
+    ],
+    "hint": {
+     "en": "Who is it about: I / he / she / it, or you / we / they?",
+     "ru": "О ком речь: *I / he / she / it* или *you / we / they*?",
+     "uz": "Gap kim haqida: *I / he / she / it* mi yoki *you / we / they* mi?"
+    },
+    "why": {
+     "en": "With my parents (they) the past of be is were: My parents were at a wedding last Saturday.",
+     "ru": "С *my parents* в прошедшем — *were*: *My parents were at a wedding last Saturday.*",
+     "uz": "*my parents* bilan oʻtgan zamonda *were* keladi: *My parents were at a wedding last Saturday.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "be-past.form",
+    "difficulty": 2,
+    "stimulus": "There ___ three buses at the stop this morning, and all of them were full.",
+    "answer": "were",
+    "options": [
+     {
+      "text": "was",
+      "misconception": "en.mis.be-past.was-were"
+     },
+     {
+      "text": "are",
+      "misconception": "en.mis.be-past.present-form"
+     },
+     {
+      "text": "did",
+      "misconception": "en.mis.be-past.did-be"
+     }
+    ],
+    "hint": {
+     "en": "Who is it about: I / he / she / it, or you / we / they?",
+     "ru": "О ком речь: *I / he / she / it* или *you / we / they*?",
+     "uz": "Gap kim haqida: *I / he / she / it* mi yoki *you / we / they* mi?"
+    },
+    "why": {
+     "en": "With three buses the past of be is were: There were three buses at the stop this morning, and all of them were full.",
+     "ru": "С *three buses* в прошедшем — *were*: *There were three buses at the stop this morning, and all of them were full.*",
+     "uz": "*three buses* bilan oʻtgan zamonda *were* keladi: *There were three buses at the stop this morning, and all of them were full.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "be-past.negative",
+    "difficulty": 2,
+    "stimulus": "The shops ___ open last night, so we went to bed hungry.",
+    "answer": "weren't",
+    "options": [
+     {
+      "text": "wasn't",
+      "misconception": "en.mis.be-past.was-were"
+     },
+     {
+      "text": "aren't",
+      "misconception": "en.mis.be-past.present-form"
+     },
+     {
+      "text": "didn't",
+      "misconception": "en.mis.be-past.did-be"
+     }
+    ],
+    "hint": {
+     "en": "Be makes its negative by itself. Which form goes with this subject?",
+     "ru": "*Be* строит отрицание сам. Какая форма подходит этому подлежащему?",
+     "uz": "*Be* inkorni oʻzi yasaydi. Bu egaga qaysi shakl mos?"
+    },
+    "why": {
+     "en": "Be adds not without did, and with the shops (they) it is weren't: The shops weren't open last night, so we went to bed hungry.",
+     "ru": "*Be* присоединяет *not* без *did*, а с *the shops* нужно *weren't*: *The shops weren't open last night, so we went to bed hungry.*",
+     "uz": "*Be* *not* ni *did*siz oladi, *the shops* bilan esa *weren't* keladi: *The shops weren't open last night, so we went to bed hungry.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "be-past.negative",
+    "difficulty": 3,
+    "stimulus": "It ___ cold last night, so we slept with the windows open.",
+    "answer": "wasn't",
+    "options": [
+     {
+      "text": "weren't",
+      "misconception": "en.mis.be-past.was-were"
+     },
+     {
+      "text": "isn't",
+      "misconception": "en.mis.be-past.present-form"
+     },
+     {
+      "text": "didn't",
+      "misconception": "en.mis.be-past.did-be"
+     }
+    ],
+    "hint": {
+     "en": "Be makes its negative by itself. Which form goes with this subject?",
+     "ru": "*Be* строит отрицание сам. Какая форма подходит этому подлежащему?",
+     "uz": "*Be* inkorni oʻzi yasaydi. Bu egaga qaysi shakl mos?"
+    },
+    "why": {
+     "en": "Be adds not without did, and with it it is wasn't: It wasn't cold last night, so we slept with the windows open.",
+     "ru": "*Be* присоединяет *not* без *did*, а с *it* нужно *wasn't*: *It wasn't cold last night, so we slept with the windows open.*",
+     "uz": "*Be* *not* ni *did*siz oladi, *it* bilan esa *wasn't* keladi: *It wasn't cold last night, so we slept with the windows open.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "be-past.question",
+    "difficulty": 2,
+    "stimulus": "___ you at the match on Sunday? I didn't see you.",
+    "answer": "Were",
+    "options": [
+     {
+      "text": "Was",
+      "misconception": "en.mis.be-past.was-were"
+     },
+     {
+      "text": "Are",
+      "misconception": "en.mis.be-past.present-form"
+     },
+     {
+      "text": "Did",
+      "misconception": "en.mis.be-past.did-be"
+     }
+    ],
+    "hint": {
+     "en": "Be makes a question by itself: it goes before the subject. Which form, was or were?",
+     "ru": "*Be* строит вопрос сам: выходит вперёд подлежащего. Какая форма, *was* или *were*?",
+     "uz": "*Be* savolni oʻzi yasaydi: egadan oldinga chiqadi. Qaysi shakl, *was* mi yoki *were* mi?"
+    },
+    "why": {
+     "en": "In a question was / were goes before you, without did: Were you at the match on Sunday?",
+     "ru": "В вопросе *was / were* стоит перед *you*, *did* не нужен: *Were you at the match on Sunday?*",
+     "uz": "Savolda *was / were* *you* dan oldin turadi, *did* kerak emas: *Were you at the match on Sunday?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "be-past.question",
+    "difficulty": 3,
+    "stimulus": "Where ___ Timur last night? His phone was off.",
+    "answer": "was",
+    "options": [
+     {
+      "text": "were",
+      "misconception": "en.mis.be-past.was-were"
+     },
+     {
+      "text": "is",
+      "misconception": "en.mis.be-past.present-form"
+     },
+     {
+      "text": "did",
+      "misconception": "en.mis.be-past.did-be"
+     }
+    ],
+    "hint": {
+     "en": "Be makes a question by itself: it goes before the subject. Which form, was or were?",
+     "ru": "*Be* строит вопрос сам: выходит вперёд подлежащего. Какая форма, *was* или *were*?",
+     "uz": "*Be* savolni oʻzi yasaydi: egadan oldinga chiqadi. Qaysi shakl, *was* mi yoki *were* mi?"
+    },
+    "why": {
+     "en": "In a question was / were goes before Timur, without did: Where was Timur last night?",
+     "ru": "В вопросе *was / were* стоит перед *Timur*, *did* не нужен: *Where was Timur last night?*",
+     "uz": "Savolda *was / were* *Timur* dan oldin turadi, *did* kerak emas: *Where was Timur last night?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "be-past.form",
+    "difficulty": 1,
+    "stimulus": "We ___ (be) very tired after the trip last week.",
+    "answer": "were",
+    "accepted": [
+     "were"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "was",
+      "misconception": "en.mis.be-past.was-were"
+     },
+     {
+      "pattern": "are",
+      "misconception": "en.mis.be-past.present-form"
+     }
+    ],
+    "hint": {
+     "en": "Who is it about: I / he / she / it, or you / we / they?",
+     "ru": "О ком речь: *I / he / she / it* или *you / we / they*?",
+     "uz": "Gap kim haqida: *I / he / she / it* mi yoki *you / we / they* mi?"
+    },
+    "why": {
+     "en": "With we the past of be is were: We were very tired after the trip last week.",
+     "ru": "С *we* в прошедшем — *were*: *We were very tired after the trip last week.*",
+     "uz": "*we* bilan oʻtgan zamonda *were* keladi: *We were very tired after the trip last week.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "be-past.form",
+    "difficulty": 2,
+    "stimulus": "My sister ___ (be) born in Bukhara in 2009.",
+    "answer": "was",
+    "accepted": [
+     "was"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "were",
+      "misconception": "en.mis.be-past.was-were"
+     },
+     {
+      "pattern": "is",
+      "misconception": "en.mis.be-past.present-form"
+     }
+    ],
+    "hint": {
+     "en": "Who is it about: I / he / she / it, or you / we / they?",
+     "ru": "О ком речь: *I / he / she / it* или *you / we / they*?",
+     "uz": "Gap kim haqida: *I / he / she / it* mi yoki *you / we / they* mi?"
+    },
+    "why": {
+     "en": "With my sister (she) the past of be is was: My sister was born in Bukhara in 2009.",
+     "ru": "С *my sister* в прошедшем — *was*: *My sister was born in Bukhara in 2009.*",
+     "uz": "*my sister* bilan oʻtgan zamonda *was* keladi: *My sister was born in Bukhara in 2009.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "be-past.form",
+    "difficulty": 3,
+    "stimulus": "My keys ___ (be) in my bag all day yesterday, and I looked for them everywhere else.",
+    "answer": "were",
+    "accepted": [
+     "were"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "was",
+      "misconception": "en.mis.be-past.was-were"
+     },
+     {
+      "pattern": "are",
+      "misconception": "en.mis.be-past.present-form"
+     }
+    ],
+    "hint": {
+     "en": "Who is it about: I / he / she / it, or you / we / they?",
+     "ru": "О ком речь: *I / he / she / it* или *you / we / they*?",
+     "uz": "Gap kim haqida: *I / he / she / it* mi yoki *you / we / they* mi?"
+    },
+    "why": {
+     "en": "With my keys (they) the past of be is were: My keys were in my bag all day yesterday, and I looked for them everywhere else.",
+     "ru": "С *my keys* в прошедшем — *were*: *My keys were in my bag all day yesterday, and I looked for them everywhere else.*",
+     "uz": "*my keys* bilan oʻtgan zamonda *were* keladi: *My keys were in my bag all day yesterday, and I looked for them everywhere else.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "be-past.negative",
+    "difficulty": 2,
+    "stimulus": "They ___ (not / be) at school last Monday because it was a holiday.",
+    "answer": "weren't",
+    "accepted": [
+     "weren't",
+     "were not"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "didn't be",
+      "misconception": "en.mis.be-past.did-be"
+     },
+     {
+      "pattern": "wasn't",
+      "misconception": "en.mis.be-past.was-were"
+     },
+     {
+      "pattern": "aren't",
+      "misconception": "en.mis.be-past.present-form"
+     }
+    ],
+    "hint": {
+     "en": "Be makes its negative by itself. Which form goes with this subject?",
+     "ru": "*Be* строит отрицание сам. Какая форма подходит этому подлежащему?",
+     "uz": "*Be* inkorni oʻzi yasaydi. Bu egaga qaysi shakl mos?"
+    },
+    "why": {
+     "en": "Be adds not without did, and with they it is weren't: They weren't at school last Monday because it was a holiday.",
+     "ru": "*Be* присоединяет *not* без *did*, а с *they* нужно *weren't*: *They weren't at school last Monday because it was a holiday.*",
+     "uz": "*Be* *not* ni *did*siz oladi, *they* bilan esa *weren't* keladi: *They weren't at school last Monday because it was a holiday.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "be-past.negative",
+    "difficulty": 3,
+    "stimulus": "The film ___ (not / be) very good, but the popcorn was excellent.",
+    "answer": "wasn't",
+    "accepted": [
+     "wasn't",
+     "was not"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "didn't be",
+      "misconception": "en.mis.be-past.did-be"
+     },
+     {
+      "pattern": "weren't",
+      "misconception": "en.mis.be-past.was-were"
+     },
+     {
+      "pattern": "isn't",
+      "misconception": "en.mis.be-past.present-form"
+     }
+    ],
+    "hint": {
+     "en": "Be makes its negative by itself. Which form goes with this subject?",
+     "ru": "*Be* строит отрицание сам. Какая форма подходит этому подлежащему?",
+     "uz": "*Be* inkorni oʻzi yasaydi. Bu egaga qaysi shakl mos?"
+    },
+    "why": {
+     "en": "Be adds not without did, and with the film (it) it is wasn't: The film wasn't very good, but the popcorn was excellent.",
+     "ru": "*Be* присоединяет *not* без *did*, а с *the film* нужно *wasn't*: *The film wasn't very good, but the popcorn was excellent.*",
+     "uz": "*Be* *not* ni *did*siz oladi, *the film* bilan esa *wasn't* keladi: *The film wasn't very good, but the popcorn was excellent.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "be-past.question",
+    "difficulty": 2,
+    "stimulus": "___ (you / be) late for the lesson this morning?",
+    "answer": "Were you",
+    "accepted": [
+     "Were you"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Did you be",
+      "misconception": "en.mis.be-past.did-be"
+     },
+     {
+      "pattern": "Was you",
+      "misconception": "en.mis.be-past.was-were"
+     },
+     {
+      "pattern": "Are you",
+      "misconception": "en.mis.be-past.present-form"
+     },
+     {
+      "pattern": "You were",
+      "misconception": "en.mis.question.word-order"
+     }
+    ],
+    "hint": {
+     "en": "Be makes a question by itself: it goes before the subject. Which form, was or were?",
+     "ru": "*Be* строит вопрос сам: выходит вперёд подлежащего. Какая форма, *was* или *were*?",
+     "uz": "*Be* savolni oʻzi yasaydi: egadan oldinga chiqadi. Qaysi shakl, *was* mi yoki *were* mi?"
+    },
+    "why": {
+     "en": "In a question was / were goes before you, without did: Were you late for the lesson this morning?",
+     "ru": "В вопросе *was / were* стоит перед *you*, *did* не нужен: *Were you late for the lesson this morning?*",
+     "uz": "Savolda *was / were* *you* dan oldin turadi, *did* kerak emas: *Were you late for the lesson this morning?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "be-past.question",
+    "difficulty": 3,
+    "stimulus": "How old ___ (be) your grandfather in 1990?",
+    "answer": "was",
+    "accepted": [
+     "was"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "were",
+      "misconception": "en.mis.be-past.was-were"
+     },
+     {
+      "pattern": "is",
+      "misconception": "en.mis.be-past.present-form"
+     },
+     {
+      "pattern": "did be",
+      "misconception": "en.mis.be-past.did-be"
+     }
+    ],
+    "hint": {
+     "en": "Be makes a question by itself: it goes before the subject. Which form, was or were?",
+     "ru": "*Be* строит вопрос сам: выходит вперёд подлежащего. Какая форма, *was* или *were*?",
+     "uz": "*Be* savolni oʻzi yasaydi: egadan oldinga chiqadi. Qaysi shakl, *was* mi yoki *were* mi?"
+    },
+    "why": {
+     "en": "In a question was / were goes before your grandfather (he), without did: How old was your grandfather in 1990?",
+     "ru": "В вопросе *was / were* стоит перед *your grandfather*, *did* не нужен: *How old was your grandfather in 1990?*",
+     "uz": "Savolda *was / were* *your grandfather* dan oldin turadi, *did* kerak emas: *How old was your grandfather in 1990?*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.past-simple.regular",
+  "group": "past-regular",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.past.base-form",
+    "affects": [
+     "en.gram.past-simple.regular",
+     "en.gram.past-simple.irregular",
+     "en.gram.past-continuous.when-while"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "Present form about the past",
+     "ru": "Настоящее время вместо прошедшего",
+     "uz": "Oʻtgan zamon oʻrnida hozirgi shakl"
+    },
+    "micro": {
+     "en": "The time is finished, so the verb needs its past form: *play → played*, *go → went*.",
+     "ru": "Время уже прошло, поэтому глаголу нужна прошедшая форма: *play → played*, *go → went*.",
+     "uz": "Vaqt oʻtib ketgan, shuning uchun feʼl oʻtgan zamon shaklida boʻladi: *play → played*, *go → went*."
+    }
+   },
+   {
+    "id": "en.mis.past.was-plus-verb",
+    "affects": [
+     "en.gram.past-simple.regular",
+     "en.gram.past-simple.irregular",
+     "en.gram.past-simple.did"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.45
+    },
+    "title": {
+     "en": "Was / were added to a verb",
+     "ru": "Лишнее was / were перед глаголом",
+     "uz": "Feʼl oldida ortiqcha was / were"
+    },
+    "micro": {
+     "en": "The verb shows the past by itself, without *was*: *I worked*, not *I was work*.",
+     "ru": "Глагол сам показывает прошедшее, *was* не нужен: *I worked*, а не *I was work*.",
+     "uz": "Feʼlning oʻzi oʻtgan zamonni bildiradi, *was* kerak emas: *I worked*, *I was work* emas."
+    }
+   },
+   {
+    "id": "en.mis.past.ed-spelling",
+    "affects": [
+     "en.gram.past-simple.regular",
+     "en.gram.past-continuous.when-while"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "-ed spelled wrong",
+     "ru": "Ошибка в написании -ed",
+     "uz": "-ed qoʻshishda imlo xatosi"
+    },
+    "micro": {
+     "en": "Short vowel + one consonant: double it (*stop → stopped*). Consonant + *y*: *y* becomes *i* (*study → studied*).",
+     "ru": "Краткая гласная + одна согласная: удваиваем (*stop → stopped*). Согласная + *y*: *y* меняется на *i* (*study → studied*).",
+     "uz": "Qisqa unli + bitta undosh: undosh ikkilanadi (*stop → stopped*). Undosh + *y*: *y* oʻrniga *i* keladi (*study → studied*)."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "past-regular.form",
+    "difficulty": 1,
+    "stimulus": "We ___ football in the yard yesterday.",
+    "answer": "played",
+    "options": [
+     {
+      "text": "play",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "text": "were play",
+      "misconception": "en.mis.past.was-plus-verb"
+     },
+     {
+      "text": "plaied",
+      "misconception": "en.mis.past.ed-spelling"
+     }
+    ],
+    "hint": {
+     "en": "Is this time finished? What does the verb get at the end?",
+     "ru": "Это время уже прошло? Что получает глагол в конце?",
+     "uz": "Bu vaqt oʻtib ketganmi? Feʼl oxiriga nima qoʻshiladi?"
+    },
+    "why": {
+     "en": "The time is finished, so play becomes played: We played football in the yard yesterday.",
+     "ru": "Время уже прошло, поэтому *play* становится *played*: *We played football in the yard yesterday.*",
+     "uz": "Vaqt oʻtib ketgan, shuning uchun *play* → *played*: *We played football in the yard yesterday.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-regular.form",
+    "difficulty": 1,
+    "stimulus": "I ___ my grandmother last weekend.",
+    "answer": "visited",
+    "options": [
+     {
+      "text": "visit",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "text": "was visit",
+      "misconception": "en.mis.past.was-plus-verb"
+     },
+     {
+      "text": "visitted",
+      "misconception": "en.mis.past.ed-spelling"
+     }
+    ],
+    "hint": {
+     "en": "Is this time finished? What does the verb get at the end?",
+     "ru": "Это время уже прошло? Что получает глагол в конце?",
+     "uz": "Bu vaqt oʻtib ketganmi? Feʼl oxiriga nima qoʻshiladi?"
+    },
+    "why": {
+     "en": "The time is finished, so visit becomes visited: I visited my grandmother last weekend.",
+     "ru": "Время уже прошло, поэтому *visit* становится *visited*: *I visited my grandmother last weekend.*",
+     "uz": "Vaqt oʻtib ketgan, shuning uchun *visit* → *visited*: *I visited my grandmother last weekend.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-regular.form",
+    "difficulty": 2,
+    "stimulus": "They ___ in Samarkand from 2015 to 2020.",
+    "answer": "lived",
+    "options": [
+     {
+      "text": "live",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "text": "were live",
+      "misconception": "en.mis.past.was-plus-verb"
+     },
+     {
+      "text": "liveed",
+      "misconception": "en.mis.past.ed-spelling"
+     }
+    ],
+    "hint": {
+     "en": "Is this time finished? What does the verb get at the end?",
+     "ru": "Это время уже прошло? Что получает глагол в конце?",
+     "uz": "Bu vaqt oʻtib ketganmi? Feʼl oxiriga nima qoʻshiladi?"
+    },
+    "why": {
+     "en": "The time is finished, so live becomes lived: They lived in Samarkand from 2015 to 2020.",
+     "ru": "Время уже прошло, поэтому *live* становится *lived*: *They lived in Samarkand from 2015 to 2020.*",
+     "uz": "Vaqt oʻtib ketgan, shuning uchun *live* → *lived*: *They lived in Samarkand from 2015 to 2020.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-regular.form",
+    "difficulty": 3,
+    "stimulus": "My brother ___ the kitchen last night, and nobody could believe it.",
+    "answer": "cleaned",
+    "options": [
+     {
+      "text": "cleans",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "text": "was clean",
+      "misconception": "en.mis.past.was-plus-verb"
+     },
+     {
+      "text": "cleanned",
+      "misconception": "en.mis.past.ed-spelling"
+     }
+    ],
+    "hint": {
+     "en": "Is this time finished? What does the verb get at the end?",
+     "ru": "Это время уже прошло? Что получает глагол в конце?",
+     "uz": "Bu vaqt oʻtib ketganmi? Feʼl oxiriga nima qoʻshiladi?"
+    },
+    "why": {
+     "en": "The time is finished, so clean becomes cleaned: My brother cleaned the kitchen last night, and nobody could believe it.",
+     "ru": "Время уже прошло, поэтому *clean* становится *cleaned*: *My brother cleaned the kitchen last night, and nobody could believe it.*",
+     "uz": "Vaqt oʻtib ketgan, shuning uchun *clean* → *cleaned*: *My brother cleaned the kitchen last night, and nobody could believe it.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-regular.double",
+    "difficulty": 2,
+    "stimulus": "The bus ___ near the market five minutes ago.",
+    "answer": "stopped",
+    "options": [
+     {
+      "text": "stoped",
+      "misconception": "en.mis.past.ed-spelling"
+     },
+     {
+      "text": "stops",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "text": "was stop",
+      "misconception": "en.mis.past.was-plus-verb"
+     }
+    ],
+    "hint": {
+     "en": "The past of this verb ends in -ed. What happens to its last letter?",
+     "ru": "Прошедшее этого глагола оканчивается на *-ed*. Что происходит с последней буквой?",
+     "uz": "Bu feʼlning oʻtgan zamoni *-ed* bilan tugaydi. Oxirgi harfga nima boʻladi?"
+    },
+    "why": {
+     "en": "Short vowel + one consonant, so the consonant doubles: stop → stopped. The bus stopped near the market five minutes ago.",
+     "ru": "Краткая гласная + одна согласная, согласная удваивается: *stop → stopped*. *The bus stopped near the market five minutes ago.*",
+     "uz": "Qisqa unli + bitta undosh, undosh ikkilanadi: *stop → stopped*. *The bus stopped near the market five minutes ago.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-regular.y-to-i",
+    "difficulty": 2,
+    "stimulus": "My sister ___ maths for three hours last night.",
+    "answer": "studied",
+    "options": [
+     {
+      "text": "studyed",
+      "misconception": "en.mis.past.ed-spelling"
+     },
+     {
+      "text": "studies",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "text": "was study",
+      "misconception": "en.mis.past.was-plus-verb"
+     }
+    ],
+    "hint": {
+     "en": "What stands before the last y: a consonant or a vowel?",
+     "ru": "Что стоит перед последней *y*: согласная или гласная?",
+     "uz": "Oxirgi *y* dan oldin nima turibdi: undoshmi yoki unlimi?"
+    },
+    "why": {
+     "en": "A consonant stands before y, so y becomes i: study → studied. My sister studied maths for three hours last night.",
+     "ru": "Перед *y* согласная, поэтому *y* меняется на *i*: *study → studied*. *My sister studied maths for three hours last night.*",
+     "uz": "*y* dan oldin undosh bor, shuning uchun *y* oʻrniga *i* keladi: *study → studied*. *My sister studied maths for three hours last night.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-regular.y-to-i",
+    "difficulty": 3,
+    "stimulus": "The baby ___ all night, so nobody slept.",
+    "answer": "cried",
+    "options": [
+     {
+      "text": "cryed",
+      "misconception": "en.mis.past.ed-spelling"
+     },
+     {
+      "text": "cries",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "text": "was cry",
+      "misconception": "en.mis.past.was-plus-verb"
+     }
+    ],
+    "hint": {
+     "en": "What stands before the last y: a consonant or a vowel?",
+     "ru": "Что стоит перед последней *y*: согласная или гласная?",
+     "uz": "Oxirgi *y* dan oldin nima turibdi: undoshmi yoki unlimi?"
+    },
+    "why": {
+     "en": "A consonant stands before y, so y becomes i: cry → cried. The baby cried all night, so nobody slept.",
+     "ru": "Перед *y* согласная, поэтому *y* меняется на *i*: *cry → cried*. *The baby cried all night, so nobody slept.*",
+     "uz": "*y* dan oldin undosh bor, shuning uchun *y* oʻrniga *i* keladi: *cry → cried*. *The baby cried all night, so nobody slept.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-regular.form",
+    "difficulty": 1,
+    "stimulus": "I ___ (watch) two films last night.",
+    "answer": "watched",
+    "accepted": [
+     "watched"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "watch",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "pattern": "was watch",
+      "misconception": "en.mis.past.was-plus-verb"
+     },
+     {
+      "pattern": "was watched",
+      "misconception": "en.mis.past.was-plus-verb"
+     }
+    ],
+    "hint": {
+     "en": "Is this time finished? What does the verb get at the end?",
+     "ru": "Это время уже прошло? Что получает глагол в конце?",
+     "uz": "Bu vaqt oʻtib ketganmi? Feʼl oxiriga nima qoʻshiladi?"
+    },
+    "why": {
+     "en": "The time is finished, so watch becomes watched: I watched two films last night.",
+     "ru": "Время уже прошло, поэтому *watch* становится *watched*: *I watched two films last night.*",
+     "uz": "Vaqt oʻtib ketgan, shuning uchun *watch* → *watched*: *I watched two films last night.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-regular.form",
+    "difficulty": 1,
+    "stimulus": "It ___ (rain) all day last Friday.",
+    "answer": "rained",
+    "accepted": [
+     "rained"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "rains",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "pattern": "was rain",
+      "misconception": "en.mis.past.was-plus-verb"
+     },
+     {
+      "pattern": "rainned",
+      "misconception": "en.mis.past.ed-spelling"
+     }
+    ],
+    "hint": {
+     "en": "Is this time finished? What does the verb get at the end?",
+     "ru": "Это время уже прошло? Что получает глагол в конце?",
+     "uz": "Bu vaqt oʻtib ketganmi? Feʼl oxiriga nima qoʻshiladi?"
+    },
+    "why": {
+     "en": "The time is finished, so rain becomes rained: It rained all day last Friday.",
+     "ru": "Время уже прошло, поэтому *rain* становится *rained*: *It rained all day last Friday.*",
+     "uz": "Vaqt oʻtib ketgan, shuning uchun *rain* → *rained*: *It rained all day last Friday.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-regular.form",
+    "difficulty": 2,
+    "stimulus": "They ___ (arrive) at the airport late last night.",
+    "answer": "arrived",
+    "accepted": [
+     "arrived"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "arrive",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "pattern": "were arrive",
+      "misconception": "en.mis.past.was-plus-verb"
+     },
+     {
+      "pattern": "arriveed",
+      "misconception": "en.mis.past.ed-spelling"
+     }
+    ],
+    "hint": {
+     "en": "Is this time finished? What does the verb get at the end?",
+     "ru": "Это время уже прошло? Что получает глагол в конце?",
+     "uz": "Bu vaqt oʻtib ketganmi? Feʼl oxiriga nima qoʻshiladi?"
+    },
+    "why": {
+     "en": "The time is finished, so arrive becomes arrived: They arrived at the airport late last night.",
+     "ru": "Время уже прошло, поэтому *arrive* становится *arrived*: *They arrived at the airport late last night.*",
+     "uz": "Vaqt oʻtib ketgan, shuning uchun *arrive* → *arrived*: *They arrived at the airport late last night.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-regular.form",
+    "difficulty": 3,
+    "stimulus": "The teacher ___ (ask) me a hard question this morning, and I just smiled.",
+    "answer": "asked",
+    "accepted": [
+     "asked"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "asks",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "pattern": "was ask",
+      "misconception": "en.mis.past.was-plus-verb"
+     },
+     {
+      "pattern": "was asked",
+      "misconception": "en.mis.past.was-plus-verb"
+     }
+    ],
+    "hint": {
+     "en": "Is this time finished? What does the verb get at the end?",
+     "ru": "Это время уже прошло? Что получает глагол в конце?",
+     "uz": "Bu vaqt oʻtib ketganmi? Feʼl oxiriga nima qoʻshiladi?"
+    },
+    "why": {
+     "en": "The time is finished, so ask becomes asked: The teacher asked me a hard question this morning, and I just smiled.",
+     "ru": "Время уже прошло, поэтому *ask* становится *asked*: *The teacher asked me a hard question this morning, and I just smiled.*",
+     "uz": "Vaqt oʻtib ketgan, shuning uchun *ask* → *asked*: *The teacher asked me a hard question this morning, and I just smiled.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-regular.double",
+    "difficulty": 3,
+    "stimulus": "We ___ (plan) the whole trip in one evening last month.",
+    "answer": "planned",
+    "accepted": [
+     "planned"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "planed",
+      "misconception": "en.mis.past.ed-spelling"
+     },
+     {
+      "pattern": "plan",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "pattern": "were plan",
+      "misconception": "en.mis.past.was-plus-verb"
+     }
+    ],
+    "hint": {
+     "en": "The past of this verb ends in -ed. What happens to its last letter?",
+     "ru": "Прошедшее этого глагола оканчивается на *-ed*. Что происходит с последней буквой?",
+     "uz": "Bu feʼlning oʻtgan zamoni *-ed* bilan tugaydi. Oxirgi harfga nima boʻladi?"
+    },
+    "why": {
+     "en": "Short vowel + one consonant, so the consonant doubles: plan → planned. We planned the whole trip in one evening last month.",
+     "ru": "Краткая гласная + одна согласная, согласная удваивается: *plan → planned*. *We planned the whole trip in one evening last month.*",
+     "uz": "Qisqa unli + bitta undosh, undosh ikkilanadi: *plan → planned*. *We planned the whole trip in one evening last month.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-regular.y-to-i",
+    "difficulty": 2,
+    "stimulus": "He ___ (try) to call you three times yesterday.",
+    "answer": "tried",
+    "accepted": [
+     "tried"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "tryed",
+      "misconception": "en.mis.past.ed-spelling"
+     },
+     {
+      "pattern": "tries",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "pattern": "was try",
+      "misconception": "en.mis.past.was-plus-verb"
+     }
+    ],
+    "hint": {
+     "en": "What stands before the last y: a consonant or a vowel?",
+     "ru": "Что стоит перед последней *y*: согласная или гласная?",
+     "uz": "Oxirgi *y* dan oldin nima turibdi: undoshmi yoki unlimi?"
+    },
+    "why": {
+     "en": "A consonant stands before y, so y becomes i: try → tried. He tried to call you three times yesterday.",
+     "ru": "Перед *y* согласная, поэтому *y* меняется на *i*: *try → tried*. *He tried to call you three times yesterday.*",
+     "uz": "*y* dan oldin undosh bor, shuning uchun *y* oʻrniga *i* keladi: *try → tried*. *He tried to call you three times yesterday.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-regular.y-to-i",
+    "difficulty": 3,
+    "stimulus": "Yesterday my cousin ___ (carry) our sofa to the fourth floor alone.",
+    "answer": "carried",
+    "accepted": [
+     "carried"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "carryed",
+      "misconception": "en.mis.past.ed-spelling"
+     },
+     {
+      "pattern": "carries",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "pattern": "was carry",
+      "misconception": "en.mis.past.was-plus-verb"
+     }
+    ],
+    "hint": {
+     "en": "What stands before the last y: a consonant or a vowel?",
+     "ru": "Что стоит перед последней *y*: согласная или гласная?",
+     "uz": "Oxirgi *y* dan oldin nima turibdi: undoshmi yoki unlimi?"
+    },
+    "why": {
+     "en": "A consonant stands before y, so y becomes i: carry → carried. Yesterday my cousin carried our sofa to the fourth floor alone.",
+     "ru": "Перед *y* согласная, поэтому *y* меняется на *i*: *carry → carried*. *Yesterday my cousin carried our sofa to the fourth floor alone.*",
+     "uz": "*y* dan oldin undosh bor, shuning uchun *y* oʻrniga *i* keladi: *carry → carried*. *Yesterday my cousin carried our sofa to the fourth floor alone.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.past-simple.irregular",
+  "group": "past-irregular",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.past.regularized",
+    "affects": [
+     "en.gram.past-simple.irregular",
+     "en.gram.past-continuous.when-while"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.45
+    },
+    "title": {
+     "en": "-ed added to an irregular verb",
+     "ru": "-ed у неправильного глагола",
+     "uz": "Notoʻgʻri feʼlga -ed qoʻshilgan"
+    },
+    "micro": {
+     "en": "This verb has its own past form without *-ed*: *go → went*, *buy → bought*.",
+     "ru": "У этого глагола своя прошедшая форма, без *-ed*: *go → went*, *buy → bought*.",
+     "uz": "Bu feʼlning *-ed*siz oʻz oʻtgan zamon shakli bor: *go → went*, *buy → bought*."
+    }
+   },
+   {
+    "id": "en.mis.past.participle-for-past",
+    "affects": [
+     "en.gram.past-simple.irregular",
+     "en.gram.past-continuous.when-while"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.25,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "Third form instead of the second",
+     "ru": "Третья форма вместо второй",
+     "uz": "Ikkinchi shakl oʻrnida uchinchi shakl"
+    },
+    "micro": {
+     "en": "On its own the verb takes the second form: *I saw*, *she began*. The third form (*seen*, *begun*) needs a helper.",
+     "ru": "Сам по себе глагол стоит во второй форме: *I saw*, *she began*. Третьей (*seen*, *begun*) нужен помощник.",
+     "uz": "Feʼl yolgʻiz kelganda ikkinchi shaklda boʻladi: *I saw*, *she began*. Uchinchi shaklga (*seen*, *begun*) yordamchi kerak."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "past-irregular.own-form",
+    "difficulty": 1,
+    "stimulus": "We ___ to Khiva last summer.",
+    "answer": "went",
+    "options": [
+     {
+      "text": "goed",
+      "misconception": "en.mis.past.regularized"
+     },
+     {
+      "text": "go",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "text": "gone",
+      "misconception": "en.mis.past.participle-for-past"
+     }
+    ],
+    "hint": {
+     "en": "The past of this verb is a form to remember, without -ed. Do you know it?",
+     "ru": "Прошедшее этого глагола нужно помнить, *-ed* в нём нет. Какое оно?",
+     "uz": "Bu feʼlning oʻtgan zamonini yodda saqlash kerak, unda *-ed* yoʻq. U qanday?"
+    },
+    "why": {
+     "en": "Go has its own past form: go → went. We went to Khiva last summer.",
+     "ru": "У *go* своя прошедшая форма: *go → went*. *We went to Khiva last summer.*",
+     "uz": "*go* feʼlining oʻz oʻtgan zamon shakli bor: *go → went*. *We went to Khiva last summer.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-irregular.own-form",
+    "difficulty": 1,
+    "stimulus": "I ___ a new phone last week.",
+    "answer": "bought",
+    "options": [
+     {
+      "text": "buyed",
+      "misconception": "en.mis.past.regularized"
+     },
+     {
+      "text": "buy",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "text": "was buy",
+      "misconception": "en.mis.past.was-plus-verb"
+     }
+    ],
+    "hint": {
+     "en": "The past of this verb is a form to remember, without -ed. Do you know it?",
+     "ru": "Прошедшее этого глагола нужно помнить, *-ed* в нём нет. Какое оно?",
+     "uz": "Bu feʼlning oʻtgan zamonini yodda saqlash kerak, unda *-ed* yoʻq. U qanday?"
+    },
+    "why": {
+     "en": "Buy has its own past form: buy → bought. I bought a new phone last week.",
+     "ru": "У *buy* своя прошедшая форма: *buy → bought*. *I bought a new phone last week.*",
+     "uz": "*buy* feʼlining oʻz oʻtgan zamon shakli bor: *buy → bought*. *I bought a new phone last week.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-irregular.own-form",
+    "difficulty": 2,
+    "stimulus": "She ___ a very strange dream last night.",
+    "answer": "had",
+    "options": [
+     {
+      "text": "haved",
+      "misconception": "en.mis.past.regularized"
+     },
+     {
+      "text": "has",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "text": "was have",
+      "misconception": "en.mis.past.was-plus-verb"
+     }
+    ],
+    "hint": {
+     "en": "The past of this verb is a form to remember, without -ed. Do you know it?",
+     "ru": "Прошедшее этого глагола нужно помнить, *-ed* в нём нет. Какое оно?",
+     "uz": "Bu feʼlning oʻtgan zamonini yodda saqlash kerak, unda *-ed* yoʻq. U qanday?"
+    },
+    "why": {
+     "en": "Have has its own past form: have → had. She had a very strange dream last night.",
+     "ru": "У *have* своя прошедшая форма: *have → had*. *She had a very strange dream last night.*",
+     "uz": "*have* feʼlining oʻz oʻtgan zamon shakli bor: *have → had*. *She had a very strange dream last night.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-irregular.own-form",
+    "difficulty": 2,
+    "stimulus": "My friend ___ me a funny story yesterday.",
+    "answer": "told",
+    "options": [
+     {
+      "text": "telled",
+      "misconception": "en.mis.past.regularized"
+     },
+     {
+      "text": "tells",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "text": "was tell",
+      "misconception": "en.mis.past.was-plus-verb"
+     }
+    ],
+    "hint": {
+     "en": "The past of this verb is a form to remember, without -ed. Do you know it?",
+     "ru": "Прошедшее этого глагола нужно помнить, *-ed* в нём нет. Какое оно?",
+     "uz": "Bu feʼlning oʻtgan zamonini yodda saqlash kerak, unda *-ed* yoʻq. U qanday?"
+    },
+    "why": {
+     "en": "Tell has its own past form: tell → told. My friend told me a funny story yesterday.",
+     "ru": "У *tell* своя прошедшая форма: *tell → told*. *My friend told me a funny story yesterday.*",
+     "uz": "*tell* feʼlining oʻz oʻtgan zamon shakli bor: *tell → told*. *My friend told me a funny story yesterday.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-irregular.vowel",
+    "difficulty": 2,
+    "stimulus": "They ___ all the cake before I came.",
+    "answer": "ate",
+    "options": [
+     {
+      "text": "eated",
+      "misconception": "en.mis.past.regularized"
+     },
+     {
+      "text": "eaten",
+      "misconception": "en.mis.past.participle-for-past"
+     },
+     {
+      "text": "eat",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     }
+    ],
+    "hint": {
+     "en": "This verb doesn't take -ed. Which vowel changes?",
+     "ru": "Этот глагол не берёт *-ed*. Какая гласная меняется?",
+     "uz": "Bu feʼl *-ed* olmaydi. Qaysi unli oʻzgaradi?"
+    },
+    "why": {
+     "en": "Eat changes its vowel and takes no -ed: eat → ate. They ate all the cake before I came.",
+     "ru": "*eat* меняет гласную и не берёт *-ed*: *eat → ate*. *They ate all the cake before I came.*",
+     "uz": "*eat* unlisini oʻzgartiradi, *-ed* olmaydi: *eat → ate*. *They ate all the cake before I came.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-irregular.vowel",
+    "difficulty": 3,
+    "stimulus": "The lesson ___ ten minutes ago.",
+    "answer": "began",
+    "options": [
+     {
+      "text": "beginned",
+      "misconception": "en.mis.past.regularized"
+     },
+     {
+      "text": "begun",
+      "misconception": "en.mis.past.participle-for-past"
+     },
+     {
+      "text": "begins",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     }
+    ],
+    "hint": {
+     "en": "This verb doesn't take -ed. Which vowel changes?",
+     "ru": "Этот глагол не берёт *-ed*. Какая гласная меняется?",
+     "uz": "Bu feʼl *-ed* olmaydi. Qaysi unli oʻzgaradi?"
+    },
+    "why": {
+     "en": "Begin changes its vowel and takes no -ed: begin → began. The lesson began ten minutes ago.",
+     "ru": "*begin* меняет гласную и не берёт *-ed*: *begin → began*. *The lesson began ten minutes ago.*",
+     "uz": "*begin* unlisini oʻzgartiradi, *-ed* olmaydi: *begin → began*. *The lesson began ten minutes ago.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-irregular.own-form",
+    "difficulty": 3,
+    "stimulus": "I ___ your brother at the market this morning. He was arguing about melons.",
+    "answer": "saw",
+    "options": [
+     {
+      "text": "seen",
+      "misconception": "en.mis.past.participle-for-past"
+     },
+     {
+      "text": "seed",
+      "misconception": "en.mis.past.regularized"
+     },
+     {
+      "text": "see",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     }
+    ],
+    "hint": {
+     "en": "The past of this verb is a form to remember, without -ed. Do you know it?",
+     "ru": "Прошедшее этого глагола нужно помнить, *-ed* в нём нет. Какое оно?",
+     "uz": "Bu feʼlning oʻtgan zamonini yodda saqlash kerak, unda *-ed* yoʻq. U qanday?"
+    },
+    "why": {
+     "en": "See has its own past form: see → saw. I saw your brother at the market this morning.",
+     "ru": "У *see* своя прошедшая форма: *see → saw*. *I saw your brother at the market this morning.*",
+     "uz": "*see* feʼlining oʻz oʻtgan zamon shakli bor: *see → saw*. *I saw your brother at the market this morning.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-irregular.vowel",
+    "difficulty": 1,
+    "stimulus": "I ___ (get) up at six yesterday.",
+    "answer": "got",
+    "accepted": [
+     "got"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "getted",
+      "misconception": "en.mis.past.regularized"
+     },
+     {
+      "pattern": "get",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "pattern": "was get",
+      "misconception": "en.mis.past.was-plus-verb"
+     }
+    ],
+    "hint": {
+     "en": "This verb doesn't take -ed. Which vowel changes?",
+     "ru": "Этот глагол не берёт *-ed*. Какая гласная меняется?",
+     "uz": "Bu feʼl *-ed* olmaydi. Qaysi unli oʻzgaradi?"
+    },
+    "why": {
+     "en": "Get changes its vowel and takes no -ed: get → got. I got up at six yesterday.",
+     "ru": "*get* меняет гласную и не берёт *-ed*: *get → got*. *I got up at six yesterday.*",
+     "uz": "*get* unlisini oʻzgartiradi, *-ed* olmaydi: *get → got*. *I got up at six yesterday.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-irregular.vowel",
+    "difficulty": 2,
+    "stimulus": "He ___ (write) me a long letter last month.",
+    "answer": "wrote",
+    "accepted": [
+     "wrote"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "writed",
+      "misconception": "en.mis.past.regularized"
+     },
+     {
+      "pattern": "written",
+      "misconception": "en.mis.past.participle-for-past"
+     },
+     {
+      "pattern": "writes",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     }
+    ],
+    "hint": {
+     "en": "This verb doesn't take -ed. Which vowel changes?",
+     "ru": "Этот глагол не берёт *-ed*. Какая гласная меняется?",
+     "uz": "Bu feʼl *-ed* olmaydi. Qaysi unli oʻzgaradi?"
+    },
+    "why": {
+     "en": "Write changes its vowel and takes no -ed: write → wrote. He wrote me a long letter last month.",
+     "ru": "*write* меняет гласную и не берёт *-ed*: *write → wrote*. *He wrote me a long letter last month.*",
+     "uz": "*write* unlisini oʻzgartiradi, *-ed* olmaydi: *write → wrote*. *He wrote me a long letter last month.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-irregular.vowel",
+    "difficulty": 3,
+    "stimulus": "The children ___ (drink) all the juice at the party yesterday.",
+    "answer": "drank",
+    "accepted": [
+     "drank"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "drinked",
+      "misconception": "en.mis.past.regularized"
+     },
+     {
+      "pattern": "drunk",
+      "misconception": "en.mis.past.participle-for-past"
+     },
+     {
+      "pattern": "drink",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     }
+    ],
+    "hint": {
+     "en": "This verb doesn't take -ed. Which vowel changes?",
+     "ru": "Этот глагол не берёт *-ed*. Какая гласная меняется?",
+     "uz": "Bu feʼl *-ed* olmaydi. Qaysi unli oʻzgaradi?"
+    },
+    "why": {
+     "en": "Drink changes its vowel and takes no -ed: drink → drank. The children drank all the juice at the party yesterday.",
+     "ru": "*drink* меняет гласную и не берёт *-ed*: *drink → drank*. *The children drank all the juice at the party yesterday.*",
+     "uz": "*drink* unlisini oʻzgartiradi, *-ed* olmaydi: *drink → drank*. *The children drank all the juice at the party yesterday.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-irregular.own-form",
+    "difficulty": 1,
+    "stimulus": "My mother ___ (make) plov for twenty people last Sunday.",
+    "answer": "made",
+    "accepted": [
+     "made"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "maked",
+      "misconception": "en.mis.past.regularized"
+     },
+     {
+      "pattern": "makes",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "pattern": "was make",
+      "misconception": "en.mis.past.was-plus-verb"
+     }
+    ],
+    "hint": {
+     "en": "The past of this verb is a form to remember, without -ed. Do you know it?",
+     "ru": "Прошедшее этого глагола нужно помнить, *-ed* в нём нет. Какое оно?",
+     "uz": "Bu feʼlning oʻtgan zamonini yodda saqlash kerak, unda *-ed* yoʻq. U qanday?"
+    },
+    "why": {
+     "en": "Make has its own past form: make → made. My mother made plov for twenty people last Sunday.",
+     "ru": "У *make* своя прошедшая форма: *make → made*. *My mother made plov for twenty people last Sunday.*",
+     "uz": "*make* feʼlining oʻz oʻtgan zamon shakli bor: *make → made*. *My mother made plov for twenty people last Sunday.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-irregular.vowel",
+    "difficulty": 2,
+    "stimulus": "We ___ (take) a taxi because we were late.",
+    "answer": "took",
+    "accepted": [
+     "took"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "taked",
+      "misconception": "en.mis.past.regularized"
+     },
+     {
+      "pattern": "taken",
+      "misconception": "en.mis.past.participle-for-past"
+     },
+     {
+      "pattern": "take",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     }
+    ],
+    "hint": {
+     "en": "This verb doesn't take -ed. Which vowel changes?",
+     "ru": "Этот глагол не берёт *-ed*. Какая гласная меняется?",
+     "uz": "Bu feʼl *-ed* olmaydi. Qaysi unli oʻzgaradi?"
+    },
+    "why": {
+     "en": "Take changes its vowel and takes no -ed: take → took. We took a taxi because we were late.",
+     "ru": "*take* меняет гласную и не берёт *-ed*: *take → took*. *We took a taxi because we were late.*",
+     "uz": "*take* unlisini oʻzgartiradi, *-ed* olmaydi: *take → took*. *We took a taxi because we were late.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-irregular.own-form",
+    "difficulty": 2,
+    "stimulus": "I ___ (leave) my umbrella on the bus this morning.",
+    "answer": "left",
+    "accepted": [
+     "left"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "leaved",
+      "misconception": "en.mis.past.regularized"
+     },
+     {
+      "pattern": "leave",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "pattern": "was leave",
+      "misconception": "en.mis.past.was-plus-verb"
+     }
+    ],
+    "hint": {
+     "en": "The past of this verb is a form to remember, without -ed. Do you know it?",
+     "ru": "Прошедшее этого глагола нужно помнить, *-ed* в нём нет. Какое оно?",
+     "uz": "Bu feʼlning oʻtgan zamonini yodda saqlash kerak, unda *-ed* yoʻq. U qanday?"
+    },
+    "why": {
+     "en": "Leave has its own past form: leave → left. I left my umbrella on the bus this morning.",
+     "ru": "У *leave* своя прошедшая форма: *leave → left*. *I left my umbrella on the bus this morning.*",
+     "uz": "*leave* feʼlining oʻz oʻtgan zamon shakli bor: *leave → left*. *I left my umbrella on the bus this morning.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-irregular.own-form",
+    "difficulty": 3,
+    "stimulus": "Yesterday she ___ (put) her passport in a bag, and then the bag stayed at home.",
+    "answer": "put",
+    "accepted": [
+     "put"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "putted",
+      "misconception": "en.mis.past.regularized"
+     },
+     {
+      "pattern": "puts",
+      "misconception": "en.mis.past.base-form",
+      "confuses_with": "en.gram.present-simple.affirmative"
+     },
+     {
+      "pattern": "was put",
+      "misconception": "en.mis.past.was-plus-verb"
+     }
+    ],
+    "hint": {
+     "en": "The past of this verb is a form to remember, without -ed. Do you know it?",
+     "ru": "Прошедшее этого глагола нужно помнить, *-ed* в нём нет. Какое оно?",
+     "uz": "Bu feʼlning oʻtgan zamonini yodda saqlash kerak, unda *-ed* yoʻq. U qanday?"
+    },
+    "why": {
+     "en": "Put has its own past form: put → put. Yesterday she put her passport in a bag, and then the bag stayed at home.",
+     "ru": "У *put* своя прошедшая форма: *put → put*. *Yesterday she put her passport in a bag, and then the bag stayed at home.*",
+     "uz": "*put* feʼlining oʻz oʻtgan zamon shakli bor: *put → put*. *Yesterday she put her passport in a bag, and then the bag stayed at home.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.past-simple.did",
+  "group": "past-did",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.past.double-past",
+    "affects": [
+     "en.gram.past-simple.did",
+     "en.gram.used-to"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.6,
+     "ru": 0.6
+    },
+    "title": {
+     "en": "Past marked twice after did",
+     "ru": "Прошедшее отмечено дважды после did",
+     "uz": "Did dan keyin oʻtgan zamon ikki marta"
+    },
+    "micro": {
+     "en": "*Did* already carries the past, so the verb stays in its first form: *did you go*, *didn't go*.",
+     "ru": "*Did* уже показывает прошедшее, поэтому глагол стоит в первой форме: *did you go*, *didn't go*.",
+     "uz": "*Did* oʻtgan zamonni bildirib turibdi, shuning uchun feʼl birinchi shaklda qoladi: *did you go*, *didn't go*."
+    }
+   },
+   {
+    "id": "en.mis.past.do-for-did",
+    "affects": [
+     "en.gram.past-simple.did",
+     "en.gram.used-to"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "Do / does about the past",
+     "ru": "Do / does вместо did",
+     "uz": "Did oʻrnida do / does"
+    },
+    "micro": {
+     "en": "The time is finished, so *do* and *does* become *did*.",
+     "ru": "Время уже прошло, поэтому *do* и *does* превращаются в *did*.",
+     "uz": "Vaqt oʻtib ketgan, shuning uchun *do* va *does* oʻrniga *did* keladi."
+    }
+   },
+   {
+    "id": "en.mis.past.no-did",
+    "affects": [
+     "en.gram.past-simple.did",
+     "en.gram.used-to"
+    ],
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.5
+    },
+    "title": {
+     "en": "Question or negative without did",
+     "ru": "Вопрос или отрицание без did",
+     "uz": "Did siz savol yoki inkor"
+    },
+    "micro": {
+     "en": "An English verb doesn't ask or say no by itself in the past: it needs *did* or *didn't*.",
+     "ru": "Английский глагол в прошедшем не спрашивает и не отрицает сам: нужен *did* или *didn't*.",
+     "uz": "Inglizcha feʼl oʻtgan zamonda savol va inkorni oʻzi yasamaydi: *did* yoki *didn't* kerak."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "past-did.question",
+    "difficulty": 1,
+    "stimulus": "___ you watch the match last night?",
+    "answer": "Did",
+    "options": [
+     {
+      "text": "Do",
+      "misconception": "en.mis.past.do-for-did"
+     },
+     {
+      "text": "Were",
+      "misconception": "en.mis.past.was-plus-verb"
+     },
+     {
+      "text": "Have",
+      "misconception": null
+     }
+    ],
+    "hint": {
+     "en": "Which word shows the past in a question? What form does the verb take after it?",
+     "ru": "Какое слово показывает прошедшее в вопросе? В какой форме глагол после него?",
+     "uz": "Savolda oʻtgan zamonni qaysi soʻz bildiradi? Undan keyin feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Did shows the past, and watch stays in its first form: Did you watch the match last night?",
+     "ru": "Прошедшее показывает *did*, а *watch* остаётся в первой форме: *Did you watch the match last night?*",
+     "uz": "Oʻtgan zamonni *did* bildiradi, *watch* esa birinchi shaklda qoladi: *Did you watch the match last night?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-did.question",
+    "difficulty": 2,
+    "stimulus": "Where ___ those shoes? They look great!",
+    "answer": "did you buy",
+    "options": [
+     {
+      "text": "did you bought",
+      "misconception": "en.mis.past.double-past"
+     },
+     {
+      "text": "you bought",
+      "misconception": "en.mis.past.no-did"
+     },
+     {
+      "text": "do you bought",
+      "misconception": "en.mis.past.do-for-did"
+     }
+    ],
+    "hint": {
+     "en": "Which word shows the past in a question? What form does the verb take after it?",
+     "ru": "Какое слово показывает прошедшее в вопросе? В какой форме глагол после него?",
+     "uz": "Savolda oʻtgan zamonni qaysi soʻz bildiradi? Undan keyin feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Did shows the past, and buy stays in its first form: Where did you buy those shoes?",
+     "ru": "Прошедшее показывает *did*, а *buy* остаётся в первой форме: *Where did you buy those shoes?*",
+     "uz": "Oʻtgan zamonni *did* bildiradi, *buy* esa birinchi shaklda qoladi: *Where did you buy those shoes?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-did.question",
+    "difficulty": 3,
+    "stimulus": "What time ___ last night?",
+    "answer": "did the film finish",
+    "options": [
+     {
+      "text": "did the film finished",
+      "misconception": "en.mis.past.double-past"
+     },
+     {
+      "text": "the film finished",
+      "misconception": "en.mis.past.no-did"
+     },
+     {
+      "text": "does the film finish",
+      "misconception": "en.mis.past.do-for-did"
+     }
+    ],
+    "hint": {
+     "en": "Which word shows the past in a question? What form does the verb take after it?",
+     "ru": "Какое слово показывает прошедшее в вопросе? В какой форме глагол после него?",
+     "uz": "Savolda oʻtgan zamonni qaysi soʻz bildiradi? Undan keyin feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Did shows the past, and finish stays in its first form: What time did the film finish last night?",
+     "ru": "Прошедшее показывает *did*, а *finish* остаётся в первой форме: *What time did the film finish last night?*",
+     "uz": "Oʻtgan zamonni *did* bildiradi, *finish* esa birinchi shaklda qoladi: *What time did the film finish last night?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-did.negative",
+    "difficulty": 1,
+    "stimulus": "I ___ breakfast yesterday, so I ate two lunches.",
+    "answer": "didn't have",
+    "options": [
+     {
+      "text": "didn't had",
+      "misconception": "en.mis.past.double-past"
+     },
+     {
+      "text": "don't have",
+      "misconception": "en.mis.past.do-for-did"
+     },
+     {
+      "text": "not had",
+      "misconception": "en.mis.past.no-did"
+     }
+    ],
+    "hint": {
+     "en": "Didn't already shows the past. What form does the verb take after it?",
+     "ru": "*Didn't* уже показывает прошедшее. В какой форме глагол после него?",
+     "uz": "*Didn't* oʻtgan zamonni bildirib turibdi. Undan keyin feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Didn't carries the past and the not; have stays in its first form: I didn't have breakfast yesterday, so I ate two lunches.",
+     "ru": "*Didn't* берёт на себя и прошедшее, и отрицание; *have* остаётся в первой форме: *I didn't have breakfast yesterday, so I ate two lunches.*",
+     "uz": "*Didn't* oʻtgan zamonni ham, inkorni ham oladi; *have* birinchi shaklda qoladi: *I didn't have breakfast yesterday, so I ate two lunches.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-did.negative",
+    "difficulty": 2,
+    "stimulus": "We ___ to the party because nobody invited us.",
+    "answer": "didn't go",
+    "options": [
+     {
+      "text": "didn't went",
+      "misconception": "en.mis.past.double-past"
+     },
+     {
+      "text": "don't went",
+      "misconception": "en.mis.past.do-for-did"
+     },
+     {
+      "text": "not went",
+      "misconception": "en.mis.past.no-did"
+     }
+    ],
+    "hint": {
+     "en": "Didn't already shows the past. What form does the verb take after it?",
+     "ru": "*Didn't* уже показывает прошедшее. В какой форме глагол после него?",
+     "uz": "*Didn't* oʻtgan zamonni bildirib turibdi. Undan keyin feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Didn't carries the past and the not; go stays in its first form: We didn't go to the party because nobody invited us.",
+     "ru": "*Didn't* берёт на себя и прошедшее, и отрицание; *go* остаётся в первой форме: *We didn't go to the party because nobody invited us.*",
+     "uz": "*Didn't* oʻtgan zamonni ham, inkorni ham oladi; *go* birinchi shaklda qoladi: *We didn't go to the party because nobody invited us.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-did.negative",
+    "difficulty": 3,
+    "stimulus": "She ___ my message yesterday, so she went to the wrong café.",
+    "answer": "didn't read",
+    "options": [
+     {
+      "text": "doesn't read",
+      "misconception": "en.mis.past.do-for-did"
+     },
+     {
+      "text": "wasn't read",
+      "misconception": "en.mis.past.was-plus-verb"
+     },
+     {
+      "text": "not read",
+      "misconception": "en.mis.past.no-did"
+     }
+    ],
+    "hint": {
+     "en": "Didn't already shows the past. What form does the verb take after it?",
+     "ru": "*Didn't* уже показывает прошедшее. В какой форме глагол после него?",
+     "uz": "*Didn't* oʻtgan zamonni bildirib turibdi. Undan keyin feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Didn't carries the past and the not; read stays in its first form: She didn't read my message yesterday, so she went to the wrong café.",
+     "ru": "*Didn't* берёт на себя и прошедшее, и отрицание; *read* остаётся в первой форме: *She didn't read my message yesterday, so she went to the wrong café.*",
+     "uz": "*Didn't* oʻtgan zamonni ham, inkorni ham oladi; *read* birinchi shaklda qoladi: *She didn't read my message yesterday, so she went to the wrong café.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-did.question",
+    "difficulty": 3,
+    "stimulus": "Who ___ at the wedding on Saturday? You danced with everybody!",
+    "answer": "did you meet",
+    "options": [
+     {
+      "text": "did you met",
+      "misconception": "en.mis.past.double-past"
+     },
+     {
+      "text": "you met",
+      "misconception": "en.mis.past.no-did"
+     },
+     {
+      "text": "were you meet",
+      "misconception": "en.mis.past.was-plus-verb"
+     }
+    ],
+    "hint": {
+     "en": "Which word shows the past in a question? What form does the verb take after it?",
+     "ru": "Какое слово показывает прошедшее в вопросе? В какой форме глагол после него?",
+     "uz": "Savolda oʻtgan zamonni qaysi soʻz bildiradi? Undan keyin feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Did shows the past, and meet stays in its first form: Who did you meet at the wedding on Saturday?",
+     "ru": "Прошедшее показывает *did*, а *meet* остаётся в первой форме: *Who did you meet at the wedding on Saturday?*",
+     "uz": "Oʻtgan zamonni *did* bildiradi, *meet* esa birinchi shaklda qoladi: *Who did you meet at the wedding on Saturday?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-did.question",
+    "difficulty": 1,
+    "stimulus": "___ (you / see) the moon last night? It was huge.",
+    "answer": "Did you see",
+    "accepted": [
+     "Did you see"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Did you saw",
+      "misconception": "en.mis.past.double-past"
+     },
+     {
+      "pattern": "Do you see",
+      "misconception": "en.mis.past.do-for-did"
+     },
+     {
+      "pattern": "You saw",
+      "misconception": "en.mis.past.no-did"
+     },
+     {
+      "pattern": "Were you see",
+      "misconception": "en.mis.past.was-plus-verb"
+     }
+    ],
+    "hint": {
+     "en": "Which word shows the past in a question? What form does the verb take after it?",
+     "ru": "Какое слово показывает прошедшее в вопросе? В какой форме глагол после него?",
+     "uz": "Savolda oʻtgan zamonni qaysi soʻz bildiradi? Undan keyin feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Did shows the past, and see stays in its first form: Did you see the moon last night?",
+     "ru": "Прошедшее показывает *did*, а *see* остаётся в первой форме: *Did you see the moon last night?*",
+     "uz": "Oʻtgan zamonni *did* bildiradi, *see* esa birinchi shaklda qoladi: *Did you see the moon last night?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-did.question",
+    "difficulty": 2,
+    "stimulus": "When ___ (he / leave) the office yesterday?",
+    "answer": "did he leave",
+    "accepted": [
+     "did he leave"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "did he left",
+      "misconception": "en.mis.past.double-past"
+     },
+     {
+      "pattern": "does he leave",
+      "misconception": "en.mis.past.do-for-did"
+     },
+     {
+      "pattern": "he left",
+      "misconception": "en.mis.past.no-did"
+     }
+    ],
+    "hint": {
+     "en": "Which word shows the past in a question? What form does the verb take after it?",
+     "ru": "Какое слово показывает прошедшее в вопросе? В какой форме глагол после него?",
+     "uz": "Savolda oʻtgan zamonni qaysi soʻz bildiradi? Undan keyin feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Did shows the past, and leave stays in its first form: When did he leave the office yesterday?",
+     "ru": "Прошедшее показывает *did*, а *leave* остаётся в первой форме: *When did he leave the office yesterday?*",
+     "uz": "Oʻtgan zamonni *did* bildiradi, *leave* esa birinchi shaklda qoladi: *When did he leave the office yesterday?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-did.question",
+    "difficulty": 3,
+    "stimulus": "How much ___ (it / cost) when you bought it?",
+    "answer": "did it cost",
+    "accepted": [
+     "did it cost"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "does it cost",
+      "misconception": "en.mis.past.do-for-did"
+     },
+     {
+      "pattern": "it cost",
+      "misconception": "en.mis.past.no-did"
+     },
+     {
+      "pattern": "was it cost",
+      "misconception": "en.mis.past.was-plus-verb"
+     }
+    ],
+    "hint": {
+     "en": "Which word shows the past in a question? What form does the verb take after it?",
+     "ru": "Какое слово показывает прошедшее в вопросе? В какой форме глагол после него?",
+     "uz": "Savolda oʻtgan zamonni qaysi soʻz bildiradi? Undan keyin feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Did shows the past, and cost stays in its first form: How much did it cost when you bought it?",
+     "ru": "Прошедшее показывает *did*, а *cost* остаётся в первой форме: *How much did it cost when you bought it?*",
+     "uz": "Oʻtgan zamonni *did* bildiradi, *cost* esa birinchi shaklda qoladi: *How much did it cost when you bought it?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-did.negative",
+    "difficulty": 1,
+    "stimulus": "I ___ (not / sleep) well last night.",
+    "answer": "didn't sleep",
+    "accepted": [
+     "didn't sleep",
+     "did not sleep"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "didn't slept",
+      "misconception": "en.mis.past.double-past"
+     },
+     {
+      "pattern": "don't sleep",
+      "misconception": "en.mis.past.do-for-did"
+     },
+     {
+      "pattern": "not slept",
+      "misconception": "en.mis.past.no-did"
+     },
+     {
+      "pattern": "wasn't sleep",
+      "misconception": "en.mis.past.was-plus-verb"
+     }
+    ],
+    "hint": {
+     "en": "Didn't already shows the past. What form does the verb take after it?",
+     "ru": "*Didn't* уже показывает прошедшее. В какой форме глагол после него?",
+     "uz": "*Didn't* oʻtgan zamonni bildirib turibdi. Undan keyin feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Didn't carries the past and the not; sleep stays in its first form: I didn't sleep well last night.",
+     "ru": "*Didn't* берёт на себя и прошедшее, и отрицание; *sleep* остаётся в первой форме: *I didn't sleep well last night.*",
+     "uz": "*Didn't* oʻtgan zamonni ham, inkorni ham oladi; *sleep* birinchi shaklda qoladi: *I didn't sleep well last night.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-did.negative",
+    "difficulty": 2,
+    "stimulus": "They ___ (not / tell) us about the test last week, so we weren't ready.",
+    "answer": "didn't tell",
+    "accepted": [
+     "didn't tell",
+     "did not tell"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "didn't told",
+      "misconception": "en.mis.past.double-past"
+     },
+     {
+      "pattern": "don't tell",
+      "misconception": "en.mis.past.do-for-did"
+     },
+     {
+      "pattern": "not told",
+      "misconception": "en.mis.past.no-did"
+     }
+    ],
+    "hint": {
+     "en": "Didn't already shows the past. What form does the verb take after it?",
+     "ru": "*Didn't* уже показывает прошедшее. В какой форме глагол после него?",
+     "uz": "*Didn't* oʻtgan zamonni bildirib turibdi. Undan keyin feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Didn't carries the past and the not; tell stays in its first form: They didn't tell us about the test last week, so we weren't ready.",
+     "ru": "*Didn't* берёт на себя и прошедшее, и отрицание; *tell* остаётся в первой форме: *They didn't tell us about the test last week, so we weren't ready.*",
+     "uz": "*Didn't* oʻtgan zamonni ham, inkorni ham oladi; *tell* birinchi shaklda qoladi: *They didn't tell us about the test last week, so we weren't ready.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-did.negative",
+    "difficulty": 2,
+    "stimulus": "The bus ___ (not / stop) at our street yesterday, so I walked.",
+    "answer": "didn't stop",
+    "accepted": [
+     "didn't stop",
+     "did not stop"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "didn't stopped",
+      "misconception": "en.mis.past.double-past"
+     },
+     {
+      "pattern": "doesn't stop",
+      "misconception": "en.mis.past.do-for-did"
+     },
+     {
+      "pattern": "not stopped",
+      "misconception": "en.mis.past.no-did"
+     },
+     {
+      "pattern": "wasn't stop",
+      "misconception": "en.mis.past.was-plus-verb"
+     }
+    ],
+    "hint": {
+     "en": "Didn't already shows the past. What form does the verb take after it?",
+     "ru": "*Didn't* уже показывает прошедшее. В какой форме глагол после него?",
+     "uz": "*Didn't* oʻtgan zamonni bildirib turibdi. Undan keyin feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Didn't carries the past and the not; stop stays in its first form: The bus didn't stop at our street yesterday, so I walked.",
+     "ru": "*Didn't* берёт на себя и прошедшее, и отрицание; *stop* остаётся в первой форме: *The bus didn't stop at our street yesterday, so I walked.*",
+     "uz": "*Didn't* oʻtgan zamonni ham, inkorni ham oladi; *stop* birinchi shaklda qoladi: *The bus didn't stop at our street yesterday, so I walked.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-did.question",
+    "difficulty": 3,
+    "stimulus": "Why ___ (your brother / sell) his bike last month?",
+    "answer": "did your brother sell",
+    "accepted": [
+     "did your brother sell"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "did your brother sold",
+      "misconception": "en.mis.past.double-past"
+     },
+     {
+      "pattern": "does your brother sell",
+      "misconception": "en.mis.past.do-for-did"
+     },
+     {
+      "pattern": "your brother sold",
+      "misconception": "en.mis.past.no-did"
+     }
+    ],
+    "hint": {
+     "en": "Which word shows the past in a question? What form does the verb take after it?",
+     "ru": "Какое слово показывает прошедшее в вопросе? В какой форме глагол после него?",
+     "uz": "Savolda oʻtgan zamonni qaysi soʻz bildiradi? Undan keyin feʼl qaysi shaklda boʻladi?"
+    },
+    "why": {
+     "en": "Did shows the past, and sell stays in its first form: Why did your brother sell his bike last month?",
+     "ru": "Прошедшее показывает *did*, а *sell* остаётся в первой форме: *Why did your brother sell his bike last month?*",
+     "uz": "Oʻtgan zamonni *did* bildiradi, *sell* esa birinchi shaklda qoladi: *Why did your brother sell his bike last month?*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.past-continuous.form",
+  "group": "past-continuous",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.past-continuous.drop-be",
+    "affects": [
+     "en.gram.past-continuous.form",
+     "en.gram.past-continuous.when-while"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "Was / were missing before -ing",
+     "ru": "Пропущено was / were перед -ing",
+     "uz": "-ing oldida was / were tushib qolgan"
+    },
+    "micro": {
+     "en": "*-ing* can't stand alone: put *was* or *were* before it, *I was reading*.",
+     "ru": "*-ing* не стоит само по себе: перед ним нужно *was* или *were*, *I was reading*.",
+     "uz": "*-ing* yolgʻiz turmaydi: oldidan *was* yoki *were* keladi, *I was reading*."
+    }
+   },
+   {
+    "id": "en.mis.past-continuous.no-ing",
+    "affects": [
+     "en.gram.past-continuous.form"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": false,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "Verb without -ing after was / were",
+     "ru": "Глагол без -ing после was / were",
+     "uz": "Was / were dan keyin feʼl -ing siz"
+    },
+    "micro": {
+     "en": "After *was* or *were* the verb needs *-ing*: *was reading*, not *was read*.",
+     "ru": "После *was* и *were* глаголу нужно *-ing*: *was reading*, а не *was read*.",
+     "uz": "*was* yoki *were* dan keyin feʼlga *-ing* kerak: *was reading*, *was read* emas."
+    }
+   },
+   {
+    "id": "en.mis.past-continuous.did-ing",
+    "affects": [
+     "en.gram.past-continuous.form"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "Did with an -ing verb",
+     "ru": "Did вместе с формой на -ing",
+     "uz": "-ing shakli bilan did"
+    },
+    "micro": {
+     "en": "With *-ing* the helper is *was / were*, not *did*: *wasn't sleeping*, *were you sleeping*.",
+     "ru": "С *-ing* помощник — *was / were*, а не *did*: *wasn't sleeping*, *were you sleeping*.",
+     "uz": "*-ing* bilan yordamchi *was / were* boʻladi, *did* emas: *wasn't sleeping*, *were you sleeping*."
+    }
+   },
+   {
+    "id": "en.mis.past-continuous.simple-for-ongoing",
+    "affects": [
+     "en.gram.past-continuous.form",
+     "en.gram.past-continuous.when-while"
+    ],
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": false,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.6
+    },
+    "title": {
+     "en": "Past simple for an action in progress",
+     "ru": "Past simple для действия в процессе",
+     "uz": "Davom etayotgan ish uchun past simple"
+    },
+    "micro": {
+     "en": "The action was still going on at that moment, so use *was / were* + *-ing*.",
+     "ru": "В тот момент действие ещё шло, поэтому нужно *was / were* + *-ing*.",
+     "uz": "Oʻsha paytda ish hali davom etayotgan edi, shuning uchun *was / were* + *-ing* kerak."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "past-continuous.form",
+    "difficulty": 1,
+    "stimulus": "At nine o'clock last night I ___ my homework.",
+    "answer": "was doing",
+    "options": [
+     {
+      "text": "doing",
+      "misconception": "en.mis.past-continuous.drop-be"
+     },
+     {
+      "text": "was do",
+      "misconception": "en.mis.past-continuous.no-ing"
+     },
+     {
+      "text": "were doing",
+      "misconception": "en.mis.be-past.was-were"
+     }
+    ],
+    "hint": {
+     "en": "The action was in progress. Which two parts does the form have?",
+     "ru": "Действие было в процессе. Из каких двух частей состоит форма?",
+     "uz": "Ish davom etayotgan edi. Shakl qaysi ikki qismdan iborat?"
+    },
+    "why": {
+     "en": "It was in progress at that moment, so was doing, with both parts: At nine o'clock last night I was doing my homework.",
+     "ru": "В тот момент действие шло, поэтому *was doing*, обе части обязательны: *At nine o'clock last night I was doing my homework.*",
+     "uz": "Oʻsha paytda ish davom etayotgan edi, shuning uchun *was doing*, ikkala qism ham kerak: *At nine o'clock last night I was doing my homework.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-continuous.form",
+    "difficulty": 1,
+    "stimulus": "The children ___ in the garden at five, so the house was quiet.",
+    "answer": "were playing",
+    "options": [
+     {
+      "text": "was playing",
+      "misconception": "en.mis.be-past.was-were"
+     },
+     {
+      "text": "were play",
+      "misconception": "en.mis.past-continuous.no-ing"
+     },
+     {
+      "text": "playing",
+      "misconception": "en.mis.past-continuous.drop-be"
+     }
+    ],
+    "hint": {
+     "en": "The action was in progress. Which two parts does the form have?",
+     "ru": "Действие было в процессе. Из каких двух частей состоит форма?",
+     "uz": "Ish davom etayotgan edi. Shakl qaysi ikki qismdan iborat?"
+    },
+    "why": {
+     "en": "It was in progress at that moment, so were playing, with both parts: The children were playing in the garden at five, so the house was quiet.",
+     "ru": "В тот момент действие шло, поэтому *were playing*, обе части обязательны: *The children were playing in the garden at five, so the house was quiet.*",
+     "uz": "Oʻsha paytda ish davom etayotgan edi, shuning uchun *were playing*, ikkala qism ham kerak: *The children were playing in the garden at five, so the house was quiet.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-continuous.form",
+    "difficulty": 2,
+    "stimulus": "I didn't hear you because I ___ to music.",
+    "answer": "was listening",
+    "options": [
+     {
+      "text": "listening",
+      "misconception": "en.mis.past-continuous.drop-be"
+     },
+     {
+      "text": "was listen",
+      "misconception": "en.mis.past-continuous.no-ing"
+     },
+     {
+      "text": "am listening",
+      "misconception": "en.mis.be-past.present-form",
+      "confuses_with": "en.gram.present-continuous.affirmative"
+     }
+    ],
+    "hint": {
+     "en": "The action was in progress. Which two parts does the form have?",
+     "ru": "Действие было в процессе. Из каких двух частей состоит форма?",
+     "uz": "Ish davom etayotgan edi. Shakl qaysi ikki qismdan iborat?"
+    },
+    "why": {
+     "en": "It was in progress at that moment, so was listening, with both parts: I didn't hear you because I was listening to music.",
+     "ru": "В тот момент действие шло, поэтому *was listening*, обе части обязательны: *I didn't hear you because I was listening to music.*",
+     "uz": "Oʻsha paytda ish davom etayotgan edi, shuning uchun *was listening*, ikkala qism ham kerak: *I didn't hear you because I was listening to music.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-continuous.question",
+    "difficulty": 2,
+    "stimulus": "What ___ at nine last night? I called you three times!",
+    "answer": "were you doing",
+    "options": [
+     {
+      "text": "did you do",
+      "misconception": "en.mis.past-continuous.simple-for-ongoing",
+      "confuses_with": "en.gram.past-simple.irregular"
+     },
+     {
+      "text": "you were doing",
+      "misconception": "en.mis.question.word-order"
+     },
+     {
+      "text": "was you doing",
+      "misconception": "en.mis.be-past.was-were"
+     }
+    ],
+    "hint": {
+     "en": "Be goes before the subject. What does the verb end in?",
+     "ru": "*Be* встаёт перед подлежащим. На что оканчивается глагол?",
+     "uz": "*Be* egadan oldin turadi. Feʼl nima bilan tugaydi?"
+    },
+    "why": {
+     "en": "Was / were goes before the subject, and the verb keeps -ing: What were you doing at nine last night?",
+     "ru": "*Was / were* встаёт перед подлежащим, глагол сохраняет *-ing*: *What were you doing at nine last night?*",
+     "uz": "*Was / were* egadan oldin turadi, feʼl *-ing* ni saqlaydi: *What were you doing at nine last night?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-continuous.question",
+    "difficulty": 3,
+    "stimulus": "Why ___ in the middle of the film? It was so sad!",
+    "answer": "was she laughing",
+    "options": [
+     {
+      "text": "did she laughing",
+      "misconception": "en.mis.past-continuous.did-ing"
+     },
+     {
+      "text": "she was laughing",
+      "misconception": "en.mis.question.word-order"
+     },
+     {
+      "text": "was she laugh",
+      "misconception": "en.mis.past-continuous.no-ing"
+     }
+    ],
+    "hint": {
+     "en": "Be goes before the subject. What does the verb end in?",
+     "ru": "*Be* встаёт перед подлежащим. На что оканчивается глагол?",
+     "uz": "*Be* egadan oldin turadi. Feʼl nima bilan tugaydi?"
+    },
+    "why": {
+     "en": "Was / were goes before the subject, and the verb keeps -ing: Why was she laughing in the middle of the film?",
+     "ru": "*Was / were* встаёт перед подлежащим, глагол сохраняет *-ing*: *Why was she laughing in the middle of the film?*",
+     "uz": "*Was / were* egadan oldin turadi, feʼl *-ing* ni saqlaydi: *Why was she laughing in the middle of the film?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-continuous.negative",
+    "difficulty": 2,
+    "stimulus": "I ___ when you called. I was only resting.",
+    "answer": "wasn't sleeping",
+    "options": [
+     {
+      "text": "didn't sleeping",
+      "misconception": "en.mis.past-continuous.did-ing"
+     },
+     {
+      "text": "weren't sleeping",
+      "misconception": "en.mis.be-past.was-were"
+     },
+     {
+      "text": "wasn't sleep",
+      "misconception": "en.mis.past-continuous.no-ing"
+     }
+    ],
+    "hint": {
+     "en": "With -ing the negative goes through be, not did. Was or were?",
+     "ru": "С *-ing* отрицание строит *be*, а не *did*. *Was* или *were*?",
+     "uz": "*-ing* bilan inkorni *did* emas, *be* yasaydi. *Was* mi yoki *were* mi?"
+    },
+    "why": {
+     "en": "With -ing the negative is wasn't / weren't, not didn't: I wasn't sleeping when you called.",
+     "ru": "С *-ing* отрицание — *wasn't / weren't*, а не *didn't*: *I wasn't sleeping when you called.*",
+     "uz": "*-ing* bilan inkor *wasn't / weren't* boʻladi, *didn't* emas: *I wasn't sleeping when you called.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-continuous.negative",
+    "difficulty": 3,
+    "stimulus": "Two students ___ when the teacher asked the question. They were asleep!",
+    "answer": "weren't listening",
+    "options": [
+     {
+      "text": "didn't listening",
+      "misconception": "en.mis.past-continuous.did-ing"
+     },
+     {
+      "text": "wasn't listening",
+      "misconception": "en.mis.be-past.was-were"
+     },
+     {
+      "text": "not listening",
+      "misconception": "en.mis.past-continuous.drop-be"
+     }
+    ],
+    "hint": {
+     "en": "With -ing the negative goes through be, not did. Was or were?",
+     "ru": "С *-ing* отрицание строит *be*, а не *did*. *Was* или *were*?",
+     "uz": "*-ing* bilan inkorni *did* emas, *be* yasaydi. *Was* mi yoki *were* mi?"
+    },
+    "why": {
+     "en": "With -ing the negative is wasn't / weren't, not didn't: Two students weren't listening when the teacher asked the question.",
+     "ru": "С *-ing* отрицание — *wasn't / weren't*, а не *didn't*: *Two students weren't listening when the teacher asked the question.*",
+     "uz": "*-ing* bilan inkor *wasn't / weren't* boʻladi, *didn't* emas: *Two students weren't listening when the teacher asked the question.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-continuous.form",
+    "difficulty": 1,
+    "stimulus": "When I opened the curtains this morning, it ___ (snow).",
+    "answer": "was snowing",
+    "accepted": [
+     "was snowing"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "snowed",
+      "misconception": "en.mis.past-continuous.simple-for-ongoing",
+      "confuses_with": "en.gram.past-simple.irregular"
+     },
+     {
+      "pattern": "snowing",
+      "misconception": "en.mis.past-continuous.drop-be"
+     },
+     {
+      "pattern": "was snow",
+      "misconception": "en.mis.past-continuous.no-ing"
+     },
+     {
+      "pattern": "is snowing",
+      "misconception": "en.mis.be-past.present-form",
+      "confuses_with": "en.gram.present-continuous.affirmative"
+     }
+    ],
+    "hint": {
+     "en": "The action was in progress. Which two parts does the form have?",
+     "ru": "Действие было в процессе. Из каких двух частей состоит форма?",
+     "uz": "Ish davom etayotgan edi. Shakl qaysi ikki qismdan iborat?"
+    },
+    "why": {
+     "en": "It was in progress at that moment, so was snowing, with both parts: When I opened the curtains this morning, it was snowing.",
+     "ru": "В тот момент действие шло, поэтому *was snowing*, обе части обязательны: *When I opened the curtains this morning, it was snowing.*",
+     "uz": "Oʻsha paytda ish davom etayotgan edi, shuning uchun *was snowing*, ikkala qism ham kerak: *When I opened the curtains this morning, it was snowing.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-continuous.form",
+    "difficulty": 2,
+    "stimulus": "We ___ (wait) for the bus when you saw us this morning.",
+    "answer": "were waiting",
+    "accepted": [
+     "were waiting"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "waited",
+      "misconception": "en.mis.past-continuous.simple-for-ongoing",
+      "confuses_with": "en.gram.past-simple.irregular"
+     },
+     {
+      "pattern": "waiting",
+      "misconception": "en.mis.past-continuous.drop-be"
+     },
+     {
+      "pattern": "were wait",
+      "misconception": "en.mis.past-continuous.no-ing"
+     },
+     {
+      "pattern": "was waiting",
+      "misconception": "en.mis.be-past.was-were"
+     }
+    ],
+    "hint": {
+     "en": "The action was in progress. Which two parts does the form have?",
+     "ru": "Действие было в процессе. Из каких двух частей состоит форма?",
+     "uz": "Ish davom etayotgan edi. Shakl qaysi ikki qismdan iborat?"
+    },
+    "why": {
+     "en": "It was in progress at that moment, so were waiting, with both parts: We were waiting for the bus when you saw us this morning.",
+     "ru": "В тот момент действие шло, поэтому *were waiting*, обе части обязательны: *We were waiting for the bus when you saw us this morning.*",
+     "uz": "Oʻsha paytda ish davom etayotgan edi, shuning uchun *were waiting*, ikkala qism ham kerak: *We were waiting for the bus when you saw us this morning.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-continuous.form",
+    "difficulty": 3,
+    "stimulus": "My uncle ___ (drive) to work when he heard his own name on the radio.",
+    "answer": "was driving",
+    "accepted": [
+     "was driving"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "drove",
+      "misconception": "en.mis.past-continuous.simple-for-ongoing",
+      "confuses_with": "en.gram.past-simple.irregular"
+     },
+     {
+      "pattern": "driving",
+      "misconception": "en.mis.past-continuous.drop-be"
+     },
+     {
+      "pattern": "was drive",
+      "misconception": "en.mis.past-continuous.no-ing"
+     },
+     {
+      "pattern": "were driving",
+      "misconception": "en.mis.be-past.was-were"
+     }
+    ],
+    "hint": {
+     "en": "The action was in progress. Which two parts does the form have?",
+     "ru": "Действие было в процессе. Из каких двух частей состоит форма?",
+     "uz": "Ish davom etayotgan edi. Shakl qaysi ikki qismdan iborat?"
+    },
+    "why": {
+     "en": "It was in progress at that moment, so was driving, with both parts: My uncle was driving to work when he heard his own name on the radio.",
+     "ru": "В тот момент действие шло, поэтому *was driving*, обе части обязательны: *My uncle was driving to work when he heard his own name on the radio.*",
+     "uz": "Oʻsha paytda ish davom etayotgan edi, shuning uchun *was driving*, ikkala qism ham kerak: *My uncle was driving to work when he heard his own name on the radio.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-continuous.negative",
+    "difficulty": 2,
+    "stimulus": "She ___ (not / look) at the road when the bike appeared, so she didn't see it.",
+    "answer": "wasn't looking",
+    "accepted": [
+     "wasn't looking",
+     "was not looking"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "didn't looking",
+      "misconception": "en.mis.past-continuous.did-ing"
+     },
+     {
+      "pattern": "wasn't look",
+      "misconception": "en.mis.past-continuous.no-ing"
+     },
+     {
+      "pattern": "weren't looking",
+      "misconception": "en.mis.be-past.was-were"
+     },
+     {
+      "pattern": "didn't look",
+      "misconception": "en.mis.past-continuous.simple-for-ongoing",
+      "confuses_with": "en.gram.past-simple.irregular"
+     }
+    ],
+    "hint": {
+     "en": "With -ing the negative goes through be, not did. Was or were?",
+     "ru": "С *-ing* отрицание строит *be*, а не *did*. *Was* или *were*?",
+     "uz": "*-ing* bilan inkorni *did* emas, *be* yasaydi. *Was* mi yoki *were* mi?"
+    },
+    "why": {
+     "en": "With -ing the negative is wasn't / weren't, not didn't: She wasn't looking at the road when the bike appeared, so she didn't see it.",
+     "ru": "С *-ing* отрицание — *wasn't / weren't*, а не *didn't*: *She wasn't looking at the road when the bike appeared, so she didn't see it.*",
+     "uz": "*-ing* bilan inkor *wasn't / weren't* boʻladi, *didn't* emas: *She wasn't looking at the road when the bike appeared, so she didn't see it.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-continuous.negative",
+    "difficulty": 3,
+    "stimulus": "They ___ (not / work) when the boss walked in. They were watching a football match.",
+    "answer": "weren't working",
+    "accepted": [
+     "weren't working",
+     "were not working"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "didn't working",
+      "misconception": "en.mis.past-continuous.did-ing"
+     },
+     {
+      "pattern": "weren't work",
+      "misconception": "en.mis.past-continuous.no-ing"
+     },
+     {
+      "pattern": "wasn't working",
+      "misconception": "en.mis.be-past.was-were"
+     },
+     {
+      "pattern": "didn't work",
+      "misconception": "en.mis.past-continuous.simple-for-ongoing",
+      "confuses_with": "en.gram.past-simple.irregular"
+     }
+    ],
+    "hint": {
+     "en": "With -ing the negative goes through be, not did. Was or were?",
+     "ru": "С *-ing* отрицание строит *be*, а не *did*. *Was* или *were*?",
+     "uz": "*-ing* bilan inkorni *did* emas, *be* yasaydi. *Was* mi yoki *were* mi?"
+    },
+    "why": {
+     "en": "With -ing the negative is wasn't / weren't, not didn't: They weren't working when the boss walked in.",
+     "ru": "С *-ing* отрицание — *wasn't / weren't*, а не *didn't*: *They weren't working when the boss walked in.*",
+     "uz": "*-ing* bilan inkor *wasn't / weren't* boʻladi, *didn't* emas: *They weren't working when the boss walked in.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-continuous.question",
+    "difficulty": 2,
+    "stimulus": "___ (you / eat) when I rang the bell? I'm sorry!",
+    "answer": "Were you eating",
+    "accepted": [
+     "Were you eating"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Did you eating",
+      "misconception": "en.mis.past-continuous.did-ing"
+     },
+     {
+      "pattern": "Were you eat",
+      "misconception": "en.mis.past-continuous.no-ing"
+     },
+     {
+      "pattern": "Was you eating",
+      "misconception": "en.mis.be-past.was-were"
+     },
+     {
+      "pattern": "Did you eat",
+      "misconception": "en.mis.past-continuous.simple-for-ongoing",
+      "confuses_with": "en.gram.past-simple.irregular"
+     },
+     {
+      "pattern": "You were eating",
+      "misconception": "en.mis.question.word-order"
+     }
+    ],
+    "hint": {
+     "en": "Be goes before the subject. What does the verb end in?",
+     "ru": "*Be* встаёт перед подлежащим. На что оканчивается глагол?",
+     "uz": "*Be* egadan oldin turadi. Feʼl nima bilan tugaydi?"
+    },
+    "why": {
+     "en": "Was / were goes before the subject, and the verb keeps -ing: Were you eating when I rang the bell?",
+     "ru": "*Was / were* встаёт перед подлежащим, глагол сохраняет *-ing*: *Were you eating when I rang the bell?*",
+     "uz": "*Was / were* egadan oldin turadi, feʼl *-ing* ni saqlaydi: *Were you eating when I rang the bell?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-continuous.question",
+    "difficulty": 3,
+    "stimulus": "What ___ (she / wear) when you saw her at the wedding?",
+    "answer": "was she wearing",
+    "accepted": [
+     "was she wearing"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "did she wearing",
+      "misconception": "en.mis.past-continuous.did-ing"
+     },
+     {
+      "pattern": "was she wear",
+      "misconception": "en.mis.past-continuous.no-ing"
+     },
+     {
+      "pattern": "did she wear",
+      "misconception": "en.mis.past-continuous.simple-for-ongoing",
+      "confuses_with": "en.gram.past-simple.irregular"
+     },
+     {
+      "pattern": "she was wearing",
+      "misconception": "en.mis.question.word-order"
+     }
+    ],
+    "hint": {
+     "en": "Be goes before the subject. What does the verb end in?",
+     "ru": "*Be* встаёт перед подлежащим. На что оканчивается глагол?",
+     "uz": "*Be* egadan oldin turadi. Feʼl nima bilan tugaydi?"
+    },
+    "why": {
+     "en": "Was / were goes before the subject, and the verb keeps -ing: What was she wearing when you saw her at the wedding?",
+     "ru": "*Was / were* встаёт перед подлежащим, глагол сохраняет *-ing*: *What was she wearing when you saw her at the wedding?*",
+     "uz": "*Was / were* egadan oldin turadi, feʼl *-ing* ni saqlaydi: *What was she wearing when you saw her at the wedding?*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.past-continuous.when-while",
+  "group": "past-when-while",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.past-continuous.for-short-event",
+    "affects": [
+     "en.gram.past-continuous.when-while"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": false,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "was -ing for a short event",
+     "ru": "was -ing для короткого события",
+     "uz": "Qisqa voqea uchun was -ing"
+    },
+    "micro": {
+     "en": "This happened in one moment, so use the past simple: *it started*, *he fell*.",
+     "ru": "Это случилось в один момент, поэтому нужно простое прошедшее: *it started*, *he fell*.",
+     "uz": "Bu bir lahzada sodir boʻlgan, shuning uchun oddiy oʻtgan zamon kerak: *it started*, *he fell*."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "past-when-while.event",
+    "difficulty": 1,
+    "stimulus": "I was walking home when it ___ to rain.",
+    "answer": "started",
+    "options": [
+     {
+      "text": "was starting",
+      "misconception": "en.mis.past-continuous.for-short-event"
+     },
+     {
+      "text": "starts",
+      "misconception": "en.mis.past.base-form"
+     },
+     {
+      "text": "starting",
+      "misconception": "en.mis.past-continuous.drop-be"
+     }
+    ],
+    "hint": {
+     "en": "Is this the long background or the short event in the middle of it?",
+     "ru": "Это длинный фон или короткое событие посреди него?",
+     "uz": "Bu uzun fonmi yoki uning oʻrtasidagi qisqa voqeami?"
+    },
+    "why": {
+     "en": "This is the short event, so the past simple: start → started. I was walking home when it started to rain.",
+     "ru": "Это короткое событие, поэтому простое прошедшее: *start → started*. *I was walking home when it started to rain.*",
+     "uz": "Bu qisqa voqea, shuning uchun oddiy oʻtgan zamon: *start → started*. *I was walking home when it started to rain.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-when-while.event",
+    "difficulty": 2,
+    "stimulus": "He ___ his leg while he was playing football.",
+    "answer": "broke",
+    "options": [
+     {
+      "text": "was breaking",
+      "misconception": "en.mis.past-continuous.for-short-event"
+     },
+     {
+      "text": "breaked",
+      "misconception": "en.mis.past.regularized"
+     },
+     {
+      "text": "breaks",
+      "misconception": "en.mis.past.base-form"
+     }
+    ],
+    "hint": {
+     "en": "Is this the long background or the short event in the middle of it?",
+     "ru": "Это длинный фон или короткое событие посреди него?",
+     "uz": "Bu uzun fonmi yoki uning oʻrtasidagi qisqa voqeami?"
+    },
+    "why": {
+     "en": "This is the short event, so the past simple: break → broke. He broke his leg while he was playing football.",
+     "ru": "Это короткое событие, поэтому простое прошедшее: *break → broke*. *He broke his leg while he was playing football.*",
+     "uz": "Bu qisqa voqea, shuning uchun oddiy oʻtgan zamon: *break → broke*. *He broke his leg while he was playing football.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-when-while.event",
+    "difficulty": 3,
+    "stimulus": "I ___ my ring while I was swimming. It's still in the lake.",
+    "answer": "lost",
+    "options": [
+     {
+      "text": "was losing",
+      "misconception": "en.mis.past-continuous.for-short-event"
+     },
+     {
+      "text": "losed",
+      "misconception": "en.mis.past.regularized"
+     },
+     {
+      "text": "lose",
+      "misconception": "en.mis.past.base-form"
+     }
+    ],
+    "hint": {
+     "en": "Is this the long background or the short event in the middle of it?",
+     "ru": "Это длинный фон или короткое событие посреди него?",
+     "uz": "Bu uzun fonmi yoki uning oʻrtasidagi qisqa voqeami?"
+    },
+    "why": {
+     "en": "This is the short event, so the past simple: lose → lost. I lost my ring while I was swimming.",
+     "ru": "Это короткое событие, поэтому простое прошедшее: *lose → lost*. *I lost my ring while I was swimming.*",
+     "uz": "Bu qisqa voqea, shuning uchun oddiy oʻtgan zamon: *lose → lost*. *I lost my ring while I was swimming.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-when-while.event",
+    "difficulty": 3,
+    "stimulus": "When the teacher came in, everybody ___ up and said good morning.",
+    "answer": "stood",
+    "options": [
+     {
+      "text": "was standing",
+      "misconception": "en.mis.past-continuous.for-short-event"
+     },
+     {
+      "text": "standed",
+      "misconception": "en.mis.past.regularized"
+     },
+     {
+      "text": "stands",
+      "misconception": "en.mis.past.base-form"
+     }
+    ],
+    "hint": {
+     "en": "Is this the long background or the short event in the middle of it?",
+     "ru": "Это длинный фон или короткое событие посреди него?",
+     "uz": "Bu uzun fonmi yoki uning oʻrtasidagi qisqa voqeami?"
+    },
+    "why": {
+     "en": "This is the short event, so the past simple: stand → stood. When the teacher came in, everybody stood up and said good morning.",
+     "ru": "Это короткое событие, поэтому простое прошедшее: *stand → stood*. *When the teacher came in, everybody stood up and said good morning.*",
+     "uz": "Bu qisqa voqea, shuning uchun oddiy oʻtgan zamon: *stand → stood*. *When the teacher came in, everybody stood up and said good morning.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-when-while.background",
+    "difficulty": 2,
+    "stimulus": "When the lights went out, my mother ___ dinner, so she finished it by candlelight.",
+    "answer": "was cooking",
+    "options": [
+     {
+      "text": "cooked",
+      "misconception": "en.mis.past-continuous.simple-for-ongoing"
+     },
+     {
+      "text": "is cooking",
+      "misconception": "en.mis.be-past.present-form"
+     },
+     {
+      "text": "cooking",
+      "misconception": "en.mis.past-continuous.drop-be"
+     }
+    ],
+    "hint": {
+     "en": "Was this already going on when the other thing happened?",
+     "ru": "Это уже шло, когда случилось другое?",
+     "uz": "Boshqa voqea sodir boʻlganda bu ish davom etayotganmidi?"
+    },
+    "why": {
+     "en": "It was already going on when the other thing happened: was cooking. When the lights went out, my mother was cooking dinner, so she finished it by candlelight.",
+     "ru": "Это уже шло, когда случилось другое: *was cooking*. *When the lights went out, my mother was cooking dinner, so she finished it by candlelight.*",
+     "uz": "Boshqa voqea sodir boʻlganda bu ish davom etayotgan edi: *was cooking*. *When the lights went out, my mother was cooking dinner, so she finished it by candlelight.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-when-while.background",
+    "difficulty": 2,
+    "stimulus": "We ___ a film when the baby woke up, so we never saw the end.",
+    "answer": "were watching",
+    "options": [
+     {
+      "text": "watched",
+      "misconception": "en.mis.past-continuous.simple-for-ongoing"
+     },
+     {
+      "text": "are watching",
+      "misconception": "en.mis.be-past.present-form"
+     },
+     {
+      "text": "watching",
+      "misconception": "en.mis.past-continuous.drop-be"
+     }
+    ],
+    "hint": {
+     "en": "Was this already going on when the other thing happened?",
+     "ru": "Это уже шло, когда случилось другое?",
+     "uz": "Boshqa voqea sodir boʻlganda bu ish davom etayotganmidi?"
+    },
+    "why": {
+     "en": "It was already going on when the other thing happened: were watching. We were watching a film when the baby woke up, so we never saw the end.",
+     "ru": "Это уже шло, когда случилось другое: *were watching*. *We were watching a film when the baby woke up, so we never saw the end.*",
+     "uz": "Boshqa voqea sodir boʻlganda bu ish davom etayotgan edi: *were watching*. *We were watching a film when the baby woke up, so we never saw the end.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-when-while.background",
+    "difficulty": 3,
+    "stimulus": "When I got home, my brother ___ on the sofa. He didn't even hear the door.",
+    "answer": "was sleeping",
+    "options": [
+     {
+      "text": "slept",
+      "misconception": "en.mis.past-continuous.simple-for-ongoing"
+     },
+     {
+      "text": "sleeping",
+      "misconception": "en.mis.past-continuous.drop-be"
+     },
+     {
+      "text": "is sleeping",
+      "misconception": "en.mis.be-past.present-form"
+     }
+    ],
+    "hint": {
+     "en": "Was this already going on when the other thing happened?",
+     "ru": "Это уже шло, когда случилось другое?",
+     "uz": "Boshqa voqea sodir boʻlganda bu ish davom etayotganmidi?"
+    },
+    "why": {
+     "en": "It was already going on when the other thing happened: was sleeping. When I got home, my brother was sleeping on the sofa.",
+     "ru": "Это уже шло, когда случилось другое: *was sleeping*. *When I got home, my brother was sleeping on the sofa.*",
+     "uz": "Boshqa voqea sodir boʻlganda bu ish davom etayotgan edi: *was sleeping*. *When I got home, my brother was sleeping on the sofa.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-when-while.event",
+    "difficulty": 1,
+    "stimulus": "I ___ (fall) asleep while I was reading.",
+    "answer": "fell",
+    "accepted": [
+     "fell"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "was falling",
+      "misconception": "en.mis.past-continuous.for-short-event"
+     },
+     {
+      "pattern": "falled",
+      "misconception": "en.mis.past.regularized"
+     },
+     {
+      "pattern": "fall",
+      "misconception": "en.mis.past.base-form"
+     },
+     {
+      "pattern": "fallen",
+      "misconception": "en.mis.past.participle-for-past"
+     }
+    ],
+    "hint": {
+     "en": "Is this the long background or the short event in the middle of it?",
+     "ru": "Это длинный фон или короткое событие посреди него?",
+     "uz": "Bu uzun fonmi yoki uning oʻrtasidagi qisqa voqeami?"
+    },
+    "why": {
+     "en": "This is the short event, so the past simple: fall → fell. I fell asleep while I was reading.",
+     "ru": "Это короткое событие, поэтому простое прошедшее: *fall → fell*. *I fell asleep while I was reading.*",
+     "uz": "Bu qisqa voqea, shuning uchun oddiy oʻtgan zamon: *fall → fell*. *I fell asleep while I was reading.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-when-while.event",
+    "difficulty": 2,
+    "stimulus": "She ___ (drop) her phone while she was taking a selfie.",
+    "answer": "dropped",
+    "accepted": [
+     "dropped"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "was dropping",
+      "misconception": "en.mis.past-continuous.for-short-event"
+     },
+     {
+      "pattern": "droped",
+      "misconception": "en.mis.past.ed-spelling"
+     },
+     {
+      "pattern": "drops",
+      "misconception": "en.mis.past.base-form"
+     }
+    ],
+    "hint": {
+     "en": "Is this the long background or the short event in the middle of it?",
+     "ru": "Это длинный фон или короткое событие посреди него?",
+     "uz": "Bu uzun fonmi yoki uning oʻrtasidagi qisqa voqeami?"
+    },
+    "why": {
+     "en": "This is the short event, so the past simple: drop → dropped. She dropped her phone while she was taking a selfie.",
+     "ru": "Это короткое событие, поэтому простое прошедшее: *drop → dropped*. *She dropped her phone while she was taking a selfie.*",
+     "uz": "Bu qisqa voqea, shuning uchun oddiy oʻtgan zamon: *drop → dropped*. *She dropped her phone while she was taking a selfie.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-when-while.event",
+    "difficulty": 3,
+    "stimulus": "When the alarm rang, everybody ___ (run) outside at once.",
+    "answer": "ran",
+    "accepted": [
+     "ran"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "was running",
+      "misconception": "en.mis.past-continuous.for-short-event"
+     },
+     {
+      "pattern": "runned",
+      "misconception": "en.mis.past.regularized"
+     },
+     {
+      "pattern": "runs",
+      "misconception": "en.mis.past.base-form"
+     },
+     {
+      "pattern": "run",
+      "misconception": "en.mis.past.participle-for-past"
+     }
+    ],
+    "hint": {
+     "en": "Is this the long background or the short event in the middle of it?",
+     "ru": "Это длинный фон или короткое событие посреди него?",
+     "uz": "Bu uzun fonmi yoki uning oʻrtasidagi qisqa voqeami?"
+    },
+    "why": {
+     "en": "This is the short event, so the past simple: run → ran. When the alarm rang, everybody ran outside at once.",
+     "ru": "Это короткое событие, поэтому простое прошедшее: *run → ran*. *When the alarm rang, everybody ran outside at once.*",
+     "uz": "Bu qisqa voqea, shuning uchun oddiy oʻtgan zamon: *run → ran*. *When the alarm rang, everybody ran outside at once.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-when-while.event",
+    "difficulty": 2,
+    "stimulus": "I ___ (see) an accident while I was waiting for the bus.",
+    "answer": "saw",
+    "accepted": [
+     "saw"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "was seeing",
+      "misconception": "en.mis.past-continuous.for-short-event"
+     },
+     {
+      "pattern": "seen",
+      "misconception": "en.mis.past.participle-for-past"
+     },
+     {
+      "pattern": "seed",
+      "misconception": "en.mis.past.regularized"
+     },
+     {
+      "pattern": "see",
+      "misconception": "en.mis.past.base-form"
+     }
+    ],
+    "hint": {
+     "en": "Is this the long background or the short event in the middle of it?",
+     "ru": "Это длинный фон или короткое событие посреди него?",
+     "uz": "Bu uzun fonmi yoki uning oʻrtasidagi qisqa voqeami?"
+    },
+    "why": {
+     "en": "This is the short event, so the past simple: see → saw. I saw an accident while I was waiting for the bus.",
+     "ru": "Это короткое событие, поэтому простое прошедшее: *see → saw*. *I saw an accident while I was waiting for the bus.*",
+     "uz": "Bu qisqa voqea, shuning uchun oddiy oʻtgan zamon: *see → saw*. *I saw an accident while I was waiting for the bus.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-when-while.background",
+    "difficulty": 1,
+    "stimulus": "We ___ (play) cards when the lights went out, so we finished the game in the dark.",
+    "answer": "were playing",
+    "accepted": [
+     "were playing"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "played",
+      "misconception": "en.mis.past-continuous.simple-for-ongoing"
+     },
+     {
+      "pattern": "playing",
+      "misconception": "en.mis.past-continuous.drop-be"
+     },
+     {
+      "pattern": "are playing",
+      "misconception": "en.mis.be-past.present-form"
+     }
+    ],
+    "hint": {
+     "en": "Was this already going on when the other thing happened?",
+     "ru": "Это уже шло, когда случилось другое?",
+     "uz": "Boshqa voqea sodir boʻlganda bu ish davom etayotganmidi?"
+    },
+    "why": {
+     "en": "It was already going on when the other thing happened: were playing. We were playing cards when the lights went out, so we finished the game in the dark.",
+     "ru": "Это уже шло, когда случилось другое: *were playing*. *We were playing cards when the lights went out, so we finished the game in the dark.*",
+     "uz": "Boshqa voqea sodir boʻlganda bu ish davom etayotgan edi: *were playing*. *We were playing cards when the lights went out, so we finished the game in the dark.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-when-while.background",
+    "difficulty": 2,
+    "stimulus": "It ___ (snow) when we left the cinema, and the cars were already white.",
+    "answer": "was snowing",
+    "accepted": [
+     "was snowing"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "snowed",
+      "misconception": "en.mis.past-continuous.simple-for-ongoing"
+     },
+     {
+      "pattern": "snowing",
+      "misconception": "en.mis.past-continuous.drop-be"
+     },
+     {
+      "pattern": "is snowing",
+      "misconception": "en.mis.be-past.present-form"
+     }
+    ],
+    "hint": {
+     "en": "Was this already going on when the other thing happened?",
+     "ru": "Это уже шло, когда случилось другое?",
+     "uz": "Boshqa voqea sodir boʻlganda bu ish davom etayotganmidi?"
+    },
+    "why": {
+     "en": "It was already going on when the other thing happened: was snowing. It was snowing when we left the cinema, and the cars were already white.",
+     "ru": "Это уже шло, когда случилось другое: *was snowing*. *It was snowing when we left the cinema, and the cars were already white.*",
+     "uz": "Boshqa voqea sodir boʻlganda bu ish davom etayotgan edi: *was snowing*. *It was snowing when we left the cinema, and the cars were already white.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-when-while.background",
+    "difficulty": 3,
+    "stimulus": "He ___ (look) for his glasses when I noticed them on his head.",
+    "answer": "was looking",
+    "accepted": [
+     "was looking"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "looked",
+      "misconception": "en.mis.past-continuous.simple-for-ongoing"
+     },
+     {
+      "pattern": "looking",
+      "misconception": "en.mis.past-continuous.drop-be"
+     },
+     {
+      "pattern": "is looking",
+      "misconception": "en.mis.be-past.present-form"
+     }
+    ],
+    "hint": {
+     "en": "Was this already going on when the other thing happened?",
+     "ru": "Это уже шло, когда случилось другое?",
+     "uz": "Boshqa voqea sodir boʻlganda bu ish davom etayotganmidi?"
+    },
+    "why": {
+     "en": "It was already going on when the other thing happened: was looking. He was looking for his glasses when I noticed them on his head.",
+     "ru": "Это уже шло, когда случилось другое: *was looking*. *He was looking for his glasses when I noticed them on his head.*",
+     "uz": "Boshqa voqea sodir boʻlganda bu ish davom etayotgan edi: *was looking*. *He was looking for his glasses when I noticed them on his head.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.used-to",
+  "group": "used-to",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.used-to.use-to",
+    "affects": [
+     "en.gram.used-to"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "use to without -d",
+     "ru": "use to без -d",
+     "uz": "-d siz use to"
+    },
+    "micro": {
+     "en": "Without *did* write *used to*, with *-d*: *I used to live there*.",
+     "ru": "Без *did* пишем *used to*, с *-d*: *I used to live there*.",
+     "uz": "*Did* boʻlmasa, *used to* deb *-d* bilan yozamiz: *I used to live there*."
+    }
+   },
+   {
+    "id": "en.mis.used-to.be-used-to",
+    "affects": [
+     "en.gram.used-to"
+    ],
+    "origin": "form-confusion",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "Mixed with be used to doing",
+     "ru": "Смешано с be used to doing",
+     "uz": "be used to doing bilan aralashgan"
+    },
+    "micro": {
+     "en": "About an old habit: *used to* + first form, no *be* and no *-ing*. *Be used to* means that something is normal for you.",
+     "ru": "О прежней привычке: *used to* + первая форма, без *be* и без *-ing*. *Be used to* значит «привык».",
+     "uz": "Ilgarigi odat haqida: *used to* + birinchi shakl, *be* va *-ing* kerak emas. *Be used to* — «oʻrganib qolgan» degani."
+    }
+   },
+   {
+    "id": "en.mis.used-to.single-event",
+    "affects": [
+     "en.gram.used-to"
+    ],
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "used to for one event",
+     "ru": "used to об одном событии",
+     "uz": "Bitta voqea haqida used to"
+    },
+    "micro": {
+     "en": "It happened once, at a known time, so use the past simple: *I went*, *I passed*.",
+     "ru": "Это случилось один раз и в известное время, поэтому нужно простое прошедшее: *I went*, *I passed*.",
+     "uz": "Bu bir marta, maʼlum vaqtda boʻlgan, shuning uchun oddiy oʻtgan zamon kerak: *I went*, *I passed*."
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "used-to.form",
+    "difficulty": 1,
+    "stimulus": "We ___ in a flat, but last year we moved to a house.",
+    "answer": "used to live",
+    "options": [
+     {
+      "text": "use to live",
+      "misconception": "en.mis.used-to.use-to"
+     },
+     {
+      "text": "are used to live",
+      "misconception": "en.mis.used-to.be-used-to"
+     },
+     {
+      "text": "used to living",
+      "misconception": "en.mis.used-to.be-used-to"
+     }
+    ],
+    "hint": {
+     "en": "An old habit that is over. How is used to written when there is no did?",
+     "ru": "Старая привычка, которой больше нет. Как пишется *used to*, если нет *did*?",
+     "uz": "Endi yoʻq boʻlgan eski odat. *Did* boʻlmasa, *used to* qanday yoziladi?"
+    },
+    "why": {
+     "en": "It was true before and is not true now: used to + live. We used to live in a flat, but last year we moved to a house.",
+     "ru": "Раньше было так, теперь нет: *used to* + *live*. *We used to live in a flat, but last year we moved to a house.*",
+     "uz": "Ilgari shunday edi, endi emas: *used to* + *live*. *We used to live in a flat, but last year we moved to a house.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "used-to.form",
+    "difficulty": 2,
+    "stimulus": "There ___ a cinema here, but now it's a supermarket.",
+    "answer": "used to be",
+    "options": [
+     {
+      "text": "use to be",
+      "misconception": "en.mis.used-to.use-to"
+     },
+     {
+      "text": "was used to be",
+      "misconception": "en.mis.used-to.be-used-to"
+     },
+     {
+      "text": "used to being",
+      "misconception": "en.mis.used-to.be-used-to"
+     }
+    ],
+    "hint": {
+     "en": "An old habit that is over. How is used to written when there is no did?",
+     "ru": "Старая привычка, которой больше нет. Как пишется *used to*, если нет *did*?",
+     "uz": "Endi yoʻq boʻlgan eski odat. *Did* boʻlmasa, *used to* qanday yoziladi?"
+    },
+    "why": {
+     "en": "It was true before and is not true now: used to + be. There used to be a cinema here, but now it's a supermarket.",
+     "ru": "Раньше было так, теперь нет: *used to* + *be*. *There used to be a cinema here, but now it's a supermarket.*",
+     "uz": "Ilgari shunday edi, endi emas: *used to* + *be*. *There used to be a cinema here, but now it's a supermarket.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "used-to.form",
+    "difficulty": 2,
+    "stimulus": "My grandfather ___ ten kilometres to school every day. Now children go by car.",
+    "answer": "used to walk",
+    "options": [
+     {
+      "text": "use to walk",
+      "misconception": "en.mis.used-to.use-to"
+     },
+     {
+      "text": "was used to walk",
+      "misconception": "en.mis.used-to.be-used-to"
+     },
+     {
+      "text": "used to walking",
+      "misconception": "en.mis.used-to.be-used-to"
+     }
+    ],
+    "hint": {
+     "en": "An old habit that is over. How is used to written when there is no did?",
+     "ru": "Старая привычка, которой больше нет. Как пишется *used to*, если нет *did*?",
+     "uz": "Endi yoʻq boʻlgan eski odat. *Did* boʻlmasa, *used to* qanday yoziladi?"
+    },
+    "why": {
+     "en": "It was true before and is not true now: used to + walk. My grandfather used to walk ten kilometres to school every day.",
+     "ru": "Раньше было так, теперь нет: *used to* + *walk*. *My grandfather used to walk ten kilometres to school every day.*",
+     "uz": "Ilgari shunday edi, endi emas: *used to* + *walk*. *My grandfather used to walk ten kilometres to school every day.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "used-to.with-did",
+    "difficulty": 2,
+    "stimulus": "Did you ___ long hair when you were a child?",
+    "answer": "use to have",
+    "options": [
+     {
+      "text": "used to have",
+      "misconception": "en.mis.past.double-past"
+     },
+     {
+      "text": "use to had",
+      "misconception": null
+     },
+     {
+      "text": "used to having",
+      "misconception": "en.mis.used-to.be-used-to"
+     }
+    ],
+    "hint": {
+     "en": "Did already carries the past. What happens to the -d in used?",
+     "ru": "*Did* уже показывает прошедшее. Что происходит с *-d* в *used*?",
+     "uz": "*Did* oʻtgan zamonni bildirib turibdi. *used* dagi *-d* ga nima boʻladi?"
+    },
+    "why": {
+     "en": "Did carries the past, so used loses its -d: Did you use to have long hair when you were a child?",
+     "ru": "Прошедшее показывает *did*, поэтому *used* теряет *-d*: *Did you use to have long hair when you were a child?*",
+     "uz": "Oʻtgan zamonni *did* bildiradi, shuning uchun *used* oʻz *-d* sini yoʻqotadi: *Did you use to have long hair when you were a child?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "used-to.with-did",
+    "difficulty": 3,
+    "stimulus": "I ___ coffee, but now I drink two cups a day.",
+    "answer": "didn't use to like",
+    "options": [
+     {
+      "text": "didn't used to like",
+      "misconception": "en.mis.past.double-past"
+     },
+     {
+      "text": "don't use to like",
+      "misconception": "en.mis.past.do-for-did"
+     },
+     {
+      "text": "wasn't used to like",
+      "misconception": "en.mis.used-to.be-used-to"
+     }
+    ],
+    "hint": {
+     "en": "Did already carries the past. What happens to the -d in used?",
+     "ru": "*Did* уже показывает прошедшее. Что происходит с *-d* в *used*?",
+     "uz": "*Did* oʻtgan zamonni bildirib turibdi. *used* dagi *-d* ga nima boʻladi?"
+    },
+    "why": {
+     "en": "Did carries the past, so used loses its -d: I didn't use to like coffee, but now I drink two cups a day.",
+     "ru": "Прошедшее показывает *did*, поэтому *used* теряет *-d*: *I didn't use to like coffee, but now I drink two cups a day.*",
+     "uz": "Oʻtgan zamonni *did* bildiradi, shuning uchun *used* oʻz *-d* sini yoʻqotadi: *I didn't use to like coffee, but now I drink two cups a day.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "used-to.once",
+    "difficulty": 2,
+    "stimulus": "Last Friday at three o'clock I ___ to the dentist.",
+    "answer": "went",
+    "options": [
+     {
+      "text": "used to go",
+      "misconception": "en.mis.used-to.single-event"
+     },
+     {
+      "text": "use to go",
+      "misconception": "en.mis.used-to.use-to"
+     },
+     {
+      "text": "was used to go",
+      "misconception": "en.mis.used-to.be-used-to"
+     }
+    ],
+    "hint": {
+     "en": "Was it a habit, or did it happen at one known time?",
+     "ru": "Это была привычка или случилось в одно известное время?",
+     "uz": "Bu odat edimi yoki maʼlum bir vaqtda sodir boʻlganmi?"
+    },
+    "why": {
+     "en": "One event at a known time is not a habit, so went: Last Friday at three o'clock I went to the dentist.",
+     "ru": "Одно событие в известное время — не привычка, поэтому *went*: *Last Friday at three o'clock I went to the dentist.*",
+     "uz": "Maʼlum vaqtdagi bitta voqea odat emas, shuning uchun *went*: *Last Friday at three o'clock I went to the dentist.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "used-to.once",
+    "difficulty": 3,
+    "stimulus": "My sister ___ her driving test last week, and the whole family went for a drive.",
+    "answer": "passed",
+    "options": [
+     {
+      "text": "used to pass",
+      "misconception": "en.mis.used-to.single-event"
+     },
+     {
+      "text": "use to pass",
+      "misconception": "en.mis.used-to.use-to"
+     },
+     {
+      "text": "was used to pass",
+      "misconception": "en.mis.used-to.be-used-to"
+     }
+    ],
+    "hint": {
+     "en": "Was it a habit, or did it happen at one known time?",
+     "ru": "Это была привычка или случилось в одно известное время?",
+     "uz": "Bu odat edimi yoki maʼlum bir vaqtda sodir boʻlganmi?"
+    },
+    "why": {
+     "en": "One event at a known time is not a habit, so passed: My sister passed her driving test last week, and the whole family went for a drive.",
+     "ru": "Одно событие в известное время — не привычка, поэтому *passed*: *My sister passed her driving test last week, and the whole family went for a drive.*",
+     "uz": "Maʼlum vaqtdagi bitta voqea odat emas, shuning uchun *passed*: *My sister passed her driving test last week, and the whole family went for a drive.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "used-to.form",
+    "difficulty": 1,
+    "stimulus": "My sister ___ (use to / be) afraid of dogs. Now she has three.",
+    "answer": "used to be",
+    "accepted": [
+     "used to be"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "use to be",
+      "misconception": "en.mis.used-to.use-to"
+     },
+     {
+      "pattern": "was used to be",
+      "misconception": "en.mis.used-to.be-used-to"
+     },
+     {
+      "pattern": "uses to be",
+      "misconception": "en.mis.used-to.use-to"
+     }
+    ],
+    "hint": {
+     "en": "An old habit that is over. How is used to written when there is no did?",
+     "ru": "Старая привычка, которой больше нет. Как пишется *used to*, если нет *did*?",
+     "uz": "Endi yoʻq boʻlgan eski odat. *Did* boʻlmasa, *used to* qanday yoziladi?"
+    },
+    "why": {
+     "en": "It was true before and is not true now: used to + be. My sister used to be afraid of dogs.",
+     "ru": "Раньше было так, теперь нет: *used to* + *be*. *My sister used to be afraid of dogs.*",
+     "uz": "Ilgari shunday edi, endi emas: *used to* + *be*. *My sister used to be afraid of dogs.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "used-to.form",
+    "difficulty": 2,
+    "stimulus": "We ___ (use to / live) near the railway, and the trains woke us every night.",
+    "answer": "used to live",
+    "accepted": [
+     "used to live"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "use to live",
+      "misconception": "en.mis.used-to.use-to"
+     },
+     {
+      "pattern": "were used to live",
+      "misconception": "en.mis.used-to.be-used-to"
+     },
+     {
+      "pattern": "used to living",
+      "misconception": "en.mis.used-to.be-used-to"
+     }
+    ],
+    "hint": {
+     "en": "An old habit that is over. How is used to written when there is no did?",
+     "ru": "Старая привычка, которой больше нет. Как пишется *used to*, если нет *did*?",
+     "uz": "Endi yoʻq boʻlgan eski odat. *Did* boʻlmasa, *used to* qanday yoziladi?"
+    },
+    "why": {
+     "en": "It was true before and is not true now: used to + live. We used to live near the railway, and the trains woke us every night.",
+     "ru": "Раньше было так, теперь нет: *used to* + *live*. *We used to live near the railway, and the trains woke us every night.*",
+     "uz": "Ilgari shunday edi, endi emas: *used to* + *live*. *We used to live near the railway, and the trains woke us every night.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "used-to.form",
+    "difficulty": 2,
+    "stimulus": "People ___ (use to / write) letters by hand. Now they send messages.",
+    "answer": "used to write",
+    "accepted": [
+     "used to write"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "use to write",
+      "misconception": "en.mis.used-to.use-to"
+     },
+     {
+      "pattern": "were used to write",
+      "misconception": "en.mis.used-to.be-used-to"
+     },
+     {
+      "pattern": "used to writing",
+      "misconception": "en.mis.used-to.be-used-to"
+     }
+    ],
+    "hint": {
+     "en": "An old habit that is over. How is used to written when there is no did?",
+     "ru": "Старая привычка, которой больше нет. Как пишется *used to*, если нет *did*?",
+     "uz": "Endi yoʻq boʻlgan eski odat. *Did* boʻlmasa, *used to* qanday yoziladi?"
+    },
+    "why": {
+     "en": "It was true before and is not true now: used to + write. People used to write letters by hand.",
+     "ru": "Раньше было так, теперь нет: *used to* + *write*. *People used to write letters by hand.*",
+     "uz": "Ilgari shunday edi, endi emas: *used to* + *write*. *People used to write letters by hand.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "used-to.with-did",
+    "difficulty": 1,
+    "stimulus": "___ (you / use to / play) in this yard when you were little?",
+    "answer": "Did you use to play",
+    "accepted": [
+     "Did you use to play"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Did you used to play",
+      "misconception": "en.mis.past.double-past"
+     },
+     {
+      "pattern": "Do you use to play",
+      "misconception": "en.mis.past.do-for-did"
+     },
+     {
+      "pattern": "You used to play",
+      "misconception": "en.mis.past.no-did"
+     }
+    ],
+    "hint": {
+     "en": "Did already carries the past. What happens to the -d in used?",
+     "ru": "*Did* уже показывает прошедшее. Что происходит с *-d* в *used*?",
+     "uz": "*Did* oʻtgan zamonni bildirib turibdi. *used* dagi *-d* ga nima boʻladi?"
+    },
+    "why": {
+     "en": "Did carries the past, so used loses its -d: Did you use to play in this yard when you were little?",
+     "ru": "Прошедшее показывает *did*, поэтому *used* теряет *-d*: *Did you use to play in this yard when you were little?*",
+     "uz": "Oʻtgan zamonni *did* bildiradi, shuning uchun *used* oʻz *-d* sini yoʻqotadi: *Did you use to play in this yard when you were little?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "used-to.with-did",
+    "difficulty": 2,
+    "stimulus": "I ___ (not / use to / eat) vegetables when I was a child, but now I love them.",
+    "answer": "didn't use to eat",
+    "accepted": [
+     "didn't use to eat",
+     "did not use to eat",
+     "used not to eat"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "didn't used to eat",
+      "misconception": "en.mis.past.double-past"
+     },
+     {
+      "pattern": "don't use to eat",
+      "misconception": "en.mis.past.do-for-did"
+     },
+     {
+      "pattern": "not used to eat",
+      "misconception": "en.mis.past.no-did"
+     }
+    ],
+    "hint": {
+     "en": "Did already carries the past. What happens to the -d in used?",
+     "ru": "*Did* уже показывает прошедшее. Что происходит с *-d* в *used*?",
+     "uz": "*Did* oʻtgan zamonni bildirib turibdi. *used* dagi *-d* ga nima boʻladi?"
+    },
+    "why": {
+     "en": "Did carries the past, so used loses its -d: I didn't use to eat vegetables when I was a child, but now I love them.",
+     "ru": "Прошедшее показывает *did*, поэтому *used* теряет *-d*: *I didn't use to eat vegetables when I was a child, but now I love them.*",
+     "uz": "Oʻtgan zamonni *did* bildiradi, shuning uchun *used* oʻz *-d* sini yoʻqotadi: *I didn't use to eat vegetables when I was a child, but now I love them.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "used-to.with-did",
+    "difficulty": 3,
+    "stimulus": "Where ___ (your family / use to / spend) the summer when you were small?",
+    "answer": "did your family use to spend",
+    "accepted": [
+     "did your family use to spend"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "did your family used to spend",
+      "misconception": "en.mis.past.double-past"
+     },
+     {
+      "pattern": "does your family use to spend",
+      "misconception": "en.mis.past.do-for-did"
+     },
+     {
+      "pattern": "your family used to spend",
+      "misconception": "en.mis.past.no-did"
+     }
+    ],
+    "hint": {
+     "en": "Did already carries the past. What happens to the -d in used?",
+     "ru": "*Did* уже показывает прошедшее. Что происходит с *-d* в *used*?",
+     "uz": "*Did* oʻtgan zamonni bildirib turibdi. *used* dagi *-d* ga nima boʻladi?"
+    },
+    "why": {
+     "en": "Did carries the past, so used loses its -d: Where did your family use to spend the summer when you were small?",
+     "ru": "Прошедшее показывает *did*, поэтому *used* теряет *-d*: *Where did your family use to spend the summer when you were small?*",
+     "uz": "Oʻtgan zamonni *did* bildiradi, shuning uchun *used* oʻz *-d* sini yoʻqotadi: *Where did your family use to spend the summer when you were small?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "used-to.with-did",
+    "difficulty": 3,
+    "stimulus": "This street ___ (not / use to / be) so noisy. Ten years ago there were only bicycles.",
+    "answer": "didn't use to be",
+    "accepted": [
+     "didn't use to be",
+     "did not use to be",
+     "used not to be"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "didn't used to be",
+      "misconception": "en.mis.past.double-past"
+     },
+     {
+      "pattern": "doesn't use to be",
+      "misconception": "en.mis.past.do-for-did"
+     },
+     {
+      "pattern": "wasn't used to be",
+      "misconception": "en.mis.used-to.be-used-to"
+     }
+    ],
+    "hint": {
+     "en": "Did already carries the past. What happens to the -d in used?",
+     "ru": "*Did* уже показывает прошедшее. Что происходит с *-d* в *used*?",
+     "uz": "*Did* oʻtgan zamonni bildirib turibdi. *used* dagi *-d* ga nima boʻladi?"
+    },
+    "why": {
+     "en": "Did carries the past, so used loses its -d: This street didn't use to be so noisy.",
+     "ru": "Прошедшее показывает *did*, поэтому *used* теряет *-d*: *This street didn't use to be so noisy.*",
+     "uz": "Oʻtgan zamonni *did* bildiradi, shuning uchun *used* oʻz *-d* sini yoʻqotadi: *This street didn't use to be so noisy.*"
+    }
+   }
+  ]
+ }
+]

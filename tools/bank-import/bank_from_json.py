@@ -3,6 +3,8 @@
 
 Usage: bank_from_json.py <batch.json> [<content/a1-core/bank>]
 
+The unit (`a1`, `a2`) is taken from the target folder, `content/<unit>-core/bank`.
+
 The JSON is an array of topics (see the generation prompt): topic, group,
 new_misconceptions[], tasks[]. Every task becomes a `bank_task` (live,
 awaiting review in group `a1-<group>`); every new misconception gets its
@@ -41,16 +43,16 @@ def wrong(entry: dict, key: str) -> str:
     return "{ " + ", ".join(fields) + " }"
 
 
-def topic_file(t: dict) -> str:
+def topic_file(t: dict, unit: str = "a1") -> str:
     group = t["group"]
     out = [
         f"# Bank: {t['topic']}. Generated draft text, imported by",
         "# tools/bank-import/bank_from_json.py; tasks are shown after review",
-        f"# group `a1-{group}` is reviewed in ru and en.",
+        f"# group `{unit}-{group}` is reviewed in ru and en.",
         'let b = import "../lib/build.ncl" in',
         "let micro = fun mis name lang_code text =>",
         "  {",
-        '    id = "expl.a1.mis.%{name}.short.%{lang_code}",',
+        f'    id = "expl.{unit}.mis.%{{name}}.short.%{{lang_code}}",',
         '    target = { kind = "misconception", id = mis },',
         '    depth = "short",',
         "    lang = lang_code,",
@@ -127,9 +129,10 @@ def main() -> None:
     batch = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     bank = Path(sys.argv[2] if len(sys.argv) > 2 else "content/a1-core/bank")
     bank.mkdir(parents=True, exist_ok=True)
+    unit = bank.resolve().parent.name.removesuffix("-core")
     for t in batch:
         path = bank / f"{t['group']}.ncl"
-        path.write_text(topic_file(t), encoding="utf-8")
+        path.write_text(topic_file(t, unit), encoding="utf-8")
         print(f"{path}: {len(t['tasks'])} tasks, {len(t.get('new_misconceptions', []))} new misconceptions")
 
 
