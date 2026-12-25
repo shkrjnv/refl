@@ -71,6 +71,27 @@ self.addEventListener("fetch", (event) => {
     );
     return;
   }
+  if (url.pathname === "/magazine/index.json") {
+    // A new issue comes out every day: the network first, the stored list
+    // offline. The issues themselves never change under one name.
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches
+              .open(CACHE_NAME)
+              .then((cache) => cache.put(request, copy))
+              .catch(() => undefined);
+          }
+          return response;
+        })
+        .catch(() =>
+          caches.match(request).then((cached) => cached || Response.error()),
+        ),
+    );
+    return;
+  }
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) {

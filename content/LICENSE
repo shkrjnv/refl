@@ -38,3 +38,8 @@ the terms at the top of this file. Each article is © its authors and licensed
 under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/);
 the authors, the link and the changes stand in `credit` of each chapter:
 `book.how-the-mind-works`, `book.living-world`, `book.from-earth-to-stars`, `book.our-planet`, `book.choices-and-machines`.
+
+Issues of the daily magazine (`book.magazine-<date>`, in the branch `magazine`,
+not in this folder) hold articles under Creative Commons Attribution licences
+and are NOT under the terms at the top of this file. The authors, the link, the
+licence and the changes stand in `credit` of each chapter.

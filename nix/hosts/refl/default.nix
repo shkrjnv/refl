@@ -65,6 +65,7 @@ in
     database.createLocally = true;
     backup.enable = true;
     monitoring.enable = true;
+    magazine.enable = true;
     # Telegram sign-in needs the public bot identity at web build time.
     webPackage = mkReflWeb {
       inherit telegramBotId telegramBotUsername;

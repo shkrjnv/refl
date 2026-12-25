@@ -10,6 +10,7 @@ import type { BookCoverRecord, LearnerStorage, PersonalBookRecord } from "../db/
 import type { Explanation } from "../generated/core/Explanation";
 import type { Locale } from "../i18n";
 import { useTranslation } from "../i18n";
+import { MagazineShelf } from "../magazine/MagazineShelf";
 import { useBuiltInBooks, type LoadedBook } from "../prototype/books";
 import type { PrototypeContent } from "../prototype/content";
 import { localizedText } from "../prototype/content";
@@ -44,7 +45,7 @@ export interface LibraryScreenProps {
   onBack?: () => void;
 }
 
-type Tab = "reference" | "traps" | "books" | "notes";
+type Tab = "magazine" | "reference" | "traps" | "books" | "notes";
 
 function depthLabel(depth: Explanation["depth"]): string {
   return depth === "short" ? "short" : depth === "why" ? "why" : "deep";
@@ -269,7 +270,7 @@ export function LibraryScreen({
         </div>
       </header>
       <div className="library-tabs" role="tablist" aria-label={t("library-tabs-label")}>
-        {(["books", "reference", "notes", "traps"] as const).map((id) => (
+        {(["books", "magazine", "reference", "notes", "traps"] as const).map((id) => (
           <button
             key={id}
             type="button"
@@ -281,11 +282,13 @@ export function LibraryScreen({
             {t(
               id === "books"
                 ? "library-tab-books"
-                : id === "reference"
-                  ? "library-tab-reference"
-                  : id === "notes"
-                    ? "library-tab-notes"
-                    : "library-tab-traps",
+                : id === "magazine"
+                  ? "library-tab-magazine"
+                  : id === "reference"
+                    ? "library-tab-reference"
+                    : id === "notes"
+                      ? "library-tab-notes"
+                      : "library-tab-traps",
             )}
           </button>
         ))}
@@ -375,6 +378,9 @@ export function LibraryScreen({
             </Card>
           ) : null}
         </>
+      ) : null}
+      {tab === "magazine" ? (
+        <MagazineShelf locale={locale} onOpen={setOpenBook} />
       ) : null}
       {tab === "reference" ? (
         <div className="reference-list">

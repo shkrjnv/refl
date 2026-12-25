@@ -698,6 +698,7 @@ library-title = Library
 library-note = Live rules, L1 traps, and your own books with your coverage.
 library-tabs-label = Library sections
 library-tab-books = Books
+library-tab-magazine = Magazine
 library-tab-reference = Grammar
 library-tab-traps = L1 traps
 library-coverage = { $percent }% understood
@@ -984,3 +985,11 @@ reader-chapter-position = Chapter { $chapter } of { $total }
 reader-page-prev = Previous page
 reader-page-next = Next page
 reader-next-chapter = Next chapter
+
+# The daily magazine (docs/16, «Журнал»)
+magazine-note = New articles in English every day. They come from open sources, and nobody at refl has checked them.
+magazine-article = · { $section } · { $source } · { $minutes } min
+magazine-open = Read the issue
+magazine-unavailable = The magazine can't be loaded. Check the connection; issues you have opened stay on the device.
+magazine-empty = No issues yet. The first one comes out within a day.
+magazine-retry = Try again

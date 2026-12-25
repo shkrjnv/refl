@@ -98,6 +98,19 @@ The other texts rest on general knowledge and have not been checked against a na
 - Changes: the abstract, figures, footnotes and references are left out, and so are sentences that only point to a figure. The other words are the authors'.
 - Credit: the reader shows the citation, the link, the licence and the changes after each text. `book-build` refuses a CC BY text without them.
 
+### The daily magazine
+
+Issues `book.magazine-<date>` are made every day by `tools/magazine` and live in the branch `magazine`, not in the code.
+
+| Source | Licence | Terms |
+| --- | --- | --- |
+| [Frontiers for Young Minds](https://kids.frontiersin.org), new articles | CC BY 4.0, checked on every page | as above |
+| [Global Voices](https://globalvoices.org/about/global-voices-attribution-policy/), twelve subjects without politics | CC BY 3.0 | the author, a link to the original and the licence; pictures have other owners and are left out |
+
+- Changes: pictures, captions, lists and editors' notes are left out. The other words are the authors'.
+- Credit: shown by the reader after each text; `book-build` refuses a text without it.
+- Nobody at refl reads an issue before learners do. The filters are in `tools/magazine/magazine.py`, and the app says that the text is not reviewed.
+
 ## Word recordings
 
 `content/audio/words/*.mp3` and the release `dictionary-audio-1` are spoken by [Kokoro v1.0](https://huggingface.co/hexgrad/Kokoro-82M) (weights: Apache-2.0), voice `af_heart`, through [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) (MIT). They are checked with [Whisper](https://github.com/openai/whisper) base.en and small.en (MIT) through [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Apache-2.0). None of these is shipped; only the recordings are.

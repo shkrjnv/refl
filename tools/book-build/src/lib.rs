@@ -706,6 +706,16 @@ fn license_allowed(license: &str) -> bool {
     )
 }
 
+/// The name a book has in the license files. Issues of the magazine come out
+/// every day and share one record (docs/16, «Журнал»).
+fn record_id(id: &str) -> &str {
+    if id.starts_with("book.magazine-") {
+        "book.magazine-"
+    } else {
+        id
+    }
+}
+
 /// A book is publishable only when its license is known, its source is
 /// named, and both license files carry its record.
 fn check_license(
@@ -726,14 +736,15 @@ fn check_license(
     if source.trim().is_empty() {
         return Err("source is required".into());
     }
-    if !third_party.contains(id) {
+    let record = record_id(id);
+    if !third_party.contains(record) {
         return Err(format!(
-            "THIRD_PARTY.md has no record for `{id}`; add what the book is, where it comes from and its license"
+            "THIRD_PARTY.md has no record for `{record}`; add what the book is, where it comes from and its license"
         ));
     }
-    if !content_license.contains(id) {
+    if !content_license.contains(record) {
         return Err(format!(
-            "content/LICENSE does not name `{id}`; add the graded-reader terms"
+            "content/LICENSE does not name `{record}`; add the graded-reader terms"
         ));
     }
     Ok(())
@@ -1199,6 +1210,8 @@ mod tests {
 
     #[test]
     fn a_cc_by_text_names_its_author() {
+        assert_eq!(record_id("book.magazine-2026-12-26"), "book.magazine-");
+        assert_eq!(record_id("book.big-ideas"), "book.big-ideas");
         let problems = |license: &str, credit: Option<&ChapterCredit>| {
             let mut errors = Vec::new();
             check_credit("chapter.x.1", license, credit, &mut errors);
