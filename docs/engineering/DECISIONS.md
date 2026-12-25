@@ -469,6 +469,7 @@
 ## 2026-12-25 — texts, words of the texts, calls
 
 - **Passages from commercial books are not used.** The author's books give subjects, facts and the list of grammar points; the texts are written for refl. The repository is public, and `book-build` accepts only original, public-domain, CC0 and CC BY sources.
+- **Open articles come from Frontiers for Young Minds (CC BY 4.0).** New Scientist is ordinary copyright; The Conversation and Knowable are CC BY-ND, so a text could not be shortened. A CC BY text without `credit` does not build.
 - **Questions about a text are not logged.** One text measures neither a word nor a topic, so an answer would be noise in the model.
 - **The rank limit of a lexeme is 100,000**, not 10,000. Rare words such as *evaporate* are the point of a B1–B2 text.
 - **No coverage number until half of the words were checked.** A new learner saw "0% clear" on every book, which was a statement about our data, not about them. `checked_tokens` is part of `Coverage`.
@@ -477,4 +478,3 @@
 - **A form is an error only if Murphy, Azar and Swan all treat it as one.** Azar allows *did you used to*, and the first version of the tasks counted it as a mistake. Both spellings are accepted now; we teach *did you use to*.
 - **Task formats come from the exercises of Murphy and Azar, sentences are ours** (Hara: the tasks must be like the ones in the books, not in AI wording). The first version of the batch had two formats and jokes at the end of sentences; it is rewritten.
 - **"Find the mistake": a wrong pick means the real mistake looked right**, so every other part carries the misconception of that mistake, and the learner reads the explanation of the mistake that is in the sentence.
-- **Open articles come from Frontiers for Young Minds (CC BY 4.0).** New Scientist is ordinary copyright; The Conversation and Knowable are CC BY-ND, so a text could not be shortened. A CC BY text without `credit` does not build.
