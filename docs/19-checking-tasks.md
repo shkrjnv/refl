@@ -30,6 +30,10 @@ Read docs/18-writing-topics.md, then for every topic all of:
   target/review/topics/en/<id>.md
   target/review/topics/ru/<id>.md
   target/review/topics/uz/<id>.md
+If TOPICS names a word batch (words:b1-3), read target/review/words/b1-3.md
+instead and check every card: is the definition true and easier than the word,
+do the ru and uz glosses fit this meaning, do both examples use it, would a
+person say the collocations?
 Skip task groups that say [reviewed by ...].
 
 For every task, in this order
