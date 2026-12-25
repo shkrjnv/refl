@@ -167,6 +167,7 @@ export function App({ initialTheme, initialSkin }: AppProps) {
   const [theme, setTheme] = useState<ThemeName>(initialTheme);
   const [skin, setSkin] = useState<SkinName>(initialSkin);
   const [route, setRoute] = useState<VisibleRoute>("today");
+  const [wordSetOpen, setWordSetOpen] = useState(false);
   const [notesTarget, setNotesTarget] = useState<string | null>(null);
   // Where "Back" leads when Notes was opened from another surface; null when
   // the learner chose Notes in the navigation.
@@ -1080,6 +1081,7 @@ export function App({ initialTheme, initialSkin }: AppProps) {
       navigationPosition={layout.nav}
       onIellaActivate={replayIntro}
       companion={companion}
+      focused={wordSetOpen}
     >
       <Suspense fallback={<div className="route-loading" role="status" aria-busy="true" />}>
         {actionError ? (
@@ -1096,6 +1098,7 @@ export function App({ initialTheme, initialSkin }: AppProps) {
               recordsWriter={recordsWriter}
               onStateChange={handleStateChange}
               onOpenNotes={(noteId) => openNotes(noteId, "vocabulary")}
+              onSetOpen={setWordSetOpen}
             />
           ) : null
         ) : null}

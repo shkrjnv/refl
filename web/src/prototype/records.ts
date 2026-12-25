@@ -487,13 +487,14 @@ export class RecordStore {
     stateJson: string,
     lexeme: string,
     correct: boolean,
+    direction: LexicalDirectionName = "recognize",
   ): Promise<string> {
     return this.#append(
       stateJson,
       eventWith(this.#options, {
         type: "lexical_review",
         lexeme,
-        direction: "recognize",
+        direction,
         correct,
       }),
     );

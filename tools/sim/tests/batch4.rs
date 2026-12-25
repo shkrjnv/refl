@@ -355,6 +355,49 @@ fn direct_review_beats_passive_and_placement_seeds_a_prior() {
     );
 }
 
+/// docs/16, «Набор слов»: words are asked before they are taught.
+#[test]
+fn a_word_known_before_it_was_taught_comes_back_later() {
+    let model = KnowledgeModel::default();
+    let first = |direction, correct, custom| {
+        let mut state = model.init(&Profile::default());
+        let sense = LexemeId::new("en.lex.cat.animal").unwrap();
+        if custom {
+            // Shown to the learner already, never asked.
+            let mut card = model.review_lexeme(
+                &mut state,
+                &sense,
+                direction,
+                true,
+                at(0, 0),
+                LexicalSource::Custom,
+            );
+            card.review_count = 0;
+            state.insert_lexical_card(&sense, card);
+        }
+        model
+            .review_lexeme(
+                &mut state,
+                &sense,
+                direction,
+                correct,
+                at(1, 0),
+                LexicalSource::Bundle,
+            )
+            .stability
+    };
+    let brought = first(LexicalDirection::Recognize, true, false);
+    let shown = first(LexicalDirection::Recognize, true, true);
+    let missed = first(LexicalDirection::Recognize, false, false);
+    assert!(
+        brought > shown && shown > missed,
+        "{brought} {shown} {missed}"
+    );
+    // Typing a word follows seeing it: no head start.
+    let typed = first(LexicalDirection::Produce, true, false);
+    assert!((typed - shown).abs() < 1e-9);
+}
+
 #[test]
 fn coverage_counts_only_directly_reviewed_recognize_cards() {
     let model = KnowledgeModel::default();

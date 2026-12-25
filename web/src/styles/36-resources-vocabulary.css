@@ -279,3 +279,75 @@
 .vocab-card-details .vocab-card-actions {
   margin-top: 10px;
 }
+
+/* A set of words (docs/16). Plain on purpose: the design comes later. */
+.words-plan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.words-plan p,
+.words-verdict,
+.words-meaning {
+  margin: 0;
+}
+
+.words-meaning {
+  font-size: 1.2rem;
+}
+
+.words-type,
+.words-card,
+.words-done {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.words-done {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.words-type label {
+  line-height: 2.6;
+}
+
+.words-type .answer-input {
+  display: inline-block;
+  width: 12em;
+  max-width: 100%;
+  margin: 0 4px;
+}
+
+.words-card {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.words-card p {
+  margin: 0;
+}
+
+.words-verdict {
+  font-weight: 600;
+}
+
+.words-mark {
+  margin-left: auto;
+}
+
+.choice-option.correct {
+  border-color: var(--success-border);
+  opacity: 1;
+}
+
+.choice-option.wrong {
+  border-color: var(--warning-border);
+  opacity: 1;
+}
