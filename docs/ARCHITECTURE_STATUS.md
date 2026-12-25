@@ -142,8 +142,9 @@ unless `just book-relock` is run explicitly.
 
 ## 6. Content (`content/`)
 
-- 37 grammar KCs (5 Articles, 32 A1), all live in ru and en, and 7 drafts of
-  A2 about the past (`content/a2-core/`, 114 tasks), hidden until reviewed;
+- 37 grammar KCs (5 Articles, 32 A1), all live in ru and en, and 17 drafts of
+  A2 (`content/a2-core/`): seven about the past, 114 tasks, and ten that A1
+  missed, 200 tasks; hidden until reviewed;
   content-build checks the explanation markup
   (`english-outside-markup`, `markup-unbalanced`).
 - 445 lexemes (A1 58, A2 93, B1 276, B2 18) with senses, definitions,

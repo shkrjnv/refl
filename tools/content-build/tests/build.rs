@@ -684,8 +684,8 @@ fn a1_core_graph_is_compiled() {
     }
     assert_eq!(
         ids.len(),
-        45,
-        "37 learning KCs, 7 of A2 about the past, the spelling KC"
+        55,
+        "37 learning KCs, 17 of A2, the spelling KC"
     );
     // A2 waits for a person's review, so nothing of it reaches a learner.
     for kc in &bundle.content.kcs {
