@@ -1,4 +1,5 @@
 import {
+  useCallback,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -8,6 +9,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 
+import { ChapterQuestions } from "../components/ChapterQuestions";
 import { NotesPanel } from "../components/NotesPanel";
 import {
   ReaderWordPopover,
@@ -15,7 +17,7 @@ import {
   type ReferenceState,
 } from "../components/ReaderWordPopover";
 import { StudioIcon } from "../components/StudioIcons";
-import { Button } from "../components/ui";
+import { Button, Modal } from "../components/ui";
 import type { BookParagraph } from "../generated/core/BookParagraph";
 import type { BookSentence } from "../generated/core/BookSentence";
 import type { BookToken } from "../generated/core/BookToken";
@@ -169,6 +171,9 @@ export function BookReader({
   const paged = settings.layout === "paged";
   const chapters = book.book.chapters;
   const chapter = chapters[chapterIndex];
+  const questions = chapter?.questions ?? [];
+  const [questionsOpen, setQuestionsOpen] = useState(false);
+  const closeQuestions = useCallback(() => setQuestionsOpen(false), []);
   const sections = useMemo(
     () => chapters.map((entry) => chapterSections(entry)),
     [chapters],
@@ -459,6 +464,7 @@ export function BookReader({
       }
       if (
         !paged ||
+        document.querySelector(".ui-modal") ||
         event.altKey ||
         event.ctrlKey ||
         event.metaKey ||
@@ -894,6 +900,18 @@ export function BookReader({
           })}
         </article>
       ) : null}
+      {questions.length > 0 ? (
+        <button
+          type="button"
+          className="reader-next-chapter reader-questions"
+          onClick={() => {
+            dismissFloating();
+            setQuestionsOpen(true);
+          }}
+        >
+          <strong>{t("reader-questions-open", { count: questions.length })}</strong>
+        </button>
+      ) : null}
     </>
   );
 
@@ -1102,6 +1120,22 @@ export function BookReader({
           </button>
         ) : null}
       </footer>
+
+      <Modal
+        open={questionsOpen}
+        sheet
+        title={t("reader-questions-title")}
+        onClose={closeQuestions}
+        className="reader-questions-sheet"
+      >
+        {chapter ? (
+          <ChapterQuestions
+            key={chapter.id}
+            chapterId={chapter.id}
+            questions={questions}
+          />
+        ) : null}
+      </Modal>
 
       {tocOpen ? (
         <>

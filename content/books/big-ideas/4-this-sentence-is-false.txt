@@ -1,0 +1,15 @@
+Read the title again and ask whether it is true.
+
+If it is true, then what it says must be so, and it says that it is false. So it is false. But if it is false, then what it says is not so, which means that it is not false, and therefore it is true. You can go round as many times as you like. There is no exit.
+
+Sentences like this have been known since ancient times. For most of that period they were treated as a joke, or as a mistake in the use of language. The obvious cure is to forbid sentences to talk about themselves. Unfortunately that throws out too much. "This sentence has five words" talks about itself, and it is perfectly harmless. It is even true.
+
+The joke became serious at the beginning of the twentieth century. Mathematicians were trying to build all of mathematics on a small number of basic rules, so that every true statement could be proved, at least in principle, by following steps. It was a magnificent plan. In 1931 a quiet young Austrian, Kurt Gödel, showed that it could not succeed.
+
+His trick was related to our title. Gödel found a way to write statements about mathematics in the language of numbers. In this way he built a statement that says, roughly: "I cannot be proved with these rules." Think about it. If the rules could prove it, they would have proved something false. So, if the rules never lie, they cannot prove it. But then what it says is so. It is a true statement that the rules will never reach.
+
+You might add it as a new rule. Then the same trick produces another statement which the new, larger system cannot prove. The hole always moves with you.
+
+People sometimes conclude from this that mathematics is uncertain or that nothing can really be known. Gödel showed nothing of the kind. Everything that had been proved remained proved. What he demonstrated was more interesting: truth is one thing, and proof by fixed rules is another, and the first is larger than the second.
+
+It is remarkable that this could be proved at all. A system of rules became rich enough to talk about itself, and the first thing it did was admit its own limits.

@@ -70,6 +70,25 @@ The Octanove C1/C2 list published beside CEFR-J is CC BY-SA 4.0 and is not used.
 | What it requires | no permission or payment; attribution is kept here and in `content/LICENSE` as a provenance record |
 | How we comply | `book-build` refuses a book whose id has no record here and in `content/LICENSE`; `just books` compiles only checked manifests |
 
+### Texts written for refl
+
+“Short Stories for the Evening” (`book.story-evenings`, A2), “How the World Works” (`book.how-the-world-works`, B1), “People and Places” (`book.people-and-places`, B1), “Big Ideas in Small Pieces” (`book.big-ideas`, B2), “Everyday Questions” (`book.everyday-questions`, B1): 25 original texts. No sentence is taken from the sources below; they were used to check facts and to choose subjects.
+
+| Text | Facts checked against |
+| --- | --- |
+| How Old Is the Earth?, The Year Without a Summer | Bill Bryson, *A Short History of Nearly Everything* |
+| Everything Is Moving | Richard Feynman, *Six Easy Pieces* |
+| The Stone That Keeps Tigers Away | Carl Sagan, *The Demon-Haunted World* (the approach to claims; the example is a folk one) |
+| A Theatre and Its Builders | Sherzod Muminov, *Eleven Winters of Discontent*; the city of Tashkent and Kun.uz pages on the Navoi theatre |
+| The King Who Counted Stars | MacTutor and the *Biographical Encyclopedia of Astronomers* on Ulugh Beg |
+| Paper from Samarkand | historyofinformation.com on the Talas story; National Geographic, *Out of Eden Walk* |
+| One City, Two Lives | Daron Acemoglu, James Robinson, *Why Nations Fail* |
+| The Ship That Was Replaced, Shadows on the Wall | Jonny Thomson, *Mini Philosophy*; Plato, *Republic*, book VII |
+| This Sentence Is False | Douglas Hofstadter, *Gödel, Escher, Bach* |
+| The Shape That Stays the Same | Edward Frenkel, *Love and Math* |
+
+The other texts rest on general knowledge and have not been checked against a named source.
+
 ## Word recordings
 
 `content/audio/words/*.mp3` and the release `dictionary-audio-1` are spoken by [Kokoro v1.0](https://huggingface.co/hexgrad/Kokoro-82M) (weights: Apache-2.0), voice `af_heart`, through [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) (MIT). They are checked with [Whisper](https://github.com/openai/whisper) base.en and small.en (MIT) through [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Apache-2.0). None of these is shipped; only the recordings are.

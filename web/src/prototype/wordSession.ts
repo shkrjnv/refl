@@ -192,6 +192,14 @@ function hash(text: string): number {
   return ((value ^ (value >>> 16)) >>> 0) / 2 ** 32;
 }
 
+/** `items` in an order that depends only on `seed`. */
+export function seededOrder(items: string[], seed: string): string[] {
+  return items
+    .map((item) => ({ item, at: hash(`${seed}:${item}`) }))
+    .sort((a, b) => a.at - b.at)
+    .map(({ item }) => item);
+}
+
 const SMALL_WORDS = new Set(
   "a an the of to in on at for from with by or and that which who is are be not you your it its something someone somebody very more than as when".split(
     " ",

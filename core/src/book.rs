@@ -29,6 +29,20 @@ pub struct BookChapter {
     pub id: String,
     pub title: Localized,
     pub paragraphs: Vec<BookParagraph>,
+    /// Questions about the text, in its order. Not evidence for the model.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[cfg_attr(feature = "ts", ts(optional, as = "Option<Vec<ChapterQuestion>>"))]
+    pub questions: Vec<ChapterQuestion>,
+}
+
+/// One question with its right answer and the wrong ones; the reader shows
+/// them in an order of its own.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "ts", derive(ts_rs::TS))]
+pub struct ChapterQuestion {
+    pub prompt: String,
+    pub answer: String,
+    pub wrong: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

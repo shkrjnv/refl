@@ -710,6 +710,9 @@ library-l1-trap = L1 tuzogi
 library-trap-affects = Taʼsir qiladi: { $topics }
 library-trap-remedy = Davosi: { $topic }
 
+reader-questions-open = Matn boʻyicha savollar ({ $count })
+reader-questions-title = Matn boʻyicha savollar
+reader-questions-result = { $total } tadan { $right } tasi toʻgʻri.
 reader-back = Barcha kitoblar
 reader-select = Soʻzlarni belgilash
 reader-select-done = Belgilash tugadi

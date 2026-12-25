@@ -485,6 +485,7 @@ fn book_coverage_uses_the_folded_lexical_cards() {
         chapters: vec![BookChapter {
             id: "chapter.first-day.1".into(),
             title: Localized::default(),
+            questions: Vec::new(),
             paragraphs: vec![BookParagraph {
                 id: "para.first-day.1.1".into(),
                 sentences: vec![BookSentence {

@@ -1,0 +1,13 @@
+You are standing in a room, and you want to reach the door. Before you get there, you must cover half of the distance. Then you must cover half of what remains. Then half of that. However close you are, there is always another half to go. So there is an endless number of steps in front of you, and nobody can finish an endless number of steps. Therefore you will never reach the door.
+
+You walk to the door and open it. But where was the mistake?
+
+The argument is usually connected with Zeno of Elea, who lived in the fifth century BC. He had a whole collection of such puzzles, and he used them to defend a strange idea of his teacher: that movement is only an illusion. Few people believed the conclusion. What annoyed them, for the next two thousand years, was that they could not say precisely what was wrong with the reasoning.
+
+Let us put in some numbers. Suppose the door is two metres away and you walk one metre per second. The first half takes one second. The next part takes half a second, the next a quarter, then an eighth, and so on. Add them up: 1, then 1.5, then 1.75, then 1.875. The total keeps growing, but it grows more and more slowly, and it never gets past two. An endless list of numbers can have a perfectly ordinary sum.
+
+That was the hidden assumption. Zeno's listeners took it for granted that infinitely many things must take infinitely long. It sounds obvious, and it is false. The steps become shorter so quickly that all of them together fit into two seconds.
+
+Mathematicians needed a long time to say this properly. Newton and Leibniz were already calculating with such sums in the seventeenth century, but clear rules appeared only in the nineteenth. Today those rules stand behind almost everything that is designed with a computer: bridges, engines, weather forecasts.
+
+There is a lesson here that has nothing to do with doors. When a neat argument leads to an absurd conclusion, there are two lazy reactions. One is to accept the conclusion because the argument is neat. The other is to laugh and walk away. Zeno's puzzle rewarded the people who did neither, but stayed in the room and asked, "All right, which step is wrong?"

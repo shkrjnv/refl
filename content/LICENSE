@@ -29,3 +29,6 @@ retellings add no restriction beyond the public-domain source. Full
 provenance and source URLs are recorded in THIRD_PARTY.md. The refl compiler
 and reader code that processes these texts remain under the GNU Affero
 General Public License v3.0 only.
+
+These readers are original works written for refl and fall under the terms at
+the top of this file: `book.story-evenings`, `book.how-the-world-works`, `book.people-and-places`, `book.big-ideas`, `book.everyday-questions`.

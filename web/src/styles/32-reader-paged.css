@@ -299,3 +299,26 @@
   font-family: var(--font-family);
 }
 
+
+.reader-questions {
+  margin-top: 24px;
+  break-inside: avoid;
+}
+
+/* The reader lies above the page, so its dialog has to lie above the reader. */
+.ui-modal-backdrop:has(.reader-questions-sheet) {
+  z-index: 240;
+}
+
+.chapter-questions ol {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 16px 0;
+  padding-left: 1.4em;
+}
+
+.chapter-questions li > p {
+  margin: 0 0 10px;
+  font-weight: 600;
+}

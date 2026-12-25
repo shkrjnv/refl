@@ -713,6 +713,9 @@ library-l1-trap = L1 trap
 library-trap-affects = Affects: { $topics }
 library-trap-remedy = Remedy: { $topic }
 
+reader-questions-open = Questions about the text ({ $count })
+reader-questions-title = Questions about the text
+reader-questions-result = { $right } right of { $total }.
 reader-back = All books
 reader-select = Select words
 reader-select-done = Done selecting

@@ -11,7 +11,7 @@ use std::fmt::Write as _;
 use std::path::{Component, Path, PathBuf};
 use std::process::Command;
 
-use refl_core::book::{Book, BookChapter, BookParagraph, BookSentence, BookToken};
+use refl_core::book::{Book, BookChapter, BookParagraph, BookSentence, BookToken, ChapterQuestion};
 use refl_core::bundle::Bundle;
 use refl_core::content::Lexeme;
 use refl_core::ids::{BookId, KcId, LexemeId};
@@ -89,6 +89,8 @@ pub struct ChapterSource {
     pub text: Option<String>,
     #[serde(default)]
     pub file: Option<String>,
+    #[serde(default)]
+    pub questions: Vec<ChapterQuestion>,
 }
 
 /// One compiled book plus its byte digest.
@@ -548,6 +550,7 @@ fn markdown_chapters(body: &str, book_title: &str) -> Result<Vec<ChapterSource>,
             },
             text: Some(paragraphs.join("\n\n")),
             file: None,
+            questions: Vec::new(),
         })
         .collect())
 }
@@ -962,14 +965,17 @@ fn compile_book(
                 continue;
             }
         };
-        chapters.push(build_chapter(
+        check_questions(&generated, &chapter.questions, &mut errors);
+        let mut built = build_chapter(
             &book_slug,
             number,
             chapter.title.clone(),
             &text,
             index,
             &mut errors,
-        ));
+        );
+        built.questions.clone_from(&chapter.questions);
+        chapters.push(built);
     }
     if !errors.is_empty() {
         return Err(errors);
@@ -1049,6 +1055,33 @@ fn build_chapter(
         id: chapter_id,
         title,
         paragraphs: built,
+        questions: Vec::new(),
+    }
+}
+
+/// Every question has an answer and two or three different wrong ones.
+fn check_questions(chapter: &str, questions: &[ChapterQuestion], errors: &mut Vec<String>) {
+    let mut prompts = BTreeSet::new();
+    for question in questions {
+        let prompt = question.prompt.trim();
+        if prompt.is_empty() || !prompts.insert(prompt) {
+            errors.push(format!(
+                "{chapter}: question `{prompt}` is empty or repeated"
+            ));
+        }
+        if !(2..=3).contains(&question.wrong.len()) {
+            errors.push(format!(
+                "{chapter}: question `{prompt}` needs 2 or 3 wrong answers"
+            ));
+        }
+        let mut options = BTreeSet::new();
+        for option in question.wrong.iter().chain([&question.answer]) {
+            if option.trim().is_empty() || !options.insert(option.trim()) {
+                errors.push(format!(
+                    "{chapter}: question `{prompt}` has an empty or repeated answer"
+                ));
+            }
+        }
     }
 }
 
@@ -1182,6 +1215,7 @@ A dog naps.
                 title: localized("One"),
                 text: Some("A cat sits. A cat naps.".into()),
                 file: None,
+                questions: Vec::new(),
             }],
         };
         let mut book = compile_book(&source, Path::new("."), &index(), false).unwrap();
@@ -1205,6 +1239,7 @@ A dog naps.
                 title: localized("One"),
                 text: Some("A cat sits. A cat naps.".into()),
                 file: None,
+                questions: Vec::new(),
             }],
         };
         let book = compile_book(&source, Path::new("."), &index(), false).unwrap();

@@ -1,4 +1,9 @@
 {"book":"book.aesop-lion-mouse","version":"37fd20d3f6919f1f8b09f71fa6256e26fb51343d5d38cb9a08fd69eae81c29d8","token_index":"b9adad1f469e0364cadbc612cc46c0612cdabc01ffc33d1c2f4bede0c1b76ecb"}
 {"book":"book.aesop-north-wind-sun","version":"554ba92b63e7b1ecfc6b37888b4db3fbbb2e989b3ad53038696b1aa677bc5c4d","token_index":"7a0aa40d6528d81be8e0fef1cefcff6183290051c407dfe8a80a58c54bf63879"}
+{"book":"book.big-ideas","version":"4985d7677f9a0bc4f95dcebe57b49b4880480ccd1dff4f2fded93580aaa68cf7","token_index":"54cb94d18c12e75fc5fdccaabb0688c017691b96a5c824f3d0443b9408b5ddf8"}
+{"book":"book.everyday-questions","version":"b7bbcdf7b3d00995d8aad6fe43bdf25dae3d679c1b75176c9b247f808e45a119","token_index":"6dcaf305eced923b12b8fdf67d33bc681c79554c9cefacc0d71366919313ec44"}
+{"book":"book.how-the-world-works","version":"cce36d5cfcbc147d87beac6b5faa0f76b716e09bda919fb87e18019d615d5929","token_index":"acfe6ead59a391077ad1af626af6fdb551a2a924f823c1be8c8aa36db6a91fcc"}
 {"book":"book.ohenry-gift-magi","version":"bd72c2ff91c171a0947a22d4244484dbf7fe38014f1ac5b984921ad3c0142914","token_index":"b808eb76ef6e1eee206ea66f3513c22a62bc4cddc76472ab9a618656efc77272"}
-sha256 6bfc659b844256e3c0536935021c100f63284bb11382752707cde2fbdab79ee1
+{"book":"book.people-and-places","version":"ccda32f2239abda5e03b816058d7625f115da34c751abfd0ccf24859bf3eb4fa","token_index":"d9620774edc03496b11e439d2d76b857bd343a241ad2a10998697564b474a46e"}
+{"book":"book.story-evenings","version":"bb27a58ffab4d8b2a8d05ce15467b02a309eaf3ef408540a6722e89681a23ef2","token_index":"69980ce7b3b6acf1de17cb7ad2cf7ee82c38bd57484733ebfb6d67112d27c96a"}
+sha256 92e5a115fc5b2178c946e58bd7d12212af87ca1a99d32b70e05306bbfddc9f18
