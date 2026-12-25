@@ -55,7 +55,7 @@ events are added by the server only.
 | `model::state` | implemented | Canonical learner state: KC beliefs, FSRS, fluency, misconceptions, lexical cards, private records |
 | `model::v1` | implemented | `knowledge-v1.8` fold: answers, passive lexical credit, lexical review, LWW records, profile |
 | `model::fold_version` | implemented | Canonical hash of everything the fold reads from a bundle (format 3) |
-| `placement` | implemented | Deterministic adaptive placement over live checked items |
+| `placement` | implemented | Deterministic adaptive placement over live checked items; one overall level from all answers (docs/04, stage 1) |
 | `plan` | implemented | Session planner and validator used by the prototype |
 | `book` | implemented | Compiled book types and personalized lexical coverage |
 | `quality`, `stats`, `unlock` | implemented | Quality report, period stats, unlock/milestone types |

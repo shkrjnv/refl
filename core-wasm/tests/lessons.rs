@@ -291,3 +291,55 @@ fn a_bad_seed_or_language_is_an_error() {
         assert!(text.contains("\"error\""), "{lang} {seed}");
     }
 }
+
+/// docs/04, «Тема ниже уровня»: whoever comes with A2 is not taught A1 from
+/// the beginning. Each A1 topic gets a task without an explanation.
+#[test]
+fn a_learner_above_a_topic_is_asked_not_taught() {
+    let explained_a1 = |start_level: f64| {
+        let mut client = Client::new(true);
+        client.append(vec![json!({
+            "type": "placement_completed",
+            "start_level": { "en": start_level },
+            "answered": 10,
+            "source": "diagnostic",
+        })]);
+        client.days(5);
+        let content = &client.bundle["content"];
+        let rank = |kc: &Value| {
+            content["kcs"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|e| &e["kc"]["id"] == kc)
+                .map(|e| e["level_rank"].as_u64().unwrap())
+        };
+        let kc_of = |explanation: &Value| {
+            content["explanations"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|e| &e["id"] == explanation)
+                .unwrap()["target"]["id"]
+                .clone()
+        };
+        for decision in client.of_type("plan_issued") {
+            assert_eq!(decision["violations"], json!([]));
+        }
+        let checks = client
+            .of_type("plan_issued")
+            .filter(|p| p["dominant"] == json!("level_check"))
+            .count();
+        let lessons = client
+            .of_type("explanation_viewed")
+            .filter(|p| rank(&kc_of(&p["explanation"])) == Some(1))
+            .count();
+        (checks, lessons)
+    };
+    let (checks, lessons) = explained_a1(0.0);
+    assert_eq!(checks, 0);
+    assert_eq!(lessons, 4);
+    let (checks, lessons) = explained_a1(2.0);
+    assert_eq!(checks, 4, "one per A1 topic of the bundle");
+    assert_eq!(lessons, 0);
+}
