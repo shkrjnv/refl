@@ -50,7 +50,9 @@ in
   # A task is shown only after its group is reviewed in ru and en
   # (docs/02, «Вычитка и показ»). `r.family` is the family suffix,
   # `r.n` the task's number in it; together they make the id.
+  # `r.unit` is the prefix of ids and review groups, "a1" by default.
   bank_task = fun kind r =>
+    let unit = if std.record.has_field "unit" r then r.unit else "a1" in
     let slot_kcs =
       [mk_primary r.kc]
       @ (if std.record.has_field "secondary" r then std.array.map (fun id => { kc = id, role = "secondary" }) r.secondary else [])
@@ -64,10 +66,10 @@ in
     }
     in
     {
-      id = "a1.%{r.family}.%{std.to_string r.n}",
+      id = "%{unit}.%{r.family}.%{std.to_string r.n}",
       version = if std.record.has_field "version" r then r.version else 1,
       subject = "en",
-      family = "en.a1.%{r.family}",
+      family = "en.%{unit}.%{r.family}",
       type = kind,
       instruction =
         if std.record.has_field "instruction" r then r.instruction
@@ -80,7 +82,7 @@ in
         else 20,
       status = "live",
       review = {},
-      review_group = "a1-%{r.group}",
+      review_group = "%{unit}-%{r.group}",
       stimulus = { text = r.stimulus },
       slots = [
         if kind == "choice" then

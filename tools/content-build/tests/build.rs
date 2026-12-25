@@ -682,7 +682,17 @@ fn a1_core_graph_is_compiled() {
     ] {
         assert!(ids.contains(kc), "{kc}");
     }
-    assert_eq!(ids.len(), 38, "37 learning KCs plus the spelling KC");
+    assert_eq!(
+        ids.len(),
+        45,
+        "37 learning KCs, 7 of A2 about the past, the spelling KC"
+    );
+    // A2 waits for a person's review, so nothing of it reaches a learner.
+    for kc in &bundle.content.kcs {
+        if kc.kc.tags.iter().any(|tag| tag.as_str() == "a2-core") {
+            assert_ne!(kc.status, KcStatus::Live, "{}", kc.kc.id);
+        }
+    }
 
     let misconceptions: BTreeSet<&str> = bundle
         .content
