@@ -111,6 +111,21 @@ describe("reader word popover", () => {
     expect(screen.getByRole("textbox")).toBeTruthy();
   });
 
+  it("says that a rare word is read from its spelling", () => {
+    renderPopover(undefined, {
+      status: "ready",
+      words: [
+        {
+          word: "helvella",
+          senses: [{ pos: "noun", def: "a fungus" }],
+          say: [{ audio: "dictionary/he/helvella", pos: [], guess: true }],
+        },
+      ],
+    });
+    expect(screen.getByRole("button", { name: /helvella/ })).toBeTruthy();
+    expect(screen.getByText("Read from the spelling, not checked")).toBeTruthy();
+  });
+
   it("tells no network from no such word", () => {
     renderPopover(undefined, { status: "failed" });
     expect(screen.getByText(/could not be loaded/)).toBeTruthy();

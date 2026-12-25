@@ -76,6 +76,7 @@ function Pronunciations({ items, tapped }: { items: Spoken[]; tapped: string }) 
                   .join(", ")}
               </small>
             ) : null}
+            {item.guess ? <small>{t("reader-word-guess")}</small> : null}
           </span>
         </li>
       ))}

@@ -298,6 +298,7 @@ web-assets:
     cp -rL --no-preserve=mode "$(nix build --no-link --print-out-paths .#reference)" web/public/reference
     mkdir -p web/public/audio
     cp -r content/audio/words web/public/audio/words
+    ln -s "$(nix build --no-link --print-out-paths .#dictionary-audio)" web/public/audio/dictionary
 
 # Speak the words of the bank and the catalogue that have no recording; models: docs/05, «Озвучка»
 speak models:

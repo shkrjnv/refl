@@ -4,7 +4,7 @@
  * it has activated the matching content pair (docs/13, «Обновление
  * приложения»).
  */
-const CACHE_NAME = "refl-shell-v3";
+const CACHE_NAME = "refl-shell-v4";
 const SHELL = [
   "/",
   "/index.html",

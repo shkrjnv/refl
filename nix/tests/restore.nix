@@ -27,6 +27,7 @@ pkgs.testers.nixosTest {
       ];
 
       services.refl = {
+        dictionaryAudio = null;
         enable = true;
         domain = "localhost";
         bindAddr = "127.0.0.1:3000";

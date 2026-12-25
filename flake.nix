@@ -137,6 +137,7 @@
               doCheck = false;
             }
           );
+          dictionaryAudioRelease = "https://github.com/shkrjnv/refl/releases/download/dictionary-audio-1/dictionary-audio-1";
           word-import = craneLib.buildPackage (
             commonArgs
             // {
@@ -148,11 +149,23 @@
           );
         in
         rec {
+          # Recorded by .github/workflows/dictionary-audio.yml; a gigabyte of
+          # sound is kept in a release and not in git. The list goes into the
+          # reference dictionary, the sounds are served by nginx.
+          dictionaryAudioList = pkgs.fetchurl {
+            url = "${dictionaryAudioRelease}.tsv";
+            hash = "sha256-3rqWiJOBnGPNC+aVE/N40EBYZx/wXHTeWonl9D8awaA=";
+          };
+          dictionary-audio = pkgs.fetchzip {
+            url = "${dictionaryAudioRelease}.tar";
+            hash = "sha256-53lTyN/z8hWNJIOjeJifgHsCSO9UGrmG2sBSOLcl9Iw=";
+          };
           # The reference dictionary as the web client loads it (docs/16).
           reference = pkgs.runCommand "refl-reference" { } ''
             ${word-import}/bin/word-import reference --wordnet ${wordnet}/src/yaml \
               --catalogue ${./data/words.tsv} --audio ${./content/audio/words.tsv} \
-              --pronunciation ${./data/pronunciation.tsv} --out $out
+              --pronunciation ${./data/pronunciation.tsv} \
+              --dictionary-audio ${dictionaryAudioList} --out $out
           '';
           fmt = craneLib.cargoFmt {
             inherit src;
@@ -366,7 +379,7 @@
           default = artifacts.server;
           refl-server = artifacts.server;
           refl-web = artifacts.web;
-          inherit (artifacts) reference;
+          inherit (artifacts) reference dictionary-audio;
         }
       );
 
