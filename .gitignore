@@ -17,3 +17,4 @@ web/scripts/screens-output/
 web/public/reference/
 web/public/audio/
 __pycache__/
+content/audio/failed.tsv

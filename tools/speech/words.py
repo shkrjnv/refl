@@ -2,13 +2,16 @@
 
     content-build words --to-speak content | python3 tools/speech/words.py \
         --model kokoro-v1.0.onnx --voices voices-v1.0.bin \
-        --whisper sherpa-onnx-whisper-small.en --out content/audio
+        --whisper sherpa-onnx-whisper-base.en \
+        --second sherpa-onnx-whisper-small.en --out content/audio
 
-Reads `lemma<TAB>American IPA` lines. Each word is spoken from the IPA of its
+Reads `lemma<TAB>American IPA` lines, or the list of `word-import sounds`,
+which also names the file, the parts of speech and whether the reading is a
+guess; the list of recordings then has the same columns. Each word is spoken from the IPA of its
 card, so the button and the transcription cannot disagree. The recording is
 trimmed, brought to one loudness and recognised back; a word that is not
-heard as itself is spoken again at other speeds, and is left out and listed if
-that does not help. Good words are added to `words.tsv`, which content-build
+heard as itself is spoken again at other speeds for the second, larger
+recogniser, and is left out and listed if that does not help. Good words are added to `words.tsv`, which content-build
 reads.
 
 Python, because Kokoro ships as a Python package; this runs by hand and is not
@@ -22,12 +25,15 @@ import subprocess
 import sys
 import tempfile
 import wave
+from collections.abc import Iterator
 from pathlib import Path
+from typing import NamedTuple
 
 import numpy as np
 
 VOICE = "af_heart"
 MODEL = "kokoro-v1.0"
+COLUMNS = ("lemma", "ipa_us", "file", "pos", "guess")
 RATE = 24_000
 SPEEDS = (0.9, 0.8, 1.0)
 # «Listen.»: the voice slurs a short word at the very start of a recording,
@@ -37,6 +43,8 @@ LEAD = "lˈɪsən."
 FRAMES = "/encoder/Clip_output_0"
 # Words in one reading.
 BATCH = 20
+# The model takes 510 symbols at once; twenty phrases can be longer.
+SYMBOLS_AT_ONCE = 400
 # The bank's IPA in the symbols the American voices were trained on.
 SYMBOLS = [
     (".", ""), ("t̬", "ɾ"), ("tʃ", "ʧ"), ("dʒ", "ʤ"), ("r", "ɹ"),
@@ -122,9 +130,29 @@ def distance(a: str, b: str) -> int:
     return row[-1]
 
 
+def recognizer(folder: Path, threads: int):  # noqa: ANN201
+    import sherpa_onnx
+
+    name = folder.name.removeprefix("sherpa-onnx-whisper-")
+    return sherpa_onnx.OfflineRecognizer.from_whisper(
+        encoder=str(folder / f"{name}-encoder.int8.onnx"),
+        decoder=str(folder / f"{name}-decoder.int8.onnx"),
+        tokens=str(folder / f"{name}-tokens.txt"),
+        language="en",
+        num_threads=threads,
+    )
+
+
+class Word(NamedTuple):
+    lemma: str
+    ipa: str
+    key: str = ""
+    pos: str = ""
+    guess: str = ""
+
+
 class Studio:
     def __init__(self, args: argparse.Namespace) -> None:
-        import sherpa_onnx
         import onnx
         import onnxruntime
         from kokoro_onnx import Kokoro
@@ -143,35 +171,44 @@ class Studio:
             self.session = onnxruntime.InferenceSession(str(path), options)
             self.kokoro = Kokoro.from_session(self.session, str(args.voices))
         self.style = self.kokoro.get_voice_style(VOICE)
-        name = args.whisper.name.removeprefix("sherpa-onnx-whisper-")
-        self.recognizer = sherpa_onnx.OfflineRecognizer.from_whisper(
-            encoder=str(args.whisper / f"{name}-encoder.int8.onnx"),
-            decoder=str(args.whisper / f"{name}-decoder.int8.onnx"),
-            tokens=str(args.whisper / f"{name}-tokens.txt"),
-            language="en",
-            num_threads=args.threads,
+        self.quick, self.careful = (
+            recognizer(folder, args.threads) for folder in (args.whisper, args.second)
         )
 
     def spelled(self, text: str) -> str:
         return ear(self.kokoro.tokenizer.phonemize(text, "en-us"))
 
-    def script(self, lemma: str, ipa: str) -> str:
-        """The symbols to read. A phrase without a transcription is read
-        from its spelling."""
-        if ipa:
-            return phonemes(ipa)
-        return self.kokoro.tokenizer.phonemize(lemma, "en-us").rstrip(" .") + "."
+    def script(self, word: Word) -> str:
+        """The symbols to read. A word without a transcription is read from
+        its spelling."""
+        if word.ipa:
+            return phonemes(word.ipa)
+        return self.kokoro.tokenizer.phonemize(word.lemma, "en-us").rstrip(" .") + "."
 
-    def sounds_like(self, text: str, lemma: str, ipa: str) -> bool:
+    def sounds_like(self, text: str, word: Word) -> bool:
         """`write` may be heard as `right`, and `see` as the letter C. In a
-        longer word one sound may differ: the recogniser guesses the spelling."""
+        longer word a sound in five may differ: the recogniser guesses the
+        spelling. A Latin name it has never met is only heard roughly."""
         if not text:
             return False
-        if text == lemma.lower():
+        if text == word.lemma.lower():
             return True
-        ours = {self.spelled(lemma)} | ({ear(phonemes(ipa))} if ipa else set())
+        ours = {self.spelled(word.lemma)} | ({ear(phonemes(word.ipa))} if word.ipa else set())
         theirs = self.spelled(text)
-        return any(distance(o, theirs) <= (1 if len(o) >= 5 else 0) for o in ours)
+        part = 3 if word.guess else 5
+        return any(distance(o, theirs) <= len(o) // part for o in ours)
+
+    def batches(self, words: list[Word]) -> Iterator[list[Word]]:
+        batch, size = [], 0
+        for word in words:
+            length = len(self.script(word)) + 1
+            if batch and (len(batch) == BATCH or size + length > SYMBOLS_AT_ONCE):
+                yield batch
+                batch, size = [], 0
+            batch.append(word)
+            size += length
+        if batch:
+            yield batch
 
     def speak(self, scripts: list[str], speed: float) -> list[np.ndarray]:
         """The scripts in one reading, cut apart."""
@@ -197,74 +234,79 @@ class Studio:
             pauses.append((edges[at - 2] + edges[at]) // 2)
         return [trim(audio[a:b]) for a, b in zip(pauses, pauses[1:], strict=False)]
 
-    def together(self, words: list[tuple[str, str]]) -> list[np.ndarray | None]:
+    def together(self, words: list[Word]) -> list[np.ndarray | None]:
         """Several words in one reading, much faster than one by one."""
-        parts = self.speak([LEAD, *(self.script(*word) for word in words)], SPEEDS[0])
+        parts = self.speak([LEAD, *(self.script(word) for word in words)], SPEEDS[0])
         return [
-            part if self.sounds_like(heard(self.recognizer, part), *word) else None
+            part if self.sounds_like(heard(self.quick, part), word) else None
             for part, word in zip(parts[1:], words, strict=True)
         ]
 
-    def alone(self, lemma: str, ipa: str) -> tuple[np.ndarray | None, list[str]]:
+    def alone(self, word: Word) -> tuple[np.ndarray | None, list[str]]:
         said = []
         # With the lead first; the few words it spoils are tried without.
         for lead, speed in [(lead, speed) for lead in ([LEAD], []) for speed in SPEEDS]:
-            audio = self.speak([*lead, self.script(lemma, ipa)], speed)[-1]
-            said.append(heard(self.recognizer, audio))
-            if self.sounds_like(said[-1], lemma, ipa):
+            audio = self.speak([*lead, self.script(word)], speed)[-1]
+            said.append(heard(self.careful, audio))
+            if self.sounds_like(said[-1], word):
                 return audio, said
         return None, said
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    for name in ("model", "voices", "whisper", "out"):
+    for name in ("model", "voices", "whisper", "second", "out"):
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--threads", type=int, default=2)
     args = parser.parse_args()
     studio = Studio(args)
 
+    lines = [line for line in sys.stdin.read().splitlines() if not line.startswith("lemma\t")]
+    # `'s` and `'re` are endings, not words.
+    asked = [Word(*line.split("\t")) for line in lines if not line.startswith("'")]
+    named = any(word.key for word in asked)
+    columns = COLUMNS if named else COLUMNS[:3]
+
     manifest = args.out / "words.tsv"
     rows = {}
     if manifest.exists():
         for line in manifest.read_text().splitlines()[1:]:
-            lemma, ipa, key = line.split("\t")
-            rows[lemma, ipa] = key
-    taken = set(rows.values())
-    (args.out / "words").mkdir(parents=True, exist_ok=True)
+            word = Word(*line.split("\t"))
+            rows[word.lemma, word.ipa] = word
+    taken = {word.key for word in rows.values()}
 
-    def keep(lemma: str, ipa: str, audio: np.ndarray) -> None:
-        slug = re.sub(r"[^a-z0-9]+", "-", lemma.lower()).strip("-")
+    def keep(word: Word, audio: np.ndarray) -> None:
+        slug = re.sub(r"[^a-z0-9]+", "-", word.lemma.lower()).strip("-")
         # `live` and `record` sound by meaning: a second IPA is a second file.
-        key, n = f"words/{slug}", 2
+        key, n = word.key or f"words/{slug}", 2
         while key in taken:
             key, n = f"words/{slug}-{n}", n + 1
-        write_mp3(audio, args.out / f"{key}.mp3")
+        file = args.out / f"{key}.mp3"
+        file.parent.mkdir(parents=True, exist_ok=True)
+        write_mp3(audio, file)
         taken.add(key)
-        rows[lemma, ipa] = key
+        rows[word.lemma, word.ipa] = word._replace(key=key)
 
-    # `'s` and `'re` are endings, not words.
-    todo = [tuple(line.split("\t")) for line in sys.stdin.read().splitlines()]
-    todo = [w for w in todo if w not in rows and not w[0].startswith("'")]
-    failed = []
-    for start in range(0, len(todo), BATCH):
-        batch = todo[start : start + BATCH]
+    todo = [word for word in asked if (word.lemma, word.ipa) not in rows]
+    failed, done = [], 0
+    for batch in studio.batches(todo):
         for word, audio in zip(batch, studio.together(batch), strict=True):
             if audio is None:
-                audio, said = studio.alone(*word)
+                audio, said = studio.alone(word)
             if audio is None:
-                failed.append(f"{word[0]} /{word[1]}/: heard {said}")
+                failed.append(f"{word.lemma}\t{word.ipa}\theard {said}")
             else:
-                keep(*word, audio)
+                keep(word, audio)
+        done += len(batch)
         # After every batch, so that an interrupted run goes on from here.
-        body = "".join(f"{l}\t{i}\t{k}\n" for (l, i), k in sorted(rows.items()))
-        manifest.write_text("lemma\tipa_us\tfile\n" + body)
-        print(f"{start + len(batch)}/{len(todo)}, {len(failed)} failed", flush=True)
+        body = ["\t".join(word[: len(columns)]) for _, word in sorted(rows.items())]
+        manifest.write_text("\n".join(["\t".join(columns), *body]) + "\n")
+        print(f"{done}/{len(todo)}, {len(failed)} failed", flush=True)
 
     print(f"{len(rows)} words in {manifest}; voice {VOICE}, model {MODEL}")
-    for line in failed:
-        print("not added:", line)
-    return 1 if failed else 0
+    # Not an error: the word is shown without a button.
+    (args.out / "failed.tsv").write_text("".join(f"{line}\n" for line in failed))
+    return 0
 
 
 if __name__ == "__main__":

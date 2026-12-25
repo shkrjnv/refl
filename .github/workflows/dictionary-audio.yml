@@ -1,0 +1,136 @@
+# Records the words of the reference dictionary (docs/05, «Озвучка»): about
+# 145,000 words, forty hours of one machine, two or three of twenty. Run by
+# hand or by a push to `record/dictionary`; no other build needs it. The result
+# is a release, because a gigabyte of sound does not belong in git.
+name: dictionary-audio
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [record/dictionary]
+
+concurrency:
+  group: dictionary-audio
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  RELEASE: dictionary-audio-1
+
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: List the words that have no recording
+        run: |
+          fetch() { # repository, revision, folder
+            git init -q "$3"
+            git -C "$3" fetch -q --depth 1 "https://github.com/$1" "$2"
+            git -C "$3" checkout -q FETCH_HEAD
+          }
+          rev=$(jq -r .nodes.wordnet.locked.rev flake.lock)
+          fetch globalwordnet/english-wordnet "$rev" /tmp/wordnet
+          fetch cmusphinx/cmudict 74790861f652b15e4ac49015a90074ad62a27690 /tmp/cmudict
+          pip download -q --no-deps --dest /tmp symspellpy==6.10.2
+          unzip -q -d /tmp/symspell /tmp/symspellpy-*.whl
+          cargo run --locked --release -q -p word-import -- sounds \
+            --wordnet /tmp/wordnet/src/yaml --catalogue data/words.tsv \
+            --audio content/audio/words.tsv --pronunciation data/pronunciation.tsv \
+            --cmudict /tmp/cmudict/cmudict.dict \
+            --counts /tmp/symspell/symspellpy/frequency_dictionary_en_82_765.txt \
+            --out sounds.tsv
+          wc -l sounds.tsv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sounds
+          path: sounds.tsv
+
+  speak:
+    needs: list
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v4
+        with:
+          name: sounds
+      - name: Models
+        run: |
+          sudo apt-get update -q && sudo apt-get install -qy --no-install-recommends ffmpeg
+          pip install -q kokoro-onnx==0.6.1 sherpa-onnx==2.0.4 onnx==1.24.0 numpy==2.5.3
+          mkdir models && cd models
+          kokoro=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          whisper=https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models
+          for url in $kokoro/kokoro-v1.0.onnx $kokoro/voices-v1.0.bin \
+              $whisper/sherpa-onnx-whisper-{base,small}.en.tar.bz2; do
+            curl -sSfLO --retry 5 --retry-all-errors "$url"
+          done
+          sha256sum -c <<'SUMS'
+          7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5  kokoro-v1.0.onnx
+          bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  voices-v1.0.bin
+          475bc7052ce299c007f6d5d5407ba8601f819a2867f6eecee510ed17df581542  sherpa-onnx-whisper-base.en.tar.bz2
+          0cdba2b8aaab69e04847f3427cc9709574112e67913a1a84b7fec3a8729faa9a  sherpa-onnx-whisper-small.en.tar.bz2
+          SUMS
+          for archive in *.tar.bz2; do tar xjf "$archive"; done
+      - name: Speak
+        run: |
+          # Every twentieth line: each part gets common and rare words alike.
+          awk -v part=${{ matrix.part }} 'NR > 1 && NR % 20 == part' sounds.tsv > part.tsv
+          mkdir out
+          # What is ready in five hours is kept.
+          timeout 5h python tools/speech/words.py --threads 4 \
+            --model models/kokoro-v1.0.onnx --voices models/voices-v1.0.bin \
+            --whisper models/sherpa-onnx-whisper-base.en \
+            --second models/sherpa-onnx-whisper-small.en \
+            --out out < part.tsv 2> errors.log || { tail -20 errors.log; test -s out/words.tsv; }
+          tar cf part.tar -C out .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: part.tar
+          compression-level: 0
+          retention-days: 7
+
+  release:
+    needs: speak
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: parts
+      - name: One archive
+        run: |
+          mkdir -p all
+          for part in parts/*/part.tar; do
+            mkdir one && tar xf "$part" -C one
+            head -1 one/words.tsv > header
+            tail -n +2 one/words.tsv >> rows
+            cat one/failed.tsv >> failed.tsv 2>/dev/null || true
+            cp -r one/dictionary all/ && rm -rf one
+          done
+          { cat header; LC_ALL=C sort rows; } > all/words.tsv
+          test "$(wc -l < rows)" = "$(find all -name '*.mp3' | wc -l)"
+          tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner \
+            -cf $RELEASE.tar -C all dictionary words.tsv
+          sha256sum $RELEASE.tar
+          echo "$(wc -l < rows) recordings, $(wc -l < failed.tsv) not recognised"
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create $RELEASE $RELEASE.tar failed.tsv --repo $GITHUB_REPOSITORY \
+            --target $GITHUB_SHA --latest=false --title "Dictionary audio 1" --notes \
+            "Pronunciation of the reference dictionary: $(wc -l < rows) recordings, Kokoro v1.0, voice af_heart, American. An input of the web build, not a version of refl. Sources and licences: THIRD_PARTY.md."

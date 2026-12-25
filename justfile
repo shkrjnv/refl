@@ -303,7 +303,8 @@ web-assets:
 speak models:
     cargo run --locked --quiet -p content-build -- words --to-speak content | python3 tools/speech/words.py \
         --model {{models}}/kokoro-v1.0.onnx --voices {{models}}/voices-v1.0.bin \
-        --whisper {{models}}/sherpa-onnx-whisper-small.en --out content/audio
+        --whisper {{models}}/sherpa-onnx-whisper-base.en --second {{models}}/sherpa-onnx-whisper-small.en \
+        --out content/audio
 
 # Check content/ and write the bundle to target/bundle.json
 content:

@@ -147,6 +147,19 @@ struct Say {
     /// recorded, the verb is not.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     only: bool,
+    /// Read from the spelling, with no dictionary behind it.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    guess: bool,
+}
+
+/// A recording of a word outside the catalogue.
+#[derive(Debug)]
+struct Spoken {
+    word: String,
+    say: (String, String),
+    /// Empty: any part of speech.
+    pos: Vec<String>,
+    guess: bool,
 }
 
 #[derive(Debug, Default, Serialize)]
@@ -175,6 +188,7 @@ pub struct Source {
     sounds: Vec<(String, String, String)>,
     /// Word and transcription → recording.
     recordings: BTreeMap<(String, String), String>,
+    dictionary: Vec<Spoken>,
     /// Words that sound differently as different parts of speech.
     pub differ: BTreeSet<String>,
 }
@@ -231,6 +245,45 @@ impl Source {
         }
     }
 
+    /// Reads the list that comes with the recordings of the dictionary.
+    pub fn add_dictionary_recordings(&mut self, tsv: &str) -> Result<(), String> {
+        for line in tsv.lines().skip(1) {
+            let [word, ipa, key, pos, guess] = line.split('\t').collect::<Vec<_>>()[..] else {
+                return Err(format!("dictionary audio: expected 5 columns in `{line}`"));
+            };
+            self.dictionary.push(Spoken {
+                word: word.to_owned(),
+                say: (ipa.to_owned(), key.to_owned()),
+                pos: pos
+                    .split(',')
+                    .filter(|p| !p.is_empty())
+                    .map(str::to_owned)
+                    .collect(),
+                guess: !guess.is_empty(),
+            });
+        }
+        Ok(())
+    }
+
+    /// The words with a definition and no recording, with the parts of speech
+    /// of their senses.
+    pub fn unspoken(&self) -> Vec<(String, Vec<&'static str>)> {
+        self.entries_by_file()
+            .into_values()
+            .flat_map(BTreeMap::into_values)
+            .filter(|e| !e.senses.is_empty() && e.say.is_empty())
+            .map(|e| {
+                let mut parts: Vec<&'static str> = Vec::new();
+                for sense in &e.senses {
+                    if !parts.contains(&sense.pos) {
+                        parts.push(sense.pos);
+                    }
+                }
+                (e.word, parts)
+            })
+            .collect()
+    }
+
     /// The recorded words of the catalogue. Some have no definition here:
     /// `WordNet` has no `the` and no `with`.
     fn add_sounds(
@@ -258,8 +311,35 @@ impl Source {
                     audio: audio.clone(),
                     pos: vec![pos.clone()],
                     only: self.differ.contains(word),
+                    guess: false,
                 });
             }
+        }
+        let catalogue: BTreeSet<String> = self
+            .sounds
+            .iter()
+            .map(|(w, _, _)| w.to_lowercase())
+            .collect();
+        for spoken in &self.dictionary {
+            let key = spoken.word.to_lowercase();
+            // Only words that still have a definition; the catalogue has its
+            // own recordings.
+            let entry = out
+                .get_mut(&shard(&key))
+                .and_then(|words| words.get_mut(&key));
+            let Some(entry) = entry.filter(|e| !e.senses.is_empty()) else {
+                continue;
+            };
+            if catalogue.contains(&key) && !entry.say.is_empty() {
+                continue;
+            }
+            entry.say.push(Say {
+                ipa: spoken.say.0.clone(),
+                audio: spoken.say.1.clone(),
+                pos: spoken.pos.clone(),
+                only: !spoken.pos.is_empty(),
+                guess: spoken.guess,
+            });
         }
     }
 
@@ -296,8 +376,7 @@ impl Source {
             .collect()
     }
 
-    /// File name → JSON body, and the number of words with a definition.
-    pub fn files(&self) -> (BTreeMap<String, String>, usize) {
+    fn entries_by_file(&self) -> BTreeMap<String, BTreeMap<String, Entry>> {
         let hidden = self.hidden();
         let clean = |example: &str| {
             !example
@@ -369,6 +448,12 @@ impl Source {
             }
             words.retain(|_, e| !(e.senses.is_empty() && e.of.is_empty() && e.say.is_empty()));
         }
+        out
+    }
+
+    /// File name → JSON body, and the number of words with a definition.
+    pub fn files(&self) -> (BTreeMap<String, String>, usize) {
+        let out = self.entries_by_file();
         let defined = out
             .values()
             .flat_map(BTreeMap::values)
@@ -405,7 +490,7 @@ fn pos_name(pos: &str) -> &'static str {
 /// The file of a word: its first two characters, `_` for anything but a–z
 /// and 0–9 and for a missing one. `web/src/reference/dictionary.ts` has the
 /// same rule.
-fn shard(word: &str) -> String {
+pub fn shard(word: &str) -> String {
     let mut chars = word.chars();
     (0..2)
         .map(|_| match chars.next() {
@@ -491,6 +576,35 @@ mod tests {
             files["th"],
             r#"{"the":{"word":"the","say":[{"ipa":"T","audio":"words/the","pos":["determiner","adverb"]}]}}"#
         );
+    }
+
+    #[test]
+    fn a_word_outside_the_catalogue_has_its_recordings() {
+        let mut source = Source::default();
+        source
+            .add_entries("annex:\n  n:\n    sense:\n    - synset: 1\n  v:\n    sense:\n    - synset: 1\nbryum:\n  n:\n    sense:\n    - synset: 1\n")
+            .unwrap();
+        source.add_synsets("'1':\n  definition:\n  - x\n").unwrap();
+        assert_eq!(
+            source.unspoken(),
+            [
+                ("annex".to_owned(), vec!["noun", "verb"]),
+                ("bryum".to_owned(), vec!["noun"])
+            ]
+        );
+        source
+            .add_dictionary_recordings(
+                "lemma\tipa_us\tfile\tpos\tguess\nannex\tN\ta\tnoun\t\nannex\tV\tb\tverb\t\n\
+                 bryum\t\tc\t\tguess\ngone\t\td\t\t\n",
+            )
+            .unwrap();
+        assert_eq!(source.unspoken(), []);
+        let (files, _) = source.files();
+        assert_eq!(files.keys().collect::<Vec<_>>(), ["an", "br"]);
+        assert!(files["an"].contains(
+            r#""say":[{"ipa":"N","audio":"a","pos":["noun"],"only":true},{"ipa":"V","audio":"b","pos":["verb"],"only":true}]"#
+        ));
+        assert!(files["br"].contains(r#""say":[{"audio":"c","pos":[],"guess":true}]"#));
     }
 
     #[test]
