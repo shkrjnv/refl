@@ -34,6 +34,8 @@ export interface AppShellProps {
   navigationPosition: NavigationPosition;
   onIellaActivate?: () => void;
   companion: CompanionId;
+  /** The screen runs an exercise: no navigation around it. */
+  focused?: boolean;
 }
 
 /** Screens opened from Resources; the navigation marks Resources meanwhile. */
@@ -72,6 +74,7 @@ export function AppShell({
   navigationPosition,
   onIellaActivate,
   companion,
+  focused = false,
 }: AppShellProps) {
   const companionEntry = companionById(companion);
   const { t } = useTranslation();
@@ -105,7 +108,7 @@ export function AppShell({
     <div
       className="studio-shell"
       data-nav-position={navigationPosition}
-      data-focus={active === "lesson" ? "" : undefined}
+      data-focus={focused || active === "lesson" ? "" : undefined}
     >
       <aside className="studio-sidebar" aria-label={t("nav-label")}>
         <div className="brand-lockup">

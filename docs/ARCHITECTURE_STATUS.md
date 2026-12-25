@@ -53,7 +53,7 @@ events are added by the server only.
 | `bundle` | implemented | Immutable compiled content, lexeme bank, item→sense index, live-KC layout |
 | `event` | implemented | Schema 2 envelope, payload variants, decode/upcast, per-record limits |
 | `model::state` | implemented | Canonical learner state: KC beliefs, FSRS, fluency, misconceptions, lexical cards, private records |
-| `model::v1` | implemented | `knowledge-v1.8` fold: answers, passive lexical credit, lexical review, LWW records, profile |
+| `model::v1` | implemented | `knowledge-v1.9` fold: answers, passive lexical credit, lexical review, LWW records, profile |
 | `model::fold_version` | implemented | Canonical hash of everything the fold reads from a bundle (format 3) |
 | `placement` | implemented | Deterministic adaptive placement over live checked items |
 | `plan` | implemented | Session planner and validator used by the prototype |
@@ -61,7 +61,7 @@ events are added by the server only.
 | `quality`, `stats`, `unlock` | implemented | Quality report, period stats, unlock/milestone types |
 | `book::coverage` | implemented | A token counts when the recognize card has direct evidence and `R ≥ 0.8` |
 
-**State version.** `knowledge-v1.8+<parameter hash>` (v1.5: course pass rule — `streak`, `attempts`, `passed` per KC; v1.6: personal slip; v1.7: `hard`, a topic passed only by the number of answers; v1.8: `spaced`, the latest retrievals of passed topics, and `answered_at` per KC). The snapshot of the web client also carries the planner's history and the key of its fold; a snapshot of another model or other content is folded again from the whole log at the next sync. Adding lexemes and the
+**State version.** `knowledge-v1.9+<parameter hash>` (v1.5: course pass rule — `streak`, `attempts`, `passed` per KC; v1.6: personal slip; v1.7: `hard`, a topic passed only by the number of answers; v1.8: `spaced`, the latest retrievals of passed topics, and `answered_at` per KC; v1.9: a word known before it was taught starts as Easy). The snapshot of the web client also carries the planner's history and the key of its fold; a snapshot of another model or other content is folded again from the whole log at the next sync. Adding lexemes and the
 item→sense index changed `fold_version`; layout and book text do not.
 
 **Event schema.** `schema_version = 2`. Known payloads include answers,
@@ -145,7 +145,7 @@ unless `just book-relock` is run explicitly.
 - 37 grammar KCs (5 Articles, 32 A1), all live in ru and en;
   content-build checks the explanation markup
   (`english-outside-markup`, `markup-unbalanced`).
-- 61 lexemes with senses, definitions, glosses, examples, collocations and
+- 260 lexemes (61 of A1 tasks, 199 of B1) with senses, definitions, glosses, examples, collocations and
   IPA: 13 starter words and 48 A1 words that the grammar tasks use most. All
   are reviewed by Claude at the author's request, not yet by a person
   (docs/02, «Вычитка и показ»); with them, 408 of 510 tasks contain a word of the bank.
@@ -160,7 +160,7 @@ unless `just book-relock` is run explicitly.
   reference dictionary, and a saved word keeps its own. 142,953 more, the
   words of the reference dictionary, are in the release `dictionary-audio-1`
   (1 GB, `nix build .#dictionary-audio`), served by nginx; 65,007 of them are
-  read from the spelling and marked so. 59 of the 61 words get more example sentences from the tasks, 52 at least three.
+  read from the spelling and marked so. 59 of the 61 A1 words get more example sentences from the tasks, 52 at least three.
 - Three public-domain graded readers at A1, A2 and B1 (`book.aesop-lion-mouse`,
   `book.aesop-north-wind-sun`, `book.ohenry-gift-magi`), compiled with stable
   chapter/paragraph/sentence/token ids and attributed in `THIRD_PARTY.md`.
@@ -174,7 +174,7 @@ unless `just book-relock` is run explicitly.
 | Before sign-in | language screen on a new device (no stored UI locale and nobody signed in here before); on phones a calm sign-in without the thermal backdrop |
 | Intro | four pages after the first sign-in (Iella, session, memory, mistakes), Motion page changes, CSS scenes, replay from Settings |
 | Today | first-run entry, placement, level, session, activity, error notebook, private notes |
-| Vocabulary | search, FSRS status filters, word cards that open in place (gloss, IPA, definition, example), focused review, personal words; import/export in a sheet |
+| Vocabulary | search, FSRS status filters, word cards that open in place (gloss, IPA, definition, example), sets of words (due first, then new ones of the chosen level: meaning first, then typing), personal words; import/export in a sheet |
 | Resources | cards for Library, Notes and, from level A2 reached, the knowledge graph; each opened screen leads back here |
 | Library | live grammar reference (short/why/deep + L1 contrast), L1 traps & refutations, cover-first bookshelf with personal EPUB/PDF/TXT/Markdown uploads and compressed covers, full-screen themed reader with Pages (CSS-column pagination, page turns by button, arrow keys and swipe, `Page X of Y`) or Scroll mode, a chapters-and-sections contents drawer, and annotations |
 | Notes | opened from Resources: explorer (search, anchor filters), tabbed Markdown editor/preview with a formatting toolbar and status bar, inspector with outline, backlinks & properties and a radial local graph; also opened from Today, Library, Graph or an anchored drawer, which adds a Back button |

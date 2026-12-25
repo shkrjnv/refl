@@ -1,21 +1,28 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { IellaTip } from "../components/IellaTip";
 import { recordingOf } from "../reference/dictionary";
 import { SpeakButton } from "../components/SpeakButton";
+import { WordSentence } from "../components/WordSentence";
+import { WordSet, type SetWord } from "../components/WordSet";
 import { NotesPanel } from "../components/NotesPanel";
 import { StudioIcon } from "../components/StudioIcons";
 import { Button, Card, Modal, StatusMeta } from "../components/ui";
 import type { Locale } from "../i18n";
 import { useTranslation } from "../i18n";
 import type { PrototypeContent } from "../prototype/content";
-import { retrievability } from "../prototype/progress";
+import { parseLearnerState, retrievability } from "../prototype/progress";
+import { allExamples, cardExamples } from "../prototype/wordExamples";
 import {
-  allExamples,
-  cardExamples,
-  reviewExamples,
-  splitAtWord,
-} from "../prototype/wordExamples";
+  WORD_LEVELS,
+  buildSet,
+  defaultWordLevel,
+  dueWords,
+  readWordLevel,
+  saveWordLevel,
+  type Exercise,
+  type WordLevel,
+} from "../prototype/wordSession";
 import {
   candidateToInput,
   exportVocabulary,
@@ -39,6 +46,8 @@ export interface VocabularyScreenProps {
   recordsWriter: RecordStore;
   onStateChange: (stateJson: string) => void;
   onOpenNotes?: (noteId?: string) => void;
+  /** A set of words takes the whole screen, like a session. */
+  onSetOpen?: (open: boolean) => void;
 }
 
 type Status = "all" | "new" | "learning" | "in_memory" | "due";
@@ -48,6 +57,7 @@ interface WordView {
   lemma: string;
   pos: string;
   level: string;
+  rank: number;
   definition: string;
   glossUz: string;
   glossRu: string;
@@ -58,6 +68,7 @@ interface WordView {
   ipa: string;
   audioKey: string | null;
   card: LexicalCardView | null;
+  produce: LexicalCardView | null;
   custom: CustomLexemeView | null;
   bundleId: string | null;
 }
@@ -90,24 +101,6 @@ function gloss(word: WordView, locale: Locale): string {
   return "";
 }
 
-/** An example sentence with the word itself in bold. */
-function Sentence({ text, forms }: { text: string; forms: string[] }) {
-  const parts = splitAtWord(text, forms);
-  return (
-    <p className="vocab-example" lang="en">
-      {parts ? (
-        <>
-          {parts[0]}
-          <strong>{parts[1]}</strong>
-          {parts[2]}
-        </>
-      ) : (
-        text
-      )}
-    </p>
-  );
-}
-
 interface FormState {
   id?: string;
   lemma: string;
@@ -134,6 +127,7 @@ export function VocabularyScreen({
   recordsWriter,
   onStateChange,
   onOpenNotes,
+  onSetOpen,
 }: VocabularyScreenProps) {
   const { t } = useTranslation();
   const records: PersonalRecords = useMemo(
@@ -154,6 +148,7 @@ export function VocabularyScreen({
           lemma: lexeme.lemma,
           pos: lexeme.pos,
           level: lexeme.level,
+          rank: lexeme.frequency_rank,
           definition: custom?.definition_en || sense.definition_en,
           glossUz: custom?.gloss_uz || sense.gloss_uz,
           glossRu: custom?.gloss_ru || sense.gloss_ru,
@@ -170,6 +165,7 @@ export function VocabularyScreen({
           ipa: custom?.ipa || sense.ipa_us || sense.ipa_uk,
           audioKey: sense.audio_key ?? null,
           card,
+          produce: records.lexicalCards[sense.id]?.produce ?? null,
           custom,
           bundleId: sense.id,
         };
@@ -182,6 +178,7 @@ export function VocabularyScreen({
         lemma: record.lemma,
         pos: record.pos ?? "",
         level: "",
+        rank: 0,
         definition: record.definition_en,
         glossUz: record.gloss_uz,
         glossRu: record.gloss_ru,
@@ -191,6 +188,7 @@ export function VocabularyScreen({
         ipa: record.ipa ?? "",
         audioKey: record.audio_key ?? null,
         card: records.lexicalCards[record.custom_id]?.recognize ?? null,
+        produce: records.lexicalCards[record.custom_id]?.produce ?? null,
         custom: record,
         bundleId: null,
       }));
@@ -204,9 +202,17 @@ export function VocabularyScreen({
   const [formOpen, setFormOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [reviewing, setReviewing] = useState<WordView[] | null>(null);
-  const [reviewIndex, setReviewIndex] = useState(0);
-  const [revealed, setRevealed] = useState(false);
+  const [set, setSet] = useState<{ id: number; exercises: Exercise[] } | null>(null);
+  const setOpen = set !== null;
+  useEffect(() => {
+    onSetOpen?.(setOpen);
+    return () => onSetOpen?.(false);
+  }, [setOpen, onSetOpen]);
+  const [level, setLevel] = useState<WordLevel>(
+    () =>
+      readWordLevel() ??
+      defaultWordLevel(parseLearnerState(stateJson).startLevel),
+  );
   const [exportFormat, setExportFormat] = useState<VocabularyFormat>("tsv");
   const [includeCourse, setIncludeCourse] = useState(true);
   const [includePersonal, setIncludePersonal] = useState(true);
@@ -237,43 +243,32 @@ export function VocabularyScreen({
     }
     return status === "all" || statusOf(word.card, now) === status;
   });
-  const due = words.filter((word) => statusOf(word.card, now) === "due");
-
-  const startReview = () => {
-    if (due.length === 0) {
-      return;
-    }
-    setReviewing(due);
-    setReviewIndex(0);
-    setRevealed(false);
-  };
-
-  const answerReview = async (correct: boolean) => {
-    if (!reviewing) {
-      return;
-    }
-    const word = reviewing[reviewIndex];
-    if (!word) {
-      setReviewing(null);
-      return;
-    }
-    setBusy(true);
-    setError(null);
-    try {
-      const next = await recordsWriter.reviewLexeme(stateJson, word.id, correct);
-      onStateChange(next);
-      if (reviewIndex + 1 >= reviewing.length) {
-        setReviewing(null);
-      } else {
-        setReviewIndex((index) => index + 1);
-        setRevealed(false);
-      }
-    } catch {
-      setError(t("vocab-error-save"));
-    } finally {
-      setBusy(false);
-    }
-  };
+  const studyWords = useMemo<SetWord[]>(
+    () =>
+      words.map((word) => ({
+        id: word.id,
+        lemma: word.lemma,
+        pos: word.pos,
+        level: word.level,
+        rank: word.rank,
+        definition: word.definition,
+        gloss: gloss(word, locale),
+        examples: word.examples,
+        forms: word.forms,
+        recognize: word.card,
+        produce: word.produce,
+        ipa: word.ipa,
+        audioKey: word.audioKey,
+        collocations: word.collocations,
+      })),
+    [words, locale],
+  );
+  const dueNow = dueWords(studyWords, now).length;
+  const freshAt = (at: WordLevel) =>
+    studyWords.filter((word) => word.level === at && !word.recognize).length;
+  const nextSet = buildSet(studyWords, level, now);
+  const startSet = () =>
+    setSet((old) => ({ id: (old?.id ?? 0) + 1, exercises: nextSet }));
 
   const saveCustom = async () => {
     setBusy(true);
@@ -409,79 +404,27 @@ export function VocabularyScreen({
     }
   };
 
-  const reviewWord = reviewing?.[reviewIndex] ?? null;
-  if (reviewWord) {
-    const shown = reviewExamples(
-      reviewWord.examples,
-      reviewWord.card?.review_count ?? 0,
-    );
+  if (set) {
     return (
-      <section className="screen vocab-screen" aria-labelledby="vocab-review-title">
-        <header className="screen-head">
-          <div>
-            <p className="eyebrow">{t("vocab-review-eyebrow")}</p>
-            <div className="vocab-review-word">
-              <h1 id="vocab-review-title">{reviewWord.lemma}</h1>
-              <SpeakButton audioKey={reviewWord.audioKey} word={reviewWord.lemma} />
-            </div>
-          </div>
-          <StatusMeta tone="accent">
-            {t("vocab-review-progress", {
-              current: reviewIndex + 1,
-              total: reviewing?.length ?? 0,
-            })}
-          </StatusMeta>
-        </header>
-        {!revealed ? (
-          <Card tone="plain" className="vocab-review-card">
-            {shown.check ? (
-              <Sentence text={shown.check} forms={reviewWord.forms} />
-            ) : null}
-            <p>
-              {t(shown.check ? "vocab-review-prompt-sentence" : "vocab-review-prompt")}
-            </p>
-            <Button type="button" variant="primary" onClick={() => setRevealed(true)}>
-              {t("vocab-review-show")}
-            </Button>
-          </Card>
-        ) : (
-          <Card tone="plain" className="vocab-review-card">
-            <h2>{reviewWord.definition}</h2>
-            {gloss(reviewWord, locale) ? (
-              <p className="vocab-gloss">{gloss(reviewWord, locale)}</p>
-            ) : null}
-            {shown.check ? (
-              <Sentence text={shown.check} forms={reviewWord.forms} />
-            ) : null}
-            {shown.more.map((text) => (
-              <Sentence key={text} text={text} forms={reviewWord.forms} />
-            ))}
-            <div className="vocab-review-actions">
-              <Button
-                type="button"
-                variant="secondary"
-                disabled={busy}
-                onClick={() => void answerReview(false)}
-              >
-                {t("vocab-review-again")}
-              </Button>
-              <Button
-                type="button"
-                variant="primary"
-                disabled={busy}
-                onClick={() => void answerReview(true)}
-              >
-                {t("vocab-review-good")}
-              </Button>
-            </div>
-          </Card>
-        )}
-        {error ? <p className="inline-alert danger">{error}</p> : null}
-        <Button type="button" variant="ghost" onClick={() => setReviewing(null)}>
-          {t("vocab-review-exit")}
-        </Button>
-        <IellaTip section="vocabulary" />
-      </section>
+      <WordSet
+        key={set.id}
+        start={set.exercises}
+        words={studyWords}
+        onEvidence={async (word, facts) => {
+          let next = stateJson;
+          for (const fact of facts) {
+            next = await recordsWriter.reviewLexeme(
+              next,
+              word,
+              fact.correct,
+              fact.direction,
+            );
+          }
+          onStateChange(next);
+        }}
+        onMore={nextSet.length > 0 ? startSet : null}
+        onExit={() => setSet(null)}
+      />
     );
   }
 
@@ -505,13 +448,43 @@ export function VocabularyScreen({
           <Button
             type="button"
             variant="primary"
-            disabled={due.length === 0}
-            onClick={startReview}
+            disabled={nextSet.length === 0}
+            onClick={startSet}
           >
-            {t("vocab-review-start", { count: due.length })}
+            {t("words-start")}
           </Button>
         </div>
       </header>
+      <div className="words-plan">
+        <p>
+          {nextSet.length === 0
+            ? t("words-plan-empty")
+            : t("words-plan", {
+                due: Math.min(dueNow, nextSet.length),
+                fresh: nextSet.filter((item) => item.kind === "meet").length,
+              })}
+        </p>
+        <label className="field">
+          <span>{t("words-level")}</span>
+          <select
+            className="answer-input"
+            value={level}
+            onChange={(event) => {
+              const chosen = event.currentTarget.value as WordLevel;
+              setLevel(chosen);
+              saveWordLevel(chosen);
+            }}
+          >
+            {WORD_LEVELS.filter(
+              (item) => item === level || freshAt(item) > 0,
+            ).map((item) => (
+              <option key={item} value={item}>
+                {t("words-level-option", { level: item, count: freshAt(item) })}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
       <Modal
         open={ioOpen}
         sheet
@@ -749,7 +722,7 @@ export function VocabularyScreen({
                   {wordGloss ? <p className="vocab-definition">{word.definition}</p> : null}
                   {cardExamples(word.examples, word.card?.review_count ?? 0).map(
                     (text) => (
-                      <Sentence key={text} text={text} forms={word.forms} />
+                      <WordSentence key={text} text={text} forms={word.forms} />
                     ),
                   )}
                   {word.collocations.length > 0 ? (

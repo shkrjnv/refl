@@ -702,11 +702,15 @@ pub fn word_files(
         for sense in &w.senses {
             let _ = writeln!(
                 text,
-                "\n## {} ({}) [{}] /{}/, US /{}/\n\n`{}`\n",
+                "\n## {} ({}) [{}] {}US /{}/\n\n`{}`\n",
                 w.lemma,
                 format!("{:?}", w.pos).to_lowercase(),
                 status_label(sense.review.get(Lang::En)),
-                sense.ipa_uk,
+                if sense.ipa_uk.is_empty() {
+                    String::new()
+                } else {
+                    format!("/{}/, ", sense.ipa_uk)
+                },
                 sense.ipa_us,
                 sense.id
             );

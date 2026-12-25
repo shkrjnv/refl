@@ -915,7 +915,9 @@ impl KnowledgeModel {
     }
 
     /// Direct lexical evidence: a placement value check, a lexical review,
-    /// or an explicit "add to vocabulary".
+    /// or an explicit "add to vocabulary". A word is asked before it is ever
+    /// shown (docs/16, «Набор слов»), so a right first answer about a word
+    /// without a card means the learner came with it: it starts as Easy.
     pub fn review_lexeme(
         &self,
         s: &mut State,
@@ -947,8 +949,10 @@ impl KnowledgeModel {
                     lapse_count: old.lapse_count + u32::from(!correct),
                 }
             }
-            _ => {
-                let next = fsrs::start(&self.params.fsrs, grade, at);
+            old => {
+                let brought = correct && old.is_none() && direction == LexicalDirection::Recognize;
+                let first = if brought { Grade::Easy } else { grade };
+                let next = fsrs::start(&self.params.fsrs, first, at);
                 LexicalCard {
                     stability: next.stability,
                     difficulty: next.difficulty,
@@ -1500,9 +1504,9 @@ impl LearnerModel for KnowledgeModel {
             s
         });
         let name = if self.params.personal {
-            "knowledge-v1.8"
+            "knowledge-v1.9"
         } else {
-            "knowledge-v1.8-shared-slip"
+            "knowledge-v1.9-shared-slip"
         };
         format!("{name}+{short}")
     }

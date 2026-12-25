@@ -651,11 +651,6 @@ today-private-notes-title = Заметки на сегодня
 vocab-eyebrow = Слова
 vocab-title = Словарь
 vocab-note = { $count } слов из курса и вашего списка.
-vocab-review-start = { $count ->
-    [one] Повторить { $count } слово
-    [few] Повторить { $count } слова
-   *[other] Повторить { $count } слов
-}
 vocab-search-label = Найти слово
 # review = draft: на вычитку Hara.
 vocab-search-placeholder = Слово или перевод
@@ -682,16 +677,40 @@ vocab-form-bank-match = Это слово есть в банке курса. П�
 vocab-form-save = Сохранить слово
 vocab-form-save-edit = Сохранить изменения
 vocab-error-save = Слово не удалось сохранить. Попробуйте ещё раз.
-vocab-review-eyebrow = Повторение слов
-vocab-review-progress = { $current } / { $total }
-vocab-review-prompt = Вспомните значение, прежде чем открыть карточку.
-vocab-review-prompt-sentence = Что здесь значит выделенное слово? Вспомните, потом откройте карточку.
+words-start = Учить слова
+words-plan = { $due ->
+    [0] Новых слов в наборе: { $fresh }.
+   *[other] Повторить: { $due }. Новых: { $fresh }.
+}
+words-plan-empty = Повторять сейчас нечего, а новых слов этого уровня и выше не осталось.
+words-level = Уровень новых слов
+words-level-option = { $level }, новых слов: { $count }
+words-eyebrow-new = Новое слово
+words-eyebrow-review = Повторение
+words-left = Осталось: { $count }
+words-question-meaning = Что значит это слово?
+words-question-type = Напишите слово
+words-dont-know = Не знаю
+words-check = Проверить
+words-next = Дальше
+words-exit = Выйти из набора
+words-verdict-new = Вот что оно значит. Слово ещё встретится в этом наборе.
+words-verdict-known = Вы его уже знали. Повторим больше чем через неделю.
+words-verdict-right = Верно.
+words-verdict-wrong = Нет. Посмотрите значение и пример.
+words-verdict-wrote = Вы написали «{ $wrote }», а нужно «{ $form }».
+words-verdict-typo = Верно, но с опечаткой. Правильно: { $form }.
+words-verdict-form = Слово верное, но в этом предложении нужна форма { $form }.
+words-synonym = «{ $wrote }» тоже подходит, но нужно другое слово. Оно начинается на «{ $letter }».
+words-done-title = Набор пройден
+words-done-reviewed = Повторение: верно { $right } из { $total }
+words-done-new = Новых слов, которые вы учите: { $count }
+words-done-known = Новых слов, которые вы уже знали: { $count }
+words-done-tomorrow = Завтра вернутся:
+words-more = Ещё набор
+words-finish = Закончить
 word-speak = Прослушать { $word }
 word-speak-failed = Запись не загрузилась.
-vocab-review-show = Показать значение
-vocab-review-again = Ещё раз
-vocab-review-good = Я вспомнил
-vocab-review-exit = Выйти из повторения
 
 library-eyebrow = Библиотека
 library-title = Библиотека

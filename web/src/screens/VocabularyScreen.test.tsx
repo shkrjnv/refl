@@ -8,7 +8,10 @@ import type { RecordStore } from "../prototype/records";
 import { testContent } from "./testContent";
 import { VocabularyScreen } from "./VocabularyScreen";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  window.localStorage.clear();
+});
 
 const now = Date.now();
 const dueState = JSON.stringify({
@@ -77,41 +80,78 @@ describe("vocabulary screen", () => {
     expect(screen.getByText("No word matches this filter.")).toBeTruthy();
   });
 
-  it("runs a focused review and logs lexical evidence", async () => {
+  it("asks what a due word means and logs the answer", async () => {
     const { store, onStateChange } = renderScreen();
-    fireEvent.click(screen.getByRole("button", { name: /Review 1 due/ }));
-    expect(screen.getByText("Say the meaning before you turn the card.")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Show meaning" }));
-    expect(screen.getByRole("heading", { name: "a small animal with soft fur" })).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "I knew it" }));
-    await waitFor(() => {
-      expect(store.reviewLexeme).toHaveBeenCalledWith(
-        dueState,
-        "en.lex.cat.animal",
-        true,
-      );
-    });
+    expect(screen.getByText("To review: 1. New: 0.")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Study words" }));
+    expect(screen.getByText("What does this word mean?")).toBeTruthy();
+    fireEvent.click(
+      screen.getByRole("button", { name: /^a small animal with soft fur/ }),
+    );
+    expect(await screen.findByText("Right.")).toBeTruthy();
+    expect(store.reviewLexeme).toHaveBeenCalledWith(
+      dueState,
+      "en.lex.cat.animal",
+      true,
+      "recognize",
+    );
     expect(onStateChange).toHaveBeenCalledWith(dueState);
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(screen.getByText("Set finished")).toBeTruthy();
+    expect(screen.getByText("Reviews: 1 right of 1")).toBeTruthy();
   });
 
-  it("asks about a sentence the card has not shown, once the word is known", () => {
+  it("asks to type a word whose meaning was right twice", async () => {
     const state = JSON.parse(dueState);
     state.lexical_cards["en.lex.cat.animal"].recognize.review_count = 2;
-    renderScreen(JSON.stringify(state));
-    const details = document.querySelector(".vocab-card-details");
-    expect(details?.textContent).toContain("I have a cat.");
-    expect(details?.textContent).not.toContain("The cat is black.");
-    fireEvent.click(screen.getByRole("button", { name: /Review 1 due/ }));
-    const examples = () =>
-      [...document.querySelectorAll(".vocab-example")].map((p) => p.textContent);
-    expect(examples()).toEqual(["The cat is black."]);
-    expect(document.querySelector(".vocab-example strong")?.textContent).toBe("cat");
-    fireEvent.click(screen.getByRole("button", { name: "Show meaning" }));
-    expect(examples()).toEqual([
-      "The cat is black.",
-      "Cats are clever animals.",
-      "Look at the cat.",
+    const { store } = renderScreen(JSON.stringify(state));
+    fireEvent.click(screen.getByRole("button", { name: "Study words" }));
+    expect(screen.queryByText("cat")).toBeNull();
+    fireEvent.change(screen.getByRole("textbox", { name: "Type the word" }), {
+      target: { value: "Cats" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Check" }));
+    expect(
+      await screen.findByText(
+        "The word is right. This sentence needs the form cat.",
+      ),
+    ).toBeTruthy();
+    expect(
+      vi.mocked(store.reviewLexeme).mock.calls.map((call) => call.slice(1)),
+    ).toEqual([
+      ["en.lex.cat.animal", true, "produce"],
+      ["en.lex.cat.animal", true, "recognize"],
     ]);
+  });
+
+  it("asks a new word first, then teaches it and asks again", async () => {
+    const { store } = renderScreen("{}");
+    fireEvent.click(screen.getByRole("button", { name: "Study words" }));
+    expect(screen.getByText("New word")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "I don't know" }));
+    expect(await screen.findByText(/^Here is what it means/)).toBeTruthy();
+    expect(screen.getByText("a black cat · feed the cat")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    // Practice in the same set is not written to the log.
+    fireEvent.click(screen.getByRole("button", { name: /^a small animal/ }));
+    expect(await screen.findByText("Right.")).toBeTruthy();
+    expect(store.reviewLexeme).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(screen.getByText("New words to learn: 1")).toBeTruthy();
+    expect(screen.getByText(/These come back tomorrow/).textContent).toContain("cat");
+  });
+
+  it("keeps the question when the answer could not be saved", async () => {
+    const store = fakeStore({
+      reviewLexeme: vi.fn(async () => {
+        throw new Error("disk");
+      }),
+    } as Partial<RecordStore>);
+    renderScreen(dueState, store);
+    fireEvent.click(screen.getByRole("button", { name: "Study words" }));
+    fireEvent.click(screen.getByRole("button", { name: "I don't know" }));
+    expect(await screen.findByRole("alert")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "I don't know" })).toBeTruthy();
   });
 
   it("plays the word, and says when the recording does not load", async () => {

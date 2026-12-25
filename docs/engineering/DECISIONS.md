@@ -425,6 +425,14 @@
 - Coverage now checks that the heading has no inline check, the form fields disappear in favour of the centred ring/path/label, the right visual geometry and form-region height remain unchanged, the path draw/hold timings, and clean entry after the hold. All 108 web tests pass.
 - `just fmt-check`, `just lint`, `just test`, and `just web` pass; the commit is local and not pushed.
 
+## 2026-12-25 — sets of words
+
+- **Words could not be learned.** The vocabulary screen reviewed words that had a card, and nothing created cards for the words of the bank. A set now takes what is due and then new words (docs/16, «Набор слов»).
+- **A word is asked before it is shown.** No «do you know this word?» step: a known word costs one tap, an unknown one shows its card. A right first answer starts the card as Easy (`knowledge-v1.9`); the event does not change.
+- **Checked answers instead of «I knew it».** Four meanings to choose from, then typing the word from its meaning. Only the first answer in a set is logged.
+- **The set is planned in the client**, not in the core: it reads folded cards and writes ordinary events, and no other device or the server needs the choice. It moves to the core when words enter the session plan.
+- **B1 words are read by the one who wrote them.** The definitions, glosses and examples of `b1-1` are Claude's, and so is the review mark.
+
 ## 2026-12-24 — pace by recall, history on the device, word catalogue
 
 - **Dictionary recordings are a release, not git.** 142,953 files, a gigabyte: `dictionary-audio-1`, pinned by hash in `flake.nix` and served by nginx from `/audio/dictionary/`. The reference is built from the list alone, so a client build does not fetch the sound. 1,820 words were not recognised and have no button; 65,007 readings are guesses from the spelling and say so.
