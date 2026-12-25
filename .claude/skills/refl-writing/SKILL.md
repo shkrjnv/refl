@@ -15,6 +15,8 @@ This skill covers three registers:
 
 Before writing, know three things: **who reads it** (age band, level, native language), **what they must be able to do after reading**, and **where it appears** (a button, a feedback line, a full explanation). If you can't answer, ask or check the spec (docs/02, docs/06, docs/12).
 
+Writing a grammar topic or tasks? Read [docs/18](../../../docs/18-writing-topics.md) first: which books to check, what to take from them, what must be ours, and how to prove it.
+
 ## Core principles
 
 1. **Example first, rule second.** Show the thing working, then name the pattern. "I have **a** cat. **The** cat is black." before any rule about first mention.

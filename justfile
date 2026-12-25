@@ -272,6 +272,14 @@ review:
 read name="Hara":
     tools/review-topics.sh {{name}}
 
+# Text of the reference books in refs/ (PDF to .txt, scans are recognised); see docs/18
+refs-text:
+    nix shell nixpkgs#poppler-utils nixpkgs#tesseract --command tools/refs-check/extract.sh refs
+
+# Phrases of ours that repeat a reference book word for word (docs/18); needs refs-text first
+refs-check:
+    nix shell nixpkgs#python3 --command python3 tools/refs-check/check.py refs
+
 # Edited reviewed texts become draft again: drop their stale lines from content/reviews.lock
 drop-stale-reviews:
     cargo run --locked --quiet -p content-build -- drop-stale-reviews
