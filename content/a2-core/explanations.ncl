@@ -155,28 +155,28 @@ in
       ["I was having a shower when the water stopped.", "While we were looking for the map, the train left."]
       { l1_contrast = "Oʻzbekcha *ketayotgan edim, yomgʻir boshlandi* gapidagi farq xuddi shunday: *-yotgan edim* → *was walking*, *-di* → *started*. *-yotganda* esa koʻpincha *while* boʻladi: *kutayotganimda* → *while I was waiting*." },
     expl "en.gram.past-continuous.when-while" "past-when-while" "why" "en"
-      "Compare two evenings. *When dad came home, we **were having** dinner*: he opened the door and saw us with spoons in our hands. *When dad came home, we **had** dinner*: he came, we sat down, then we ate. The words are almost the same, the order of events is not. *Was / were + -ing* says the action was already going on. The past simple says that it happened next. So when several things happen one after another, all of them are past simple: *He came in, sat down and opened a book.*"
+      "Compare two concerts. *When the singer came out, people **were shouting***: they had been shouting for ten minutes, and he walked into the noise. *When the singer came out, people **shouted***: it was quiet, they saw him, and then the noise began. The words are almost the same, the order of events is not. *Was / were + -ing* says the action was already going on. The past simple says that it happened next. So when several things happen one after another, all of them are past simple: *He came in, sat down and opened a book.*"
       []
       {},
     expl "en.gram.past-continuous.when-while" "past-when-while" "why" "ru"
-      "Сравните два вечера. *When dad came home, we **were having** dinner*: он открыл дверь и увидел нас с ложками в руках. *When dad came home, we **had** dinner*: он пришёл, мы сели и поужинали. Слова почти те же, а порядок событий другой. *Was / were + -ing* говорит, что действие уже шло. Простое прошедшее говорит, что оно случилось следом. Поэтому события одно за другим все стоят в простом прошедшем: *He came in, sat down and opened a book.*"
+      "Сравните два концерта. *When the singer came out, people **were shouting***: кричали уже минут десять, и певец вышел в этот шум. *When the singer came out, people **shouted***: было тихо, его увидели и закричали. Слова почти те же, а порядок событий другой. *Was / were + -ing* говорит, что действие уже шло. Простое прошедшее говорит, что оно случилось следом. Поэтому события одно за другим все стоят в простом прошедшем: *He came in, sat down and opened a book.*"
       []
       {},
     expl "en.gram.past-continuous.when-while" "past-when-while" "why" "uz"
-      "Ikki oqshomni solishtiring. *When dad came home, we **were having** dinner*: dadam eshikni ochib, bizni qoʻlimizda qoshiq bilan koʻrdi. *When dad came home, we **had** dinner*: dadam keldi, oʻtirdik va ovqatlandik. Soʻzlar deyarli bir xil, voqealar tartibi esa boshqa. *Was / were + -ing* ish allaqachon davom etayotganini bildiradi. Oddiy oʻtgan zamon ish keyin sodir boʻlganini bildiradi. Shuning uchun ketma-ket voqealarning hammasi oddiy oʻtgan zamonda turadi: *He came in, sat down and opened a book.*"
+      "Ikki konsertni solishtiring. *When the singer came out, people **were shouting***: odamlar oʻn daqiqadan beri qichqirayotgan edi, xonanda shovqin ichiga chiqdi. *When the singer came out, people **shouted***: jimjit edi, uni koʻrib qichqirib yuborishdi. Soʻzlar deyarli bir xil, voqealar tartibi esa boshqa. *Was / were + -ing* ish allaqachon davom etayotganini bildiradi. Oddiy oʻtgan zamon ish keyin sodir boʻlganini bildiradi. Shuning uchun ketma-ket voqealarning hammasi oddiy oʻtgan zamonda turadi: *He came in, sat down and opened a book.*"
       []
       {},
     # used to: before, but not now
     expl "en.gram.used-to" "used-to" "short" "en"
-      "*My father **used to smoke**.* He smoked for a long time, and now he doesn't. *Used to* + the first form of the verb is for past habits and states that are over. After *did* the *-d* goes away: *Did he **use to** smoke? He didn't **use to** smoke.*"
+      "*My father **used to smoke**.* He smoked for a long time, and now he doesn't. *Used to* + the first form of the verb is for past habits and states that are over. After *did* we write it without *-d*: *Did he **use to** smoke? He didn't **use to** smoke.* Some books keep the *-d* here, so both spellings are accepted."
       ["I used to be afraid of the dark. Now I'm afraid of the electricity bill.", "Did you use to live here?"]
       {},
     expl "en.gram.used-to" "used-to" "short" "ru"
-      "*My father **used to smoke**.* Он долго курил, а теперь не курит. *Used to* + первая форма глагола — о привычках и состояниях, которые остались в прошлом. После *did* буква *-d* уходит: *Did he **use to** smoke? He didn't **use to** smoke.*"
+      "*My father **used to smoke**.* Он долго курил, а теперь не курит. *Used to* + первая форма глагола — о привычках и состояниях, которые остались в прошлом. После *did* пишем без *-d*: *Did he **use to** smoke? He didn't **use to** smoke.* В некоторых книгах *-d* здесь оставляют, поэтому принимаются оба написания."
       ["I used to be afraid of the dark. Now I'm afraid of the electricity bill.", "Did you use to live here?"]
       { l1_contrast = "По-русски это «раньше» + глагол: «раньше я жил в Бухаре». Отдельного слова *before* не нужно, *used to* уже говорит «раньше»." },
     expl "en.gram.used-to" "used-to" "short" "uz"
-      "*My father **used to smoke**.* U uzoq vaqt chekkan, endi chekmaydi. *Used to* + feʼlning birinchi shakli ilgari boʻlgan, endi yoʻq odat va holatlar uchun. *Did* dan keyin *-d* tushib qoladi: *Did he **use to** smoke? He didn't **use to** smoke.*"
+      "*My father **used to smoke**.* U uzoq vaqt chekkan, endi chekmaydi. *Used to* + feʼlning birinchi shakli ilgari boʻlgan, endi yoʻq odat va holatlar uchun. *Did* dan keyin *-d* siz yozamiz: *Did he **use to** smoke? He didn't **use to** smoke.* Baʼzi kitoblarda bu yerda *-d* saqlanadi, shuning uchun ikkala yozuv ham qabul qilinadi."
       ["I used to be afraid of the dark. Now I'm afraid of the electricity bill.", "Did you use to live here?"]
       { l1_contrast = "Oʻzbekcha *-ar edim* ga juda yaqin: *yashar edim* → *I used to live*. *Oldin* soʻzini qoʻshish shart emas, bu maʼno *used to* ning ichida bor." },
     expl "en.gram.used-to" "used-to" "why" "en"
