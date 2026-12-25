@@ -34,10 +34,14 @@ describe("questions after a text", () => {
     expect(screen.getByRole("status").textContent).toBe("1 right of 2.");
   });
 
-  it("comes with every built-in text", () => {
+  it("comes with every text of ours; an article names its authors", () => {
     expect(catalog.books.length).toBeGreaterThan(0);
     for (const { id } of catalog.books) {
       for (const chapter of builtInBookAsset(id)?.chapters ?? []) {
+        if (chapter.credit) {
+          expect(chapter.credit.url, chapter.id).toMatch(/^https:\/\/doi\.org\//);
+          continue;
+        }
         expect(chapter.questions?.length, chapter.id).toBeGreaterThanOrEqual(3);
       }
     }

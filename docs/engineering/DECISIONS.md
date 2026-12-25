@@ -477,3 +477,4 @@
 - **A form is an error only if Murphy, Azar and Swan all treat it as one.** Azar allows *did you used to*, and the first version of the tasks counted it as a mistake. Both spellings are accepted now; we teach *did you use to*.
 - **Task formats come from the exercises of Murphy and Azar, sentences are ours** (Hara: the tasks must be like the ones in the books, not in AI wording). The first version of the batch had two formats and jokes at the end of sentences; it is rewritten.
 - **"Find the mistake": a wrong pick means the real mistake looked right**, so every other part carries the misconception of that mistake, and the learner reads the explanation of the mistake that is in the sentence.
+- **Open articles come from Frontiers for Young Minds (CC BY 4.0).** New Scientist is ordinary copyright; The Conversation and Knowable are CC BY-ND, so a text could not be shortened. A CC BY text without `credit` does not build.

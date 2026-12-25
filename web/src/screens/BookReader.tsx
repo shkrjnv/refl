@@ -822,7 +822,11 @@ export function BookReader({
           {chapter.paragraphs.map((paragraph) => {
             const sentences = paragraph.sentences;
             return (
-              <p key={paragraph.id} className="reader-paragraph">
+              <p
+                key={paragraph.id}
+                className={`reader-paragraph${paragraph.heading ? " reader-heading" : ""}`}
+                {...(paragraph.heading ? { role: "heading", "aria-level": 3 } : {})}
+              >
                 {sentences.map((sentence, sentenceIndex) => {
                   const sentenceMarks = marks.filter(
                     (mark) => mark.sentence_id === sentence.id,
@@ -899,6 +903,22 @@ export function BookReader({
             );
           })}
         </article>
+      ) : null}
+      {chapter?.credit ? (
+        <aside className="reader-credit" aria-label={t("reader-credit-title")}>
+          <p>{chapter.credit.text}</p>
+          <p>
+            <a href={chapter.credit.url} target="_blank" rel="noopener noreferrer">
+              {t("reader-credit-original")}
+            </a>
+            {", "}
+            <a href={chapter.credit.license_url} target="_blank" rel="noopener noreferrer license">
+              {chapter.credit.license}
+            </a>
+            {". "}
+            {chapter.credit.changes}
+          </p>
+        </aside>
       ) : null}
       {questions.length > 0 ? (
         <button
