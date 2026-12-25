@@ -145,8 +145,10 @@ unless `just book-relock` is run explicitly.
 - 37 grammar KCs (5 Articles, 32 A1), all live in ru and en, and 17 drafts of
   A2 (`content/a2-core/`): seven about the past, 114 tasks, and ten that A1
   missed, 200 tasks; hidden until reviewed;
-  768 new A1 tasks (`content/a1-core/bank/practice-*.ncl`) wait for review next
-  to the 384 old ones and will replace them;
+  888 new A1 tasks (`content/a1-core/bank/practice-*.ncl`), 24 for each of the
+  37 topics, wait for review next to the old ones and will replace them;
+  every live topic has a `why` explanation in three languages
+  (`explanations-why.ncl`), also hidden until reviewed;
   content-build checks the explanation markup
   (`english-outside-markup`, `markup-unbalanced`).
 - 445 lexemes (A1 58, A2 93, B1 276, B2 18) with senses, definitions,
