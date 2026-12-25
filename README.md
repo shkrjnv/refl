@@ -634,7 +634,7 @@ In Russian; the index is in [docs/README.md](docs/README.md).
 | [14-privacy-license](docs/14-privacy-license.md) | personal data, children and consent, licenses |
 | [15-prototype](docs/15-prototype.md) | the end-to-end "Articles" prototype: scope, visual reference, "looks finished" bar, acceptance criteria |
 | [16-vocabulary-library-notes-graph](docs/16-vocabulary-library-notes-graph.md) | Batch 4: vocabulary and personal words, A1–C1 library and books, knowledge graph, offline notes and bookmarks, Sendo, new events and delivery order |
-| [17-grammar-map](docs/17-grammar-map.md) | Grammar map: 66 topics up to B1 in ten batches, prerequisites, what is hard for Uzbek and Russian speakers, a draft list for B2–C1 |
+| [17-grammar-map](docs/17-grammar-map.md) | Grammar map: 65 topics up to B1 in ten batches, prerequisites, what is hard for Uzbek and Russian speakers, a draft list for B2–C1 |
 
 ## License
 

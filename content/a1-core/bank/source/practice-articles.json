@@ -1,0 +1,3582 @@
+[
+ {
+  "topic": "en.gram.noun.countability",
+  "group": "practice-countability",
+  "new_misconceptions": [],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "practice.countability.number",
+    "difficulty": 1,
+    "stimulus": "There are three ___ in the kitchen.",
+    "answer": "chairs",
+    "options": [
+     {
+      "text": "chair",
+      "misconception": "en.mis.noun.singular-after-number"
+     },
+     {
+      "text": "a chairs",
+      "misconception": "en.mis.article.a-with-plural"
+     }
+    ],
+    "hint": {
+     "en": "How many? After two, three and more the noun is plural.",
+     "ru": "Сколько? После *two, three* и дальше существительное во множественном числе.",
+     "uz": "Nechta? *Two, three* va undan keyin ot koʻplikda boʻladi."
+    },
+    "why": {
+     "en": "After a number bigger than one the noun is plural, chairs: There are three chairs in the kitchen.",
+     "ru": "После числа больше одного нужно множественное число, *chairs*: *There are three chairs in the kitchen.*",
+     "uz": "Birdan katta sondan keyin koʻplik keladi, *chairs*: *There are three chairs in the kitchen.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.countability.number",
+    "difficulty": 1,
+    "stimulus": "I have two ___ and a brother.",
+    "answer": "sisters",
+    "options": [
+     {
+      "text": "sister",
+      "misconception": "en.mis.noun.singular-after-number"
+     },
+     {
+      "text": "a sisters",
+      "misconception": "en.mis.article.a-with-plural"
+     }
+    ],
+    "hint": {
+     "en": "How many? After two, three and more the noun is plural.",
+     "ru": "Сколько? После *two, three* и дальше существительное во множественном числе.",
+     "uz": "Nechta? *Two, three* va undan keyin ot koʻplikda boʻladi."
+    },
+    "why": {
+     "en": "After a number bigger than one the noun is plural, sisters: I have two sisters and a brother.",
+     "ru": "После числа больше одного нужно множественное число, *sisters*: *I have two sisters and a brother.*",
+     "uz": "Birdan katta sondan keyin koʻplik keladi, *sisters*: *I have two sisters and a brother.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.countability.mass",
+    "difficulty": 1,
+    "stimulus": "Can I have ___, please? I'm thirsty.",
+    "answer": "some water",
+    "options": [
+     {
+      "text": "a water",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     },
+     {
+      "text": "some waters",
+      "misconception": "en.mis.noun.plural-uncountable"
+     }
+    ],
+    "hint": {
+     "en": "Can you say one, two, three of it?",
+     "ru": "Можно посчитать это: один, два, три?",
+     "uz": "Buni sanab boʻladimi: bitta, ikkita, uchta?"
+    },
+    "why": {
+     "en": "We don't count water, so there is no a and no -s: Can I have some water, please?",
+     "ru": "*water* не считают, поэтому без *a* и без *-s*: *Can I have some water, please?*",
+     "uz": "*water* sanalmaydi, shuning uchun *a* ham, *-s* ham yoʻq: *Can I have some water, please?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.countability.mass",
+    "difficulty": 2,
+    "stimulus": "We need ___ for the soup.",
+    "answer": "some salt",
+    "options": [
+     {
+      "text": "a salt",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     },
+     {
+      "text": "some salts",
+      "misconception": "en.mis.noun.plural-uncountable"
+     }
+    ],
+    "hint": {
+     "en": "Can you say one, two, three of it?",
+     "ru": "Можно посчитать это: один, два, три?",
+     "uz": "Buni sanab boʻladimi: bitta, ikkita, uchta?"
+    },
+    "why": {
+     "en": "We don't count salt, so there is no a and no -s: We need some salt for the soup.",
+     "ru": "*salt* не считают, поэтому без *a* и без *-s*: *We need some salt for the soup.*",
+     "uz": "*salt* sanalmaydi, shuning uchun *a* ham, *-s* ham yoʻq: *We need some salt for the soup.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.countability.mass",
+    "difficulty": 2,
+    "stimulus": "My teacher gave me ___.",
+    "answer": "some good advice",
+    "options": [
+     {
+      "text": "a good advice",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     },
+     {
+      "text": "some good advices",
+      "misconception": "en.mis.noun.plural-uncountable"
+     }
+    ],
+    "hint": {
+     "en": "Can you say one, two, three of it?",
+     "ru": "Можно посчитать это: один, два, три?",
+     "uz": "Buni sanab boʻladimi: bitta, ikkita, uchta?"
+    },
+    "why": {
+     "en": "We don't count advice, so there is no a and no -s: My teacher gave me some good advice.",
+     "ru": "*advice* не считают, поэтому без *a* и без *-s*: *My teacher gave me some good advice.*",
+     "uz": "*advice* sanalmaydi, shuning uchun *a* ham, *-s* ham yoʻq: *My teacher gave me some good advice.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.countability.mass",
+    "difficulty": 2,
+    "stimulus": "Aziz doesn't eat ___ in the evening.",
+    "answer": "bread",
+    "options": [
+     {
+      "text": "a bread",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     },
+     {
+      "text": "breads",
+      "misconception": "en.mis.noun.plural-uncountable"
+     }
+    ],
+    "hint": {
+     "en": "Can you say one, two, three of it?",
+     "ru": "Можно посчитать это: один, два, три?",
+     "uz": "Buni sanab boʻladimi: bitta, ikkita, uchta?"
+    },
+    "why": {
+     "en": "We don't count bread, so there is no a and no -s: Aziz doesn't eat bread in the evening.",
+     "ru": "*bread* не считают, поэтому без *a* и без *-s*: *Aziz doesn't eat bread in the evening.*",
+     "uz": "*bread* sanalmaydi, shuning uchun *a* ham, *-s* ham yoʻq: *Aziz doesn't eat bread in the evening.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.countability.unit",
+    "difficulty": 2,
+    "stimulus": "I bought two ___ for dinner.",
+    "answer": "loaves of bread",
+    "options": [
+     {
+      "text": "breads",
+      "misconception": "en.mis.noun.plural-uncountable"
+     },
+     {
+      "text": "loaf of bread",
+      "misconception": "en.mis.noun.singular-after-number"
+     }
+    ],
+    "hint": {
+     "en": "What do we count here: the thing itself or its cups, slices, pieces?",
+     "ru": "Что здесь считают: само вещество или чашки, ломтики, куски?",
+     "uz": "Bu yerda nima sanaladi: narsaning oʻzimi yoki piyola, tilim, boʻlaklarmi?"
+    },
+    "why": {
+     "en": "We count the cups, slices or pieces, so the -s goes there: I bought two loaves of bread for dinner.",
+     "ru": "Считают чашки, ломтики или куски, поэтому *-s* стоит там: *I bought two loaves of bread for dinner.*",
+     "uz": "Piyola, tilim yoki boʻlaklar sanaladi, shuning uchun *-s* oʻsha yerda: *I bought two loaves of bread for dinner.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.countability.unit",
+    "difficulty": 3,
+    "stimulus": "Put two ___ in the pan.",
+    "answer": "cups of rice",
+    "options": [
+     {
+      "text": "rices",
+      "misconception": "en.mis.noun.plural-uncountable"
+     },
+     {
+      "text": "cup of rice",
+      "misconception": "en.mis.noun.singular-after-number"
+     }
+    ],
+    "hint": {
+     "en": "What do we count here: the thing itself or its cups, slices, pieces?",
+     "ru": "Что здесь считают: само вещество или чашки, ломтики, куски?",
+     "uz": "Bu yerda nima sanaladi: narsaning oʻzimi yoki piyola, tilim, boʻlaklarmi?"
+    },
+    "why": {
+     "en": "We count the cups, slices or pieces, so the -s goes there: Put two cups of rice in the pan.",
+     "ru": "Считают чашки, ломтики или куски, поэтому *-s* стоит там: *Put two cups of rice in the pan.*",
+     "uz": "Piyola, tilim yoki boʻlaklar sanaladi, shuning uchun *-s* oʻsha yerda: *Put two cups of rice in the pan.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "practice.countability.number",
+    "difficulty": 1,
+    "stimulus": "My uncle has four horse and a dog.",
+    "answer": "horse",
+    "options": [
+     {
+      "text": "My uncle",
+      "misconception": "en.mis.noun.singular-after-number"
+     },
+     {
+      "text": "a dog",
+      "misconception": "en.mis.noun.singular-after-number"
+     }
+    ],
+    "hint": {
+     "en": "How many? After two, three and more the noun is plural.",
+     "ru": "Сколько? После *two, three* и дальше существительное во множественном числе.",
+     "uz": "Nechta? *Two, three* va undan keyin ot koʻplikda boʻladi."
+    },
+    "why": {
+     "en": "After a number bigger than one the noun is plural, horses: My uncle has four horses and a dog.",
+     "ru": "После числа больше одного нужно множественное число, *horses*: *My uncle has four horses and a dog.*",
+     "uz": "Birdan katta sondan keyin koʻplik keladi, *horses*: *My uncle has four horses and a dog.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "practice.countability.mass",
+    "difficulty": 2,
+    "stimulus": "I'd like an information about trains to Samarkand.",
+    "answer": "an information",
+    "options": [
+     {
+      "text": "I'd like",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     },
+     {
+      "text": "to Samarkand",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     }
+    ],
+    "hint": {
+     "en": "Can you say one, two, three of it?",
+     "ru": "Можно посчитать это: один, два, три?",
+     "uz": "Buni sanab boʻladimi: bitta, ikkita, uchta?"
+    },
+    "why": {
+     "en": "We don't count information, so there is no a and no -s: I'd like some information about trains to Samarkand.",
+     "ru": "*information* не считают, поэтому без *a* и без *-s*: *I'd like some information about trains to Samarkand.*",
+     "uz": "*information* sanalmaydi, shuning uchun *a* ham, *-s* ham yoʻq: *I'd like some information about trains to Samarkand.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "practice.countability.mass",
+    "difficulty": 2,
+    "stimulus": "We bought new furnitures for the living room.",
+    "answer": "furnitures",
+    "options": [
+     {
+      "text": "We bought",
+      "misconception": "en.mis.noun.plural-uncountable"
+     },
+     {
+      "text": "the living room",
+      "misconception": "en.mis.noun.plural-uncountable"
+     }
+    ],
+    "hint": {
+     "en": "Can you say one, two, three of it?",
+     "ru": "Можно посчитать это: один, два, три?",
+     "uz": "Buni sanab boʻladimi: bitta, ikkita, uchta?"
+    },
+    "why": {
+     "en": "We don't count furniture, so there is no a and no -s: We bought new furniture for the living room.",
+     "ru": "*furniture* не считают, поэтому без *a* и без *-s*: *We bought new furniture for the living room.*",
+     "uz": "*furniture* sanalmaydi, shuning uchun *a* ham, *-s* ham yoʻq: *We bought new furniture for the living room.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "practice.countability.mass",
+    "difficulty": 1,
+    "stimulus": "I don't have moneys for a taxi.",
+    "answer": "moneys",
+    "options": [
+     {
+      "text": "I don't have",
+      "misconception": "en.mis.noun.plural-uncountable"
+     },
+     {
+      "text": "for a taxi",
+      "misconception": "en.mis.noun.plural-uncountable"
+     }
+    ],
+    "hint": {
+     "en": "Can you say one, two, three of it?",
+     "ru": "Можно посчитать это: один, два, три?",
+     "uz": "Buni sanab boʻladimi: bitta, ikkita, uchta?"
+    },
+    "why": {
+     "en": "We don't count money, so there is no a and no -s: I don't have money for a taxi.",
+     "ru": "*money* не считают, поэтому без *a* и без *-s*: *I don't have money for a taxi.*",
+     "uz": "*money* sanalmaydi, shuning uchun *a* ham, *-s* ham yoʻq: *I don't have money for a taxi.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.countability.number",
+    "difficulty": 1,
+    "stimulus": "There are five ___ (book) on the desk.",
+    "answer": "books",
+    "accepted": [
+     "books"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "book",
+      "misconception": "en.mis.noun.singular-after-number"
+     },
+     {
+      "pattern": "a books",
+      "misconception": "en.mis.article.a-with-plural"
+     }
+    ],
+    "hint": {
+     "en": "How many? After two, three and more the noun is plural.",
+     "ru": "Сколько? После *two, three* и дальше существительное во множественном числе.",
+     "uz": "Nechta? *Two, three* va undan keyin ot koʻplikda boʻladi."
+    },
+    "why": {
+     "en": "After a number bigger than one the noun is plural, books: There are five books on the desk.",
+     "ru": "После числа больше одного нужно множественное число, *books*: *There are five books on the desk.*",
+     "uz": "Birdan katta sondan keyin koʻplik keladi, *books*: *There are five books on the desk.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.countability.number",
+    "difficulty": 1,
+    "stimulus": "Our flat has three ___ (room).",
+    "answer": "rooms",
+    "accepted": [
+     "rooms"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "room",
+      "misconception": "en.mis.noun.singular-after-number"
+     },
+     {
+      "pattern": "a rooms",
+      "misconception": "en.mis.article.a-with-plural"
+     }
+    ],
+    "hint": {
+     "en": "How many? After two, three and more the noun is plural.",
+     "ru": "Сколько? После *two, three* и дальше существительное во множественном числе.",
+     "uz": "Nechta? *Two, three* va undan keyin ot koʻplikda boʻladi."
+    },
+    "why": {
+     "en": "After a number bigger than one the noun is plural, rooms: Our flat has three rooms.",
+     "ru": "После числа больше одного нужно множественное число, *rooms*: *Our flat has three rooms.*",
+     "uz": "Birdan katta sondan keyin koʻplik keladi, *rooms*: *Our flat has three rooms.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.countability.number",
+    "difficulty": 2,
+    "stimulus": "Timur has two ___ (watch), an old one and a new one.",
+    "answer": "watches",
+    "accepted": [
+     "watches"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "watch",
+      "misconception": "en.mis.noun.singular-after-number"
+     },
+     {
+      "pattern": "a watches",
+      "misconception": "en.mis.article.a-with-plural"
+     }
+    ],
+    "hint": {
+     "en": "How many? After two, three and more the noun is plural.",
+     "ru": "Сколько? После *two, three* и дальше существительное во множественном числе.",
+     "uz": "Nechta? *Two, three* va undan keyin ot koʻplikda boʻladi."
+    },
+    "why": {
+     "en": "After a number bigger than one the noun is plural, watches: Timur has two watches, an old one and a new one.",
+     "ru": "После числа больше одного нужно множественное число, *watches*: *Timur has two watches, an old one and a new one.*",
+     "uz": "Birdan katta sondan keyin koʻplik keladi, *watches*: *Timur has two watches, an old one and a new one.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.countability.number",
+    "difficulty": 2,
+    "stimulus": "I need ten ___ (egg) for this cake.",
+    "answer": "eggs",
+    "accepted": [
+     "eggs"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "egg",
+      "misconception": "en.mis.noun.singular-after-number"
+     },
+     {
+      "pattern": "an eggs",
+      "misconception": "en.mis.article.a-with-plural"
+     }
+    ],
+    "hint": {
+     "en": "How many? After two, three and more the noun is plural.",
+     "ru": "Сколько? После *two, three* и дальше существительное во множественном числе.",
+     "uz": "Nechta? *Two, three* va undan keyin ot koʻplikda boʻladi."
+    },
+    "why": {
+     "en": "After a number bigger than one the noun is plural, eggs: I need ten eggs for this cake.",
+     "ru": "После числа больше одного нужно множественное число, *eggs*: *I need ten eggs for this cake.*",
+     "uz": "Birdan katta sondan keyin koʻplik keladi, *eggs*: *I need ten eggs for this cake.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.countability.mass",
+    "difficulty": 1,
+    "stimulus": "Do you take ___ (sugar) in your tea?",
+    "answer": "sugar",
+    "accepted": [
+     "sugar"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a sugar",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     },
+     {
+      "pattern": "sugars",
+      "misconception": "en.mis.noun.plural-uncountable"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Can you say one, two, three of it?",
+     "ru": "Можно посчитать это: один, два, три?",
+     "uz": "Buni sanab boʻladimi: bitta, ikkita, uchta?"
+    },
+    "why": {
+     "en": "We don't count sugar, so there is no a and no -s: Do you take sugar in your tea?",
+     "ru": "*sugar* не считают, поэтому без *a* и без *-s*: *Do you take sugar in your tea?*",
+     "uz": "*sugar* sanalmaydi, shuning uchun *a* ham, *-s* ham yoʻq: *Do you take sugar in your tea?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.countability.mass",
+    "difficulty": 1,
+    "stimulus": "I usually have ___ (bread) and cheese for breakfast.",
+    "answer": "bread",
+    "accepted": [
+     "bread"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a bread",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     },
+     {
+      "pattern": "breads",
+      "misconception": "en.mis.noun.plural-uncountable"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Can you say one, two, three of it?",
+     "ru": "Можно посчитать это: один, два, три?",
+     "uz": "Buni sanab boʻladimi: bitta, ikkita, uchta?"
+    },
+    "why": {
+     "en": "We don't count bread, so there is no a and no -s: I usually have bread and cheese for breakfast.",
+     "ru": "*bread* не считают, поэтому без *a* и без *-s*: *I usually have bread and cheese for breakfast.*",
+     "uz": "*bread* sanalmaydi, shuning uchun *a* ham, *-s* ham yoʻq: *I usually have bread and cheese for breakfast.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.countability.mass",
+    "difficulty": 2,
+    "stimulus": "There is ___ (snow) on the mountains.",
+    "answer": "snow",
+    "accepted": [
+     "snow"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a snow",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     },
+     {
+      "pattern": "snows",
+      "misconception": "en.mis.noun.plural-uncountable"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Can you say one, two, three of it?",
+     "ru": "Можно посчитать это: один, два, три?",
+     "uz": "Buni sanab boʻladimi: bitta, ikkita, uchta?"
+    },
+    "why": {
+     "en": "We don't count snow, so there is no a and no -s: There is snow on the mountains.",
+     "ru": "*snow* не считают, поэтому без *a* и без *-s*: *There is snow on the mountains.*",
+     "uz": "*snow* sanalmaydi, shuning uchun *a* ham, *-s* ham yoʻq: *There is snow on the mountains.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.countability.mass",
+    "difficulty": 2,
+    "stimulus": "The car needs ___ (petrol).",
+    "answer": "petrol",
+    "accepted": [
+     "petrol"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a petrol",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     },
+     {
+      "pattern": "petrols",
+      "misconception": "en.mis.noun.plural-uncountable"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Can you say one, two, three of it?",
+     "ru": "Можно посчитать это: один, два, три?",
+     "uz": "Buni sanab boʻladimi: bitta, ikkita, uchta?"
+    },
+    "why": {
+     "en": "We don't count petrol, so there is no a and no -s: The car needs petrol.",
+     "ru": "*petrol* не считают, поэтому без *a* и без *-s*: *The car needs petrol.*",
+     "uz": "*petrol* sanalmaydi, shuning uchun *a* ham, *-s* ham yoʻq: *The car needs petrol.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.countability.mass",
+    "difficulty": 3,
+    "stimulus": "You can't buy ___ (happiness).",
+    "answer": "happiness",
+    "accepted": [
+     "happiness"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a happiness",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     },
+     {
+      "pattern": "happinesses",
+      "misconception": "en.mis.noun.plural-uncountable"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Can you say one, two, three of it?",
+     "ru": "Можно посчитать это: один, два, три?",
+     "uz": "Buni sanab boʻladimi: bitta, ikkita, uchta?"
+    },
+    "why": {
+     "en": "We don't count happiness, so there is no a and no -s: You can't buy happiness.",
+     "ru": "*happiness* не считают, поэтому без *a* и без *-s*: *You can't buy happiness.*",
+     "uz": "*happiness* sanalmaydi, shuning uchun *a* ham, *-s* ham yoʻq: *You can't buy happiness.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.countability.unit",
+    "difficulty": 1,
+    "stimulus": "Two ___ (cup) of coffee, please.",
+    "answer": "cups",
+    "accepted": [
+     "cups"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "cup",
+      "misconception": "en.mis.noun.singular-after-number"
+     },
+     {
+      "pattern": "a cups",
+      "misconception": "en.mis.article.a-with-plural"
+     }
+    ],
+    "hint": {
+     "en": "What do we count here: the thing itself or its cups, slices, pieces?",
+     "ru": "Что здесь считают: само вещество или чашки, ломтики, куски?",
+     "uz": "Bu yerda nima sanaladi: narsaning oʻzimi yoki piyola, tilim, boʻlaklarmi?"
+    },
+    "why": {
+     "en": "We count the cups, slices or pieces, so the -s goes there: Two cups of coffee, please.",
+     "ru": "Считают чашки, ломтики или куски, поэтому *-s* стоит там: *Two cups of coffee, please.*",
+     "uz": "Piyola, tilim yoki boʻlaklar sanaladi, shuning uchun *-s* oʻsha yerda: *Two cups of coffee, please.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.countability.unit",
+    "difficulty": 2,
+    "stimulus": "I ate three ___ (slice) of pizza.",
+    "answer": "slices",
+    "accepted": [
+     "slices"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "slice",
+      "misconception": "en.mis.noun.singular-after-number"
+     },
+     {
+      "pattern": "a slices",
+      "misconception": "en.mis.article.a-with-plural"
+     }
+    ],
+    "hint": {
+     "en": "What do we count here: the thing itself or its cups, slices, pieces?",
+     "ru": "Что здесь считают: само вещество или чашки, ломтики, куски?",
+     "uz": "Bu yerda nima sanaladi: narsaning oʻzimi yoki piyola, tilim, boʻlaklarmi?"
+    },
+    "why": {
+     "en": "We count the cups, slices or pieces, so the -s goes there: I ate three slices of pizza.",
+     "ru": "Считают чашки, ломтики или куски, поэтому *-s* стоит там: *I ate three slices of pizza.*",
+     "uz": "Piyola, tilim yoki boʻlaklar sanaladi, shuning uchun *-s* oʻsha yerda: *I ate three slices of pizza.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.countability.unit",
+    "difficulty": 3,
+    "stimulus": "She gave me two ___ (piece) of advice.",
+    "answer": "pieces",
+    "accepted": [
+     "pieces"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "piece",
+      "misconception": "en.mis.noun.singular-after-number"
+     },
+     {
+      "pattern": "a pieces",
+      "misconception": "en.mis.article.a-with-plural"
+     }
+    ],
+    "hint": {
+     "en": "What do we count here: the thing itself or its cups, slices, pieces?",
+     "ru": "Что здесь считают: само вещество или чашки, ломтики, куски?",
+     "uz": "Bu yerda nima sanaladi: narsaning oʻzimi yoki piyola, tilim, boʻlaklarmi?"
+    },
+    "why": {
+     "en": "We count the cups, slices or pieces, so the -s goes there: She gave me two pieces of advice.",
+     "ru": "Считают чашки, ломтики или куски, поэтому *-s* стоит там: *She gave me two pieces of advice.*",
+     "uz": "Piyola, tilim yoki boʻlaklar sanaladi, shuning uchun *-s* oʻsha yerda: *She gave me two pieces of advice.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.article.a-an-sound",
+  "group": "practice-a-an-sound",
+  "new_misconceptions": [],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "practice.a-an-sound.sound",
+    "difficulty": 1,
+    "stimulus": "I have ___ umbrella in my bag.",
+    "answer": "an",
+    "options": [
+     {
+      "text": "a",
+      "misconception": "en.mis.article.a-always"
+     },
+     {
+      "text": "—",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Say the next word aloud. Does it begin with a vowel sound?",
+     "ru": "Скажите следующее слово вслух. Оно начинается с гласного звука?",
+     "uz": "Keyingi soʻzni ovoz chiqarib ayting. U unli tovush bilan boshlanadimi?"
+    },
+    "why": {
+     "en": "An goes before a vowel sound, a before a consonant sound: I have an umbrella in my bag.",
+     "ru": "*An* — перед гласным звуком, *a* — перед согласным: *I have an umbrella in my bag.*",
+     "uz": "*An* unli tovushdan oldin, *a* undoshdan oldin keladi: *I have an umbrella in my bag.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.a-an-sound.sound",
+    "difficulty": 1,
+    "stimulus": "She works in ___ office in the centre.",
+    "answer": "an",
+    "options": [
+     {
+      "text": "a",
+      "misconception": "en.mis.article.a-always"
+     },
+     {
+      "text": "—",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Say the next word aloud. Does it begin with a vowel sound?",
+     "ru": "Скажите следующее слово вслух. Оно начинается с гласного звука?",
+     "uz": "Keyingi soʻzni ovoz chiqarib ayting. U unli tovush bilan boshlanadimi?"
+    },
+    "why": {
+     "en": "An goes before a vowel sound, a before a consonant sound: She works in an office in the centre.",
+     "ru": "*An* — перед гласным звуком, *a* — перед согласным: *She works in an office in the centre.*",
+     "uz": "*An* unli tovushdan oldin, *a* undoshdan oldin keladi: *She works in an office in the centre.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.a-an-sound.sound",
+    "difficulty": 1,
+    "stimulus": "There's ___ dog in front of our house.",
+    "answer": "a",
+    "options": [
+     {
+      "text": "an",
+      "misconception": "en.mis.article.an-by-letter"
+     },
+     {
+      "text": "—",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Say the next word aloud. Does it begin with a vowel sound?",
+     "ru": "Скажите следующее слово вслух. Оно начинается с гласного звука?",
+     "uz": "Keyingi soʻzni ovoz chiqarib ayting. U unli tovush bilan boshlanadimi?"
+    },
+    "why": {
+     "en": "An goes before a vowel sound, a before a consonant sound: There's a dog in front of our house.",
+     "ru": "*An* — перед гласным звуком, *a* — перед согласным: *There's a dog in front of our house.*",
+     "uz": "*An* unli tovushdan oldin, *a* undoshdan oldin keladi: *There's a dog in front of our house.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.a-an-sound.tricky",
+    "difficulty": 2,
+    "stimulus": "I waited for ___ hour, but nobody came.",
+    "answer": "an",
+    "options": [
+     {
+      "text": "a",
+      "misconception": "en.mis.article.an-by-letter"
+     },
+     {
+      "text": "—",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Listen to the first sound, don't look at the letter.",
+     "ru": "Слушайте первый звук, а не смотрите на букву.",
+     "uz": "Harfga qaramang, birinchi tovushni eshiting."
+    },
+    "why": {
+     "en": "The first sound decides, not the letter: I waited for an hour, but nobody came.",
+     "ru": "Решает первый звук, а не буква: *I waited for an hour, but nobody came.*",
+     "uz": "Harf emas, birinchi tovush hal qiladi: *I waited for an hour, but nobody came.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.a-an-sound.tricky",
+    "difficulty": 2,
+    "stimulus": "My sister studies at ___ university in Tashkent.",
+    "answer": "a",
+    "options": [
+     {
+      "text": "an",
+      "misconception": "en.mis.article.an-by-letter"
+     },
+     {
+      "text": "—",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Listen to the first sound, don't look at the letter.",
+     "ru": "Слушайте первый звук, а не смотрите на букву.",
+     "uz": "Harfga qaramang, birinchi tovushni eshiting."
+    },
+    "why": {
+     "en": "The first sound decides, not the letter: My sister studies at a university in Tashkent.",
+     "ru": "Решает первый звук, а не буква: *My sister studies at a university in Tashkent.*",
+     "uz": "Harf emas, birinchi tovush hal qiladi: *My sister studies at a university in Tashkent.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.a-an-sound.tricky",
+    "difficulty": 3,
+    "stimulus": "It's ___ useful app. I use it every day.",
+    "answer": "a",
+    "options": [
+     {
+      "text": "an",
+      "misconception": "en.mis.article.an-by-letter"
+     },
+     {
+      "text": "—",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Listen to the first sound, don't look at the letter.",
+     "ru": "Слушайте первый звук, а не смотрите на букву.",
+     "uz": "Harfga qaramang, birinchi tovushni eshiting."
+    },
+    "why": {
+     "en": "The first sound decides, not the letter: It's a useful app.",
+     "ru": "Решает первый звук, а не буква: *It's a useful app.*",
+     "uz": "Harf emas, birinchi tovush hal qiladi: *It's a useful app.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.a-an-sound.next",
+    "difficulty": 2,
+    "stimulus": "We live in ___ old house.",
+    "answer": "an",
+    "options": [
+     {
+      "text": "a",
+      "misconception": "en.mis.article.a-always"
+     },
+     {
+      "text": "—",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Which word comes right after the article?",
+     "ru": "Какое слово стоит сразу после артикля?",
+     "uz": "Artikldan keyin qaysi soʻz turibdi?"
+    },
+    "why": {
+     "en": "The article looks at the very next word, here the adjective: We live in an old house.",
+     "ru": "Артикль смотрит на ближайшее слово, здесь это прилагательное: *We live in an old house.*",
+     "uz": "Artikl eng yaqin soʻzga qaraydi, bu yerda u sifat: *We live in an old house.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.a-an-sound.next",
+    "difficulty": 2,
+    "stimulus": "He bought ___ new umbrella.",
+    "answer": "a",
+    "options": [
+     {
+      "text": "an",
+      "misconception": "en.mis.article.an-by-letter"
+     },
+     {
+      "text": "—",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Which word comes right after the article?",
+     "ru": "Какое слово стоит сразу после артикля?",
+     "uz": "Artikldan keyin qaysi soʻz turibdi?"
+    },
+    "why": {
+     "en": "The article looks at the very next word, here the adjective: He bought a new umbrella.",
+     "ru": "Артикль смотрит на ближайшее слово, здесь это прилагательное: *He bought a new umbrella.*",
+     "uz": "Artikl eng yaqin soʻzga qaraydi, bu yerda u sifat: *He bought a new umbrella.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "practice.a-an-sound.sound",
+    "difficulty": 1,
+    "stimulus": "My cousin is a engineer at the airport.",
+    "answer": "a engineer",
+    "options": [
+     {
+      "text": "My cousin",
+      "misconception": "en.mis.article.a-always"
+     },
+     {
+      "text": "the airport",
+      "misconception": "en.mis.article.a-always"
+     }
+    ],
+    "hint": {
+     "en": "Say the next word aloud. Does it begin with a vowel sound?",
+     "ru": "Скажите следующее слово вслух. Оно начинается с гласного звука?",
+     "uz": "Keyingi soʻzni ovoz chiqarib ayting. U unli tovush bilan boshlanadimi?"
+    },
+    "why": {
+     "en": "An goes before a vowel sound, a before a consonant sound: My cousin is an engineer at the airport.",
+     "ru": "*An* — перед гласным звуком, *a* — перед согласным: *My cousin is an engineer at the airport.*",
+     "uz": "*An* unli tovushdan oldin, *a* undoshdan oldin keladi: *My cousin is an engineer at the airport.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "practice.a-an-sound.tricky",
+    "difficulty": 2,
+    "stimulus": "You must wear an uniform in this hotel.",
+    "answer": "an uniform",
+    "options": [
+     {
+      "text": "You must",
+      "misconception": "en.mis.article.an-by-letter"
+     },
+     {
+      "text": "this hotel",
+      "misconception": "en.mis.article.an-by-letter"
+     }
+    ],
+    "hint": {
+     "en": "Listen to the first sound, don't look at the letter.",
+     "ru": "Слушайте первый звук, а не смотрите на букву.",
+     "uz": "Harfga qaramang, birinchi tovushni eshiting."
+    },
+    "why": {
+     "en": "The first sound decides, not the letter: You must wear a uniform in this hotel.",
+     "ru": "Решает первый звук, а не буква: *You must wear a uniform in this hotel.*",
+     "uz": "Harf emas, birinchi tovush hal qiladi: *You must wear a uniform in this hotel.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "practice.a-an-sound.tricky",
+    "difficulty": 2,
+    "stimulus": "Let's meet in a hour at the station.",
+    "answer": "a hour",
+    "options": [
+     {
+      "text": "Let's meet",
+      "misconception": "en.mis.article.an-by-letter"
+     },
+     {
+      "text": "the station",
+      "misconception": "en.mis.article.an-by-letter"
+     }
+    ],
+    "hint": {
+     "en": "Listen to the first sound, don't look at the letter.",
+     "ru": "Слушайте первый звук, а не смотрите на букву.",
+     "uz": "Harfga qaramang, birinchi tovushni eshiting."
+    },
+    "why": {
+     "en": "The first sound decides, not the letter: Let's meet in an hour at the station.",
+     "ru": "Решает первый звук, а не буква: *Let's meet in an hour at the station.*",
+     "uz": "Harf emas, birinchi tovush hal qiladi: *Let's meet in an hour at the station.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "practice.a-an-sound.next",
+    "difficulty": 2,
+    "stimulus": "It was a easy question, and everybody answered it.",
+    "answer": "a easy question",
+    "options": [
+     {
+      "text": "everybody",
+      "misconception": "en.mis.article.a-always"
+     },
+     {
+      "text": "answered",
+      "misconception": "en.mis.article.a-always"
+     }
+    ],
+    "hint": {
+     "en": "Which word comes right after the article?",
+     "ru": "Какое слово стоит сразу после артикля?",
+     "uz": "Artikldan keyin qaysi soʻz turibdi?"
+    },
+    "why": {
+     "en": "The article looks at the very next word, here the adjective: It was an easy question, and everybody answered it.",
+     "ru": "Артикль смотрит на ближайшее слово, здесь это прилагательное: *It was an easy question, and everybody answered it.*",
+     "uz": "Artikl eng yaqin soʻzga qaraydi, bu yerda u sifat: *It was an easy question, and everybody answered it.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.a-an-sound.sound",
+    "difficulty": 1,
+    "stimulus": "Would you like ___ (apple)?",
+    "answer": "an apple",
+    "accepted": [
+     "an apple"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a apple",
+      "misconception": "en.mis.article.a-always"
+     },
+     {
+      "pattern": "apple",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Say the next word aloud. Does it begin with a vowel sound?",
+     "ru": "Скажите следующее слово вслух. Оно начинается с гласного звука?",
+     "uz": "Keyingi soʻzni ovoz chiqarib ayting. U unli tovush bilan boshlanadimi?"
+    },
+    "why": {
+     "en": "An goes before a vowel sound, a before a consonant sound: Would you like an apple?",
+     "ru": "*An* — перед гласным звуком, *a* — перед согласным: *Would you like an apple?*",
+     "uz": "*An* unli tovushdan oldin, *a* undoshdan oldin keladi: *Would you like an apple?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.a-an-sound.sound",
+    "difficulty": 1,
+    "stimulus": "There's only one thing in the bowl: ___ (orange).",
+    "answer": "an orange",
+    "accepted": [
+     "an orange"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a orange",
+      "misconception": "en.mis.article.a-always"
+     },
+     {
+      "pattern": "orange",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Say the next word aloud. Does it begin with a vowel sound?",
+     "ru": "Скажите следующее слово вслух. Оно начинается с гласного звука?",
+     "uz": "Keyingi soʻzni ovoz chiqarib ayting. U unli tovush bilan boshlanadimi?"
+    },
+    "why": {
+     "en": "An goes before a vowel sound, a before a consonant sound: There's only one thing in the bowl: an orange.",
+     "ru": "*An* — перед гласным звуком, *a* — перед согласным: *There's only one thing in the bowl: an orange.*",
+     "uz": "*An* unli tovushdan oldin, *a* undoshdan oldin keladi: *There's only one thing in the bowl: an orange.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.a-an-sound.sound",
+    "difficulty": 1,
+    "stimulus": "Does your town have ___ (airport)?",
+    "answer": "an airport",
+    "accepted": [
+     "an airport"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a airport",
+      "misconception": "en.mis.article.a-always"
+     },
+     {
+      "pattern": "airport",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Say the next word aloud. Does it begin with a vowel sound?",
+     "ru": "Скажите следующее слово вслух. Оно начинается с гласного звука?",
+     "uz": "Keyingi soʻzni ovoz chiqarib ayting. U unli tovush bilan boshlanadimi?"
+    },
+    "why": {
+     "en": "An goes before a vowel sound, a before a consonant sound: Does your town have an airport?",
+     "ru": "*An* — перед гласным звуком, *a* — перед согласным: *Does your town have an airport?*",
+     "uz": "*An* unli tovushdan oldin, *a* undoshdan oldin keladi: *Does your town have an airport?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.a-an-sound.sound",
+    "difficulty": 1,
+    "stimulus": "Timur has ___ (bike), but he never rides it.",
+    "answer": "a bike",
+    "accepted": [
+     "a bike"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "an bike",
+      "misconception": "en.mis.article.an-by-letter"
+     },
+     {
+      "pattern": "bike",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Say the next word aloud. Does it begin with a vowel sound?",
+     "ru": "Скажите следующее слово вслух. Оно начинается с гласного звука?",
+     "uz": "Keyingi soʻzni ovoz chiqarib ayting. U unli tovush bilan boshlanadimi?"
+    },
+    "why": {
+     "en": "An goes before a vowel sound, a before a consonant sound: Timur has a bike, but he never rides it.",
+     "ru": "*An* — перед гласным звуком, *a* — перед согласным: *Timur has a bike, but he never rides it.*",
+     "uz": "*An* unli tovushdan oldin, *a* undoshdan oldin keladi: *Timur has a bike, but he never rides it.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.a-an-sound.tricky",
+    "difficulty": 2,
+    "stimulus": "The museum closes for ___ (hour) at lunchtime.",
+    "answer": "an hour",
+    "accepted": [
+     "an hour"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a hour",
+      "misconception": "en.mis.article.an-by-letter"
+     },
+     {
+      "pattern": "hour",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Listen to the first sound, don't look at the letter.",
+     "ru": "Слушайте первый звук, а не смотрите на букву.",
+     "uz": "Harfga qaramang, birinchi tovushni eshiting."
+    },
+    "why": {
+     "en": "The first sound decides, not the letter: The museum closes for an hour at lunchtime.",
+     "ru": "Решает первый звук, а не буква: *The museum closes for an hour at lunchtime.*",
+     "uz": "Harf emas, birinchi tovush hal qiladi: *The museum closes for an hour at lunchtime.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.a-an-sound.tricky",
+    "difficulty": 2,
+    "stimulus": "Our town has a theatre, but it doesn't have ___ (university).",
+    "answer": "a university",
+    "accepted": [
+     "a university"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "an university",
+      "misconception": "en.mis.article.an-by-letter"
+     },
+     {
+      "pattern": "university",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Listen to the first sound, don't look at the letter.",
+     "ru": "Слушайте первый звук, а не смотрите на букву.",
+     "uz": "Harfga qaramang, birinchi tovushni eshiting."
+    },
+    "why": {
+     "en": "The first sound decides, not the letter: Our town has a theatre, but it doesn't have a university.",
+     "ru": "Решает первый звук, а не буква: *Our town has a theatre, but it doesn't have a university.*",
+     "uz": "Harf emas, birinchi tovush hal qiladi: *Our town has a theatre, but it doesn't have a university.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.a-an-sound.tricky",
+    "difficulty": 3,
+    "stimulus": "Poland is ___ (European country).",
+    "answer": "a European country",
+    "accepted": [
+     "a European country"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "an European country",
+      "misconception": "en.mis.article.an-by-letter"
+     },
+     {
+      "pattern": "European country",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Listen to the first sound, don't look at the letter.",
+     "ru": "Слушайте первый звук, а не смотрите на букву.",
+     "uz": "Harfga qaramang, birinchi tovushni eshiting."
+    },
+    "why": {
+     "en": "The first sound decides, not the letter: Poland is a European country.",
+     "ru": "Решает первый звук, а не буква: *Poland is a European country.*",
+     "uz": "Harf emas, birinchi tovush hal qiladi: *Poland is a European country.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.a-an-sound.tricky",
+    "difficulty": 3,
+    "stimulus": "I got ___ (SMS) from the bank.",
+    "answer": "an SMS",
+    "accepted": [
+     "an SMS"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a SMS",
+      "misconception": "en.mis.article.an-by-letter"
+     },
+     {
+      "pattern": "SMS",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Listen to the first sound, don't look at the letter.",
+     "ru": "Слушайте первый звук, а не смотрите на букву.",
+     "uz": "Harfga qaramang, birinchi tovushni eshiting."
+    },
+    "why": {
+     "en": "The first sound decides, not the letter: I got an SMS from the bank.",
+     "ru": "Решает первый звук, а не буква: *I got an SMS from the bank.*",
+     "uz": "Harf emas, birinchi tovush hal qiladi: *I got an SMS from the bank.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.a-an-sound.next",
+    "difficulty": 2,
+    "stimulus": "It's ___ (interesting book). Read it!",
+    "answer": "an interesting book",
+    "accepted": [
+     "an interesting book"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a interesting book",
+      "misconception": "en.mis.article.a-always"
+     },
+     {
+      "pattern": "interesting book",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Which word comes right after the article?",
+     "ru": "Какое слово стоит сразу после артикля?",
+     "uz": "Artikldan keyin qaysi soʻz turibdi?"
+    },
+    "why": {
+     "en": "The article looks at the very next word, here the adjective: It's an interesting book.",
+     "ru": "Артикль смотрит на ближайшее слово, здесь это прилагательное: *It's an interesting book.*",
+     "uz": "Artikl eng yaqin soʻzga qaraydi, bu yerda u sifat: *It's an interesting book.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.a-an-sound.next",
+    "difficulty": 2,
+    "stimulus": "That's ___ (good idea).",
+    "answer": "a good idea",
+    "accepted": [
+     "a good idea"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "an good idea",
+      "misconception": "en.mis.article.an-by-letter"
+     },
+     {
+      "pattern": "good idea",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Which word comes right after the article?",
+     "ru": "Какое слово стоит сразу после артикля?",
+     "uz": "Artikldan keyin qaysi soʻz turibdi?"
+    },
+    "why": {
+     "en": "The article looks at the very next word, here the adjective: That's a good idea.",
+     "ru": "Артикль смотрит на ближайшее слово, здесь это прилагательное: *That's a good idea.*",
+     "uz": "Artikl eng yaqin soʻzga qaraydi, bu yerda u sifat: *That's a good idea.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.a-an-sound.next",
+    "difficulty": 2,
+    "stimulus": "My grandfather drives ___ (old car).",
+    "answer": "an old car",
+    "accepted": [
+     "an old car"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a old car",
+      "misconception": "en.mis.article.a-always"
+     },
+     {
+      "pattern": "old car",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Which word comes right after the article?",
+     "ru": "Какое слово стоит сразу после артикля?",
+     "uz": "Artikldan keyin qaysi soʻz turibdi?"
+    },
+    "why": {
+     "en": "The article looks at the very next word, here the adjective: My grandfather drives an old car.",
+     "ru": "Артикль смотрит на ближайшее слово, здесь это прилагательное: *My grandfather drives an old car.*",
+     "uz": "Artikl eng yaqin soʻzga qaraydi, bu yerda u sifat: *My grandfather drives an old car.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.a-an-sound.next",
+    "difficulty": 3,
+    "stimulus": "She's ___ (honest person). You can trust her.",
+    "answer": "an honest person",
+    "accepted": [
+     "an honest person"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a honest person",
+      "misconception": "en.mis.article.an-by-letter"
+     },
+     {
+      "pattern": "honest person",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Which word comes right after the article?",
+     "ru": "Какое слово стоит сразу после артикля?",
+     "uz": "Artikldan keyin qaysi soʻz turibdi?"
+    },
+    "why": {
+     "en": "The article looks at the very next word, here the adjective: She's an honest person.",
+     "ru": "Артикль смотрит на ближайшее слово, здесь это прилагательное: *She's an honest person.*",
+     "uz": "Artikl eng yaqin soʻzga qaraydi, bu yerda u sifat: *She's an honest person.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.article.first-mention",
+  "group": "practice-first-mention",
+  "new_misconceptions": [],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "practice.first-mention.new",
+    "difficulty": 1,
+    "stimulus": "I can see ___ in the garden. Is it yours?",
+    "answer": "a cat",
+    "options": [
+     {
+      "text": "the cat",
+      "misconception": "en.mis.article.the-for-new",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "text": "cat",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Does the listener already know which one?",
+     "ru": "Слушатель уже знает, о чём именно речь?",
+     "uz": "Tinglovchi aynan qaysi biri ekanini biladimi?"
+    },
+    "why": {
+     "en": "The listener hears about it for the first time, so a cat: I can see a cat in the garden.",
+     "ru": "Слушатель узнаёт об этом впервые, поэтому *a cat*: *I can see a cat in the garden.*",
+     "uz": "Tinglovchi buni birinchi marta eshityapti, shuning uchun *a cat*: *I can see a cat in the garden.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.first-mention.new",
+    "difficulty": 1,
+    "stimulus": "There's ___ near our school. It's open till nine.",
+    "answer": "a café",
+    "options": [
+     {
+      "text": "the café",
+      "misconception": "en.mis.article.the-for-new",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "text": "café",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Does the listener already know which one?",
+     "ru": "Слушатель уже знает, о чём именно речь?",
+     "uz": "Tinglovchi aynan qaysi biri ekanini biladimi?"
+    },
+    "why": {
+     "en": "The listener hears about it for the first time, so a café: There's a café near our school.",
+     "ru": "Слушатель узнаёт об этом впервые, поэтому *a café*: *There's a café near our school.*",
+     "uz": "Tinglovchi buni birinchi marta eshityapti, shuning uchun *a café*: *There's a café near our school.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.first-mention.new",
+    "difficulty": 2,
+    "stimulus": "Yesterday I met ___ from Brazil. I'd never seen him before.",
+    "answer": "a man",
+    "options": [
+     {
+      "text": "the man",
+      "misconception": "en.mis.article.the-for-new",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "text": "man",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Does the listener already know which one?",
+     "ru": "Слушатель уже знает, о чём именно речь?",
+     "uz": "Tinglovchi aynan qaysi biri ekanini biladimi?"
+    },
+    "why": {
+     "en": "The listener hears about it for the first time, so a man: Yesterday I met a man from Brazil.",
+     "ru": "Слушатель узнаёт об этом впервые, поэтому *a man*: *Yesterday I met a man from Brazil.*",
+     "uz": "Tinglovchi buni birinchi marta eshityapti, shuning uchun *a man*: *Yesterday I met a man from Brazil.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.first-mention.job",
+    "difficulty": 1,
+    "stimulus": "My mother is ___.",
+    "answer": "a doctor",
+    "options": [
+     {
+      "text": "the doctor",
+      "misconception": "en.mis.article.the-for-new",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "text": "doctor",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Is this the only one, or one of many like it?",
+     "ru": "Это единственный такой или один из многих?",
+     "uz": "Bu yagonami yoki shunga oʻxshaganlardan bittasimi?"
+    },
+    "why": {
+     "en": "We say what somebody or something is, one of many, so a doctor: My mother is a doctor.",
+     "ru": "Говорим, кто это или что это, один из многих, поэтому *a doctor*: *My mother is a doctor.*",
+     "uz": "Kim yoki nima ekanini aytamiz, koʻpdan bittasi, shuning uchun *a doctor*: *My mother is a doctor.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.first-mention.job",
+    "difficulty": 2,
+    "stimulus": "Aziz wants to be ___.",
+    "answer": "a pilot",
+    "options": [
+     {
+      "text": "the pilot",
+      "misconception": "en.mis.article.the-for-new",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "text": "pilot",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Is this the only one, or one of many like it?",
+     "ru": "Это единственный такой или один из многих?",
+     "uz": "Bu yagonami yoki shunga oʻxshaganlardan bittasimi?"
+    },
+    "why": {
+     "en": "We say what somebody or something is, one of many, so a pilot: Aziz wants to be a pilot.",
+     "ru": "Говорим, кто это или что это, один из многих, поэтому *a pilot*: *Aziz wants to be a pilot.*",
+     "uz": "Kim yoki nima ekanini aytamiz, koʻpdan bittasi, shuning uchun *a pilot*: *Aziz wants to be a pilot.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.first-mention.any",
+    "difficulty": 2,
+    "stimulus": "I'm cold. Do you have ___?",
+    "answer": "a blanket",
+    "options": [
+     {
+      "text": "the blanket",
+      "misconception": "en.mis.article.the-for-new",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "text": "blanket",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Does the speaker mean one special thing, or will any of them do?",
+     "ru": "Говорящему нужна определённая вещь или подойдёт любая такая?",
+     "uz": "Gapiruvchiga aniq bir narsa kerakmi yoki istalgani boʻladimi?"
+    },
+    "why": {
+     "en": "Any one will do, so a blanket: Do you have a blanket?",
+     "ru": "Подойдёт любой, поэтому *a blanket*: *Do you have a blanket?*",
+     "uz": "Istalgani boʻladi, shuning uchun *a blanket*: *Do you have a blanket?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.first-mention.any",
+    "difficulty": 2,
+    "stimulus": "It's raining. I need ___.",
+    "answer": "an umbrella",
+    "options": [
+     {
+      "text": "the umbrella",
+      "misconception": "en.mis.article.the-for-new",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "text": "umbrella",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Does the speaker mean one special thing, or will any of them do?",
+     "ru": "Говорящему нужна определённая вещь или подойдёт любая такая?",
+     "uz": "Gapiruvchiga aniq bir narsa kerakmi yoki istalgani boʻladimi?"
+    },
+    "why": {
+     "en": "Any one will do, so an umbrella: I need an umbrella.",
+     "ru": "Подойдёт любой, поэтому *an umbrella*: *I need an umbrella.*",
+     "uz": "Istalgani boʻladi, shuning uchun *an umbrella*: *I need an umbrella.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.first-mention.any",
+    "difficulty": 2,
+    "stimulus": "I have a headache. Is there ___ near here?",
+    "answer": "a pharmacy",
+    "options": [
+     {
+      "text": "the pharmacy",
+      "misconception": "en.mis.article.the-for-new",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "text": "pharmacy",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Does the speaker mean one special thing, or will any of them do?",
+     "ru": "Говорящему нужна определённая вещь или подойдёт любая такая?",
+     "uz": "Gapiruvchiga aniq bir narsa kerakmi yoki istalgani boʻladimi?"
+    },
+    "why": {
+     "en": "Any one will do, so a pharmacy: Is there a pharmacy near here?",
+     "ru": "Подойдёт любой, поэтому *a pharmacy*: *Is there a pharmacy near here?*",
+     "uz": "Istalgani boʻladi, shuning uchun *a pharmacy*: *Is there a pharmacy near here?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "practice.first-mention.new",
+    "difficulty": 1,
+    "stimulus": "Look! There's the bird in our kitchen.",
+    "answer": "the bird",
+    "options": [
+     {
+      "text": "Look",
+      "misconception": "en.mis.article.the-for-new",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "text": "in our kitchen",
+      "misconception": "en.mis.article.the-for-new",
+      "confuses_with": "en.gram.article.second-mention"
+     }
+    ],
+    "hint": {
+     "en": "Does the listener already know which one?",
+     "ru": "Слушатель уже знает, о чём именно речь?",
+     "uz": "Tinglovchi aynan qaysi biri ekanini biladimi?"
+    },
+    "why": {
+     "en": "The listener hears about it for the first time, so a bird: There's a bird in our kitchen.",
+     "ru": "Слушатель узнаёт об этом впервые, поэтому *a bird*: *There's a bird in our kitchen.*",
+     "uz": "Tinglovchi buni birinchi marta eshityapti, shuning uchun *a bird*: *There's a bird in our kitchen.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "practice.first-mention.new",
+    "difficulty": 2,
+    "stimulus": "I have idea! Let's go to the lake.",
+    "answer": "idea",
+    "options": [
+     {
+      "text": "I have",
+      "misconception": "en.mis.article.omission-l1"
+     },
+     {
+      "text": "to the lake",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Does the listener already know which one?",
+     "ru": "Слушатель уже знает, о чём именно речь?",
+     "uz": "Tinglovchi aynan qaysi biri ekanini biladimi?"
+    },
+    "why": {
+     "en": "The listener hears about it for the first time, so an idea: I have an idea!",
+     "ru": "Слушатель узнаёт об этом впервые, поэтому *an idea*: *I have an idea!*",
+     "uz": "Tinglovchi buni birinchi marta eshityapti, shuning uchun *an idea*: *I have an idea!*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "practice.first-mention.job",
+    "difficulty": 1,
+    "stimulus": "My brother is student in Tashkent.",
+    "answer": "is student",
+    "options": [
+     {
+      "text": "My brother",
+      "misconception": "en.mis.article.omission-l1"
+     },
+     {
+      "text": "in Tashkent",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Is this the only one, or one of many like it?",
+     "ru": "Это единственный такой или один из многих?",
+     "uz": "Bu yagonami yoki shunga oʻxshaganlardan bittasimi?"
+    },
+    "why": {
+     "en": "We say what somebody or something is, one of many, so is a student: My brother is a student in Tashkent.",
+     "ru": "Говорим, кто это или что это, один из многих, поэтому *is a student*: *My brother is a student in Tashkent.*",
+     "uz": "Kim yoki nima ekanini aytamiz, koʻpdan bittasi, shuning uchun *is a student*: *My brother is a student in Tashkent.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "practice.first-mention.any",
+    "difficulty": 2,
+    "stimulus": "I'm hungry. Let's buy sandwich at the station.",
+    "answer": "sandwich",
+    "options": [
+     {
+      "text": "I'm hungry",
+      "misconception": "en.mis.article.omission-l1"
+     },
+     {
+      "text": "at the station",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Does the speaker mean one special thing, or will any of them do?",
+     "ru": "Говорящему нужна определённая вещь или подойдёт любая такая?",
+     "uz": "Gapiruvchiga aniq bir narsa kerakmi yoki istalgani boʻladimi?"
+    },
+    "why": {
+     "en": "Any one will do, so a sandwich: Let's buy a sandwich at the station.",
+     "ru": "Подойдёт любой, поэтому *a sandwich*: *Let's buy a sandwich at the station.*",
+     "uz": "Istalgani boʻladi, shuning uchun *a sandwich*: *Let's buy a sandwich at the station.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.first-mention.new",
+    "difficulty": 1,
+    "stimulus": "We have ___ (dog). Its name is Rex.",
+    "answer": "a dog",
+    "accepted": [
+     "a dog"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "the dog",
+      "misconception": "en.mis.article.the-for-new",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "dog",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Does the listener already know which one?",
+     "ru": "Слушатель уже знает, о чём именно речь?",
+     "uz": "Tinglovchi aynan qaysi biri ekanini biladimi?"
+    },
+    "why": {
+     "en": "The listener hears about it for the first time, so a dog: We have a dog.",
+     "ru": "Слушатель узнаёт об этом впервые, поэтому *a dog*: *We have a dog.*",
+     "uz": "Tinglovchi buni birinchi marta eshityapti, shuning uchun *a dog*: *We have a dog.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.first-mention.new",
+    "difficulty": 1,
+    "stimulus": "Timur lives in ___ (small flat) on the fifth floor.",
+    "answer": "a small flat",
+    "accepted": [
+     "a small flat"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "the small flat",
+      "misconception": "en.mis.article.the-for-new",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "small flat",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Does the listener already know which one?",
+     "ru": "Слушатель уже знает, о чём именно речь?",
+     "uz": "Tinglovchi aynan qaysi biri ekanini biladimi?"
+    },
+    "why": {
+     "en": "The listener hears about it for the first time, so a small flat: Timur lives in a small flat on the fifth floor.",
+     "ru": "Слушатель узнаёт об этом впервые, поэтому *a small flat*: *Timur lives in a small flat on the fifth floor.*",
+     "uz": "Tinglovchi buni birinchi marta eshityapti, shuning uchun *a small flat*: *Timur lives in a small flat on the fifth floor.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.first-mention.new",
+    "difficulty": 2,
+    "stimulus": "Listen to this! I found ___ (wallet) in the street this morning.",
+    "answer": "a wallet",
+    "accepted": [
+     "a wallet"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "the wallet",
+      "misconception": "en.mis.article.the-for-new",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "wallet",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Does the listener already know which one?",
+     "ru": "Слушатель уже знает, о чём именно речь?",
+     "uz": "Tinglovchi aynan qaysi biri ekanini biladimi?"
+    },
+    "why": {
+     "en": "The listener hears about it for the first time, so a wallet: I found a wallet in the street this morning.",
+     "ru": "Слушатель узнаёт об этом впервые, поэтому *a wallet*: *I found a wallet in the street this morning.*",
+     "uz": "Tinglovchi buni birinchi marta eshityapti, shuning uchun *a wallet*: *I found a wallet in the street this morning.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.first-mention.new",
+    "difficulty": 2,
+    "stimulus": "There's ___ (message) for you from somebody called Anna.",
+    "answer": "a message",
+    "accepted": [
+     "a message"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "the message",
+      "misconception": "en.mis.article.the-for-new",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "message",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Does the listener already know which one?",
+     "ru": "Слушатель уже знает, о чём именно речь?",
+     "uz": "Tinglovchi aynan qaysi biri ekanini biladimi?"
+    },
+    "why": {
+     "en": "The listener hears about it for the first time, so a message: There's a message for you from somebody called Anna.",
+     "ru": "Слушатель узнаёт об этом впервые, поэтому *a message*: *There's a message for you from somebody called Anna.*",
+     "uz": "Tinglovchi buni birinchi marta eshityapti, shuning uchun *a message*: *There's a message for you from somebody called Anna.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.first-mention.job",
+    "difficulty": 1,
+    "stimulus": "Laylo is ___ (nurse). She often works at night.",
+    "answer": "a nurse",
+    "accepted": [
+     "a nurse"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "the nurse",
+      "misconception": "en.mis.article.the-for-new",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "nurse",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Is this the only one, or one of many like it?",
+     "ru": "Это единственный такой или один из многих?",
+     "uz": "Bu yagonami yoki shunga oʻxshaganlardan bittasimi?"
+    },
+    "why": {
+     "en": "We say what somebody or something is, one of many, so a nurse: Laylo is a nurse.",
+     "ru": "Говорим, кто это или что это, один из многих, поэтому *a nurse*: *Laylo is a nurse.*",
+     "uz": "Kim yoki nima ekanini aytamiz, koʻpdan bittasi, shuning uchun *a nurse*: *Laylo is a nurse.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.first-mention.job",
+    "difficulty": 2,
+    "stimulus": "My uncle was ___ (driver) for thirty years.",
+    "answer": "a driver",
+    "accepted": [
+     "a driver"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "the driver",
+      "misconception": "en.mis.article.the-for-new",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "driver",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Is this the only one, or one of many like it?",
+     "ru": "Это единственный такой или один из многих?",
+     "uz": "Bu yagonami yoki shunga oʻxshaganlardan bittasimi?"
+    },
+    "why": {
+     "en": "We say what somebody or something is, one of many, so a driver: My uncle was a driver for thirty years.",
+     "ru": "Говорим, кто это или что это, один из многих, поэтому *a driver*: *My uncle was a driver for thirty years.*",
+     "uz": "Kim yoki nima ekanini aytamiz, koʻpdan bittasi, shuning uchun *a driver*: *My uncle was a driver for thirty years.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.first-mention.job",
+    "difficulty": 2,
+    "stimulus": "Tennis is ___ (game) for two or four people.",
+    "answer": "a game",
+    "accepted": [
+     "a game"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "the game",
+      "misconception": "en.mis.article.the-for-new",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "game",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Is this the only one, or one of many like it?",
+     "ru": "Это единственный такой или один из многих?",
+     "uz": "Bu yagonami yoki shunga oʻxshaganlardan bittasimi?"
+    },
+    "why": {
+     "en": "We say what somebody or something is, one of many, so a game: Tennis is a game for two or four people.",
+     "ru": "Говорим, кто это или что это, один из многих, поэтому *a game*: *Tennis is a game for two or four people.*",
+     "uz": "Kim yoki nima ekanini aytamiz, koʻpdan bittasi, shuning uchun *a game*: *Tennis is a game for two or four people.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.first-mention.job",
+    "difficulty": 3,
+    "stimulus": "What's this? — It's ___ (tool) for opening bottles.",
+    "answer": "a tool",
+    "accepted": [
+     "a tool"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "the tool",
+      "misconception": "en.mis.article.the-for-new",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "tool",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Is this the only one, or one of many like it?",
+     "ru": "Это единственный такой или один из многих?",
+     "uz": "Bu yagonami yoki shunga oʻxshaganlardan bittasimi?"
+    },
+    "why": {
+     "en": "We say what somebody or something is, one of many, so a tool: It's a tool for opening bottles.",
+     "ru": "Говорим, кто это или что это, один из многих, поэтому *a tool*: *It's a tool for opening bottles.*",
+     "uz": "Kim yoki nima ekanini aytamiz, koʻpdan bittasi, shuning uchun *a tool*: *It's a tool for opening bottles.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.first-mention.any",
+    "difficulty": 1,
+    "stimulus": "Can I ask ___ (question)?",
+    "answer": "a question",
+    "accepted": [
+     "a question"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "the question",
+      "misconception": "en.mis.article.the-for-new",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "question",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Does the speaker mean one special thing, or will any of them do?",
+     "ru": "Говорящему нужна определённая вещь или подойдёт любая такая?",
+     "uz": "Gapiruvchiga aniq bir narsa kerakmi yoki istalgani boʻladimi?"
+    },
+    "why": {
+     "en": "Any one will do, so a question: Can I ask a question?",
+     "ru": "Подойдёт любой, поэтому *a question*: *Can I ask a question?*",
+     "uz": "Istalgani boʻladi, shuning uchun *a question*: *Can I ask a question?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.first-mention.any",
+    "difficulty": 2,
+    "stimulus": "We're looking for ___ (hotel) near the beach. Can you help us?",
+    "answer": "a hotel",
+    "accepted": [
+     "a hotel"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "the hotel",
+      "misconception": "en.mis.article.the-for-new",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "hotel",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Does the speaker mean one special thing, or will any of them do?",
+     "ru": "Говорящему нужна определённая вещь или подойдёт любая такая?",
+     "uz": "Gapiruvchiga aniq bir narsa kerakmi yoki istalgani boʻladimi?"
+    },
+    "why": {
+     "en": "Any one will do, so a hotel: We're looking for a hotel near the beach.",
+     "ru": "Подойдёт любой, поэтому *a hotel*: *We're looking for a hotel near the beach.*",
+     "uz": "Istalgani boʻladi, shuning uchun *a hotel*: *We're looking for a hotel near the beach.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.first-mention.any",
+    "difficulty": 2,
+    "stimulus": "My phone is very old. I want to buy ___ (new phone).",
+    "answer": "a new phone",
+    "accepted": [
+     "a new phone"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "the new phone",
+      "misconception": "en.mis.article.the-for-new",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "new phone",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Does the speaker mean one special thing, or will any of them do?",
+     "ru": "Говорящему нужна определённая вещь или подойдёт любая такая?",
+     "uz": "Gapiruvchiga aniq bir narsa kerakmi yoki istalgani boʻladimi?"
+    },
+    "why": {
+     "en": "Any one will do, so a new phone: I want to buy a new phone.",
+     "ru": "Подойдёт любой, поэтому *a new phone*: *I want to buy a new phone.*",
+     "uz": "Istalgani boʻladi, shuning uchun *a new phone*: *I want to buy a new phone.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.first-mention.any",
+    "difficulty": 3,
+    "stimulus": "I can't eat soup without ___ (spoon).",
+    "answer": "a spoon",
+    "accepted": [
+     "a spoon"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "the spoon",
+      "misconception": "en.mis.article.the-for-new",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "spoon",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Does the speaker mean one special thing, or will any of them do?",
+     "ru": "Говорящему нужна определённая вещь или подойдёт любая такая?",
+     "uz": "Gapiruvchiga aniq bir narsa kerakmi yoki istalgani boʻladimi?"
+    },
+    "why": {
+     "en": "Any one will do, so a spoon: I can't eat soup without a spoon.",
+     "ru": "Подойдёт любой, поэтому *a spoon*: *I can't eat soup without a spoon.*",
+     "uz": "Istalgani boʻladi, shuning uchun *a spoon*: *I can't eat soup without a spoon.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.article.second-mention",
+  "group": "practice-second-mention",
+  "new_misconceptions": [],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "practice.second-mention.again",
+    "difficulty": 1,
+    "stimulus": "I bought a shirt and a tie. ___ was cheap, but the tie wasn't.",
+    "answer": "The shirt",
+    "options": [
+     {
+      "text": "A shirt",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     },
+     {
+      "text": "Shirt",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Have we already heard about it in this story?",
+     "ru": "О нём в этой истории уже говорили?",
+     "uz": "Bu hikoyada u haqda allaqachon aytilganmi?"
+    },
+    "why": {
+     "en": "It was named before, so now it is The shirt: The shirt was cheap, but the tie wasn't.",
+     "ru": "Его уже назвали раньше, поэтому теперь *The shirt*: *The shirt was cheap, but the tie wasn't.*",
+     "uz": "U oldin aytilgan, shuning uchun endi *The shirt*: *The shirt was cheap, but the tie wasn't.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.second-mention.again",
+    "difficulty": 2,
+    "stimulus": "We saw a film last night. ___ was too long.",
+    "answer": "The film",
+    "options": [
+     {
+      "text": "A film",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     },
+     {
+      "text": "Film",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Have we already heard about it in this story?",
+     "ru": "О нём в этой истории уже говорили?",
+     "uz": "Bu hikoyada u haqda allaqachon aytilganmi?"
+    },
+    "why": {
+     "en": "It was named before, so now it is The film: The film was too long.",
+     "ru": "Его уже назвали раньше, поэтому теперь *The film*: *The film was too long.*",
+     "uz": "U oldin aytilgan, shuning uchun endi *The film*: *The film was too long.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.second-mention.again",
+    "difficulty": 2,
+    "stimulus": "There's a cat and a dog in the yard. ___ is asleep under the car.",
+    "answer": "The cat",
+    "options": [
+     {
+      "text": "A cat",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     },
+     {
+      "text": "Cat",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Have we already heard about it in this story?",
+     "ru": "О нём в этой истории уже говорили?",
+     "uz": "Bu hikoyada u haqda allaqachon aytilganmi?"
+    },
+    "why": {
+     "en": "It was named before, so now it is The cat: The cat is asleep under the car.",
+     "ru": "Его уже назвали раньше, поэтому теперь *The cat*: *The cat is asleep under the car.*",
+     "uz": "U oldin aytilgan, shuning uchun endi *The cat*: *The cat is asleep under the car.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.second-mention.only",
+    "difficulty": 1,
+    "stimulus": "Where's Timur? — He's in ___, making tea.",
+    "answer": "the kitchen",
+    "options": [
+     {
+      "text": "a kitchen",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     },
+     {
+      "text": "kitchen",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "How many of them are there here? Could we mean another one?",
+     "ru": "Сколько их здесь? Можно ли иметь в виду другой?",
+     "uz": "Bu yerda u nechta? Boshqasini nazarda tutsa boʻladimi?"
+    },
+    "why": {
+     "en": "There is only one that we can mean, so the kitchen: He's in the kitchen, making tea.",
+     "ru": "Иметь в виду можно только один, поэтому *the kitchen*: *He's in the kitchen, making tea.*",
+     "uz": "Faqat bittasini nazarda tutish mumkin, shuning uchun *the kitchen*: *He's in the kitchen, making tea.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.second-mention.only",
+    "difficulty": 1,
+    "stimulus": "___ is very bright today. Where are my sunglasses?",
+    "answer": "The sun",
+    "options": [
+     {
+      "text": "A sun",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     },
+     {
+      "text": "Sun",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "How many of them are there here? Could we mean another one?",
+     "ru": "Сколько их здесь? Можно ли иметь в виду другой?",
+     "uz": "Bu yerda u nechta? Boshqasini nazarda tutsa boʻladimi?"
+    },
+    "why": {
+     "en": "There is only one that we can mean, so The sun: The sun is very bright today.",
+     "ru": "Иметь в виду можно только один, поэтому *The sun*: *The sun is very bright today.*",
+     "uz": "Faqat bittasini nazarda tutish mumkin, shuning uchun *The sun*: *The sun is very bright today.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.second-mention.only",
+    "difficulty": 2,
+    "stimulus": "What is ___ of Japan?",
+    "answer": "the capital",
+    "options": [
+     {
+      "text": "a capital",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     },
+     {
+      "text": "capital",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "How many of them are there here? Could we mean another one?",
+     "ru": "Сколько их здесь? Можно ли иметь в виду другой?",
+     "uz": "Bu yerda u nechta? Boshqasini nazarda tutsa boʻladimi?"
+    },
+    "why": {
+     "en": "There is only one that we can mean, so the capital: What is the capital of Japan?",
+     "ru": "Иметь в виду можно только один, поэтому *the capital*: *What is the capital of Japan?*",
+     "uz": "Faqat bittasini nazarda tutish mumkin, shuning uchun *the capital*: *What is the capital of Japan?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.second-mention.which",
+    "difficulty": 2,
+    "stimulus": "Who is ___ in this photo?",
+    "answer": "the girl",
+    "options": [
+     {
+      "text": "a girl",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     },
+     {
+      "text": "girl",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Do the other words tell us which one it is?",
+     "ru": "Другие слова объясняют, какой именно?",
+     "uz": "Boshqa soʻzlar aynan qaysi biri ekanini aytadimi?"
+    },
+    "why": {
+     "en": "The sentence tells us which one, so the girl: Who is the girl in this photo?",
+     "ru": "Фраза сама говорит, какой именно, поэтому *the girl*: *Who is the girl in this photo?*",
+     "uz": "Gapning oʻzi qaysi biri ekanini aytadi, shuning uchun *the girl*: *Who is the girl in this photo?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.second-mention.which",
+    "difficulty": 2,
+    "stimulus": "Can you give me back ___ that I lent you last week?",
+    "answer": "the book",
+    "options": [
+     {
+      "text": "a book",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     },
+     {
+      "text": "book",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Do the other words tell us which one it is?",
+     "ru": "Другие слова объясняют, какой именно?",
+     "uz": "Boshqa soʻzlar aynan qaysi biri ekanini aytadimi?"
+    },
+    "why": {
+     "en": "The sentence tells us which one, so the book: Can you give me back the book that I lent you last week?",
+     "ru": "Фраза сама говорит, какой именно, поэтому *the book*: *Can you give me back the book that I lent you last week?*",
+     "uz": "Gapning oʻzi qaysi biri ekanini aytadi, shuning uchun *the book*: *Can you give me back the book that I lent you last week?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "practice.second-mention.only",
+    "difficulty": 1,
+    "stimulus": "Please close window. It's cold in here.",
+    "answer": "window",
+    "options": [
+     {
+      "text": "Please close",
+      "misconception": "en.mis.article.omission-l1"
+     },
+     {
+      "text": "in here",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "How many of them are there here? Could we mean another one?",
+     "ru": "Сколько их здесь? Можно ли иметь в виду другой?",
+     "uz": "Bu yerda u nechta? Boshqasini nazarda tutsa boʻladimi?"
+    },
+    "why": {
+     "en": "There is only one that we can mean, so the window: Please close the window.",
+     "ru": "Иметь в виду можно только один, поэтому *the window*: *Please close the window.*",
+     "uz": "Faqat bittasini nazarda tutish mumkin, shuning uchun *the window*: *Please close the window.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "practice.second-mention.only",
+    "difficulty": 2,
+    "stimulus": "Two men walked on a moon in July 1969.",
+    "answer": "a moon",
+    "options": [
+     {
+      "text": "Two men",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     },
+     {
+      "text": "in July",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     }
+    ],
+    "hint": {
+     "en": "How many of them are there here? Could we mean another one?",
+     "ru": "Сколько их здесь? Можно ли иметь в виду другой?",
+     "uz": "Bu yerda u nechta? Boshqasini nazarda tutsa boʻladimi?"
+    },
+    "why": {
+     "en": "There is only one that we can mean, so the moon: Two men walked on the moon in July 1969.",
+     "ru": "Иметь в виду можно только один, поэтому *the moon*: *Two men walked on the moon in July 1969.*",
+     "uz": "Faqat bittasini nazarda tutish mumkin, shuning uchun *the moon*: *Two men walked on the moon in July 1969.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "practice.second-mention.which",
+    "difficulty": 2,
+    "stimulus": "What's a name of your street?",
+    "answer": "a name",
+    "options": [
+     {
+      "text": "What's",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     },
+     {
+      "text": "your street",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     }
+    ],
+    "hint": {
+     "en": "Do the other words tell us which one it is?",
+     "ru": "Другие слова объясняют, какой именно?",
+     "uz": "Boshqa soʻzlar aynan qaysi biri ekanini aytadimi?"
+    },
+    "why": {
+     "en": "The sentence tells us which one, so the name: What's the name of your street?",
+     "ru": "Фраза сама говорит, какой именно, поэтому *the name*: *What's the name of your street?*",
+     "uz": "Gapning oʻzi qaysi biri ekanini aytadi, shuning uchun *the name*: *What's the name of your street?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "practice.second-mention.which",
+    "difficulty": 2,
+    "stimulus": "I like colour of your new car.",
+    "answer": "colour",
+    "options": [
+     {
+      "text": "I like",
+      "misconception": "en.mis.article.omission-l1"
+     },
+     {
+      "text": "your new car",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "hint": {
+     "en": "Do the other words tell us which one it is?",
+     "ru": "Другие слова объясняют, какой именно?",
+     "uz": "Boshqa soʻzlar aynan qaysi biri ekanini aytadimi?"
+    },
+    "why": {
+     "en": "The sentence tells us which one, so the colour: I like the colour of your new car.",
+     "ru": "Фраза сама говорит, какой именно, поэтому *the colour*: *I like the colour of your new car.*",
+     "uz": "Gapning oʻzi qaysi biri ekanini aytadi, shuning uchun *the colour*: *I like the colour of your new car.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.second-mention.again",
+    "difficulty": 1,
+    "stimulus": "I had a sandwich and an apple for lunch. ___ (sandwich) was very good.",
+    "answer": "The sandwich",
+    "accepted": [
+     "The sandwich"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "A sandwich",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     },
+     {
+      "pattern": "Sandwich",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Have we already heard about it in this story?",
+     "ru": "О нём в этой истории уже говорили?",
+     "uz": "Bu hikoyada u haqda allaqachon aytilganmi?"
+    },
+    "why": {
+     "en": "It was named before, so now it is The sandwich: The sandwich was very good.",
+     "ru": "Его уже назвали раньше, поэтому теперь *The sandwich*: *The sandwich was very good.*",
+     "uz": "U oldin aytilgan, shuning uchun endi *The sandwich*: *The sandwich was very good.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.second-mention.again",
+    "difficulty": 1,
+    "stimulus": "A man and a woman got on the bus. ___ (woman) sat next to me.",
+    "answer": "The woman",
+    "accepted": [
+     "The woman"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "A woman",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     },
+     {
+      "pattern": "Woman",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Have we already heard about it in this story?",
+     "ru": "О нём в этой истории уже говорили?",
+     "uz": "Bu hikoyada u haqda allaqachon aytilganmi?"
+    },
+    "why": {
+     "en": "It was named before, so now it is The woman: The woman sat next to me.",
+     "ru": "Его уже назвали раньше, поэтому теперь *The woman*: *The woman sat next to me.*",
+     "uz": "U oldin aytilgan, shuning uchun endi *The woman*: *The woman sat next to me.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.second-mention.again",
+    "difficulty": 2,
+    "stimulus": "Dilnoza wrote a poem. She read ___ (poem) to her class.",
+    "answer": "the poem",
+    "accepted": [
+     "the poem"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a poem",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     },
+     {
+      "pattern": "poem",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Have we already heard about it in this story?",
+     "ru": "О нём в этой истории уже говорили?",
+     "uz": "Bu hikoyada u haqda allaqachon aytilganmi?"
+    },
+    "why": {
+     "en": "It was named before, so now it is the poem: She read the poem to her class.",
+     "ru": "Его уже назвали раньше, поэтому теперь *the poem*: *She read the poem to her class.*",
+     "uz": "U oldin aytilgan, shuning uchun endi *the poem*: *She read the poem to her class.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.second-mention.again",
+    "difficulty": 2,
+    "stimulus": "I found a key in the car, but ___ (key) doesn't open this door.",
+    "answer": "the key",
+    "accepted": [
+     "the key"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a key",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     },
+     {
+      "pattern": "key",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Have we already heard about it in this story?",
+     "ru": "О нём в этой истории уже говорили?",
+     "uz": "Bu hikoyada u haqda allaqachon aytilganmi?"
+    },
+    "why": {
+     "en": "It was named before, so now it is the key: I found a key in the car, but the key doesn't open this door.",
+     "ru": "Его уже назвали раньше, поэтому теперь *the key*: *I found a key in the car, but the key doesn't open this door.*",
+     "uz": "U oldin aytilgan, shuning uchun endi *the key*: *I found a key in the car, but the key doesn't open this door.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.second-mention.only",
+    "difficulty": 1,
+    "stimulus": "Can you answer ___ (phone)? I'm in the shower.",
+    "answer": "the phone",
+    "accepted": [
+     "the phone"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a phone",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     },
+     {
+      "pattern": "phone",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "How many of them are there here? Could we mean another one?",
+     "ru": "Сколько их здесь? Можно ли иметь в виду другой?",
+     "uz": "Bu yerda u nechta? Boshqasini nazarda tutsa boʻladimi?"
+    },
+    "why": {
+     "en": "There is only one that we can mean, so the phone: Can you answer the phone?",
+     "ru": "Иметь в виду можно только один, поэтому *the phone*: *Can you answer the phone?*",
+     "uz": "Faqat bittasini nazarda tutish mumkin, shuning uchun *the phone*: *Can you answer the phone?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.second-mention.only",
+    "difficulty": 1,
+    "stimulus": "Look at ___ (board), please, and read the first sentence.",
+    "answer": "the board",
+    "accepted": [
+     "the board"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a board",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     },
+     {
+      "pattern": "board",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "How many of them are there here? Could we mean another one?",
+     "ru": "Сколько их здесь? Можно ли иметь в виду другой?",
+     "uz": "Bu yerda u nechta? Boshqasini nazarda tutsa boʻladimi?"
+    },
+    "why": {
+     "en": "There is only one that we can mean, so the board: Look at the board, please, and read the first sentence.",
+     "ru": "Иметь в виду можно только один, поэтому *the board*: *Look at the board, please, and read the first sentence.*",
+     "uz": "Faqat bittasini nazarda tutish mumkin, shuning uchun *the board*: *Look at the board, please, and read the first sentence.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.second-mention.only",
+    "difficulty": 2,
+    "stimulus": "What time does ___ (sun) set in December?",
+    "answer": "the sun",
+    "accepted": [
+     "the sun"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a sun",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     },
+     {
+      "pattern": "sun",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "How many of them are there here? Could we mean another one?",
+     "ru": "Сколько их здесь? Можно ли иметь в виду другой?",
+     "uz": "Bu yerda u nechta? Boshqasini nazarda tutsa boʻladimi?"
+    },
+    "why": {
+     "en": "There is only one that we can mean, so the sun: What time does the sun set in December?",
+     "ru": "Иметь в виду можно только один, поэтому *the sun*: *What time does the sun set in December?*",
+     "uz": "Faqat bittasini nazarda tutish mumkin, shuning uchun *the sun*: *What time does the sun set in December?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.second-mention.only",
+    "difficulty": 2,
+    "stimulus": "We live on ___ (top floor), and there is no lift.",
+    "answer": "the top floor",
+    "accepted": [
+     "the top floor"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a top floor",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     },
+     {
+      "pattern": "top floor",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "How many of them are there here? Could we mean another one?",
+     "ru": "Сколько их здесь? Можно ли иметь в виду другой?",
+     "uz": "Bu yerda u nechta? Boshqasini nazarda tutsa boʻladimi?"
+    },
+    "why": {
+     "en": "There is only one that we can mean, so the top floor: We live on the top floor, and there is no lift.",
+     "ru": "Иметь в виду можно только один, поэтому *the top floor*: *We live on the top floor, and there is no lift.*",
+     "uz": "Faqat bittasini nazarda tutish mumkin, shuning uchun *the top floor*: *We live on the top floor, and there is no lift.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.second-mention.which",
+    "difficulty": 2,
+    "stimulus": "Where is ___ (milk) that I bought this morning?",
+    "answer": "the milk",
+    "accepted": [
+     "the milk"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a milk",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     },
+     {
+      "pattern": "milk",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Do the other words tell us which one it is?",
+     "ru": "Другие слова объясняют, какой именно?",
+     "uz": "Boshqa soʻzlar aynan qaysi biri ekanini aytadimi?"
+    },
+    "why": {
+     "en": "The sentence tells us which one, so the milk: Where is the milk that I bought this morning?",
+     "ru": "Фраза сама говорит, какой именно, поэтому *the milk*: *Where is the milk that I bought this morning?*",
+     "uz": "Gapning oʻzi qaysi biri ekanini aytadi, shuning uchun *the milk*: *Where is the milk that I bought this morning?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.second-mention.which",
+    "difficulty": 2,
+    "stimulus": "___ (end) of the film was sad.",
+    "answer": "The end",
+    "accepted": [
+     "The end"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "An end",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     },
+     {
+      "pattern": "End",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Do the other words tell us which one it is?",
+     "ru": "Другие слова объясняют, какой именно?",
+     "uz": "Boshqa soʻzlar aynan qaysi biri ekanini aytadimi?"
+    },
+    "why": {
+     "en": "The sentence tells us which one, so The end: The end of the film was sad.",
+     "ru": "Фраза сама говорит, какой именно, поэтому *The end*: *The end of the film was sad.*",
+     "uz": "Gapning oʻzi qaysi biri ekanini aytadi, shuning uchun *The end*: *The end of the film was sad.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.second-mention.which",
+    "difficulty": 2,
+    "stimulus": "Who are ___ (people) at that table?",
+    "answer": "the people",
+    "accepted": [
+     "the people"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a people",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     },
+     {
+      "pattern": "people",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Do the other words tell us which one it is?",
+     "ru": "Другие слова объясняют, какой именно?",
+     "uz": "Boshqa soʻzlar aynan qaysi biri ekanini aytadimi?"
+    },
+    "why": {
+     "en": "The sentence tells us which one, so the people: Who are the people at that table?",
+     "ru": "Фраза сама говорит, какой именно, поэтому *the people*: *Who are the people at that table?*",
+     "uz": "Gapning oʻzi qaysi biri ekanini aytadi, shuning uchun *the people*: *Who are the people at that table?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.second-mention.which",
+    "difficulty": 3,
+    "stimulus": "Timur is ___ (boy) in the red jacket.",
+    "answer": "the boy",
+    "accepted": [
+     "the boy"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "a boy",
+      "misconception": "en.mis.article.a-for-known",
+      "confuses_with": "en.gram.article.first-mention"
+     },
+     {
+      "pattern": "boy",
+      "misconception": "en.mis.article.omission-l1"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Do the other words tell us which one it is?",
+     "ru": "Другие слова объясняют, какой именно?",
+     "uz": "Boshqa soʻzlar aynan qaysi biri ekanini aytadimi?"
+    },
+    "why": {
+     "en": "The sentence tells us which one, so the boy: Timur is the boy in the red jacket.",
+     "ru": "Фраза сама говорит, какой именно, поэтому *the boy*: *Timur is the boy in the red jacket.*",
+     "uz": "Gapning oʻzi qaysi biri ekanini aytadi, shuning uchun *the boy*: *Timur is the boy in the red jacket.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.article.zero-general",
+  "group": "practice-zero-general",
+  "new_misconceptions": [],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "practice.zero-general.all",
+    "difficulty": 1,
+    "stimulus": "My little brother is afraid of ___.",
+    "answer": "dogs",
+    "options": [
+     {
+      "text": "the dogs",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "text": "a dogs",
+      "misconception": "en.mis.article.a-with-plural"
+     }
+    ],
+    "hint": {
+     "en": "Is it about these ones here, or about all of them?",
+     "ru": "Речь об этих, вот здесь, или обо всех вообще?",
+     "uz": "Gap aynan shular haqidami yoki umuman hammasi haqidami?"
+    },
+    "why": {
+     "en": "This is about all of them, so no article: My little brother is afraid of dogs.",
+     "ru": "Речь обо всех вообще, поэтому без артикля: *My little brother is afraid of dogs.*",
+     "uz": "Gap umuman hammasi haqida, shuning uchun artikl yoʻq: *My little brother is afraid of dogs.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.zero-general.all",
+    "difficulty": 1,
+    "stimulus": "___ have four legs.",
+    "answer": "Horses",
+    "options": [
+     {
+      "text": "The horses",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "text": "A horses",
+      "misconception": "en.mis.article.a-with-plural"
+     }
+    ],
+    "hint": {
+     "en": "Is it about these ones here, or about all of them?",
+     "ru": "Речь об этих, вот здесь, или обо всех вообще?",
+     "uz": "Gap aynan shular haqidami yoki umuman hammasi haqidami?"
+    },
+    "why": {
+     "en": "This is about all of them, so no article: Horses have four legs.",
+     "ru": "Речь обо всех вообще, поэтому без артикля: *Horses have four legs.*",
+     "uz": "Gap umuman hammasi haqida, shuning uchun artikl yoʻq: *Horses have four legs.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.zero-general.all",
+    "difficulty": 2,
+    "stimulus": "My aunt collects ___ from all over the world.",
+    "answer": "stamps",
+    "options": [
+     {
+      "text": "the stamps",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "text": "a stamps",
+      "misconception": "en.mis.article.a-with-plural"
+     }
+    ],
+    "hint": {
+     "en": "Is it about these ones here, or about all of them?",
+     "ru": "Речь об этих, вот здесь, или обо всех вообще?",
+     "uz": "Gap aynan shular haqidami yoki umuman hammasi haqidami?"
+    },
+    "why": {
+     "en": "This is about all of them, so no article: My aunt collects stamps from all over the world.",
+     "ru": "Речь обо всех вообще, поэтому без артикля: *My aunt collects stamps from all over the world.*",
+     "uz": "Gap umuman hammasi haqida, shuning uchun artikl yoʻq: *My aunt collects stamps from all over the world.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.zero-general.mass",
+    "difficulty": 1,
+    "stimulus": "___ is good for you. Eat some every day.",
+    "answer": "Fruit",
+    "options": [
+     {
+      "text": "The fruit",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "text": "A fruit",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     }
+    ],
+    "hint": {
+     "en": "Is it this one here, or the thing in general?",
+     "ru": "Речь о том, что вот здесь, или о нём вообще?",
+     "uz": "Gap aynan shu yerdagisi haqidami yoki umumanmi?"
+    },
+    "why": {
+     "en": "This is about fruit in general, and we don't count it, so no article: Fruit is good for you.",
+     "ru": "Речь о *fruit* вообще, и это не считают, поэтому без артикля: *Fruit is good for you.*",
+     "uz": "Gap umuman *fruit* haqida, u sanalmaydi, shuning uchun artikl yoʻq: *Fruit is good for you.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.zero-general.mass",
+    "difficulty": 2,
+    "stimulus": "My father never drinks ___.",
+    "answer": "coffee",
+    "options": [
+     {
+      "text": "the coffee",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "text": "a coffee",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     }
+    ],
+    "hint": {
+     "en": "Is it this one here, or the thing in general?",
+     "ru": "Речь о том, что вот здесь, или о нём вообще?",
+     "uz": "Gap aynan shu yerdagisi haqidami yoki umumanmi?"
+    },
+    "why": {
+     "en": "This is about coffee in general, and we don't count it, so no article: My father never drinks coffee.",
+     "ru": "Речь о *coffee* вообще, и это не считают, поэтому без артикля: *My father never drinks coffee.*",
+     "uz": "Gap umuman *coffee* haqida, u sanalmaydi, shuning uchun artikl yoʻq: *My father never drinks coffee.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.zero-general.idea",
+    "difficulty": 2,
+    "stimulus": "What was your best subject at school? — I was good at ___.",
+    "answer": "history",
+    "options": [
+     {
+      "text": "the history",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "text": "a history",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     }
+    ],
+    "hint": {
+     "en": "Can you count it or point at it? Is it one special case?",
+     "ru": "Это можно посчитать или показать? Это особый случай?",
+     "uz": "Buni sanash yoki koʻrsatish mumkinmi? Bu alohida holatmi?"
+    },
+    "why": {
+     "en": "An idea, a sport or a subject in general takes no article: I was good at history.",
+     "ru": "Понятие, спорт или предмет вообще стоят без артикля: *I was good at history.*",
+     "uz": "Tushuncha, sport yoki fan umuman aytilsa, artikl qoʻyilmaydi: *I was good at history.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.zero-general.idea",
+    "difficulty": 2,
+    "stimulus": "___ is short. Do what you love.",
+    "answer": "Life",
+    "options": [
+     {
+      "text": "The life",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "text": "A life",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     }
+    ],
+    "hint": {
+     "en": "Can you count it or point at it? Is it one special case?",
+     "ru": "Это можно посчитать или показать? Это особый случай?",
+     "uz": "Buni sanash yoki koʻrsatish mumkinmi? Bu alohida holatmi?"
+    },
+    "why": {
+     "en": "An idea, a sport or a subject in general takes no article: Life is short.",
+     "ru": "Понятие, спорт или предмет вообще стоят без артикля: *Life is short.*",
+     "uz": "Tushuncha, sport yoki fan umuman aytilsa, artikl qoʻyilmaydi: *Life is short.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "practice.zero-general.idea",
+    "difficulty": 2,
+    "stimulus": "What is more important for you, ___ or free time?",
+    "answer": "money",
+    "options": [
+     {
+      "text": "the money",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "text": "a money",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     }
+    ],
+    "hint": {
+     "en": "Can you count it or point at it? Is it one special case?",
+     "ru": "Это можно посчитать или показать? Это особый случай?",
+     "uz": "Buni sanash yoki koʻrsatish mumkinmi? Bu alohida holatmi?"
+    },
+    "why": {
+     "en": "An idea, a sport or a subject in general takes no article: What is more important for you, money or free time?",
+     "ru": "Понятие, спорт или предмет вообще стоят без артикля: *What is more important for you, money or free time?*",
+     "uz": "Tushuncha, sport yoki fan umuman aytilsa, artikl qoʻyilmaydi: *What is more important for you, money or free time?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "practice.zero-general.all",
+    "difficulty": 1,
+    "stimulus": "The cats don't like water, but our cat loves it.",
+    "answer": "The cats",
+    "options": [
+     {
+      "text": "like water",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "text": "our cat",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     }
+    ],
+    "hint": {
+     "en": "Is it about these ones here, or about all of them?",
+     "ru": "Речь об этих, вот здесь, или обо всех вообще?",
+     "uz": "Gap aynan shular haqidami yoki umuman hammasi haqidami?"
+    },
+    "why": {
+     "en": "This is about all of them, so no article: Cats don't like water, but our cat loves it.",
+     "ru": "Речь обо всех вообще, поэтому без артикля: *Cats don't like water, but our cat loves it.*",
+     "uz": "Gap umuman hammasi haqida, shuning uchun artikl yoʻq: *Cats don't like water, but our cat loves it.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "practice.zero-general.all",
+    "difficulty": 2,
+    "stimulus": "I like a cars, and my brother likes motorbikes.",
+    "answer": "a cars",
+    "options": [
+     {
+      "text": "my brother",
+      "misconception": "en.mis.article.a-with-plural"
+     },
+     {
+      "text": "motorbikes",
+      "misconception": "en.mis.article.a-with-plural"
+     }
+    ],
+    "hint": {
+     "en": "Is it about these ones here, or about all of them?",
+     "ru": "Речь об этих, вот здесь, или обо всех вообще?",
+     "uz": "Gap aynan shular haqidami yoki umuman hammasi haqidami?"
+    },
+    "why": {
+     "en": "This is about all of them, so no article: I like cars, and my brother likes motorbikes.",
+     "ru": "Речь обо всех вообще, поэтому без артикля: *I like cars, and my brother likes motorbikes.*",
+     "uz": "Gap umuman hammasi haqida, shuning uchun artikl yoʻq: *I like cars, and my brother likes motorbikes.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "practice.zero-general.mass",
+    "difficulty": 2,
+    "stimulus": "My sister doesn't eat the meat, only vegetables and fruit.",
+    "answer": "the meat",
+    "options": [
+     {
+      "text": "My sister",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "text": "only vegetables",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     }
+    ],
+    "hint": {
+     "en": "Is it this one here, or the thing in general?",
+     "ru": "Речь о том, что вот здесь, или о нём вообще?",
+     "uz": "Gap aynan shu yerdagisi haqidami yoki umumanmi?"
+    },
+    "why": {
+     "en": "This is about meat in general, and we don't count it, so no article: My sister doesn't eat meat, only vegetables and fruit.",
+     "ru": "Речь о *meat* вообще, и это не считают, поэтому без артикля: *My sister doesn't eat meat, only vegetables and fruit.*",
+     "uz": "Gap umuman *meat* haqida, u sanalmaydi, shuning uchun artikl yoʻq: *My sister doesn't eat meat, only vegetables and fruit.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "practice.zero-general.idea",
+    "difficulty": 2,
+    "stimulus": "The love is more important than money.",
+    "answer": "The love",
+    "options": [
+     {
+      "text": "more important",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "text": "than money",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     }
+    ],
+    "hint": {
+     "en": "Can you count it or point at it? Is it one special case?",
+     "ru": "Это можно посчитать или показать? Это особый случай?",
+     "uz": "Buni sanash yoki koʻrsatish mumkinmi? Bu alohida holatmi?"
+    },
+    "why": {
+     "en": "An idea, a sport or a subject in general takes no article: Love is more important than money.",
+     "ru": "Понятие, спорт или предмет вообще стоят без артикля: *Love is more important than money.*",
+     "uz": "Tushuncha, sport yoki fan umuman aytilsa, artikl qoʻyilmaydi: *Love is more important than money.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.zero-general.all",
+    "difficulty": 1,
+    "stimulus": "___ (apples) grow on trees.",
+    "answer": "Apples",
+    "accepted": [
+     "Apples"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "The apples",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "An apples",
+      "misconception": "en.mis.article.a-with-plural"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Is it about these ones here, or about all of them?",
+     "ru": "Речь об этих, вот здесь, или обо всех вообще?",
+     "uz": "Gap aynan shular haqidami yoki umuman hammasi haqidami?"
+    },
+    "why": {
+     "en": "This is about all of them, so no article: Apples grow on trees.",
+     "ru": "Речь обо всех вообще, поэтому без артикля: *Apples grow on trees.*",
+     "uz": "Gap umuman hammasi haqida, shuning uchun artikl yoʻq: *Apples grow on trees.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.zero-general.all",
+    "difficulty": 1,
+    "stimulus": "Many children are afraid of ___ (spiders).",
+    "answer": "spiders",
+    "accepted": [
+     "spiders"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "the spiders",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "a spiders",
+      "misconception": "en.mis.article.a-with-plural"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Is it about these ones here, or about all of them?",
+     "ru": "Речь об этих, вот здесь, или обо всех вообще?",
+     "uz": "Gap aynan shular haqidami yoki umuman hammasi haqidami?"
+    },
+    "why": {
+     "en": "This is about all of them, so no article: Many children are afraid of spiders.",
+     "ru": "Речь обо всех вообще, поэтому без артикля: *Many children are afraid of spiders.*",
+     "uz": "Gap umuman hammasi haqida, shuning uchun artikl yoʻq: *Many children are afraid of spiders.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.zero-general.all",
+    "difficulty": 2,
+    "stimulus": "My grandmother grows ___ (roses).",
+    "answer": "roses",
+    "accepted": [
+     "roses"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "the roses",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "a roses",
+      "misconception": "en.mis.article.a-with-plural"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Is it about these ones here, or about all of them?",
+     "ru": "Речь об этих, вот здесь, или обо всех вообще?",
+     "uz": "Gap aynan shular haqidami yoki umuman hammasi haqidami?"
+    },
+    "why": {
+     "en": "This is about all of them, so no article: My grandmother grows roses.",
+     "ru": "Речь обо всех вообще, поэтому без артикля: *My grandmother grows roses.*",
+     "uz": "Gap umuman hammasi haqida, shuning uchun artikl yoʻq: *My grandmother grows roses.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.zero-general.all",
+    "difficulty": 2,
+    "stimulus": "___ (doctors) work long hours in every country.",
+    "answer": "Doctors",
+    "accepted": [
+     "Doctors"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "The doctors",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "A doctors",
+      "misconception": "en.mis.article.a-with-plural"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Is it about these ones here, or about all of them?",
+     "ru": "Речь об этих, вот здесь, или обо всех вообще?",
+     "uz": "Gap aynan shular haqidami yoki umuman hammasi haqidami?"
+    },
+    "why": {
+     "en": "This is about all of them, so no article: Doctors work long hours in every country.",
+     "ru": "Речь обо всех вообще, поэтому без артикля: *Doctors work long hours in every country.*",
+     "uz": "Gap umuman hammasi haqida, shuning uchun artikl yoʻq: *Doctors work long hours in every country.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.zero-general.mass",
+    "difficulty": 1,
+    "stimulus": "We can't live without ___ (water).",
+    "answer": "water",
+    "accepted": [
+     "water"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "the water",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "a water",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Is it this one here, or the thing in general?",
+     "ru": "Речь о том, что вот здесь, или о нём вообще?",
+     "uz": "Gap aynan shu yerdagisi haqidami yoki umumanmi?"
+    },
+    "why": {
+     "en": "This is about water in general, and we don't count it, so no article: We can't live without water.",
+     "ru": "Речь о *water* вообще, и это не считают, поэтому без артикля: *We can't live without water.*",
+     "uz": "Gap umuman *water* haqida, u sanalmaydi, shuning uchun artikl yoʻq: *We can't live without water.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.zero-general.mass",
+    "difficulty": 1,
+    "stimulus": "Is ___ (rice) cheaper than meat?",
+    "answer": "rice",
+    "accepted": [
+     "rice"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "the rice",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "a rice",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Is it this one here, or the thing in general?",
+     "ru": "Речь о том, что вот здесь, или о нём вообще?",
+     "uz": "Gap aynan shu yerdagisi haqidami yoki umumanmi?"
+    },
+    "why": {
+     "en": "This is about rice in general, and we don't count it, so no article: Is rice cheaper than meat?",
+     "ru": "Речь о *rice* вообще, и это не считают, поэтому без артикля: *Is rice cheaper than meat?*",
+     "uz": "Gap umuman *rice* haqida, u sanalmaydi, shuning uchun artikl yoʻq: *Is rice cheaper than meat?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.zero-general.mass",
+    "difficulty": 2,
+    "stimulus": "I love ___ (music). I listen to it every day.",
+    "answer": "music",
+    "accepted": [
+     "music"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "the music",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "a music",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Is it this one here, or the thing in general?",
+     "ru": "Речь о том, что вот здесь, или о нём вообще?",
+     "uz": "Gap aynan shu yerdagisi haqidami yoki umumanmi?"
+    },
+    "why": {
+     "en": "This is about music in general, and we don't count it, so no article: I love music.",
+     "ru": "Речь о *music* вообще, и это не считают, поэтому без артикля: *I love music.*",
+     "uz": "Gap umuman *music* haqida, u sanalmaydi, shuning uchun artikl yoʻq: *I love music.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.zero-general.mass",
+    "difficulty": 2,
+    "stimulus": "___ (cheese) is made from milk.",
+    "answer": "Cheese",
+    "accepted": [
+     "Cheese"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "The cheese",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "A cheese",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Is it this one here, or the thing in general?",
+     "ru": "Речь о том, что вот здесь, или о нём вообще?",
+     "uz": "Gap aynan shu yerdagisi haqidami yoki umumanmi?"
+    },
+    "why": {
+     "en": "This is about cheese in general, and we don't count it, so no article: Cheese is made from milk.",
+     "ru": "Речь о *cheese* вообще, и это не считают, поэтому без артикля: *Cheese is made from milk.*",
+     "uz": "Gap umuman *cheese* haqida, u sanalmaydi, shuning uchun artikl yoʻq: *Cheese is made from milk.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.zero-general.idea",
+    "difficulty": 2,
+    "stimulus": "___ (life) in a village is quieter than in a city.",
+    "answer": "Life",
+    "accepted": [
+     "Life"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "The life",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "A life",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Can you count it or point at it? Is it one special case?",
+     "ru": "Это можно посчитать или показать? Это особый случай?",
+     "uz": "Buni sanash yoki koʻrsatish mumkinmi? Bu alohida holatmi?"
+    },
+    "why": {
+     "en": "An idea, a sport or a subject in general takes no article: Life in a village is quieter than in a city.",
+     "ru": "Понятие, спорт или предмет вообще стоят без артикля: *Life in a village is quieter than in a city.*",
+     "uz": "Tushuncha, sport yoki fan umuman aytilsa, artikl qoʻyilmaydi: *Life in a village is quieter than in a city.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.zero-general.idea",
+    "difficulty": 2,
+    "stimulus": "Young people need ___ (sleep).",
+    "answer": "sleep",
+    "accepted": [
+     "sleep"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "the sleep",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "a sleep",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Can you count it or point at it? Is it one special case?",
+     "ru": "Это можно посчитать или показать? Это особый случай?",
+     "uz": "Buni sanash yoki koʻrsatish mumkinmi? Bu alohida holatmi?"
+    },
+    "why": {
+     "en": "An idea, a sport or a subject in general takes no article: Young people need sleep.",
+     "ru": "Понятие, спорт или предмет вообще стоят без артикля: *Young people need sleep.*",
+     "uz": "Tushuncha, sport yoki fan umuman aytilsa, artikl qoʻyilmaydi: *Young people need sleep.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.zero-general.idea",
+    "difficulty": 3,
+    "stimulus": "___ (football) is the most popular sport in Brazil.",
+    "answer": "Football",
+    "accepted": [
+     "Football"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "The football",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "A football",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Can you count it or point at it? Is it one special case?",
+     "ru": "Это можно посчитать или показать? Это особый случай?",
+     "uz": "Buni sanash yoki koʻrsatish mumkinmi? Bu alohida holatmi?"
+    },
+    "why": {
+     "en": "An idea, a sport or a subject in general takes no article: Football is the most popular sport in Brazil.",
+     "ru": "Понятие, спорт или предмет вообще стоят без артикля: *Football is the most popular sport in Brazil.*",
+     "uz": "Tushuncha, sport yoki fan umuman aytilsa, artikl qoʻyilmaydi: *Football is the most popular sport in Brazil.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "practice.zero-general.idea",
+    "difficulty": 3,
+    "stimulus": "She studies ___ (chemistry) at university.",
+    "answer": "chemistry",
+    "accepted": [
+     "chemistry"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "the chemistry",
+      "misconception": "en.mis.article.the-for-general",
+      "confuses_with": "en.gram.article.second-mention"
+     },
+     {
+      "pattern": "a chemistry",
+      "misconception": "en.mis.noun.a-with-uncountable"
+     }
+    ],
+    "instruction": "instr.gap-fill-article",
+    "hint": {
+     "en": "Can you count it or point at it? Is it one special case?",
+     "ru": "Это можно посчитать или показать? Это особый случай?",
+     "uz": "Buni sanash yoki koʻrsatish mumkinmi? Bu alohida holatmi?"
+    },
+    "why": {
+     "en": "An idea, a sport or a subject in general takes no article: She studies chemistry at university.",
+     "ru": "Понятие, спорт или предмет вообще стоят без артикля: *She studies chemistry at university.*",
+     "uz": "Tushuncha, sport yoki fan umuman aytilsa, artikl qoʻyilmaydi: *She studies chemistry at university.*"
+    }
+   }
+  ]
+ }
+]
