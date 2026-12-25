@@ -1,3 +1,4 @@
+import type { Locale } from "../i18n";
 import { parseJsonValue, type JsonValue } from "../types/json";
 import type {
   AnswerCheckResult,
@@ -161,6 +162,8 @@ export class CoreWorkerClient {
     snapshotJson: string,
     nowMs: number,
     budgetMs: number,
+    lang: Locale,
+    seed: number,
   ): Promise<PlanSessionResult> {
     return this.#call({
       id: this.#id(),
@@ -169,6 +172,8 @@ export class CoreWorkerClient {
       snapshotJson,
       nowMs,
       budgetMs,
+      lang,
+      seed,
     });
   }
 
@@ -177,6 +182,7 @@ export class CoreWorkerClient {
     snapshotJson: string,
     planJson: string,
     nowMs: number,
+    seed: number,
   ): Promise<NextItemResult> {
     return this.#call({
       id: this.#id(),
@@ -185,6 +191,7 @@ export class CoreWorkerClient {
       snapshotJson,
       planJson,
       nowMs,
+      seed,
     });
   }
 

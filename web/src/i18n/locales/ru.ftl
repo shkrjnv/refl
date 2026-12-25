@@ -170,8 +170,8 @@ today-route-eyebrow = Маршрут на сегодня
 today-route-title = Сегодняшний маршрут
 today-route-body = Короткое повторение, одно новое правило и практика всех трёх видов заданий.
 today-level = Уровень
-today-articles-eyebrow = Артикли
-today-articles-title = Освоение артиклей
+today-articles-eyebrow = Правила
+today-articles-title = Правила уровня
 today-open-stats = Открыть прогресс
 today-articles-count = { $count } правил
 today-kc-mastered = Освоено
@@ -195,11 +195,12 @@ lesson-answer-placeholder = Введите ответ
 lesson-answer-label = Ваш ответ
 lesson-check = Проверить
 lesson-explanation-eyebrow = Правило
-lesson-pretest-note = Этот ответ уже в локальном журнале. Объяснение ниже опирается на него.
+lesson-pretest-note = Сначала попробуй сам. Объяснение ниже разберёт именно эту фразу.
 lesson-got-it = Понятно
 lesson-answer-correct = Верно
 lesson-answer-wrong = Не совсем
 lesson-correct-answer = Правильный ответ: { $answer }
+lesson-error-here = Ошибка здесь: { $answer }
 lesson-next = Дальше
 lesson-start-failed = Не удалось подготовить занятие. Проверьте локальное ядро и попробуйте снова.
 
@@ -215,31 +216,31 @@ summary-mastered = Освоено
 summary-none-mastered = Нового освоения пока нет
 summary-practiced = Практика
 summary-practiced-title = Что затронуло занятие
-summary-none-practiced = Ни одного KC не записано.
-summary-opened = Новые KC: { $kcs }
+summary-none-practiced = В этом занятии правил не было.
+summary-opened = Новые правила: { $kcs }
 summary-done = Вернуться к «Сегодня»
 
 stats-eyebrow = Прогресс
-stats-title = Что знает модель
-stats-articles = Артикли
+stats-title = Что ты уже знаешь
+stats-articles = Правила
 stats-mastered = Освоено правил
-stats-mastered-note = { $total } правил артиклей в маршруте
+stats-mastered-note = всего правил: { $total }
 stats-where = Откуда это число?
-stats-where-mastered = KC считается освоенным, когда критерий освоения модели удерживался хотя бы на одном событии. Число читается из свёрнутого локального состояния, а не из отдельного списка.
+stats-where-mastered = Правило освоено, если ты уверенно и быстро отвечаешь по нему и сам вводишь верную форму.
 stats-memory = В памяти
 stats-memory-note = Средняя прочность памяти: { $days } дн.
 stats-memory-empty = Данных о памяти пока нет.
-stats-where-memory = Модель памяти хранит, как долго правило, вероятно, останется свежим после успешного повторения. Среднее — краткая сводка; полная история ответов остаётся в локальном журнале.
+stats-where-memory = Сколько дней правило в среднем продержится в памяти после верного повторения.
 stats-calibration = Точность прогноза
 stats-calibration-empty = Прогнозов пока недостаточно.
 stats-calibration-note = Прогноз и результат сравниваются по каждому ответу.
-stats-where-calibration = Каждый ответ хранит прогноз модели и фактический вердикт. Калибровка сравнивает предсказанную вероятность с долей верных ответов; для показа нужно достаточно ответов.
+stats-where-calibration = Перед каждым заданием refl прикидывает, справишься ли ты. Здесь видно, как часто он угадывает. Нужно несколько десятков ответов.
 stats-kc-eyebrow = Правила артиклей
 stats-kc-title = Пять компонентов знания
 
 profile-eyebrow = Профиль
 profile-title = Профиль и настройки
-profile-local = Локальный ученик
+profile-local = Без аккаунта
 profile-learner = Ученик
 profile-body = Профиль хранится на этом устройстве и синхронизируется событиями. Иелла и маршрут опираются на одно локальное состояние.
 profile-linked = Привязанный вход
@@ -304,7 +305,11 @@ palette-burgundy = Бургундская студия
 palette-burgundy-note = Глубокий красно-бордовый фетр, бордовые чернила и тёплая латунь.
 palette-cream-paper = Кремовая бумага
 palette-cream-paper-note = Кремовая бумага, ризо-бирюза и флуоресцентный розовый сигнал.
-today-streak = { $days } дней подряд
+today-streak = { $days ->
+    [one] { $days } день подряд
+    [few] { $days } дня подряд
+   *[other] { $days } дней подряд
+}
 auth-code-group = Шестизначный код входа
 auth-code-digit = Цифра { $index }
 auth-iella-hello = Поздороваться с Иеллой
@@ -364,11 +369,15 @@ profile-memory-note = Средняя прочность памяти: { $days } 
 profile-retention = { $percent }% в памяти
 profile-reviews = Всего повторений
 profile-reviews-note = Ответы сохранены в вашей локальной истории обучения.
-profile-streak-short = дней подряд
+profile-streak-short = { $days ->
+    [one] день подряд
+    [few] дня подряд
+   *[other] дней подряд
+}
 profile-milestones = Вехи
 profile-milestones-note = Небольшие доказательства движения маршрута из локального состояния.
 profile-milestone-first-answer = Первый ответ
-profile-milestone-first-answer-note = Один ответ уже в локальном журнале.
+profile-milestone-first-answer-note = Первый ответ записан.
 profile-milestone-memory = Память началась
 profile-milestone-memory-note = Модель памяти хранит прочность хотя бы одного правила.
 profile-milestone-mastery = Первое освоение
@@ -435,7 +444,7 @@ progress-target = Цель { $percent }%
 progress-mastery-kicker = Траектория освоения
 progress-mastery-title = Прогресс по уровням CEFR
 progress-mastery-chart = Прогресс освоения по уровням CEFR
-progress-chart-empty = Данных модели пока нет.
+progress-chart-empty = Ответь на несколько заданий, и здесь появится график.
 progress-skills-kicker = Состав навыков
 progress-skills-title = Распределение по доменам
 progress-misconceptions-kicker = Модель ошибок
@@ -642,7 +651,11 @@ today-private-notes-title = Заметки на сегодня
 vocab-eyebrow = Слова
 vocab-title = Словарь
 vocab-note = { $count } слов из курса и вашего списка.
-vocab-review-start = Повторить { $count } к сроку
+vocab-review-start = { $count ->
+    [one] Повторить { $count } слово
+    [few] Повторить { $count } слова
+   *[other] Повторить { $count } слов
+}
 vocab-search-label = Найти слово
 # review = draft: на вычитку Hara.
 vocab-search-placeholder = Слово или перевод

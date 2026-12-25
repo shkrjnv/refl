@@ -215,13 +215,13 @@ export function PlacementScreen({
               : Math.round((view.answered / view.planned) * 100)
           }
           label={t("placement-progress", {
-            answered: view.answered,
+            answered: Math.min(view.answered + 1, view.planned),
             planned: view.planned,
           })}
         />
         <span>
           {t("placement-progress", {
-            answered: view.answered,
+            answered: Math.min(view.answered + 1, view.planned),
             planned: view.planned,
           })}
         </span>
@@ -243,8 +243,14 @@ export function PlacementScreen({
           disabled={busy}
           selected={selected}
           text={text}
-          onSelect={setSelected}
-          onText={setText}
+          onSelect={(canonicalIndex) => {
+            runner.noteChoice();
+            setSelected(canonicalIndex);
+          }}
+          onText={(value) => {
+            runner.noteText(value);
+            setText(value);
+          }}
         />
         <Button
           type="button"

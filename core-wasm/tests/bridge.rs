@@ -209,11 +209,14 @@ fn stateful_plan_and_placement_methods_are_available() {
         &snapshot,
         1_700_000_000_000.0,
         1_500_000.0,
+        "en",
+        7.0,
     ))
     .unwrap();
     let plan_json = plan["plan"].to_string();
-    let stateful = session.plan_next(&plan_json, 1_700_000_000_000.0);
-    let stateless = refl_core_wasm::next_item(&bundle, &snapshot, &plan_json, 1_700_000_000_000.0);
+    let stateful = session.plan_next(&plan_json, 1_700_000_000_000.0, 7.0);
+    let stateless =
+        refl_core_wasm::next_item(&bundle, &snapshot, &plan_json, 1_700_000_000_000.0, 7.0);
     assert_eq!(stateful, stateless);
 
     let placement = json!({
@@ -356,6 +359,8 @@ fn plan_session_returns_a_plan_and_issued_decision() {
         &state["snapshot"].to_string(),
         1_700_000_000_000.0,
         1_500_000.0,
+        "en",
+        7.0,
     ))
     .unwrap();
     assert_eq!(session["plan"]["budget"], json!("twenty_five"));
@@ -611,6 +616,8 @@ fn the_planner_history_and_the_fold_key_travel_with_the_snapshot() {
         &all["snapshot"].to_string(),
         1_800_000_000_000.0,
         900_000.0,
+        "en",
+        7.0,
     ))
     .unwrap();
     assert_eq!(&plan["plan"]["history"], history);

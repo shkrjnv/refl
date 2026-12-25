@@ -454,7 +454,7 @@ export function ProfileScreen({
                   <span className="profile-stat-note">{t("profile-reviews-note")}</span>
                   <div className="profile-review-meta">
                     <span>
-                      <strong>{streak}</strong> {t("profile-streak-short")}
+                      <strong>{streak}</strong> {t("profile-streak-short", { days: streak })}
                     </span>
                     <span className="meta-separator" aria-hidden="true">
                       ·

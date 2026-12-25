@@ -33,7 +33,7 @@ describe("CoreWorkerClient content transfer", () => {
   it("sends the bundle and lexicon once while they stay the same", async () => {
     const { core, worker } = client();
     await core.foldState("BUNDLE", "LEXICON", null, []);
-    await core.planSession("BUNDLE", "{}", 1, 600_000);
+    await core.planSession("BUNDLE", "{}", 1, 600_000, "en", 1);
     await core.checkAnswer("BUNDLE", "LEXICON", {}, {}, 10);
 
     expect(worker.sent[0]).toMatchObject({ bundleJson: "BUNDLE", lexiconJson: "LEXICON" });
@@ -44,9 +44,9 @@ describe("CoreWorkerClient content transfer", () => {
 
   it("sends the text again when the content changes", async () => {
     const { core, worker } = client();
-    await core.planSession("V1", "{}", 1, 600_000);
-    await core.planSession("V2", "{}", 1, 600_000);
-    await core.planSession("V2", "{}", 1, 600_000);
+    await core.planSession("V1", "{}", 1, 600_000, "en", 1);
+    await core.planSession("V2", "{}", 1, 600_000, "en", 1);
+    await core.planSession("V2", "{}", 1, 600_000, "en", 1);
 
     expect(worker.sent[0]).toMatchObject({ bundleJson: "V1" });
     expect(worker.sent[1]).toMatchObject({ bundleJson: "V2" });
@@ -55,7 +55,7 @@ describe("CoreWorkerClient content transfer", () => {
 
   it("never strips the bundle from a compatibility check", async () => {
     const { core, worker } = client();
-    await core.planSession("BUNDLE", "{}", 1, 600_000);
+    await core.planSession("BUNDLE", "{}", 1, 600_000, "en", 1);
     await core.checkBundleCompatibility("BUNDLE");
     expect(worker.sent[1]).toMatchObject({ bundleJson: "BUNDLE" });
   });
@@ -63,8 +63,8 @@ describe("CoreWorkerClient content transfer", () => {
   it("resends the content after a failed post", async () => {
     const { core, worker } = client();
     worker.failNext = true;
-    await expect(core.planSession("BUNDLE", "{}", 1, 600_000)).rejects.toThrow();
-    await core.planSession("BUNDLE", "{}", 1, 600_000);
+    await expect(core.planSession("BUNDLE", "{}", 1, 600_000, "en", 1)).rejects.toThrow();
+    await core.planSession("BUNDLE", "{}", 1, 600_000, "en", 1);
     expect(worker.sent[0]).toMatchObject({ bundleJson: "BUNDLE" });
   });
 });

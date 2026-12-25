@@ -6,13 +6,13 @@
 
 use refl_core::book::{Book, coverage};
 use refl_core::bundle::{BUNDLE_FORMAT_VERSION, Bundle};
-use refl_core::event::{CURRENT_SCHEMA_VERSION, Decoded, Response, decode_event};
-use refl_core::ids::{ItemRef, SubjectId};
+use refl_core::event::{CURRENT_SCHEMA_VERSION, Decoded, EventPayload, Response, decode_event};
+use refl_core::ids::{ExplanationId, ItemRef, SubjectId};
 use refl_core::kind::{CheckCtx, CheckOutcome, Compiled, ItemKind};
 use refl_core::lexicon::Lexicon;
 use refl_core::model::fold_version::{FOLD_INPUTS_FORMAT, fold_version};
 use refl_core::model::{
-    Families, FoldCtx, KnowledgeModel, LearnerModel, Profile, State, event_id, replay,
+    Applied, Families, FoldCtx, KnowledgeModel, LearnerModel, Profile, State, event_id, replay,
 };
 use refl_core::placement::{self, Placement, PlacementNext};
 use refl_core::plan::{
@@ -110,6 +110,28 @@ struct Carried {
     /// top keep it.
     fold_key: Option<String>,
     planner_history: History,
+    /// Seconds spent on each explanation, for the learner's reading speed.
+    explanation_views: Vec<(ExplanationId, u32)>,
+}
+
+impl Carried {
+    fn record(&mut self, bundle: &Bundle, event: &Decoded) {
+        self.planner_history.record(bundle, event);
+        if let Decoded::Known(known) = event
+            && let EventPayload::ExplanationViewed {
+                explanation,
+                seconds,
+                ..
+            } = &known.payload
+        {
+            self.explanation_views.push((explanation.clone(), *seconds));
+        }
+    }
+
+    fn reading_speed(&self, bundle: &Bundle, params: &Params) -> ReadingSpeed {
+        let views = self.explanation_views.iter();
+        ReadingSpeed::from_views(bundle, params, views.map(|(id, seconds)| (id, *seconds)))
+    }
 }
 
 fn parse_carried(json: &str) -> Result<Carried, BridgeError> {
@@ -338,21 +360,26 @@ fn fold_with(
     };
     let mut events = parse_events(events_json)?;
     let model = KnowledgeModel::default();
+    // What the fold made of the last answer: the planner adapts to it.
+    let mut answer = None;
     let state = match snapshot {
         None => replay(&model, &Profile::default(), bundle, &events),
         Some(mut state) => {
             events.sort_by(|a, b| event_id(a).cmp(event_id(b)));
             let context = FoldCtx::new(bundle, families);
             for event in &events {
-                model
+                let applied = model
                     .apply(&mut state, event, &context)
                     .map_err(|reason| BridgeError::new("needs_replay", format!("{reason:?}")))?;
+                if let Applied::Answer(outcome) = applied {
+                    answer = Some(json!({ "correct": outcome.correct, "rapid": outcome.rapid }));
+                }
             }
             state
         }
     };
     for event in &events {
-        carried.planner_history.record(bundle, event);
+        carried.record(bundle, event);
     }
     Ok(json!({
         "snapshot": snapshot_value(&state, &carried)?,
@@ -360,6 +387,7 @@ fn fold_with(
         "state_hash": state.hash(),
         "incomplete": state.incomplete,
         "last_event_id": to_value(&state.position)?,
+        "answer": answer,
     }))
 }
 
@@ -424,7 +452,7 @@ impl WasmSession {
                 "event precedes the loaded snapshot; replay the full log",
             ));
         }
-        self.carried.planner_history.record(&self.bundle, &event);
+        self.carried.record(&self.bundle, &event);
         self.log.push(event);
         if older {
             self.replay_log();
@@ -505,11 +533,18 @@ impl WasmSession {
         export(result)
     }
 
-    pub fn plan_next(&self, plan_json: &str, now_ms: f64) -> String {
+    pub fn plan_next(&self, plan_json: &str, now_ms: f64, seed: f64) -> String {
         let result = (|| {
             let plan = parse_plan(plan_json)?;
             let now = timestamp(now_ms)?;
-            next_value(&self.bundle, &self.state, &plan, now)
+            next_value(
+                &self.bundle,
+                &self.state,
+                &self.carried,
+                &plan,
+                now,
+                parse_seed(seed)?,
+            )
         })();
         export(result)
     }
@@ -547,14 +582,31 @@ fn js_error(error: &BridgeError) -> JsValue {
     JsValue::from_str(&format!("{}: {}", error.code, error.message))
 }
 
+/// A seed drawn by the client: the core has no source of randomness.
+#[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)] // checked below
+fn parse_seed(seed: f64) -> Result<Seed, BridgeError> {
+    let whole = seed.is_finite() && seed >= 0.0 && seed.fract() == 0.0;
+    whole
+        .then_some(seed as u64)
+        .and_then(Seed::new)
+        .ok_or_else(|| BridgeError::new("invalid_seed", "the seed is not a safe integer"))
+}
+
+fn parse_lang(lang: &str) -> Result<Lang, BridgeError> {
+    serde_json::from_value(Value::String(lang.to_owned()))
+        .map_err(|error| BridgeError::json(&error, "invalid_lang"))
+}
+
 fn plan(
     bundle_json: &str,
     snapshot_json: &str,
     now_ms: f64,
     budget_ms: f64,
+    lang: &str,
+    seed: f64,
 ) -> Result<Value, BridgeError> {
     let bundle = parse_bundle(bundle_json)?;
-    plan_with(&bundle, snapshot_json, now_ms, budget_ms)
+    plan_with(&bundle, snapshot_json, now_ms, budget_ms, lang, seed)
 }
 
 fn plan_with(
@@ -562,27 +614,50 @@ fn plan_with(
     snapshot_json: &str,
     now_ms: f64,
     budget_ms: f64,
+    lang: &str,
+    seed: f64,
 ) -> Result<Value, BridgeError> {
     let state = parse_state(snapshot_json)?;
     let now = timestamp(now_ms)?;
     let budget = budget(budget_ms)?;
     let model = KnowledgeModel::default();
     let params = Params::default();
-    let reading_speed = ReadingSpeed::default();
-    let history = parse_carried(snapshot_json)?.planner_history;
-    let plan_seed =
-        Seed::new(0).ok_or_else(|| BridgeError::new("invalid_seed", "seed is unsafe"))?;
+    let carried = parse_carried(snapshot_json)?;
+    let reading_speed = carried.reading_speed(bundle, &params);
     let planner = Planner::new(&model, bundle, &params, &reading_speed);
-    let session = planner.build_session(&state, &history, now, budget, Lang::En, plan_seed);
+    let session = planner.build_session(
+        &state,
+        &carried.planner_history,
+        now,
+        budget,
+        parse_lang(lang)?,
+        parse_seed(seed)?,
+    );
     Ok(json!({
         "plan": to_value(&session.plan)?,
-        "issued": to_value(&session.issued)?,
+        "issued": session.issued.map(EventPayload::PlanIssued),
     }))
 }
 
+/// `lang` is the interface language; `seed` decides between equally good
+/// topics and is written into the issued decision (docs/11).
 #[wasm_bindgen]
-pub fn plan_session(bundle_json: &str, snapshot_json: &str, now_ms: f64, budget_ms: f64) -> String {
-    export(plan(bundle_json, snapshot_json, now_ms, budget_ms))
+pub fn plan_session(
+    bundle_json: &str,
+    snapshot_json: &str,
+    now_ms: f64,
+    budget_ms: f64,
+    lang: &str,
+    seed: f64,
+) -> String {
+    export(plan(
+        bundle_json,
+        snapshot_json,
+        now_ms,
+        budget_ms,
+        lang,
+        seed,
+    ))
 }
 
 fn parse_placement(json: &str) -> Result<Placement, BridgeError> {
@@ -792,14 +867,16 @@ pub fn book_coverage(book_json: &str, snapshot_json: &str, now_ms: f64) -> Strin
 fn next_value(
     bundle: &Bundle,
     state: &State,
+    carried: &Carried,
     plan: &Plan,
     now: Timestamp,
+    seed: Seed,
 ) -> Result<Value, BridgeError> {
     let model = KnowledgeModel::default();
     let params = Params::default();
-    let reading_speed = ReadingSpeed::default();
+    let reading_speed = carried.reading_speed(bundle, &params);
     let planner = Planner::new(&model, bundle, &params, &reading_speed);
-    match planner.next_item(state, plan, &plan.history, now, plan.seed) {
+    match planner.next_item(state, plan, &carried.planner_history, now, seed) {
         Next::Lesson { kc, explanation } => Ok(json!({
             "kind": "lesson",
             "kc": kc,
@@ -809,7 +886,7 @@ fn next_value(
             "kind": "item",
             "item": to_value(&choice.item)?,
             "slot": choice.slot,
-            "issued": to_value(&choice.issued)?,
+            "issued": EventPayload::PlanIssued(choice.issued),
             "context": to_value(&choice.context)?,
         })),
         Next::Finished { end } => Ok(json!({
@@ -824,9 +901,10 @@ fn next(
     snapshot_json: &str,
     plan_json: &str,
     now_ms: f64,
+    seed: f64,
 ) -> Result<Value, BridgeError> {
     let bundle = parse_bundle(bundle_json)?;
-    next_with(&bundle, snapshot_json, plan_json, now_ms)
+    next_with(&bundle, snapshot_json, plan_json, now_ms, seed)
 }
 
 fn next_with(
@@ -834,16 +912,26 @@ fn next_with(
     snapshot_json: &str,
     plan_json: &str,
     now_ms: f64,
+    seed: f64,
 ) -> Result<Value, BridgeError> {
     let state = parse_state(snapshot_json)?;
+    let carried = parse_carried(snapshot_json)?;
     let plan = parse_plan(plan_json)?;
     let now = timestamp(now_ms)?;
-    next_value(bundle, &state, &plan, now)
+    next_value(bundle, &state, &carried, &plan, now, parse_seed(seed)?)
 }
 
+/// `seed` decides between equally good items and is written into the issued
+/// decision (docs/11).
 #[wasm_bindgen]
-pub fn next_item(bundle_json: &str, snapshot_json: &str, plan_json: &str, now_ms: f64) -> String {
-    export(next(bundle_json, snapshot_json, plan_json, now_ms))
+pub fn next_item(
+    bundle_json: &str,
+    snapshot_json: &str,
+    plan_json: &str,
+    now_ms: f64,
+    seed: f64,
+) -> String {
+    export(next(bundle_json, snapshot_json, plan_json, now_ms, seed))
 }
 
 #[derive(Debug, Deserialize)]
@@ -905,13 +993,18 @@ fn replan_with(
     let now = timestamp(now_ms)?;
     let model = KnowledgeModel::default();
     let params = Params::default();
-    let reading_speed = ReadingSpeed::default();
+    let reading_speed = parse_carried(snapshot_json)?.reading_speed(bundle, &params);
     let planner = Planner::new(&model, bundle, &params, &reading_speed);
     let adapted = planner.adapt(&state, &plan, &outcome.into(), now);
+    let decisions: Vec<EventPayload> = adapted
+        .issued
+        .into_iter()
+        .map(EventPayload::PlanIssued)
+        .collect();
     Ok(json!({
         "plan": to_value(&adapted.plan)?,
         "rule": to_value(&adapted.rule)?,
-        "issued": to_value(&adapted.issued)?,
+        "issued": decisions,
     }))
 }
 
@@ -1084,13 +1177,39 @@ impl CoreContext {
     }
 
     /// Same result as [`plan_session`].
-    pub fn plan_session(&self, snapshot_json: &str, now_ms: f64, budget_ms: f64) -> String {
-        export(plan_with(&self.bundle, snapshot_json, now_ms, budget_ms))
+    pub fn plan_session(
+        &self,
+        snapshot_json: &str,
+        now_ms: f64,
+        budget_ms: f64,
+        lang: &str,
+        seed: f64,
+    ) -> String {
+        export(plan_with(
+            &self.bundle,
+            snapshot_json,
+            now_ms,
+            budget_ms,
+            lang,
+            seed,
+        ))
     }
 
     /// Same result as [`next_item`].
-    pub fn next_item(&self, snapshot_json: &str, plan_json: &str, now_ms: f64) -> String {
-        export(next_with(&self.bundle, snapshot_json, plan_json, now_ms))
+    pub fn next_item(
+        &self,
+        snapshot_json: &str,
+        plan_json: &str,
+        now_ms: f64,
+        seed: f64,
+    ) -> String {
+        export(next_with(
+            &self.bundle,
+            snapshot_json,
+            plan_json,
+            now_ms,
+            seed,
+        ))
     }
 
     /// Same result as [`replan_session`].

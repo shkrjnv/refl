@@ -24,7 +24,11 @@ function renderScreen(
   onSubmit: (response: unknown) => Promise<PlacementView>,
   onComplete = vi.fn(),
 ) {
-  const runner = { submit: vi.fn(onSubmit) } as unknown as PlacementRunner;
+  const runner = {
+    submit: vi.fn(onSubmit),
+    noteText: vi.fn(),
+    noteChoice: vi.fn(),
+  } as unknown as PlacementRunner;
   const view: PlacementView = {
     phase: "item",
     item: itemView(),

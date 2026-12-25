@@ -389,3 +389,21 @@
 .rt-wrong .rt-key {
   background: var(--danger-surface);
 }
+
+/* A session takes the whole screen: nothing to press but the task and the exit
+   (docs/08, "Спокойный экран задания"). */
+.studio-shell[data-focus][data-nav-position] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.studio-shell[data-focus][data-nav-position] .studio-sidebar,
+.studio-shell[data-focus][data-nav-position] .studio-topbar,
+.studio-shell[data-focus][data-nav-position] .mobile-dock {
+  display: none;
+}
+
+/* The placement check is shown outside the shell and brings its own margins. */
+#root > .lesson-screen {
+  padding: 16px 16px
+    max(16px, env(safe-area-inset-bottom));
+}

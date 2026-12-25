@@ -160,6 +160,7 @@ export class SyncEngine {
       const incoming = await this.#handleIncoming(
         response.events,
         snapshotPosition,
+        new Set(accepted),
       );
       received += incoming.received;
       needsFullReplay = needsFullReplay || incoming.needsFullReplay;
@@ -202,6 +203,7 @@ export class SyncEngine {
   async #handleIncoming(
     events: JsonValue[],
     snapshotPosition: string | null,
+    own: ReadonlySet<string>,
   ): Promise<IncomingOutcome> {
     let needsFullReplay = false;
     let received = 0;
@@ -247,7 +249,13 @@ export class SyncEngine {
           await this.#storage.rememberThemeSelection(selection);
         }
       }
-      if (snapshotPosition !== null && eventId <= snapshotPosition) {
+      // The server returns what it has just accepted from this device, and
+      // the snapshot holds it already.
+      if (
+        snapshotPosition !== null &&
+        eventId <= snapshotPosition &&
+        !own.has(eventId)
+      ) {
         needsFullReplay = true;
       }
     }

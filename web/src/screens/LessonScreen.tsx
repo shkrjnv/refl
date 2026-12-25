@@ -258,6 +258,21 @@ export function LessonScreen({
           ? t("lesson-summary")
           : t("lesson-practice");
 
+  const choose = (canonicalIndex: number) => {
+    runner.noteChoice();
+    setSelected(canonicalIndex);
+  };
+  const type = (value: string) => {
+    runner.noteText(value);
+    setText(value);
+  };
+  const toggleHint = () => {
+    if (!hintOpen) {
+      runner.noteHint();
+    }
+    setHintOpen(!hintOpen);
+  };
+
   const submit = async () => {
     if (!item || busy) {
       return;
@@ -283,8 +298,6 @@ export function LessonScreen({
           : await runner.submitAnswer(response);
       setView(next);
       setHintOpen(false);
-      if (next.feedback) {
-      }
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : t("common-unknown-error"));
     } finally {
@@ -367,12 +380,6 @@ export function LessonScreen({
           }
           label={t("lesson-progress-label")}
         />
-        <span>
-          {t("lesson-progress", {
-            answered: view.answered,
-            planned: view.planned,
-          })}
-        </span>
       </div>
 
       {error ? (
@@ -388,7 +395,7 @@ export function LessonScreen({
             <button
               type="button"
               className="hint-toggle"
-              onClick={() => setHintOpen((open) => !open)}
+              onClick={toggleHint}
             >
               <StudioIcon name="spark" size={15} />
               {t("lesson-hint")}
@@ -401,7 +408,7 @@ export function LessonScreen({
               className="answer-input"
               value={text}
               disabled={busy}
-              onChange={(event) => setText(event.target.value)}
+              onChange={(event) => type(event.target.value)}
               placeholder={t("lesson-answer-placeholder")}
               aria-label={t("lesson-answer-label")}
             />
@@ -410,14 +417,14 @@ export function LessonScreen({
               view={item}
               disabled={busy}
               selected={selected}
-              onSelect={setSelected}
+              onSelect={choose}
             />
           ) : (
             <ChoiceInput
               view={item}
               disabled={busy}
               selected={selected}
-              onSelect={setSelected}
+              onSelect={choose}
             />
           )}
           <Button
@@ -474,7 +481,7 @@ export function LessonScreen({
             <button
               type="button"
               className="hint-toggle"
-              onClick={() => setHintOpen((open) => !open)}
+              onClick={toggleHint}
             >
               {t("lesson-hint")}
             </button>
@@ -486,7 +493,7 @@ export function LessonScreen({
               className="answer-input"
               value={text}
               disabled={busy}
-              onChange={(event) => setText(event.target.value)}
+              onChange={(event) => type(event.target.value)}
               placeholder={t("lesson-answer-placeholder")}
               aria-label={t("lesson-answer-label")}
             />
@@ -495,14 +502,14 @@ export function LessonScreen({
               view={item}
               disabled={busy}
               selected={selected}
-              onSelect={setSelected}
+              onSelect={choose}
             />
           ) : (
             <ChoiceInput
               view={item}
               disabled={busy}
               selected={selected}
-              onSelect={setSelected}
+              onSelect={choose}
             />
           )}
           <Button
@@ -545,7 +552,7 @@ export function LessonScreen({
           ) : null}
           {!view.feedback.correct ? (
             <p className="feedback-answer">
-              {t("lesson-correct-answer", {
+              {t(item?.kind === "find_error" ? "lesson-error-here" : "lesson-correct-answer", {
                 answer: view.feedback.correctAnswer,
               })}
             </p>

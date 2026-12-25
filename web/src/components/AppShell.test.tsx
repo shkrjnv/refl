@@ -138,6 +138,14 @@ describe("adaptive studio shell", () => {
     expect(routes).toEqual(["profile"]);
   });
 
+  it("gives a session the whole screen", () => {
+    const { container, unmount } = renderShell("left", undefined, "lesson");
+    expect(container.querySelector(".studio-shell")?.hasAttribute("data-focus")).toBe(true);
+    unmount();
+    const today = renderShell("left").container.querySelector(".studio-shell");
+    expect(today?.hasAttribute("data-focus")).toBe(false);
+  });
+
   it("docks the primary navigation left, right, or bottom", () => {
     for (const position of ["left", "right", "bottom"] as const) {
       const { container, unmount } = renderShell(position);

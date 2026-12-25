@@ -15,7 +15,8 @@ import { isJsonObject, type JsonObject, type JsonValue } from "../types/json";
 import { ClientClock } from "../sync/uuidv7";
 import { buildItemView, type ItemView } from "./item";
 import type { PrototypeContent } from "./content";
-import type { SessionGate } from "./session";
+import { buildEvent, type SessionGate } from "./session";
+import { AnswerTimer, timingFields, type AnswerTiming, type TimedPage } from "./timing";
 
 export interface LessonCore {
   coreInfo(): Promise<CoreInfo>;
@@ -24,12 +25,15 @@ export interface LessonCore {
     snapshotJson: string,
     nowMs: number,
     budgetMs: number,
+    lang: Locale,
+    seed: number,
   ): Promise<PlanSessionResult>;
   nextItem(
     bundleJson: string,
     snapshotJson: string,
     planJson: string,
     nowMs: number,
+    seed: number,
   ): Promise<NextItemResult>;
   replanSession(
     bundleJson: string,
@@ -107,15 +111,33 @@ export interface LessonRunnerOptions {
   budgetMs?: number;
   sessionId?: string;
   gate?: SessionGate;
+  page?: TimedPage;
+  /** Seeds of the planner's draws. */
+  seed?: () => number;
 }
 
 interface AnswerLog {
   view: ItemView;
   response: JsonValue;
   result: AnswerCheckResult;
+  /** The model took it for a guess: too fast to have read the task. */
+  rapid: boolean;
 }
 
 const DEFAULT_BUDGET_MS = 25 * 60 * 1000;
+
+/** 53 random bits: every safe integer from 0. */
+export function randomSeed(): number {
+  const [high = 0, low = 0] = crypto.getRandomValues(new Uint32Array(2));
+  return (high >>> 11) * 2 ** 32 + low;
+}
+
+/** The planner's decisions, ready to be logged (docs/11, «Лог решений»). */
+function decisionsOf(issued: JsonValue): JsonObject[] {
+  return (Array.isArray(issued) ? issued : [issued])
+    .filter(isJsonObject)
+    .filter((decision) => decision["type"] === "plan_issued");
+}
 
 export function verdictOf(result: AnswerCheckResult): string {
   return result.kind === "checked" ? result.verdict : "unrecognized";
@@ -150,12 +172,16 @@ export class LessonRunner {
   readonly #budgetMs: number;
   readonly #sessionId: string;
   readonly #gate: SessionGate | undefined;
+  readonly #timer: AnswerTimer;
+  readonly #seed: () => number;
+  /** Decisions made and not yet written: they go with the next event. */
+  #decisions: JsonObject[] = [];
+  #hints = 0;
   #coreInfo: CoreInfo | null = null;
   #plan: JsonValue | null = null;
   #planJson = "";
   #stateJson = "";
   #startedAt = 0;
-  #shownAt = 0;
   #phase: LessonPhase = "practice";
   #answerContext: AnswerContext = "practice";
   #item: ItemView | null = null;
@@ -175,6 +201,8 @@ export class LessonRunner {
     this.#budgetMs = options.budgetMs ?? DEFAULT_BUDGET_MS;
     this.#sessionId = options.sessionId ?? this.#clock.nextEventId();
     this.#gate = options.gate;
+    this.#timer = new AnswerTimer(options.page);
+    this.#seed = options.seed ?? randomSeed;
   }
 
   view(): LessonView {
@@ -214,7 +242,10 @@ export class LessonRunner {
         this.#stateJson,
         this.#startedAt,
         this.#budgetMs,
+        this.#locale,
+        this.#seed(),
       );
+      this.#decisions = decisionsOf(plan.issued);
       this.#plan = plan.plan;
       this.#planJson = JSON.stringify(plan.plan);
       await this.#advance();
@@ -227,7 +258,23 @@ export class LessonRunner {
 
   /** Ends the update lock when the runner leaves the screen. */
   finish(): void {
+    this.#timer.dispose();
     this.#gate?.endSession();
+  }
+
+  /** The learner touched an option of the task on the screen. */
+  noteChoice(): void {
+    this.#timer.choose();
+  }
+
+  /** The answer field of the task on the screen changed. */
+  noteText(value: string): void {
+    this.#timer.type(value);
+  }
+
+  /** The learner opened the hint: the answer is not independent any more. */
+  noteHint(): void {
+    this.#hints = 1;
   }
 
   async submitPretest(response: JsonValue): Promise<LessonView> {
@@ -235,16 +282,29 @@ export class LessonRunner {
       throw new Error("there is no pretest to answer");
     }
     const view = this.#item;
-    const result = await this.#check(view, response);
-    await this.#logAnswer(view, response, result, "lesson");
+    const timing = this.#timer.stop();
+    const result = await this.#check(view, response, timing);
+    await this.#logAnswer(view, response, result, "lesson", timing);
     this.#feedback = this.#feedbackFor(view, result);
     this.#phase = "explanation";
+    this.#timer.show();
     return this.view();
   }
 
   async continueExplanation(): Promise<LessonView> {
     if (this.#phase !== "explanation") {
       throw new Error("the explanation is not open");
+    }
+    const read = this.#content.explanation(this.#explanation?.id ?? "");
+    if (read) {
+      await this.#append([
+        {
+          type: "explanation_viewed",
+          explanation: read.id,
+          depth: read.depth,
+          seconds: this.#timer.seconds(),
+        },
+      ]);
     }
     const adapted = await this.#core.replanSession(
       this.#content.bundleJson,
@@ -254,6 +314,7 @@ export class LessonRunner {
       this.#clock.now(),
     );
     this.#setPlan(adapted.plan);
+    this.#decisions.push(...decisionsOf(adapted.issued));
     this.#feedback = null;
     await this.#advance();
     return this.view();
@@ -264,8 +325,9 @@ export class LessonRunner {
       throw new Error("there is no item to answer");
     }
     const view = this.#item;
-    const result = await this.#check(view, response);
-    await this.#logAnswer(view, response, result, this.#answerContext);
+    const timing = this.#timer.stop();
+    const result = await this.#check(view, response, timing);
+    await this.#logAnswer(view, response, result, this.#answerContext, timing);
     this.#feedback = this.#feedbackFor(view, result);
     this.#phase = "feedback";
     return this.view();
@@ -276,8 +338,8 @@ export class LessonRunner {
       throw new Error("there is no feedback to close");
     }
     const view = this.#item;
-    const result = this.#answers.at(-1)?.result;
-    if (!result) {
+    const answer = this.#answers.at(-1);
+    if (!answer) {
       throw new Error("feedback has no answer");
     }
     const adapted = await this.#core.replanSession(
@@ -288,13 +350,15 @@ export class LessonRunner {
         kind: "answer",
         item: view.ref,
         slot: view.slot,
-        correct: isCorrect(result),
-        rapid: false,
+        correct: isCorrect(answer.result),
+        rapid: answer.rapid,
+        // The client does not ask how sure the learner is yet.
         sure: false,
       },
       this.#clock.now(),
     );
     this.#setPlan(adapted.plan);
+    this.#decisions.push(...decisionsOf(adapted.issued));
     this.#feedback = null;
     await this.#advance();
     return this.view();
@@ -309,7 +373,14 @@ export class LessonRunner {
       this.#stateJson,
       this.#planJson,
       this.#clock.now(),
+      this.#seed(),
     );
+    if (next.kind === "item") {
+      this.#decisions.push(...decisionsOf(next.issued));
+    }
+    // The choice is in the log before the answer to it.
+    await this.#append(this.#decisions.splice(0));
+    this.#hints = 0;
     if (next.kind === "lesson") {
       const kc = typeof next.kc === "string" ? next.kc : "";
       const explanation = this.#content.explanation(
@@ -332,7 +403,7 @@ export class LessonRunner {
         this.#item = null;
         this.#phase = "explanation";
       }
-      this.#shownAt = this.#clock.now();
+      this.#timer.show();
       return;
     }
     if (next.kind === "item") {
@@ -350,7 +421,7 @@ export class LessonRunner {
       );
       this.#answerContext = next.context;
       this.#phase = "practice";
-      this.#shownAt = this.#clock.now();
+      this.#timer.show();
       return;
     }
     this.#item = null;
@@ -358,14 +429,17 @@ export class LessonRunner {
     this.#summary = this.#buildSummary();
   }
 
-  async #check(view: ItemView, response: JsonValue): Promise<AnswerCheckResult> {
-    const elapsed = Math.max(0, this.#clock.now() - this.#shownAt);
+  async #check(
+    view: ItemView,
+    response: JsonValue,
+    timing: AnswerTiming,
+  ): Promise<AnswerCheckResult> {
     return this.#core.checkAnswer(
       this.#content.bundleJson,
       this.#content.lexiconJson,
       view.ref as unknown as JsonValue,
       response,
-      elapsed,
+      timing.latency_ms,
     );
   }
 
@@ -374,8 +448,8 @@ export class LessonRunner {
     response: JsonValue,
     result: AnswerCheckResult,
     context: AnswerContext,
+    timing: AnswerTiming,
   ): Promise<void> {
-    const stamp = this.#clock.stamp();
     const misconception =
       result.kind === "checked" ? result.misconception : null;
     const payload: JsonObject = {
@@ -388,41 +462,45 @@ export class LessonRunner {
       response,
       verdict: verdictOf(result),
       misconception: misconception ?? null,
-      latency_ms: Math.max(0, this.#clock.now() - this.#shownAt),
-      first_input_ms: null,
-      typing_ms: null,
-      chars_typed: null,
-      edits: null,
-      input_device: view.kind === "gap_fill" ? "keyboard" : "touch",
-      hidden_ms: null,
+      ...timingFields(timing),
       confidence: null,
-      hints: 0,
+      hints: this.#hints,
       attempt: 1,
     };
-    const event: JsonObject = {
-      schema_version: 2,
-      event_id: stamp.event_id,
-      learner_id: this.#learnerId,
-      session_id: this.#sessionId,
-      client_ts: stamp.client_ts,
-      server_ts: null,
-      payload,
-    };
-    await this.#storage.queueOutbox({
-      learner_id: this.#learnerId,
-      event_id: stamp.event_id,
-      event,
-      confirmed: false,
+    const folded = await this.#append([payload]);
+    this.#answers.push({
+      view,
+      response,
+      result,
+      rapid: folded?.answer?.rapid ?? false,
     });
+  }
+
+  /** Queues events, folds them into the state and saves it. */
+  async #append(payloads: JsonObject[]): Promise<FoldResult | null> {
+    if (payloads.length === 0) {
+      return null;
+    }
+    const events = payloads.map((payload) =>
+      buildEvent(this.#learnerId, this.#clock, payload, this.#sessionId),
+    );
+    for (const event of events) {
+      await this.#storage.queueOutbox({
+        learner_id: this.#learnerId,
+        event_id: String(event["event_id"]),
+        event,
+        confirmed: false,
+      });
+    }
     const folded = await this.#core.foldState(
       this.#content.bundleJson,
       this.#content.lexiconJson,
       this.#stateJson,
-      [event],
+      events,
     );
     this.#stateJson = JSON.stringify(folded.snapshot);
-    await this.#saveSnapshot(folded, stamp.event_id);
-    this.#answers.push({ view, response, result });
+    await this.#saveSnapshot(folded, String(events.at(-1)?.["event_id"] ?? ""));
+    return folded;
   }
 
   async #saveSnapshot(

@@ -36,6 +36,8 @@ export interface FoldResult {
   last_event_id: string | null;
   /** Folded on top of a snapshot of another model or other content. */
   stale: boolean;
+  /** What the model made of the last answer among the events. */
+  answer?: { correct: boolean; rapid: boolean } | null;
 }
 
 export interface PlanSessionResult {
@@ -122,8 +124,14 @@ export interface BookCoverageResult {
  */
 export interface WasmContext {
   foldState(snapshotJson: string | null, eventsJson: string): string;
-  planSession(snapshotJson: string, nowMs: number, budgetMs: number): string;
-  nextItem(snapshotJson: string, planJson: string, nowMs: number): string;
+  planSession(
+    snapshotJson: string,
+    nowMs: number,
+    budgetMs: number,
+    lang: string,
+    seed: number,
+  ): string;
+  nextItem(snapshotJson: string, planJson: string, nowMs: number, seed: number): string;
   replanSession(
     snapshotJson: string,
     planJson: string,
@@ -161,12 +169,15 @@ export interface WasmCore {
     snapshotJson: string,
     nowMs: number,
     budgetMs: number,
+    lang: string,
+    seed: number,
   ): string;
   nextItem(
     bundleJson: string,
     snapshotJson: string,
     planJson: string,
     nowMs: number,
+    seed: number,
   ): string;
   replanSession(
     bundleJson: string,

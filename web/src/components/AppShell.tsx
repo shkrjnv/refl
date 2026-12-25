@@ -102,7 +102,11 @@ export function AppShell({
     ));
 
   return (
-    <div className="studio-shell" data-nav-position={navigationPosition}>
+    <div
+      className="studio-shell"
+      data-nav-position={navigationPosition}
+      data-focus={active === "lesson" ? "" : undefined}
+    >
       <aside className="studio-sidebar" aria-label={t("nav-label")}>
         <div className="brand-lockup">
           <BrandLogo size={52} />
