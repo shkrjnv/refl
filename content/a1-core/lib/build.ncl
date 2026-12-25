@@ -53,6 +53,7 @@ in
   # `r.unit` is the prefix of ids and review groups, "a1" by default.
   bank_task = fun kind r =>
     let unit = if std.record.has_field "unit" r then r.unit else "a1" in
+    let with_options = kind == "choice" || kind == "find_error" in
     let slot_kcs =
       [mk_primary r.kc]
       @ (if std.record.has_field "secondary" r then std.array.map (fun id => { kc = id, role = "secondary" }) r.secondary else [])
@@ -74,6 +75,7 @@ in
       instruction =
         if std.record.has_field "instruction" r then r.instruction
         else if kind == "choice" then "instr.choose-option"
+        else if kind == "find_error" then "instr.find-error"
         else "instr.gap-fill-form",
       difficulty = r.difficulty,
       expected_time =
@@ -85,14 +87,14 @@ in
       review_group = "%{unit}-%{r.group}",
       stimulus = { text = r.stimulus },
       slots = [
-        if kind == "choice" then
+        if with_options then
           slot_base & { options = r.options }
         else
           slot_base & { expected_wrong = if std.record.has_field "expected_wrong" r then r.expected_wrong else [] }
       ],
     }
     # Typed answers: don't and do not are the same answer.
-    & (if kind == "choice" then {} else { contractions = "equivalent" }),
+    & (if with_options then {} else { contractions = "equivalent" }),
 
   # One production task: the learner types the form; the error patterns name
   # the misconception the wrong form reveals.

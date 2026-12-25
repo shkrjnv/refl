@@ -474,3 +474,6 @@
 - **No coverage number until half of the words were checked.** A new learner saw "0% clear" on every book, which was a statement about our data, not about them. `checked_tokens` is part of `Coverage`.
 - **Calls (docs/05, «Созвоны»), nothing built.** Voice only, LiveKit on our server. A device records only its owner's microphone, so nobody is recorded by someone else and the analysis knows who speaks. A language model may suggest a phrase and sum up a meeting; it never affects mastery or level, and no recording leaves the server.
 - **Grammar A2–B1 is planned in docs/17** from the contents of Murphy and Azar: what to teach and in what order, not their wording.
+- **A form is an error only if Murphy, Azar and Swan all treat it as one.** Azar allows *did you used to*, and the first version of the tasks counted it as a mistake. Both spellings are accepted now; we teach *did you use to*.
+- **Task formats come from the exercises of Murphy and Azar, sentences are ours** (Hara: the tasks must be like the ones in the books, not in AI wording). The first version of the batch had two formats and jokes at the end of sentences; it is rewritten.
+- **"Find the mistake": a wrong pick means the real mistake looked right**, so every other part carries the misconception of that mistake, and the learner reads the explanation of the mistake that is in the sentence.

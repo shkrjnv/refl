@@ -43,6 +43,10 @@ def wrong(entry: dict, key: str) -> str:
     return "{ " + ", ".join(fields) + " }"
 
 
+# The type in the id when a family has tasks of several types.
+SUFFIX = {"choice": "choice", "find_error": "find", "gap_fill": "gap"}
+
+
 def topic_file(t: dict, unit: str = "a1") -> str:
     group = t["group"]
     out = [
@@ -90,7 +94,7 @@ def topic_file(t: dict, unit: str = "a1") -> str:
     for task in t["tasks"]:
         family = task["family"]
         if len(kinds[family]) > 1:
-            family = f"{family}.{'choice' if task['type'] == 'choice' else 'gap'}"
+            family = f"{family}.{SUFFIX[task['type']]}"
         counter[family] += 1
         fields = [
             f"group = {s(group)}",
@@ -107,7 +111,7 @@ def topic_file(t: dict, unit: str = "a1") -> str:
             fields.append(f"instruction = {s(task['instruction'])}")
         if task.get("secondary"):
             fields.append(f"secondary = {lst(task['secondary'])}")
-        if task["type"] == "choice":
+        if task["type"] in ("choice", "find_error"):
             opts = ", ".join(wrong(o, "text") for o in task["options"])
             fields.append(f"options = [{opts}]")
         else:

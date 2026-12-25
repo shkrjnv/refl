@@ -47,6 +47,14 @@ let s = import "lib/schema.ncl" in
       },
     },
     {
+      id = "instr.gap-fill-past-polarity",
+      text = {
+        uz = "Feʼlni oʻtgan zamonda yozing: maʼnosiga qarab tasdiq yoki inkor shaklda.",
+        ru = "Напишите глагол в прошедшем: утверждение или отрицание, по смыслу.",
+        en = "Put the verb in the past, positive or negative.",
+      },
+    },
+    {
       id = "instr.find-error",
       text = {
         uz = "Gapdagi xatoni toping.",

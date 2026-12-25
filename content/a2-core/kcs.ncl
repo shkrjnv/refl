@@ -97,7 +97,7 @@ let s = import "../lib/schema.ncl" in
       },
       level = "A2",
       importance = 0.70,
-      rule = "used to + base verb: a habit or a state of the past that is over now. Question: Did you use to…? Negative: didn't use to. Not for one event.",
+      rule = "used to + base verb: a habit or a state of the past that is over now. Question: Did you use to…? Negative: didn't use to (did … used to is accepted too). Not for one event.",
       tags = ["a2-core", "l1-hard-ru"],
     },
   ],
