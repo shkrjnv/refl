@@ -433,6 +433,12 @@
 - **Refold.** A snapshot carries the key of its fold (model and parameters, `fold_version` of the bundle). At sync a foreign key, or an event older than the snapshot, resets the cursor to 0: the device keeps only the events after its snapshot, so a fold from scratch needs the log from the server. Before, a late event from a second device was folded over the compacted log and the older progress was lost on that device.
 - **Word catalogue.** `data/words.tsv` decides which words to write next; it is an author's tool and is not shipped. CC BY-SA lists (Wiktionary, Wordset, Octanove C1/C2) stay out of `content/`.
 
+## 2026-12-25 — teams and clubs
+
+- **Two kinds of groups.** A team is closed and by invitation; a club is open, from 14, and lives by its meetings (docs/01, «Команды и клубы»). Nothing is built yet.
+- **Not taken from the proposal:** voice rooms of our own (an external link first), file sharing (items, words, books and links instead), a feed.
+- **Under 18:** guardian's consent, a confirmed mentor as host, no private messages. The age mark has three values and no birth date; it is self-declared for those without a guardian, so it is a filter, not a check.
+
 ## 2026-12-25 — the client gives the core what the simulator gives it
 
 - **No topic could be mastered in the product.** Mastery needs six answers counted for fluency, and fluency counts only answers with measured times. The client sent `null` for all of them. The simulator, the validation runs and the unit tests were right on their own; nothing ran a lesson through the bridge with the client's events. `core-wasm/tests/lessons.rs` now does: twenty days of right answers master 17 topics of the live content, and none without the times.
