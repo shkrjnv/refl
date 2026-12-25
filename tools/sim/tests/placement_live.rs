@@ -4,7 +4,7 @@
 use std::path::Path;
 
 use refl_core::bundle::{Bundle, KcStatus};
-use refl_core::event::{AnswerContext, EventPayload, Response, Verdict};
+use refl_core::event::{AnswerContext, EventPayload, PlacementSource, Response, Verdict};
 use refl_core::ids::{DomainId, ItemRef, SubjectId};
 use refl_core::item::KcRole;
 use refl_core::model::{KnowledgeModel, LearnerModel, Profile, replay};
@@ -60,7 +60,10 @@ fn assert_live_ceiling(result: &placement::PlacementResult) {
     let level = result.level.expect("a live pool has a level");
     assert_eq!(result.answered, 10);
     assert_eq!(level.point, 2.0, "10/10 should reach A2: {level:?}");
-    assert_eq!(level.low, 1.0, "the band should start at A1: {level:?}");
+    assert!(
+        level.low > 1.5,
+        "ten of ten leaves little doubt about A1: {level:?}"
+    );
     assert_eq!(level.high, 2.0, "A2 is the live ceiling: {level:?}");
     assert_eq!(result.start_level, 2.0);
 }
@@ -152,4 +155,62 @@ fn draft_kcs_do_not_change_the_level() {
         model.level(&state, &bundle, &subject, &domain, at),
         model.level(&state, &live_only, &subject, &domain, at),
     );
+}
+
+/// The first `answers.len()` live slots of different items, answered so.
+fn answered(bundle: &Bundle, answers: &[bool]) -> Placement {
+    let subject = SubjectId::new("en").unwrap();
+    let mut placement = Placement {
+        subject: subject.clone(),
+        asked: Vec::new(),
+        correct: 0,
+    };
+    let mut pairs = eligible_pairs(bundle, &subject);
+    pairs.dedup_by(|a, b| a.0 == b.0);
+    for ((item, slot), correct) in pairs.into_iter().zip(answers) {
+        assert!(placement::record(
+            bundle,
+            &mut placement,
+            item,
+            slot,
+            *correct
+        ));
+    }
+    assert_eq!(placement.asked.len(), answers.len());
+    placement
+}
+
+#[test]
+fn one_slip_does_not_send_a_learner_to_the_basics() {
+    let bundle = live_bundle();
+    let model = KnowledgeModel::default();
+    let point = |right: usize| {
+        let answers: Vec<bool> = (0..10).map(|i| i < right).collect();
+        placement::overall_level(&model, &bundle, &answered(&bundle, &answers))
+            .expect("a live pool has a level")
+            .point
+    };
+    assert!(point(9) > 1.9, "9/10: {}", point(9));
+    assert!((0.4..1.0).contains(&point(5)), "5/10: {}", point(5));
+    for right in 1..=10 {
+        assert!(point(right) >= point(right - 1), "{right}/10");
+    }
+}
+
+#[test]
+fn three_wrong_answers_end_the_check_at_zero() {
+    let bundle = live_bundle();
+    let model = KnowledgeModel::default();
+    let state = model.init(&Profile::default());
+    let zero = answered(&bundle, &[false; 3]);
+    let PlacementNext::Done(result) = placement::next(&model, &bundle, &state, &zero, T0) else {
+        panic!("three wrong answers end the check");
+    };
+    assert_eq!(result.source, PlacementSource::StartFromZero);
+    assert_eq!(result.start_level, 0.0);
+    let two = answered(&bundle, &[true, true, false]);
+    assert!(matches!(
+        placement::next(&model, &bundle, &state, &two, T0),
+        PlacementNext::Item { .. }
+    ));
 }

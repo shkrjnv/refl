@@ -96,7 +96,7 @@ impl Planner<'_> {
     fn fired(&self, s: &State, plan: &Plan, now: Timestamp) -> Option<Rule> {
         let p = self.params;
         let last = plan.done.last()?;
-        if last.step.phase.is_probe() {
+        if last.step.phase.is_probe() || last.step.phase == Phase::LevelCheck {
             return None;
         }
         let shown = last.shown.as_ref()?;

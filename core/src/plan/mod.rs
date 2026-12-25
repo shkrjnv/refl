@@ -35,7 +35,7 @@ pub use validate::Violation;
 pub use values::{LearnValue, ReviewValue};
 
 /// Version of the session rules; part of every `plan_issued`.
-const PLANNER_NAME: &str = "session-prototype-9";
+const PLANNER_NAME: &str = "session-prototype-10";
 
 /// Parameters of the prototype session builder with their starting values
 /// (`docs/04-placement-planner.md`, «Сборка сессии в прототипе»). They are
@@ -151,6 +151,18 @@ pub struct Params {
     /// started KC waits for spare time.
     #[serde(default)]
     pub spare_recall: f64,
+    /// Course mode (docs/04, «Тема ниже уровня»): a KC at least
+    /// `presumed_margin` levels below the learner's start level counts as
+    /// known until an answer on it is wrong; it gets one production item in
+    /// place of a lesson.
+    #[serde(default)]
+    pub level_checks: bool,
+    #[serde(default)]
+    pub presumed_margin: f64,
+    /// Level checks of a session that also teaches a KC; without one, the
+    /// limits of the return check apply.
+    #[serde(default)]
+    pub level_checks_max: usize,
 }
 
 impl Default for Params {
@@ -196,6 +208,9 @@ impl Default for Params {
             pace_min_retrievals: 5,
             pace_true_recall: true,
             spare_recall: 0.95,
+            level_checks: true,
+            presumed_margin: 0.5,
+            level_checks_max: 5,
         }
     }
 }
@@ -237,6 +252,9 @@ pub enum Phase {
     Audit,
     /// A check after a break (`docs/04-placement-planner.md`).
     ReturnCheck,
+    /// One production item on a KC below the learner's level
+    /// (`docs/04-placement-planner.md`, «Тема ниже уровня»).
+    LevelCheck,
 }
 
 impl Phase {
@@ -253,7 +271,12 @@ impl Phase {
     fn counts_in_runs(self) -> bool {
         !matches!(
             self,
-            Self::Lesson | Self::Block | Self::Final | Self::Audit | Self::ReturnCheck
+            Self::Lesson
+                | Self::Block
+                | Self::Final
+                | Self::Audit
+                | Self::ReturnCheck
+                | Self::LevelCheck
         )
     }
 
@@ -266,7 +289,9 @@ impl Phase {
     pub fn context(self) -> AnswerContext {
         match self {
             Self::Lesson | Self::Block => AnswerContext::Lesson,
-            Self::Interleaved | Self::Prerequisite | Self::Final => AnswerContext::Practice,
+            Self::Interleaved | Self::Prerequisite | Self::Final | Self::LevelCheck => {
+                AnswerContext::Practice
+            }
             Self::Review => AnswerContext::Review,
             Self::Audit => AnswerContext::Audit,
             Self::ReturnCheck => AnswerContext::ReturnCheck,

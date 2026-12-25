@@ -519,7 +519,8 @@ impl<'a> Planner<'a> {
                 return End::RunLimit;
             }
             if plan.learn.is_empty() {
-                return if plan.reviews.is_empty() {
+                let checked = plan.done.iter().any(|d| d.step.phase == Phase::LevelCheck);
+                return if plan.reviews.is_empty() && !checked {
                     End::NothingDue
                 } else if plan.pending_reviews().is_empty() {
                     End::ReviewsDone
@@ -663,6 +664,64 @@ impl<'a> Planner<'a> {
             let mut step = Step::new(&kc, Phase::ReturnCheck, true, estimated);
             step.family = Some(family);
             out.push(step);
+        }
+        out
+    }
+
+    /// Level checks (docs/04, «Тема ниже уровня»): one production item on
+    /// each presumed KC, in course order, before the rest of the session.
+    /// Few while the session teaches a KC, more when there is nothing to
+    /// teach; none in the session of a return check.
+    fn level_check_steps(&self, s: &State, plan: &Plan, now: Timestamp) -> Vec<Step> {
+        let p = self.params;
+        if !(p.course && p.level_checks) || plan.return_check {
+            return Vec::new();
+        }
+        let done = plan
+            .done
+            .iter()
+            .filter(|d| d.step.phase == Phase::LevelCheck);
+        let given = done.clone().count();
+        let mut seconds: f64 = done
+            .filter_map(|d| d.shown.as_ref())
+            .map(|sh| f64::from(sh.seconds))
+            .sum();
+        let max = if plan.learn.is_empty() {
+            RETURN_CHECK_MAX_TASKS
+        } else {
+            p.level_checks_max
+        };
+        let mut kcs: Vec<&KcId> = self
+            .bundle
+            .content
+            .kcs
+            .iter()
+            .filter(|e| e.status == KcStatus::Live)
+            .map(|e| &e.kc.id)
+            .filter(|kc| self.unchecked(s, kc, now))
+            .filter(|kc| plan.reviews.iter().all(|r| &r.kc != *kc))
+            .filter(|kc| plan.shown().all(|(st, _)| &st.kc != *kc))
+            .filter(|kc| self.has_unseen(plan, kc, true))
+            .collect();
+        kcs.sort_by(|a, b| {
+            self.course_rank(a)
+                .cmp(&self.course_rank(b))
+                .then_with(|| a.cmp(b))
+        });
+        let mut out = Vec::new();
+        for kc in kcs.into_iter().take(max.saturating_sub(given)) {
+            let estimated = self
+                .slots(kc)
+                .iter()
+                .filter(|sl| sl.projection.is_production())
+                .map(|sl| sl.projection.expected_time)
+                .max()
+                .unwrap_or(0);
+            if seconds + f64::from(estimated) > RETURN_CHECK_MAX_SECONDS {
+                break;
+            }
+            seconds += f64::from(estimated);
+            out.push(Step::new(kc, Phase::LevelCheck, true, estimated));
         }
         out
     }
@@ -1039,7 +1098,10 @@ impl<'a> Planner<'a> {
                 used_main += seconds;
             }
         }
-        let mut main_left = budget * (1.0 - p.final_share) - used_main;
+        let checks = self.level_check_steps(s, plan, now);
+        let mut main_left = budget * (1.0 - p.final_share)
+            - used_main
+            - f64::from(checks.iter().map(|c| c.seconds).sum::<u32>());
         let learns = self.active_learns(s, plan, now);
         let alone = self.alone(s, plan, now);
         let mut out = Builder::new(self, plan, alone.is_none());
@@ -1178,6 +1240,9 @@ impl<'a> Planner<'a> {
             // not fit is skipped, not a time failure.
             if p.spare_retrieval {
                 for kc in self.retrieval_pool(s, plan, now) {
+                    if checks.iter().any(|c| c.kc == kc) {
+                        continue;
+                    }
                     let seconds = self.mean_seconds(&kc);
                     if f64::from(seconds) > left {
                         continue;
@@ -1216,6 +1281,7 @@ impl<'a> Planner<'a> {
         let (steps, run_limited) = out.finish();
         let (return_steps, audit_steps) = self.probe_steps(s, plan, &steps, now);
         let mut combined = return_steps;
+        combined.extend(checks);
         combined.extend(steps);
         combined.extend(audit_steps);
         Remaining {

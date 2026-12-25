@@ -11,7 +11,7 @@ use refl_core::event::{PlanAction, PlanScope};
 use refl_core::ids::{FamilyId, ItemId, ItemRef, KcId, SubjectId};
 use refl_core::item::KcRole;
 use refl_core::model::fsrs::Card;
-use refl_core::model::{KcState, KnowledgeModel, Profile, State, replay};
+use refl_core::model::{KcState, KnowledgeModel, LearnerModel, Profile, State, replay};
 use refl_core::plan::{
     Adapted, Answered, Budget, Done, End, History, Learn, Next, Outcome, Params, Phase, Plan,
     PlannedReview, Planner, ReadingSpeed, Rule, SECOND_KC, Shown, Step, Violation,
@@ -3130,4 +3130,71 @@ fn the_next_course_kc_opens_before_spare_retrieval_at_a_fast_pace() {
         spare_none <= spare_fast && spare_fast <= spare_all && spare_none < spare_all,
         "steps on started KCs: {spare_none}, {spare_fast}, {spare_all}"
     );
+}
+
+/// docs/04, «Тема ниже уровня»: topics a level below the learner get one
+/// production item each instead of a lesson; an error makes such a topic an
+/// ordinary one, and a learner at the level is taught as before.
+#[test]
+fn topics_below_the_level_are_checked_and_not_taught() {
+    let mut b = bundle(6, 12, &[]);
+    for e in &mut b.content.kcs {
+        e.level_rank = if e.kc.id == kc_id(5) { 3 } else { 1 };
+    }
+    let model = KnowledgeModel::default();
+    let params = Params::default();
+    let planner = planner(&model, &b, &params);
+    let now = Timestamp(refl_sim::T0.0 + DAY_MS);
+    let seed = Seed::new(3).expect("seed");
+    let plan_of = |s: &State| {
+        let plan = planner
+            .build_session(
+                s,
+                &History::default(),
+                now,
+                Budget::TwentyFive,
+                Lang::Ru,
+                seed,
+            )
+            .plan;
+        let violations = planner.validate_plan(&plan, s, now);
+        assert!(violations.is_empty(), "{violations:?}");
+        plan
+    };
+
+    let s = model.init(&profile(2));
+    let plan = plan_of(&s);
+    assert_eq!(plan.learn.len(), 1);
+    assert_eq!(plan.learn[0].kc, kc_id(5), "only the topic above is taught");
+    let checks: Vec<&Step> = plan
+        .steps
+        .iter()
+        .take_while(|st| st.phase == Phase::LevelCheck)
+        .collect();
+    assert_eq!(checks.len(), params.level_checks_max);
+    assert!(checks.iter().all(|st| st.production && st.kc != kc_id(5)));
+
+    // One wrong answer: the topic is taught from its explanation again.
+    let wrong = checks[0].kc.clone();
+    let mut missed = s.clone();
+    let mut k = mastered_kc_state(0, now);
+    k.passed = false;
+    k.ever_mastered = false;
+    k.card = None;
+    k.production.clear();
+    k.mu = -2.0;
+    k.attempts = 1;
+    k.streak = 0;
+    missed.kcs.insert(wrong.clone(), k);
+    let plan = plan_of(&missed);
+    assert!(plan.candidates.contains(&wrong), "{:?}", plan.candidates);
+    assert!(
+        plan.steps
+            .iter()
+            .all(|st| st.phase != Phase::LevelCheck || st.kc != wrong)
+    );
+
+    // At the level itself nothing is presumed.
+    let plan = plan_of(&model.init(&profile(1)));
+    assert!(plan.steps.iter().all(|st| st.phase != Phase::LevelCheck));
 }

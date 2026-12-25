@@ -41,7 +41,11 @@ impl<'a> Planner<'a> {
             Phase::Block => Some(p.p_block),
             Phase::Interleaved | Phase::Final => Some(p.p_interleaved),
             Phase::Prerequisite => Some(p.p_prerequisite),
-            Phase::Review | Phase::Lesson | Phase::Audit | Phase::ReturnCheck => None,
+            Phase::Review
+            | Phase::Lesson
+            | Phase::Audit
+            | Phase::ReturnCheck
+            | Phase::LevelCheck => None,
         }
     }
 
@@ -256,6 +260,7 @@ impl<'a> Planner<'a> {
             Phase::Final => return "session_error",
             Phase::Audit => return "audit",
             Phase::ReturnCheck => return "return_check",
+            Phase::LevelCheck => return "level_check",
             Phase::Lesson | Phase::Block | Phase::Interleaved => {}
         }
         let active = self.active_misconceptions(s, now);

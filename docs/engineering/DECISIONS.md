@@ -452,3 +452,10 @@
 - **A session has no navigation.** The dock covered the button under the explanation, and the counter promised 8 tasks where 25 followed: the plan is rebuilt after each answer. The shell hides its bars on the lesson route, and only the progress bar stays.
 - **`find_error` feedback.** The slot's answer is the wrong span, and the feedback printed it as the correct answer. It now says where the mistake is; the explanation gives the right form.
 - **Learner texts.** "KC", "local log", "folded state" and "the model" are gone from the learner's screens in all three languages. The Uzbek and Russian wording waits for the author.
+
+## 2026-12-25 — level after the placement
+
+- **The placement sent everyone to the basics.** `level_assessed` summed `P(θ > θ*)` over the topics that had been answered. One or two answers never make that probability high, so nine right out of ten gave a level of about 0.05, and a special case turned ten out of ten into A2. Of simulated learners who know every topic of the bank, 40–68% (by kind of learner) started near 0.05. The level is now the posterior mean of one overall level (docs/04, stage 1), which the spec had asked for from the start.
+- **The curve is centred half a level lower than in the spec.** With `L − l`, a learner whose level is exactly A1 would fail half of the A1 tasks, while the shown level A1 means the A1 topics are known. The spec is corrected.
+- **Topics below the level are checked, not taught** (`session-prototype-10`). The flag is read from the state (start level, no wrong answer, no active misconception), not stored, so the model and its version do not change.
+- **One wrong answer is enough to start teaching.** A slip costs an explanation and three answers; a second chance would give those who do not know the topic one more failure.
