@@ -217,48 +217,86 @@ fn one(
     out
 }
 
-/// Every learner with and without the level checks.
+/// Bands of truly known topics the results are read by.
+const BANDS: [(f64, f64, &str); 3] = [
+    (0.0, 0.4, "under 40%"),
+    (0.4, 0.7, "40–70%"),
+    (0.7, 1.01, "over 70%"),
+];
+
+/// Every learner with and without the level checks, by what they truly knew.
 pub fn report(bundle: &Bundle, spec: Spec) -> String {
-    let on = Params {
-        level_checks: true,
+    let params = |level_checks| Params {
+        level_checks,
         ..Params::default()
     };
-    let off = Params {
-        level_checks: false,
-        ..Params::default()
+    let (off, on) = (params(false), params(true));
+    let study = |truth: Truth| -> Vec<(LevelRun, LevelRun)> {
+        SHARES
+            .iter()
+            .flat_map(|&share| (0..spec.learners).map(move |i| (share, i)))
+            .map(|(share, i)| {
+                (
+                    one(bundle, truth, share, i, spec, &off),
+                    one(bundle, truth, share, i, spec, &on),
+                )
+            })
+            .collect()
     };
+    // Two halves of the true learners at a time; the order of the report
+    // does not depend on it.
+    let results: Vec<Vec<(LevelRun, LevelRun)>> = std::thread::scope(|scope| {
+        let threads: Vec<_> = Truth::ALL
+            .into_iter()
+            .map(|truth| scope.spawn(move || study(truth)))
+            .collect();
+        threads
+            .into_iter()
+            .map(|t| t.join().expect("a study does not panic"))
+            .collect()
+    });
     let mut out = format!(
-        "{} learners, {} answers after the placement, seed {}\n\n\
-         | learner | known | start level (10% / median / 90%) | at least 1.5 | rule | on known topics, first {EARLY} | unknown topics met | lessons on known | R30 all | R30 unknown |\n\
-         |---|--:|--:|--:|---|--:|--:|--:|--:|--:|\n",
+        "{} learners per share, {} answers after the placement, seed {}\n\n\
+         | learner | truly known | learners | start level (10% / median / 90%) | at least 1.5 | on known topics, first {EARLY} | unknown topics met | lessons on known | R30 all | R30 unknown |\n\
+         |---|---|--:|--:|--:|--:|--:|--:|--:|--:|\n",
         spec.learners, spec.steps, spec.seed
     );
-    for truth in Truth::ALL {
-        for share in SHARES {
-            for (name, params) in [("off", &off), ("on", &on)] {
-                let runs: Vec<LevelRun> = (0..spec.learners)
-                    .map(|i| one(bundle, truth, share, i, spec, params))
-                    .collect();
-                let mut levels: Vec<f64> = runs.iter().map(|r| r.start_level).collect();
-                levels.sort_by(f64::total_cmp);
-                let q = |p: f64| levels[((levels.len() - 1) as f64 * p) as usize];
-                let avg = |f: &dyn Fn(&LevelRun) -> f64| mean(runs.iter().map(f)).unwrap_or(0.0);
-                let _ = writeln!(
-                    out,
-                    "| {} | {:.0}% | {:.2} / {:.2} / {:.2} | {:.0}% | {name} | {:.0}% | {:.1} | {:.1} | {:.3} | {:.3} |",
-                    truth.name(),
-                    100.0 * avg(&|r| r.known),
-                    q(0.1),
-                    q(0.5),
-                    q(0.9),
-                    100.0 * avg(&|r| f64::from(u8::from(r.start_level >= 1.5))),
-                    100.0 * avg(&|r| r.early_known),
-                    avg(&|r| r.early_unknown as f64),
-                    avg(&|r| r.lessons_known as f64),
-                    avg(&|r| r.r30),
-                    mean(runs.iter().filter_map(|r| r.r30_unknown)).unwrap_or(f64::NAN),
-                );
+    for (truth, runs) in Truth::ALL.into_iter().zip(&results) {
+        for (low, high, band) in BANDS {
+            let runs: Vec<&(LevelRun, LevelRun)> = runs
+                .iter()
+                .filter(|r| (low..high).contains(&r.0.known))
+                .collect();
+            if runs.is_empty() {
+                continue;
             }
+            let mut levels: Vec<f64> = runs.iter().map(|r| r.0.start_level).collect();
+            levels.sort_by(f64::total_cmp);
+            let q = |p: f64| levels[((levels.len() - 1) as f64 * p) as usize];
+            let high_start = runs.iter().filter(|r| r.0.start_level >= 1.5).count();
+            let pair = |f: &dyn Fn(&LevelRun) -> Option<f64>, digits: usize| {
+                let value = |v: Option<f64>| v.map_or("–".into(), |v| format!("{v:.digits$}"));
+                format!(
+                    "{} → {}",
+                    value(mean(runs.iter().filter_map(|r| f(&r.0)))),
+                    value(mean(runs.iter().filter_map(|r| f(&r.1))))
+                )
+            };
+            let _ = writeln!(
+                out,
+                "| {} | {band} | {} | {:.2} / {:.2} / {:.2} | {:.0}% | {} | {} | {} | {} | {} |",
+                truth.name(),
+                runs.len(),
+                q(0.1),
+                q(0.5),
+                q(0.9),
+                100.0 * high_start as f64 / runs.len() as f64,
+                pair(&|r| Some(r.early_known), 2),
+                pair(&|r| Some(r.early_unknown as f64), 1),
+                pair(&|r| Some(r.lessons_known as f64), 1),
+                pair(&|r| Some(r.r30), 3),
+                pair(&|r| r.r30_unknown, 3),
+            );
         }
     }
     out
