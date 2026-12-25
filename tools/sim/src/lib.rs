@@ -12,6 +12,7 @@
 
 pub mod cohort;
 pub mod hetero;
+pub mod level;
 pub mod prereq;
 pub mod stress;
 pub mod termination;

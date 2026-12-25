@@ -1,12 +1,13 @@
 //! The short adaptive placement check (`docs/04-placement-planner.md`,
 //! «Placement: требования и этапы», stage 3 without the propagation term).
 //!
-//! The check is not a second learner model: it picks live items from the
-//! bundle by expected information gain per second from the same
-//! [`KnowledgeModel`], and the caller folds every answer as an ordinary
-//! `answer` event with `context: placement`. The result is the model's
-//! continuous level and 80% interval, recorded by a `placement_completed`
-//! event so every device folds the same profile.
+//! It picks live items from the bundle by expected information gain per second
+//! from the [`KnowledgeModel`], and the caller folds every answer as an
+//! ordinary `answer` event with `context: placement`. The result is one
+//! overall level (stage 1): ten answers over thirty topics say little about
+//! each topic and a lot about the learner, so the level is read from all of
+//! them at once, not added up from the topics. A `placement_completed` event
+//! records it, so every device folds the same profile.
 
 use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::vec::Vec;
@@ -17,7 +18,7 @@ use crate::event::PlacementSource;
 use crate::ids::{DomainId, FamilyId, ItemRef, SubjectId};
 use crate::item::{ItemKindTag, KcRole};
 use crate::model::derived::Level;
-use crate::model::{KnowledgeModel, State};
+use crate::model::{KnowledgeModel, State, math};
 use crate::value::Timestamp;
 
 /// Hard cap on checked items; the check usually stops earlier.
@@ -31,11 +32,22 @@ pub const BEGINNER_ITEMS: usize = 3;
 pub const BEGINNER_MAX_CORRECT: u16 = 1;
 pub const BEGINNER_LEVEL: f64 = 0.6;
 
+/// Belief about the overall level before the first answer: mean and
+/// deviation (there is no self-assessment screen yet).
+pub const LEVEL_MEAN: f64 = 1.5;
+pub const LEVEL_SIGMA: f64 = 1.5;
+/// `a_L`: how sharply the chance of a right answer grows with the level.
+pub const LEVEL_SLOPE: f64 = 1.7;
+/// Steps of the level grid per level of the scale.
+const LEVEL_GRID: u32 = 40;
+
 /// One item and the slot that was shown. One item can have several slots.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub struct PlacementItem {
     pub item: ItemRef,
     pub slot: u16,
+    #[serde(default)]
+    pub correct: bool,
 }
 
 /// Device-local progress of one check; it is not a log event. The confirmed
@@ -50,7 +62,7 @@ pub struct Placement {
     pub correct: u16,
 }
 
-/// The end of a check: the model's level at that moment, or 0 for a beginner.
+/// The end of a check: the overall level, or a start from 0 for a beginner.
 #[derive(Debug, Clone, PartialEq)]
 pub struct PlacementResult {
     pub level: Option<Level>,
@@ -92,24 +104,19 @@ pub fn next(
     if live.is_empty() {
         return PlacementNext::Unavailable;
     }
-    // The level estimate walks every live KC; only the beginner exit and a
-    // finished check need it. A selection call on a short progress stays
-    // cheap.
-    let level = level_for_next(model, bundle, state, placement, now);
-
-    if beginner_exit(placement, level.as_ref()) {
+    if let Some(level) = beginner_exit(model, bundle, placement) {
         return PlacementNext::Done(PlacementResult {
-            level,
-            start_level: start_level(level.as_ref(), bundle, &placement.subject),
+            level: Some(level),
+            start_level: 0.0,
             answered: answered(placement),
             source: PlacementSource::StartFromZero,
         });
     }
     if placement.asked.len() >= MAX_ITEMS {
-        return done(model, bundle, state, placement, now);
+        return done(model, bundle, placement);
     }
     if placement.asked.len() >= MIN_ITEMS && measured(&live, state) {
-        return done(model, bundle, state, placement, now);
+        return done(model, bundle, placement);
     }
 
     let asked_items: BTreeSet<&ItemRef> = placement.asked.iter().map(|a| &a.item).collect();
@@ -190,7 +197,7 @@ pub fn next(
             slot: best.slot,
         },
         None if placement.asked.is_empty() => PlacementNext::Unavailable,
-        None => done(model, bundle, state, placement, now),
+        None => done(model, bundle, placement),
     }
 }
 
@@ -224,33 +231,33 @@ pub fn record(
     if !row.kcs.iter().any(|k| k.role == KcRole::Primary) {
         return false;
     }
-    placement.asked.push(PlacementItem { item, slot });
+    placement.asked.push(PlacementItem {
+        item,
+        slot,
+        correct,
+    });
     if correct {
         placement.correct = placement.correct.saturating_add(1);
     }
     true
 }
 
-fn done(
-    model: &KnowledgeModel,
-    bundle: &Bundle,
-    state: &State,
-    placement: &Placement,
-    now: Timestamp,
-) -> PlacementNext {
-    let level = result_level(model, bundle, state, placement, now);
+fn done(model: &KnowledgeModel, bundle: &Bundle, placement: &Placement) -> PlacementNext {
+    let level = overall_level(model, bundle, placement);
     PlacementNext::Done(PlacementResult {
         level,
-        start_level: start_level(level.as_ref(), bundle, &placement.subject),
+        start_level: level.map_or(0.0, |l| l.point),
         answered: answered(placement),
         source: PlacementSource::Diagnostic,
     })
 }
 
-fn beginner_exit(placement: &Placement, level: Option<&Level>) -> bool {
-    placement.asked.len() >= BEGINNER_ITEMS
-        && placement.correct <= BEGINNER_MAX_CORRECT
-        && level.is_none_or(|l| l.point < BEGINNER_LEVEL)
+/// The level of a learner who should start from the basics, else `None`.
+fn beginner_exit(model: &KnowledgeModel, bundle: &Bundle, placement: &Placement) -> Option<Level> {
+    if placement.asked.len() < BEGINNER_ITEMS || placement.correct > BEGINNER_MAX_CORRECT {
+        return None;
+    }
+    overall_level(model, bundle, placement).filter(|l| l.point < BEGINNER_LEVEL)
 }
 
 fn measured(live: &[&KcEntry], state: &State) -> bool {
@@ -295,32 +302,77 @@ fn score_slot(
     score / f64::from(expected_time.max(1))
 }
 
-fn result_level(
+/// The overall level after the answers so far (docs/04, «Этап 1: общий
+/// уровень»): the posterior mean and 80% interval of
+/// `p = g + (1 − g − s)·σ(a_L·(L − l + ½))` over a grid, where `l` is the
+/// level of the item's topic. Never above the highest live topic: easy items
+/// cannot show more.
+pub fn overall_level(
     model: &KnowledgeModel,
     bundle: &Bundle,
-    state: &State,
     placement: &Placement,
-    now: Timestamp,
 ) -> Option<Level> {
     let domain = domain_for(bundle, &placement.subject)?;
-    let assessed = model.level_assessed(state, bundle, &placement.subject, &domain, now);
-    let perfect = placement.asked.len() >= MIN_ITEMS && placement.correct == answered(placement);
-    if perfect && let Some(ceiling) = ceiling_rank(bundle, &placement.subject, &domain) {
-        // A short placement cannot certify every KC, but a clean run is the
-        // strongest evidence this content can give. Report the top of the
-        // live range instead of letting untouched priors lower the band.
-        let point = ceiling;
-        let low = assessed.map_or_else(
-            || (point - 1.0).max(0.0),
-            |level| level.low.max(point - 1.0).min(point),
-        );
-        return Some(Level {
-            point,
-            low,
-            high: point,
-        });
+    let ceiling = ceiling_rank(bundle, &placement.subject, &domain)?;
+    let slip = model.params.slip;
+    let answers: Vec<(f64, f64, bool)> = placement
+        .asked
+        .iter()
+        .filter_map(|a| {
+            let projection = bundle.projection(&a.item)?;
+            let slot = projection.slots.get(usize::from(a.slot))?;
+            let rank = slot
+                .kcs
+                .iter()
+                .filter(|k| k.role == KcRole::Primary)
+                .filter_map(|k| bundle.content.kcs.iter().find(|e| e.kc.id == k.kc))
+                .map(|e| e.level_rank)
+                .max()?;
+            Some((f64::from(rank), projection.guessing(a.slot), a.correct))
+        })
+        .collect();
+    let top = bundle
+        .content
+        .subjects
+        .iter()
+        .find(|s| s.id == placement.subject)
+        .map_or(0, |s| s.scale.levels.len().saturating_sub(1));
+    let steps = u32::try_from(top).unwrap_or(0) * LEVEL_GRID;
+    let grid: Vec<(f64, f64)> = (0..=steps)
+        .map(|i| {
+            let level = f64::from(i) / f64::from(LEVEL_GRID);
+            let z = (level - LEVEL_MEAN) / LEVEL_SIGMA;
+            let weight = answers
+                .iter()
+                .map(|&(rank, g, correct)| {
+                    let known = math::sigmoid(LEVEL_SLOPE * (level - rank + 0.5));
+                    let p = g + (1.0 - g - slip).max(0.0) * known;
+                    if correct { p } else { 1.0 - p }
+                })
+                .fold(libm::exp(-0.5 * z * z), |w, p| w * p);
+            (level, weight)
+        })
+        .collect();
+    let total: f64 = grid.iter().map(|g| g.1).sum();
+    if total <= 0.0 {
+        return None;
     }
-    assessed.or_else(|| model.level(state, bundle, &placement.subject, &domain, now))
+    let point = grid.iter().map(|g| g.0 * g.1).sum::<f64>() / total;
+    let quantile = |q: f64| {
+        let mut sum = 0.0;
+        grid.iter()
+            .find(|g| {
+                sum += g.1;
+                sum >= q * total
+            })
+            .map_or(point, |g| g.0)
+            .min(ceiling)
+    };
+    Some(Level {
+        point: point.min(ceiling),
+        low: quantile(0.1),
+        high: quantile(0.9),
+    })
 }
 
 fn ceiling_rank(bundle: &Bundle, subject: &SubjectId, domain: &DomainId) -> Option<f64> {
@@ -333,41 +385,6 @@ fn ceiling_rank(bundle: &Bundle, subject: &SubjectId, domain: &DomainId) -> Opti
         })
         .map(|e| f64::from(e.level_rank))
         .max_by(f64::total_cmp)
-}
-
-/// The level is needed only after the beginner threshold; computing it on
-/// every short selection call is unnecessary work for the 100k benchmark.
-fn level_for_next(
-    model: &KnowledgeModel,
-    bundle: &Bundle,
-    state: &State,
-    placement: &Placement,
-    now: Timestamp,
-) -> Option<Level> {
-    if placement.asked.len() >= BEGINNER_ITEMS {
-        result_level(model, bundle, state, placement, now)
-    } else {
-        None
-    }
-}
-
-fn start_level(level: Option<&Level>, bundle: &Bundle, subject: &SubjectId) -> f64 {
-    let Some(level) = level else {
-        return 0.0;
-    };
-    let max = bundle
-        .content
-        .subjects
-        .iter()
-        .find(|s| &s.id == subject)
-        .map_or(0.0, |s| {
-            f64::from(
-                u16::try_from(s.scale.levels.len())
-                    .unwrap_or(u16::MAX)
-                    .saturating_sub(1),
-            )
-        });
-    level.point.clamp(0.0, max)
 }
 
 fn domain_for(bundle: &Bundle, subject: &SubjectId) -> Option<DomainId> {
@@ -416,52 +433,4 @@ fn recently_seen(state: &State, item: &ItemRef, unseen_days: f64, now: Timestamp
 
 fn answered(placement: &Placement) -> u16 {
     u16::try_from(placement.asked.len()).unwrap_or(u16::MAX)
-}
-
-#[cfg(test)]
-mod tests {
-    use alloc::vec;
-
-    use super::*;
-
-    #[test]
-    fn beginner_exit_needs_three_answers_and_few_correct() {
-        let placement = Placement {
-            subject: SubjectId::new("en").unwrap(),
-            asked: Vec::new(),
-            correct: 0,
-        };
-        assert!(!beginner_exit(&placement, None));
-        let three = Placement {
-            subject: SubjectId::new("en").unwrap(),
-            asked: vec![
-                PlacementItem {
-                    item: ItemRef {
-                        id: crate::ids::ItemId::new("a").unwrap(),
-                        version: crate::ids::ItemVersion(1),
-                        seed: None,
-                    },
-                    slot: 0,
-                },
-                PlacementItem {
-                    item: ItemRef {
-                        id: crate::ids::ItemId::new("b").unwrap(),
-                        version: crate::ids::ItemVersion(1),
-                        seed: None,
-                    },
-                    slot: 0,
-                },
-                PlacementItem {
-                    item: ItemRef {
-                        id: crate::ids::ItemId::new("c").unwrap(),
-                        version: crate::ids::ItemVersion(1),
-                        seed: None,
-                    },
-                    slot: 0,
-                },
-            ],
-            correct: 1,
-        };
-        assert!(beginner_exit(&three, None));
-    }
 }

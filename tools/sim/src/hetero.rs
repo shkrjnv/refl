@@ -420,6 +420,15 @@ impl SimLearner {
         }
     }
 
+    /// Well above every task of `kc` at the start, with no misconception
+    /// left on it (`level`).
+    pub(crate) fn already_knows(&mut self, kc: &KcId) {
+        self.base.insert(kc.clone(), 3.5);
+        for id in self.affects.get(kc).into_iter().flatten() {
+            self.active.remove(id);
+        }
+    }
+
     fn days(from: Timestamp, to: Timestamp) -> f64 {
         #[allow(clippy::cast_precision_loss)]
         {

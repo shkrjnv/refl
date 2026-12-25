@@ -106,7 +106,7 @@ impl<'a> Planner<'a> {
 
     /// `P(μ_j > θ_ready) = Φ((μ_j − θ_ready)/σ_j)` of one prerequisite.
     fn prerequisite_known(&self, s: &State, kc: &KcId, now: Timestamp) -> f64 {
-        if self.passed(s, kc) && !self.hard(s, kc) {
+        if (self.passed(s, kc) && !self.hard(s, kc)) || self.presumed(s, kc, now) {
             return 1.0;
         }
         self.belief(s, kc, now).map_or(0.0, |b| {
@@ -150,10 +150,38 @@ impl<'a> Planner<'a> {
         self.params.course && self.params.hard_topics && s.kcs.get(kc).is_some_and(|k| k.hard)
     }
 
-    /// Learning is over for `kc`: mastered, or passed in course mode. It goes
-    /// on in review.
+    /// In course mode, `kc` is far enough below the learner's start level and
+    /// no answer on it was wrong (docs/04, «Тема ниже уровня»). Read from
+    /// the state, not stored: one error ends it, and three correct answers in
+    /// a row pass the KC for good.
+    pub(super) fn presumed(&self, s: &State, kc: &KcId, now: Timestamp) -> bool {
+        let p = self.params;
+        if !(p.course && p.level_checks) {
+            return false;
+        }
+        let Some(e) = self.entry(kc) else {
+            return false;
+        };
+        s.profile
+            .start_level
+            .get(&e.kc.subject)
+            .is_some_and(|l| l.get() - f64::from(e.level_rank) >= p.presumed_margin)
+            && s.kcs.get(kc).is_none_or(|k| k.streak == k.attempts)
+            && self.remedy_strength(s, kc, now) <= 0.0
+    }
+
+    /// A presumed KC without a correct production yet: one item settles it.
+    pub(super) fn unchecked(&self, s: &State, kc: &KcId, now: Timestamp) -> bool {
+        !self.passed(s, kc)
+            && self.presumed(s, kc, now)
+            && s.kcs.get(kc).is_none_or(|k| k.production.is_empty())
+    }
+
+    /// Learning is over for `kc`: mastered, or passed or presumed known in
+    /// course mode. It goes on in review.
     pub(super) fn learned(&self, s: &State, kc: &KcId, now: Timestamp) -> bool {
         self.passed(s, kc)
+            || self.presumed(s, kc, now)
             || matches!(
                 self.progress(s, kc, now),
                 KcProgress::Mastered | KcProgress::LongTerm

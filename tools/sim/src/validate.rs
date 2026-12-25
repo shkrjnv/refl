@@ -185,7 +185,7 @@ struct Trace {
 
 /// BKT and ACT-R learners share the answer and prerequisite plumbing.
 #[derive(Debug, Clone)]
-struct Synthetic {
+pub(crate) struct Synthetic {
     kind: Truth,
     rng: SplitMix64,
     slip: f64,
@@ -307,6 +307,16 @@ impl Synthetic {
             alpha,
             h: uniform(&mut rng, 0.015, 0.035),
             rng,
+        }
+    }
+
+    /// Known at [`T0`]: under BKT the KC is known, under ACT-R it was met
+    /// twice a week over the last half a year.
+    fn already_knows(&mut self, kc: &KcId) {
+        self.known.insert(kc.clone(), (true, T0));
+        self.traces.insert(kc.clone(), Vec::new());
+        for n in (1..=52).rev() {
+            self.add_trace(kc, Timestamp(T0.0 - n * 7 * DAY_MS / 2), 1.0);
         }
     }
 
@@ -502,20 +512,39 @@ fn answer_event(spec: &SlotSpec, correct: bool, rng: &mut SplitMix64) -> AnswerE
 
 /// One true learner of any kind.
 #[derive(Debug, Clone)]
-enum Learner {
+pub(crate) enum Learner {
     Hetero(Box<SimLearner>),
     Synthetic(Box<Synthetic>),
 }
 
 impl Learner {
-    fn new(truth: Truth, bundle: &Bundle, specs: &[SlotSpec], index: usize, seed: u64) -> Self {
+    pub(crate) fn new(
+        truth: Truth,
+        bundle: &Bundle,
+        specs: &[SlotSpec],
+        index: usize,
+        seed: u64,
+    ) -> Self {
         match truth {
             Truth::Hetero => Self::Hetero(Box::new(SimLearner::new(bundle, index, seed, specs))),
             kind => Self::Synthetic(Box::new(Synthetic::new(kind, bundle, index, seed))),
         }
     }
 
-    fn respond(&mut self, bundle: &Bundle, spec: &SlotSpec, at: Timestamp) -> (AnswerEvent, bool) {
+    /// `kc` was learned well long before the study began (`level`).
+    pub(crate) fn already_knows(&mut self, kc: &KcId) {
+        match self {
+            Self::Hetero(l) => l.already_knows(kc),
+            Self::Synthetic(l) => l.already_knows(kc),
+        }
+    }
+
+    pub(crate) fn respond(
+        &mut self,
+        bundle: &Bundle,
+        spec: &SlotSpec,
+        at: Timestamp,
+    ) -> (AnswerEvent, bool) {
         match self {
             Self::Hetero(l) => {
                 let (event, correct, _, _) = l.answer(bundle, spec, at, false, false);
@@ -525,7 +554,13 @@ impl Learner {
         }
     }
 
-    fn recall(&self, bundle: &Bundle, specs: &[SlotSpec], kc: &KcId, at: Timestamp) -> f64 {
+    pub(crate) fn recall(
+        &self,
+        bundle: &Bundle,
+        specs: &[SlotSpec],
+        kc: &KcId,
+        at: Timestamp,
+    ) -> f64 {
         match self {
             Self::Hetero(l) => l.mastery(bundle, specs, kc, at),
             Self::Synthetic(l) => l.recall(kc, at),
@@ -545,7 +580,7 @@ impl Learner {
         sum / tasks.len().max(1) as f64
     }
 
-    fn profile(&self) -> Profile {
+    pub(crate) fn profile(&self) -> Profile {
         Profile {
             start_level: BTreeMap::new(),
             l1: match self {
@@ -968,7 +1003,7 @@ pub const LEVELS: [f64; 2] = [0.5, 0.7];
 pub const EARLY: usize = 400;
 
 /// The time of answer `step`: 60–90 s apart, a new day every [`PER_DAY`].
-fn schedule(rng: &mut SplitMix64, clock: &mut i64, step: usize) -> Timestamp {
+pub(crate) fn schedule(rng: &mut SplitMix64, clock: &mut i64, step: usize) -> Timestamp {
     let mut ms = 60_000 + (rng.next_u64() % 30_000) as i64;
     if step > 0 && step.is_multiple_of(PER_DAY) {
         ms += DAY_MS;
