@@ -1211,8 +1211,8 @@ mod tests {
             license_url: "https://creativecommons.org/licenses/by/4.0/".into(),
             changes: "Shortened.".into(),
         };
-        assert!(problems("original", None).is_empty());
-        assert!(problems("cc-by-4.0", Some(&credit)).is_empty());
+        assert_eq!(problems("original", None), [] as [String; 0]);
+        assert_eq!(problems("cc-by-4.0", Some(&credit)), [] as [String; 0]);
         assert_eq!(problems("cc-by-4.0", None).len(), 1);
         let nameless = ChapterCredit {
             text: " ".into(),
