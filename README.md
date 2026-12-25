@@ -369,6 +369,7 @@ Everything is built on one unlock model and the same event log (docs/07).
 ## Social features and safety
 
 - **Teams** by invite link or public code, shared goals instead of leaderboards; a team owner can be a mentor.
+- **Clubs** (planned, stage 3): open groups from age 14 around meetings, such as a conversation club; a dated meeting with a topic and a host, no feed and no rankings.
 - **Friends** by code or from a team; real-time chat in teams and privately between mutual friends; a message can embed a task, word or note as a live card.
 - **Telegram bot:** a reminder when reviews pile up, a daily summary, mentor notifications, Telegram login.
 - **Profile** shows level, cosmetics, a showcase of achievements and cards, gifts. Statistics, streak, errors and notes are visible only to the learner and their mentor.
