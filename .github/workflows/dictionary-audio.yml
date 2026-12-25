@@ -124,13 +124,15 @@ jobs:
           { cat header; LC_ALL=C sort rows; } > all/words.tsv
           test "$(wc -l < rows)" = "$(find all -name '*.mp3' | wc -l)"
           tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner \
-            -cf $RELEASE.tar -C all dictionary words.tsv
-          sha256sum $RELEASE.tar
+            -cf $RELEASE.tar -C all dictionary
+          # Apart: the reference dictionary is built from the list alone.
+          cp all/words.tsv $RELEASE.tsv
+          sha256sum $RELEASE.tar $RELEASE.tsv
           echo "$(wc -l < rows) recordings, $(wc -l < failed.tsv) not recognised"
       - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create $RELEASE $RELEASE.tar failed.tsv --repo $GITHUB_REPOSITORY \
+          gh release create $RELEASE $RELEASE.tar $RELEASE.tsv failed.tsv --repo $GITHUB_REPOSITORY \
             --target $GITHUB_SHA --latest=false --title "Dictionary audio 1" --notes \
             "Pronunciation of the reference dictionary: $(wc -l < rows) recordings, Kokoro v1.0, voice af_heart, American. An input of the web build, not a version of refl. Sources and licences: THIRD_PARTY.md."
