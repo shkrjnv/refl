@@ -36,6 +36,7 @@ function fakeCore(overrides: Partial<PlacementCore> = {}) {
       state_hash: "hash",
       incomplete: false,
       last_event_id: "event",
+      stale: false,
     }),
     checkAnswer: vi.fn(async () => ({
       kind: "checked" as const,

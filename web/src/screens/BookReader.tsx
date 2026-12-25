@@ -12,6 +12,7 @@ import { NotesPanel } from "../components/NotesPanel";
 import {
   ReaderWordPopover,
   type ReaderWordAnchor,
+  type ReferenceState,
 } from "../components/ReaderWordPopover";
 import { StudioIcon } from "../components/StudioIcons";
 import { Button } from "../components/ui";
@@ -24,6 +25,7 @@ import type { LoadedBook } from "../prototype/books";
 import type { PrototypeContent } from "../prototype/content";
 import { localizedText } from "../prototype/content";
 import { noteTitle } from "../prototype/notes";
+import { pronunciationOf, referenceDictionary } from "../reference/dictionary";
 import {
   activeMarks,
   activeNotes,
@@ -141,6 +143,9 @@ export function BookReader({
   const [noteMark, setNoteMark] = useState<BookMarkView | null>(null);
   const [noteDraft, setNoteDraft] = useState("");
   const [customDefinition, setCustomDefinition] = useState("");
+  const [reference, setReference] = useState<ReferenceState>({
+    status: "loading",
+  });
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [settings, setSettings] = useState<ReaderSettings>(readReaderSettings);
@@ -230,6 +235,34 @@ export function BookReader({
         (record.bundle_lexeme_id === currentSense.sense.id ||
           record.custom_id === currentSense.sense.id),
     );
+  const referenceText = word && !currentSense ? word.text : null;
+  useEffect(() => {
+    if (referenceText === null) {
+      return;
+    }
+    let stale = false;
+    setReference({ status: "loading" });
+    referenceDictionary.lookup(referenceText).then(
+      (words) => {
+        if (stale) {
+          return;
+        }
+        setReference({ status: "ready", words });
+        // The usual meaning comes first; the learner may pick another.
+        setCustomDefinition(
+          words.find((entry) => entry.senses.length > 0)?.senses[0]?.def ?? "",
+        );
+      },
+      () => {
+        if (!stale) {
+          setReference({ status: "failed" });
+        }
+      },
+    );
+    return () => {
+      stale = true;
+    };
+  }, [word, referenceText]);
   const readerVars = readerStyle(settings) as unknown as CSSProperties;
 
   const located = useMemo(() => {
@@ -604,8 +637,16 @@ export function BookReader({
         setError(t("reader-definition-required"));
         return;
       }
+      // `went` is saved as `go` when that is where the meaning came from.
+      const found = (
+        !sense && reference.status === "ready" ? reference.words : []
+      )
+        .flatMap((entry) => entry.senses.map((item) => ({ entry, item })))
+        .find(({ item }) => item.def === definition);
+      const said = found && pronunciationOf(found.entry, found.item.pos);
       const next = await recordsWriter.saveCustomWord(stateJson, {
-        lemma: word.text,
+        lemma: found?.entry.word ?? word.text,
+        pos: sense ? undefined : found?.item.pos,
         definitionEn: definition,
         glossUz: sense?.gloss_uz ?? "",
         glossRu: sense?.gloss_ru ?? "",
@@ -617,7 +658,9 @@ export function BookReader({
               ipa: sense.ipa_us || sense.ipa_uk,
               audioKey: sense.audio_key,
             }
-          : {}),
+          : said
+            ? { ipa: said.ipa, audioKey: said.audio }
+            : {}),
         context: {
           text: word.sentence.text,
           bookId: book.meta.id,
@@ -1347,6 +1390,8 @@ export function BookReader({
           word={word.text}
           anchor={word.anchor}
           sense={currentSense?.sense ?? null}
+          lemma={currentSense?.lexeme.lemma ?? null}
+          reference={reference}
           locale={locale}
           sentenceText={word.sentence.text}
           customDefinition={customDefinition}

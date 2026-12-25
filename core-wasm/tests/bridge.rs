@@ -81,6 +81,53 @@ fn native_state(bundle: &Bundle, events: &[Value]) -> State {
     )
 }
 
+fn state_of(folded: &Value) -> State {
+    serde_json::from_value(folded["snapshot"].clone()).unwrap()
+}
+
+/// Correct answers on the first items of the bundle, an hour apart.
+fn answers(bundle: &str, count: usize) -> Vec<Value> {
+    let bundle: Bundle = serde_json::from_str(bundle).unwrap();
+    bundle
+        .content
+        .items
+        .iter()
+        .take(count)
+        .enumerate()
+        .map(|(i, item)| {
+            json!({
+                "schema_version": 2,
+                "event_id": format!("01930000-0000-7000-8000-{:012x}", i + 1),
+                "learner_id": "01930000-0000-7000-8000-0000000000aa",
+                "session_id": null,
+                "client_ts": 1_700_000_000_000_i64 + i64::try_from(i).unwrap() * 3_600_000,
+                "server_ts": null,
+                "payload": {
+                    "type": "answer",
+                    "item": { "id": item.item.id, "version": item.item.version },
+                    "slot": 0,
+                    "scaffold": 0,
+                    "revealed_deps": false,
+                    "context": "practice",
+                    "response": { "kind": "option", "value": 0 },
+                    "verdict": "correct",
+                    "misconception": null,
+                    "latency_ms": 9_000,
+                    "first_input_ms": null,
+                    "typing_ms": null,
+                    "chars_typed": null,
+                    "edits": null,
+                    "input_device": "touch",
+                    "hidden_ms": null,
+                    "confidence": null,
+                    "hints": 0,
+                    "attempt": 1,
+                },
+            })
+        })
+        .collect()
+}
+
 fn state_from_snapshot(session: &refl_core_wasm::WasmSession) -> State {
     serde_json::from_str(&session.snapshot_json()).unwrap()
 }
@@ -391,7 +438,7 @@ fn placement_completed_updates_the_profile_and_matches_replay() {
         &parsed,
         &[decoded],
     );
-    assert_eq!(folded["snapshot"], serde_json::to_value(&expected).unwrap(),);
+    assert_eq!(state_of(&folded), expected);
 }
 
 #[test]
@@ -531,5 +578,48 @@ fn batch4_records_fold_through_the_bridge_and_match_replay() {
         &parsed,
         &decoded,
     );
-    assert_eq!(folded["snapshot"], serde_json::to_value(&expected).unwrap());
+    assert_eq!(state_of(&folded), expected);
+}
+
+#[test]
+fn the_planner_history_and_the_fold_key_travel_with_the_snapshot() {
+    let bundle = bundle_json();
+    let fold = |snapshot: Option<String>, events: &[Value]| -> Value {
+        let events = serde_json::to_string(events).unwrap();
+        serde_json::from_str(&refl_core_wasm::fold_state(
+            &bundle, "{}", snapshot, &events,
+        ))
+        .unwrap()
+    };
+    let events = answers(&bundle, 30);
+    let all = fold(None, &events);
+    assert_eq!(all["stale"], false, "{}", all["error"]);
+    let history = &all["snapshot"]["planner_history"];
+    assert!(
+        !history["families"].as_object().unwrap().is_empty(),
+        "the shown families are kept"
+    );
+    // In two parts through a snapshot: the same, though the first events are
+    // no longer in the log.
+    let first = fold(None, &events[..12]);
+    let rest = fold(Some(first["snapshot"].to_string()), &events[12..]);
+    assert_eq!(rest["snapshot"], all["snapshot"]);
+    assert_eq!(rest["stale"], false);
+    // The planner reads it.
+    let plan: Value = serde_json::from_str(&refl_core_wasm::plan_session(
+        &bundle,
+        &all["snapshot"].to_string(),
+        1_800_000_000_000.0,
+        900_000.0,
+    ))
+    .unwrap();
+    assert_eq!(&plan["plan"]["history"], history);
+
+    // A snapshot of another model, or one written before the key existed.
+    for key in [json!("knowledge-v1.0|other"), Value::Null] {
+        let mut old = first["snapshot"].clone();
+        old["fold_key"] = key;
+        let folded = fold(Some(old.to_string()), &events[12..]);
+        assert_eq!(folded["stale"], true, "events on top do not refresh it");
+    }
 }

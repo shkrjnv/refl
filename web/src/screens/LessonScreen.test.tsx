@@ -106,6 +106,7 @@ class FakeLessonCore implements LessonCore, SyncCore {
       state_hash: "test-hash",
       incomplete: false,
       last_event_id: lastEventId,
+      stale: false,
     };
   }
 

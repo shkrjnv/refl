@@ -2,7 +2,7 @@ target/
 node_modules/
 web/dist/
 web/src/generated/wasm/
-result*
+/result*
 .direnv/
 .env
 CLAUDE.md
@@ -12,3 +12,8 @@ CLAUDE.md
 # visual-diff.mjs and screens.mjs output
 web/scripts/visual-output/
 web/scripts/screens-output/
+
+# Loaded on demand, put there by `just web-assets`
+web/public/reference/
+web/public/audio/
+__pycache__/

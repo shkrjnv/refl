@@ -88,6 +88,11 @@ pub struct LexemeSense {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "ts", ts(optional))]
     pub audio_key: Option<String>,
+    /// More sentences with the word, from the tasks of the course. Filled by
+    /// the content build, never written by hand (docs/16, «Примеры»).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[cfg_attr(feature = "ts", ts(as = "Option<Vec<String>>", optional))]
+    pub sentences: Vec<String>,
     /// Review of the definition and glosses per language.
     #[serde(default)]
     pub review: LangReviews,

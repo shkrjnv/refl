@@ -441,6 +441,7 @@ impl<'a> Planner<'a> {
             seed,
             history: history.clone(),
             return_check: self.return_check_due(s, now),
+            fast_pace: self.keeps_passed(s),
             learn,
             candidates: start.learn.iter().map(|v| v.kc.clone()).collect(),
             deferred_today: self
@@ -862,24 +863,37 @@ impl<'a> Planner<'a> {
     }
 
     /// Adaptive pace (P2, docs/04 «Темп по удержанию»): in course mode with
-    /// `open_next_first`, a learner whose spaced retrievals of passed KCs
-    /// in the log are correct at r* or more opens the next course KC before
-    /// spare retrieval; any other learner keeps rule 6 as before.
-    pub(super) fn fast_pace(&self, plan: &Plan) -> bool {
+    /// `open_next_first`, a learner who keeps passed KCs at r* or more opens
+    /// the next course KC before spare retrieval; any other learner keeps
+    /// rule 6 as before.
+    fn keeps_passed(&self, s: &State) -> bool {
         let p = self.params;
-        if !(p.course && p.open_next_first) {
-            return false;
+        let kept = if p.pace_true_recall {
+            self.model.spaced_recall(s)
+        } else {
+            self.model.spaced_share(s)
+        };
+        p.course
+            && p.open_next_first
+            && s.spaced.len() >= p.pace_min_retrievals as usize
+            && kept.is_some_and(|k| k >= p.pace_recall)
+    }
+
+    /// Started KCs whose predicted recall fell below `spare_recall`: their
+    /// spaced retrieval comes before the next course KC.
+    fn fading(&self, s: &State, plan: &Plan, now: Timestamp) -> Vec<KcId> {
+        let bar = self.params.spare_recall;
+        if !(plan.fast_pace && bar > 0.0) {
+            return Vec::new();
         }
-        let mp = &self.model.params;
-        let (ok, n) =
-            plan.history
-                .spaced_retrievals(mp.pass_streak, mp.pass_attempts, p.pace_window);
-        n >= p.pace_min_retrievals && f64::from(ok) >= p.pace_recall * f64::from(n)
+        let mut pool = self.retrieval_pool(s, plan, now);
+        pool.retain(|kc| self.belief(s, kc, now).is_some_and(|b| b.r < bar));
+        pool
     }
 
     /// Learning KCs this session may have.
     pub(super) fn learn_cap(&self, plan: &Plan) -> usize {
-        if self.fast_pace(plan) {
+        if plan.fast_pace {
             self.params.course_learn_max.max(self.params.learn_max)
         } else {
             self.params.learn_max
@@ -944,7 +958,7 @@ impl<'a> Planner<'a> {
     /// partners or not, up to `learn_cap`; its seed is the next output.
     fn second_learn(&self, s: &State, plan: &Plan, now: Timestamp) -> Option<Opened> {
         let p = self.params;
-        if self.fast_pace(plan) {
+        if plan.fast_pace {
             // P2: the next course KC opens as soon as every learning KC still
             // given (not learned, deferred or blocked) has closed its block,
             // and no review is left; started KCs that could still get a step
@@ -959,6 +973,7 @@ impl<'a> Planner<'a> {
                     .pending_reviews()
                     .iter()
                     .any(|r| self.has_unseen(plan, &r.kc, false))
+                || !self.fading(s, plan, now).is_empty()
             {
                 return None;
             }
@@ -1146,7 +1161,12 @@ impl<'a> Planner<'a> {
                 }
             } else {
                 let learning: Vec<&KcId> = learns.iter().map(|l| &l.kc).collect();
-                let partners = self.partners(s, plan, now);
+                let mut partners = self.fading(s, plan, now);
+                for kc in self.partners(s, plan, now) {
+                    if !partners.contains(&kc) {
+                        partners.push(kc);
+                    }
+                }
                 let partners: Vec<&KcId> = partners.iter().collect();
                 let cap = alone.map(|l| p.alone_cap.saturating_sub(plan.interleaved_done(&l.kc)));
                 self.interleave(&mut out, &learning, &partners, &reviews, cap, &mut left);

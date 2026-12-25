@@ -6,8 +6,14 @@ import {
 } from "react";
 
 import type { LexemeSense } from "../generated/core/LexemeSense";
+import {
+  isReferencePos,
+  type Pronunciation,
+  type ReferenceWord,
+} from "../reference/dictionary";
 import type { Locale } from "../i18n";
 import { useTranslation } from "../i18n";
+import { SpeakButton } from "./SpeakButton";
 import { StudioIcon } from "./StudioIcons";
 import { Button } from "./ui";
 
@@ -19,10 +25,22 @@ export interface ReaderWordAnchor {
   left: number;
 }
 
+/** What the reference dictionary says about a word outside the bank. */
+export type ReferenceState =
+  | { status: "loading" }
+  | { status: "failed" }
+  | { status: "ready"; words: ReferenceWord[] };
+
+/** Definitions shown before «show more». */
+const SHOWN_SENSES = 3;
+
 export interface ReaderWordPopoverProps {
   word: string;
   anchor: ReaderWordAnchor;
   sense: LexemeSense | null;
+  /** The base form of the bank word. */
+  lemma: string | null;
+  reference: ReferenceState;
   locale: Locale;
   sentenceText: string;
   customDefinition: string;
@@ -31,6 +49,38 @@ export interface ReaderWordPopoverProps {
   inVocabulary: boolean;
   onAdd: () => void;
   onClose: () => void;
+}
+
+interface Spoken extends Pronunciation {
+  word: string;
+}
+
+/** Each recording once, with its word when that is not the tapped form, and
+ * its part of speech when others sound differently. */
+function Pronunciations({ items, tapped }: { items: Spoken[]; tapped: string }) {
+  const { t } = useTranslation();
+  return (
+    <ul className="reader-word-sounds" lang="en">
+      {items.map((item) => (
+        <li key={item.audio}>
+          <SpeakButton audioKey={item.audio} word={item.word} />
+          <span>
+            {item.word.toLowerCase() === tapped.toLowerCase() ? null : (
+              <strong>{item.word}</strong>
+            )}
+            {item.ipa ? <span className="reader-word-ipa">/{item.ipa}/</span> : null}
+            {item.only ? (
+              <small>
+                {item.pos
+                  .flatMap((pos) => (isReferencePos(pos) ? [t(`vocab-pos-${pos}`)] : []))
+                  .join(", ")}
+              </small>
+            ) : null}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 type Placement = "above" | "below";
@@ -53,6 +103,8 @@ export function ReaderWordPopover({
   word,
   anchor,
   sense,
+  lemma,
+  reference,
   locale,
   sentenceText,
   customDefinition,
@@ -65,6 +117,24 @@ export function ReaderWordPopover({
   const { t } = useTranslation();
   const panelRef = useRef<HTMLElement | null>(null);
   const [layout, setLayout] = useState<PopoverLayout | null>(null);
+  const [expanded, setExpanded] = useState(false);
+  const senses =
+    !sense && reference.status === "ready"
+      ? reference.words.flatMap((entry) =>
+          entry.senses.map((item) => ({ ...item, word: entry.word })),
+        )
+      : [];
+  const ipa = sense ? sense.ipa_us || sense.ipa_uk : null;
+  const spoken: Spoken[] = sense
+    ? sense.audio_key
+      ? [{ word: lemma ?? word, ipa: ipa ?? "", audio: sense.audio_key, pos: [] }]
+      : []
+    : reference.status === "ready"
+      ? reference.words.flatMap((entry) =>
+          entry.say.map((say) => ({ ...say, word: entry.word })),
+        )
+      : [];
+  const shownSenses = expanded ? senses : senses.slice(0, SHOWN_SENSES);
 
   // Measure the rendered card and choose the side with room, so the card
   // never sits on top of the word it explains and never leaves the viewport.
@@ -123,6 +193,8 @@ export function ReaderWordPopover({
     anchor.top,
     customDefinition,
     sense,
+    reference,
+    expanded,
   ]);
 
   const style: CSSProperties = layout
@@ -160,11 +232,13 @@ export function ReaderWordPopover({
             <StudioIcon name="close" size={18} />
           </button>
         </header>
+        {spoken.length > 0 ? (
+          <Pronunciations items={spoken} tapped={word} />
+        ) : ipa ? (
+          <p className="vocab-ipa">/{ipa}/</p>
+        ) : null}
         {sense ? (
           <>
-            {sense.ipa_us || sense.ipa_uk ? (
-              <p className="vocab-ipa">/{sense.ipa_us || sense.ipa_uk}/</p>
-            ) : null}
             <p>{sense.definition_en}</p>
             {locale === "uz" && sense.gloss_uz ? (
               <p className="vocab-gloss">{sense.gloss_uz}</p>
@@ -173,14 +247,62 @@ export function ReaderWordPopover({
               <p className="vocab-gloss">{sense.gloss_ru}</p>
             ) : null}
           </>
+        ) : senses.length > 0 ? (
+          <fieldset className="reader-reference">
+            <legend>{t("reader-reference-title")}</legend>
+            {shownSenses.map((item, index) => (
+              <label key={`${item.word}-${index}`}>
+                <input
+                  type="radio"
+                  name="reader-reference"
+                  checked={customDefinition === item.def}
+                  onChange={() => onCustomDefinitionChange(item.def)}
+                />
+                <span lang="en">
+                  <small>
+                    {item.word} · {t(`vocab-pos-${item.pos}`)}
+                  </small>
+                  {item.def}
+                  {item.ex?.[0] ? <em>{item.ex[0]}</em> : null}
+                </span>
+              </label>
+            ))}
+            {senses.length > shownSenses.length ? (
+              <button
+                type="button"
+                className="reader-reference-more"
+                onClick={() => setExpanded(true)}
+              >
+                {t("reader-reference-more", {
+                  count: senses.length - shownSenses.length,
+                })}
+              </button>
+            ) : null}
+            <a
+              className="reader-reference-source"
+              href="https://en-word.net/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open English WordNet, CC BY 4.0
+            </a>
+          </fieldset>
         ) : (
-          <p className="reader-word-hint">{t("reader-not-in-dictionary")}</p>
+          <p className="reader-word-hint">
+            {t(
+              reference.status === "loading"
+                ? "reader-reference-loading"
+                : reference.status === "failed"
+                  ? "reader-reference-failed"
+                  : "reader-not-in-dictionary",
+            )}
+          </p>
         )}
         <figure className="reader-word-example">
           <figcaption>{t("reader-word-example")}</figcaption>
           <blockquote lang="en">{sentenceText}</blockquote>
         </figure>
-        {sense ? null : (
+        {sense || senses.length > 0 || reference.status === "loading" ? null : (
           <label className="field reader-word-field">
             <span>{t("vocab-form-definition")}</span>
             <textarea

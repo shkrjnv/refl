@@ -34,6 +34,8 @@ export interface FoldResult {
   state_hash: string;
   incomplete: boolean;
   last_event_id: string | null;
+  /** Folded on top of a snapshot of another model or other content. */
+  stale: boolean;
 }
 
 export interface PlanSessionResult {

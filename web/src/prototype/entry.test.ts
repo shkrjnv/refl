@@ -113,6 +113,7 @@ describe("zero entry event", () => {
         state_hash: "hash",
         incomplete: false,
         last_event_id: "event",
+        stale: false,
       }),
     };
     const content = {

@@ -32,6 +32,7 @@ function core(overrides: Partial<LessonCore> = {}): LessonCore {
       state_hash: "hash",
       incomplete: false,
       last_event_id: null,
+      stale: false,
     }),
     ...overrides,
   } as LessonCore;

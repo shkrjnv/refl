@@ -1010,6 +1010,7 @@ pub fn session_fsrs(
             seed: Seed::new(0).expect("small"),
             history: History::default(),
             return_check: false,
+            fast_pace: false,
             learn: Vec::new(),
             candidates: Vec::new(),
             deferred_today: Vec::new(),

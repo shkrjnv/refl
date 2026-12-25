@@ -53,7 +53,7 @@ events are added by the server only.
 | `bundle` | implemented | Immutable compiled content, lexeme bank, item→sense index, live-KC layout |
 | `event` | implemented | Schema 2 envelope, payload variants, decode/upcast, per-record limits |
 | `model::state` | implemented | Canonical learner state: KC beliefs, FSRS, fluency, misconceptions, lexical cards, private records |
-| `model::v1` | implemented | `knowledge-v1.7` fold: answers, passive lexical credit, lexical review, LWW records, profile |
+| `model::v1` | implemented | `knowledge-v1.8` fold: answers, passive lexical credit, lexical review, LWW records, profile |
 | `model::fold_version` | implemented | Canonical hash of everything the fold reads from a bundle (format 3) |
 | `placement` | implemented | Deterministic adaptive placement over live checked items |
 | `plan` | implemented | Session planner and validator used by the prototype |
@@ -61,7 +61,7 @@ events are added by the server only.
 | `quality`, `stats`, `unlock` | implemented | Quality report, period stats, unlock/milestone types |
 | `book::coverage` | implemented | A token counts when the recognize card has direct evidence and `R ≥ 0.8` |
 
-**State version.** `knowledge-v1.7+<parameter hash>` (v1.5: course pass rule — `streak`, `attempts`, `passed` per KC; v1.6: personal slip; v1.7: `hard`, a topic passed only by the number of answers). Known gap: the web client keeps a snapshot folded by an older model; docs/13 asks for a full refold. Adding lexemes and the
+**State version.** `knowledge-v1.8+<parameter hash>` (v1.5: course pass rule — `streak`, `attempts`, `passed` per KC; v1.6: personal slip; v1.7: `hard`, a topic passed only by the number of answers; v1.8: `spaced`, the latest retrievals of passed topics, and `answered_at` per KC). The snapshot of the web client also carries the planner's history and the key of its fold; a snapshot of another model or other content is folded again from the whole log at the next sync. Adding lexemes and the
 item→sense index changed `fold_version`; layout and book text do not.
 
 **Event schema.** `schema_version = 2`. Known payloads include answers,
@@ -147,8 +147,18 @@ unless `just book-relock` is run explicitly.
   (`english-outside-markup`, `markup-unbalanced`).
 - 61 lexemes with senses, definitions, glosses, examples, collocations and
   IPA: 13 starter words and 48 A1 words that the grammar tasks use most. All
-  are draft until read (`words:a1-starter`, `words:a1-1`), so the bundle holds
-  none; with them, 408 of 510 tasks contain a word of the bank.
+  are reviewed by Claude at the author's request, not yet by a person
+  (docs/02, «Вычитка и показ»); with them, 408 of 510 tasks contain a word of the bank.
+- `data/words.tsv`, 7,796 words A1–B2 with level, rank, pronunciation and
+  forms (`tools/word-import`), orders the words still to write: `just words`,
+  `just words-next`. The tasks use 357 more A1 words that need a card, and 64
+  words above the level of their task.
+- The reference dictionary, 151,379 words of Open English WordNet in 695
+  files under `/reference/`, opens on a tapped reader word that has no card.
+- 6,872 recordings (`content/audio/words`, `tools/speech`, 31 MB) cover the
+  bank and the catalogue except 19 words; the reader finds them through the
+  reference dictionary, and a saved word keeps its own. 59 of
+  the 61 words get more example sentences from the tasks, 52 at least three.
 - Three public-domain graded readers at A1, A2 and B1 (`book.aesop-lion-mouse`,
   `book.aesop-north-wind-sun`, `book.ohenry-gift-magi`), compiled with stable
   chapter/paragraph/sentence/token ids and attributed in `THIRD_PARTY.md`.

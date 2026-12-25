@@ -199,6 +199,78 @@
   margin-top: 0;
 }
 
+.speak {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.speak-button {
+  display: inline-grid;
+  width: var(--tap);
+  height: var(--tap);
+  flex: none;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent-primary);
+  cursor: pointer;
+}
+
+.speak-button:hover,
+.speak-button:focus-visible {
+  background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+}
+
+.vocab-review-word {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.reader-word-sounds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin: 0 0 0 -10px;
+  padding: 0;
+  list-style: none;
+}
+
+.reader-word-sounds li,
+.reader-word-sounds li > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.reader-word-ipa {
+  font-family: var(--font-ipa, var(--font-family));
+}
+
+.vocab-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.vocab-meta-row .vocab-meta {
+  margin: 0;
+}
+
+.vocab-meta-row .speak {
+  margin-left: -10px;
+}
+
+.screen .vocab-review-card {
+  padding: 20px;
+}
+
+.vocab-review-card .vocab-example {
+  margin: 0;
+}
+
 .vocab-example {
   margin: 8px 0 0;
   font-style: italic;

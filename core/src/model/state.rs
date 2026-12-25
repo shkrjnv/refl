@@ -78,6 +78,21 @@ pub struct State {
     /// answers the model expected to be right.
     #[serde(default, skip_serializing_if = "LearnerStats::is_empty")]
     pub learner: LearnerStats,
+    /// The latest spaced retrievals of passed KCs, oldest first, at most
+    /// `spaced_window`: the planner's pace reads them (docs/04, «Темп по
+    /// удержанию»).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub spaced: Vec<SpacedAnswer>,
+}
+
+/// An answer on a KC that had passed the course rule before it, at least
+/// half a day after the KC's previous answer.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub struct SpacedAnswer {
+    pub at: Timestamp,
+    pub correct: bool,
+    /// The chance of guessing the slot.
+    pub guess: f64,
 }
 
 /// What the answers say about the learner as a whole (docs/03, «Личный
@@ -223,6 +238,9 @@ pub struct KcState {
     /// «Трудная тема»).
     #[serde(default)]
     pub hard: bool,
+    /// The latest answer where the KC is primary, rapid guesses left out.
+    #[serde(default)]
+    pub answered_at: Option<Timestamp>,
 }
 
 /// Beta belief about one misconception.
@@ -270,6 +288,7 @@ impl State {
             notes: BTreeMap::new(),
             book_marks: BTreeMap::new(),
             learner: LearnerStats::default(),
+            spaced: Vec::new(),
         }
     }
 

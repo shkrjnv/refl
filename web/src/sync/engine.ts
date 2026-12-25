@@ -103,12 +103,16 @@ export class SyncEngine {
   async run(): Promise<SyncResult> {
     this.#clock.setOffset(await this.#storage.getClockOffset());
     const snapshot = await this.#storage.getSnapshot();
+    const stale = snapshot !== null && (await this.#isStale(snapshot));
     const snapshotPosition = snapshot?.last_event_id ?? null;
     const accepted: string[] = [];
     const rejected: RejectedEvent[] = [];
     let received = 0;
-    let needsFullReplay = false;
-    let cursor = await this.#storage.getCursor();
+    let needsFullReplay = stale;
+    // Folding from scratch needs the whole log, and the device keeps only
+    // the events after its snapshot: the rest comes from the server again.
+    let wholeLog = stale || snapshot === null;
+    let cursor = wholeLog ? 0 : await this.#storage.getCursor();
     let clockSuspect = false;
 
     let outgoing = await this.#storage.listPendingOutbox(MAX_SYNC_BATCH);
@@ -171,6 +175,12 @@ export class SyncEngine {
       outgoing = await this.#storage.listPendingOutbox(MAX_SYNC_BATCH);
       if (outgoing.length > 0) {
         sentEvents = outgoing.map((record) => record.event);
+        continue;
+      }
+      if (needsFullReplay && !wholeLog) {
+        wholeLog = true;
+        cursor = 0;
+        sentEvents = [];
         continue;
       }
       break;
@@ -247,17 +257,36 @@ export class SyncEngine {
     return { received, needsFullReplay };
   }
 
-  async #fold(
-    fullReplay: boolean,
-  ): Promise<{ folded: boolean; compacted: number }> {
+  async #source(): Promise<SyncContentSource | null> {
     const active = await this.#storage.getActiveContent();
-    const source = active
+    return active
       ? {
           bundleJson: active.bundle_json,
           lexiconJson: JSON.stringify({ text: active.dictionary.text }),
           contentVersion: active.content_version,
         }
       : this.#content;
+  }
+
+  /** Was the snapshot folded by another model or from other content? */
+  async #isStale(snapshot: SnapshotRecord): Promise<boolean> {
+    const source = await this.#source();
+    if (!source) {
+      return false;
+    }
+    const folded = await this.#core.foldState(
+      source.bundleJson,
+      source.lexiconJson,
+      snapshot.state_json,
+      [],
+    );
+    return folded.stale;
+  }
+
+  async #fold(
+    fullReplay: boolean,
+  ): Promise<{ folded: boolean; compacted: number }> {
+    const source = await this.#source();
     if (!source) {
       return { folded: false, compacted: 0 };
     }

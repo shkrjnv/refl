@@ -18,8 +18,8 @@
         {
           id = "en.lex.cat.animal",
           definition_en = "a small animal with soft fur that people keep at home",
-          gloss_uz = "uy hayvoni, mushuk",
-          gloss_ru = "домашнее животное, кошка",
+          gloss_uz = "mushuk",
+          gloss_ru = "кошка",
           examples = [{ text = "I have a cat." }],
           collocations = ["a black cat", "feed the cat"],
           ipa_uk = "kæt",
@@ -86,7 +86,7 @@
       senses = [
         {
           id = "en.lex.water.liquid",
-          definition_en = "the clear liquid that people and animals drink",
+          definition_en = "what people and animals drink; it is in rivers and in the sea",
           gloss_uz = "suv",
           gloss_ru = "вода",
           examples = [{ text = "I drink water after the lesson." }],
@@ -113,7 +113,7 @@
           gloss_uz = "uy",
           gloss_ru = "дом",
           examples = [{ text = "They live in a small house." }],
-          collocations = ["a new house", "go home"],
+          collocations = ["a new house", "a big house"],
           ipa_uk = "haʊs",
           ipa_us = "haʊs",
         },
@@ -132,7 +132,7 @@
       senses = [
         {
           id = "en.lex.car.vehicle",
-          definition_en = "a road vehicle with four wheels and an engine",
+          definition_en = "a machine with four wheels that people drive on the road; it is smaller than a bus",
           gloss_uz = "mashina",
           gloss_ru = "машина",
           examples = [{ text = "We go to school by car." }],
@@ -179,7 +179,7 @@
         {
           id = "en.lex.teacher.person",
           definition_en = "a person whose job is to help students learn",
-          gloss_uz = "o‘qituvchi",
+          gloss_uz = "oʻqituvchi",
           gloss_ru = "учитель",
           examples = [{ text = "Our teacher speaks English slowly." }],
           collocations = ["an English teacher", "ask the teacher"],
@@ -201,7 +201,7 @@
       senses = [
         {
           id = "en.lex.family.group",
-          definition_en = "a group of people who are related to each other",
+          definition_en = "your parents, brothers, sisters, grandparents, aunts, uncles and cousins",
           gloss_uz = "oila",
           gloss_ru = "семья",
           examples = [{ text = "My family eats together." }],
@@ -227,7 +227,7 @@
           definition_en = "sounds that people make with voices or instruments",
           gloss_uz = "musiqa",
           gloss_ru = "музыка",
-          examples = [{ text = "I like music while I study." }],
+          examples = [{ text = "I listen to music while I study." }],
           collocations = ["listen to music", "live music"],
           ipa_uk = "ˈmjuː.zɪk",
           ipa_us = "ˈmjuː.zɪk",
@@ -248,7 +248,7 @@
         {
           id = "en.lex.umbrella.rain",
           definition_en = "a thing you hold over your head when it rains",
-          gloss_uz = "soyabon",
+          gloss_uz = "soyabon, zontik",
           gloss_ru = "зонт",
           examples = [{ text = "Take an umbrella; it is raining." }],
           collocations = ["open an umbrella", "under an umbrella"],
@@ -293,7 +293,7 @@
       senses = [
         {
           id = "en.lex.university.place",
-          definition_en = "a place where adults study for a degree",
+          definition_en = "a place where people study after they finish school",
           gloss_uz = "universitet",
           gloss_ru = "университет",
           examples = [{ text = "She studies at a university." }],

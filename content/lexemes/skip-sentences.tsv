@@ -1,0 +1,26 @@
+# Task sentences that do not show the meaning of the card, or read oddly outside
+# the task: the content build leaves them out (docs/16, «Примеры»).
+sense	sentence
+en.lex.football.game	This is Timur's new football.
+en.lex.class.group	Timur is always late for our morning English class.
+en.lex.class.group	It is very hot in class.
+en.lex.class.group	The students put their books on the desks before class.
+en.lex.class.group	After class, Lola wants to talk to the English teacher.
+en.lex.class.group	We are hungry after class.
+en.lex.old.not-new-or-young	How old is your little sister now?
+en.lex.old.not-new-or-young	My older brother has a new blue bicycle.
+en.lex.old.not-new-or-young	My older brother doesn't play football on cold days.
+en.lex.old.not-new-or-young	My older sister finished school in 2026.
+en.lex.old.not-new-or-young	You know my older brother from school.
+en.lex.house.building	The dog's house is in the corner of the yard.
+en.lex.day.24-hours	I am tired after a long day at work.
+en.lex.table.furniture	Look at them on the table.
+en.lex.bus.vehicle	Our bus is leaving now, so please wait for us.
+en.lex.bag.container	I like these warm shoes here in my bag.
+en.lex.warm.a-little-hot	I like these warm shoes here in my bag.
+en.lex.warm.a-little-hot	Let's drink some warm green tea after dinner.
+en.lex.warm.a-little-hot	Lola always drinks warm green tea in the morning.
+en.lex.dinner.meal	Please call her to dinner.
+en.lex.garden.by-a-house	There is an apple in the garden.
+en.lex.garden.by-a-house	They have a quiet garden in Tashkent.
+en.lex.apple.fruit	There is an apple in the garden.
