@@ -108,10 +108,10 @@ Stimulus: I've lived here ___ 2019.
 
 Stimulus: My sister ___ to the gym twice a week.
 
-- Options: goes · is going · go
+- Options: goes · going · go
 - Answer: goes
-- Why: It happens regularly: My sister goes to the gym twice a week.
-- Hint: Is it now or every week?
+- Why: He, she, it take -s: My sister goes to the gym twice a week.
+- Hint: Who goes, I or she?
 
 #### control.13 · choice [draft]
 
@@ -126,7 +126,7 @@ Stimulus: Which of the two bags is ___?
 
 Stimulus: If it ___ (rain), we'll stay at home.
 
-- Answer: rains (accepted: rains; wrong: will rain, rain)
+- Answer: rains (accepted: rains, is raining; wrong: will rain, rain)
 - Why: After if we use the present: If it rains, we'll stay at home.
 - Hint: Which part has will already?
 
