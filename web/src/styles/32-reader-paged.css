@@ -338,3 +338,10 @@
   margin: 0 0 10px;
   font-weight: 600;
 }
+
+.chapter-questions blockquote {
+  margin: 0 0 12px;
+  padding-left: 12px;
+  border-left: 2px solid currentColor;
+  line-height: 1.5;
+}

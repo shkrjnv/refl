@@ -182,7 +182,7 @@ export function evidence(
 }
 
 /** A number from 0 to 1 that depends only on `text`. */
-function hash(text: string): number {
+export function hash(text: string): number {
   let value = 2166136261;
   for (const letter of text) {
     value = Math.imul(value ^ (letter.codePointAt(0) ?? 0), 16777619);

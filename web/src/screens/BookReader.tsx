@@ -9,7 +9,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 
-import { ChapterQuestions } from "../components/ChapterQuestions";
+import { ChapterQuestions, type ShownQuestion } from "../components/ChapterQuestions";
 import { NotesPanel } from "../components/NotesPanel";
 import {
   ReaderWordPopover,
@@ -23,6 +23,7 @@ import type { BookSentence } from "../generated/core/BookSentence";
 import type { BookToken } from "../generated/core/BookToken";
 import type { Locale } from "../i18n";
 import { useTranslation } from "../i18n";
+import { MIN_POOL, nextQuestionSet, questionPool, SET_SIZE } from "../prototype/textQuestions";
 import type { LoadedBook } from "../prototype/books";
 import type { PrototypeContent } from "../prototype/content";
 import { localizedText } from "../prototype/content";
@@ -171,9 +172,31 @@ export function BookReader({
   const paged = settings.layout === "paged";
   const chapters = book.book.chapters;
   const chapter = chapters[chapterIndex];
-  const questions = chapter?.questions ?? [];
+  // Written questions come first; after them, and in a text without them, the
+  // text itself gives a new set every time (docs/16).
+  const written = chapter?.questions ?? [];
+  const [ownSet, setOwnSet] = useState<{ round: number; questions: ShownQuestion[] } | null>(null);
+  const hasOwnSet = useMemo(
+    () => (chapter ? questionPool(chapter, "").length >= MIN_POOL : false),
+    [chapter],
+  );
   const [questionsOpen, setQuestionsOpen] = useState(false);
-  const closeQuestions = useCallback(() => setQuestionsOpen(false), []);
+  const closeQuestions = useCallback(() => {
+    setQuestionsOpen(false);
+    setOwnSet(null);
+  }, []);
+  const askTheText = useCallback(() => {
+    if (!chapter) return;
+    setOwnSet((old) => ({
+      round: (old?.round ?? 0) + 1,
+      questions: nextQuestionSet(chapter, crypto.randomUUID()).map((question) => ({
+        prompt: t(`reader-question-${question.kind}`),
+        passage: question.passage,
+        answer: question.answer,
+        wrong: question.wrong,
+      })),
+    }));
+  }, [chapter, t]);
   const sections = useMemo(
     () => chapters.map((entry) => chapterSections(entry)),
     [chapters],
@@ -920,16 +943,19 @@ export function BookReader({
           </p>
         </aside>
       ) : null}
-      {questions.length > 0 ? (
+      {written.length > 0 || hasOwnSet ? (
         <button
           type="button"
           className="reader-next-chapter reader-questions"
           onClick={() => {
             dismissFloating();
+            if (written.length === 0) askTheText();
             setQuestionsOpen(true);
           }}
         >
-          <strong>{t("reader-questions-open", { count: questions.length })}</strong>
+          <strong>
+            {t("reader-questions-open", { count: written.length || SET_SIZE })}
+          </strong>
         </button>
       ) : null}
     </>
@@ -1150,9 +1176,10 @@ export function BookReader({
       >
         {chapter ? (
           <ChapterQuestions
-            key={chapter.id}
+            key={`${chapter.id}:${ownSet?.round ?? 0}`}
             chapterId={chapter.id}
-            questions={questions}
+            questions={ownSet?.questions ?? written}
+            onMore={hasOwnSet ? askTheText : undefined}
           />
         ) : null}
       </Modal>
