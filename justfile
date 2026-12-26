@@ -268,6 +268,10 @@ m2:
 review:
     cargo run --locked --quiet -p content-build -- report --review --catalogue data/words.tsv --out target/review content
 
+# Files for checking unreviewed tasks in a chat, one a run, into target/check (docs/19)
+check-files: content
+    nix shell nixpkgs#python3 --command python3 tools/content-check/files.py target/bundle.json target/check
+
 # Read the topics one by one and confirm them (y/n/s/q); commits and pushes at the end
 read name="Hara":
     tools/review-topics.sh {{name}}

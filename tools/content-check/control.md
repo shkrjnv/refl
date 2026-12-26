@@ -2,7 +2,7 @@
 
 `en.gram.control` · en
 
-A mixed set for a trial run of a checker (docs/19). Some tasks are spoiled on purpose. Check it like any topic; there are no ru and uz files.
+A mixed set for a trial run of a checker (docs/19). English only. See docs/19 before you change it.
 
 ## Tasks
 
