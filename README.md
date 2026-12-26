@@ -636,7 +636,7 @@ In Russian; the index is in [docs/README.md](docs/README.md).
 | [16-vocabulary-library-notes-graph](docs/16-vocabulary-library-notes-graph.md) | Batch 4: vocabulary and personal words, A1–C1 library and books, knowledge graph, offline notes and bookmarks, Sendo, new events and delivery order |
 | [17-grammar-map](docs/17-grammar-map.md) | Grammar map: 65 topics up to B1 in ten batches, prerequisites, what is hard for Uzbek and Russian speakers, a draft list for B2–C1 |
 | [18-writing-topics](docs/18-writing-topics.md) | How to write a topic and its tasks: which reference books to check, what to take from them, what must be ours, the check for repeated phrases |
-| [19-checking-tasks](docs/19-checking-tasks.md) | How another model checks the tasks: the steps, the files for a chat, how strict it is, a trial run |
+| [19-checking-tasks](docs/19-checking-tasks.md) | How another model checks tasks and word cards: the steps, `just check`, how strict it is, a trial run |
 
 ## License
 

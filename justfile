@@ -268,9 +268,15 @@ m2:
 review:
     cargo run --locked --quiet -p content-build -- report --review --catalogue data/words.tsv --out target/review content
 
-# Files for checking unreviewed tasks in a chat, one a run, into target/check (docs/19)
+# Folders for checking unreviewed tasks and word cards, into target/check (docs/19)
 check-files: content
-    nix shell nixpkgs#python3 --command python3 tools/content-check/files.py target/bundle.json target/check
+    rm -rf target/lexemes && mkdir -p target/lexemes
+    for f in content/lexemes/*.ncl; do nickel export "$f" > "target/lexemes/$(basename "$f" .ncl).json"; done
+    nix shell nixpkgs#python3 --command python3 tools/content-check/files.py target/bundle.json target/lexemes content/reviews.lock target/check
+
+# Check these folders with Claude Code: `just check t00 w00`, then `just check w01 w02`
+check +names:
+    tools/content-check/run.sh {{names}}
 
 # Read the topics one by one and confirm them (y/n/s/q); commits and pushes at the end
 read name="Hara":
