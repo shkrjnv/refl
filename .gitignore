@@ -21,3 +21,7 @@ web/public/reference/
 web/public/audio/
 __pycache__/
 content/audio/failed.tsv
+
+# Reports of the trial run: they give its answers away (docs/19)
+/review/sonnet/t00.md
+/review/sonnet/w00.md
