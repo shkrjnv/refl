@@ -1855,7 +1855,7 @@ in
           rank = 4055,
           forms = ["substances"],
           sense = "material",
-          en = "a solid, a liquid or a gas",
+          en = "what everything in the world is made of, for example stone, water or air",
           uz = "modda",
           ru = "вещество",
           examples = ["There was a sticky substance on the floor.", "This substance is dangerous to fish."],

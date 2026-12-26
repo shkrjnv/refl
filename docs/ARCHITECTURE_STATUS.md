@@ -155,8 +155,9 @@ unless `just book-relock` is run explicitly.
   (`explanations-why.ncl`), also hidden until reviewed;
   content-build checks the explanation markup
   (`english-outside-markup`, `markup-unbalanced`).
-- 445 lexemes (A1 58, A2 93, B1 276, B2 18), and 2,557 more that
-  wait for review (`a1-2`, `a2-2`, `b1-3` to `b1-6`, `b2-2` to `b2-4`), with senses, definitions,
+- 445 lexemes (A1 58, A2 93, B1 276, B2 18), and 3,471 more that
+  wait for review (`a1-2`, `a1-3`, `a2-2`, `a2-3`, `b1-3` to `b1-7`, `b2-2` to
+  `b2-4`), with senses, definitions,
   glosses, examples, collocations and IPA: the words the A1 tasks use most,
   frequent B1 words, and the words of the built-in texts. All are reviewed by
   Claude at the author's request, not yet by a person (docs/02, «Вычитка и
