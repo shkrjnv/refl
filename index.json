@@ -1,0 +1,69 @@
+{
+ "issues": [
+  {
+   "id": "book.magazine-2026-12-26",
+   "date": "2026-12-26",
+   "file": "book.magazine-2026-12-26.15884dccd3e8.json",
+   "version": "15884dccd3e81aff7127a1396f904a930ac71062a31f4b295b8805466380b26a",
+   "bytes": 411823,
+   "level": "B1",
+   "title": {
+    "uz": "Jurnal, 2026-yil 26-dekabr",
+    "ru": "Журнал, 26 декабря 2026",
+    "en": "Magazine, 26 December 2026"
+   },
+   "articles": [
+    {
+     "title": "No One Is Twisting Your Arms to Learn English",
+     "section": {
+      "en": "Words",
+      "ru": "Слова",
+      "uz": "Soʻzlar"
+     },
+     "source": "VOA Learning English",
+     "level": "B1",
+     "words": 724
+    },
+    {
+     "title": "Learning at the Laundromat",
+     "section": {
+      "en": "World",
+      "ru": "Мир",
+      "uz": "Dunyo"
+     },
+     "source": "VOA Learning English",
+     "level": "B1",
+     "words": 704
+    },
+    {
+     "title": "Tiny Carbon-Sequestering Heroes in the Ocean: the Microbial Carbon Pump",
+     "section": {
+      "en": "Science",
+      "ru": "Наука",
+      "uz": "Fan"
+     },
+     "source": "Frontiers for Young Minds",
+     "level": "B2",
+     "words": 1397
+    },
+    {
+     "title": "‘Nest-flix’ peregrine falcons become streaming stars of the 34th floor in Australia",
+     "section": {
+      "en": "Science",
+      "ru": "Наука",
+      "uz": "Fan"
+     },
+     "source": "Global Voices",
+     "level": "C1",
+     "words": 725
+    }
+   ]
+  }
+ ],
+ "seen": [
+  "https://learningenglish.voanews.com/a/words-and-their-stories-arm-twisting/4414858.html",
+  "https://learningenglish.voanews.com/a/learning-at-the-laundromat/2766454.html",
+  "https://doi.org/10.3389/frym.2026.1936104",
+  "https://globalvoices.org/2026/09/14/nest-flix-peregrine-falcons-become-streaming-stars-of-the-34th-floor-in-australia/"
+ ]
+}
