@@ -1,0 +1,90 @@
+# CEFR A2 core, batch 7: a verb after a verb (docs/17, «Партия 6»).
+let s = import "../lib/schema.ncl" in
+{
+  kcs = [
+    {
+      id = "en.gram.verb-pattern.to-infinitive",
+      subject = "en",
+      domain = "grammar",
+      title = {
+        uz = "want to do, decide to do",
+        ru = "want to do, decide to do",
+        en = "want to do, decide to do",
+      },
+      level = "B1",
+      importance = 0.90,
+      rule = "After want, decide, hope, promise, refuse, learn, plan, agree, offer, manage, afford the second verb takes to and its first form. Only the first verb shows the tense.",
+      tags = ["a2-core", "l1-hard-uz", "l1-hard-ru"],
+    },
+    {
+      id = "en.gram.verb-pattern.ing",
+      subject = "en",
+      domain = "grammar",
+      title = {
+        uz = "enjoy doing, finish doing",
+        ru = "enjoy doing, finish doing",
+        en = "enjoy doing, finish doing",
+      },
+      level = "B1",
+      importance = 0.90,
+      rule = "After enjoy, finish, mind, avoid, suggest, keep, give up, imagine, consider the second verb takes -ing, never to.",
+      tags = ["a2-core", "l1-hard-uz", "l1-hard-ru"],
+    },
+    {
+      id = "en.gram.verb-pattern.object-to",
+      subject = "en",
+      domain = "grammar",
+      title = {
+        uz = "want somebody to do something",
+        ru = "want somebody to do something",
+        en = "want somebody to do something",
+      },
+      level = "B1",
+      importance = 0.90,
+      rule = "want / ask / tell / would like + person + to do. make / let + person + do, without to. Not want that.",
+      tags = ["a2-core", "l1-hard-uz", "l1-hard-ru"],
+    },
+    {
+      id = "en.gram.verb-pattern.preposition-ing",
+      subject = "en",
+      domain = "grammar",
+      title = {
+        uz = "good at doing, without doing",
+        ru = "good at doing, without doing",
+        en = "good at doing, without doing",
+      },
+      level = "B1",
+      importance = 0.85,
+      rule = "After any preposition (in, at, of, for, about, without, before, after, by) the verb takes -ing. In look forward to the word to is a preposition as well.",
+      tags = ["a2-core", "l1-hard-uz", "l1-hard-ru"],
+    },
+    {
+      id = "en.gram.verb-pattern.purpose",
+      subject = "en",
+      domain = "grammar",
+      title = {
+        uz = "to va for: nima uchun?",
+        ru = "to и for: зачем?",
+        en = "to and for: what for?",
+      },
+      level = "B1",
+      importance = 0.85,
+      rule = "to + verb, for + noun: why somebody does something. Not for to do, not for do.",
+      tags = ["a2-core", "l1-hard-uz", "l1-hard-ru"],
+    },
+    {
+      id = "en.gram.adjective.ed-ing",
+      subject = "en",
+      domain = "grammar",
+      title = {
+        uz = "bored va boring",
+        ru = "bored и boring",
+        en = "bored and boring",
+      },
+      level = "B1",
+      importance = 0.85,
+      rule = "-ing: what a thing or person is like, what it does to you. -ed: how somebody feels.",
+      tags = ["a2-core", "l1-hard-uz", "l1-hard-ru"],
+    },
+  ],
+} | s.File

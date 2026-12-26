@@ -23,7 +23,7 @@ let s = import "../lib/schema.ncl" in
       title = {
         uz = "present perfect: tajriba, ever va never",
         ru = "present perfect: опыт, ever и never",
-        en = "present perfect: опыт, ever и never",
+        en = "present perfect: experience, ever and never",
       },
       level = "B1",
       importance = 0.90,
@@ -37,7 +37,7 @@ let s = import "../lib/schema.ncl" in
       title = {
         uz = "just, already, yet: hozirgi natija",
         ru = "just, already, yet: результат сейчас",
-        en = "just, already, yet: результат сейчас",
+        en = "just, already, yet: the result now",
       },
       level = "B1",
       importance = 0.90,
@@ -51,7 +51,7 @@ let s = import "../lib/schema.ncl" in
       title = {
         uz = "for va since: qachondan beri",
         ru = "for и since: сколько уже длится",
-        en = "for и since: сколько уже длится",
+        en = "for and since: how long",
       },
       level = "B1",
       importance = 0.95,
@@ -65,7 +65,7 @@ let s = import "../lib/schema.ncl" in
       title = {
         uz = "present perfect yoki past simple",
         ru = "present perfect или past simple",
-        en = "present perfect или past simple",
+        en = "present perfect or past simple",
       },
       level = "B1",
       importance = 0.95,
@@ -79,7 +79,7 @@ let s = import "../lib/schema.ncl" in
       title = {
         uz = "have been doing: qachondan beri qilyapman",
         ru = "have been doing: сколько уже делаю",
-        en = "have been doing: сколько уже делаю",
+        en = "have been doing: how long",
       },
       level = "B1",
       importance = 0.75,
@@ -93,7 +93,7 @@ let s = import "../lib/schema.ncl" in
       title = {
         uz = "past perfect: boshqa oʻtmishdan oldin",
         ru = "past perfect: раньше другого прошлого",
-        en = "past perfect: раньше другого прошлого",
+        en = "past perfect: before another past",
       },
       level = "B1",
       importance = 0.70,

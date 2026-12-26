@@ -16,7 +16,7 @@ let expl = fun kc_id name deep lang_code text ex rest =>
 in
 {
   explanations = [
-    # could: умел и мог раньше
+    # could: ability in the past
     expl
       "en.gram.modal.could-ability"
       "could-ability"
@@ -65,7 +65,7 @@ in
       "Oʻtgan zamon *could* ning oʻzida bor, shuning uchun feʼl uni yana koʻrsatmaydi: *could readed* emas, *could read*. *Could* odam oʻsha yillarda buni istalgan kuni qila olganini aytadi: *He could run fast.* Bir kungi bitta muvaffaqiyat haqida boshqacha aytiladi: *The door was locked, but we **managed to** get in* yoki *we **were able to** get in*. Uddalay olmaslik osonroq: *couldn't* bir kun haqida ham toʻgʻri: *I **couldn't** find my keys this morning.*"
       []
       {},
-    # should: совет
+    # should: advice
     expl
       "en.gram.modal.should"
       "should"
@@ -114,7 +114,7 @@ in
       "*Should* tanlovni suhbatdoshga qoldiradi. *You **should** see a doctor* — buni doʻst aytadi: maslahat beradi, majburlamaydi. *You **have to** see a doctor* esa boshqa yoʻl yoʻqligini bildiradi. Shuning uchun *should* koʻpincha *I think* bilan yumshatiladi: *I think you should call her.* Qarshi boʻlsak, *not* oldinga oʻtadi: *I **don't think** you should call her.* *Ought to* ham shu maʼnoda, lekin kamroq ishlatiladi va unga *to* kerak: *You ought **to** call her.*"
       []
       {},
-    # have to и must: обязан
+    # have to and must
     expl
       "en.gram.modal.have-to"
       "have-to"
@@ -163,7 +163,7 @@ in
       "Soʻz ikkita, chunki majburlash ham ikki tomondan keladi. *Must* koʻpincha gapiruvchining oʻzidan chiqadi: *I must phone my mother*, oʻzim shuni his qilaman. *Have to* tashqaridan keladi: qonun, boshliq, jadval. Kundalik nutqda *have to* ikkalasiga ham yaraydi, shuning uchun ikkilansangiz, shuni oling. *Must* xuddi *can* kabi: *-s* ham, *do* ham, *to* ham yoʻq. Oʻtgan zamoni ham yoʻq, kecha haqida faqat *had to* deyiladi. *Have to* esa oddiy feʼl, shuning uchun unga *want* yoki *live* kabi *do* kerak."
       []
       {},
-    # mustn't и don't have to: нельзя и не обязательно
+    # mustn't and don't have to
     expl
       "en.gram.modal.mustnt-dont-have-to"
       "mustnt-dont-have-to"
@@ -212,7 +212,7 @@ in
       "Bu ikki soʻzda *not* har xil narsaga tegishli. *Mustn't* da burch qoladi, *not* esa harakatga oʻtadi: *you must + not tell*, burching — aytmaslik. *Don't have to* da *not* burchning oʻzini olib tashlaydi: *not + have to*, hech kim majburlamaydi. Shuning uchun *You **don't have to** eat it* mehribon gap, *You **mustn't** eat it* esa ogohlantirish. «Shart emas» uchun *don't need to* va britancha *needn't* ham bor. «Mumkin emas» koʻpincha *can't* bilan aytiladi: *You can't park here.*"
       []
       {},
-    # may и might: может быть
+    # may and might: perhaps
     expl
       "en.gram.modal.may-might"
       "may-might"
@@ -261,7 +261,7 @@ in
       "*Will* bilan ishonchim komil: *It will rain.* *Might* bilan boshqa ehtimolga joy qoldiraman: *It might rain*, balki yogʻmas ham. *May* va *might* bu yerda deyarli bir xil, *could* ham boʻladi: *It could rain.* *Can* esa boʻlmaydi: u umuman boʻlib turadigan narsani aytadi, *It can be very cold in January*, bugun kechqurun balki boʻladigan ishni emas. Inkorda farq darrov koʻrinadi: *He **might not** come* — balki kelmas, *He **can't** come* — kela olmaydi. Kundalik nutqda *may not* va *might not* ning qisqa shakli yoʻq."
       []
       {},
-    # must и can't: вывод
+    # must and can't: a conclusion
     expl
       "en.gram.modal.must-cant"
       "must-cant"
@@ -310,7 +310,7 @@ in
       "*Is* biz bilgan narsa haqida, *must be* esa oʻzimiz chiqargan xulosa haqida. *He **is** at home*: uni koʻryapman. *He **must be** at home*: chiroq yoniq. Shuning uchun *must* oddiy *is* dan kamroq ishonch bildiradi, garchi soʻz kuchli koʻrinsa ham. Bunday *must* ning teskarisi — *can't*: dalillar bunga yoʻl qoʻymaydi. Amerikada *must not be* ham deyishadi: *He must not be hungry.* Dalillar ikki tomonga tortsa, *might* olamiz: *He **might be** at home, let's ring.*"
       []
       {},
-    # could you, would you: вежливая просьба
+    # could you, would you: a polite request
     expl
       "en.gram.modal.polite-requests"
       "polite-requests"

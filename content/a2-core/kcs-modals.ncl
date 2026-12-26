@@ -9,7 +9,7 @@ let s = import "../lib/schema.ncl" in
       title = {
         uz = "could: ilgari qoʻlidan kelgan",
         ru = "could: умел и мог раньше",
-        en = "could: умел и мог раньше",
+        en = "could: ability in the past",
       },
       level = "A2",
       importance = 0.85,
@@ -23,7 +23,7 @@ let s = import "../lib/schema.ncl" in
       title = {
         uz = "should: maslahat",
         ru = "should: совет",
-        en = "should: совет",
+        en = "should: advice",
       },
       level = "A2",
       importance = 0.90,
@@ -37,7 +37,7 @@ let s = import "../lib/schema.ncl" in
       title = {
         uz = "have to va must: majbur",
         ru = "have to и must: обязан",
-        en = "have to и must: обязан",
+        en = "have to and must",
       },
       level = "A2",
       importance = 0.95,
@@ -51,7 +51,7 @@ let s = import "../lib/schema.ncl" in
       title = {
         uz = "mustn't va don't have to: mumkin emas va shart emas",
         ru = "mustn't и don't have to: нельзя и не обязательно",
-        en = "mustn't и don't have to: нельзя и не обязательно",
+        en = "mustn't and don't have to",
       },
       level = "B1",
       importance = 0.85,
@@ -65,7 +65,7 @@ let s = import "../lib/schema.ncl" in
       title = {
         uz = "may va might: ehtimol",
         ru = "may и might: может быть",
-        en = "may и might: может быть",
+        en = "may and might: perhaps",
       },
       level = "B1",
       importance = 0.80,
@@ -79,7 +79,7 @@ let s = import "../lib/schema.ncl" in
       title = {
         uz = "must va can't: xulosa",
         ru = "must и can't: вывод",
-        en = "must и can't: вывод",
+        en = "must and can't: a conclusion",
       },
       level = "B1",
       importance = 0.70,
@@ -93,7 +93,7 @@ let s = import "../lib/schema.ncl" in
       title = {
         uz = "could you, would you: muloyim iltimos",
         ru = "could you, would you: вежливая просьба",
-        en = "could you, would you: вежливая просьба",
+        en = "could you, would you: a polite request",
       },
       level = "A2",
       importance = 0.85,

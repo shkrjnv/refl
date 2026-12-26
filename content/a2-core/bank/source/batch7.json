@@ -1,0 +1,4040 @@
+[
+ {
+  "topic": "en.gram.verb-pattern.to-infinitive",
+  "group": "verb-to",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.verb-to.missing",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "To is missing before the second verb",
+     "ru": "Нет to перед вторым глаголом",
+     "uz": "Ikkinchi feʼl oldida to yoʻq"
+    },
+    "micro": {
+     "en": "After *want, decide, hope, promise* the second verb needs *to*.",
+     "ru": "После *want, decide, hope, promise* второму глаголу нужно *to*.",
+     "uz": "*Want, decide, hope, promise* dan keyin ikkinchi feʼlga *to* kerak."
+    },
+    "affects": [
+     "en.gram.verb-pattern.to-infinitive"
+    ]
+   },
+   {
+    "id": "en.mis.verb-to.ing",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "-ing instead of to",
+     "ru": "-ing вместо to",
+     "uz": "To oʻrnida -ing"
+    },
+    "micro": {
+     "en": "These verbs look forward, so they take *to*, not *-ing*.",
+     "ru": "Эти глаголы смотрят вперёд, поэтому с ними *to*, а не *-ing*.",
+     "uz": "Bu feʼllar oldinga qaraydi, shuning uchun *-ing* emas, *to* keladi."
+    },
+    "affects": [
+     "en.gram.verb-pattern.to-infinitive"
+    ]
+   },
+   {
+    "id": "en.mis.verb-to.tense-after-to",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.25
+    },
+    "title": {
+     "en": "An ending or a past form after to",
+     "ru": "Окончание или прошедшее после to",
+     "uz": "To dan keyin qoʻshimcha yoki oʻtgan zamon"
+    },
+    "micro": {
+     "en": "After *to* the verb is always in its first form.",
+     "ru": "После *to* глагол всегда в первой форме.",
+     "uz": "*To* dan keyin feʼl doim birinchi shaklda."
+    },
+    "affects": [
+     "en.gram.verb-pattern.to-infinitive"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "verb-to.verb",
+    "difficulty": 1,
+    "stimulus": "Aziz promised ___ me with the move.",
+    "answer": "to help",
+    "options": [
+     {
+      "text": "help",
+      "misconception": "en.mis.verb-to.missing"
+     },
+     {
+      "text": "helping",
+      "misconception": "en.mis.verb-to.ing"
+     },
+     {
+      "text": "to helped",
+      "misconception": "en.mis.verb-to.tense-after-to"
+     }
+    ],
+    "hint": {
+     "en": "Look at the first verb. What does it want after it?",
+     "ru": "Посмотрите на первый глагол. Что должно идти после него?",
+     "uz": "Birinchi feʼlga qarang. Undan keyin nima kelishi kerak?"
+    },
+    "why": {
+     "en": "This verb takes to and the first form: Aziz promised to help me with the move.",
+     "ru": "С этим глаголом идёт *to* и первая форма: *Aziz promised to help me with the move.*",
+     "uz": "Bu feʼl bilan *to* va birinchi shakl keladi: *Aziz promised to help me with the move.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "verb-to.verb",
+    "difficulty": 1,
+    "stimulus": "My parents can't afford ___ to the seaside every summer.",
+    "answer": "to go",
+    "options": [
+     {
+      "text": "go",
+      "misconception": "en.mis.verb-to.missing"
+     },
+     {
+      "text": "going",
+      "misconception": "en.mis.verb-to.ing"
+     }
+    ],
+    "hint": {
+     "en": "Look at the first verb. What does it want after it?",
+     "ru": "Посмотрите на первый глагол. Что должно идти после него?",
+     "uz": "Birinchi feʼlga qarang. Undan keyin nima kelishi kerak?"
+    },
+    "why": {
+     "en": "This verb takes to and the first form: My parents can't afford to go to the seaside every summer.",
+     "ru": "С этим глаголом идёт *to* и первая форма: *My parents can't afford to go to the seaside every summer.*",
+     "uz": "Bu feʼl bilan *to* va birinchi shakl keladi: *My parents can't afford to go to the seaside every summer.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "verb-to.verb",
+    "difficulty": 2,
+    "stimulus": "I waved and shouted, but the driver refused ___.",
+    "answer": "to stop",
+    "options": [
+     {
+      "text": "stop",
+      "misconception": "en.mis.verb-to.missing"
+     },
+     {
+      "text": "to stopped",
+      "misconception": "en.mis.verb-to.tense-after-to"
+     },
+     {
+      "text": "stopping",
+      "misconception": "en.mis.verb-to.ing"
+     }
+    ],
+    "hint": {
+     "en": "Look at the first verb. What does it want after it?",
+     "ru": "Посмотрите на первый глагол. Что должно идти после него?",
+     "uz": "Birinchi feʼlga qarang. Undan keyin nima kelishi kerak?"
+    },
+    "why": {
+     "en": "This verb takes to and the first form: I waved and shouted, but the driver refused to stop.",
+     "ru": "С этим глаголом идёт *to* и первая форма: *I waved and shouted, but the driver refused to stop.*",
+     "uz": "Bu feʼl bilan *to* va birinchi shakl keladi: *I waved and shouted, but the driver refused to stop.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "verb-to.not",
+    "difficulty": 2,
+    "stimulus": "It was raining, so they decided ___ out.",
+    "answer": "not to go",
+    "options": [
+     {
+      "text": "don't go",
+      "misconception": "en.mis.verb-to.missing"
+     },
+     {
+      "text": "not going",
+      "misconception": "en.mis.verb-to.ing"
+     },
+     {
+      "text": "not to went",
+      "misconception": "en.mis.verb-to.tense-after-to"
+     }
+    ],
+    "hint": {
+     "en": "The second action doesn't happen. Where does not go?",
+     "ru": "Второго действия не будет. Куда встаёт *not*?",
+     "uz": "Ikkinchi harakat boʻlmaydi. *Not* qayerga qoʻyiladi?"
+    },
+    "why": {
+     "en": "Not goes before to: It was raining, so they decided not to go out.",
+     "ru": "*Not* ставим перед *to*: *It was raining, so they decided not to go out.*",
+     "uz": "*Not* *to* dan oldin turadi: *It was raining, so they decided not to go out.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "verb-to.what",
+    "difficulty": 1,
+    "stimulus": "It's a big menu. I don't know what ___.",
+    "answer": "to order",
+    "options": [
+     {
+      "text": "order",
+      "misconception": "en.mis.verb-to.missing"
+     },
+     {
+      "text": "to ordered",
+      "misconception": "en.mis.verb-to.tense-after-to"
+     },
+     {
+      "text": "ordering",
+      "misconception": "en.mis.verb-to.ing"
+     }
+    ],
+    "hint": {
+     "en": "There is a question word before the verb. What connects them?",
+     "ru": "Перед глаголом вопросительное слово. Что их соединяет?",
+     "uz": "Feʼl oldida soʻroq soʻz bor. Ularni nima bogʻlaydi?"
+    },
+    "why": {
+     "en": "After a question word comes to and the first form: I don't know what to order.",
+     "ru": "После вопросительного слова идёт *to* и первая форма: *I don't know what to order.*",
+     "uz": "Soʻroq soʻzdan keyin *to* va birinchi shakl keladi: *I don't know what to order.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "verb-to.verb",
+    "difficulty": 2,
+    "stimulus": "How old were you when you learned ___?",
+    "answer": "to swim",
+    "options": [
+     {
+      "text": "swim",
+      "misconception": "en.mis.verb-to.missing"
+     },
+     {
+      "text": "to swam",
+      "misconception": "en.mis.verb-to.tense-after-to"
+     }
+    ],
+    "hint": {
+     "en": "Look at the first verb. What does it want after it?",
+     "ru": "Посмотрите на первый глагол. Что должно идти после него?",
+     "uz": "Birinchi feʼlga qarang. Undan keyin nima kelishi kerak?"
+    },
+    "why": {
+     "en": "This verb takes to and the first form: How old were you when you learned to swim?",
+     "ru": "С этим глаголом идёт *to* и первая форма: *How old were you when you learned to swim?*",
+     "uz": "Bu feʼl bilan *to* va birinchi shakl keladi: *How old were you when you learned to swim?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "verb-to.verb",
+    "difficulty": 1,
+    "stimulus": "My sister wants become a vet.",
+    "answer": "wants become",
+    "options": [
+     {
+      "text": "My sister",
+      "misconception": "en.mis.verb-to.missing"
+     },
+     {
+      "text": "a vet",
+      "misconception": "en.mis.verb-to.missing"
+     }
+    ],
+    "hint": {
+     "en": "Look at the first verb. What does it want after it?",
+     "ru": "Посмотрите на первый глагол. Что должно идти после него?",
+     "uz": "Birinchi feʼlga qarang. Undan keyin nima kelishi kerak?"
+    },
+    "why": {
+     "en": "This verb takes to and the first form: My sister wants to become a vet.",
+     "ru": "С этим глаголом идёт *to* и первая форма: *My sister wants to become a vet.*",
+     "uz": "Bu feʼl bilan *to* va birinchi shakl keladi: *My sister wants to become a vet.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "verb-to.verb",
+    "difficulty": 2,
+    "stimulus": "He offered to carried my heavy bag.",
+    "answer": "to carried",
+    "options": [
+     {
+      "text": "He offered",
+      "misconception": "en.mis.verb-to.tense-after-to"
+     },
+     {
+      "text": "my heavy bag",
+      "misconception": "en.mis.verb-to.tense-after-to"
+     }
+    ],
+    "hint": {
+     "en": "Look at the first verb. What does it want after it?",
+     "ru": "Посмотрите на первый глагол. Что должно идти после него?",
+     "uz": "Birinchi feʼlga qarang. Undan keyin nima kelishi kerak?"
+    },
+    "why": {
+     "en": "This verb takes to and the first form: He offered to carry my heavy bag.",
+     "ru": "С этим глаголом идёт *to* и первая форма: *He offered to carry my heavy bag.*",
+     "uz": "Bu feʼl bilan *to* va birinchi shakl keladi: *He offered to carry my heavy bag.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "verb-to.verb",
+    "difficulty": 2,
+    "stimulus": "After two hours we managed opening the safe.",
+    "answer": "managed opening",
+    "options": [
+     {
+      "text": "two hours",
+      "misconception": "en.mis.verb-to.ing"
+     },
+     {
+      "text": "the safe",
+      "misconception": "en.mis.verb-to.ing"
+     }
+    ],
+    "hint": {
+     "en": "Look at the first verb. What does it want after it?",
+     "ru": "Посмотрите на первый глагол. Что должно идти после него?",
+     "uz": "Birinchi feʼlga qarang. Undan keyin nima kelishi kerak?"
+    },
+    "why": {
+     "en": "This verb takes to and the first form: After two hours we managed to open the safe.",
+     "ru": "С этим глаголом идёт *to* и первая форма: *After two hours we managed to open the safe.*",
+     "uz": "Bu feʼl bilan *to* va birinchi shakl keladi: *After two hours we managed to open the safe.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "verb-to.what",
+    "difficulty": 2,
+    "stimulus": "Can somebody show me how use this machine?",
+    "answer": "how use",
+    "options": [
+     {
+      "text": "somebody",
+      "misconception": "en.mis.verb-to.missing"
+     },
+     {
+      "text": "this machine",
+      "misconception": "en.mis.verb-to.missing"
+     }
+    ],
+    "hint": {
+     "en": "There is a question word before the verb. What connects them?",
+     "ru": "Перед глаголом вопросительное слово. Что их соединяет?",
+     "uz": "Feʼl oldida soʻroq soʻz bor. Ularni nima bogʻlaydi?"
+    },
+    "why": {
+     "en": "After a question word comes to and the first form: Can somebody show me how to use this machine?",
+     "ru": "После вопросительного слова идёт *to* и первая форма: *Can somebody show me how to use this machine?*",
+     "uz": "Soʻroq soʻzdan keyin *to* va birinchi shakl keladi: *Can somebody show me how to use this machine?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "verb-to.verb",
+    "difficulty": 1,
+    "stimulus": "We're planning ___ (visit) my uncle in Samarkand in May.",
+    "answer": "to visit",
+    "accepted": [
+     "to visit"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "visit",
+      "misconception": "en.mis.verb-to.missing"
+     },
+     {
+      "pattern": "visiting",
+      "misconception": "en.mis.verb-to.ing"
+     }
+    ],
+    "hint": {
+     "en": "Look at the first verb. What does it want after it?",
+     "ru": "Посмотрите на первый глагол. Что должно идти после него?",
+     "uz": "Birinchi feʼlga qarang. Undan keyin nima kelishi kerak?"
+    },
+    "why": {
+     "en": "This verb takes to and the first form: We're planning to visit my uncle in Samarkand in May.",
+     "ru": "С этим глаголом идёт *to* и первая форма: *We're planning to visit my uncle in Samarkand in May.*",
+     "uz": "Bu feʼl bilan *to* va birinchi shakl keladi: *We're planning to visit my uncle in Samarkand in May.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "verb-to.verb",
+    "difficulty": 1,
+    "stimulus": "I hope ___ (see) you again soon.",
+    "answer": "to see",
+    "accepted": [
+     "to see"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "see",
+      "misconception": "en.mis.verb-to.missing"
+     },
+     {
+      "pattern": "seeing",
+      "misconception": "en.mis.verb-to.ing"
+     }
+    ],
+    "hint": {
+     "en": "Look at the first verb. What does it want after it?",
+     "ru": "Посмотрите на первый глагол. Что должно идти после него?",
+     "uz": "Birinchi feʼlga qarang. Undan keyin nima kelishi kerak?"
+    },
+    "why": {
+     "en": "This verb takes to and the first form: I hope to see you again soon.",
+     "ru": "С этим глаголом идёт *to* и первая форма: *I hope to see you again soon.*",
+     "uz": "Bu feʼl bilan *to* va birinchi shakl keladi: *I hope to see you again soon.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "verb-to.verb",
+    "difficulty": 1,
+    "stimulus": "She agreed ___ (lend) me her laptop for a week.",
+    "answer": "to lend",
+    "accepted": [
+     "to lend"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "lend",
+      "misconception": "en.mis.verb-to.missing"
+     },
+     {
+      "pattern": "lending",
+      "misconception": "en.mis.verb-to.ing"
+     },
+     {
+      "pattern": "to lent",
+      "misconception": "en.mis.verb-to.tense-after-to"
+     }
+    ],
+    "hint": {
+     "en": "Look at the first verb. What does it want after it?",
+     "ru": "Посмотрите на первый глагол. Что должно идти после него?",
+     "uz": "Birinchi feʼlga qarang. Undan keyin nima kelishi kerak?"
+    },
+    "why": {
+     "en": "This verb takes to and the first form: She agreed to lend me her laptop for a week.",
+     "ru": "С этим глаголом идёт *to* и первая форма: *She agreed to lend me her laptop for a week.*",
+     "uz": "Bu feʼl bilan *to* va birinchi shakl keladi: *She agreed to lend me her laptop for a week.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "verb-to.verb",
+    "difficulty": 2,
+    "stimulus": "Did they manage ___ (catch) the last train?",
+    "answer": "to catch",
+    "accepted": [
+     "to catch"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "catch",
+      "misconception": "en.mis.verb-to.missing"
+     },
+     {
+      "pattern": "catching",
+      "misconception": "en.mis.verb-to.ing"
+     },
+     {
+      "pattern": "to caught",
+      "misconception": "en.mis.verb-to.tense-after-to"
+     }
+    ],
+    "hint": {
+     "en": "Look at the first verb. What does it want after it?",
+     "ru": "Посмотрите на первый глагол. Что должно идти после него?",
+     "uz": "Birinchi feʼlga qarang. Undan keyin nima kelishi kerak?"
+    },
+    "why": {
+     "en": "This verb takes to and the first form: Did they manage to catch the last train?",
+     "ru": "С этим глаголом идёт *to* и первая форма: *Did they manage to catch the last train?*",
+     "uz": "Bu feʼl bilan *to* va birinchi shakl keladi: *Did they manage to catch the last train?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "verb-to.verb",
+    "difficulty": 2,
+    "stimulus": "Timur is learning ___ (drive). His first exam is on Friday.",
+    "answer": "to drive",
+    "accepted": [
+     "to drive"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "drive",
+      "misconception": "en.mis.verb-to.missing"
+     },
+     {
+      "pattern": "driving",
+      "misconception": "en.mis.verb-to.ing"
+     }
+    ],
+    "hint": {
+     "en": "Look at the first verb. What does it want after it?",
+     "ru": "Посмотрите на первый глагол. Что должно идти после него?",
+     "uz": "Birinchi feʼlga qarang. Undan keyin nima kelishi kerak?"
+    },
+    "why": {
+     "en": "This verb takes to and the first form: Timur is learning to drive.",
+     "ru": "С этим глаголом идёт *to* и первая форма: *Timur is learning to drive.*",
+     "uz": "Bu feʼl bilan *to* va birinchi shakl keladi: *Timur is learning to drive.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "verb-to.verb",
+    "difficulty": 2,
+    "stimulus": "My brother has decided ___ (sell) his motorbike.",
+    "answer": "to sell",
+    "accepted": [
+     "to sell"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "sell",
+      "misconception": "en.mis.verb-to.missing"
+     },
+     {
+      "pattern": "selling",
+      "misconception": "en.mis.verb-to.ing"
+     },
+     {
+      "pattern": "to sold",
+      "misconception": "en.mis.verb-to.tense-after-to"
+     }
+    ],
+    "hint": {
+     "en": "Look at the first verb. What does it want after it?",
+     "ru": "Посмотрите на первый глагол. Что должно идти после него?",
+     "uz": "Birinchi feʼlga qarang. Undan keyin nima kelishi kerak?"
+    },
+    "why": {
+     "en": "This verb takes to and the first form: My brother has decided to sell his motorbike.",
+     "ru": "С этим глаголом идёт *to* и первая форма: *My brother has decided to sell his motorbike.*",
+     "uz": "Bu feʼl bilan *to* va birinchi shakl keladi: *My brother has decided to sell his motorbike.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "verb-to.not",
+    "difficulty": 1,
+    "stimulus": "I promised ___ (not / tell) anybody, so please don't ask me.",
+    "answer": "not to tell",
+    "accepted": [
+     "not to tell",
+     "to not tell"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "don't tell",
+      "misconception": "en.mis.verb-to.missing"
+     },
+     {
+      "pattern": "not telling",
+      "misconception": "en.mis.verb-to.ing"
+     },
+     {
+      "pattern": "not to told",
+      "misconception": "en.mis.verb-to.tense-after-to"
+     }
+    ],
+    "hint": {
+     "en": "The second action doesn't happen. Where does not go?",
+     "ru": "Второго действия не будет. Куда встаёт *not*?",
+     "uz": "Ikkinchi harakat boʻlmaydi. *Not* qayerga qoʻyiladi?"
+    },
+    "why": {
+     "en": "Not goes before to: I promised not to tell anybody, so please don't ask me.",
+     "ru": "*Not* ставим перед *to*: *I promised not to tell anybody, so please don't ask me.*",
+     "uz": "*Not* *to* dan oldin turadi: *I promised not to tell anybody, so please don't ask me.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "verb-to.not",
+    "difficulty": 2,
+    "stimulus": "Laylo pretended ___ (not / see) me in the street.",
+    "answer": "not to see",
+    "accepted": [
+     "not to see",
+     "to not see"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "didn't see",
+      "misconception": "en.mis.verb-to.missing"
+     },
+     {
+      "pattern": "not seeing",
+      "misconception": "en.mis.verb-to.ing"
+     },
+     {
+      "pattern": "not to saw",
+      "misconception": "en.mis.verb-to.tense-after-to"
+     }
+    ],
+    "hint": {
+     "en": "The second action doesn't happen. Where does not go?",
+     "ru": "Второго действия не будет. Куда встаёт *not*?",
+     "uz": "Ikkinchi harakat boʻlmaydi. *Not* qayerga qoʻyiladi?"
+    },
+    "why": {
+     "en": "Not goes before to: Laylo pretended not to see me in the street.",
+     "ru": "*Not* ставим перед *to*: *Laylo pretended not to see me in the street.*",
+     "uz": "*Not* *to* dan oldin turadi: *Laylo pretended not to see me in the street.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "verb-to.what",
+    "difficulty": 1,
+    "stimulus": "We had a map, but we didn't know which way ___ (go).",
+    "answer": "to go",
+    "accepted": [
+     "to go"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "go",
+      "misconception": "en.mis.verb-to.missing"
+     },
+     {
+      "pattern": "going",
+      "misconception": "en.mis.verb-to.ing"
+     },
+     {
+      "pattern": "to went",
+      "misconception": "en.mis.verb-to.tense-after-to"
+     }
+    ],
+    "hint": {
+     "en": "There is a question word before the verb. What connects them?",
+     "ru": "Перед глаголом вопросительное слово. Что их соединяет?",
+     "uz": "Feʼl oldida soʻroq soʻz bor. Ularni nima bogʻlaydi?"
+    },
+    "why": {
+     "en": "After a question word comes to and the first form: We had a map, but we didn't know which way to go.",
+     "ru": "После вопросительного слова идёт *to* и первая форма: *We had a map, but we didn't know which way to go.*",
+     "uz": "Soʻroq soʻzdan keyin *to* va birinchi shakl keladi: *We had a map, but we didn't know which way to go.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "verb-to.what",
+    "difficulty": 2,
+    "stimulus": "I've got two invitations for Saturday. I can't decide where ___ (go) first.",
+    "answer": "to go",
+    "accepted": [
+     "to go"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "go",
+      "misconception": "en.mis.verb-to.missing"
+     },
+     {
+      "pattern": "going",
+      "misconception": "en.mis.verb-to.ing"
+     }
+    ],
+    "hint": {
+     "en": "There is a question word before the verb. What connects them?",
+     "ru": "Перед глаголом вопросительное слово. Что их соединяет?",
+     "uz": "Feʼl oldida soʻroq soʻz bor. Ularni nima bogʻlaydi?"
+    },
+    "why": {
+     "en": "After a question word comes to and the first form: I can't decide where to go first.",
+     "ru": "После вопросительного слова идёт *to* и первая форма: *I can't decide where to go first.*",
+     "uz": "Soʻroq soʻzdan keyin *to* va birinchi shakl keladi: *I can't decide where to go first.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.verb-pattern.ing",
+  "group": "verb-ing",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.verb-ing.to",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.5
+    },
+    "title": {
+     "en": "To after enjoy, finish, mind",
+     "ru": "To после enjoy, finish, mind",
+     "uz": "Enjoy, finish, mind dan keyin to"
+    },
+    "micro": {
+     "en": "*Enjoy, finish, mind, avoid, suggest* take *-ing*, never *to*.",
+     "ru": "*Enjoy, finish, mind, avoid, suggest* берут *-ing*, а не *to*.",
+     "uz": "*Enjoy, finish, mind, avoid, suggest* *to* emas, *-ing* oladi."
+    },
+    "affects": [
+     "en.gram.verb-pattern.ing"
+    ]
+   },
+   {
+    "id": "en.mis.verb-ing.base",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.25
+    },
+    "title": {
+     "en": "The second verb without -ing",
+     "ru": "Второй глагол без -ing",
+     "uz": "Ikkinchi feʼl -ing siz"
+    },
+    "micro": {
+     "en": "Two verbs can't stand side by side: *enjoy read**ing***.",
+     "ru": "Два глагола не стоят рядом просто так: *enjoy read**ing***.",
+     "uz": "Ikki feʼl shunchaki yonma-yon turmaydi: *enjoy read**ing***."
+    },
+    "affects": [
+     "en.gram.verb-pattern.ing"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "verb-ing.verb",
+    "difficulty": 1,
+    "stimulus": "My grandmother enjoys ___ in her garden.",
+    "answer": "working",
+    "options": [
+     {
+      "text": "to work",
+      "misconception": "en.mis.verb-ing.to"
+     },
+     {
+      "text": "work",
+      "misconception": "en.mis.verb-ing.base"
+     },
+     {
+      "text": "works",
+      "misconception": "en.mis.verb-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Could a noun stand after the first verb, as in enjoy music?",
+     "ru": "Могло бы после первого глагола стоять существительное, как в *enjoy music*?",
+     "uz": "Birinchi feʼldan keyin ot tura oladimi, *enjoy music* dagidek?"
+    },
+    "why": {
+     "en": "This verb takes -ing: My grandmother enjoys working in her garden.",
+     "ru": "Этот глагол берёт *-ing*: *My grandmother enjoys working in her garden.*",
+     "uz": "Bu feʼl *-ing* oladi: *My grandmother enjoys working in her garden.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "verb-ing.verb",
+    "difficulty": 1,
+    "stimulus": "Have you finished ___ that magazine? Can I have it?",
+    "answer": "reading",
+    "options": [
+     {
+      "text": "to read",
+      "misconception": "en.mis.verb-ing.to"
+     },
+     {
+      "text": "read",
+      "misconception": "en.mis.verb-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Could a noun stand after the first verb, as in enjoy music?",
+     "ru": "Могло бы после первого глагола стоять существительное, как в *enjoy music*?",
+     "uz": "Birinchi feʼldan keyin ot tura oladimi, *enjoy music* dagidek?"
+    },
+    "why": {
+     "en": "This verb takes -ing: Have you finished reading that magazine?",
+     "ru": "Этот глагол берёт *-ing*: *Have you finished reading that magazine?*",
+     "uz": "Bu feʼl *-ing* oladi: *Have you finished reading that magazine?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "verb-ing.two",
+    "difficulty": 1,
+    "stimulus": "Would you mind ___ the window? It's cold.",
+    "answer": "closing",
+    "options": [
+     {
+      "text": "to close",
+      "misconception": "en.mis.verb-ing.to"
+     },
+     {
+      "text": "close",
+      "misconception": "en.mis.verb-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "The first verb has two words, or a person between them. What form follows?",
+     "ru": "Первый глагол состоит из двух слов или стоит в вопросе. Какая форма дальше?",
+     "uz": "Birinchi feʼl ikki soʻzdan iborat yoki savolda turibdi. Keyin qaysi shakl?"
+    },
+    "why": {
+     "en": "Give up, keep, mind take -ing in questions and negatives, too: Would you mind closing the window?",
+     "ru": "*Give up, keep, mind* берут *-ing* и в вопросе, и в отрицании: *Would you mind closing the window?*",
+     "uz": "*Give up, keep, mind* savolda ham, inkorda ham *-ing* oladi: *Would you mind closing the window?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "verb-ing.two",
+    "difficulty": 2,
+    "stimulus": "He gave up ___ ten years ago, and now he runs every day.",
+    "answer": "smoking",
+    "options": [
+     {
+      "text": "to smoke",
+      "misconception": "en.mis.verb-ing.to"
+     },
+     {
+      "text": "smoke",
+      "misconception": "en.mis.verb-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "The first verb has two words, or a person between them. What form follows?",
+     "ru": "Первый глагол состоит из двух слов или стоит в вопросе. Какая форма дальше?",
+     "uz": "Birinchi feʼl ikki soʻzdan iborat yoki savolda turibdi. Keyin qaysi shakl?"
+    },
+    "why": {
+     "en": "Give up, keep, mind take -ing in questions and negatives, too: He gave up smoking ten years ago, and now he runs every day.",
+     "ru": "*Give up, keep, mind* берут *-ing* и в вопросе, и в отрицании: *He gave up smoking ten years ago, and now he runs every day.*",
+     "uz": "*Give up, keep, mind* savolda ham, inkorda ham *-ing* oladi: *He gave up smoking ten years ago, and now he runs every day.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "verb-ing.verb",
+    "difficulty": 2,
+    "stimulus": "It was a nice day, so Malika suggested ___ for a walk.",
+    "answer": "going",
+    "options": [
+     {
+      "text": "to go",
+      "misconception": "en.mis.verb-ing.to"
+     },
+     {
+      "text": "go",
+      "misconception": "en.mis.verb-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Could a noun stand after the first verb, as in enjoy music?",
+     "ru": "Могло бы после первого глагола стоять существительное, как в *enjoy music*?",
+     "uz": "Birinchi feʼldan keyin ot tura oladimi, *enjoy music* dagidek?"
+    },
+    "why": {
+     "en": "This verb takes -ing: It was a nice day, so Malika suggested going for a walk.",
+     "ru": "Этот глагол берёт *-ing*: *It was a nice day, so Malika suggested going for a walk.*",
+     "uz": "Bu feʼl *-ing* oladi: *It was a nice day, so Malika suggested going for a walk.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "verb-ing.two",
+    "difficulty": 2,
+    "stimulus": "Why do you keep ___ at your phone?",
+    "answer": "looking",
+    "options": [
+     {
+      "text": "to look",
+      "misconception": "en.mis.verb-ing.to"
+     },
+     {
+      "text": "look",
+      "misconception": "en.mis.verb-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "The first verb has two words, or a person between them. What form follows?",
+     "ru": "Первый глагол состоит из двух слов или стоит в вопросе. Какая форма дальше?",
+     "uz": "Birinchi feʼl ikki soʻzdan iborat yoki savolda turibdi. Keyin qaysi shakl?"
+    },
+    "why": {
+     "en": "Give up, keep, mind take -ing in questions and negatives, too: Why do you keep looking at your phone?",
+     "ru": "*Give up, keep, mind* берут *-ing* и в вопросе, и в отрицании: *Why do you keep looking at your phone?*",
+     "uz": "*Give up, keep, mind* savolda ham, inkorda ham *-ing* oladi: *Why do you keep looking at your phone?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "verb-ing.verb",
+    "difficulty": 1,
+    "stimulus": "I always avoid to drive in the city centre.",
+    "answer": "to drive",
+    "options": [
+     {
+      "text": "I always avoid",
+      "misconception": "en.mis.verb-ing.to"
+     },
+     {
+      "text": "the city centre",
+      "misconception": "en.mis.verb-ing.to"
+     }
+    ],
+    "hint": {
+     "en": "Could a noun stand after the first verb, as in enjoy music?",
+     "ru": "Могло бы после первого глагола стоять существительное, как в *enjoy music*?",
+     "uz": "Birinchi feʼldan keyin ot tura oladimi, *enjoy music* dagidek?"
+    },
+    "why": {
+     "en": "This verb takes -ing: I always avoid driving in the city centre.",
+     "ru": "Этот глагол берёт *-ing*: *I always avoid driving in the city centre.*",
+     "uz": "Bu feʼl *-ing* oladi: *I always avoid driving in the city centre.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "verb-ing.two",
+    "difficulty": 1,
+    "stimulus": "We don't mind to wait for another ten minutes.",
+    "answer": "to wait",
+    "options": [
+     {
+      "text": "We don't mind",
+      "misconception": "en.mis.verb-ing.to"
+     },
+     {
+      "text": "another ten minutes",
+      "misconception": "en.mis.verb-ing.to"
+     }
+    ],
+    "hint": {
+     "en": "The first verb has two words, or a person between them. What form follows?",
+     "ru": "Первый глагол состоит из двух слов или стоит в вопросе. Какая форма дальше?",
+     "uz": "Birinchi feʼl ikki soʻzdan iborat yoki savolda turibdi. Keyin qaysi shakl?"
+    },
+    "why": {
+     "en": "Give up, keep, mind take -ing in questions and negatives, too: We don't mind waiting for another ten minutes.",
+     "ru": "*Give up, keep, mind* берут *-ing* и в вопросе, и в отрицании: *We don't mind waiting for another ten minutes.*",
+     "uz": "*Give up, keep, mind* savolda ham, inkorda ham *-ing* oladi: *We don't mind waiting for another ten minutes.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "verb-ing.verb",
+    "difficulty": 2,
+    "stimulus": "Sardor can't imagine live without his computer.",
+    "answer": "live",
+    "options": [
+     {
+      "text": "Sardor",
+      "misconception": "en.mis.verb-ing.base"
+     },
+     {
+      "text": "without his computer",
+      "misconception": "en.mis.verb-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Could a noun stand after the first verb, as in enjoy music?",
+     "ru": "Могло бы после первого глагола стоять существительное, как в *enjoy music*?",
+     "uz": "Birinchi feʼldan keyin ot tura oladimi, *enjoy music* dagidek?"
+    },
+    "why": {
+     "en": "This verb takes -ing: Sardor can't imagine living without his computer.",
+     "ru": "Этот глагол берёт *-ing*: *Sardor can't imagine living without his computer.*",
+     "uz": "Bu feʼl *-ing* oladi: *Sardor can't imagine living without his computer.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "verb-ing.two",
+    "difficulty": 2,
+    "stimulus": "Keep walk along this road until you see a bridge.",
+    "answer": "Keep walk",
+    "options": [
+     {
+      "text": "along this road",
+      "misconception": "en.mis.verb-ing.base"
+     },
+     {
+      "text": "a bridge",
+      "misconception": "en.mis.verb-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "The first verb has two words, or a person between them. What form follows?",
+     "ru": "Первый глагол состоит из двух слов или стоит в вопросе. Какая форма дальше?",
+     "uz": "Birinchi feʼl ikki soʻzdan iborat yoki savolda turibdi. Keyin qaysi shakl?"
+    },
+    "why": {
+     "en": "Give up, keep, mind take -ing in questions and negatives, too: Keep walking along this road until you see a bridge.",
+     "ru": "*Give up, keep, mind* берут *-ing* и в вопросе, и в отрицании: *Keep walking along this road until you see a bridge.*",
+     "uz": "*Give up, keep, mind* savolda ham, inkorda ham *-ing* oladi: *Keep walking along this road until you see a bridge.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "verb-ing.verb",
+    "difficulty": 1,
+    "stimulus": "When you finish ___ (paint) the door, please wash the brushes.",
+    "answer": "painting",
+    "accepted": [
+     "painting"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "to paint",
+      "misconception": "en.mis.verb-ing.to"
+     },
+     {
+      "pattern": "paint",
+      "misconception": "en.mis.verb-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Could a noun stand after the first verb, as in enjoy music?",
+     "ru": "Могло бы после первого глагола стоять существительное, как в *enjoy music*?",
+     "uz": "Birinchi feʼldan keyin ot tura oladimi, *enjoy music* dagidek?"
+    },
+    "why": {
+     "en": "This verb takes -ing: When you finish painting the door, please wash the brushes.",
+     "ru": "Этот глагол берёт *-ing*: *When you finish painting the door, please wash the brushes.*",
+     "uz": "Bu feʼl *-ing* oladi: *When you finish painting the door, please wash the brushes.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "verb-ing.verb",
+    "difficulty": 1,
+    "stimulus": "Do you enjoy ___ (cook), or is it just work for you?",
+    "answer": "cooking",
+    "accepted": [
+     "cooking"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "to cook",
+      "misconception": "en.mis.verb-ing.to"
+     },
+     {
+      "pattern": "cook",
+      "misconception": "en.mis.verb-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Could a noun stand after the first verb, as in enjoy music?",
+     "ru": "Могло бы после первого глагола стоять существительное, как в *enjoy music*?",
+     "uz": "Birinchi feʼldan keyin ot tura oladimi, *enjoy music* dagidek?"
+    },
+    "why": {
+     "en": "This verb takes -ing: Do you enjoy cooking, or is it just work for you?",
+     "ru": "Этот глагол берёт *-ing*: *Do you enjoy cooking, or is it just work for you?*",
+     "uz": "Bu feʼl *-ing* oladi: *Do you enjoy cooking, or is it just work for you?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "verb-ing.verb",
+    "difficulty": 1,
+    "stimulus": "Drink a lot of water and avoid ___ (sit) in the sun.",
+    "answer": "sitting",
+    "accepted": [
+     "sitting"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "to sit",
+      "misconception": "en.mis.verb-ing.to"
+     },
+     {
+      "pattern": "sit",
+      "misconception": "en.mis.verb-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Could a noun stand after the first verb, as in enjoy music?",
+     "ru": "Могло бы после первого глагола стоять существительное, как в *enjoy music*?",
+     "uz": "Birinchi feʼldan keyin ot tura oladimi, *enjoy music* dagidek?"
+    },
+    "why": {
+     "en": "This verb takes -ing: Drink a lot of water and avoid sitting in the sun.",
+     "ru": "Этот глагол берёт *-ing*: *Drink a lot of water and avoid sitting in the sun.*",
+     "uz": "Bu feʼl *-ing* oladi: *Drink a lot of water and avoid sitting in the sun.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "verb-ing.verb",
+    "difficulty": 2,
+    "stimulus": "Have you ever considered ___ (move) to another country?",
+    "answer": "moving",
+    "accepted": [
+     "moving"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "to move",
+      "misconception": "en.mis.verb-ing.to"
+     },
+     {
+      "pattern": "move",
+      "misconception": "en.mis.verb-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Could a noun stand after the first verb, as in enjoy music?",
+     "ru": "Могло бы после первого глагола стоять существительное, как в *enjoy music*?",
+     "uz": "Birinchi feʼldan keyin ot tura oladimi, *enjoy music* dagidek?"
+    },
+    "why": {
+     "en": "This verb takes -ing: Have you ever considered moving to another country?",
+     "ru": "Этот глагол берёт *-ing*: *Have you ever considered moving to another country?*",
+     "uz": "Bu feʼl *-ing* oladi: *Have you ever considered moving to another country?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "verb-ing.verb",
+    "difficulty": 2,
+    "stimulus": "It's hard to imagine ___ (live) without electricity.",
+    "answer": "living",
+    "accepted": [
+     "living"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "to live",
+      "misconception": "en.mis.verb-ing.to"
+     },
+     {
+      "pattern": "live",
+      "misconception": "en.mis.verb-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Could a noun stand after the first verb, as in enjoy music?",
+     "ru": "Могло бы после первого глагола стоять существительное, как в *enjoy music*?",
+     "uz": "Birinchi feʼldan keyin ot tura oladimi, *enjoy music* dagidek?"
+    },
+    "why": {
+     "en": "This verb takes -ing: It's hard to imagine living without electricity.",
+     "ru": "Этот глагол берёт *-ing*: *It's hard to imagine living without electricity.*",
+     "uz": "Bu feʼl *-ing* oladi: *It's hard to imagine living without electricity.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "verb-ing.verb",
+    "difficulty": 2,
+    "stimulus": "Who suggested ___ (take) this road? We're lost!",
+    "answer": "taking",
+    "accepted": [
+     "taking"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "to take",
+      "misconception": "en.mis.verb-ing.to"
+     },
+     {
+      "pattern": "take",
+      "misconception": "en.mis.verb-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Could a noun stand after the first verb, as in enjoy music?",
+     "ru": "Могло бы после первого глагола стоять существительное, как в *enjoy music*?",
+     "uz": "Birinchi feʼldan keyin ot tura oladimi, *enjoy music* dagidek?"
+    },
+    "why": {
+     "en": "This verb takes -ing: Who suggested taking this road?",
+     "ru": "Этот глагол берёт *-ing*: *Who suggested taking this road?*",
+     "uz": "Bu feʼl *-ing* oladi: *Who suggested taking this road?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "verb-ing.two",
+    "difficulty": 1,
+    "stimulus": "Do you mind ___ (share) a table? The café is full.",
+    "answer": "sharing",
+    "accepted": [
+     "sharing"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "to share",
+      "misconception": "en.mis.verb-ing.to"
+     },
+     {
+      "pattern": "share",
+      "misconception": "en.mis.verb-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "The first verb has two words, or a person between them. What form follows?",
+     "ru": "Первый глагол состоит из двух слов или стоит в вопросе. Какая форма дальше?",
+     "uz": "Birinchi feʼl ikki soʻzdan iborat yoki savolda turibdi. Keyin qaysi shakl?"
+    },
+    "why": {
+     "en": "Give up, keep, mind take -ing in questions and negatives, too: Do you mind sharing a table?",
+     "ru": "*Give up, keep, mind* берут *-ing* и в вопросе, и в отрицании: *Do you mind sharing a table?*",
+     "uz": "*Give up, keep, mind* savolda ham, inkorda ham *-ing* oladi: *Do you mind sharing a table?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "verb-ing.two",
+    "difficulty": 1,
+    "stimulus": "The baby kept ___ (cry) all night.",
+    "answer": "crying",
+    "accepted": [
+     "crying"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "to cry",
+      "misconception": "en.mis.verb-ing.to"
+     },
+     {
+      "pattern": "cry",
+      "misconception": "en.mis.verb-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "The first verb has two words, or a person between them. What form follows?",
+     "ru": "Первый глагол состоит из двух слов или стоит в вопросе. Какая форма дальше?",
+     "uz": "Birinchi feʼl ikki soʻzdan iborat yoki savolda turibdi. Keyin qaysi shakl?"
+    },
+    "why": {
+     "en": "Give up, keep, mind take -ing in questions and negatives, too: The baby kept crying all night.",
+     "ru": "*Give up, keep, mind* берут *-ing* и в вопросе, и в отрицании: *The baby kept crying all night.*",
+     "uz": "*Give up, keep, mind* savolda ham, inkorda ham *-ing* oladi: *The baby kept crying all night.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "verb-ing.two",
+    "difficulty": 2,
+    "stimulus": "I've given up ___ (try) to understand my cat.",
+    "answer": "trying",
+    "accepted": [
+     "trying"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "to try",
+      "misconception": "en.mis.verb-ing.to"
+     },
+     {
+      "pattern": "try",
+      "misconception": "en.mis.verb-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "The first verb has two words, or a person between them. What form follows?",
+     "ru": "Первый глагол состоит из двух слов или стоит в вопросе. Какая форма дальше?",
+     "uz": "Birinchi feʼl ikki soʻzdan iborat yoki savolda turibdi. Keyin qaysi shakl?"
+    },
+    "why": {
+     "en": "Give up, keep, mind take -ing in questions and negatives, too: I've given up trying to understand my cat.",
+     "ru": "*Give up, keep, mind* берут *-ing* и в вопросе, и в отрицании: *I've given up trying to understand my cat.*",
+     "uz": "*Give up, keep, mind* savolda ham, inkorda ham *-ing* oladi: *I've given up trying to understand my cat.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "verb-ing.two",
+    "difficulty": 2,
+    "stimulus": "We were tired, but we carried on ___ (walk).",
+    "answer": "walking",
+    "accepted": [
+     "walking"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "to walk",
+      "misconception": "en.mis.verb-ing.to"
+     },
+     {
+      "pattern": "walk",
+      "misconception": "en.mis.verb-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "The first verb has two words, or a person between them. What form follows?",
+     "ru": "Первый глагол состоит из двух слов или стоит в вопросе. Какая форма дальше?",
+     "uz": "Birinchi feʼl ikki soʻzdan iborat yoki savolda turibdi. Keyin qaysi shakl?"
+    },
+    "why": {
+     "en": "Give up, keep, mind take -ing in questions and negatives, too: We were tired, but we carried on walking.",
+     "ru": "*Give up, keep, mind* берут *-ing* и в вопросе, и в отрицании: *We were tired, but we carried on walking.*",
+     "uz": "*Give up, keep, mind* savolda ham, inkorda ham *-ing* oladi: *We were tired, but we carried on walking.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.verb-pattern.object-to",
+  "group": "want-object-to",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.want-object.that",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.5,
+     "ru": 0.6
+    },
+    "title": {
+     "en": "I want that you …",
+     "ru": "I want that you …",
+     "uz": "I want that you …"
+    },
+    "micro": {
+     "en": "*Want* doesn't take *that*: *I want **you to** come*.",
+     "ru": "После *want* нет *that*: *I want **you to** come*.",
+     "uz": "*Want* dan keyin *that* kelmaydi: *I want **you to** come*."
+    },
+    "affects": [
+     "en.gram.verb-pattern.object-to"
+    ]
+   },
+   {
+    "id": "en.mis.want-object.subject-form",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "He, she, they instead of him, her, them",
+     "ru": "He, she, they вместо him, her, them",
+     "uz": "Him, her, them oʻrnida he, she, they"
+    },
+    "micro": {
+     "en": "The person is the object here: *want **him** to come*.",
+     "ru": "Человек здесь дополнение: *want **him** to come*.",
+     "uz": "Odam bu yerda toʻldiruvchi: *want **him** to come*."
+    },
+    "affects": [
+     "en.gram.verb-pattern.object-to"
+    ]
+   },
+   {
+    "id": "en.mis.want-object.no-to",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "No to after the person",
+     "ru": "Нет to после человека",
+     "uz": "Odamdan keyin to yoʻq"
+    },
+    "micro": {
+     "en": "After *want, ask, tell* + person comes *to*.",
+     "ru": "После *want, ask, tell* + человек идёт *to*.",
+     "uz": "*Want, ask, tell* + odamdan keyin *to* keladi."
+    },
+    "affects": [
+     "en.gram.verb-pattern.object-to"
+    ]
+   },
+   {
+    "id": "en.mis.make-let.to",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "To after make and let",
+     "ru": "To после make и let",
+     "uz": "Make va let dan keyin to"
+    },
+    "micro": {
+     "en": "*Make* and *let* go without *to*: *let me **see***.",
+     "ru": "*Make* и *let* идут без *to*: *let me **see***.",
+     "uz": "*Make* va *let* *to* siz keladi: *let me **see***."
+    },
+    "affects": [
+     "en.gram.verb-pattern.object-to"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "want-object-to.want",
+    "difficulty": 1,
+    "stimulus": "It's a secret. I don't want ___ about it.",
+    "answer": "anybody to know",
+    "options": [
+     {
+      "text": "that anybody knows",
+      "misconception": "en.mis.want-object.that"
+     },
+     {
+      "text": "anybody know",
+      "misconception": "en.mis.want-object.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Who wants it, and who has to do it? Put the second person in the middle.",
+     "ru": "Кто хочет, а кто делает? Поставьте второго человека посередине.",
+     "uz": "Kim xohlaydi, kim bajaradi? Ikkinchi odamni oʻrtaga qoʻying."
+    },
+    "why": {
+     "en": "Verb, person, to and the first form: I don't want anybody to know about it.",
+     "ru": "Глагол, человек, *to* и первая форма: *I don't want anybody to know about it.*",
+     "uz": "Feʼl, odam, *to* va birinchi shakl: *I don't want anybody to know about it.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "want-object-to.want",
+    "difficulty": 1,
+    "stimulus": "My parents want ___ a doctor, but I love music.",
+    "answer": "me to become",
+    "options": [
+     {
+      "text": "that I become",
+      "misconception": "en.mis.want-object.that"
+     },
+     {
+      "text": "I to become",
+      "misconception": "en.mis.want-object.subject-form"
+     },
+     {
+      "text": "me become",
+      "misconception": "en.mis.want-object.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Who wants it, and who has to do it? Put the second person in the middle.",
+     "ru": "Кто хочет, а кто делает? Поставьте второго человека посередине.",
+     "uz": "Kim xohlaydi, kim bajaradi? Ikkinchi odamni oʻrtaga qoʻying."
+    },
+    "why": {
+     "en": "Verb, person, to and the first form: My parents want me to become a doctor, but I love music.",
+     "ru": "Глагол, человек, *to* и первая форма: *My parents want me to become a doctor, but I love music.*",
+     "uz": "Feʼl, odam, *to* va birinchi shakl: *My parents want me to become a doctor, but I love music.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "want-object-to.make",
+    "difficulty": 1,
+    "stimulus": "That film always makes me ___.",
+    "answer": "cry",
+    "options": [
+     {
+      "text": "to cry",
+      "misconception": "en.mis.make-let.to"
+     },
+     {
+      "text": "crying",
+      "misconception": null
+     },
+     {
+      "text": "that I cry",
+      "misconception": "en.mis.want-object.that"
+     }
+    ],
+    "hint": {
+     "en": "Make and let are special. What do they do without?",
+     "ru": "*Make* и *let* особенные. Без чего они обходятся?",
+     "uz": "*Make* va *let* alohida. Ular nimasiz keladi?"
+    },
+    "why": {
+     "en": "After make and let there is no to: That film always makes me cry.",
+     "ru": "После *make* и *let* нет *to*: *That film always makes me cry.*",
+     "uz": "*Make* va *let* dan keyin *to* yoʻq: *That film always makes me cry.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "want-object-to.want",
+    "difficulty": 2,
+    "stimulus": "The teacher told ___ our phones away.",
+    "answer": "us to put",
+    "options": [
+     {
+      "text": "that we put",
+      "misconception": "en.mis.want-object.that"
+     },
+     {
+      "text": "we to put",
+      "misconception": "en.mis.want-object.subject-form"
+     },
+     {
+      "text": "us put",
+      "misconception": "en.mis.want-object.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Who wants it, and who has to do it? Put the second person in the middle.",
+     "ru": "Кто хочет, а кто делает? Поставьте второго человека посередине.",
+     "uz": "Kim xohlaydi, kim bajaradi? Ikkinchi odamni oʻrtaga qoʻying."
+    },
+    "why": {
+     "en": "Verb, person, to and the first form: The teacher told us to put our phones away.",
+     "ru": "Глагол, человек, *to* и первая форма: *The teacher told us to put our phones away.*",
+     "uz": "Feʼl, odam, *to* va birinchi shakl: *The teacher told us to put our phones away.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "want-object-to.make",
+    "difficulty": 2,
+    "stimulus": "Nodira's mother doesn't let her ___ alone at night.",
+    "answer": "go out",
+    "options": [
+     {
+      "text": "to go out",
+      "misconception": "en.mis.make-let.to"
+     },
+     {
+      "text": "that she goes out",
+      "misconception": "en.mis.want-object.that"
+     }
+    ],
+    "hint": {
+     "en": "Make and let are special. What do they do without?",
+     "ru": "*Make* и *let* особенные. Без чего они обходятся?",
+     "uz": "*Make* va *let* alohida. Ular nimasiz keladi?"
+    },
+    "why": {
+     "en": "After make and let there is no to: Nodira's mother doesn't let her go out alone at night.",
+     "ru": "После *make* и *let* нет *to*: *Nodira's mother doesn't let her go out alone at night.*",
+     "uz": "*Make* va *let* dan keyin *to* yoʻq: *Nodira's mother doesn't let her go out alone at night.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "want-object-to.want",
+    "difficulty": 2,
+    "stimulus": "Would you like ___ you a taxi?",
+    "answer": "me to call",
+    "options": [
+     {
+      "text": "that I call",
+      "misconception": "en.mis.want-object.that"
+     },
+     {
+      "text": "I to call",
+      "misconception": "en.mis.want-object.subject-form"
+     },
+     {
+      "text": "me call",
+      "misconception": "en.mis.want-object.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Who wants it, and who has to do it? Put the second person in the middle.",
+     "ru": "Кто хочет, а кто делает? Поставьте второго человека посередине.",
+     "uz": "Kim xohlaydi, kim bajaradi? Ikkinchi odamni oʻrtaga qoʻying."
+    },
+    "why": {
+     "en": "Verb, person, to and the first form: Would you like me to call you a taxi?",
+     "ru": "Глагол, человек, *to* и первая форма: *Would you like me to call you a taxi?*",
+     "uz": "Feʼl, odam, *to* va birinchi shakl: *Would you like me to call you a taxi?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "want-object-to.want",
+    "difficulty": 1,
+    "stimulus": "I want that you meet my best friend.",
+    "answer": "that you meet",
+    "options": [
+     {
+      "text": "I want",
+      "misconception": "en.mis.want-object.that"
+     },
+     {
+      "text": "my best friend",
+      "misconception": "en.mis.want-object.that"
+     }
+    ],
+    "hint": {
+     "en": "Who wants it, and who has to do it? Put the second person in the middle.",
+     "ru": "Кто хочет, а кто делает? Поставьте второго человека посередине.",
+     "uz": "Kim xohlaydi, kim bajaradi? Ikkinchi odamni oʻrtaga qoʻying."
+    },
+    "why": {
+     "en": "Verb, person, to and the first form: I want you to meet my best friend.",
+     "ru": "Глагол, человек, *to* и первая форма: *I want you to meet my best friend.*",
+     "uz": "Feʼl, odam, *to* va birinchi shakl: *I want you to meet my best friend.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "want-object-to.want",
+    "difficulty": 2,
+    "stimulus": "Jasur asked she to wait for him outside.",
+    "answer": "she",
+    "options": [
+     {
+      "text": "Jasur",
+      "misconception": "en.mis.want-object.subject-form"
+     },
+     {
+      "text": "for him outside",
+      "misconception": "en.mis.want-object.subject-form"
+     }
+    ],
+    "hint": {
+     "en": "Who wants it, and who has to do it? Put the second person in the middle.",
+     "ru": "Кто хочет, а кто делает? Поставьте второго человека посередине.",
+     "uz": "Kim xohlaydi, kim bajaradi? Ikkinchi odamni oʻrtaga qoʻying."
+    },
+    "why": {
+     "en": "Verb, person, to and the first form: Jasur asked her to wait for him outside.",
+     "ru": "Глагол, человек, *to* и первая форма: *Jasur asked her to wait for him outside.*",
+     "uz": "Feʼl, odam, *to* va birinchi shakl: *Jasur asked her to wait for him outside.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "want-object-to.make",
+    "difficulty": 1,
+    "stimulus": "Let me to show you my new room!",
+    "answer": "me to show",
+    "options": [
+     {
+      "text": "you",
+      "misconception": "en.mis.make-let.to"
+     },
+     {
+      "text": "my new room",
+      "misconception": "en.mis.make-let.to"
+     }
+    ],
+    "hint": {
+     "en": "Make and let are special. What do they do without?",
+     "ru": "*Make* и *let* особенные. Без чего они обходятся?",
+     "uz": "*Make* va *let* alohida. Ular nimasiz keladi?"
+    },
+    "why": {
+     "en": "After make and let there is no to: Let me show you my new room!",
+     "ru": "После *make* и *let* нет *to*: *Let me show you my new room!*",
+     "uz": "*Make* va *let* dan keyin *to* yoʻq: *Let me show you my new room!*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "want-object-to.want",
+    "difficulty": 2,
+    "stimulus": "My aunt taught me play the piano.",
+    "answer": "me play",
+    "options": [
+     {
+      "text": "My aunt",
+      "misconception": "en.mis.want-object.no-to"
+     },
+     {
+      "text": "the piano",
+      "misconception": "en.mis.want-object.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Who wants it, and who has to do it? Put the second person in the middle.",
+     "ru": "Кто хочет, а кто делает? Поставьте второго человека посередине.",
+     "uz": "Kim xohlaydi, kim bajaradi? Ikkinchi odamni oʻrtaga qoʻying."
+    },
+    "why": {
+     "en": "Verb, person, to and the first form: My aunt taught me to play the piano.",
+     "ru": "Глагол, человек, *to* и первая форма: *My aunt taught me to play the piano.*",
+     "uz": "Feʼl, odam, *to* va birinchi shakl: *My aunt taught me to play the piano.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "want-object-to.want",
+    "difficulty": 1,
+    "stimulus": "Do you want ___ (I / help) you with those bags?",
+    "answer": "me to help",
+    "accepted": [
+     "me to help"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "that I help",
+      "misconception": "en.mis.want-object.that"
+     },
+     {
+      "pattern": "I to help",
+      "misconception": "en.mis.want-object.subject-form"
+     },
+     {
+      "pattern": "me help",
+      "misconception": "en.mis.want-object.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Who wants it, and who has to do it? Put the second person in the middle.",
+     "ru": "Кто хочет, а кто делает? Поставьте второго человека посередине.",
+     "uz": "Kim xohlaydi, kim bajaradi? Ikkinchi odamni oʻrtaga qoʻying."
+    },
+    "why": {
+     "en": "Verb, person, to and the first form: Do you want me to help you with those bags?",
+     "ru": "Глагол, человек, *to* и первая форма: *Do you want me to help you with those bags?*",
+     "uz": "Feʼl, odam, *to* va birinchi shakl: *Do you want me to help you with those bags?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "want-object-to.want",
+    "difficulty": 1,
+    "stimulus": "We're having a party, and we'd like ___ (you / come).",
+    "answer": "you to come",
+    "accepted": [
+     "you to come"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "that you come",
+      "misconception": "en.mis.want-object.that"
+     },
+     {
+      "pattern": "you come",
+      "misconception": "en.mis.want-object.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Who wants it, and who has to do it? Put the second person in the middle.",
+     "ru": "Кто хочет, а кто делает? Поставьте второго человека посередине.",
+     "uz": "Kim xohlaydi, kim bajaradi? Ikkinchi odamni oʻrtaga qoʻying."
+    },
+    "why": {
+     "en": "Verb, person, to and the first form: We're having a party, and we'd like you to come.",
+     "ru": "Глагол, человек, *to* и первая форма: *We're having a party, and we'd like you to come.*",
+     "uz": "Feʼl, odam, *to* va birinchi shakl: *We're having a party, and we'd like you to come.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "want-object-to.want",
+    "difficulty": 1,
+    "stimulus": "The doctor told ___ (he / stay) in bed for a week.",
+    "answer": "him to stay",
+    "accepted": [
+     "him to stay"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "that he stay",
+      "misconception": "en.mis.want-object.that"
+     },
+     {
+      "pattern": "he to stay",
+      "misconception": "en.mis.want-object.subject-form"
+     },
+     {
+      "pattern": "him stay",
+      "misconception": "en.mis.want-object.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Who wants it, and who has to do it? Put the second person in the middle.",
+     "ru": "Кто хочет, а кто делает? Поставьте второго человека посередине.",
+     "uz": "Kim xohlaydi, kim bajaradi? Ikkinchi odamni oʻrtaga qoʻying."
+    },
+    "why": {
+     "en": "Verb, person, to and the first form: The doctor told him to stay in bed for a week.",
+     "ru": "Глагол, человек, *to* и первая форма: *The doctor told him to stay in bed for a week.*",
+     "uz": "Feʼl, odam, *to* va birinchi shakl: *The doctor told him to stay in bed for a week.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "want-object-to.want",
+    "difficulty": 2,
+    "stimulus": "I didn't expect ___ (they / arrive) so early!",
+    "answer": "them to arrive",
+    "accepted": [
+     "them to arrive"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "that they arrive",
+      "misconception": "en.mis.want-object.that"
+     },
+     {
+      "pattern": "they to arrive",
+      "misconception": "en.mis.want-object.subject-form"
+     },
+     {
+      "pattern": "them arrive",
+      "misconception": "en.mis.want-object.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Who wants it, and who has to do it? Put the second person in the middle.",
+     "ru": "Кто хочет, а кто делает? Поставьте второго человека посередине.",
+     "uz": "Kim xohlaydi, kim bajaradi? Ikkinchi odamni oʻrtaga qoʻying."
+    },
+    "why": {
+     "en": "Verb, person, to and the first form: I didn't expect them to arrive so early!",
+     "ru": "Глагол, человек, *to* и первая форма: *I didn't expect them to arrive so early!*",
+     "uz": "Feʼl, odam, *to* va birinchi shakl: *I didn't expect them to arrive so early!*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "want-object-to.want",
+    "difficulty": 2,
+    "stimulus": "Can you remind ___ (I / buy) some milk on the way home?",
+    "answer": "me to buy",
+    "accepted": [
+     "me to buy"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "that I buy",
+      "misconception": "en.mis.want-object.that"
+     },
+     {
+      "pattern": "I to buy",
+      "misconception": "en.mis.want-object.subject-form"
+     },
+     {
+      "pattern": "me buy",
+      "misconception": "en.mis.want-object.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Who wants it, and who has to do it? Put the second person in the middle.",
+     "ru": "Кто хочет, а кто делает? Поставьте второго человека посередине.",
+     "uz": "Kim xohlaydi, kim bajaradi? Ikkinchi odamni oʻrtaga qoʻying."
+    },
+    "why": {
+     "en": "Verb, person, to and the first form: Can you remind me to buy some milk on the way home?",
+     "ru": "Глагол, человек, *to* и первая форма: *Can you remind me to buy some milk on the way home?*",
+     "uz": "Feʼl, odam, *to* va birinchi shakl: *Can you remind me to buy some milk on the way home?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "want-object-to.want",
+    "difficulty": 2,
+    "stimulus": "Laylo doesn't want ___ (her brother / read) her diary.",
+    "answer": "her brother to read",
+    "accepted": [
+     "her brother to read"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "that her brother reads",
+      "misconception": "en.mis.want-object.that"
+     },
+     {
+      "pattern": "her brother read",
+      "misconception": "en.mis.want-object.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Who wants it, and who has to do it? Put the second person in the middle.",
+     "ru": "Кто хочет, а кто делает? Поставьте второго человека посередине.",
+     "uz": "Kim xohlaydi, kim bajaradi? Ikkinchi odamni oʻrtaga qoʻying."
+    },
+    "why": {
+     "en": "Verb, person, to and the first form: Laylo doesn't want her brother to read her diary.",
+     "ru": "Глагол, человек, *to* и первая форма: *Laylo doesn't want her brother to read her diary.*",
+     "uz": "Feʼl, odam, *to* va birinchi shakl: *Laylo doesn't want her brother to read her diary.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "want-object-to.make",
+    "difficulty": 1,
+    "stimulus": "Hot weather makes ___ (I / feel) tired.",
+    "answer": "me feel",
+    "accepted": [
+     "me feel"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "me to feel",
+      "misconception": "en.mis.make-let.to"
+     },
+     {
+      "pattern": "I feel",
+      "misconception": "en.mis.want-object.subject-form"
+     }
+    ],
+    "hint": {
+     "en": "Make and let are special. What do they do without?",
+     "ru": "*Make* и *let* особенные. Без чего они обходятся?",
+     "uz": "*Make* va *let* alohida. Ular nimasiz keladi?"
+    },
+    "why": {
+     "en": "After make and let there is no to: Hot weather makes me feel tired.",
+     "ru": "После *make* и *let* нет *to*: *Hot weather makes me feel tired.*",
+     "uz": "*Make* va *let* dan keyin *to* yoʻq: *Hot weather makes me feel tired.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "want-object-to.make",
+    "difficulty": 1,
+    "stimulus": "Those boxes look heavy. Let ___ (I / carry) one.",
+    "answer": "me carry",
+    "accepted": [
+     "me carry"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "me to carry",
+      "misconception": "en.mis.make-let.to"
+     },
+     {
+      "pattern": "I carry",
+      "misconception": "en.mis.want-object.subject-form"
+     }
+    ],
+    "hint": {
+     "en": "Make and let are special. What do they do without?",
+     "ru": "*Make* и *let* особенные. Без чего они обходятся?",
+     "uz": "*Make* va *let* alohida. Ular nimasiz keladi?"
+    },
+    "why": {
+     "en": "After make and let there is no to: Let me carry one.",
+     "ru": "После *make* и *let* нет *to*: *Let me carry one.*",
+     "uz": "*Make* va *let* dan keyin *to* yoʻq: *Let me carry one.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "want-object-to.make",
+    "difficulty": 2,
+    "stimulus": "You can't make ___ (they / eat) if they aren't hungry.",
+    "answer": "them eat",
+    "accepted": [
+     "them eat"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "them to eat",
+      "misconception": "en.mis.make-let.to"
+     },
+     {
+      "pattern": "they eat",
+      "misconception": "en.mis.want-object.subject-form"
+     }
+    ],
+    "hint": {
+     "en": "Make and let are special. What do they do without?",
+     "ru": "*Make* и *let* особенные. Без чего они обходятся?",
+     "uz": "*Make* va *let* alohida. Ular nimasiz keladi?"
+    },
+    "why": {
+     "en": "After make and let there is no to: You can't make them eat if they aren't hungry.",
+     "ru": "После *make* и *let* нет *to*: *You can't make them eat if they aren't hungry.*",
+     "uz": "*Make* va *let* dan keyin *to* yoʻq: *You can't make them eat if they aren't hungry.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "want-object-to.make",
+    "difficulty": 2,
+    "stimulus": "Our neighbour lets ___ (we / use) his swimming pool in summer.",
+    "answer": "us use",
+    "accepted": [
+     "us use"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "us to use",
+      "misconception": "en.mis.make-let.to"
+     },
+     {
+      "pattern": "we use",
+      "misconception": "en.mis.want-object.subject-form"
+     }
+    ],
+    "hint": {
+     "en": "Make and let are special. What do they do without?",
+     "ru": "*Make* и *let* особенные. Без чего они обходятся?",
+     "uz": "*Make* va *let* alohida. Ular nimasiz keladi?"
+    },
+    "why": {
+     "en": "After make and let there is no to: Our neighbour lets us use his swimming pool in summer.",
+     "ru": "После *make* и *let* нет *to*: *Our neighbour lets us use his swimming pool in summer.*",
+     "uz": "*Make* va *let* dan keyin *to* yoʻq: *Our neighbour lets us use his swimming pool in summer.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.verb-pattern.preposition-ing",
+  "group": "preposition-ing",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.preposition-ing.to",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.45
+    },
+    "title": {
+     "en": "To after a preposition",
+     "ru": "To после предлога",
+     "uz": "Predlogdan keyin to"
+    },
+    "micro": {
+     "en": "After a preposition comes *-ing*, without *to*: *good at **swimming***.",
+     "ru": "После предлога идёт *-ing*, без *to*: *good at **swimming***.",
+     "uz": "Predlogdan keyin *to* siz *-ing* keladi: *good at **swimming***."
+    },
+    "affects": [
+     "en.gram.verb-pattern.preposition-ing"
+    ]
+   },
+   {
+    "id": "en.mis.preposition-ing.base",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "First form after a preposition",
+     "ru": "Первая форма после предлога",
+     "uz": "Predlogdan keyin birinchi shakl"
+    },
+    "micro": {
+     "en": "After a preposition a verb needs *-ing*.",
+     "ru": "После предлога глаголу нужно *-ing*.",
+     "uz": "Predlogdan keyin feʼlga *-ing* kerak."
+    },
+    "affects": [
+     "en.gram.verb-pattern.preposition-ing"
+    ]
+   },
+   {
+    "id": "en.mis.preposition-ing.look-forward",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.5,
+     "ru": 0.5
+    },
+    "title": {
+     "en": "Look forward to see",
+     "ru": "Look forward to see",
+     "uz": "Look forward to see"
+    },
+    "micro": {
+     "en": "In *look forward to* the word *to* is a preposition, so *-ing*.",
+     "ru": "В *look forward to* слово *to* — предлог, поэтому *-ing*.",
+     "uz": "*Look forward to* dagi *to* predlog, shuning uchun *-ing*."
+    },
+    "affects": [
+     "en.gram.verb-pattern.preposition-ing"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "preposition-ing.adj",
+    "difficulty": 1,
+    "stimulus": "Are you interested in ___ in our team?",
+    "answer": "playing",
+    "options": [
+     {
+      "text": "to play",
+      "misconception": "en.mis.preposition-ing.to"
+     },
+     {
+      "text": "play",
+      "misconception": "en.mis.preposition-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Which small word stands before the verb? What does it need after it?",
+     "ru": "Какое маленькое слово стоит перед глаголом? Что ему нужно?",
+     "uz": "Feʼl oldida qaysi kichik soʻz turibdi? Unga nima kerak?"
+    },
+    "why": {
+     "en": "After a preposition the verb takes -ing: Are you interested in playing in our team?",
+     "ru": "После предлога глагол берёт *-ing*: *Are you interested in playing in our team?*",
+     "uz": "Predlogdan keyin feʼl *-ing* oladi: *Are you interested in playing in our team?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "preposition-ing.adj",
+    "difficulty": 1,
+    "stimulus": "My cousin is very good at ___ people laugh.",
+    "answer": "making",
+    "options": [
+     {
+      "text": "to make",
+      "misconception": "en.mis.preposition-ing.to"
+     },
+     {
+      "text": "make",
+      "misconception": "en.mis.preposition-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Which small word stands before the verb? What does it need after it?",
+     "ru": "Какое маленькое слово стоит перед глаголом? Что ему нужно?",
+     "uz": "Feʼl oldida qaysi kichik soʻz turibdi? Unga nima kerak?"
+    },
+    "why": {
+     "en": "After a preposition the verb takes -ing: My cousin is very good at making people laugh.",
+     "ru": "После предлога глагол берёт *-ing*: *My cousin is very good at making people laugh.*",
+     "uz": "Predlogdan keyin feʼl *-ing* oladi: *My cousin is very good at making people laugh.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "preposition-ing.time",
+    "difficulty": 1,
+    "stimulus": "He walked past me without ___ a word.",
+    "answer": "saying",
+    "options": [
+     {
+      "text": "to say",
+      "misconception": "en.mis.preposition-ing.to"
+     },
+     {
+      "text": "say",
+      "misconception": "en.mis.preposition-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Before, after, without, by: could a noun stand here?",
+     "ru": "*Before, after, without, by*: могло бы здесь стоять существительное?",
+     "uz": "*Before, after, without, by*: bu yerda ot tura oladimi?"
+    },
+    "why": {
+     "en": "Before, after, without and by are prepositions, so -ing: He walked past me without saying a word.",
+     "ru": "*Before, after, without, by* — предлоги, поэтому *-ing*: *He walked past me without saying a word.*",
+     "uz": "*Before, after, without, by* predlog, shuning uchun *-ing*: *He walked past me without saying a word.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "preposition-ing.time",
+    "difficulty": 2,
+    "stimulus": "You can start the machine by ___ this button.",
+    "answer": "pressing",
+    "options": [
+     {
+      "text": "to press",
+      "misconception": "en.mis.preposition-ing.to"
+     },
+     {
+      "text": "press",
+      "misconception": "en.mis.preposition-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Before, after, without, by: could a noun stand here?",
+     "ru": "*Before, after, without, by*: могло бы здесь стоять существительное?",
+     "uz": "*Before, after, without, by*: bu yerda ot tura oladimi?"
+    },
+    "why": {
+     "en": "Before, after, without and by are prepositions, so -ing: You can start the machine by pressing this button.",
+     "ru": "*Before, after, without, by* — предлоги, поэтому *-ing*: *You can start the machine by pressing this button.*",
+     "uz": "*Before, after, without, by* predlog, shuning uchun *-ing*: *You can start the machine by pressing this button.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "preposition-ing.forward",
+    "difficulty": 2,
+    "stimulus": "My cousins are looking forward to ___ you at the wedding.",
+    "answer": "seeing",
+    "options": [
+     {
+      "text": "see",
+      "misconception": "en.mis.preposition-ing.look-forward"
+     },
+     {
+      "text": "to see",
+      "misconception": "en.mis.preposition-ing.to"
+     }
+    ],
+    "hint": {
+     "en": "Can you say look forward to the weekend? What kind of word is to here?",
+     "ru": "Можно ли сказать *look forward to the weekend*? Что за слово здесь *to*?",
+     "uz": "*Look forward to the weekend* desa boʻladimi? Bu yerda *to* qanday soʻz?"
+    },
+    "why": {
+     "en": "Here to is a preposition, so -ing: My cousins are looking forward to seeing you at the wedding.",
+     "ru": "Здесь *to* — предлог, поэтому *-ing*: *My cousins are looking forward to seeing you at the wedding.*",
+     "uz": "Bu yerda *to* predlog, shuning uchun *-ing*: *My cousins are looking forward to seeing you at the wedding.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "preposition-ing.time",
+    "difficulty": 2,
+    "stimulus": "What did you do after ___ school?",
+    "answer": "leaving",
+    "options": [
+     {
+      "text": "to leave",
+      "misconception": "en.mis.preposition-ing.to"
+     },
+     {
+      "text": "leave",
+      "misconception": "en.mis.preposition-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Before, after, without, by: could a noun stand here?",
+     "ru": "*Before, after, without, by*: могло бы здесь стоять существительное?",
+     "uz": "*Before, after, without, by*: bu yerda ot tura oladimi?"
+    },
+    "why": {
+     "en": "Before, after, without and by are prepositions, so -ing: What did you do after leaving school?",
+     "ru": "*Before, after, without, by* — предлоги, поэтому *-ing*: *What did you do after leaving school?*",
+     "uz": "*Before, after, without, by* predlog, shuning uchun *-ing*: *What did you do after leaving school?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "preposition-ing.adj",
+    "difficulty": 1,
+    "stimulus": "I'm tired of to wait for him every day.",
+    "answer": "to wait",
+    "options": [
+     {
+      "text": "I'm tired",
+      "misconception": "en.mis.preposition-ing.to"
+     },
+     {
+      "text": "every day",
+      "misconception": "en.mis.preposition-ing.to"
+     }
+    ],
+    "hint": {
+     "en": "Which small word stands before the verb? What does it need after it?",
+     "ru": "Какое маленькое слово стоит перед глаголом? Что ему нужно?",
+     "uz": "Feʼl oldida qaysi kichik soʻz turibdi? Unga nima kerak?"
+    },
+    "why": {
+     "en": "After a preposition the verb takes -ing: I'm tired of waiting for him every day.",
+     "ru": "После предлога глагол берёт *-ing*: *I'm tired of waiting for him every day.*",
+     "uz": "Predlogdan keyin feʼl *-ing* oladi: *I'm tired of waiting for him every day.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "preposition-ing.time",
+    "difficulty": 1,
+    "stimulus": "Before go to bed, she reads for half an hour.",
+    "answer": "go",
+    "options": [
+     {
+      "text": "to bed",
+      "misconception": "en.mis.preposition-ing.base"
+     },
+     {
+      "text": "half an hour",
+      "misconception": "en.mis.preposition-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Before, after, without, by: could a noun stand here?",
+     "ru": "*Before, after, without, by*: могло бы здесь стоять существительное?",
+     "uz": "*Before, after, without, by*: bu yerda ot tura oladimi?"
+    },
+    "why": {
+     "en": "Before, after, without and by are prepositions, so -ing: Before going to bed, she reads for half an hour.",
+     "ru": "*Before, after, without, by* — предлоги, поэтому *-ing*: *Before going to bed, she reads for half an hour.*",
+     "uz": "*Before, after, without, by* predlog, shuning uchun *-ing*: *Before going to bed, she reads for half an hour.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "preposition-ing.forward",
+    "difficulty": 1,
+    "stimulus": "We look forward to hear from you soon.",
+    "answer": "hear",
+    "options": [
+     {
+      "text": "We",
+      "misconception": "en.mis.preposition-ing.look-forward"
+     },
+     {
+      "text": "from you soon",
+      "misconception": "en.mis.preposition-ing.look-forward"
+     }
+    ],
+    "hint": {
+     "en": "Can you say look forward to the weekend? What kind of word is to here?",
+     "ru": "Можно ли сказать *look forward to the weekend*? Что за слово здесь *to*?",
+     "uz": "*Look forward to the weekend* desa boʻladimi? Bu yerda *to* qanday soʻz?"
+    },
+    "why": {
+     "en": "Here to is a preposition, so -ing: We look forward to hearing from you soon.",
+     "ru": "Здесь *to* — предлог, поэтому *-ing*: *We look forward to hearing from you soon.*",
+     "uz": "Bu yerda *to* predlog, shuning uchun *-ing*: *We look forward to hearing from you soon.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "preposition-ing.adj",
+    "difficulty": 2,
+    "stimulus": "Thank you for invite us to your wedding.",
+    "answer": "invite",
+    "options": [
+     {
+      "text": "Thank you",
+      "misconception": "en.mis.preposition-ing.base"
+     },
+     {
+      "text": "your wedding",
+      "misconception": "en.mis.preposition-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Which small word stands before the verb? What does it need after it?",
+     "ru": "Какое маленькое слово стоит перед глаголом? Что ему нужно?",
+     "uz": "Feʼl oldida qaysi kichik soʻz turibdi? Unga nima kerak?"
+    },
+    "why": {
+     "en": "After a preposition the verb takes -ing: Thank you for inviting us to your wedding.",
+     "ru": "После предлога глагол берёт *-ing*: *Thank you for inviting us to your wedding.*",
+     "uz": "Predlogdan keyin feʼl *-ing* oladi: *Thank you for inviting us to your wedding.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "preposition-ing.adj",
+    "difficulty": 1,
+    "stimulus": "Aziz is afraid of ___ (fly), so he always goes by train.",
+    "answer": "flying",
+    "accepted": [
+     "flying"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "to fly",
+      "misconception": "en.mis.preposition-ing.to"
+     },
+     {
+      "pattern": "fly",
+      "misconception": "en.mis.preposition-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Which small word stands before the verb? What does it need after it?",
+     "ru": "Какое маленькое слово стоит перед глаголом? Что ему нужно?",
+     "uz": "Feʼl oldida qaysi kichik soʻz turibdi? Unga nima kerak?"
+    },
+    "why": {
+     "en": "After a preposition the verb takes -ing: Aziz is afraid of flying, so he always goes by train.",
+     "ru": "После предлога глагол берёт *-ing*: *Aziz is afraid of flying, so he always goes by train.*",
+     "uz": "Predlogdan keyin feʼl *-ing* oladi: *Aziz is afraid of flying, so he always goes by train.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "preposition-ing.adj",
+    "difficulty": 1,
+    "stimulus": "How about ___ (have) dinner outside tonight?",
+    "answer": "having",
+    "accepted": [
+     "having"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "to have",
+      "misconception": "en.mis.preposition-ing.to"
+     },
+     {
+      "pattern": "have",
+      "misconception": "en.mis.preposition-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Which small word stands before the verb? What does it need after it?",
+     "ru": "Какое маленькое слово стоит перед глаголом? Что ему нужно?",
+     "uz": "Feʼl oldida qaysi kichik soʻz turibdi? Unga nima kerak?"
+    },
+    "why": {
+     "en": "After a preposition the verb takes -ing: How about having dinner outside tonight?",
+     "ru": "После предлога глагол берёт *-ing*: *How about having dinner outside tonight?*",
+     "uz": "Predlogdan keyin feʼl *-ing* oladi: *How about having dinner outside tonight?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "preposition-ing.adj",
+    "difficulty": 2,
+    "stimulus": "I'm thinking of ___ (change) my job next year.",
+    "answer": "changing",
+    "accepted": [
+     "changing"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "to change",
+      "misconception": "en.mis.preposition-ing.to"
+     },
+     {
+      "pattern": "change",
+      "misconception": "en.mis.preposition-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Which small word stands before the verb? What does it need after it?",
+     "ru": "Какое маленькое слово стоит перед глаголом? Что ему нужно?",
+     "uz": "Feʼl oldida qaysi kichik soʻz turibdi? Unga nima kerak?"
+    },
+    "why": {
+     "en": "After a preposition the verb takes -ing: I'm thinking of changing my job next year.",
+     "ru": "После предлога глагол берёт *-ing*: *I'm thinking of changing my job next year.*",
+     "uz": "Predlogdan keyin feʼl *-ing* oladi: *I'm thinking of changing my job next year.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "preposition-ing.adj",
+    "difficulty": 2,
+    "stimulus": "Sorry for ___ (call) you so late.",
+    "answer": "calling",
+    "accepted": [
+     "calling"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "to call",
+      "misconception": "en.mis.preposition-ing.to"
+     },
+     {
+      "pattern": "call",
+      "misconception": "en.mis.preposition-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Which small word stands before the verb? What does it need after it?",
+     "ru": "Какое маленькое слово стоит перед глаголом? Что ему нужно?",
+     "uz": "Feʼl oldida qaysi kichik soʻz turibdi? Unga nima kerak?"
+    },
+    "why": {
+     "en": "After a preposition the verb takes -ing: Sorry for calling you so late.",
+     "ru": "После предлога глагол берёт *-ing*: *Sorry for calling you so late.*",
+     "uz": "Predlogdan keyin feʼl *-ing* oladi: *Sorry for calling you so late.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "preposition-ing.time",
+    "difficulty": 1,
+    "stimulus": "Wash the apples before ___ (eat) them.",
+    "answer": "eating",
+    "accepted": [
+     "eating"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "to eat",
+      "misconception": "en.mis.preposition-ing.to"
+     },
+     {
+      "pattern": "eat",
+      "misconception": "en.mis.preposition-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Before, after, without, by: could a noun stand here?",
+     "ru": "*Before, after, without, by*: могло бы здесь стоять существительное?",
+     "uz": "*Before, after, without, by*: bu yerda ot tura oladimi?"
+    },
+    "why": {
+     "en": "Before, after, without and by are prepositions, so -ing: Wash the apples before eating them.",
+     "ru": "*Before, after, without, by* — предлоги, поэтому *-ing*: *Wash the apples before eating them.*",
+     "uz": "*Before, after, without, by* predlog, shuning uchun *-ing*: *Wash the apples before eating them.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "preposition-ing.time",
+    "difficulty": 1,
+    "stimulus": "They crossed the desert without ___ (stop).",
+    "answer": "stopping",
+    "accepted": [
+     "stopping"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "to stop",
+      "misconception": "en.mis.preposition-ing.to"
+     },
+     {
+      "pattern": "stop",
+      "misconception": "en.mis.preposition-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Before, after, without, by: could a noun stand here?",
+     "ru": "*Before, after, without, by*: могло бы здесь стоять существительное?",
+     "uz": "*Before, after, without, by*: bu yerda ot tura oladimi?"
+    },
+    "why": {
+     "en": "Before, after, without and by are prepositions, so -ing: They crossed the desert without stopping.",
+     "ru": "*Before, after, without, by* — предлоги, поэтому *-ing*: *They crossed the desert without stopping.*",
+     "uz": "*Before, after, without, by* predlog, shuning uchun *-ing*: *They crossed the desert without stopping.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "preposition-ing.time",
+    "difficulty": 2,
+    "stimulus": "She learned Turkish by ___ (watch) TV series.",
+    "answer": "watching",
+    "accepted": [
+     "watching"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "to watch",
+      "misconception": "en.mis.preposition-ing.to"
+     },
+     {
+      "pattern": "watch",
+      "misconception": "en.mis.preposition-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Before, after, without, by: could a noun stand here?",
+     "ru": "*Before, after, without, by*: могло бы здесь стоять существительное?",
+     "uz": "*Before, after, without, by*: bu yerda ot tura oladimi?"
+    },
+    "why": {
+     "en": "Before, after, without and by are prepositions, so -ing: She learned Turkish by watching TV series.",
+     "ru": "*Before, after, without, by* — предлоги, поэтому *-ing*: *She learned Turkish by watching TV series.*",
+     "uz": "*Before, after, without, by* predlog, shuning uchun *-ing*: *She learned Turkish by watching TV series.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "preposition-ing.time",
+    "difficulty": 2,
+    "stimulus": "Let's do something fun instead of ___ (sit) at home.",
+    "answer": "sitting",
+    "accepted": [
+     "sitting"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "to sit",
+      "misconception": "en.mis.preposition-ing.to"
+     },
+     {
+      "pattern": "sit",
+      "misconception": "en.mis.preposition-ing.base"
+     }
+    ],
+    "hint": {
+     "en": "Before, after, without, by: could a noun stand here?",
+     "ru": "*Before, after, without, by*: могло бы здесь стоять существительное?",
+     "uz": "*Before, after, without, by*: bu yerda ot tura oladimi?"
+    },
+    "why": {
+     "en": "Before, after, without and by are prepositions, so -ing: Let's do something fun instead of sitting at home.",
+     "ru": "*Before, after, without, by* — предлоги, поэтому *-ing*: *Let's do something fun instead of sitting at home.*",
+     "uz": "*Before, after, without, by* predlog, shuning uchun *-ing*: *Let's do something fun instead of sitting at home.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "preposition-ing.forward",
+    "difficulty": 1,
+    "stimulus": "My son is ill. He was looking forward to ___ (play) in the match.",
+    "answer": "playing",
+    "accepted": [
+     "playing"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "play",
+      "misconception": "en.mis.preposition-ing.look-forward"
+     },
+     {
+      "pattern": "to play",
+      "misconception": "en.mis.preposition-ing.to"
+     }
+    ],
+    "hint": {
+     "en": "Can you say look forward to the weekend? What kind of word is to here?",
+     "ru": "Можно ли сказать *look forward to the weekend*? Что за слово здесь *to*?",
+     "uz": "*Look forward to the weekend* desa boʻladimi? Bu yerda *to* qanday soʻz?"
+    },
+    "why": {
+     "en": "Here to is a preposition, so -ing: He was looking forward to playing in the match.",
+     "ru": "Здесь *to* — предлог, поэтому *-ing*: *He was looking forward to playing in the match.*",
+     "uz": "Bu yerda *to* predlog, shuning uchun *-ing*: *He was looking forward to playing in the match.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "preposition-ing.forward",
+    "difficulty": 2,
+    "stimulus": "I'm not looking forward to ___ (clean) the garage.",
+    "answer": "cleaning",
+    "accepted": [
+     "cleaning"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "clean",
+      "misconception": "en.mis.preposition-ing.look-forward"
+     },
+     {
+      "pattern": "to clean",
+      "misconception": "en.mis.preposition-ing.to"
+     }
+    ],
+    "hint": {
+     "en": "Can you say look forward to the weekend? What kind of word is to here?",
+     "ru": "Можно ли сказать *look forward to the weekend*? Что за слово здесь *to*?",
+     "uz": "*Look forward to the weekend* desa boʻladimi? Bu yerda *to* qanday soʻz?"
+    },
+    "why": {
+     "en": "Here to is a preposition, so -ing: I'm not looking forward to cleaning the garage.",
+     "ru": "Здесь *to* — предлог, поэтому *-ing*: *I'm not looking forward to cleaning the garage.*",
+     "uz": "Bu yerda *to* predlog, shuning uchun *-ing*: *I'm not looking forward to cleaning the garage.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.verb-pattern.purpose",
+  "group": "purpose-to-for",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.purpose.for-verb",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.5,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "For before a verb",
+     "ru": "For перед глаголом",
+     "uz": "Feʼl oldida for"
+    },
+    "micro": {
+     "en": "The aim of an action takes *to*: *I went **to buy** bread*.",
+     "ru": "Цель действия выражает *to*: *I went **to buy** bread*.",
+     "uz": "Harakat maqsadi *to* bilan aytiladi: *I went **to buy** bread*."
+    },
+    "affects": [
+     "en.gram.verb-pattern.purpose"
+    ]
+   },
+   {
+    "id": "en.mis.purpose.no-to",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.25,
+     "ru": 0.25
+    },
+    "title": {
+     "en": "The aim without to",
+     "ru": "Цель без to",
+     "uz": "Maqsad to siz"
+    },
+    "micro": {
+     "en": "The second verb needs *to* to say why.",
+     "ru": "Чтобы сказать зачем, второму глаголу нужно *to*.",
+     "uz": "Nima uchunligini aytish uchun ikkinchi feʼlga *to* kerak."
+    },
+    "affects": [
+     "en.gram.verb-pattern.purpose"
+    ]
+   },
+   {
+    "id": "en.mis.purpose.to-noun",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.25,
+     "ru": 0.25
+    },
+    "title": {
+     "en": "To instead of for before a thing",
+     "ru": "To вместо for перед предметом",
+     "uz": "Narsa oldida for oʻrnida to"
+    },
+    "micro": {
+     "en": "Before a thing the aim takes *for*: *for a coffee*.",
+     "ru": "Перед предметом цель выражает *for*: *for a coffee*.",
+     "uz": "Narsa oldida maqsad *for* bilan aytiladi: *for a coffee*."
+    },
+    "affects": [
+     "en.gram.verb-pattern.purpose"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "purpose-to-for.verb",
+    "difficulty": 1,
+    "stimulus": "Jasur ran to the station ___ his train.",
+    "answer": "to catch",
+    "options": [
+     {
+      "text": "for catch",
+      "misconception": "en.mis.purpose.for-verb"
+     },
+     {
+      "text": "for to catch",
+      "misconception": "en.mis.purpose.for-verb"
+     },
+     {
+      "text": "catch",
+      "misconception": "en.mis.purpose.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Why did they do it? Is the reason an action or a thing?",
+     "ru": "Зачем они это сделали? Причина — действие или предмет?",
+     "uz": "Ular buni nima uchun qildi? Sabab harakatmi yoki narsami?"
+    },
+    "why": {
+     "en": "The aim is an action, so to and the first form: Jasur ran to the station to catch his train.",
+     "ru": "Цель — действие, поэтому *to* и первая форма: *Jasur ran to the station to catch his train.*",
+     "uz": "Maqsad harakat, shuning uchun *to* va birinchi shakl: *Jasur ran to the station to catch his train.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "purpose-to-for.verb",
+    "difficulty": 1,
+    "stimulus": "I turned on the light ___ the map.",
+    "answer": "to read",
+    "options": [
+     {
+      "text": "for read",
+      "misconception": "en.mis.purpose.for-verb"
+     },
+     {
+      "text": "for to read",
+      "misconception": "en.mis.purpose.for-verb"
+     },
+     {
+      "text": "read",
+      "misconception": "en.mis.purpose.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Why did they do it? Is the reason an action or a thing?",
+     "ru": "Зачем они это сделали? Причина — действие или предмет?",
+     "uz": "Ular buni nima uchun qildi? Sabab harakatmi yoki narsami?"
+    },
+    "why": {
+     "en": "The aim is an action, so to and the first form: I turned on the light to read the map.",
+     "ru": "Цель — действие, поэтому *to* и первая форма: *I turned on the light to read the map.*",
+     "uz": "Maqsad harakat, shuning uchun *to* va birinchi shakl: *I turned on the light to read the map.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "purpose-to-for.which",
+    "difficulty": 1,
+    "stimulus": "They've gone to the café ___.",
+    "answer": "for lunch",
+    "options": [
+     {
+      "text": "to lunch",
+      "misconception": "en.mis.purpose.to-noun"
+     },
+     {
+      "text": "for have lunch",
+      "misconception": "en.mis.purpose.for-verb"
+     }
+    ],
+    "hint": {
+     "en": "What comes next, a verb or a noun?",
+     "ru": "Что идёт дальше, глагол или существительное?",
+     "uz": "Keyin nima keladi, feʼlmi yoki otmi?"
+    },
+    "why": {
+     "en": "To goes with a verb, for goes with a thing: They've gone to the café for lunch.",
+     "ru": "*To* — с глаголом, *for* — с предметом: *They've gone to the café for lunch.*",
+     "uz": "*To* feʼl bilan, *for* narsa bilan: *They've gone to the café for lunch.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "purpose-to-for.which",
+    "difficulty": 2,
+    "stimulus": "I need some coins ___.",
+    "answer": "for the coffee machine",
+    "options": [
+     {
+      "text": "to the coffee machine",
+      "misconception": "en.mis.purpose.to-noun"
+     },
+     {
+      "text": "for use the coffee machine",
+      "misconception": "en.mis.purpose.for-verb"
+     }
+    ],
+    "hint": {
+     "en": "What comes next, a verb or a noun?",
+     "ru": "Что идёт дальше, глагол или существительное?",
+     "uz": "Keyin nima keladi, feʼlmi yoki otmi?"
+    },
+    "why": {
+     "en": "To goes with a verb, for goes with a thing: I need some coins for the coffee machine.",
+     "ru": "*To* — с глаголом, *for* — с предметом: *I need some coins for the coffee machine.*",
+     "uz": "*To* feʼl bilan, *for* narsa bilan: *I need some coins for the coffee machine.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "purpose-to-for.verb",
+    "difficulty": 2,
+    "stimulus": "My uncle drove all night ___ us.",
+    "answer": "to see",
+    "options": [
+     {
+      "text": "for see",
+      "misconception": "en.mis.purpose.for-verb"
+     },
+     {
+      "text": "for to see",
+      "misconception": "en.mis.purpose.for-verb"
+     },
+     {
+      "text": "see",
+      "misconception": "en.mis.purpose.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Why did they do it? Is the reason an action or a thing?",
+     "ru": "Зачем они это сделали? Причина — действие или предмет?",
+     "uz": "Ular buni nima uchun qildi? Sabab harakatmi yoki narsami?"
+    },
+    "why": {
+     "en": "The aim is an action, so to and the first form: My uncle drove all night to see us.",
+     "ru": "Цель — действие, поэтому *to* и первая форма: *My uncle drove all night to see us.*",
+     "uz": "Maqsad harakat, shuning uchun *to* va birinchi shakl: *My uncle drove all night to see us.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "purpose-to-for.which",
+    "difficulty": 2,
+    "stimulus": "We stopped at a farm ___.",
+    "answer": "for some water",
+    "options": [
+     {
+      "text": "to some water",
+      "misconception": "en.mis.purpose.to-noun"
+     },
+     {
+      "text": "for drink water",
+      "misconception": "en.mis.purpose.for-verb"
+     }
+    ],
+    "hint": {
+     "en": "What comes next, a verb or a noun?",
+     "ru": "Что идёт дальше, глагол или существительное?",
+     "uz": "Keyin nima keladi, feʼlmi yoki otmi?"
+    },
+    "why": {
+     "en": "To goes with a verb, for goes with a thing: We stopped at a farm for some water.",
+     "ru": "*To* — с глаголом, *for* — с предметом: *We stopped at a farm for some water.*",
+     "uz": "*To* feʼl bilan, *for* narsa bilan: *We stopped at a farm for some water.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "purpose-to-for.verb",
+    "difficulty": 1,
+    "stimulus": "She went to Berlin for study music.",
+    "answer": "for study",
+    "options": [
+     {
+      "text": "She went",
+      "misconception": "en.mis.purpose.for-verb"
+     },
+     {
+      "text": "music",
+      "misconception": "en.mis.purpose.for-verb"
+     }
+    ],
+    "hint": {
+     "en": "Why did they do it? Is the reason an action or a thing?",
+     "ru": "Зачем они это сделали? Причина — действие или предмет?",
+     "uz": "Ular buni nima uchun qildi? Sabab harakatmi yoki narsami?"
+    },
+    "why": {
+     "en": "The aim is an action, so to and the first form: She went to Berlin to study music.",
+     "ru": "Цель — действие, поэтому *to* и первая форма: *She went to Berlin to study music.*",
+     "uz": "Maqsad harakat, shuning uchun *to* va birinchi shakl: *She went to Berlin to study music.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "purpose-to-for.verb",
+    "difficulty": 1,
+    "stimulus": "He opened the window for to let the cat in.",
+    "answer": "for to let",
+    "options": [
+     {
+      "text": "He opened",
+      "misconception": "en.mis.purpose.for-verb"
+     },
+     {
+      "text": "the cat in",
+      "misconception": "en.mis.purpose.for-verb"
+     }
+    ],
+    "hint": {
+     "en": "Why did they do it? Is the reason an action or a thing?",
+     "ru": "Зачем они это сделали? Причина — действие или предмет?",
+     "uz": "Ular buni nima uchun qildi? Sabab harakatmi yoki narsami?"
+    },
+    "why": {
+     "en": "The aim is an action, so to and the first form: He opened the window to let the cat in.",
+     "ru": "Цель — действие, поэтому *to* и первая форма: *He opened the window to let the cat in.*",
+     "uz": "Maqsad harakat, shuning uchun *to* va birinchi shakl: *He opened the window to let the cat in.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "purpose-to-for.verb",
+    "difficulty": 2,
+    "stimulus": "I phoned the hotel book a room.",
+    "answer": "hotel book",
+    "options": [
+     {
+      "text": "I phoned",
+      "misconception": "en.mis.purpose.no-to"
+     },
+     {
+      "text": "a room",
+      "misconception": "en.mis.purpose.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Why did they do it? Is the reason an action or a thing?",
+     "ru": "Зачем они это сделали? Причина — действие или предмет?",
+     "uz": "Ular buni nima uchun qildi? Sabab harakatmi yoki narsami?"
+    },
+    "why": {
+     "en": "The aim is an action, so to and the first form: I phoned the hotel to book a room.",
+     "ru": "Цель — действие, поэтому *to* и первая форма: *I phoned the hotel to book a room.*",
+     "uz": "Maqsad harakat, shuning uchun *to* va birinchi shakl: *I phoned the hotel to book a room.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "purpose-to-for.which",
+    "difficulty": 2,
+    "stimulus": "My uncle has come here to a job interview.",
+    "answer": "to a job",
+    "options": [
+     {
+      "text": "My uncle",
+      "misconception": "en.mis.purpose.to-noun"
+     },
+     {
+      "text": "interview",
+      "misconception": "en.mis.purpose.to-noun"
+     }
+    ],
+    "hint": {
+     "en": "What comes next, a verb or a noun?",
+     "ru": "Что идёт дальше, глагол или существительное?",
+     "uz": "Keyin nima keladi, feʼlmi yoki otmi?"
+    },
+    "why": {
+     "en": "To goes with a verb, for goes with a thing: My uncle has come here for a job interview.",
+     "ru": "*To* — с глаголом, *for* — с предметом: *My uncle has come here for a job interview.*",
+     "uz": "*To* feʼl bilan, *for* narsa bilan: *My uncle has come here for a job interview.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "purpose-to-for.verb",
+    "difficulty": 1,
+    "stimulus": "I'm saving money ___ (buy) a guitar.",
+    "answer": "to buy",
+    "accepted": [
+     "to buy",
+     "in order to buy"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "for buy",
+      "misconception": "en.mis.purpose.for-verb"
+     },
+     {
+      "pattern": "for to buy",
+      "misconception": "en.mis.purpose.for-verb"
+     },
+     {
+      "pattern": "buy",
+      "misconception": "en.mis.purpose.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Why did they do it? Is the reason an action or a thing?",
+     "ru": "Зачем они это сделали? Причина — действие или предмет?",
+     "uz": "Ular buni nima uchun qildi? Sabab harakatmi yoki narsami?"
+    },
+    "why": {
+     "en": "The aim is an action, so to and the first form: I'm saving money to buy a guitar.",
+     "ru": "Цель — действие, поэтому *to* и первая форма: *I'm saving money to buy a guitar.*",
+     "uz": "Maqsad harakat, shuning uchun *to* va birinchi shakl: *I'm saving money to buy a guitar.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "purpose-to-for.verb",
+    "difficulty": 1,
+    "stimulus": "We climbed the hill ___ (see) the sunset.",
+    "answer": "to see",
+    "accepted": [
+     "to see",
+     "in order to see"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "for see",
+      "misconception": "en.mis.purpose.for-verb"
+     },
+     {
+      "pattern": "for to see",
+      "misconception": "en.mis.purpose.for-verb"
+     },
+     {
+      "pattern": "see",
+      "misconception": "en.mis.purpose.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Why did they do it? Is the reason an action or a thing?",
+     "ru": "Зачем они это сделали? Причина — действие или предмет?",
+     "uz": "Ular buni nima uchun qildi? Sabab harakatmi yoki narsami?"
+    },
+    "why": {
+     "en": "The aim is an action, so to and the first form: We climbed the hill to see the sunset.",
+     "ru": "Цель — действие, поэтому *to* и первая форма: *We climbed the hill to see the sunset.*",
+     "uz": "Maqsad harakat, shuning uchun *to* va birinchi shakl: *We climbed the hill to see the sunset.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "purpose-to-for.verb",
+    "difficulty": 1,
+    "stimulus": "She put on her glasses ___ (look) at the photo.",
+    "answer": "to look",
+    "accepted": [
+     "to look",
+     "in order to look"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "for look",
+      "misconception": "en.mis.purpose.for-verb"
+     },
+     {
+      "pattern": "for to look",
+      "misconception": "en.mis.purpose.for-verb"
+     },
+     {
+      "pattern": "look",
+      "misconception": "en.mis.purpose.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Why did they do it? Is the reason an action or a thing?",
+     "ru": "Зачем они это сделали? Причина — действие или предмет?",
+     "uz": "Ular buni nima uchun qildi? Sabab harakatmi yoki narsami?"
+    },
+    "why": {
+     "en": "The aim is an action, so to and the first form: She put on her glasses to look at the photo.",
+     "ru": "Цель — действие, поэтому *to* и первая форма: *She put on her glasses to look at the photo.*",
+     "uz": "Maqsad harakat, shuning uchun *to* va birinchi shakl: *She put on her glasses to look at the photo.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "purpose-to-for.verb",
+    "difficulty": 2,
+    "stimulus": "A man came to the door ___ (check) the gas.",
+    "answer": "to check",
+    "accepted": [
+     "to check",
+     "in order to check"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "for check",
+      "misconception": "en.mis.purpose.for-verb"
+     },
+     {
+      "pattern": "for to check",
+      "misconception": "en.mis.purpose.for-verb"
+     },
+     {
+      "pattern": "check",
+      "misconception": "en.mis.purpose.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Why did they do it? Is the reason an action or a thing?",
+     "ru": "Зачем они это сделали? Причина — действие или предмет?",
+     "uz": "Ular buni nima uchun qildi? Sabab harakatmi yoki narsami?"
+    },
+    "why": {
+     "en": "The aim is an action, so to and the first form: A man came to the door to check the gas.",
+     "ru": "Цель — действие, поэтому *to* и первая форма: *A man came to the door to check the gas.*",
+     "uz": "Maqsad harakat, shuning uchun *to* va birinchi shakl: *A man came to the door to check the gas.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "purpose-to-for.verb",
+    "difficulty": 2,
+    "stimulus": "Nodira gets up at five ___ (feed) the animals.",
+    "answer": "to feed",
+    "accepted": [
+     "to feed",
+     "in order to feed"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "for feed",
+      "misconception": "en.mis.purpose.for-verb"
+     },
+     {
+      "pattern": "for to feed",
+      "misconception": "en.mis.purpose.for-verb"
+     },
+     {
+      "pattern": "feed",
+      "misconception": "en.mis.purpose.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Why did they do it? Is the reason an action or a thing?",
+     "ru": "Зачем они это сделали? Причина — действие или предмет?",
+     "uz": "Ular buni nima uchun qildi? Sabab harakatmi yoki narsami?"
+    },
+    "why": {
+     "en": "The aim is an action, so to and the first form: Nodira gets up at five to feed the animals.",
+     "ru": "Цель — действие, поэтому *to* и первая форма: *Nodira gets up at five to feed the animals.*",
+     "uz": "Maqsad harakat, shuning uchun *to* va birinchi shakl: *Nodira gets up at five to feed the animals.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "purpose-to-for.which",
+    "difficulty": 1,
+    "stimulus": "I'm going to the market ___ (to / for) vegetables.",
+    "answer": "for",
+    "accepted": [
+     "for"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "to",
+      "misconception": "en.mis.purpose.to-noun"
+     },
+     {
+      "pattern": "for to",
+      "misconception": "en.mis.purpose.for-verb"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "What comes next, a verb or a noun?",
+     "ru": "Что идёт дальше, глагол или существительное?",
+     "uz": "Keyin nima keladi, feʼlmi yoki otmi?"
+    },
+    "why": {
+     "en": "To goes with a verb, for goes with a thing: I'm going to the market for vegetables.",
+     "ru": "*To* — с глаголом, *for* — с предметом: *I'm going to the market for vegetables.*",
+     "uz": "*To* feʼl bilan, *for* narsa bilan: *I'm going to the market for vegetables.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "purpose-to-for.which",
+    "difficulty": 1,
+    "stimulus": "I'm going to the market ___ (to / for) buy vegetables.",
+    "answer": "to",
+    "accepted": [
+     "to"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "for",
+      "misconception": "en.mis.purpose.for-verb"
+     },
+     {
+      "pattern": "for to",
+      "misconception": "en.mis.purpose.for-verb"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "What comes next, a verb or a noun?",
+     "ru": "Что идёт дальше, глагол или существительное?",
+     "uz": "Keyin nima keladi, feʼlmi yoki otmi?"
+    },
+    "why": {
+     "en": "To goes with a verb, for goes with a thing: I'm going to the market to buy vegetables.",
+     "ru": "*To* — с глаголом, *for* — с предметом: *I'm going to the market to buy vegetables.*",
+     "uz": "*To* feʼl bilan, *for* narsa bilan: *I'm going to the market to buy vegetables.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "purpose-to-for.which",
+    "difficulty": 1,
+    "stimulus": "Let's go to the park ___ (to / for) a walk.",
+    "answer": "for",
+    "accepted": [
+     "for"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "to",
+      "misconception": "en.mis.purpose.to-noun"
+     },
+     {
+      "pattern": "for to",
+      "misconception": "en.mis.purpose.for-verb"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "What comes next, a verb or a noun?",
+     "ru": "Что идёт дальше, глагол или существительное?",
+     "uz": "Keyin nima keladi, feʼlmi yoki otmi?"
+    },
+    "why": {
+     "en": "To goes with a verb, for goes with a thing: Let's go to the park for a walk.",
+     "ru": "*To* — с глаголом, *for* — с предметом: *Let's go to the park for a walk.*",
+     "uz": "*To* feʼl bilan, *for* narsa bilan: *Let's go to the park for a walk.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "purpose-to-for.which",
+    "difficulty": 2,
+    "stimulus": "You need a visa ___ (to / for) enter this country.",
+    "answer": "to",
+    "accepted": [
+     "to"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "for",
+      "misconception": "en.mis.purpose.for-verb"
+     },
+     {
+      "pattern": "for to",
+      "misconception": "en.mis.purpose.for-verb"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "What comes next, a verb or a noun?",
+     "ru": "Что идёт дальше, глагол или существительное?",
+     "uz": "Keyin nima keladi, feʼlmi yoki otmi?"
+    },
+    "why": {
+     "en": "To goes with a verb, for goes with a thing: You need a visa to enter this country.",
+     "ru": "*To* — с глаголом, *for* — с предметом: *You need a visa to enter this country.*",
+     "uz": "*To* feʼl bilan, *for* narsa bilan: *You need a visa to enter this country.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "purpose-to-for.which",
+    "difficulty": 2,
+    "stimulus": "There's a queue ___ (to / for) tickets.",
+    "answer": "for",
+    "accepted": [
+     "for"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "to",
+      "misconception": "en.mis.purpose.to-noun"
+     },
+     {
+      "pattern": "for to",
+      "misconception": "en.mis.purpose.for-verb"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "What comes next, a verb or a noun?",
+     "ru": "Что идёт дальше, глагол или существительное?",
+     "uz": "Keyin nima keladi, feʼlmi yoki otmi?"
+    },
+    "why": {
+     "en": "To goes with a verb, for goes with a thing: There's a queue for tickets.",
+     "ru": "*To* — с глаголом, *for* — с предметом: *There's a queue for tickets.*",
+     "uz": "*To* feʼl bilan, *for* narsa bilan: *There's a queue for tickets.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.adjective.ed-ing",
+  "group": "adjective-ed-ing",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.ed-ing.feeling",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.5,
+     "ru": 0.55
+    },
+    "title": {
+     "en": "I'm boring instead of I'm bored",
+     "ru": "I'm boring вместо I'm bored",
+     "uz": "I'm bored oʻrnida I'm boring"
+    },
+    "micro": {
+     "en": "How somebody feels: *-ed*.",
+     "ru": "Что человек чувствует: *-ed*.",
+     "uz": "Odam nima his qilsa: *-ed*."
+    },
+    "affects": [
+     "en.gram.adjective.ed-ing"
+    ]
+   },
+   {
+    "id": "en.mis.ed-ing.thing",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "-ed about a thing",
+     "ru": "-ed о предмете",
+     "uz": "Narsa haqida -ed"
+    },
+    "micro": {
+     "en": "What a thing is like, what it does to us: *-ing*.",
+     "ru": "Какая вещь, что она с нами делает: *-ing*.",
+     "uz": "Narsa qanday, bizga nima qiladi: *-ing*."
+    },
+    "affects": [
+     "en.gram.adjective.ed-ing"
+    ]
+   },
+   {
+    "id": "en.mis.ed-ing.no-ending",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.25,
+     "ru": 0.2
+    },
+    "title": {
+     "en": "No ending",
+     "ru": "Без окончания",
+     "uz": "Qoʻshimchasiz"
+    },
+    "micro": {
+     "en": "*Interest, bore, excite* are not adjectives without an ending.",
+     "ru": "*Interest, bore, excite* без окончания — не прилагательные.",
+     "uz": "*Interest, bore, excite* qoʻshimchasiz sifat emas."
+    },
+    "affects": [
+     "en.gram.adjective.ed-ing"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "adjective-ed-ing.person",
+    "difficulty": 1,
+    "stimulus": "Are you ___ in old coins?",
+    "answer": "interested",
+    "options": [
+     {
+      "text": "interesting",
+      "misconception": "en.mis.ed-ing.feeling"
+     },
+     {
+      "text": "interest",
+      "misconception": "en.mis.ed-ing.no-ending"
+     }
+    ],
+    "hint": {
+     "en": "Is this about a feeling? Who has it?",
+     "ru": "Речь о чувстве? У кого оно?",
+     "uz": "Gap his haqidami? U kimda?"
+    },
+    "why": {
+     "en": "Somebody feels it, so -ed: Are you interested in old coins?",
+     "ru": "Это чувствует человек, поэтому *-ed*: *Are you interested in old coins?*",
+     "uz": "Buni odam his qiladi, shuning uchun *-ed*: *Are you interested in old coins?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "adjective-ed-ing.thing",
+    "difficulty": 1,
+    "stimulus": "The end of the book was very ___. I didn't expect it at all!",
+    "answer": "surprising",
+    "options": [
+     {
+      "text": "surprised",
+      "misconception": "en.mis.ed-ing.thing"
+     },
+     {
+      "text": "surprise",
+      "misconception": "en.mis.ed-ing.no-ending"
+     }
+    ],
+    "hint": {
+     "en": "What gives people this feeling?",
+     "ru": "Что вызывает у людей это чувство?",
+     "uz": "Odamlarda bu hisni nima uygʻotadi?"
+    },
+    "why": {
+     "en": "It gives the feeling, so -ing: The end of the book was very surprising.",
+     "ru": "Оно вызывает чувство, поэтому *-ing*: *The end of the book was very surprising.*",
+     "uz": "U hisni uygʻotadi, shuning uchun *-ing*: *The end of the book was very surprising.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "adjective-ed-ing.person",
+    "difficulty": 1,
+    "stimulus": "There was nothing to do in the village, and the children were ___.",
+    "answer": "bored",
+    "options": [
+     {
+      "text": "boring",
+      "misconception": "en.mis.ed-ing.feeling"
+     },
+     {
+      "text": "bore",
+      "misconception": "en.mis.ed-ing.no-ending"
+     }
+    ],
+    "hint": {
+     "en": "Is this about a feeling? Who has it?",
+     "ru": "Речь о чувстве? У кого оно?",
+     "uz": "Gap his haqidami? U kimda?"
+    },
+    "why": {
+     "en": "Somebody feels it, so -ed: There was nothing to do in the village, and the children were bored.",
+     "ru": "Это чувствует человек, поэтому *-ed*: *There was nothing to do in the village, and the children were bored.*",
+     "uz": "Buni odam his qiladi, shuning uchun *-ed*: *There was nothing to do in the village, and the children were bored.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "adjective-ed-ing.thing",
+    "difficulty": 2,
+    "stimulus": "I've worked since six. It's been a very ___ day.",
+    "answer": "tiring",
+    "options": [
+     {
+      "text": "tired",
+      "misconception": "en.mis.ed-ing.thing"
+     },
+     {
+      "text": "tire",
+      "misconception": "en.mis.ed-ing.no-ending"
+     }
+    ],
+    "hint": {
+     "en": "What gives people this feeling?",
+     "ru": "Что вызывает у людей это чувство?",
+     "uz": "Odamlarda bu hisni nima uygʻotadi?"
+    },
+    "why": {
+     "en": "It gives the feeling, so -ing: It's been a very tiring day.",
+     "ru": "Оно вызывает чувство, поэтому *-ing*: *It's been a very tiring day.*",
+     "uz": "U hisni uygʻotadi, shuning uchun *-ing*: *It's been a very tiring day.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "adjective-ed-ing.person",
+    "difficulty": 2,
+    "stimulus": "Malika fell in front of the whole class and felt very ___.",
+    "answer": "embarrassed",
+    "options": [
+     {
+      "text": "embarrassing",
+      "misconception": "en.mis.ed-ing.feeling"
+     },
+     {
+      "text": "embarrass",
+      "misconception": "en.mis.ed-ing.no-ending"
+     }
+    ],
+    "hint": {
+     "en": "Is this about a feeling? Who has it?",
+     "ru": "Речь о чувстве? У кого оно?",
+     "uz": "Gap his haqidami? U kimda?"
+    },
+    "why": {
+     "en": "Somebody feels it, so -ed: Malika fell in front of the whole class and felt very embarrassed.",
+     "ru": "Это чувствует человек, поэтому *-ed*: *Malika fell in front of the whole class and felt very embarrassed.*",
+     "uz": "Buni odam his qiladi, shuning uchun *-ed*: *Malika fell in front of the whole class and felt very embarrassed.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "adjective-ed-ing.thing",
+    "difficulty": 2,
+    "stimulus": "The instructions were so ___ that nobody understood them.",
+    "answer": "confusing",
+    "options": [
+     {
+      "text": "confused",
+      "misconception": "en.mis.ed-ing.thing"
+     },
+     {
+      "text": "confuse",
+      "misconception": "en.mis.ed-ing.no-ending"
+     }
+    ],
+    "hint": {
+     "en": "What gives people this feeling?",
+     "ru": "Что вызывает у людей это чувство?",
+     "uz": "Odamlarda bu hisni nima uygʻotadi?"
+    },
+    "why": {
+     "en": "It gives the feeling, so -ing: The instructions were so confusing that nobody understood them.",
+     "ru": "Оно вызывает чувство, поэтому *-ing*: *The instructions were so confusing that nobody understood them.*",
+     "uz": "U hisni uygʻotadi, shuning uchun *-ing*: *The instructions were so confusing that nobody understood them.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "adjective-ed-ing.person",
+    "difficulty": 1,
+    "stimulus": "We were very exciting before our first flight.",
+    "answer": "exciting",
+    "options": [
+     {
+      "text": "We were",
+      "misconception": "en.mis.ed-ing.feeling"
+     },
+     {
+      "text": "our first flight",
+      "misconception": "en.mis.ed-ing.feeling"
+     }
+    ],
+    "hint": {
+     "en": "Is this about a feeling? Who has it?",
+     "ru": "Речь о чувстве? У кого оно?",
+     "uz": "Gap his haqidami? U kimda?"
+    },
+    "why": {
+     "en": "Somebody feels it, so -ed: We were very excited before our first flight.",
+     "ru": "Это чувствует человек, поэтому *-ed*: *We were very excited before our first flight.*",
+     "uz": "Buni odam his qiladi, shuning uchun *-ed*: *We were very excited before our first flight.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "adjective-ed-ing.thing",
+    "difficulty": 1,
+    "stimulus": "This museum is really interested. Let's stay longer.",
+    "answer": "interested",
+    "options": [
+     {
+      "text": "This museum",
+      "misconception": "en.mis.ed-ing.thing"
+     },
+     {
+      "text": "stay longer",
+      "misconception": "en.mis.ed-ing.thing"
+     }
+    ],
+    "hint": {
+     "en": "What gives people this feeling?",
+     "ru": "Что вызывает у людей это чувство?",
+     "uz": "Odamlarda bu hisni nima uygʻotadi?"
+    },
+    "why": {
+     "en": "It gives the feeling, so -ing: This museum is really interesting.",
+     "ru": "Оно вызывает чувство, поэтому *-ing*: *This museum is really interesting.*",
+     "uz": "U hisni uygʻotadi, shuning uchun *-ing*: *This museum is really interesting.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "adjective-ed-ing.person",
+    "difficulty": 2,
+    "stimulus": "Everybody was shocking by the news.",
+    "answer": "shocking",
+    "options": [
+     {
+      "text": "Everybody",
+      "misconception": "en.mis.ed-ing.feeling"
+     },
+     {
+      "text": "the news",
+      "misconception": "en.mis.ed-ing.feeling"
+     }
+    ],
+    "hint": {
+     "en": "Is this about a feeling? Who has it?",
+     "ru": "Речь о чувстве? У кого оно?",
+     "uz": "Gap his haqidami? U kimda?"
+    },
+    "why": {
+     "en": "Somebody feels it, so -ed: Everybody was shocked by the news.",
+     "ru": "Это чувствует человек, поэтому *-ed*: *Everybody was shocked by the news.*",
+     "uz": "Buni odam his qiladi, shuning uchun *-ed*: *Everybody was shocked by the news.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "adjective-ed-ing.thing",
+    "difficulty": 2,
+    "stimulus": "It's annoyed when people talk loudly on the bus.",
+    "answer": "annoyed",
+    "options": [
+     {
+      "text": "people talk",
+      "misconception": "en.mis.ed-ing.thing"
+     },
+     {
+      "text": "on the bus",
+      "misconception": "en.mis.ed-ing.thing"
+     }
+    ],
+    "hint": {
+     "en": "What gives people this feeling?",
+     "ru": "Что вызывает у людей это чувство?",
+     "uz": "Odamlarda bu hisni nima uygʻotadi?"
+    },
+    "why": {
+     "en": "It gives the feeling, so -ing: It's annoying when people talk loudly on the bus.",
+     "ru": "Оно вызывает чувство, поэтому *-ing*: *It's annoying when people talk loudly on the bus.*",
+     "uz": "U hisni uygʻotadi, shuning uchun *-ing*: *It's annoying when people talk loudly on the bus.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "adjective-ed-ing.person",
+    "difficulty": 1,
+    "stimulus": "I'm ___ (tire). Let's take a taxi home.",
+    "answer": "tired",
+    "accepted": [
+     "tired"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "tiring",
+      "misconception": "en.mis.ed-ing.feeling"
+     },
+     {
+      "pattern": "tire",
+      "misconception": "en.mis.ed-ing.no-ending"
+     }
+    ],
+    "hint": {
+     "en": "Is this about a feeling? Who has it?",
+     "ru": "Речь о чувстве? У кого оно?",
+     "uz": "Gap his haqidami? U kimda?"
+    },
+    "why": {
+     "en": "Somebody feels it, so -ed: I'm tired.",
+     "ru": "Это чувствует человек, поэтому *-ed*: *I'm tired.*",
+     "uz": "Buni odam his qiladi, shuning uchun *-ed*: *I'm tired.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "adjective-ed-ing.person",
+    "difficulty": 1,
+    "stimulus": "She was ___ (surprise) when she opened the box.",
+    "answer": "surprised",
+    "accepted": [
+     "surprised"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "surprising",
+      "misconception": "en.mis.ed-ing.feeling"
+     },
+     {
+      "pattern": "surprise",
+      "misconception": "en.mis.ed-ing.no-ending"
+     }
+    ],
+    "hint": {
+     "en": "Is this about a feeling? Who has it?",
+     "ru": "Речь о чувстве? У кого оно?",
+     "uz": "Gap his haqidami? U kimda?"
+    },
+    "why": {
+     "en": "Somebody feels it, so -ed: She was surprised when she opened the box.",
+     "ru": "Это чувствует человек, поэтому *-ed*: *She was surprised when she opened the box.*",
+     "uz": "Buni odam his qiladi, shuning uchun *-ed*: *She was surprised when she opened the box.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "adjective-ed-ing.person",
+    "difficulty": 2,
+    "stimulus": "My parents get ___ (worry) if I don't phone them.",
+    "answer": "worried",
+    "accepted": [
+     "worried"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "worrying",
+      "misconception": "en.mis.ed-ing.feeling"
+     },
+     {
+      "pattern": "worry",
+      "misconception": "en.mis.ed-ing.no-ending"
+     }
+    ],
+    "hint": {
+     "en": "Is this about a feeling? Who has it?",
+     "ru": "Речь о чувстве? У кого оно?",
+     "uz": "Gap his haqidami? U kimda?"
+    },
+    "why": {
+     "en": "Somebody feels it, so -ed: My parents get worried if I don't phone them.",
+     "ru": "Это чувствует человек, поэтому *-ed*: *My parents get worried if I don't phone them.*",
+     "uz": "Buni odam his qiladi, shuning uchun *-ed*: *My parents get worried if I don't phone them.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "adjective-ed-ing.person",
+    "difficulty": 2,
+    "stimulus": "Sardor is ___ (frighten) of spiders.",
+    "answer": "frightened",
+    "accepted": [
+     "frightened"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "frightening",
+      "misconception": "en.mis.ed-ing.feeling"
+     },
+     {
+      "pattern": "frighten",
+      "misconception": "en.mis.ed-ing.no-ending"
+     }
+    ],
+    "hint": {
+     "en": "Is this about a feeling? Who has it?",
+     "ru": "Речь о чувстве? У кого оно?",
+     "uz": "Gap his haqidami? U kimda?"
+    },
+    "why": {
+     "en": "Somebody feels it, so -ed: Sardor is frightened of spiders.",
+     "ru": "Это чувствует человек, поэтому *-ed*: *Sardor is frightened of spiders.*",
+     "uz": "Buni odam his qiladi, shuning uchun *-ed*: *Sardor is frightened of spiders.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "adjective-ed-ing.person",
+    "difficulty": 2,
+    "stimulus": "I was ___ (disappoint) with my exam results.",
+    "answer": "disappointed",
+    "accepted": [
+     "disappointed"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "disappointing",
+      "misconception": "en.mis.ed-ing.feeling"
+     },
+     {
+      "pattern": "disappoint",
+      "misconception": "en.mis.ed-ing.no-ending"
+     }
+    ],
+    "hint": {
+     "en": "Is this about a feeling? Who has it?",
+     "ru": "Речь о чувстве? У кого оно?",
+     "uz": "Gap his haqidami? U kimda?"
+    },
+    "why": {
+     "en": "Somebody feels it, so -ed: I was disappointed with my exam results.",
+     "ru": "Это чувствует человек, поэтому *-ed*: *I was disappointed with my exam results.*",
+     "uz": "Buni odam his qiladi, shuning uchun *-ed*: *I was disappointed with my exam results.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "adjective-ed-ing.thing",
+    "difficulty": 1,
+    "stimulus": "This programme is ___ (bore). Can we watch something else?",
+    "answer": "boring",
+    "accepted": [
+     "boring"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "bored",
+      "misconception": "en.mis.ed-ing.thing"
+     },
+     {
+      "pattern": "bore",
+      "misconception": "en.mis.ed-ing.no-ending"
+     }
+    ],
+    "hint": {
+     "en": "What gives people this feeling?",
+     "ru": "Что вызывает у людей это чувство?",
+     "uz": "Odamlarda bu hisni nima uygʻotadi?"
+    },
+    "why": {
+     "en": "It gives the feeling, so -ing: This programme is boring.",
+     "ru": "Оно вызывает чувство, поэтому *-ing*: *This programme is boring.*",
+     "uz": "U hisni uygʻotadi, shuning uchun *-ing*: *This programme is boring.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "adjective-ed-ing.thing",
+    "difficulty": 1,
+    "stimulus": "It was the most ___ (excite) match of the year!",
+    "answer": "exciting",
+    "accepted": [
+     "exciting"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "excited",
+      "misconception": "en.mis.ed-ing.thing"
+     },
+     {
+      "pattern": "excite",
+      "misconception": "en.mis.ed-ing.no-ending"
+     }
+    ],
+    "hint": {
+     "en": "What gives people this feeling?",
+     "ru": "Что вызывает у людей это чувство?",
+     "uz": "Odamlarda bu hisni nima uygʻotadi?"
+    },
+    "why": {
+     "en": "It gives the feeling, so -ing: It was the most exciting match of the year!",
+     "ru": "Оно вызывает чувство, поэтому *-ing*: *It was the most exciting match of the year!*",
+     "uz": "U hisni uygʻotadi, shuning uchun *-ing*: *It was the most exciting match of the year!*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "adjective-ed-ing.thing",
+    "difficulty": 1,
+    "stimulus": "A warm bath is very ___ (relax).",
+    "answer": "relaxing",
+    "accepted": [
+     "relaxing"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "relaxed",
+      "misconception": "en.mis.ed-ing.thing"
+     },
+     {
+      "pattern": "relax",
+      "misconception": "en.mis.ed-ing.no-ending"
+     }
+    ],
+    "hint": {
+     "en": "What gives people this feeling?",
+     "ru": "Что вызывает у людей это чувство?",
+     "uz": "Odamlarda bu hisni nima uygʻotadi?"
+    },
+    "why": {
+     "en": "It gives the feeling, so -ing: A warm bath is very relaxing.",
+     "ru": "Оно вызывает чувство, поэтому *-ing*: *A warm bath is very relaxing.*",
+     "uz": "U hisni uygʻotadi, shuning uchun *-ing*: *A warm bath is very relaxing.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "adjective-ed-ing.thing",
+    "difficulty": 2,
+    "stimulus": "The food was good, but the service was ___ (disappoint).",
+    "answer": "disappointing",
+    "accepted": [
+     "disappointing"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "disappointed",
+      "misconception": "en.mis.ed-ing.thing"
+     },
+     {
+      "pattern": "disappoint",
+      "misconception": "en.mis.ed-ing.no-ending"
+     }
+    ],
+    "hint": {
+     "en": "What gives people this feeling?",
+     "ru": "Что вызывает у людей это чувство?",
+     "uz": "Odamlarda bu hisni nima uygʻotadi?"
+    },
+    "why": {
+     "en": "It gives the feeling, so -ing: The food was good, but the service was disappointing.",
+     "ru": "Оно вызывает чувство, поэтому *-ing*: *The food was good, but the service was disappointing.*",
+     "uz": "U hisni uygʻotadi, shuning uchun *-ing*: *The food was good, but the service was disappointing.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "adjective-ed-ing.thing",
+    "difficulty": 2,
+    "stimulus": "I heard a ___ (frighten) noise in the kitchen last night.",
+    "answer": "frightening",
+    "accepted": [
+     "frightening"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "frightened",
+      "misconception": "en.mis.ed-ing.thing"
+     },
+     {
+      "pattern": "frighten",
+      "misconception": "en.mis.ed-ing.no-ending"
+     }
+    ],
+    "hint": {
+     "en": "What gives people this feeling?",
+     "ru": "Что вызывает у людей это чувство?",
+     "uz": "Odamlarda bu hisni nima uygʻotadi?"
+    },
+    "why": {
+     "en": "It gives the feeling, so -ing: I heard a frightening noise in the kitchen last night.",
+     "ru": "Оно вызывает чувство, поэтому *-ing*: *I heard a frightening noise in the kitchen last night.*",
+     "uz": "U hisni uygʻotadi, shuning uchun *-ing*: *I heard a frightening noise in the kitchen last night.*"
+    }
+   }
+  ]
+ }
+]

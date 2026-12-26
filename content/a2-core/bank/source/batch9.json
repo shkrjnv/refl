@@ -1,0 +1,3416 @@
+[
+ {
+  "topic": "en.gram.passive.basic",
+  "group": "passive-basic",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.passive.no-be",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.45
+    },
+    "title": {
+     "en": "The passive without be",
+     "ru": "Пассив без be",
+     "uz": "Be siz majhul nisbat"
+    },
+    "micro": {
+     "en": "The passive always has *be*: *it **was** built*.",
+     "ru": "В пассиве всегда есть *be*: *it **was** built*.",
+     "uz": "Majhul nisbatda doim *be* bor: *it **was** built*."
+    },
+    "affects": [
+     "en.gram.passive.basic",
+     "en.gram.passive.modal"
+    ]
+   },
+   {
+    "id": "en.mis.passive.wrong-form",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "Not the third form",
+     "ru": "Не третья форма",
+     "uz": "Uchinchi shakl emas"
+    },
+    "micro": {
+     "en": "After *be* the passive takes the third form: *written*, not *wrote* or *write*.",
+     "ru": "После *be* в пассиве идёт третья форма: *written*, а не *wrote* или *write*.",
+     "uz": "Majhul nisbatda *be* dan keyin uchinchi shakl: *wrote* yoki *write* emas, *written*."
+    },
+    "affects": [
+     "en.gram.passive.basic",
+     "en.gram.passive.modal"
+    ]
+   },
+   {
+    "id": "en.mis.passive.active-instead",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "Active instead of passive",
+     "ru": "Актив вместо пассива",
+     "uz": "Majhul oʻrnida aniq nisbat"
+    },
+    "micro": {
+     "en": "The thing doesn't do it, it is done to it.",
+     "ru": "Предмет не делает это сам, это делают с ним.",
+     "uz": "Narsa buni oʻzi qilmaydi, bu unga nisbatan qilinadi."
+    },
+    "affects": [
+     "en.gram.passive.basic"
+    ]
+   },
+   {
+    "id": "en.mis.passive.be-agreement",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.25,
+     "ru": 0.25
+    },
+    "title": {
+     "en": "The wrong form of be",
+     "ru": "Не та форма be",
+     "uz": "Be ning notoʻgʻri shakli"
+    },
+    "micro": {
+     "en": "*Be* agrees with the first word and shows the time.",
+     "ru": "*Be* согласуется с первым словом и показывает время.",
+     "uz": "*Be* birinchi soʻzga moslashadi va zamonni koʻrsatadi."
+    },
+    "affects": [
+     "en.gram.passive.basic"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "passive-basic.now",
+    "difficulty": 1,
+    "stimulus": "These shoes ___ in Italy.",
+    "answer": "are made",
+    "options": [
+     {
+      "text": "made",
+      "misconception": "en.mis.passive.no-be"
+     },
+     {
+      "text": "are make",
+      "misconception": "en.mis.passive.wrong-form"
+     },
+     {
+      "text": "is made",
+      "misconception": "en.mis.passive.be-agreement"
+     }
+    ],
+    "hint": {
+     "en": "Does the thing do it, or is it done to the thing? Is it true in general?",
+     "ru": "Предмет делает это сам или это делают с ним? Это верно вообще?",
+     "uz": "Narsa buni oʻzi qiladimi yoki unga nisbatan qilinadimi? Bu umuman shundaymi?"
+    },
+    "why": {
+     "en": "Something is done to it, in general: is or are and the third form. These shoes are made in Italy.",
+     "ru": "С ним это делают, вообще: *is* или *are* и третья форма. *These shoes are made in Italy.*",
+     "uz": "Unga nisbatan qilinadi, umuman: *is* yoki *are* va uchinchi shakl. *These shoes are made in Italy.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "passive-basic.past",
+    "difficulty": 1,
+    "stimulus": "The Eiffel Tower ___ in 1889.",
+    "answer": "was built",
+    "options": [
+     {
+      "text": "built",
+      "misconception": "en.mis.passive.active-instead"
+     },
+     {
+      "text": "was build",
+      "misconception": "en.mis.passive.wrong-form"
+     },
+     {
+      "text": "were built",
+      "misconception": "en.mis.passive.be-agreement"
+     }
+    ],
+    "hint": {
+     "en": "It is over, and we don't say who did it. Which be do we need?",
+     "ru": "Это в прошлом, и мы не говорим кто. Какое *be* нужно?",
+     "uz": "Bu oʻtmishda va kim qilganini aytmaymiz. Qaysi *be* kerak?"
+    },
+    "why": {
+     "en": "It was done to it in the past: was or were and the third form. The Eiffel Tower was built in 1889.",
+     "ru": "Это сделали с ним в прошлом: *was* или *were* и третья форма. *The Eiffel Tower was built in 1889.*",
+     "uz": "Bu oʻtmishda qilingan: *was* yoki *were* va uchinchi shakl. *The Eiffel Tower was built in 1889.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "passive-basic.past",
+    "difficulty": 1,
+    "stimulus": "Two people ___ in the accident yesterday.",
+    "answer": "were hurt",
+    "options": [
+     {
+      "text": "hurt",
+      "misconception": "en.mis.passive.no-be"
+     },
+     {
+      "text": "was hurt",
+      "misconception": "en.mis.passive.be-agreement"
+     }
+    ],
+    "hint": {
+     "en": "It is over, and we don't say who did it. Which be do we need?",
+     "ru": "Это в прошлом, и мы не говорим кто. Какое *be* нужно?",
+     "uz": "Bu oʻtmishda va kim qilganini aytmaymiz. Qaysi *be* kerak?"
+    },
+    "why": {
+     "en": "It was done to it in the past: was or were and the third form. Two people were hurt in the accident yesterday.",
+     "ru": "Это сделали с ним в прошлом: *was* или *were* и третья форма. *Two people were hurt in the accident yesterday.*",
+     "uz": "Bu oʻtmishda qilingan: *was* yoki *were* va uchinchi shakl. *Two people were hurt in the accident yesterday.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "passive-basic.ask",
+    "difficulty": 2,
+    "stimulus": "That's a strange lamp. What ___ of? — Old bottles.",
+    "answer": "is it made",
+    "options": [
+     {
+      "text": "does it make",
+      "misconception": "en.mis.passive.active-instead"
+     },
+     {
+      "text": "is it make",
+      "misconception": "en.mis.passive.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "Which word opens a question in the passive?",
+     "ru": "Какое слово открывает вопрос в пассиве?",
+     "uz": "Majhul nisbatda savolni qaysi soʻz ochadi?"
+    },
+    "why": {
+     "en": "Be comes before the thing: What is it made of?",
+     "ru": "*Be* встаёт перед предметом: *What is it made of?*",
+     "uz": "*Be* narsadan oldin turadi: *What is it made of?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "passive-basic.now",
+    "difficulty": 2,
+    "stimulus": "English ___ all over the world.",
+    "answer": "is spoken",
+    "options": [
+     {
+      "text": "speaks",
+      "misconception": "en.mis.passive.active-instead"
+     },
+     {
+      "text": "is spoke",
+      "misconception": "en.mis.passive.wrong-form"
+     },
+     {
+      "text": "spoken",
+      "misconception": "en.mis.passive.no-be"
+     }
+    ],
+    "hint": {
+     "en": "Does the thing do it, or is it done to the thing? Is it true in general?",
+     "ru": "Предмет делает это сам или это делают с ним? Это верно вообще?",
+     "uz": "Narsa buni oʻzi qiladimi yoki unga nisbatan qilinadimi? Bu umuman shundaymi?"
+    },
+    "why": {
+     "en": "Something is done to it, in general: is or are and the third form. English is spoken all over the world.",
+     "ru": "С ним это делают, вообще: *is* или *are* и третья форма. *English is spoken all over the world.*",
+     "uz": "Unga nisbatan qilinadi, umuman: *is* yoki *are* va uchinchi shakl. *English is spoken all over the world.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "passive-basic.past",
+    "difficulty": 2,
+    "stimulus": "My phone ___ on the bus last week.",
+    "answer": "was stolen",
+    "options": [
+     {
+      "text": "stole",
+      "misconception": "en.mis.passive.active-instead"
+     },
+     {
+      "text": "was stole",
+      "misconception": "en.mis.passive.wrong-form"
+     },
+     {
+      "text": "stolen",
+      "misconception": "en.mis.passive.no-be"
+     }
+    ],
+    "hint": {
+     "en": "It is over, and we don't say who did it. Which be do we need?",
+     "ru": "Это в прошлом, и мы не говорим кто. Какое *be* нужно?",
+     "uz": "Bu oʻtmishda va kim qilganini aytmaymiz. Qaysi *be* kerak?"
+    },
+    "why": {
+     "en": "It was done to it in the past: was or were and the third form. My phone was stolen on the bus last week.",
+     "ru": "Это сделали с ним в прошлом: *was* или *were* и третья форма. *My phone was stolen on the bus last week.*",
+     "uz": "Bu oʻtmishda qilingan: *was* yoki *were* va uchinchi shakl. *My phone was stolen on the bus last week.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "passive-basic.past",
+    "difficulty": 1,
+    "stimulus": "This picture painted by my aunt.",
+    "answer": "painted",
+    "options": [
+     {
+      "text": "This picture",
+      "misconception": "en.mis.passive.no-be"
+     },
+     {
+      "text": "my aunt",
+      "misconception": "en.mis.passive.no-be"
+     }
+    ],
+    "hint": {
+     "en": "It is over, and we don't say who did it. Which be do we need?",
+     "ru": "Это в прошлом, и мы не говорим кто. Какое *be* нужно?",
+     "uz": "Bu oʻtmishda va kim qilganini aytmaymiz. Qaysi *be* kerak?"
+    },
+    "why": {
+     "en": "It was done to it in the past: was or were and the third form. This picture was painted by my aunt.",
+     "ru": "Это сделали с ним в прошлом: *was* или *were* и третья форма. *This picture was painted by my aunt.*",
+     "uz": "Bu oʻtmishda qilingan: *was* yoki *were* va uchinchi shakl. *This picture was painted by my aunt.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "passive-basic.now",
+    "difficulty": 1,
+    "stimulus": "A lot of rice is grow in this area.",
+    "answer": "is grow",
+    "options": [
+     {
+      "text": "A lot of rice",
+      "misconception": "en.mis.passive.wrong-form"
+     },
+     {
+      "text": "this area",
+      "misconception": "en.mis.passive.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "Does the thing do it, or is it done to the thing? Is it true in general?",
+     "ru": "Предмет делает это сам или это делают с ним? Это верно вообще?",
+     "uz": "Narsa buni oʻzi qiladimi yoki unga nisbatan qilinadimi? Bu umuman shundaymi?"
+    },
+    "why": {
+     "en": "Something is done to it, in general: is or are and the third form. A lot of rice is grown in this area.",
+     "ru": "С ним это делают, вообще: *is* или *are* и третья форма. *A lot of rice is grown in this area.*",
+     "uz": "Unga nisbatan qilinadi, umuman: *is* yoki *are* va uchinchi shakl. *A lot of rice is grown in this area.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "passive-basic.past",
+    "difficulty": 2,
+    "stimulus": "The letters was sent to the wrong address.",
+    "answer": "was sent",
+    "options": [
+     {
+      "text": "The letters",
+      "misconception": "en.mis.passive.be-agreement"
+     },
+     {
+      "text": "the wrong address",
+      "misconception": "en.mis.passive.be-agreement"
+     }
+    ],
+    "hint": {
+     "en": "It is over, and we don't say who did it. Which be do we need?",
+     "ru": "Это в прошлом, и мы не говорим кто. Какое *be* нужно?",
+     "uz": "Bu oʻtmishda va kim qilganini aytmaymiz. Qaysi *be* kerak?"
+    },
+    "why": {
+     "en": "It was done to it in the past: was or were and the third form. The letters were sent to the wrong address.",
+     "ru": "Это сделали с ним в прошлом: *was* или *were* и третья форма. *The letters were sent to the wrong address.*",
+     "uz": "Bu oʻtmishda qilingan: *was* yoki *were* va uchinchi shakl. *The letters were sent to the wrong address.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "passive-basic.past",
+    "difficulty": 2,
+    "stimulus": "The thief caught by the police an hour ago.",
+    "answer": "caught",
+    "options": [
+     {
+      "text": "The thief",
+      "misconception": "en.mis.passive.no-be"
+     },
+     {
+      "text": "the police",
+      "misconception": "en.mis.passive.no-be"
+     },
+     {
+      "text": "an hour ago",
+      "misconception": "en.mis.passive.no-be"
+     }
+    ],
+    "hint": {
+     "en": "It is over, and we don't say who did it. Which be do we need?",
+     "ru": "Это в прошлом, и мы не говорим кто. Какое *be* нужно?",
+     "uz": "Bu oʻtmishda va kim qilganini aytmaymiz. Qaysi *be* kerak?"
+    },
+    "why": {
+     "en": "It was done to it in the past: was or were and the third form. The thief was caught by the police an hour ago.",
+     "ru": "Это сделали с ним в прошлом: *was* или *were* и третья форма. *The thief was caught by the police an hour ago.*",
+     "uz": "Bu oʻtmishda qilingan: *was* yoki *were* va uchinchi shakl. *The thief was caught by the police an hour ago.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-basic.now",
+    "difficulty": 1,
+    "stimulus": "Our classroom ___ (clean) every evening by Mrs Karimova.",
+    "answer": "is cleaned",
+    "accepted": [
+     "is cleaned",
+     "'s cleaned"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "cleans",
+      "misconception": "en.mis.passive.active-instead"
+     },
+     {
+      "pattern": "is clean",
+      "misconception": "en.mis.passive.wrong-form"
+     },
+     {
+      "pattern": "cleaned",
+      "misconception": "en.mis.passive.no-be"
+     }
+    ],
+    "hint": {
+     "en": "Does the thing do it, or is it done to the thing? Is it true in general?",
+     "ru": "Предмет делает это сам или это делают с ним? Это верно вообще?",
+     "uz": "Narsa buni oʻzi qiladimi yoki unga nisbatan qilinadimi? Bu umuman shundaymi?"
+    },
+    "why": {
+     "en": "Something is done to it, in general: is or are and the third form. Our classroom is cleaned every evening by Mrs Karimova.",
+     "ru": "С ним это делают, вообще: *is* или *are* и третья форма. *Our classroom is cleaned every evening by Mrs Karimova.*",
+     "uz": "Unga nisbatan qilinadi, umuman: *is* yoki *are* va uchinchi shakl. *Our classroom is cleaned every evening by Mrs Karimova.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-basic.now",
+    "difficulty": 1,
+    "stimulus": "Butter ___ (make) from milk.",
+    "answer": "is made",
+    "accepted": [
+     "is made",
+     "'s made"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "makes",
+      "misconception": "en.mis.passive.active-instead"
+     },
+     {
+      "pattern": "is make",
+      "misconception": "en.mis.passive.wrong-form"
+     },
+     {
+      "pattern": "made",
+      "misconception": "en.mis.passive.no-be"
+     }
+    ],
+    "hint": {
+     "en": "Does the thing do it, or is it done to the thing? Is it true in general?",
+     "ru": "Предмет делает это сам или это делают с ним? Это верно вообще?",
+     "uz": "Narsa buni oʻzi qiladimi yoki unga nisbatan qilinadimi? Bu umuman shundaymi?"
+    },
+    "why": {
+     "en": "Something is done to it, in general: is or are and the third form. Butter is made from milk.",
+     "ru": "С ним это делают, вообще: *is* или *are* и третья форма. *Butter is made from milk.*",
+     "uz": "Unga nisbatan qilinadi, umuman: *is* yoki *are* va uchinchi shakl. *Butter is made from milk.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-basic.now",
+    "difficulty": 2,
+    "stimulus": "In this shop bread and cakes ___ (sell) until midnight.",
+    "answer": "are sold",
+    "accepted": [
+     "are sold"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "sell",
+      "misconception": "en.mis.passive.active-instead"
+     },
+     {
+      "pattern": "are sell",
+      "misconception": "en.mis.passive.wrong-form"
+     },
+     {
+      "pattern": "is sold",
+      "misconception": "en.mis.passive.be-agreement"
+     }
+    ],
+    "hint": {
+     "en": "Does the thing do it, or is it done to the thing? Is it true in general?",
+     "ru": "Предмет делает это сам или это делают с ним? Это верно вообще?",
+     "uz": "Narsa buni oʻzi qiladimi yoki unga nisbatan qilinadimi? Bu umuman shundaymi?"
+    },
+    "why": {
+     "en": "Something is done to it, in general: is or are and the third form. In this shop bread and cakes are sold until midnight.",
+     "ru": "С ним это делают, вообще: *is* или *are* и третья форма. *In this shop bread and cakes are sold until midnight.*",
+     "uz": "Unga nisbatan qilinadi, umuman: *is* yoki *are* va uchinchi shakl. *In this shop bread and cakes are sold until midnight.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-basic.now",
+    "difficulty": 2,
+    "stimulus": "I ___ (often / invite) to weddings, but I don't always go.",
+    "answer": "am often invited",
+    "accepted": [
+     "am often invited",
+     "'m often invited"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "often invite",
+      "misconception": "en.mis.passive.active-instead"
+     },
+     {
+      "pattern": "often invited",
+      "misconception": "en.mis.passive.no-be"
+     }
+    ],
+    "hint": {
+     "en": "Does the thing do it, or is it done to the thing? Is it true in general?",
+     "ru": "Предмет делает это сам или это делают с ним? Это верно вообще?",
+     "uz": "Narsa buni oʻzi qiladimi yoki unga nisbatan qilinadimi? Bu umuman shundaymi?"
+    },
+    "why": {
+     "en": "Something is done to it, in general: is or are and the third form. I am often invited to weddings, but I don't always go.",
+     "ru": "С ним это делают, вообще: *is* или *are* и третья форма. *I am often invited to weddings, but I don't always go.*",
+     "uz": "Unga nisbatan qilinadi, umuman: *is* yoki *are* va uchinchi shakl. *I am often invited to weddings, but I don't always go.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-basic.past",
+    "difficulty": 1,
+    "stimulus": "The telephone ___ (invent) in the nineteenth century.",
+    "answer": "was invented",
+    "accepted": [
+     "was invented"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "invented",
+      "misconception": "en.mis.passive.active-instead"
+     },
+     {
+      "pattern": "was invent",
+      "misconception": "en.mis.passive.wrong-form"
+     },
+     {
+      "pattern": "were invented",
+      "misconception": "en.mis.passive.be-agreement"
+     }
+    ],
+    "hint": {
+     "en": "It is over, and we don't say who did it. Which be do we need?",
+     "ru": "Это в прошлом, и мы не говорим кто. Какое *be* нужно?",
+     "uz": "Bu oʻtmishda va kim qilganini aytmaymiz. Qaysi *be* kerak?"
+    },
+    "why": {
+     "en": "It was done to it in the past: was or were and the third form. The telephone was invented in the nineteenth century.",
+     "ru": "Это сделали с ним в прошлом: *was* или *were* и третья форма. *The telephone was invented in the nineteenth century.*",
+     "uz": "Bu oʻtmishda qilingan: *was* yoki *were* va uchinchi shakl. *The telephone was invented in the nineteenth century.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-basic.past",
+    "difficulty": 1,
+    "stimulus": "Two windows ___ (break) by the boys from next door last night.",
+    "answer": "were broken",
+    "accepted": [
+     "were broken"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "broke",
+      "misconception": "en.mis.passive.active-instead"
+     },
+     {
+      "pattern": "were broke",
+      "misconception": "en.mis.passive.wrong-form"
+     },
+     {
+      "pattern": "was broken",
+      "misconception": "en.mis.passive.be-agreement"
+     }
+    ],
+    "hint": {
+     "en": "It is over, and we don't say who did it. Which be do we need?",
+     "ru": "Это в прошлом, и мы не говорим кто. Какое *be* нужно?",
+     "uz": "Bu oʻtmishda va kim qilganini aytmaymiz. Qaysi *be* kerak?"
+    },
+    "why": {
+     "en": "It was done to it in the past: was or were and the third form. Two windows were broken by the boys from next door last night.",
+     "ru": "Это сделали с ним в прошлом: *was* или *were* и третья форма. *Two windows were broken by the boys from next door last night.*",
+     "uz": "Bu oʻtmishda qilingan: *was* yoki *were* va uchinchi shakl. *Two windows were broken by the boys from next door last night.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-basic.past",
+    "difficulty": 2,
+    "stimulus": "This song ___ (write) before I was born.",
+    "answer": "was written",
+    "accepted": [
+     "was written"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "wrote",
+      "misconception": "en.mis.passive.active-instead"
+     },
+     {
+      "pattern": "was wrote",
+      "misconception": "en.mis.passive.wrong-form"
+     },
+     {
+      "pattern": "written",
+      "misconception": "en.mis.passive.no-be"
+     }
+    ],
+    "hint": {
+     "en": "It is over, and we don't say who did it. Which be do we need?",
+     "ru": "Это в прошлом, и мы не говорим кто. Какое *be* нужно?",
+     "uz": "Bu oʻtmishda va kim qilganini aytmaymiz. Qaysi *be* kerak?"
+    },
+    "why": {
+     "en": "It was done to it in the past: was or were and the third form. This song was written before I was born.",
+     "ru": "Это сделали с ним в прошлом: *was* или *were* и третья форма. *This song was written before I was born.*",
+     "uz": "Bu oʻtmishda qilingan: *was* yoki *were* va uchinchi shakl. *This song was written before I was born.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-basic.past",
+    "difficulty": 2,
+    "stimulus": "We ___ (wake) up by a terrible noise at three in the morning.",
+    "answer": "were woken",
+    "accepted": [
+     "were woken"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "woke",
+      "misconception": "en.mis.passive.active-instead"
+     },
+     {
+      "pattern": "were woke",
+      "misconception": "en.mis.passive.wrong-form"
+     },
+     {
+      "pattern": "was woken",
+      "misconception": "en.mis.passive.be-agreement"
+     }
+    ],
+    "hint": {
+     "en": "It is over, and we don't say who did it. Which be do we need?",
+     "ru": "Это в прошлом, и мы не говорим кто. Какое *be* нужно?",
+     "uz": "Bu oʻtmishda va kim qilganini aytmaymiz. Qaysi *be* kerak?"
+    },
+    "why": {
+     "en": "It was done to it in the past: was or were and the third form. We were woken up by a terrible noise at three in the morning.",
+     "ru": "Это сделали с ним в прошлом: *was* или *were* и третья форма. *We were woken up by a terrible noise at three in the morning.*",
+     "uz": "Bu oʻtmishda qilingan: *was* yoki *were* va uchinchi shakl. *We were woken up by a terrible noise at three in the morning.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-basic.ask",
+    "difficulty": 1,
+    "stimulus": "When ___ (this photo / take)? — Last summer, at the lake.",
+    "answer": "was this photo taken",
+    "accepted": [
+     "was this photo taken"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "did this photo take",
+      "misconception": "en.mis.passive.active-instead"
+     },
+     {
+      "pattern": "was this photo took",
+      "misconception": "en.mis.passive.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "Which word opens a question in the passive?",
+     "ru": "Какое слово открывает вопрос в пассиве?",
+     "uz": "Majhul nisbatda savolni qaysi soʻz ochadi?"
+    },
+    "why": {
+     "en": "Be comes before the thing: When was this photo taken?",
+     "ru": "*Be* встаёт перед предметом: *When was this photo taken?*",
+     "uz": "*Be* narsadan oldin turadi: *When was this photo taken?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-basic.ask",
+    "difficulty": 2,
+    "stimulus": "___ (these cars / make) in Uzbekistan? — Yes, in Asaka.",
+    "answer": "Are these cars made",
+    "accepted": [
+     "Are these cars made"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Do these cars make",
+      "misconception": "en.mis.passive.active-instead"
+     },
+     {
+      "pattern": "Are these cars make",
+      "misconception": "en.mis.passive.wrong-form"
+     },
+     {
+      "pattern": "Is these cars made",
+      "misconception": "en.mis.passive.be-agreement"
+     }
+    ],
+    "hint": {
+     "en": "Which word opens a question in the passive?",
+     "ru": "Какое слово открывает вопрос в пассиве?",
+     "uz": "Majhul nisbatda savolni qaysi soʻz ochadi?"
+    },
+    "why": {
+     "en": "Be comes before the thing: Are these cars made in Uzbekistan?",
+     "ru": "*Be* встаёт перед предметом: *Are these cars made in Uzbekistan?*",
+     "uz": "*Be* narsadan oldin turadi: *Are these cars made in Uzbekistan?*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.passive.modal",
+  "group": "passive-modal",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.passive.modal-with-is",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "Is or was after will, can, must",
+     "ru": "Is или was после will, can, must",
+     "uz": "Will, can, must dan keyin is yoki was"
+    },
+    "micro": {
+     "en": "After *will, can, must* only *be*: *will **be** opened*.",
+     "ru": "После *will, can, must* только *be*: *will **be** opened*.",
+     "uz": "*Will, can, must* dan keyin faqat *be*: *will **be** opened*."
+    },
+    "affects": [
+     "en.gram.passive.modal"
+    ]
+   },
+   {
+    "id": "en.mis.passive.modal-active",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "Active after will, can, must",
+     "ru": "Актив после will, can, must",
+     "uz": "Will, can, must dan keyin aniq nisbat"
+    },
+    "micro": {
+     "en": "The thing doesn't act here, so *be* and the third form.",
+     "ru": "Предмет здесь не действует, поэтому *be* и третья форма.",
+     "uz": "Narsa bu yerda harakat qilmaydi, shuning uchun *be* va uchinchi shakl."
+    },
+    "affects": [
+     "en.gram.passive.modal"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "passive-modal.will",
+    "difficulty": 1,
+    "stimulus": "A new hospital ___ here next year.",
+    "answer": "will be built",
+    "options": [
+     {
+      "text": "will built",
+      "misconception": "en.mis.passive.no-be"
+     },
+     {
+      "text": "will is built",
+      "misconception": "en.mis.passive.modal-with-is"
+     },
+     {
+      "text": "will build",
+      "misconception": "en.mis.passive.modal-active"
+     }
+    ],
+    "hint": {
+     "en": "It will happen to the thing. Which two words come after will?",
+     "ru": "Это случится с предметом. Какие два слова идут после *will*?",
+     "uz": "Bu narsaga nisbatan boʻladi. *Will* dan keyin qaysi ikki soʻz keladi?"
+    },
+    "why": {
+     "en": "Will, be and the third form: A new hospital will be built here next year.",
+     "ru": "*Will*, *be* и третья форма: *A new hospital will be built here next year.*",
+     "uz": "*Will*, *be* va uchinchi shakl: *A new hospital will be built here next year.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "passive-modal.can",
+    "difficulty": 1,
+    "stimulus": "This jacket ___ in warm water.",
+    "answer": "can be washed",
+    "options": [
+     {
+      "text": "can washed",
+      "misconception": "en.mis.passive.no-be"
+     },
+     {
+      "text": "can is washed",
+      "misconception": "en.mis.passive.modal-with-is"
+     },
+     {
+      "text": "can wash",
+      "misconception": "en.mis.passive.modal-active"
+     }
+    ],
+    "hint": {
+     "en": "Does the thing do it itself? What stands between can and the third form?",
+     "ru": "Предмет делает это сам? Что стоит между *can* и третьей формой?",
+     "uz": "Narsa buni oʻzi qiladimi? *Can* bilan uchinchi shakl orasida nima turadi?"
+    },
+    "why": {
+     "en": "After can, must, should comes be and the third form: This jacket can be washed in warm water.",
+     "ru": "После *can, must, should* идут *be* и третья форма: *This jacket can be washed in warm water.*",
+     "uz": "*Can, must, should* dan keyin *be* va uchinchi shakl keladi: *This jacket can be washed in warm water.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "passive-modal.can",
+    "difficulty": 1,
+    "stimulus": "Dogs ___ alone in a hot car.",
+    "answer": "mustn't be left",
+    "options": [
+     {
+      "text": "mustn't left",
+      "misconception": "en.mis.passive.no-be"
+     },
+     {
+      "text": "mustn't leave",
+      "misconception": "en.mis.passive.modal-active"
+     },
+     {
+      "text": "mustn't be leave",
+      "misconception": "en.mis.passive.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "Does the thing do it itself? What stands between can and the third form?",
+     "ru": "Предмет делает это сам? Что стоит между *can* и третьей формой?",
+     "uz": "Narsa buni oʻzi qiladimi? *Can* bilan uchinchi shakl orasida nima turadi?"
+    },
+    "why": {
+     "en": "After can, must, should comes be and the third form: Dogs mustn't be left alone in a hot car.",
+     "ru": "После *can, must, should* идут *be* и третья форма: *Dogs mustn't be left alone in a hot car.*",
+     "uz": "*Can, must, should* dan keyin *be* va uchinchi shakl keladi: *Dogs mustn't be left alone in a hot car.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "passive-modal.will",
+    "difficulty": 2,
+    "stimulus": "The winner ___ on television tonight.",
+    "answer": "will be shown",
+    "options": [
+     {
+      "text": "will shown",
+      "misconception": "en.mis.passive.no-be"
+     },
+     {
+      "text": "will show",
+      "misconception": "en.mis.passive.modal-active"
+     },
+     {
+      "text": "will be showed",
+      "misconception": "en.mis.passive.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "It will happen to the thing. Which two words come after will?",
+     "ru": "Это случится с предметом. Какие два слова идут после *will*?",
+     "uz": "Bu narsaga nisbatan boʻladi. *Will* dan keyin qaysi ikki soʻz keladi?"
+    },
+    "why": {
+     "en": "Will, be and the third form: The winner will be shown on television tonight.",
+     "ru": "*Will*, *be* и третья форма: *The winner will be shown on television tonight.*",
+     "uz": "*Will*, *be* va uchinchi shakl: *The winner will be shown on television tonight.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "passive-modal.can",
+    "difficulty": 2,
+    "stimulus": "The old castle ___ from our window.",
+    "answer": "can be seen",
+    "options": [
+     {
+      "text": "can seen",
+      "misconception": "en.mis.passive.no-be"
+     },
+     {
+      "text": "can see",
+      "misconception": "en.mis.passive.modal-active"
+     },
+     {
+      "text": "can be saw",
+      "misconception": "en.mis.passive.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "Does the thing do it itself? What stands between can and the third form?",
+     "ru": "Предмет делает это сам? Что стоит между *can* и третьей формой?",
+     "uz": "Narsa buni oʻzi qiladimi? *Can* bilan uchinchi shakl orasida nima turadi?"
+    },
+    "why": {
+     "en": "After can, must, should comes be and the third form: The old castle can be seen from our window.",
+     "ru": "После *can, must, should* идут *be* и третья форма: *The old castle can be seen from our window.*",
+     "uz": "*Can, must, should* dan keyin *be* va uchinchi shakl keladi: *The old castle can be seen from our window.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "passive-modal.can",
+    "difficulty": 2,
+    "stimulus": "Something ___ about this terrible road!",
+    "answer": "should be done",
+    "options": [
+     {
+      "text": "should done",
+      "misconception": "en.mis.passive.no-be"
+     },
+     {
+      "text": "should do",
+      "misconception": "en.mis.passive.modal-active"
+     },
+     {
+      "text": "should is done",
+      "misconception": "en.mis.passive.modal-with-is"
+     }
+    ],
+    "hint": {
+     "en": "Does the thing do it itself? What stands between can and the third form?",
+     "ru": "Предмет делает это сам? Что стоит между *can* и третьей формой?",
+     "uz": "Narsa buni oʻzi qiladimi? *Can* bilan uchinchi shakl orasida nima turadi?"
+    },
+    "why": {
+     "en": "After can, must, should comes be and the third form: Something should be done about this terrible road!",
+     "ru": "После *can, must, should* идут *be* и третья форма: *Something should be done about this terrible road!*",
+     "uz": "*Can, must, should* dan keyin *be* va uchinchi shakl keladi: *Something should be done about this terrible road!*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "passive-modal.can",
+    "difficulty": 1,
+    "stimulus": "Hot food should eaten quickly.",
+    "answer": "should eaten",
+    "options": [
+     {
+      "text": "Hot food",
+      "misconception": "en.mis.passive.no-be"
+     },
+     {
+      "text": "quickly",
+      "misconception": "en.mis.passive.no-be"
+     }
+    ],
+    "hint": {
+     "en": "Does the thing do it itself? What stands between can and the third form?",
+     "ru": "Предмет делает это сам? Что стоит между *can* и третьей формой?",
+     "uz": "Narsa buni oʻzi qiladimi? *Can* bilan uchinchi shakl orasida nima turadi?"
+    },
+    "why": {
+     "en": "After can, must, should comes be and the third form: Hot food should be eaten quickly.",
+     "ru": "После *can, must, should* идут *be* и третья форма: *Hot food should be eaten quickly.*",
+     "uz": "*Can, must, should* dan keyin *be* va uchinchi shakl keladi: *Hot food should be eaten quickly.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "passive-modal.will",
+    "difficulty": 1,
+    "stimulus": "The match will is played on Saturday.",
+    "answer": "will is",
+    "options": [
+     {
+      "text": "The match",
+      "misconception": "en.mis.passive.modal-with-is"
+     },
+     {
+      "text": "on Saturday",
+      "misconception": "en.mis.passive.modal-with-is"
+     }
+    ],
+    "hint": {
+     "en": "It will happen to the thing. Which two words come after will?",
+     "ru": "Это случится с предметом. Какие два слова идут после *will*?",
+     "uz": "Bu narsaga nisbatan boʻladi. *Will* dan keyin qaysi ikki soʻz keladi?"
+    },
+    "why": {
+     "en": "Will, be and the third form: The match will be played on Saturday.",
+     "ru": "*Will*, *be* и третья форма: *The match will be played on Saturday.*",
+     "uz": "*Will*, *be* va uchinchi shakl: *The match will be played on Saturday.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "passive-modal.can",
+    "difficulty": 2,
+    "stimulus": "The meat must be keep in the fridge.",
+    "answer": "be keep",
+    "options": [
+     {
+      "text": "The meat",
+      "misconception": "en.mis.passive.wrong-form"
+     },
+     {
+      "text": "the fridge",
+      "misconception": "en.mis.passive.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "Does the thing do it itself? What stands between can and the third form?",
+     "ru": "Предмет делает это сам? Что стоит между *can* и третьей формой?",
+     "uz": "Narsa buni oʻzi qiladimi? *Can* bilan uchinchi shakl orasida nima turadi?"
+    },
+    "why": {
+     "en": "After can, must, should comes be and the third form: The meat must be kept in the fridge.",
+     "ru": "После *can, must, should* идут *be* и третья форма: *The meat must be kept in the fridge.*",
+     "uz": "*Can, must, should* dan keyin *be* va uchinchi shakl keladi: *The meat must be kept in the fridge.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "passive-modal.will",
+    "difficulty": 2,
+    "stimulus": "Don't worry, your bags will bring to your room.",
+    "answer": "will bring",
+    "options": [
+     {
+      "text": "Don't worry",
+      "misconception": "en.mis.passive.modal-active"
+     },
+     {
+      "text": "your room",
+      "misconception": "en.mis.passive.modal-active"
+     }
+    ],
+    "hint": {
+     "en": "It will happen to the thing. Which two words come after will?",
+     "ru": "Это случится с предметом. Какие два слова идут после *will*?",
+     "uz": "Bu narsaga nisbatan boʻladi. *Will* dan keyin qaysi ikki soʻz keladi?"
+    },
+    "why": {
+     "en": "Will, be and the third form: Don't worry, your bags will be brought to your room.",
+     "ru": "*Will*, *be* и третья форма: *Don't worry, your bags will be brought to your room.*",
+     "uz": "*Will*, *be* va uchinchi shakl: *Don't worry, your bags will be brought to your room.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-modal.will",
+    "difficulty": 1,
+    "stimulus": "Your order ___ (will / send) tomorrow morning.",
+    "answer": "will be sent",
+    "accepted": [
+     "will be sent",
+     "'ll be sent"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "will sent",
+      "misconception": "en.mis.passive.no-be"
+     },
+     {
+      "pattern": "will send",
+      "misconception": "en.mis.passive.modal-active"
+     },
+     {
+      "pattern": "will be send",
+      "misconception": "en.mis.passive.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "It will happen to the thing. Which two words come after will?",
+     "ru": "Это случится с предметом. Какие два слова идут после *will*?",
+     "uz": "Bu narsaga nisbatan boʻladi. *Will* dan keyin qaysi ikki soʻz keladi?"
+    },
+    "why": {
+     "en": "Will, be and the third form: Your order will be sent tomorrow morning.",
+     "ru": "*Will*, *be* и третья форма: *Your order will be sent tomorrow morning.*",
+     "uz": "*Will*, *be* va uchinchi shakl: *Your order will be sent tomorrow morning.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-modal.will",
+    "difficulty": 1,
+    "stimulus": "The exam results ___ (will / announce) at noon.",
+    "answer": "will be announced",
+    "accepted": [
+     "will be announced",
+     "'ll be announced"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "will announced",
+      "misconception": "en.mis.passive.no-be"
+     },
+     {
+      "pattern": "will announce",
+      "misconception": "en.mis.passive.modal-active"
+     }
+    ],
+    "hint": {
+     "en": "It will happen to the thing. Which two words come after will?",
+     "ru": "Это случится с предметом. Какие два слова идут после *will*?",
+     "uz": "Bu narsaga nisbatan boʻladi. *Will* dan keyin qaysi ikki soʻz keladi?"
+    },
+    "why": {
+     "en": "Will, be and the third form: The exam results will be announced at noon.",
+     "ru": "*Will*, *be* и третья форма: *The exam results will be announced at noon.*",
+     "uz": "*Will*, *be* va uchinchi shakl: *The exam results will be announced at noon.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-modal.will",
+    "difficulty": 2,
+    "stimulus": "I hope the thief ___ (will / catch) soon.",
+    "answer": "will be caught",
+    "accepted": [
+     "will be caught",
+     "'ll be caught"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "will caught",
+      "misconception": "en.mis.passive.no-be"
+     },
+     {
+      "pattern": "will catch",
+      "misconception": "en.mis.passive.modal-active"
+     },
+     {
+      "pattern": "will be catch",
+      "misconception": "en.mis.passive.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "It will happen to the thing. Which two words come after will?",
+     "ru": "Это случится с предметом. Какие два слова идут после *will*?",
+     "uz": "Bu narsaga nisbatan boʻladi. *Will* dan keyin qaysi ikki soʻz keladi?"
+    },
+    "why": {
+     "en": "Will, be and the third form: I hope the thief will be caught soon.",
+     "ru": "*Will*, *be* и третья форма: *I hope the thief will be caught soon.*",
+     "uz": "*Will*, *be* va uchinchi shakl: *I hope the thief will be caught soon.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-modal.will",
+    "difficulty": 2,
+    "stimulus": "In the future many jobs ___ (will / do) by robots.",
+    "answer": "will be done",
+    "accepted": [
+     "will be done",
+     "'ll be done"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "will done",
+      "misconception": "en.mis.passive.no-be"
+     },
+     {
+      "pattern": "will do",
+      "misconception": "en.mis.passive.modal-active"
+     },
+     {
+      "pattern": "will be do",
+      "misconception": "en.mis.passive.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "It will happen to the thing. Which two words come after will?",
+     "ru": "Это случится с предметом. Какие два слова идут после *will*?",
+     "uz": "Bu narsaga nisbatan boʻladi. *Will* dan keyin qaysi ikki soʻz keladi?"
+    },
+    "why": {
+     "en": "Will, be and the third form: In the future many jobs will be done by robots.",
+     "ru": "*Will*, *be* и третья форма: *In the future many jobs will be done by robots.*",
+     "uz": "*Will*, *be* va uchinchi shakl: *In the future many jobs will be done by robots.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-modal.can",
+    "difficulty": 1,
+    "stimulus": "This old radio ___ (can / not / repair). Throw it away.",
+    "answer": "can't be repaired",
+    "accepted": [
+     "can't be repaired",
+     "cannot be repaired"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "can't repaired",
+      "misconception": "en.mis.passive.no-be"
+     },
+     {
+      "pattern": "can't repair",
+      "misconception": "en.mis.passive.modal-active"
+     }
+    ],
+    "hint": {
+     "en": "Does the thing do it itself? What stands between can and the third form?",
+     "ru": "Предмет делает это сам? Что стоит между *can* и третьей формой?",
+     "uz": "Narsa buni oʻzi qiladimi? *Can* bilan uchinchi shakl orasida nima turadi?"
+    },
+    "why": {
+     "en": "After can, must, should comes be and the third form: This old radio can't be repaired.",
+     "ru": "После *can, must, should* идут *be* и третья форма: *This old radio can't be repaired.*",
+     "uz": "*Can, must, should* dan keyin *be* va uchinchi shakl keladi: *This old radio can't be repaired.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-modal.can",
+    "difficulty": 1,
+    "stimulus": "The tickets ___ (can / buy) online.",
+    "answer": "can be bought",
+    "accepted": [
+     "can be bought"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "can bought",
+      "misconception": "en.mis.passive.no-be"
+     },
+     {
+      "pattern": "can buy",
+      "misconception": "en.mis.passive.modal-active"
+     },
+     {
+      "pattern": "can be buy",
+      "misconception": "en.mis.passive.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "Does the thing do it itself? What stands between can and the third form?",
+     "ru": "Предмет делает это сам? Что стоит между *can* и третьей формой?",
+     "uz": "Narsa buni oʻzi qiladimi? *Can* bilan uchinchi shakl orasida nima turadi?"
+    },
+    "why": {
+     "en": "After can, must, should comes be and the third form: The tickets can be bought online.",
+     "ru": "После *can, must, should* идут *be* и третья форма: *The tickets can be bought online.*",
+     "uz": "*Can, must, should* dan keyin *be* va uchinchi shakl keladi: *The tickets can be bought online.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-modal.can",
+    "difficulty": 1,
+    "stimulus": "All phones ___ (must / turn) off during the exam.",
+    "answer": "must be turned",
+    "accepted": [
+     "must be turned"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "must turned",
+      "misconception": "en.mis.passive.no-be"
+     },
+     {
+      "pattern": "must turn",
+      "misconception": "en.mis.passive.modal-active"
+     }
+    ],
+    "hint": {
+     "en": "Does the thing do it itself? What stands between can and the third form?",
+     "ru": "Предмет делает это сам? Что стоит между *can* и третьей формой?",
+     "uz": "Narsa buni oʻzi qiladimi? *Can* bilan uchinchi shakl orasida nima turadi?"
+    },
+    "why": {
+     "en": "After can, must, should comes be and the third form: All phones must be turned off during the exam.",
+     "ru": "После *can, must, should* идут *be* и третья форма: *All phones must be turned off during the exam.*",
+     "uz": "*Can, must, should* dan keyin *be* va uchinchi shakl keladi: *All phones must be turned off during the exam.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-modal.can",
+    "difficulty": 2,
+    "stimulus": "These flowers ___ (should / water) twice a week.",
+    "answer": "should be watered",
+    "accepted": [
+     "should be watered"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "should watered",
+      "misconception": "en.mis.passive.no-be"
+     },
+     {
+      "pattern": "should water",
+      "misconception": "en.mis.passive.modal-active"
+     }
+    ],
+    "hint": {
+     "en": "Does the thing do it itself? What stands between can and the third form?",
+     "ru": "Предмет делает это сам? Что стоит между *can* и третьей формой?",
+     "uz": "Narsa buni oʻzi qiladimi? *Can* bilan uchinchi shakl orasida nima turadi?"
+    },
+    "why": {
+     "en": "After can, must, should comes be and the third form: These flowers should be watered twice a week.",
+     "ru": "После *can, must, should* идут *be* и третья форма: *These flowers should be watered twice a week.*",
+     "uz": "*Can, must, should* dan keyin *be* va uchinchi shakl keladi: *These flowers should be watered twice a week.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-modal.can",
+    "difficulty": 2,
+    "stimulus": "Shh! This secret ___ (must / not / tell) to anyone.",
+    "answer": "mustn't be told",
+    "accepted": [
+     "mustn't be told",
+     "must not be told"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "mustn't told",
+      "misconception": "en.mis.passive.no-be"
+     },
+     {
+      "pattern": "mustn't tell",
+      "misconception": "en.mis.passive.modal-active"
+     },
+     {
+      "pattern": "mustn't be tell",
+      "misconception": "en.mis.passive.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "Does the thing do it itself? What stands between can and the third form?",
+     "ru": "Предмет делает это сам? Что стоит между *can* и третьей формой?",
+     "uz": "Narsa buni oʻzi qiladimi? *Can* bilan uchinchi shakl orasida nima turadi?"
+    },
+    "why": {
+     "en": "After can, must, should comes be and the third form: This secret mustn't be told to anyone.",
+     "ru": "После *can, must, should* идут *be* и третья форма: *This secret mustn't be told to anyone.*",
+     "uz": "*Can, must, should* dan keyin *be* va uchinchi shakl keladi: *This secret mustn't be told to anyone.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-modal.can",
+    "difficulty": 2,
+    "stimulus": "The street is so noisy that nothing ___ (can / hear).",
+    "answer": "can be heard",
+    "accepted": [
+     "can be heard"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "can heard",
+      "misconception": "en.mis.passive.no-be"
+     },
+     {
+      "pattern": "can hear",
+      "misconception": "en.mis.passive.modal-active"
+     },
+     {
+      "pattern": "can be hear",
+      "misconception": "en.mis.passive.wrong-form"
+     }
+    ],
+    "hint": {
+     "en": "Does the thing do it itself? What stands between can and the third form?",
+     "ru": "Предмет делает это сам? Что стоит между *can* и третьей формой?",
+     "uz": "Narsa buni oʻzi qiladimi? *Can* bilan uchinchi shakl orasida nima turadi?"
+    },
+    "why": {
+     "en": "After can, must, should comes be and the third form: The street is so noisy that nothing can be heard.",
+     "ru": "После *can, must, should* идут *be* и третья форма: *The street is so noisy that nothing can be heard.*",
+     "uz": "*Can, must, should* dan keyin *be* va uchinchi shakl keladi: *The street is so noisy that nothing can be heard.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.reported.statements",
+  "group": "reported-statements",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.reported.no-shift",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.5,
+     "ru": 0.55
+    },
+    "title": {
+     "en": "The verb didn't step back",
+     "ru": "Глагол не сдвинут",
+     "uz": "Feʼl orqaga chekinmagan"
+    },
+    "micro": {
+     "en": "It is over, so after *said* the verb goes into the past.",
+     "ru": "Это уже закончилось, поэтому после *said* глагол уходит в прошедшее.",
+     "uz": "Bu tugagan, shuning uchun *said* dan keyin feʼl oʻtgan zamonga oʻtadi."
+    },
+    "affects": [
+     "en.gram.reported.statements"
+    ]
+   },
+   {
+    "id": "en.mis.reported.person",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.25
+    },
+    "title": {
+     "en": "The person didn't change",
+     "ru": "Лицо не изменено",
+     "uz": "Shaxs oʻzgarmagan"
+    },
+    "micro": {
+     "en": "His *I* is *he* when we tell it.",
+     "ru": "Его *I* в нашем рассказе — *he*.",
+     "uz": "Uning *I* si bizning hikoyamizda *he*."
+    },
+    "affects": [
+     "en.gram.reported.statements"
+    ]
+   },
+   {
+    "id": "en.mis.reported.will",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.45
+    },
+    "title": {
+     "en": "Will instead of would",
+     "ru": "Will вместо would",
+     "uz": "Would oʻrnida will"
+    },
+    "micro": {
+     "en": "Seen from later, *will* becomes *would*.",
+     "ru": "Если смотреть позже, *will* превращается в *would*.",
+     "uz": "Keyinroqdan qaraganda *will* *would* ga aylanadi."
+    },
+    "affects": [
+     "en.gram.reported.statements"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "reported-statements.be",
+    "difficulty": 1,
+    "stimulus": "Timur left the party early. He said he ___ tired.",
+    "answer": "was",
+    "options": [
+     {
+      "text": "is",
+      "misconception": "en.mis.reported.no-shift"
+     },
+     {
+      "text": "am",
+      "misconception": "en.mis.reported.person"
+     },
+     {
+      "text": "be",
+      "misconception": "en.mis.reported.no-shift"
+     }
+    ],
+    "hint": {
+     "en": "When did the person say it? Is it still so, or is it over?",
+     "ru": "Когда человек это сказал? Это ещё так или уже закончилось?",
+     "uz": "Odam buni qachon aytgan? Hali ham shundaymi yoki tugaganmi?"
+    },
+    "why": {
+     "en": "The words belong to the past, so the verb steps back: He said he was tired.",
+     "ru": "Слова остались в прошлом, поэтому глагол делает шаг назад: *He said he was tired.*",
+     "uz": "Gap oʻtmishda qolgan, shuning uchun feʼl bir qadam orqaga chekinadi: *He said he was tired.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "reported-statements.will",
+    "difficulty": 1,
+    "stimulus": "You're very late! You said you ___ here at six.",
+    "answer": "would be",
+    "options": [
+     {
+      "text": "will be",
+      "misconception": "en.mis.reported.will"
+     },
+     {
+      "text": "are",
+      "misconception": "en.mis.reported.no-shift"
+     }
+    ],
+    "hint": {
+     "en": "What was their plan then? What does will look like from later?",
+     "ru": "Что они тогда собирались сделать? Как выглядит *will*, если смотреть позже?",
+     "uz": "Oʻshanda rejalari qanday edi? Keyinroqdan *will* qanday koʻrinadi?"
+    },
+    "why": {
+     "en": "From later, will is would and can is could: You said you would be here at six.",
+     "ru": "Если смотреть позже, *will* — это *would*, а *can* — *could*: *You said you would be here at six.*",
+     "uz": "Keyinroqdan qaraganda *will* — *would*, *can* — *could*: *You said you would be here at six.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "reported-statements.who",
+    "difficulty": 1,
+    "stimulus": "Nodira didn't eat the cake. She said that ___ hungry.",
+    "answer": "she wasn't",
+    "options": [
+     {
+      "text": "I'm not",
+      "misconception": "en.mis.reported.person"
+     },
+     {
+      "text": "she isn't",
+      "misconception": "en.mis.reported.no-shift"
+     }
+    ],
+    "hint": {
+     "en": "Whose words are these? Who is I in our sentence?",
+     "ru": "Чьи это слова? Кто такой *I* в нашей фразе?",
+     "uz": "Bu kimning gapi? Bizning gapda *I* kim?"
+    },
+    "why": {
+     "en": "We tell it about another person, so the person changes: She said that she wasn't hungry.",
+     "ru": "Мы рассказываем о другом человеке, поэтому лицо меняется: *She said that she wasn't hungry.*",
+     "uz": "Boshqa odam haqida aytyapmiz, shuning uchun shaxs oʻzgaradi: *She said that she wasn't hungry.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "reported-statements.be",
+    "difficulty": 2,
+    "stimulus": "The waiter told us the soup ___ hot, but it was cold!",
+    "answer": "was",
+    "options": [
+     {
+      "text": "is",
+      "misconception": "en.mis.reported.no-shift"
+     },
+     {
+      "text": "will be",
+      "misconception": "en.mis.reported.will"
+     }
+    ],
+    "hint": {
+     "en": "When did the person say it? Is it still so, or is it over?",
+     "ru": "Когда человек это сказал? Это ещё так или уже закончилось?",
+     "uz": "Odam buni qachon aytgan? Hali ham shundaymi yoki tugaganmi?"
+    },
+    "why": {
+     "en": "The words belong to the past, so the verb steps back: The waiter told us the soup was hot, but it was cold!",
+     "ru": "Слова остались в прошлом, поэтому глагол делает шаг назад: *The waiter told us the soup was hot, but it was cold!*",
+     "uz": "Gap oʻtmishda qolgan, shuning uchun feʼl bir qadam orqaga chekinadi: *The waiter told us the soup was hot, but it was cold!*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "reported-statements.will",
+    "difficulty": 2,
+    "stimulus": "My parents promised they ___ me a bike, but they never did.",
+    "answer": "would buy",
+    "options": [
+     {
+      "text": "will buy",
+      "misconception": "en.mis.reported.will"
+     },
+     {
+      "text": "buy",
+      "misconception": "en.mis.reported.no-shift"
+     }
+    ],
+    "hint": {
+     "en": "What was their plan then? What does will look like from later?",
+     "ru": "Что они тогда собирались сделать? Как выглядит *will*, если смотреть позже?",
+     "uz": "Oʻshanda rejalari qanday edi? Keyinroqdan *will* qanday koʻrinadi?"
+    },
+    "why": {
+     "en": "From later, will is would and can is could: My parents promised they would buy me a bike, but they never did.",
+     "ru": "Если смотреть позже, *will* — это *would*, а *can* — *could*: *My parents promised they would buy me a bike, but they never did.*",
+     "uz": "Keyinroqdan qaraganda *will* — *would*, *can* — *could*: *My parents promised they would buy me a bike, but they never did.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "reported-statements.be",
+    "difficulty": 2,
+    "stimulus": "The man said he ___ a doctor, but nobody believed him.",
+    "answer": "was",
+    "options": [
+     {
+      "text": "is",
+      "misconception": "en.mis.reported.no-shift"
+     },
+     {
+      "text": "am",
+      "misconception": "en.mis.reported.person"
+     }
+    ],
+    "hint": {
+     "en": "When did the person say it? Is it still so, or is it over?",
+     "ru": "Когда человек это сказал? Это ещё так или уже закончилось?",
+     "uz": "Odam buni qachon aytgan? Hali ham shundaymi yoki tugaganmi?"
+    },
+    "why": {
+     "en": "The words belong to the past, so the verb steps back: The man said he was a doctor, but nobody believed him.",
+     "ru": "Слова остались в прошлом, поэтому глагол делает шаг назад: *The man said he was a doctor, but nobody believed him.*",
+     "uz": "Gap oʻtmishda qolgan, shuning uchun feʼl bir qadam orqaga chekinadi: *The man said he was a doctor, but nobody believed him.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "reported-statements.be",
+    "difficulty": 1,
+    "stimulus": "Yesterday Aziz said he has a headache, so he went home.",
+    "answer": "has",
+    "options": [
+     {
+      "text": "Yesterday Aziz",
+      "misconception": "en.mis.reported.no-shift"
+     },
+     {
+      "text": "went home",
+      "misconception": "en.mis.reported.no-shift"
+     }
+    ],
+    "hint": {
+     "en": "When did the person say it? Is it still so, or is it over?",
+     "ru": "Когда человек это сказал? Это ещё так или уже закончилось?",
+     "uz": "Odam buni qachon aytgan? Hali ham shundaymi yoki tugaganmi?"
+    },
+    "why": {
+     "en": "The words belong to the past, so the verb steps back: Yesterday Aziz said he had a headache, so he went home.",
+     "ru": "Слова остались в прошлом, поэтому глагол делает шаг назад: *Yesterday Aziz said he had a headache, so he went home.*",
+     "uz": "Gap oʻtmishda qolgan, shuning uchun feʼl bir qadam orqaga chekinadi: *Yesterday Aziz said he had a headache, so he went home.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "reported-statements.will",
+    "difficulty": 1,
+    "stimulus": "You said you will wait for me yesterday, but you didn't.",
+    "answer": "will wait",
+    "options": [
+     {
+      "text": "for me yesterday",
+      "misconception": "en.mis.reported.will"
+     },
+     {
+      "text": "you didn't",
+      "misconception": "en.mis.reported.will"
+     }
+    ],
+    "hint": {
+     "en": "What was their plan then? What does will look like from later?",
+     "ru": "Что они тогда собирались сделать? Как выглядит *will*, если смотреть позже?",
+     "uz": "Oʻshanda rejalari qanday edi? Keyinroqdan *will* qanday koʻrinadi?"
+    },
+    "why": {
+     "en": "From later, will is would and can is could: You said you would wait for me yesterday, but you didn't.",
+     "ru": "Если смотреть позже, *will* — это *would*, а *can* — *could*: *You said you would wait for me yesterday, but you didn't.*",
+     "uz": "Keyinroqdan qaraganda *will* — *would*, *can* — *could*: *You said you would wait for me yesterday, but you didn't.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "reported-statements.who",
+    "difficulty": 2,
+    "stimulus": "My sister said that I was too busy to help me.",
+    "answer": "I was",
+    "options": [
+     {
+      "text": "My sister",
+      "misconception": "en.mis.reported.person"
+     },
+     {
+      "text": "to help me",
+      "misconception": "en.mis.reported.person"
+     }
+    ],
+    "hint": {
+     "en": "Whose words are these? Who is I in our sentence?",
+     "ru": "Чьи это слова? Кто такой *I* в нашей фразе?",
+     "uz": "Bu kimning gapi? Bizning gapda *I* kim?"
+    },
+    "why": {
+     "en": "We tell it about another person, so the person changes: My sister said that she was too busy to help me.",
+     "ru": "Мы рассказываем о другом человеке, поэтому лицо меняется: *My sister said that she was too busy to help me.*",
+     "uz": "Boshqa odam haqida aytyapmiz, shuning uchun shaxs oʻzgaradi: *My sister said that she was too busy to help me.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "reported-statements.will",
+    "difficulty": 2,
+    "stimulus": "You told me you can swim! Why did you call for help?",
+    "answer": "can swim",
+    "options": [
+     {
+      "text": "You told me",
+      "misconception": "en.mis.reported.no-shift"
+     },
+     {
+      "text": "call for help",
+      "misconception": "en.mis.reported.no-shift"
+     }
+    ],
+    "hint": {
+     "en": "What was their plan then? What does will look like from later?",
+     "ru": "Что они тогда собирались сделать? Как выглядит *will*, если смотреть позже?",
+     "uz": "Oʻshanda rejalari qanday edi? Keyinroqdan *will* qanday koʻrinadi?"
+    },
+    "why": {
+     "en": "From later, will is would and can is could: You told me you could swim!",
+     "ru": "Если смотреть позже, *will* — это *would*, а *can* — *could*: *You told me you could swim!*",
+     "uz": "Keyinroqdan qaraganda *will* — *would*, *can* — *could*: *You told me you could swim!*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "reported-statements.be",
+    "difficulty": 1,
+    "stimulus": "I didn't buy the coat. The woman in the shop said it ___ (be) new, but it had a hole in it.",
+    "answer": "was",
+    "accepted": [
+     "was"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "is",
+      "misconception": "en.mis.reported.no-shift"
+     },
+     {
+      "pattern": "will be",
+      "misconception": "en.mis.reported.will"
+     }
+    ],
+    "hint": {
+     "en": "When did the person say it? Is it still so, or is it over?",
+     "ru": "Когда человек это сказал? Это ещё так или уже закончилось?",
+     "uz": "Odam buni qachon aytgan? Hali ham shundaymi yoki tugaganmi?"
+    },
+    "why": {
+     "en": "The words belong to the past, so the verb steps back: The woman in the shop said it was new, but it had a hole in it.",
+     "ru": "Слова остались в прошлом, поэтому глагол делает шаг назад: *The woman in the shop said it was new, but it had a hole in it.*",
+     "uz": "Gap oʻtmishda qolgan, shuning uchun feʼl bir qadam orqaga chekinadi: *The woman in the shop said it was new, but it had a hole in it.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "reported-statements.be",
+    "difficulty": 1,
+    "stimulus": "Jasur sold his car last year. He said he ___ (not / need) it, but now he wants it back.",
+    "answer": "didn't need",
+    "accepted": [
+     "didn't need",
+     "did not need"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "doesn't need",
+      "misconception": "en.mis.reported.no-shift"
+     },
+     {
+      "pattern": "don't need",
+      "misconception": "en.mis.reported.person"
+     }
+    ],
+    "hint": {
+     "en": "When did the person say it? Is it still so, or is it over?",
+     "ru": "Когда человек это сказал? Это ещё так или уже закончилось?",
+     "uz": "Odam buni qachon aytgan? Hali ham shundaymi yoki tugaganmi?"
+    },
+    "why": {
+     "en": "The words belong to the past, so the verb steps back: He said he didn't need it, but now he wants it back.",
+     "ru": "Слова остались в прошлом, поэтому глагол делает шаг назад: *He said he didn't need it, but now he wants it back.*",
+     "uz": "Gap oʻtmishda qolgan, shuning uchun feʼl bir qadam orqaga chekinadi: *He said he didn't need it, but now he wants it back.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "reported-statements.be",
+    "difficulty": 1,
+    "stimulus": "I thought you were in London! Malika said you ___ (be) there.",
+    "answer": "were",
+    "accepted": [
+     "were"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "are",
+      "misconception": "en.mis.reported.no-shift"
+     },
+     {
+      "pattern": "will be",
+      "misconception": "en.mis.reported.will"
+     }
+    ],
+    "hint": {
+     "en": "When did the person say it? Is it still so, or is it over?",
+     "ru": "Когда человек это сказал? Это ещё так или уже закончилось?",
+     "uz": "Odam buni qachon aytgan? Hali ham shundaymi yoki tugaganmi?"
+    },
+    "why": {
+     "en": "The words belong to the past, so the verb steps back: Malika said you were there.",
+     "ru": "Слова остались в прошлом, поэтому глагол делает шаг назад: *Malika said you were there.*",
+     "uz": "Gap oʻtmishda qolgan, shuning uchun feʼl bir qadam orqaga chekinadi: *Malika said you were there.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "reported-statements.be",
+    "difficulty": 2,
+    "stimulus": "When I met Mr Lee, he said he ___ (work) for a bank. Then I learned that he had no job.",
+    "answer": "worked",
+    "accepted": [
+     "worked",
+     "was working"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "works",
+      "misconception": "en.mis.reported.no-shift"
+     },
+     {
+      "pattern": "work",
+      "misconception": "en.mis.reported.person"
+     }
+    ],
+    "hint": {
+     "en": "When did the person say it? Is it still so, or is it over?",
+     "ru": "Когда человек это сказал? Это ещё так или уже закончилось?",
+     "uz": "Odam buni qachon aytgan? Hali ham shundaymi yoki tugaganmi?"
+    },
+    "why": {
+     "en": "The words belong to the past, so the verb steps back: When I met Mr Lee, he said he worked for a bank.",
+     "ru": "Слова остались в прошлом, поэтому глагол делает шаг назад: *When I met Mr Lee, he said he worked for a bank.*",
+     "uz": "Gap oʻtmishda qolgan, shuning uchun feʼl bir qadam orqaga chekinadi: *When I met Mr Lee, he said he worked for a bank.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "reported-statements.be",
+    "difficulty": 2,
+    "stimulus": "The children said they ___ (feel) ill, but they just didn't want to go to school.",
+    "answer": "felt",
+    "accepted": [
+     "felt",
+     "were feeling"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "feel",
+      "misconception": "en.mis.reported.no-shift"
+     },
+     {
+      "pattern": "are feeling",
+      "misconception": "en.mis.reported.no-shift"
+     }
+    ],
+    "hint": {
+     "en": "When did the person say it? Is it still so, or is it over?",
+     "ru": "Когда человек это сказал? Это ещё так или уже закончилось?",
+     "uz": "Odam buni qachon aytgan? Hali ham shundaymi yoki tugaganmi?"
+    },
+    "why": {
+     "en": "The words belong to the past, so the verb steps back: The children said they felt ill, but they just didn't want to go to school.",
+     "ru": "Слова остались в прошлом, поэтому глагол делает шаг назад: *The children said they felt ill, but they just didn't want to go to school.*",
+     "uz": "Gap oʻtmishda qolgan, shuning uchun feʼl bir qadam orqaga chekinadi: *The children said they felt ill, but they just didn't want to go to school.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "reported-statements.will",
+    "difficulty": 1,
+    "stimulus": "It's raining! And they said it ___ (be) sunny today.",
+    "answer": "would be",
+    "accepted": [
+     "would be"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "will be",
+      "misconception": "en.mis.reported.will"
+     },
+     {
+      "pattern": "is",
+      "misconception": "en.mis.reported.no-shift"
+     }
+    ],
+    "hint": {
+     "en": "What was their plan then? What does will look like from later?",
+     "ru": "Что они тогда собирались сделать? Как выглядит *will*, если смотреть позже?",
+     "uz": "Oʻshanda rejalari qanday edi? Keyinroqdan *will* qanday koʻrinadi?"
+    },
+    "why": {
+     "en": "From later, will is would and can is could: And they said it would be sunny today.",
+     "ru": "Если смотреть позже, *will* — это *would*, а *can* — *could*: *And they said it would be sunny today.*",
+     "uz": "Keyinroqdan qaraganda *will* — *would*, *can* — *could*: *And they said it would be sunny today.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "reported-statements.will",
+    "difficulty": 1,
+    "stimulus": "Aziz said he ___ (can / drive), but he hit a tree in five minutes.",
+    "answer": "could drive",
+    "accepted": [
+     "could drive"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "can drive",
+      "misconception": "en.mis.reported.no-shift"
+     },
+     {
+      "pattern": "will drive",
+      "misconception": "en.mis.reported.will"
+     }
+    ],
+    "hint": {
+     "en": "What was their plan then? What does will look like from later?",
+     "ru": "Что они тогда собирались сделать? Как выглядит *will*, если смотреть позже?",
+     "uz": "Oʻshanda rejalari qanday edi? Keyinroqdan *will* qanday koʻrinadi?"
+    },
+    "why": {
+     "en": "From later, will is would and can is could: Aziz said he could drive, but he hit a tree in five minutes.",
+     "ru": "Если смотреть позже, *will* — это *would*, а *can* — *could*: *Aziz said he could drive, but he hit a tree in five minutes.*",
+     "uz": "Keyinroqdan qaraganda *will* — *would*, *can* — *could*: *Aziz said he could drive, but he hit a tree in five minutes.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "reported-statements.will",
+    "difficulty": 2,
+    "stimulus": "The plumber said he ___ (come) at nine yesterday. We waited all day.",
+    "answer": "would come",
+    "accepted": [
+     "would come"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "will come",
+      "misconception": "en.mis.reported.will"
+     },
+     {
+      "pattern": "comes",
+      "misconception": "en.mis.reported.no-shift"
+     }
+    ],
+    "hint": {
+     "en": "What was their plan then? What does will look like from later?",
+     "ru": "Что они тогда собирались сделать? Как выглядит *will*, если смотреть позже?",
+     "uz": "Oʻshanda rejalari qanday edi? Keyinroqdan *will* qanday koʻrinadi?"
+    },
+    "why": {
+     "en": "From later, will is would and can is could: The plumber said he would come at nine yesterday.",
+     "ru": "Если смотреть позже, *will* — это *would*, а *can* — *could*: *The plumber said he would come at nine yesterday.*",
+     "uz": "Keyinroqdan qaraganda *will* — *would*, *can* — *could*: *The plumber said he would come at nine yesterday.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "reported-statements.will",
+    "difficulty": 2,
+    "stimulus": "We hurried because the guide said the bus ___ (not / wait) for us.",
+    "answer": "wouldn't wait",
+    "accepted": [
+     "wouldn't wait",
+     "would not wait"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "won't wait",
+      "misconception": "en.mis.reported.will"
+     },
+     {
+      "pattern": "doesn't wait",
+      "misconception": "en.mis.reported.no-shift"
+     }
+    ],
+    "hint": {
+     "en": "What was their plan then? What does will look like from later?",
+     "ru": "Что они тогда собирались сделать? Как выглядит *will*, если смотреть позже?",
+     "uz": "Oʻshanda rejalari qanday edi? Keyinroqdan *will* qanday koʻrinadi?"
+    },
+    "why": {
+     "en": "From later, will is would and can is could: We hurried because the guide said the bus wouldn't wait for us.",
+     "ru": "Если смотреть позже, *will* — это *would*, а *can* — *could*: *We hurried because the guide said the bus wouldn't wait for us.*",
+     "uz": "Keyinroqdan qaraganda *will* — *would*, *can* — *could*: *We hurried because the guide said the bus wouldn't wait for us.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "reported-statements.be",
+    "difficulty": 2,
+    "stimulus": "He said there ___ (be) nobody at home, but I could hear voices.",
+    "answer": "was",
+    "accepted": [
+     "was"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "is",
+      "misconception": "en.mis.reported.no-shift"
+     },
+     {
+      "pattern": "will be",
+      "misconception": "en.mis.reported.will"
+     }
+    ],
+    "hint": {
+     "en": "When did the person say it? Is it still so, or is it over?",
+     "ru": "Когда человек это сказал? Это ещё так или уже закончилось?",
+     "uz": "Odam buni qachon aytgan? Hali ham shundaymi yoki tugaganmi?"
+    },
+    "why": {
+     "en": "The words belong to the past, so the verb steps back: He said there was nobody at home, but I could hear voices.",
+     "ru": "Слова остались в прошлом, поэтому глагол делает шаг назад: *He said there was nobody at home, but I could hear voices.*",
+     "uz": "Gap oʻtmishda qolgan, shuning uchun feʼl bir qadam orqaga chekinadi: *He said there was nobody at home, but I could hear voices.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.reported.say-tell",
+  "group": "say-tell",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.say-tell.said-me",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.5,
+     "ru": 0.55
+    },
+    "title": {
+     "en": "Said me",
+     "ru": "Said me",
+     "uz": "Said me"
+    },
+    "micro": {
+     "en": "With a person after the verb we need *tell*: *told me*.",
+     "ru": "Если после глагола стоит человек, нужно *tell*: *told me*.",
+     "uz": "Feʼldan keyin odam kelsa, *tell* kerak: *told me*."
+    },
+    "affects": [
+     "en.gram.reported.say-tell"
+    ]
+   },
+   {
+    "id": "en.mis.say-tell.told-without-person",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "Told without a person",
+     "ru": "Told без человека",
+     "uz": "Odamsiz told"
+    },
+    "micro": {
+     "en": "*Tell* needs a person: *told **us** that*. Without a person say *said*.",
+     "ru": "*Tell* нужен человек: *told **us** that*. Без человека — *said*.",
+     "uz": "*Tell* ga odam kerak: *told **us** that*. Odamsiz — *said*."
+    },
+    "affects": [
+     "en.gram.reported.say-tell"
+    ]
+   },
+   {
+    "id": "en.mis.say-tell.told-to",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "Told to me",
+     "ru": "Told to me",
+     "uz": "Told to me"
+    },
+    "micro": {
+     "en": "After *tell* the person stands without *to*: *told me*.",
+     "ru": "После *tell* человек стоит без *to*: *told me*.",
+     "uz": "*Tell* dan keyin odam *to* siz keladi: *told me*."
+    },
+    "affects": [
+     "en.gram.reported.say-tell"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "say-tell.which",
+    "difficulty": 1,
+    "stimulus": "Nobody ___ about the meeting.",
+    "answer": "told me",
+    "options": [
+     {
+      "text": "said me",
+      "misconception": "en.mis.say-tell.said-me"
+     },
+     {
+      "text": "told to me",
+      "misconception": "en.mis.say-tell.told-to"
+     }
+    ],
+    "hint": {
+     "en": "Is there a person right after the gap?",
+     "ru": "Стоит ли человек сразу после пропуска?",
+     "uz": "Boʻsh joydan keyin darrov odam turibdimi?"
+    },
+    "why": {
+     "en": "With a person at once it is tell, without a person it is say: Nobody told me about the meeting.",
+     "ru": "С человеком сразу после глагола — *tell*, без человека — *say*: *Nobody told me about the meeting.*",
+     "uz": "Darrov odam kelsa — *tell*, odamsiz — *say*: *Nobody told me about the meeting.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "say-tell.which",
+    "difficulty": 1,
+    "stimulus": "Sardor ___ that he was sorry.",
+    "answer": "said",
+    "options": [
+     {
+      "text": "told",
+      "misconception": "en.mis.say-tell.told-without-person"
+     },
+     {
+      "text": "said me",
+      "misconception": "en.mis.say-tell.said-me"
+     }
+    ],
+    "hint": {
+     "en": "Is there a person right after the gap?",
+     "ru": "Стоит ли человек сразу после пропуска?",
+     "uz": "Boʻsh joydan keyin darrov odam turibdimi?"
+    },
+    "why": {
+     "en": "With a person at once it is tell, without a person it is say: Sardor said that he was sorry.",
+     "ru": "С человеком сразу после глагола — *tell*, без человека — *say*: *Sardor said that he was sorry.*",
+     "uz": "Darrov odam kelsa — *tell*, odamsiz — *say*: *Sardor said that he was sorry.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "say-tell.which",
+    "difficulty": 2,
+    "stimulus": "What did the police ___?",
+    "answer": "say to you",
+    "options": [
+     {
+      "text": "say you",
+      "misconception": "en.mis.say-tell.said-me"
+     },
+     {
+      "text": "tell to you",
+      "misconception": "en.mis.say-tell.told-to"
+     },
+     {
+      "text": "tell",
+      "misconception": "en.mis.say-tell.told-without-person"
+     }
+    ],
+    "hint": {
+     "en": "Is there a person right after the gap?",
+     "ru": "Стоит ли человек сразу после пропуска?",
+     "uz": "Boʻsh joydan keyin darrov odam turibdimi?"
+    },
+    "why": {
+     "en": "With a person at once it is tell, without a person it is say: What did the police say to you?",
+     "ru": "С человеком сразу после глагола — *tell*, без человека — *say*: *What did the police say to you?*",
+     "uz": "Darrov odam kelsa — *tell*, odamsiz — *say*: *What did the police say to you?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "say-tell.order",
+    "difficulty": 1,
+    "stimulus": "The guide ___ on the path.",
+    "answer": "told us to stay",
+    "options": [
+     {
+      "text": "said us to stay",
+      "misconception": "en.mis.say-tell.said-me"
+     },
+     {
+      "text": "told to us to stay",
+      "misconception": "en.mis.say-tell.told-to"
+     }
+    ],
+    "hint": {
+     "en": "Somebody wants another person to do something. Which verb takes a person and to?",
+     "ru": "Кто-то хочет, чтобы другой что-то сделал. Какой глагол берёт человека и *to*?",
+     "uz": "Kimdir boshqa odam biror ish qilishini xohlaydi. Qaysi feʼl odam va *to* oladi?"
+    },
+    "why": {
+     "en": "Tell, person, to and the first form: The guide told us to stay on the path.",
+     "ru": "*Tell*, человек, *to* и первая форма: *The guide told us to stay on the path.*",
+     "uz": "*Tell*, odam, *to* va birinchi shakl: *The guide told us to stay on the path.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "say-tell.which",
+    "difficulty": 2,
+    "stimulus": "She smiled and ___ goodbye to everybody.",
+    "answer": "said",
+    "options": [
+     {
+      "text": "told",
+      "misconception": "en.mis.say-tell.told-without-person"
+     },
+     {
+      "text": "told them",
+      "misconception": null
+     },
+     {
+      "text": "said them",
+      "misconception": "en.mis.say-tell.said-me"
+     }
+    ],
+    "hint": {
+     "en": "Is there a person right after the gap?",
+     "ru": "Стоит ли человек сразу после пропуска?",
+     "uz": "Boʻsh joydan keyin darrov odam turibdimi?"
+    },
+    "why": {
+     "en": "With a person at once it is tell, without a person it is say: She smiled and said goodbye to everybody.",
+     "ru": "С человеком сразу после глагола — *tell*, без человека — *say*: *She smiled and said goodbye to everybody.*",
+     "uz": "Darrov odam kelsa — *tell*, odamsiz — *say*: *She smiled and said goodbye to everybody.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "say-tell.order",
+    "difficulty": 2,
+    "stimulus": "Our teacher ___ in the corridor.",
+    "answer": "told us not to run",
+    "options": [
+     {
+      "text": "said us not to run",
+      "misconception": "en.mis.say-tell.said-me"
+     },
+     {
+      "text": "told to us not to run",
+      "misconception": "en.mis.say-tell.told-to"
+     }
+    ],
+    "hint": {
+     "en": "Somebody wants another person to do something. Which verb takes a person and to?",
+     "ru": "Кто-то хочет, чтобы другой что-то сделал. Какой глагол берёт человека и *to*?",
+     "uz": "Kimdir boshqa odam biror ish qilishini xohlaydi. Qaysi feʼl odam va *to* oladi?"
+    },
+    "why": {
+     "en": "Tell, person, to and the first form: Our teacher told us not to run in the corridor.",
+     "ru": "*Tell*, человек, *to* и первая форма: *Our teacher told us not to run in the corridor.*",
+     "uz": "*Tell*, odam, *to* va birinchi shakl: *Our teacher told us not to run in the corridor.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "say-tell.which",
+    "difficulty": 1,
+    "stimulus": "Laylo said me a very funny story.",
+    "answer": "said",
+    "options": [
+     {
+      "text": "Laylo",
+      "misconception": "en.mis.say-tell.said-me"
+     },
+     {
+      "text": "a very funny story",
+      "misconception": "en.mis.say-tell.said-me"
+     }
+    ],
+    "hint": {
+     "en": "Is there a person right after the gap?",
+     "ru": "Стоит ли человек сразу после пропуска?",
+     "uz": "Boʻsh joydan keyin darrov odam turibdimi?"
+    },
+    "why": {
+     "en": "With a person at once it is tell, without a person it is say: Laylo told me a very funny story.",
+     "ru": "С человеком сразу после глагола — *tell*, без человека — *say*: *Laylo told me a very funny story.*",
+     "uz": "Darrov odam kelsa — *tell*, odamsiz — *say*: *Laylo told me a very funny story.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "say-tell.which",
+    "difficulty": 1,
+    "stimulus": "He told that he didn't like fish.",
+    "answer": "told",
+    "options": [
+     {
+      "text": "that he",
+      "misconception": "en.mis.say-tell.told-without-person"
+     },
+     {
+      "text": "like fish",
+      "misconception": "en.mis.say-tell.told-without-person"
+     }
+    ],
+    "hint": {
+     "en": "Is there a person right after the gap?",
+     "ru": "Стоит ли человек сразу после пропуска?",
+     "uz": "Boʻsh joydan keyin darrov odam turibdimi?"
+    },
+    "why": {
+     "en": "With a person at once it is tell, without a person it is say: He said that he didn't like fish.",
+     "ru": "С человеком сразу после глагола — *tell*, без человека — *say*: *He said that he didn't like fish.*",
+     "uz": "Darrov odam kelsa — *tell*, odamsiz — *say*: *He said that he didn't like fish.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "say-tell.which",
+    "difficulty": 2,
+    "stimulus": "Can you tell to me your new address?",
+    "answer": "tell to me",
+    "options": [
+     {
+      "text": "Can you",
+      "misconception": "en.mis.say-tell.told-to"
+     },
+     {
+      "text": "your new address",
+      "misconception": "en.mis.say-tell.told-to"
+     }
+    ],
+    "hint": {
+     "en": "Is there a person right after the gap?",
+     "ru": "Стоит ли человек сразу после пропуска?",
+     "uz": "Boʻsh joydan keyin darrov odam turibdimi?"
+    },
+    "why": {
+     "en": "With a person at once it is tell, without a person it is say: Can you tell me your new address?",
+     "ru": "С человеком сразу после глагола — *tell*, без человека — *say*: *Can you tell me your new address?*",
+     "uz": "Darrov odam kelsa — *tell*, odamsiz — *say*: *Can you tell me your new address?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "say-tell.order",
+    "difficulty": 2,
+    "stimulus": "My mother said my brother to clean his room.",
+    "answer": "said",
+    "options": [
+     {
+      "text": "my brother",
+      "misconception": "en.mis.say-tell.said-me"
+     },
+     {
+      "text": "clean his room",
+      "misconception": "en.mis.say-tell.said-me"
+     }
+    ],
+    "hint": {
+     "en": "Somebody wants another person to do something. Which verb takes a person and to?",
+     "ru": "Кто-то хочет, чтобы другой что-то сделал. Какой глагол берёт человека и *to*?",
+     "uz": "Kimdir boshqa odam biror ish qilishini xohlaydi. Qaysi feʼl odam va *to* oladi?"
+    },
+    "why": {
+     "en": "Tell, person, to and the first form: My mother told my brother to clean his room.",
+     "ru": "*Tell*, человек, *to* и первая форма: *My mother told my brother to clean his room.*",
+     "uz": "*Tell*, odam, *to* va birinchi shakl: *My mother told my brother to clean his room.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "say-tell.which",
+    "difficulty": 1,
+    "stimulus": "Please ___ (say / tell) me the truth.",
+    "answer": "tell",
+    "accepted": [
+     "tell"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "say",
+      "misconception": "en.mis.say-tell.said-me"
+     },
+     {
+      "pattern": "tell to",
+      "misconception": "en.mis.say-tell.told-to"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there a person right after the gap?",
+     "ru": "Стоит ли человек сразу после пропуска?",
+     "uz": "Boʻsh joydan keyin darrov odam turibdimi?"
+    },
+    "why": {
+     "en": "With a person at once it is tell, without a person it is say: Please tell me the truth.",
+     "ru": "С человеком сразу после глагола — *tell*, без человека — *say*: *Please tell me the truth.*",
+     "uz": "Darrov odam kelsa — *tell*, odamsiz — *say*: *Please tell me the truth.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "say-tell.which",
+    "difficulty": 1,
+    "stimulus": "Don't ___ (say / tell) a word! It's a surprise.",
+    "answer": "say",
+    "accepted": [
+     "say"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "tell",
+      "misconception": "en.mis.say-tell.told-without-person"
+     },
+     {
+      "pattern": "say me",
+      "misconception": "en.mis.say-tell.said-me"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there a person right after the gap?",
+     "ru": "Стоит ли человек сразу после пропуска?",
+     "uz": "Boʻsh joydan keyin darrov odam turibdimi?"
+    },
+    "why": {
+     "en": "With a person at once it is tell, without a person it is say: Don't say a word!",
+     "ru": "С человеком сразу после глагола — *tell*, без человека — *say*: *Don't say a word!*",
+     "uz": "Darrov odam kelsa — *tell*, odamsiz — *say*: *Don't say a word!*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "say-tell.which",
+    "difficulty": 1,
+    "stimulus": "Aziz ___ (say / tell) us that the shop was closed.",
+    "answer": "told",
+    "accepted": [
+     "told"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "said",
+      "misconception": "en.mis.say-tell.said-me"
+     },
+     {
+      "pattern": "told to",
+      "misconception": "en.mis.say-tell.told-to"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there a person right after the gap?",
+     "ru": "Стоит ли человек сразу после пропуска?",
+     "uz": "Boʻsh joydan keyin darrov odam turibdimi?"
+    },
+    "why": {
+     "en": "With a person at once it is tell, without a person it is say: Aziz told us that the shop was closed.",
+     "ru": "С человеком сразу после глагола — *tell*, без человека — *say*: *Aziz told us that the shop was closed.*",
+     "uz": "Darrov odam kelsa — *tell*, odamsiz — *say*: *Aziz told us that the shop was closed.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "say-tell.which",
+    "difficulty": 1,
+    "stimulus": "Aziz ___ (say / tell) that the shop was closed.",
+    "answer": "said",
+    "accepted": [
+     "said"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "told",
+      "misconception": "en.mis.say-tell.told-without-person"
+     },
+     {
+      "pattern": "said us",
+      "misconception": "en.mis.say-tell.said-me"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there a person right after the gap?",
+     "ru": "Стоит ли человек сразу после пропуска?",
+     "uz": "Boʻsh joydan keyin darrov odam turibdimi?"
+    },
+    "why": {
+     "en": "With a person at once it is tell, without a person it is say: Aziz said that the shop was closed.",
+     "ru": "С человеком сразу после глагола — *tell*, без человека — *say*: *Aziz said that the shop was closed.*",
+     "uz": "Darrov odam kelsa — *tell*, odamsiz — *say*: *Aziz said that the shop was closed.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "say-tell.which",
+    "difficulty": 2,
+    "stimulus": "What did you ___ (say / tell) to her? She's crying.",
+    "answer": "say",
+    "accepted": [
+     "say"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "tell",
+      "misconception": "en.mis.say-tell.told-to"
+     },
+     {
+      "pattern": "told",
+      "misconception": "en.mis.say-tell.told-without-person"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there a person right after the gap?",
+     "ru": "Стоит ли человек сразу после пропуска?",
+     "uz": "Boʻsh joydan keyin darrov odam turibdimi?"
+    },
+    "why": {
+     "en": "With a person at once it is tell, without a person it is say: What did you say to her?",
+     "ru": "С человеком сразу после глагола — *tell*, без человека — *say*: *What did you say to her?*",
+     "uz": "Darrov odam kelsa — *tell*, odamsiz — *say*: *What did you say to her?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "say-tell.which",
+    "difficulty": 2,
+    "stimulus": "My grandfather ___ (say / tell) us stories every evening when we were small.",
+    "answer": "told",
+    "accepted": [
+     "told"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "said",
+      "misconception": "en.mis.say-tell.said-me"
+     },
+     {
+      "pattern": "told to",
+      "misconception": "en.mis.say-tell.told-to"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there a person right after the gap?",
+     "ru": "Стоит ли человек сразу после пропуска?",
+     "uz": "Boʻsh joydan keyin darrov odam turibdimi?"
+    },
+    "why": {
+     "en": "With a person at once it is tell, without a person it is say: My grandfather told us stories every evening when we were small.",
+     "ru": "С человеком сразу после глагола — *tell*, без человека — *say*: *My grandfather told us stories every evening when we were small.*",
+     "uz": "Darrov odam kelsa — *tell*, odamsiz — *say*: *My grandfather told us stories every evening when we were small.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "say-tell.which",
+    "difficulty": 2,
+    "stimulus": "I'm sorry, I didn't hear you. What did you ___ (say / tell)?",
+    "answer": "say",
+    "accepted": [
+     "say"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "tell",
+      "misconception": "en.mis.say-tell.told-without-person"
+     },
+     {
+      "pattern": "say me",
+      "misconception": "en.mis.say-tell.said-me"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there a person right after the gap?",
+     "ru": "Стоит ли человек сразу после пропуска?",
+     "uz": "Boʻsh joydan keyin darrov odam turibdimi?"
+    },
+    "why": {
+     "en": "With a person at once it is tell, without a person it is say: What did you say?",
+     "ru": "С человеком сразу после глагола — *tell*, без человека — *say*: *What did you say?*",
+     "uz": "Darrov odam kelsa — *tell*, odamsiz — *say*: *What did you say?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "say-tell.order",
+    "difficulty": 1,
+    "stimulus": "I ___ (say / tell) Timur to wait, but he left.",
+    "answer": "told",
+    "accepted": [
+     "told"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "said",
+      "misconception": "en.mis.say-tell.said-me"
+     },
+     {
+      "pattern": "told to",
+      "misconception": "en.mis.say-tell.told-to"
+     }
+    ],
+    "hint": {
+     "en": "Somebody wants another person to do something. Which verb takes a person and to?",
+     "ru": "Кто-то хочет, чтобы другой что-то сделал. Какой глагол берёт человека и *to*?",
+     "uz": "Kimdir boshqa odam biror ish qilishini xohlaydi. Qaysi feʼl odam va *to* oladi?"
+    },
+    "why": {
+     "en": "Tell, person, to and the first form: I told Timur to wait, but he left.",
+     "ru": "*Tell*, человек, *to* и первая форма: *I told Timur to wait, but he left.*",
+     "uz": "*Tell*, odam, *to* va birinchi shakl: *I told Timur to wait, but he left.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "say-tell.order",
+    "difficulty": 2,
+    "stimulus": "Could you ___ (say / tell) the children to be quiet, please?",
+    "answer": "tell",
+    "accepted": [
+     "tell"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "say",
+      "misconception": "en.mis.say-tell.said-me"
+     },
+     {
+      "pattern": "tell to",
+      "misconception": "en.mis.say-tell.told-to"
+     }
+    ],
+    "hint": {
+     "en": "Somebody wants another person to do something. Which verb takes a person and to?",
+     "ru": "Кто-то хочет, чтобы другой что-то сделал. Какой глагол берёт человека и *to*?",
+     "uz": "Kimdir boshqa odam biror ish qilishini xohlaydi. Qaysi feʼl odam va *to* oladi?"
+    },
+    "why": {
+     "en": "Tell, person, to and the first form: Could you tell the children to be quiet, please?",
+     "ru": "*Tell*, человек, *to* и первая форма: *Could you tell the children to be quiet, please?*",
+     "uz": "*Tell*, odam, *to* va birinchi shakl: *Could you tell the children to be quiet, please?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "say-tell.which",
+    "difficulty": 2,
+    "stimulus": "If you ___ (say / tell) lies, nobody will believe you.",
+    "answer": "tell",
+    "accepted": [
+     "tell"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "say",
+      "misconception": "en.mis.say-tell.told-without-person"
+     },
+     {
+      "pattern": "tell to",
+      "misconception": "en.mis.say-tell.told-to"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there a person right after the gap?",
+     "ru": "Стоит ли человек сразу после пропуска?",
+     "uz": "Boʻsh joydan keyin darrov odam turibdimi?"
+    },
+    "why": {
+     "en": "With a person at once it is tell, without a person it is say: If you tell lies, nobody will believe you.",
+     "ru": "С человеком сразу после глагола — *tell*, без человека — *say*: *If you tell lies, nobody will believe you.*",
+     "uz": "Darrov odam kelsa — *tell*, odamsiz — *say*: *If you tell lies, nobody will believe you.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.reported.indirect-questions",
+  "group": "indirect-questions",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.indirect-question.inversion",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.5,
+     "ru": 0.45
+    },
+    "title": {
+     "en": "Question order inside a sentence",
+     "ru": "Порядок вопроса внутри фразы",
+     "uz": "Gap ichida savol tartibi"
+    },
+    "micro": {
+     "en": "Inside another sentence the order is as in a statement: *where **he is***.",
+     "ru": "Внутри другой фразы порядок как в утверждении: *where **he is***.",
+     "uz": "Boshqa gap ichida tartib darak gapdagidek: *where **he is***."
+    },
+    "affects": [
+     "en.gram.reported.indirect-questions"
+    ]
+   },
+   {
+    "id": "en.mis.indirect-question.do",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "Do, does, did inside a sentence",
+     "ru": "Do, does, did внутри фразы",
+     "uz": "Gap ichida do, does, did"
+    },
+    "micro": {
+     "en": "*Do, does, did* go away: *where he **lives***.",
+     "ru": "*Do, does, did* уходят: *where he **lives***.",
+     "uz": "*Do, does, did* yoʻqoladi: *where he **lives***."
+    },
+    "affects": [
+     "en.gram.reported.indirect-questions"
+    ]
+   },
+   {
+    "id": "en.mis.indirect-question.no-if",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "No if, or that instead of if",
+     "ru": "Нет if или вместо него that",
+     "uz": "If yoʻq yoki oʻrnida that"
+    },
+    "micro": {
+     "en": "A yes-or-no question goes inside a sentence with *if*.",
+     "ru": "Вопрос, на который отвечают «да» или «нет», входит во фразу через *if*.",
+     "uz": "«Ha» yoki «yoʻq» deb javob beriladigan savol gap ichiga *if* bilan kiradi."
+    },
+    "affects": [
+     "en.gram.reported.indirect-questions"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "indirect-questions.be",
+    "difficulty": 1,
+    "stimulus": "Excuse me, can you tell me where ___?",
+    "answer": "the toilet is",
+    "options": [
+     {
+      "text": "is the toilet",
+      "misconception": "en.mis.indirect-question.inversion"
+     },
+     {
+      "text": "does the toilet",
+      "misconception": "en.mis.indirect-question.do"
+     }
+    ],
+    "hint": {
+     "en": "Is this a question of its own, or a part of a bigger sentence?",
+     "ru": "Это отдельный вопрос или часть большой фразы?",
+     "uz": "Bu alohida savolmi yoki katta gapning bir qismimi?"
+    },
+    "why": {
+     "en": "Inside a sentence the person comes before the verb: Excuse me, can you tell me where the toilet is?",
+     "ru": "Внутри фразы сначала подлежащее, потом глагол: *Excuse me, can you tell me where the toilet is?*",
+     "uz": "Gap ichida avval ega, keyin feʼl: *Excuse me, can you tell me where the toilet is?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "indirect-questions.do",
+    "difficulty": 1,
+    "stimulus": "I don't know what ___. Ask her.",
+    "answer": "she wants",
+    "options": [
+     {
+      "text": "does she want",
+      "misconception": "en.mis.indirect-question.do"
+     },
+     {
+      "text": "wants she",
+      "misconception": "en.mis.indirect-question.inversion"
+     }
+    ],
+    "hint": {
+     "en": "Does the second half need do, does or did?",
+     "ru": "Нужно ли второй половине *do, does* или *did*?",
+     "uz": "Ikkinchi yarmiga *do, does* yoki *did* kerakmi?"
+    },
+    "why": {
+     "en": "Inside a sentence do, does and did go away: I don't know what she wants.",
+     "ru": "Внутри фразы *do, does, did* уходят: *I don't know what she wants.*",
+     "uz": "Gap ichida *do, does, did* yoʻqoladi: *I don't know what she wants.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "indirect-questions.if",
+    "difficulty": 1,
+    "stimulus": "I'm not sure ___ open on Sundays.",
+    "answer": "if the bank is",
+    "options": [
+     {
+      "text": "is the bank",
+      "misconception": "en.mis.indirect-question.inversion"
+     },
+     {
+      "text": "that the bank is",
+      "misconception": "en.mis.indirect-question.no-if"
+     }
+    ],
+    "hint": {
+     "en": "Could you answer yes or no? What connects such a question?",
+     "ru": "Можно ли ответить «да» или «нет»? Что присоединяет такой вопрос?",
+     "uz": "«Ha» yoki «yoʻq» deb javob bersa boʻladimi? Bunday savolni nima bogʻlaydi?"
+    },
+    "why": {
+     "en": "A yes-or-no question is joined by if: I'm not sure if the bank is open on Sundays.",
+     "ru": "Вопрос на «да» или «нет» присоединяет *if*: *I'm not sure if the bank is open on Sundays.*",
+     "uz": "«Ha» yoki «yoʻq» savolini *if* bogʻlaydi: *I'm not sure if the bank is open on Sundays.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "indirect-questions.do",
+    "difficulty": 2,
+    "stimulus": "Nobody understands why ___ his job last month.",
+    "answer": "he left",
+    "options": [
+     {
+      "text": "did he leave",
+      "misconception": "en.mis.indirect-question.do"
+     },
+     {
+      "text": "left he",
+      "misconception": "en.mis.indirect-question.inversion"
+     }
+    ],
+    "hint": {
+     "en": "Does the second half need do, does or did?",
+     "ru": "Нужно ли второй половине *do, does* или *did*?",
+     "uz": "Ikkinchi yarmiga *do, does* yoki *did* kerakmi?"
+    },
+    "why": {
+     "en": "Inside a sentence do, does and did go away: Nobody understands why he left his job last month.",
+     "ru": "Внутри фразы *do, does, did* уходят: *Nobody understands why he left his job last month.*",
+     "uz": "Gap ichida *do, does, did* yoʻqoladi: *Nobody understands why he left his job last month.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "indirect-questions.if",
+    "difficulty": 2,
+    "stimulus": "The guard asked me ___ a ticket.",
+    "answer": "if I had",
+    "options": [
+     {
+      "text": "did I have",
+      "misconception": "en.mis.indirect-question.do"
+     },
+     {
+      "text": "had I",
+      "misconception": "en.mis.indirect-question.inversion"
+     },
+     {
+      "text": "that I had",
+      "misconception": "en.mis.indirect-question.no-if"
+     }
+    ],
+    "hint": {
+     "en": "Could you answer yes or no? What connects such a question?",
+     "ru": "Можно ли ответить «да» или «нет»? Что присоединяет такой вопрос?",
+     "uz": "«Ha» yoki «yoʻq» deb javob bersa boʻladimi? Bunday savolni nima bogʻlaydi?"
+    },
+    "why": {
+     "en": "A yes-or-no question is joined by if: The guard asked me if I had a ticket.",
+     "ru": "Вопрос на «да» или «нет» присоединяет *if*: *The guard asked me if I had a ticket.*",
+     "uz": "«Ha» yoki «yoʻq» savolini *if* bogʻlaydi: *The guard asked me if I had a ticket.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "indirect-questions.be",
+    "difficulty": 2,
+    "stimulus": "I wonder how old ___. He never tells anyone.",
+    "answer": "he is",
+    "options": [
+     {
+      "text": "is he",
+      "misconception": "en.mis.indirect-question.inversion"
+     },
+     {
+      "text": "does he",
+      "misconception": "en.mis.indirect-question.do"
+     }
+    ],
+    "hint": {
+     "en": "Is this a question of its own, or a part of a bigger sentence?",
+     "ru": "Это отдельный вопрос или часть большой фразы?",
+     "uz": "Bu alohida savolmi yoki katta gapning bir qismimi?"
+    },
+    "why": {
+     "en": "Inside a sentence the person comes before the verb: I wonder how old he is.",
+     "ru": "Внутри фразы сначала подлежащее, потом глагол: *I wonder how old he is.*",
+     "uz": "Gap ichida avval ega, keyin feʼl: *I wonder how old he is.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "indirect-questions.be",
+    "difficulty": 1,
+    "stimulus": "Do you know who is that man?",
+    "answer": "is that man",
+    "options": [
+     {
+      "text": "Do you",
+      "misconception": "en.mis.indirect-question.inversion"
+     },
+     {
+      "text": "know who",
+      "misconception": "en.mis.indirect-question.inversion"
+     }
+    ],
+    "hint": {
+     "en": "Is this a question of its own, or a part of a bigger sentence?",
+     "ru": "Это отдельный вопрос или часть большой фразы?",
+     "uz": "Bu alohida savolmi yoki katta gapning bir qismimi?"
+    },
+    "why": {
+     "en": "Inside a sentence the person comes before the verb: Do you know who that man is?",
+     "ru": "Внутри фразы сначала подлежащее, потом глагол: *Do you know who that man is?*",
+     "uz": "Gap ichida avval ega, keyin feʼl: *Do you know who that man is?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "indirect-questions.do",
+    "difficulty": 1,
+    "stimulus": "Can you tell me what time does the film start?",
+    "answer": "does the film start",
+    "options": [
+     {
+      "text": "Can you",
+      "misconception": "en.mis.indirect-question.do"
+     },
+     {
+      "text": "what time",
+      "misconception": "en.mis.indirect-question.do"
+     }
+    ],
+    "hint": {
+     "en": "Does the second half need do, does or did?",
+     "ru": "Нужно ли второй половине *do, does* или *did*?",
+     "uz": "Ikkinchi yarmiga *do, does* yoki *did* kerakmi?"
+    },
+    "why": {
+     "en": "Inside a sentence do, does and did go away: Can you tell me what time the film starts?",
+     "ru": "Внутри фразы *do, does, did* уходят: *Can you tell me what time the film starts?*",
+     "uz": "Gap ichida *do, does, did* yoʻqoladi: *Can you tell me what time the film starts?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "indirect-questions.do",
+    "difficulty": 2,
+    "stimulus": "My father can't remember where did he park the car.",
+    "answer": "did he park",
+    "options": [
+     {
+      "text": "My father",
+      "misconception": "en.mis.indirect-question.do"
+     },
+     {
+      "text": "remember",
+      "misconception": "en.mis.indirect-question.do"
+     },
+     {
+      "text": "the car",
+      "misconception": "en.mis.indirect-question.do"
+     }
+    ],
+    "hint": {
+     "en": "Does the second half need do, does or did?",
+     "ru": "Нужно ли второй половине *do, does* или *did*?",
+     "uz": "Ikkinchi yarmiga *do, does* yoki *did* kerakmi?"
+    },
+    "why": {
+     "en": "Inside a sentence do, does and did go away: My father can't remember where he parked the car.",
+     "ru": "Внутри фразы *do, does, did* уходят: *My father can't remember where he parked the car.*",
+     "uz": "Gap ichida *do, does, did* yoʻqoladi: *My father can't remember where he parked the car.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "indirect-questions.if",
+    "difficulty": 2,
+    "stimulus": "My aunt wants to know that you will come to dinner or not.",
+    "answer": "that",
+    "options": [
+     {
+      "text": "My aunt",
+      "misconception": "en.mis.indirect-question.no-if"
+     },
+     {
+      "text": "to dinner or not",
+      "misconception": "en.mis.indirect-question.no-if"
+     }
+    ],
+    "hint": {
+     "en": "Could you answer yes or no? What connects such a question?",
+     "ru": "Можно ли ответить «да» или «нет»? Что присоединяет такой вопрос?",
+     "uz": "«Ha» yoki «yoʻq» deb javob bersa boʻladimi? Bunday savolni nima bogʻlaydi?"
+    },
+    "why": {
+     "en": "A yes-or-no question is joined by if: My aunt wants to know if you will come to dinner or not.",
+     "ru": "Вопрос на «да» или «нет» присоединяет *if*: *My aunt wants to know if you will come to dinner or not.*",
+     "uz": "«Ha» yoki «yoʻq» savolini *if* bogʻlaydi: *My aunt wants to know if you will come to dinner or not.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "indirect-questions.be",
+    "difficulty": 1,
+    "stimulus": "I don't know where ___ (my keys / be). Have you seen them?",
+    "answer": "my keys are",
+    "accepted": [
+     "my keys are"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "are my keys",
+      "misconception": "en.mis.indirect-question.inversion"
+     },
+     {
+      "pattern": "do my keys be",
+      "misconception": "en.mis.indirect-question.do"
+     }
+    ],
+    "hint": {
+     "en": "Is this a question of its own, or a part of a bigger sentence?",
+     "ru": "Это отдельный вопрос или часть большой фразы?",
+     "uz": "Bu alohida savolmi yoki katta gapning bir qismimi?"
+    },
+    "why": {
+     "en": "Inside a sentence the person comes before the verb: I don't know where my keys are.",
+     "ru": "Внутри фразы сначала подлежащее, потом глагол: *I don't know where my keys are.*",
+     "uz": "Gap ichida avval ega, keyin feʼl: *I don't know where my keys are.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "indirect-questions.be",
+    "difficulty": 1,
+    "stimulus": "Do you have any idea what time ___ (it / be)?",
+    "answer": "it is",
+    "accepted": [
+     "it is"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "is it",
+      "misconception": "en.mis.indirect-question.inversion"
+     },
+     {
+      "pattern": "does it",
+      "misconception": "en.mis.indirect-question.do"
+     }
+    ],
+    "hint": {
+     "en": "Is this a question of its own, or a part of a bigger sentence?",
+     "ru": "Это отдельный вопрос или часть большой фразы?",
+     "uz": "Bu alohida savolmi yoki katta gapning bir qismimi?"
+    },
+    "why": {
+     "en": "Inside a sentence the person comes before the verb: Do you have any idea what time it is?",
+     "ru": "Внутри фразы сначала подлежащее, потом глагол: *Do you have any idea what time it is?*",
+     "uz": "Gap ichida avval ega, keyin feʼl: *Do you have any idea what time it is?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "indirect-questions.be",
+    "difficulty": 2,
+    "stimulus": "Please tell us when ___ (you / can / come).",
+    "answer": "you can come",
+    "accepted": [
+     "you can come"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "can you come",
+      "misconception": "en.mis.indirect-question.inversion"
+     },
+     {
+      "pattern": "do you can come",
+      "misconception": "en.mis.indirect-question.do"
+     }
+    ],
+    "hint": {
+     "en": "Is this a question of its own, or a part of a bigger sentence?",
+     "ru": "Это отдельный вопрос или часть большой фразы?",
+     "uz": "Bu alohida savolmi yoki katta gapning bir qismimi?"
+    },
+    "why": {
+     "en": "Inside a sentence the person comes before the verb: Please tell us when you can come.",
+     "ru": "Внутри фразы сначала подлежащее, потом глагол: *Please tell us when you can come.*",
+     "uz": "Gap ichida avval ega, keyin feʼl: *Please tell us when you can come.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "indirect-questions.do",
+    "difficulty": 1,
+    "stimulus": "Do you know where ___ (Nodira / work)?",
+    "answer": "Nodira works",
+    "accepted": [
+     "Nodira works"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "does Nodira work",
+      "misconception": "en.mis.indirect-question.do"
+     },
+     {
+      "pattern": "works Nodira",
+      "misconception": "en.mis.indirect-question.inversion"
+     }
+    ],
+    "hint": {
+     "en": "Does the second half need do, does or did?",
+     "ru": "Нужно ли второй половине *do, does* или *did*?",
+     "uz": "Ikkinchi yarmiga *do, does* yoki *did* kerakmi?"
+    },
+    "why": {
+     "en": "Inside a sentence do, does and did go away: Do you know where Nodira works?",
+     "ru": "Внутри фразы *do, does, did* уходят: *Do you know where Nodira works?*",
+     "uz": "Gap ichida *do, does, did* yoʻqoladi: *Do you know where Nodira works?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "indirect-questions.do",
+    "difficulty": 1,
+    "stimulus": "I'd like to know how much ___ (this bag / cost).",
+    "answer": "this bag costs",
+    "accepted": [
+     "this bag costs"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "does this bag cost",
+      "misconception": "en.mis.indirect-question.do"
+     },
+     {
+      "pattern": "costs this bag",
+      "misconception": "en.mis.indirect-question.inversion"
+     }
+    ],
+    "hint": {
+     "en": "Does the second half need do, does or did?",
+     "ru": "Нужно ли второй половине *do, does* или *did*?",
+     "uz": "Ikkinchi yarmiga *do, does* yoki *did* kerakmi?"
+    },
+    "why": {
+     "en": "Inside a sentence do, does and did go away: I'd like to know how much this bag costs.",
+     "ru": "Внутри фразы *do, does, did* уходят: *I'd like to know how much this bag costs.*",
+     "uz": "Gap ichida *do, does, did* yoʻqoladi: *I'd like to know how much this bag costs.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "indirect-questions.do",
+    "difficulty": 2,
+    "stimulus": "Sorry, I didn't hear what ___ (you / say) a minute ago.",
+    "answer": "you said",
+    "accepted": [
+     "you said"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "did you say",
+      "misconception": "en.mis.indirect-question.do"
+     },
+     {
+      "pattern": "said you",
+      "misconception": "en.mis.indirect-question.inversion"
+     }
+    ],
+    "hint": {
+     "en": "Does the second half need do, does or did?",
+     "ru": "Нужно ли второй половине *do, does* или *did*?",
+     "uz": "Ikkinchi yarmiga *do, does* yoki *did* kerakmi?"
+    },
+    "why": {
+     "en": "Inside a sentence do, does and did go away: Sorry, I didn't hear what you said a minute ago.",
+     "ru": "Внутри фразы *do, does, did* уходят: *Sorry, I didn't hear what you said a minute ago.*",
+     "uz": "Gap ichida *do, does, did* yoʻqoladi: *Sorry, I didn't hear what you said a minute ago.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "indirect-questions.do",
+    "difficulty": 2,
+    "stimulus": "The police want to know when ___ (you / find) the money last night.",
+    "answer": "you found",
+    "accepted": [
+     "you found"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "did you find",
+      "misconception": "en.mis.indirect-question.do"
+     },
+     {
+      "pattern": "found you",
+      "misconception": "en.mis.indirect-question.inversion"
+     }
+    ],
+    "hint": {
+     "en": "Does the second half need do, does or did?",
+     "ru": "Нужно ли второй половине *do, does* или *did*?",
+     "uz": "Ikkinchi yarmiga *do, does* yoki *did* kerakmi?"
+    },
+    "why": {
+     "en": "Inside a sentence do, does and did go away: The police want to know when you found the money last night.",
+     "ru": "Внутри фразы *do, does, did* уходят: *The police want to know when you found the money last night.*",
+     "uz": "Gap ichida *do, does, did* yoʻqoladi: *The police want to know when you found the money last night.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "indirect-questions.if",
+    "difficulty": 1,
+    "stimulus": "Do you know ___ (if / that) Jasur is coming tonight? — I think so.",
+    "answer": "if",
+    "accepted": [
+     "if",
+     "whether"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "that",
+      "misconception": "en.mis.indirect-question.no-if"
+     },
+     {
+      "pattern": "is",
+      "misconception": "en.mis.indirect-question.inversion"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Could you answer yes or no? What connects such a question?",
+     "ru": "Можно ли ответить «да» или «нет»? Что присоединяет такой вопрос?",
+     "uz": "«Ha» yoki «yoʻq» deb javob bersa boʻladimi? Bunday savolni nima bogʻlaydi?"
+    },
+    "why": {
+     "en": "A yes-or-no question is joined by if: Do you know if Jasur is coming tonight?",
+     "ru": "Вопрос на «да» или «нет» присоединяет *if*: *Do you know if Jasur is coming tonight?*",
+     "uz": "«Ha» yoki «yoʻq» savolini *if* bogʻlaydi: *Do you know if Jasur is coming tonight?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "indirect-questions.if",
+    "difficulty": 1,
+    "stimulus": "A tourist asked me ___ (if / that) I spoke English.",
+    "answer": "if",
+    "accepted": [
+     "if",
+     "whether"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "that",
+      "misconception": "en.mis.indirect-question.no-if"
+     },
+     {
+      "pattern": "did",
+      "misconception": "en.mis.indirect-question.do"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Could you answer yes or no? What connects such a question?",
+     "ru": "Можно ли ответить «да» или «нет»? Что присоединяет такой вопрос?",
+     "uz": "«Ha» yoki «yoʻq» deb javob bersa boʻladimi? Bunday savolni nima bogʻlaydi?"
+    },
+    "why": {
+     "en": "A yes-or-no question is joined by if: A tourist asked me if I spoke English.",
+     "ru": "Вопрос на «да» или «нет» присоединяет *if*: *A tourist asked me if I spoke English.*",
+     "uz": "«Ha» yoki «yoʻq» savolini *if* bogʻlaydi: *A tourist asked me if I spoke English.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "indirect-questions.if",
+    "difficulty": 2,
+    "stimulus": "I can't remember ___ (if / that) I locked the door or not.",
+    "answer": "if",
+    "accepted": [
+     "if",
+     "whether"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "that",
+      "misconception": "en.mis.indirect-question.no-if"
+     },
+     {
+      "pattern": "did",
+      "misconception": "en.mis.indirect-question.do"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Could you answer yes or no? What connects such a question?",
+     "ru": "Можно ли ответить «да» или «нет»? Что присоединяет такой вопрос?",
+     "uz": "«Ha» yoki «yoʻq» deb javob bersa boʻladimi? Bunday savolni nima bogʻlaydi?"
+    },
+    "why": {
+     "en": "A yes-or-no question is joined by if: I can't remember if I locked the door or not.",
+     "ru": "Вопрос на «да» или «нет» присоединяет *if*: *I can't remember if I locked the door or not.*",
+     "uz": "«Ha» yoki «yoʻq» savolini *if* bogʻlaydi: *I can't remember if I locked the door or not.*"
+    }
+   }
+  ]
+ }
+]
