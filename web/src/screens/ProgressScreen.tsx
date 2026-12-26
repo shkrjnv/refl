@@ -3,10 +3,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Card, Disclosure, ProgressBar, StatusMeta } from "../components/ui";
 import { useTranslation } from "../i18n";
 import type { PrototypeContent } from "../prototype/content";
+import { useKcProgress } from "../prototype/measures";
 import {
   averageElapsedDays,
   domainBreakdown,
-  kcProgress,
   levelBreakdown,
   memoryRetention,
   misconceptionCureRate,
@@ -378,10 +378,7 @@ function CalibrationChart() {
 export function ProgressScreen({ content, stateJson }: ProgressScreenProps) {
   const { t, locale } = useTranslation();
   const state = useMemo(() => parseLearnerState(stateJson), [stateJson]);
-  const progress = useMemo(
-    () => kcProgress(content, state, locale),
-    [content, state, locale],
-  );
+  const progress = useKcProgress(content, state, locale);
   const stats = statsSummary(progress);
   const retention = memoryRetention(progress);
   const elapsed = averageElapsedDays(progress);

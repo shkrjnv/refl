@@ -37,6 +37,7 @@ import {
   type PersonalRecords,
   type RecordStore,
 } from "../prototype/records";
+import { readPlace, writePlace } from "../prototype/readerPlace";
 import {
   READER_LAYOUTS,
   READER_LINE_HEIGHTS,
@@ -140,7 +141,10 @@ export function BookReader({
   onOpenNotes,
 }: BookReaderProps) {
   const { t } = useTranslation();
-  const [chapterIndex, setChapterIndex] = useState(0);
+  const [savedPlace] = useState(() => readPlace(book.meta.id));
+  const [chapterIndex, setChapterIndex] = useState(() =>
+    Math.max(0, book.book.chapters.findIndex(({ id }) => id === savedPlace?.chapter)),
+  );
   const [word, setWord] = useState<WordCard | null>(null);
   const [selectionBar, setSelectionBar] = useState<SelectionBar | null>(null);
   const [noteMark, setNoteMark] = useState<BookMarkView | null>(null);
@@ -155,7 +159,7 @@ export function BookReader({
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [annotationsOpen, setAnnotationsOpen] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [jumpSentence, setJumpSentence] = useState<string | null>(null);
+  const [jumpSentence, setJumpSentence] = useState<string | null>(savedPlace?.sentence ?? null);
   const [tocOpen, setTocOpen] = useState(false);
   const [geometry, setGeometry] = useState<PageGeometry | null>(null);
   const [page, setPage] = useState(0);
@@ -454,7 +458,8 @@ export function BookReader({
   }, [chapterIndex]);
 
   useEffect(() => {
-    if (!jumpSentence) {
+    // Before the pages are measured, every sentence looks like page one.
+    if (!jumpSentence || (paged && !geometry)) {
       return;
     }
     const frame = requestAnimationFrame(() => {
@@ -473,7 +478,26 @@ export function BookReader({
     });
     return () => cancelAnimationFrame(frame);
     // `pageCount` re-runs the jump once a new chapter has been paginated.
-  }, [jumpSentence, chapterIndex, paged, pageCount]);
+  }, [jumpSentence, chapterIndex, paged, pageCount, geometry]);
+
+  // Remember the first sentence on the screen once the reader stands still.
+  useEffect(() => {
+    if (!chapter || jumpSentence || (paged && !geometry)) {
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      const root = paged ? pagesRef.current : scrollRef.current;
+      const top = root?.getBoundingClientRect().top ?? 0;
+      const first = [...(root?.querySelectorAll<HTMLElement>("[data-sentence-id]") ?? [])].find(
+        (node) => (paged ? pageOf(node) >= page : node.getBoundingClientRect().bottom > top),
+      );
+      writePlace(book.meta.id, {
+        chapter: chapter.id,
+        sentence: first?.dataset["sentenceId"] ?? null,
+      });
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [book.meta.id, chapter, jumpSentence, paged, geometry, page, pageCount, progress]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {

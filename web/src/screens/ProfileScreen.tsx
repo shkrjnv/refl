@@ -11,8 +11,8 @@ import type { Locale } from "../i18n";
 import { useTranslation } from "../i18n";
 import type { NavigationPosition } from "../prototype/layout";
 import type { PrototypeContent } from "../prototype/content";
+import { useKcProgress } from "../prototype/measures";
 import {
-  kcProgress,
   levelView,
   memoryRetention,
   misconceptionProgress,
@@ -115,10 +115,7 @@ export function ProfileScreen({
   const [visibility, setVisibility] = useState<ProfileVisibility>("self");
   const [preview, setPreview] = useState(false);
   const state = useMemo(() => parseLearnerState(stateJson), [stateJson]);
-  const progress = useMemo(
-    () => kcProgress(content, state, locale),
-    [content, state, locale],
-  );
+  const progress = useKcProgress(content, state, locale);
   const stats = statsSummary(progress);
   const reviews = totalReviews(progress);
   const retention = memoryRetention(progress);
@@ -326,14 +323,16 @@ export function ProfileScreen({
                     {nextLevel}
                   </strong>
                 </div>
-                <ProgressBar
-                  value={levelPercent}
-                  tone="green"
-                  label={t("profile-level-progress")}
-                />
+                {levelPercent === null ? null : (
+                  <ProgressBar
+                    value={levelPercent}
+                    tone="green"
+                    label={t("profile-level-progress")}
+                  />
+                )}
                 <p>
                   {levelTotal === 0
-                    ? level.preA1 && levelPercent > 0
+                    ? level.preA1 && levelPercent
                       ? t("level-start-note", {
                           percent: levelPercent,
                           next: nextLevel,
