@@ -41,8 +41,9 @@ jobs:
           restore-keys: cargo-${{ runner.os }}-
       - name: Issues that are out
         run: |
-          if git ls-remote --exit-code --heads origin magazine; then
-            git fetch --depth 1 origin magazine
+          # The full name: a bare `magazine` also matches `feat/magazine`.
+          if git ls-remote --exit-code origin refs/heads/magazine; then
+            git fetch --depth 1 origin refs/heads/magazine
             git worktree add -B magazine published FETCH_HEAD
           else
             git worktree add --orphan -b magazine published
@@ -65,4 +66,4 @@ jobs:
           fi
           git -c user.name="refl magazine" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "Issue of $(date -u +%F)"
-          git push origin magazine
+          git push origin refs/heads/magazine

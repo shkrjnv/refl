@@ -976,7 +976,7 @@ reader-page-next = Keyingi sahifa
 reader-next-chapter = Keyingi bob
 
 # The daily magazine (docs/16, «Журнал»)
-magazine-note = Har kuni ingliz tilida yangi maqolalar. Ular ochiq manbalardan olinadi, refl ularni tekshirmagan.
+magazine-note = Har kuni yangi son. Maqolalar ochiq manbalardan olinadi, refl ularni tekshirmagan.
 magazine-article = · { $section } · { $source } · { $minutes } daqiqa
 magazine-open = Sonni oʻqish
 magazine-unavailable = Jurnal yuklanmadi. Aloqani tekshiring; oldin ochilgan sonlar qurilmada qoladi.

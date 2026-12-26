@@ -1,0 +1,149 @@
+# Articles of VOA Learning English that the magazine may publish, in this order
+# (docs/16, «Журнал»). Made by voa.py; the titles were read by Claude, dated news,
+# politics and medical news left out.
+# address	section	level	words	title
+https://learningenglish.voanews.com/a/words-and-their-stories-arm-twisting/4414858.html	Words	B1	724	No One Is Twisting Your Arms to Learn English
+https://learningenglish.voanews.com/a/learning-at-the-laundromat/2766454.html	World	B1	705	Learning at the Laundromat
+https://learningenglish.voanews.com/a/small-farm-a-big-hit-in-big-city/2925811.html	Science	B1	434	Small Farm Is a Hit in the Big City
+https://learningenglish.voanews.com/a/how-to-inspect-your-own-writing/5668393.html	Education	B1	640	How to Inspect Your Own Writing
+https://learningenglish.voanews.com/a/helping-ugandas-diabled-children/2547221.html	Health	B1	566	Helping Uganda’s Disabled Children Play
+https://learningenglish.voanews.com/a/let-the-doors-of-opportunity-open-wide-/6667299.html	Words	B1	520	Let the 'Doors of Opportunity' Open Wide!
+https://learningenglish.voanews.com/a/family-makes-friends-and-memories-on-world-trip/2572585.html	Culture	B1	436	Family Makes Friends and Memories on World Trip
+https://learningenglish.voanews.com/a/school-in-a-pakistani-public-park-helps-poor-children/3313051.html	World	B1	443	School in a Pakistani Public Park Helps Poor Children
+https://learningenglish.voanews.com/a/christmas-bird-count-audubon-society/2597959.html	Science	B1	499	Study Shows Climate Change Is Affecting Bird Migration
+https://learningenglish.voanews.com/a/butterfly-effect-and-chain-reactions/4996766.html	Words	B1	736	'Butterfly Effect' and Chain Reactions
+https://learningenglish.voanews.com/a/developments-in-smell-technology/4052974.html	World	B1	473	Scientists Praise Developments in Smell Technology
+https://learningenglish.voanews.com/a/scott-kelly-about-a-year-in-space/3208316.html	Science	B1	828	Astronaut Scott Kelly Talks about His Year in Space
+https://learningenglish.voanews.com/a/watch-my-dust-/7107779.html	Words	B1	413	'Watch My Dust!'
+https://learningenglish.voanews.com/a/americas-national-parks-mount-rainier-national-park-washington/3297148.html	Travel	B1	674	The Glacial World of Mount Rainier
+https://learningenglish.voanews.com/a/successful-debate-new-learners-large-classes/2779842.html	Education	B1	939	Successful Debate for New Learners and Large Classes
+https://learningenglish.voanews.com/a/is-email-stressing-you-out/3209644.html	Health	B1	617	Is Email Stressing You Out?
+https://learningenglish.voanews.com/a/blind-athlete-hikes-the-grand-canyon/4616164.html	World	B1	313	Blind Athlete Hikes the Grand Canyon
+https://learningenglish.voanews.com/a/scientists-report-discovery-of-part-of-world-s-oldest-known-star-map/6808379.html	Science	B1	663	Scientists Report Discovery of Part of World’s Oldest Known Star Map
+https://learningenglish.voanews.com/a/strativarius-violin-heard-again-after-35-years/3769487.html	Culture	B1	467	After 35 years, Music Lovers Again Hear a Rare Violin
+https://learningenglish.voanews.com/a/when-is-something-ancient-history-/7536042.html	Words	B1	430	When Is Something 'Ancient History'?
+https://learningenglish.voanews.com/a/book-pages-could-provide-safe-drinking-water/2930404.html	World	B1	313	Book Pages Could Provide Safe Drinking Water
+https://learningenglish.voanews.com/a/camera-records-invisible-motion/2639142.html	Science	B1	299	A New Camera Records Invisible Motion
+https://learningenglish.voanews.com/a/study-students-who-slept-less-struggled-more-in-school/7023690.html	Education	B1	752	Study: Students Who Slept Less Struggled More in School
+https://learningenglish.voanews.com/a/adult-coloring-books-cut-stress/3469234.html	Health	B1	651	Coloring Books Cut Stress for Adults
+https://learningenglish.voanews.com/a/piano-player-redesigns-piano/3611931.html	World	B1	465	Piano Player Redesigns His Favorite Instrument
+https://learningenglish.voanews.com/a/reaching-the-tipping-point-/7750319.html	Words	B1	334	Reaching the 'Tipping Point'
+https://learningenglish.voanews.com/a/was-mars-less-red-long-ago/3355973.html	Science	B1	300	Was The Planet Mars Less Red Long Ago?
+https://learningenglish.voanews.com/a/expressions-using-our-head-and-shoulders/7825009.html	Words	B1	574	Expressions Using Our Head and Shoulders
+https://learningenglish.voanews.com/a/playing-games-and-learning-about-economics/3235187.html	World	B1	511	Playing Games and Learning About Economics
+https://learningenglish.voanews.com/a/experimental-school-california-no-homework/3681464.html	Education	B1	674	Experimental School in California Has No Homework
+https://learningenglish.voanews.com/a/what-an-american-home-looks-like/4806136.html	Culture	B1	910	What an American Home Looks Like
+https://learningenglish.voanews.com/a/robots-fast-as-cheetahs/2583760.html	Science	B1	377	Robots as Fast as Cheetahs?
+https://learningenglish.voanews.com/a/health-lifestyle-benefits-of-gardening/4334096.html	Health	B1	699	The Health Benefits of Gardening
+https://learningenglish.voanews.com/a/sudanese-american-player-promotes-wheelchair-basketball/5227278.html	World	B1	406	Sudanese-American Player Promotes Wheelchair Basketball
+https://learningenglish.voanews.com/a/new-3d-printer-can-build-home-in-one-day/4316395.html	Science	B1	477	3D Printer Can Create Complete Home in One Day
+https://learningenglish.voanews.com/a/why-do-we-use-rx-for-medicine-/4617609.html	Words	B1	785	Why Do We Use 'Rx' for Medicine?
+https://learningenglish.voanews.com/a/theres-something-for-everyone-at-olympic-national-park/3647297.html	Travel	B2	955	There's Something for Everyone at Olympic National Park
+https://learningenglish.voanews.com/a/do-field-trips-help-students-with-learning-/5263631.html	Education	B1	681	Do Field Trips Help Students with Learning?
+https://learningenglish.voanews.com/a/kelly-and-kornienko-land-on-solid-ground/3215118.html	World	B1	507	Kelly, Kornienko Land on Earth after Year in Space
+https://learningenglish.voanews.com/a/scientists-discover-new-unusual-radio-signal-from-faraway-galaxy/6668760.html	Science	B2	573	Scientists Discover New, Unusual Radio Signal from Faraway Galaxy
+https://learningenglish.voanews.com/a/an-ounce-of-prevention-is-worth-a-pound-of-cure-/5326585.html	Words	B1	717	'An Ounce of Prevention Is Worth a Pound of Cure'
+https://learningenglish.voanews.com/a/kenya--only-ice-hockey-team/4826037.html	Culture	B1	436	Kenya’s Only Ice Hockey Team
+https://learningenglish.voanews.com/a/south-african-grandmothers-are-boxing-to-fight-old-age/4194249.html	World	B1	295	South African Grandmothers Are Boxing to Fight Old Age
+https://learningenglish.voanews.com/a/can-you-catch-a-liar/3055169.html	Health	B1	617	How to Catch a Liar
+https://learningenglish.voanews.com/a/nasa-developing-food-for-mars-flights/3625387.html	Science	B2	712	NASA Developing Food Bars for Mars Flights
+https://learningenglish.voanews.com/a/dive-into-english-expressions/4478328.html	Words	B1	717	'Dive Into' English Expressions
+https://learningenglish.voanews.com/a/cooperative-learning-can-change-your-mind-about-group-work/4038628.html	Education	B1	802	Cooperative Learning May Change Your Mind About Group Work
+https://learningenglish.voanews.com/a/chocolate-lovers-learn-history-of-the-sweets/3185356.html	World	B1	371	Chocolate Lovers Learn History of the Sweets
+https://learningenglish.voanews.com/a/words-and-their-stories-kick-up-your-heels/4035329.html	Words	B1	770	Kick Up Your Heels!
+https://learningenglish.voanews.com/a/how-future-space-travel-could-create-language-communication-issues/5505936.html	Science	B2	622	How Future Space Travel Could Create Language Communication Problems
+https://learningenglish.voanews.com/a/ice-boating-unusual-winter-sport/3165278.html	World	B1	526	Ice Boats Race Like the Wind
+https://learningenglish.voanews.com/a/it-s-alarming-what-wakes-you-up-each-morning-/5287625.html	Health	B1	639	It’s Alarming: What Wakes You Up Each Morning?
+https://learningenglish.voanews.com/a/weather-solar-storm/2478089.html	Science	B2	649	How to Weather a Solar Storm
+https://learningenglish.voanews.com/a/introducing-the-funniest-wildlife-photos-of-2017/4165963.html	Culture	B2	296	Introducing the Funniest Wildlife Photos of 2017
+https://learningenglish.voanews.com/a/education-tips-improve-your-english-by-testing-yourself/3465269.html	Education	B1	865	Improve Your English by Testing Yourself
+https://learningenglish.voanews.com/a/words-and-their-stories-new-years-resolutions/3664698.html	Words	B1	648	What Is Your New Year's Resolution?
+https://learningenglish.voanews.com/a/technology-company-makes-traditional-food-menus-more-modern/4168554.html	World	B1	476	Technology Brings 3-D Images to Food Menus
+https://learningenglish.voanews.com/a/robots-ready-to-work-in-restaurants/2838353.html	Science	B2	341	Robots Ready to Work in Restaurants
+https://learningenglish.voanews.com/a/ways-to-divide-and-conquer-/7614734.html	Words	B1	550	Ways to 'Divide and Conquer'
+https://learningenglish.voanews.com/a/relaxing-waters-of-hot-springs-national-park/3522385.html	Travel	B2	631	The Relaxing Waters of Hot Springs National Park
+https://learningenglish.voanews.com/a/famous-american-house-sits-on-top-of-a-waterfall/3784922.html	World	B1	305	Famous American House Sits on Top of a Waterfall
+https://learningenglish.voanews.com/a/words-and-their-stories-proverbs-part-1-142190743/607848.html	Words	B1	478	Famous Proverbs from a Famous Man
+https://learningenglish.voanews.com/a/ways-to-achieve-your-goals/4758976.html	Health	B1	731	Ways to Achieve Your Goals
+https://learningenglish.voanews.com/a/magnifying-glass-phones/4024864.html	Science	B2	752	How to Use Your Phone as a Magnifying Glass
+https://learningenglish.voanews.com/a/harvard-stanford-acceptance/3292902.html	Education	B1	490	If You Did Not Get into Harvard, Do Not Worry
+https://learningenglish.voanews.com/a/fourth-of-july-fun-facts/3923641.html	World	B1	336	Things You (Probably) Don't Know About the Fourth of July
+https://learningenglish.voanews.com/a/special-saying-for-mother-s-day/5879509.html	Words	B1	515	Special Saying for Mother’s Day
+https://learningenglish.voanews.com/a/one-of-a-kind-school-teaches-students-native-american-arts/5147722.html	Culture	B2	555	One-of-a-Kind School Teaches Students Native American Arts
+https://learningenglish.voanews.com/a/jupiters-great-red-spot-captured-close-up/3943096.html	Science	B2	362	Jupiter’s Great Red Spot Captured Close-up
+https://learningenglish.voanews.com/a/a-dime-a-dozen/5183831.html	Words	B1	622	A Dime a Dozen
+https://learningenglish.voanews.com/a/youngest-mayor-in-maryland-history/2776135.html	World	B1	515	19-Year-Old Is Youngest Mayor in Maryland History
+https://learningenglish.voanews.com/a/restoring-cars-building-million-dollar-homes-cte-students-do-it-all/5949538.html	Education	B1	676	Restoring Cars, Building Million Dollar Homes: CTE Students Do It All
+https://learningenglish.voanews.com/a/fight-tension-boredom-with-a-container-garden/5401518.html	Health	B1	1168	Fight Tension, Boredom with a Container Garden
+https://learningenglish.voanews.com/a/california-gold-rush-1849/1969067.html	History	B2	444	California Gold Rush Pulls Americans West
+https://learningenglish.voanews.com/a/will-the-plain-of-jars-mystery-be-solved/3250131.html	Science	B2	504	Scientists Closer to Solving Plain of Jars Mystery
+https://learningenglish.voanews.com/a/words-and-their-stories-pain-in-the-neck/3377983.html	Words	B1	1212	Make Sure You Are Not a Pain in the Neck
+https://learningenglish.voanews.com/a/students-learn-hands-on-with-animals/3178887.html	World	B2	569	Students Learn Hands-on With Animals
+https://learningenglish.voanews.com/a/learn-why-the-proof-is-in-the-pudding-/4787300.html	Words	B1	761	Learn Why 'The Proof Is in the Pudding'
+https://learningenglish.voanews.com/a/first-flight-completed-of-plane-with-no-moving-parts/4678463.html	Science	B2	611	First Flight Completed of Plane with No Moving Parts
+https://learningenglish.voanews.com/a/book-on-introvert/3371074.html	Culture	B2	659	New Book Examines the Power of Young Introverts
+https://learningenglish.voanews.com/a/where-quarantine-comes-from/5357373.html	Words	B1	566	Where 'Quarantine' Comes From
+https://learningenglish.voanews.com/a/france-ban-new-law-supermarket-donate-unsold-food/3227878.html	World	B2	542	France Bans Stores from Trashing Unsold Food
+https://learningenglish.voanews.com/a/students-use-one-minute-mysteries-to-solve-problems/3634965.html	Education	B1	544	Students Use 'One Minute Mysteries' to Solve Problems
+https://learningenglish.voanews.com/a/nasa-shares-first-evidence-of-planet-outside-our-galaxy/6290411.html	Science	B2	624	NASA Shares First Evidence of Planet Outside Our Galaxy
+https://learningenglish.voanews.com/a/why-its-harder-to-sleep-new-place/3301774.html	Health	B1	313	Why It's Harder to Sleep in a New Place
+https://learningenglish.voanews.com/a/lets-go-on-space-trip/2886982.html	Words	B1	617	Let’s Go on a Space Trip!
+https://learningenglish.voanews.com/a/green-roofs-benefit-people-environment/4785311.html	World	B2	537	Green Roofs Benefit People, Environment
+https://learningenglish.voanews.com/a/americas-national-parks-petrified-forest-arizona/3630365.html	Travel	B2	732	Petrified Forest National Park: Ancient and Spectacular
+https://learningenglish.voanews.com/a/virtual-fences-for-cows-show-benefits/7511350.html	Science	B2	974	Virtual Fences for Cows Show Benefits
+https://learningenglish.voanews.com/a/long-now-foundation-thinks-10000-years-ahead/3801831.html	World	B2	550	Long Now Foundation Thinks 10,000 Years Ahead
+https://learningenglish.voanews.com/a/what-it-means-to-be-a-stick-in-the-mud-/5870417.html	Words	B1	568	What It Means to Be a ‘Stick in the Mud’
+https://learningenglish.voanews.com/a/public-speaking-tips-three-messages/2637519.html	Education	B1	884	Three Tips to Improve Your Public Speaking Skills
+https://learningenglish.voanews.com/a/old-clothing-gains-new-popularity-at-vintage-stores-/6560639.html	Culture	B2	568	Old Clothing Gains New Popularity at Vintage Stores
+https://learningenglish.voanews.com/a/scientists-watch-robotic-fish-plants-acting-naturally/4129059.html	Science	B2	605	Scientists Watch Robotic Fish, Plants Acting 'Naturally'
+https://learningenglish.voanews.com/a/willpower-do-you-think-you-can/3159018.html	Health	B2	856	Do You Think You Can?
+https://learningenglish.voanews.com/a/catching-plastic-fishermen-on-frontline-of-ocean-clean-up-/5308630.html	World	B2	407	Catching Plastic: Fishermen on Frontline of Ocean Clean-up
+https://learningenglish.voanews.com/a/researchers-develop-sailplane-designed-to-fly-above-mars/6650671.html	Science	B2	627	Researchers Develop Sailplane Designed to Fly above Mars
+https://learningenglish.voanews.com/a/words-and-their-stories-dirty-laundry/3969416.html	Words	B1	792	Your 'Dirty Laundry' Has Nothing to Do With Clothes
+https://learningenglish.voanews.com/a/bouquinistes-of-paris-seek-unesco-recognition/4541658.html	World	B2	510	Bouquinistes of Paris Seek UNESCO Recognition
+https://learningenglish.voanews.com/a/what-makes-great-graduation-speech/3848182.html	Education	B1	1072	What Makes a Great College Graduation Speech?
+https://learningenglish.voanews.com/a/where-is-the-wrong-side-of-the-tracks-/6724799.html	Words	B1	645	Where Is the 'Wrong Side of the Tracks'?
+https://learningenglish.voanews.com/a/nasa-tests-snake-like-robot-to-search-for-life-in-the-solar-system/7099496.html	Science	B2	617	NASA Tests Snake-Like Robot to Search for Life in the Solar System
+https://learningenglish.voanews.com/a/your-body-posture-can-change-your-brain/2710394.html	Health	B2	1174	Your Body Posture Can Change Your Brain
+https://learningenglish.voanews.com/a/thai-treat-a-sweet-bite-of-history/2906438.html	World	B2	353	Thai Treat Is a Sweet Bite of History
+https://learningenglish.voanews.com/a/these-americans-eat-the-most-on-thanksgiving/3071746.html	Culture	B2	315	These Americans Eat the Most on Thanksgiving
+https://learningenglish.voanews.com/a/got-something-to-hide-try-sweeping-it-under-the-rug-/6649432.html	Words	B1	606	Got Something to Hide? Try 'Sweeping It Under the Rug'
+https://learningenglish.voanews.com/a/scientists-create-new-maps-of-ocean-floor/2478328.html	Science	B2	614	Scientists Create New Maps of Ocean Floor
+https://learningenglish.voanews.com/a/words-and-their-stories-to-err-is-human/3921794.html	Words	B1	908	'To Err Is Human ...'
+https://learningenglish.voanews.com/a/madrid-becomes-the-latest-city-to-open-public-napping-space/3976843.html	World	B2	441	Madrid the Latest City to Open Public Napping Space
+https://learningenglish.voanews.com/a/improve-your-english-pronunciation-common-objects/3348958.html	Education	B2	993	Improve Your English By Using Common Objects
+https://learningenglish.voanews.com/a/grand-tetons-is-for-exploring/3532301.html	Travel	B2	621	Grand Teton National Park is for Exploring
+https://learningenglish.voanews.com/a/icing-on-the-cake-is-as-good-as-it-sounds/7265587.html	Words	B1	504	'Icing on the Cake' Is As Good As It Sounds
+https://learningenglish.voanews.com/a/are-clothes-causing-pollution/3806162.html	Science	B2	895	Are Your Clothes Causing Pollution?
+https://learningenglish.voanews.com/a/american-heart-doctor-helps-children-in-uganda/2826136.html	World	B2	652	American Heart Doctor Helps Children in Uganda
+https://learningenglish.voanews.com/a/healt-lifestyle-cold-weather-workouts/4201680.html	Health	B2	867	Good, Bad of Cold-weather Workouts
+https://learningenglish.voanews.com/a/dogs-trained-to-find-endangered-animals/4533178.html	Science	B2	700	Dogs Trained to Find Endangered Animals
+https://learningenglish.voanews.com/a/tasty-travels-barbecue-american-food-tradition/3949118.html	Culture	B2	1250	Barbecue: An American Food Tradition
+https://learningenglish.voanews.com/a/best-tool-to-teach-babies-speech-their-parents-voice/3140320.html	Education	B2	259	Best Tool to Teach Baby Speak? Their Parents' Voice
+https://learningenglish.voanews.com/a/young-women-train-to-wrestle-in-conservative-indian-state/3703796.html	World	B2	458	Young Women Train to Wrestle in Conservative Indian State
+https://learningenglish.voanews.com/a/heyday-is-the-best-of-times/6014688.html	Words	B2	343	‘Heyday’ Is The Best of Times
+https://learningenglish.voanews.com/a/space-rock-still-a-mystery-to-scientists/4658123.html	Science	B2	604	Space Rock Still a Mystery to Scientists
+https://learningenglish.voanews.com/a/one-trick-pony-has-limits/5791227.html	Words	B2	473	'One-Trick Pony' Has Limits
+https://learningenglish.voanews.com/a/new-game-teaches-children-to-write-computer-code-creatively/3936310.html	World	B2	490	New Games Teaches Children to Write Computer Code Creatively
+https://learningenglish.voanews.com/a/screams-have-special-place-in-the-brain/2883658.html	Health	B2	650	Screams Have Special Place in Brain
+https://learningenglish.voanews.com/a/south-carolina-college-teaches-old-school-trades/5109270.html	Education	B2	663	South Carolina College Teaches Old-School Trades
+https://learningenglish.voanews.com/a/more-surprises-from-the-deep-sea/3462113.html	Science	B2	763	More Surprises from the Deep Sea
+https://learningenglish.voanews.com/a/nobel-prize-chemistry-smallest-machines/3537847.html	World	B2	361	Nobel in Chemistry Goes to Makers of 'World’s Smallest Machines'
+https://learningenglish.voanews.com/a/secrets-of-a-saddle-maker/2687090.html	Culture	B2	455	Secrets of a Saddle-Maker
+https://learningenglish.voanews.com/a/can-dna-be-used-to-store-the-world-s-computer-data-/5004323.html	Science	B2	622	Can DNA Be Used to Store the World’s Computer Data?
+https://learningenglish.voanews.com/a/new-water-bottle-could-help-fight-plastic-pollution/3833524.html	World	B2	365	New Water 'Bottles' Could Help Fight Plastic Pollution
+https://learningenglish.voanews.com/a/understanding-your-brain-and-clutter-/5421968.html	Health	B2	833	Understanding Your Brain and Clutter
+https://learningenglish.voanews.com/a/education-report-rethinking-grammar-who-makes-the-rules/3005148.html	Education	B2	780	Rethinking Grammar: Who Makes the Rules?
+https://learningenglish.voanews.com/a/americas-national-parks-joshua-tree-national-park/3420314.html	Travel	B2	599	Desert Diversity at Joshua Tree National Park
+https://learningenglish.voanews.com/a/australian-spider-worlds-fastest/3387065.html	Science	C1	395	Australian Spider May Be World’s Fastest
+https://learningenglish.voanews.com/a/glass-buildings-are-deadly-for-birds-in-the-city/2590954.html	World	B2	501	Glass Buildings Are Deadly for Birds in the City
+https://learningenglish.voanews.com/a/being-put-through-the-wringer-is-not-fun/7654677.html	Words	C1	421	Being 'Put Through the Wringer' Is Not Fun
+https://learningenglish.voanews.com/a/making-bamboo-a-common-building-material/3406581.html	Science	C1	534	Making Bamboo a Common Building Material
+https://learningenglish.voanews.com/a/bison-help-restore-natural-habitat/3838314.html	World	C1	518	Bison Help Restore Natural Habitat
+https://learningenglish.voanews.com/a/meatballs-around-the-world/4286038.html	Culture	C1	753	Meatballs Around the World
+https://learningenglish.voanews.com/a/keep-your-nose-to-the-grindstone/7796985.html	Words	C1	610	Keep Your Nose to the Grindstone
+https://learningenglish.voanews.com/a/would-americans-let-edible-insects-come-to-dinner-/4789515.html	Health	C1	671	Would Americans Let Edible Insects Come to Dinner?
+https://learningenglish.voanews.com/a/americans-color-british-colour-thank-noah-webster/3114564.html	Education	B2	924	Why Do Americans 'Color' But the British 'Colour?' Thank Noah Webster
+https://learningenglish.voanews.com/a/world-s-first-hydrogen-trains-launch-in-germany/4578479.html	Science	C1	349	World’s First Hydrogen Trains Launch in Germany
+https://learningenglish.voanews.com/a/how-did-turkey-get-its-name/3608820.html	World	C1	494	How Did Thanksgiving 'Turkey' Get its Name?
+https://learningenglish.voanews.com/a/do-you-believe-in-clairvoyance-/5088604.html	Words	C1	705	Do You Believe in ‘Clairvoyance?'

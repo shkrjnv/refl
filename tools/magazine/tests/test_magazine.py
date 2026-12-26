@@ -10,6 +10,7 @@ sys.path.insert(0, str(HERE.parent))
 import json  # noqa: E402
 
 import magazine  # noqa: E402
+import voa  # noqa: E402
 
 DAY = datetime.date(2026, 12, 26)
 LINE = "<p>Every morning the bakers open the shop at four and put the first bread into the oven.</p>"
@@ -26,9 +27,12 @@ class Feed(unittest.TestCase):
     def test_keeps_the_text_and_names_the_author(self):
         [article] = read()
         texts = [t for _, t in article["blocks"]]
-        self.assertEqual(len(texts), 22)
+        self.assertEqual(len(texts), 26)
         self.assertEqual(article["blocks"][20], ("h2", "A new oven"))
-        self.assertEqual(texts[-1], "The old oven was built by his grandfather, who came to the city in 1950. It is still warm.")
+        self.assertEqual(
+            texts[22:], ["Global Voices (GV): Who helps you?", "Baker: Two people:", "my son", "my neighbour"]
+        )
+        self.assertEqual(texts[21], "The old oven was built by his grandfather, who came to the city in 1950. It is still warm.")
         self.assertEqual(
             article["credit"],
             "Nodira Karimova (2026). The bakers who open at four. Global Voices, 20 December 2026.",
@@ -41,6 +45,28 @@ class Feed(unittest.TestCase):
     def test_stops_when_the_feed_changes(self):
         with self.assertRaises(ValueError):
             read(FEED.replace(b"gv-rss-footer", b"new-footer"))
+
+
+PAGE = """<meta content="A Farm in the City" property="og:title">"articleSection":"Science \\u0026amp; Technology"
+<time pubdate="pubdate" datetime="2015-05-06T22:05:00"><div class="wsw"><div class="wsw__embed"><p>caption</p></div>
+<p>One.</p><p>Two.</p><p>He said: "Three. "</p><p>Until next time … I’m Anna Matteo.</p><p>Four.</p>
+<p>Bernard Shusman reported this story for VOA News. Jim Tedder adapted it for Learning English.</p>
+<p>______</p><h2>Words in This Story</h2><p>farm – n.</p></div><div class="footer-toolbar">"""
+
+
+class Voa(unittest.TestCase):
+    def test_keeps_the_text_up_to_the_goodbye(self):
+        found = voa.article("https://x/1.html", PAGE)
+        self.assertEqual([t for _, t in found["blocks"]], ["One.", "Two.", 'He said: "Three."'])
+        self.assertTrue(found["credit"].startswith("Bernard Shusman (2015). A Farm in the City."))
+
+    def test_takes_nothing_that_is_not_voas(self):
+        self.assertIsNone(voa.article("", PAGE.replace("VOA News", "the Associated Press")))
+        self.assertIsNone(voa.article("", PAGE.replace("Two.", "She told AP about it.")))
+        self.assertIsNone(voa.article("", PAGE.replace("Bernard Shusman reported this story for VOA News.", "").replace("Jim Tedder adapted it for Learning English.", "Text.")))
+        words = PAGE.replace("Science \\u0026amp; Technology", "Words and Their Stories")
+        self.assertIsNotNone(voa.article("", words))
+        self.assertIsNone(voa.article("", words.replace("Two.", "There is a song about it.")))
 
 
 class Refusal(unittest.TestCase):

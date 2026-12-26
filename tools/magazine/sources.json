@@ -12,7 +12,7 @@
       "licence_url": "https://creativecommons.org/licenses/by/3.0/",
       "site": "https://globalvoices.org/",
       "drop_classes": ["wp-caption", "gv-rss-footer", "originally-published", "tagline"],
-      "drop_text": "^(This (post|article|story) (is|was)|Read more:|All (photos|images)|Image (by|via)|Photo (by|via)|Screenshot)|republished (here|on Global Voices)|content[- ](sharing|partnership) agreement|used with permission",
+      "drop_text": "^(This (post|article|story|interview) (is|was)|Follow .{0,60} on (TikTok|Instagram|Facebook|YouTube|X)|Discover more (stories|about)|Read more:|All (photos|images)|Image (by|via)|Photo (by|via)|Screenshot)|republished (here|on Global Voices)|content[- ](sharing|partnership) agreement|used with permission",
       "skip_categories": ["Politics", "War & Conflict", "Protest", "Elections", "Governance", "International Relations", "Human Rights", "Censorship", "Freedom of Speech", "Digital Activism", "Law", "Refugees", "Migration & Immigration", "Religion", "Ethnicity & Race", "LGBTQ+", "Gay Rights (LGBT)", "Breaking News", "Humanitarian Response", "Disaster", "Women & Gender", "Media & Journalism"],
       "sections": [
         { "feed": "https://globalvoices.org/-/topics/arts-culture/feed/", "section": { "en": "Culture", "ru": "Культура", "uz": "Madaniyat" } },
