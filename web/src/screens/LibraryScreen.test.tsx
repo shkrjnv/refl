@@ -11,6 +11,7 @@ import { I18nProvider } from "../i18n";
 import type { RecordStore } from "../prototype/records";
 import type { BookCoverageResult } from "../wasm/types";
 import type { LoadedBook } from "../prototype/books";
+import { readPlace, writePlace } from "../prototype/readerPlace";
 import { LibraryScreen } from "./LibraryScreen";
 import { testContent } from "./testContent";
 import giftOfTheMagi from "./fixtures/book.ohenry-gift-magi.json";
@@ -61,7 +62,7 @@ function coverage(): Promise<BookCoverageResult> {
   });
 }
 
-function renderLibrary(storage: LearnerStorage | null = null) {
+function renderLibrary(storage: LearnerStorage | null = null, shelf = books) {
   const store = fakeStore();
   render(
     <I18nProvider initialLocale="en">
@@ -74,7 +75,7 @@ function renderLibrary(storage: LearnerStorage | null = null) {
         bookCoverage={coverage}
         onPractice={() => undefined}
         storage={storage}
-        books={books}
+        books={shelf}
       />
     </I18nProvider>,
   );
@@ -159,6 +160,28 @@ describe("library and reader", () => {
     fireEvent.click(screen.getByRole("button", { name: "Back to Library" }));
     expect(document.body.classList.contains("reader-focus")).toBe(false);
     expect(screen.getByRole("heading", { name: "Library" })).toBeTruthy();
+  });
+
+  it("opens a book where the reader stopped", async () => {
+    localStorage.setItem("refl.reader.v1", '{"layout":"scroll"}');
+    const [first] = fixtureBook.chapters;
+    if (!first) throw new Error("the fixture has a chapter");
+    const second = { ...first, id: `${first.id}.two` };
+    const [loaded] = books;
+    if (!loaded) throw new Error("the fixture has a book");
+    const book = { ...fixtureBook, chapters: [first, second] };
+    writePlace(loaded.meta.id, { chapter: second.id, sentence: null });
+    // jsdom lays nothing out; let every sentence be on the screen.
+    const rect = vi
+      .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+      .mockReturnValue(new DOMRect(0, 0, 100, 20));
+    renderLibrary(null, [{ ...loaded, book, json: JSON.stringify(book) }]);
+    fireEvent.click(screen.getByRole("button", { name: "Open book" }));
+    // The first sentence on the screen is written down as the new place.
+    await waitFor(() => expect(readPlace(loaded.meta.id)?.sentence).toBeTruthy());
+    expect(readPlace(loaded.meta.id)?.chapter).toBe(second.id);
+    rect.mockRestore();
+    localStorage.clear();
   });
 
   it("pages or scrolls the reader and jumps through the contents", () => {

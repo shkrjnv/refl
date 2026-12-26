@@ -37,6 +37,8 @@ struct Client {
     session: u64,
     /// Does the client measure the time to the first input and the typing?
     timed: bool,
+    /// Is every answer wrong?
+    wrong: bool,
     log: Vec<Value>,
 }
 
@@ -53,6 +55,7 @@ impl Client {
             events: 0,
             session: 0,
             timed,
+            wrong: false,
             log: Vec::new(),
         }
     }
@@ -116,7 +119,7 @@ impl Client {
             } else {
                 json!({ "kind": "option", "value": 0 })
             },
-            "verdict": "correct",
+            "verdict": if self.wrong { "wrong" } else { "correct" },
             "misconception": null,
             "latency_ms": latency,
             "first_input_ms": time(latency - typing),
@@ -239,6 +242,44 @@ fn a_learner_who_answers_right_masters_topics() {
         );
     }
     assert!(client.mastered() > 0);
+}
+
+/// The client once drew a progress of its own from the number of answers, and
+/// a learner with nothing but mistakes saw 92%.
+#[test]
+fn the_measures_follow_the_answers_not_their_number() {
+    let after = |wrong: bool| {
+        let mut client = Client::new(true);
+        client.wrong = wrong;
+        client.days(5);
+        let measures = parse(&client.core.kc_measures(&client.snapshot, client.now));
+        let state: Value = serde_json::from_str(&client.snapshot).unwrap();
+        let answered = |kc: &str| state["kcs"][kc]["observations"].as_u64().unwrap();
+        measures["kcs"]
+            .as_object()
+            .unwrap()
+            .iter()
+            .filter(|(kc, _)| answered(kc) >= 5)
+            .map(|(_, m)| {
+                (
+                    m["mastery"].as_f64().unwrap(),
+                    m["recall"].as_f64().unwrap(),
+                )
+            })
+            .collect::<Vec<_>>()
+    };
+    let (wrong, right) = (after(true), after(false));
+    assert!(!wrong.is_empty() && !right.is_empty());
+    let highest = wrong.iter().map(|m| m.0).fold(0.0, f64::max);
+    let best = right.iter().map(|m| m.0).fold(0.0, f64::max);
+    assert!(highest < 0.05, "only mistakes, mastery {highest}");
+    assert!(best > 0.5, "only right answers, mastery {best}");
+    assert!(
+        wrong
+            .iter()
+            .chain(&right)
+            .all(|m| (0.0..=1.0).contains(&m.1))
+    );
 }
 
 /// The client once sent no times. Everything looked right, and no topic

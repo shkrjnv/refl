@@ -4,6 +4,7 @@ import type { WasmContext, WasmCore } from "./types";
 
 interface CoreContextHandle {
   fold_state(snapshot_json: string | null | undefined, events_json: string): string;
+  kc_measures(snapshot_json: string, now_ms: number): string;
   plan_session(
     snapshot_json: string,
     now_ms: number,
@@ -40,6 +41,7 @@ type CoreContextClass = new (
 function wrapContext(handle: CoreContextHandle): WasmContext {
   return {
     foldState: (snapshot, events) => handle.fold_state(snapshot, events),
+    kcMeasures: (snapshot, now) => handle.kc_measures(snapshot, now),
     planSession: (snapshot, now, budget, lang, seed) =>
       handle.plan_session(snapshot, now, budget, lang, seed),
     nextItem: (snapshot, plan, now, seed) => handle.next_item(snapshot, plan, now, seed),
@@ -65,6 +67,7 @@ function statelessContext(bundleJson: string, lexiconJson: string | null): WasmC
   const lexicon = lexiconJson ?? '""';
   return {
     foldState: (snapshot, events) => wasm.fold_state(bundleJson, lexicon, snapshot, events),
+    kcMeasures: (snapshot, now) => wasm.kc_measures(bundleJson, snapshot, now),
     planSession: (snapshot, now, budget, lang, seed) =>
       wasm.plan_session(bundleJson, snapshot, now, budget, lang, seed),
     nextItem: (snapshot, plan, now, seed) =>
@@ -102,6 +105,7 @@ export async function loadWasmCore(): Promise<WasmCore> {
     placementStart: wasm.placement_start,
     placementNext: wasm.placement_next,
     placementAnswer: wasm.placement_answer,
+    kcMeasures: wasm.kc_measures,
     bookCoverage: wasm.book_coverage,
   };
 }

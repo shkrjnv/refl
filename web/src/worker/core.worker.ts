@@ -127,6 +127,12 @@ function callCore(core: WasmCore, request: CoreRequest): JsonValue {
             request.seed,
           ),
       );
+    case "kcMeasures":
+      return parseWasm(
+        content
+          .context(core, request.bundleJson)
+          .kcMeasures(request.snapshotJson, request.nowMs),
+      );
     case "nextItem":
       return parseWasm(
         content

@@ -56,6 +56,7 @@ import {
   type DashboardLayout,
   type NavigationPosition,
 } from "./prototype/layout";
+import { MeasuresContext, type Measures } from "./prototype/measures";
 import {
   graphUnlocked,
   kcProgress,
@@ -178,6 +179,7 @@ export function App({ initialTheme, initialSkin }: AppProps) {
   const [content, setContent] = useState<PrototypeContent | null>(null);
   const [contentError, setContentError] = useState(false);
   const [stateJson, setStateJson] = useState<string | null>(null);
+  const [measures, setMeasures] = useState<Measures>({});
   const [status, setStatus] = useState<AppStatus>(() =>
     initialStatus(typeof navigator === "undefined" ? true : navigator.onLine),
   );
@@ -223,7 +225,7 @@ export function App({ initialTheme, initialSkin }: AppProps) {
       return false;
     }
     const state = parseLearnerState(stateJson);
-    return graphUnlocked(kcProgress(content, state, locale), state.startLevel);
+    return graphUnlocked(kcProgress(content, state, locale, {}), state.startLevel);
   }, [content, stateJson, locale]);
 
   // Below A2 the knowledge map is not offered; a stale route lands on Resources.
@@ -317,6 +319,27 @@ export function App({ initialTheme, initialSkin }: AppProps) {
       window.setTimeout(preloadScreenChunks, 1500);
     }
   }, []);
+
+  // What the model believes, for every screen that shows progress.
+  useEffect(() => {
+    const core = coreRef.current;
+    if (!stateJson || !core || !content) {
+      setMeasures({});
+      return;
+    }
+    let cancelled = false;
+    void core
+      .kcMeasures(content.bundleJson, stateJson, Date.now())
+      .then((result) => {
+        if (!cancelled) {
+          setMeasures(result.kcs);
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [stateJson, content, route]);
 
   useEffect(() => {
     const core = coreRef.current;
@@ -476,10 +499,6 @@ export function App({ initialTheme, initialSkin }: AppProps) {
     const next = !sendoPreview;
     setSendoPreview(next);
     storeSendoPreview(next);
-  };
-
-  const practiceKc = () => {
-    void startLesson(15);
   };
 
   const openNotes = (noteId?: string, from: AppRoute = "library") => {
@@ -1058,6 +1077,7 @@ export function App({ initialTheme, initialSkin }: AppProps) {
   const learnerLabel = serverProfile?.display_name?.trim() ?? "";
 
   return (
+    <MeasuresContext value={measures}>
     <AppShell
       active={activeRoute}
       onNavigate={(next) => {
@@ -1109,7 +1129,6 @@ export function App({ initialTheme, initialSkin }: AppProps) {
               recordsWriter={recordsWriter}
               onStateChange={handleStateChange}
               bookCoverage={bookCoverage}
-              onPractice={practiceKc}
               storage={storage}
               onOpenNotes={(noteId) => openNotes(noteId, "library")}
               onBack={() => setRoute("resources")}
@@ -1135,7 +1154,6 @@ export function App({ initialTheme, initialSkin }: AppProps) {
                     }
                   : undefined
               }
-              onPractice={practiceKc}
             />
           ) : null
         ) : null}
@@ -1150,7 +1168,6 @@ export function App({ initialTheme, initialSkin }: AppProps) {
               locale={locale}
               recordsWriter={recordsWriter}
               onStateChange={handleStateChange}
-              onPractice={practiceKc}
               onOpenNotes={(noteId) => openNotes(noteId, "graph")}
               onBack={() => setRoute("resources")}
             />
@@ -1251,5 +1268,6 @@ export function App({ initialTheme, initialSkin }: AppProps) {
         ) : null}
       </Suspense>
     </AppShell>
+    </MeasuresContext>
   );
 }

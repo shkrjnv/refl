@@ -856,6 +856,37 @@ fn book_coverage_inner(
     }))
 }
 
+fn kc_measures_with(
+    bundle: &Bundle,
+    snapshot_json: &str,
+    now_ms: f64,
+) -> Result<Value, BridgeError> {
+    let state = parse_state(snapshot_json)?;
+    let now = timestamp(now_ms)?;
+    let model = KnowledgeModel::default();
+    let mut measures = serde_json::Map::new();
+    // Only topics with an answer: before one, M is a guess from the prior.
+    for (kc, _) in state.kcs.iter().filter(|(_, k)| k.observations > 0) {
+        if let Some(belief) = model.belief(&state, bundle, kc, now) {
+            measures.insert(
+                kc.as_str().to_owned(),
+                json!({ "mastery": model.mastery_probability(belief), "recall": belief.r }),
+            );
+        }
+    }
+    Ok(json!({ "kcs": measures }))
+}
+
+/// What the model believes about every answered topic now: `mastery` is M,
+/// `recall` is R (docs/03). The client shows these numbers and computes none.
+#[wasm_bindgen]
+pub fn kc_measures(bundle_json: &str, snapshot_json: &str, now_ms: f64) -> String {
+    export(
+        parse_bundle(bundle_json)
+            .and_then(|bundle| kc_measures_with(&bundle, snapshot_json, now_ms)),
+    )
+}
+
 /// Personalized lexical coverage of a compiled book
 /// (`docs/16-vocabulary-library-notes-graph.md`, §2). The book is the
 /// `book-build` asset; the snapshot is a folded learner state.
@@ -1193,6 +1224,11 @@ impl CoreContext {
             lang,
             seed,
         ))
+    }
+
+    /// Same result as [`kc_measures`].
+    pub fn kc_measures(&self, snapshot_json: &str, now_ms: f64) -> String {
+        export(kc_measures_with(&self.bundle, snapshot_json, now_ms))
     }
 
     /// Same result as [`next_item`].

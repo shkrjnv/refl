@@ -28,10 +28,9 @@ import {
 import type { Locale } from "../i18n";
 import { useTranslation } from "../i18n";
 import type { KcEntry, PrototypeContent } from "../prototype/content";
+import { useKcProgress } from "../prototype/measures";
 import {
-  kcProgress,
   parseLearnerState,
-  retrievability,
   type KcProgress,
 } from "../prototype/progress";
 import {
@@ -46,7 +45,8 @@ export interface GraphScreenProps {
   locale: Locale;
   recordsWriter: RecordStore;
   onStateChange: (stateJson: string) => void;
-  onPractice: (kcId: string) => void;
+  /** Absent until the planner can take a topic (docs/16). */
+  onPractice?: (kcId: string) => void;
   onOpenNotes?: (noteId?: string) => void;
   /** Back to Resources, where the map is opened from. */
   onBack?: () => void;
@@ -129,11 +129,7 @@ export function GraphScreen({
     () => parseRecords(stateJson),
     [stateJson],
   );
-  const now = useMemo(() => Date.now(), [stateJson]);
-  const progress = useMemo(
-    () => kcProgress(content, learner, locale, now),
-    [content, learner, locale, now],
-  );
+  const progress = useKcProgress(content, learner, locale);
   const [mode, setMode] = useState<GraphMode>("layered");
   const [focused, setFocused] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -196,6 +192,7 @@ export function GraphScreen({
             stabilityDays: 0,
             difficulty: 0,
             percent: 0,
+            recall: null,
             lastReview: null,
             due: false,
             level: entry.kc.level,
@@ -723,15 +720,9 @@ export function GraphScreen({
             <div>
               <span>{t("graph-fact-recall")}</span>
               <strong>
-                {selectedState?.card
-                  ? `${Math.round(
-                      retrievability(
-                        selectedState.card.stability,
-                        selectedState.card.last_review,
-                        now,
-                      ) * 100,
-                    )}%`
-                  : "—"}
+                {selectedNode.progress.recall === null
+                  ? "—"
+                  : `${Math.round(selectedNode.progress.recall * 100)}%`}
               </strong>
             </div>
             <div>
@@ -758,9 +749,11 @@ export function GraphScreen({
             ) : null}
           </details>
           <div className="graph-actions">
-            <Button type="button" variant="primary" onClick={() => onPractice(selectedNode.entry.kc.id)}>
-              {t("graph-practice")}
-            </Button>
+            {onPractice ? (
+              <Button type="button" variant="primary" onClick={() => onPractice(selectedNode.entry.kc.id)}>
+                {t("graph-practice")}
+              </Button>
+            ) : null}
             <Button
               type="button"
               variant="secondary"

@@ -12,9 +12,9 @@ import type { StatusTone } from "../components/ui";
 import { useTranslation } from "../i18n";
 import type { ActivitySummary } from "../prototype/activity";
 import type { PrototypeContent } from "../prototype/content";
+import { useKcProgress } from "../prototype/measures";
 import {
   dueCount,
-  kcProgress,
   levelView,
   misconceptionProgress,
   parseLearnerState,
@@ -116,10 +116,7 @@ export function TodayScreen({
   const [duration, setDuration] = useState<(typeof DURATIONS)[number]>(25);
   const [openRule, setOpenRule] = useState<string | null>(null);
   const state = useMemo(() => parseLearnerState(stateJson), [stateJson]);
-  const progress = useMemo(
-    () => kcProgress(content, state, locale),
-    [content, state, locale],
-  );
+  const progress = useKcProgress(content, state, locale);
   const due = dueCount(progress);
   const reviews = totalReviews(progress);
   const weak = weakestKcs(progress);
@@ -334,16 +331,20 @@ export function TodayScreen({
             </StatusMeta>
           </div>
           <div className="level-figure">
-            <strong>{levelPercent}%</strong>
+            <strong>
+              {levelPercent === null ? `${levelMastered} / ${levelTotal}` : `${levelPercent}%`}
+            </strong>
           </div>
-          <ProgressBar
-            value={levelPercent}
-            tone="green"
-            label={t("today-level-progress")}
-          />
+          {levelPercent === null ? null : (
+            <ProgressBar
+              value={levelPercent}
+              tone="green"
+              label={t("today-level-progress")}
+            />
+          )}
           <p className="bento-note">
             {levelTotal === 0
-              ? level.preA1 && levelPercent > 0
+              ? level.preA1 && levelPercent
                 ? t("level-start-note", {
                     percent: levelPercent,
                     next: nextLevel,

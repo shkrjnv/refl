@@ -27,6 +27,7 @@ vi.mock("./worker/client", async (importActual) => {
     CoreWorkerClient: class {
       readonly updates = new actual.SessionUpdateGate();
       coreInfo = async () => ({ core_version: "1.0.0", fold_version: "f" });
+      kcMeasures = async () => ({ kcs: {} });
       foldState = async () => ({ stale: false });
       terminate = () => undefined;
     },
