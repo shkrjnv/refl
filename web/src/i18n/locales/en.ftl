@@ -987,7 +987,7 @@ reader-page-next = Next page
 reader-next-chapter = Next chapter
 
 # The daily magazine (docs/16, «Журнал»)
-magazine-note = New articles in English every day. They come from open sources, and nobody at refl has checked them.
+magazine-note = A new issue every day. The articles come from open sources, and nobody at refl has checked them.
 magazine-article = · { $section } · { $source } · { $minutes } min
 magazine-open = Read the issue
 magazine-unavailable = The magazine can't be loaded. Check the connection; issues you have opened stay on the device.

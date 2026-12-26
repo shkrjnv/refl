@@ -105,6 +105,7 @@ Issues `book.magazine-<date>` are made every day by `tools/magazine` and live in
 | Source | Licence | Terms |
 | --- | --- | --- |
 | [Frontiers for Young Minds](https://kids.frontiersin.org), new articles | CC BY 4.0, checked on every page | as above |
+| [VOA Learning English](https://learningenglish.voanews.com/p/6861.html), the articles of `tools/magazine/voa.tsv` | public domain | credit to learningenglish.voanews.com; texts of news agencies are not VOA's, so an article that names one is left out |
 | [Global Voices](https://globalvoices.org/about/global-voices-attribution-policy/), twelve subjects without politics | CC BY 3.0 | the author, a link to the original and the licence; pictures have other owners and are left out |
 
 - Changes: pictures, captions, lists and editors' notes are left out. The other words are the authors'.

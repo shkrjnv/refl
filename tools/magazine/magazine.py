@@ -5,9 +5,9 @@ Usage: magazine.py <published folder> [--date YYYY-MM-DD] [--bundle <bundle.json
                    [--sources <sources.json>] [--book-build <binary>]
 
 The folder is a checkout of the branch `magazine`: `index.json` and one compiled
-book per issue. A run picks up to four new articles from different sections,
+book per issue. A run picks up to four articles (see `choose`),
 checks length, difficulty and subject, compiles them with `book-build` like any
-other book and updates the index. A day without suitable articles has no issue.
+other book and updates the index. A day without suitable articles fails, so that the owner hears of it.
 Nobody reads the articles before a learner does, so the checks are strict and
 the app says that the text is not reviewed (docs/16, «Журнал»).
 """
@@ -33,6 +33,10 @@ MAX_AGE = 120  # days since an article came out
 # Share of words outside the A1–B2 catalogue: up to the first number the text
 # is B2, up to the second C1, above it is too hard for the magazine.
 HARD = (0.07, 0.12)
+# Longer sentences than this on average make a text C1 even with easy words.
+LONG = 22
+# Fewer hard words and shorter sentences than this: B1.
+EASY = (0.04, 16)
 CONTENT = "{http://purl.org/rss/1.0/modules/content/}encoded"
 CREATOR = "{http://purl.org/dc/elements/1.1/}creator"
 # Learners start at eight: one word of the first list is enough to leave an
@@ -44,7 +48,7 @@ NEVER = re.compile(
     re.IGNORECASE,
 )
 RARELY = re.compile(
-    r"\b(wars?|kill\w*|murder\w*|violen\w*|weapons?|bomb\w*|attack\w*|protest\w*|elections?|regimes?|dictator\w*|"
+    r"\b(beers?|wines?|vodka|whisk(?:e)?y|nightclubs?|cabarets?|pubs?|wars?|kill\w*|murder\w*|violen\w*|weapons?|bomb\w*|attack\w*|protest\w*|elections?|regimes?|dictator\w*|"
     r"occupation|sanctions|drugs?|alcohol|assault\w*|abus\w*|victims?|corps?es?|shot|shooting|guns?|militar\w*|soldiers?|"
     r"president|ministers?|governments?|parliament|propaganda|refugees?|arrest\w*|prison\w*|jail\w*)\b",
     re.IGNORECASE,
@@ -68,46 +72,54 @@ def fetch(url: str) -> bytes:
 
 
 class Blocks(HTMLParser):
-    """Paragraphs and subheadings of a feed's article, without captions."""
+    """Paragraphs and subheadings of a feed's article, without captions.
+
+    Any text outside the skipped parts is kept, whatever tag holds it: the
+    questions of an interview often stand in a bare `div`, and losing them
+    would leave answers to nothing.
+    """
 
     VOID = {"br", "img", "hr", "input", "wbr", "source", "embed", "col", "area", "track", "link", "meta"}
-    SKIPPED = {"figure", "figcaption", "table", "script", "style", "iframe", "ul", "ol", "aside", "form", "sup"}
+    SKIPPED = {"figure", "figcaption", "table", "script", "style", "iframe", "aside", "form", "sup"}
+
+    BLOCKS = {"p", "h2", "h3", "h4", "h5", "blockquote", "div", "section", "article", "li", "ul", "ol"}
 
     def __init__(self, drop: set[str]) -> None:
         super().__init__(convert_charrefs=True)
         self.drop, self.depth = drop, 0
         self.blocks: list[tuple[str, str]] = []
-        self.tag, self.text = None, ""
+        self.tag, self.text = "p", ""
 
     def handle_starttag(self, tag, attrs):
         if tag in self.VOID:
-            if tag == "br" and self.tag:
+            if tag == "br":
                 self.text += " "
             return
         classes = set((dict(attrs).get("class") or "").split())
         if self.depth or tag in self.SKIPPED or classes & self.drop:
             self.depth += 1
-        elif tag in ("p", "h2", "h3", "h4", "blockquote"):
+        elif tag in self.BLOCKS:
             self.close()
-            self.tag, self.text = ("p" if tag == "blockquote" else tag), ""
+            self.tag = "h2" if tag[0] == "h" else "p"
 
     def handle_endtag(self, tag):
         if tag in self.VOID:
             return
         if self.depth:
             self.depth -= 1
-        elif tag in ("p", "h2", "h3", "h4", "blockquote"):
+        elif tag in self.BLOCKS:
             self.close()
 
     def handle_data(self, data):
-        if self.tag and not self.depth:
+        if not self.depth:
             self.text += data
 
     def close(self):
-        text = " ".join(self.text.split())
-        if self.tag and text:
-            self.blocks.append(("p" if self.tag == "p" else "h2", text))
-        self.tag, self.text = None, ""
+        # A quotation mark after a space would become a sentence of its own.
+        text = re.sub(r"([.!?,]) ([”\"])(?=\s|$)", r"\1\2", " ".join(self.text.split()))
+        if text:
+            self.blocks.append((self.tag, text))
+        self.tag, self.text = "p", ""
 
 
 def without_loose_headings(blocks):
@@ -147,7 +159,7 @@ def from_feed(source: dict, section: dict, seen: set[str], today: datetime.date)
             "credit": f"{authors} ({date.year}). {title}. {source['name']}, {date.day} {date:%B %Y}.",
             "licence": source["licence"],
             "licence_url": source["licence_url"],
-            "changes": "Shortened: without pictures, captions, lists and notes of the editors.",
+            "changes": "Shortened: without pictures, captions and notes of the editors.",
         }
 
 
@@ -180,6 +192,25 @@ def from_frontiers(source: dict, seen: set[str], cache: Path):
             "licence_url": module.LICENSE_URL,
             "changes": module.CHANGES,
         }
+
+
+def from_voa(rows: list[list[str]], seen: set[str], other_than: str | None):
+    """The next articles of the list `voa.tsv`; see voa.py about the source."""
+    import voa
+
+    for url, section, *_ in rows:
+        if url in seen or section == other_than:
+            continue
+        article = voa.article(url, fetch(url).decode("utf-8"))
+        if article is None:
+            print(f"  left out: {url} (the page has changed)")
+            continue
+        yield article
+
+
+def voa_rows() -> list[list[str]]:
+    lines = Path(__file__).with_name("voa.tsv").read_text(encoding="utf-8").splitlines()
+    return [line.split("\t") for line in lines if line and not line.startswith("#")]
 
 
 def catalogue() -> set[str]:
@@ -235,26 +266,39 @@ def refusal(article: dict, known: set[str]) -> str | None:
     share = hard_share(text, known)
     if share > HARD[1]:
         return f"too hard: {share:.0%} of the words are above B2"
-    article["level"] = "B2" if share <= HARD[0] else "C1"
+    sentences = len(re.findall(r"[.!?][”\"’)]*(?:\s|$)", text))
+    length = count / max(sentences, 1)
+    if share <= EASY[0] and length <= EASY[1]:
+        article["level"] = "B1"
+    else:
+        article["level"] = "B2" if share <= HARD[0] and length <= LONG else "C1"
     article["words"] = count
     return None
 
 
 def choose(sources: dict, seen: set[str], known: set[str], today: datetime.date, cache: Path) -> list[dict]:
-    """One article a section, the sections in turn: tomorrow starts where today ended."""
+    """Two easy articles from the archive of VOA on different subjects, one by
+    scientists and one from the feeds, whose sections take turns. What a source
+    can't give, VOA gives."""
     makers = [
         (f"{feed['name']}, {section['section']['en']}", lambda f=feed, s=section: from_feed(f, s, seen, today))
         for feed in sources["feeds"]
         for section in feed["sections"]
     ]
-    start = today.toordinal() * (ARTICLES - 1) % max(len(makers), 1)
-    makers = makers[start:] + makers[:start]
-    makers.insert(0, (sources["frontiers"]["name"], lambda: from_frontiers(sources["frontiers"], seen, cache)))
+    start = today.toordinal() % max(len(makers), 1)
+    feeds = makers[start:] + makers[:start]
+    rows = voa_rows()
+    last: list[str | None] = [None]
+    archive = ("VOA Learning English", lambda: from_voa(rows, seen, last[0]))
+    science = (sources["frontiers"]["name"], lambda: from_frontiers(sources["frontiers"], seen, cache))
+    makers = [archive, archive, science, *feeds, archive, archive]
     chosen: list[dict] = []
     failed = 0
     for name, make in makers:
         if len(chosen) == ARTICLES:
             break
+        if (name, make) in feeds and any(a["source"] not in ("VOA Learning English", sources["frontiers"]["name"]) for a in chosen):
+            continue
         try:
             for article in make():
                 why = refusal(article, known)
@@ -262,6 +306,8 @@ def choose(sources: dict, seen: set[str], known: set[str], today: datetime.date,
                     print(f"  left out: {article['title']} ({why})")
                     continue
                 print(f"{name}: {article['title']}, {article['words']} words, {article['level']}")
+                article["source"] = name.split(",")[0]
+                last[0] = article["section"]["en"]
                 chosen.append(article)
                 # The same article may stand in two sections.
                 seen.add(article["url"])
@@ -286,7 +332,8 @@ def manifest(issue: str, today: datetime.date, articles: list[dict], folder: Pat
         "uz": f"Jurnal, {today.year}-yil {today.day}-{MONTHS_UZ[today.month - 1]}",
     }
     names = lambda t: "{ " + ", ".join(f"{l} = {quoted(t[l])}" for l in ("en", "ru", "uz")) + " }"
-    level = "C1" if all(a["level"] == "C1" for a in articles) else "B2"
+    # The middle one: an issue has texts of different difficulty.
+    level = sorted(a["level"] for a in articles)[(len(articles) - 1) // 2]
     out = ["{", f"  id = {quoted(issue)},", f"  title = {names(title)},", f'  level = "{level}",', '  license = "cc-by",',
            f"  source = {quoted(', '.join(dict.fromkeys(a['source'] for a in articles)))},", "  chapters = ["]
     for n, a in enumerate(articles, 1):
@@ -297,6 +344,16 @@ def manifest(issue: str, today: datetime.date, articles: list[dict], folder: Pat
                 f"        license = {quoted(a['licence'])},", f"        license_url = {quoted(a['licence_url'])},",
                 f"        changes = {quoted(a['changes'])},", "      },", "    },"]
     (folder / "book.ncl").write_text("\n".join(out + ["  ],", "}", ""]), encoding="utf-8")
+
+
+def compiled(issue: str, today: datetime.date, articles: list[dict], book_build: str, bundle: Path) -> bytes:
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        manifest(issue, today, articles, work / "books/issue")
+        subprocess.run([book_build, str(work / "books"), "--out", str(work / "out"), "--bundle", str(bundle),
+                        "--third-party", str(ROOT / "THIRD_PARTY.md"), "--content-license", str(ROOT / "content/LICENSE"),
+                        "--lock", str(work / "versions.lock"), "--relock"], check=True, stdout=subprocess.DEVNULL)
+        return (work / "out" / f"{issue}.json").read_bytes()
 
 
 def main() -> None:
@@ -316,33 +373,33 @@ def main() -> None:
         print(f"{issue} is already out")
         return
     sources = json.loads(args.sources.read_text(encoding="utf-8"))
-    with tempfile.TemporaryDirectory() as tmp:
-        work = Path(tmp)
-        (work / "cache").mkdir()
-        articles = choose(sources, set(index["seen"]), catalogue(), args.date, work / "cache")
-        if not articles:
-            print("nothing new today, no issue")
-            return
-        for a in articles:
-            a["source"] = "Frontiers for Young Minds" if "10.3389" in a["url"] else next(
-                f["name"] for f in sources["feeds"] if a["url"].startswith(f["site"]))
-        manifest(issue, args.date, articles, work / "books/issue")
-        subprocess.run([args.book_build, str(work / "books"), "--out", str(work / "out"), "--bundle", str(args.bundle),
-                        "--third-party", str(ROOT / "THIRD_PARTY.md"), "--content-license", str(ROOT / "content/LICENSE"),
-                        "--lock", str(work / "versions.lock"), "--relock"], check=True)
-        compiled = (work / "out" / f"{issue}.json").read_bytes()
-    book = json.loads(compiled)
+    with tempfile.TemporaryDirectory() as cache:
+        chosen = choose(sources, set(index["seen"]), catalogue(), args.date, Path(cache))
+    # Each article alone first: one that the reader can't show must not take the
+    # others with it, nor come back tomorrow.
+    articles, broken = [], []
+    for article in chosen:
+        try:
+            compiled(issue, args.date, [article], args.book_build, args.bundle)
+            articles.append(article)
+        except subprocess.CalledProcessError:
+            print(f"::warning::does not compile: {article['url']}")
+            broken.append(article["url"])
+    if not articles:
+        raise SystemExit("nothing for today: see the reasons above")
+    data = compiled(issue, args.date, articles, args.book_build, args.bundle)
+    book = json.loads(data)
     name = f"{issue}.{book['version'][:12]}.json"
-    (args.published / name).write_bytes(compiled)
+    (args.published / name).write_bytes(data)
     index["issues"].insert(0, {
-        "id": issue, "date": str(args.date), "file": name, "version": book["version"], "bytes": len(compiled),
+        "id": issue, "date": str(args.date), "file": name, "version": book["version"], "bytes": len(data),
         "level": book["level"], "title": book["title"],
         "articles": [{k: a[k] for k in ("title", "section", "source", "level", "words")} for a in articles],
     })
     for old in index["issues"][KEPT:]:
         (args.published / old["file"]).unlink(missing_ok=True)
     index["issues"] = index["issues"][:KEPT]
-    index["seen"] = [a["url"] for a in articles] + index["seen"]
+    index["seen"] = [a["url"] for a in articles] + broken + index["seen"]
     index_path.write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{name}: {len(articles)} articles")
 

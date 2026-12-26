@@ -178,7 +178,7 @@ unless `just book-relock` is run explicitly.
   (Frontiers for Young Minds, CC BY 4.0), imported by `tools/articles-import`;
   the reader shows the credit after each text. No questions yet.
 - The daily magazine (`tools/magazine`, `.github/workflows/magazine.yml`, the
-  branch `magazine`): up to four openly licensed articles a day, chosen by
+  branch `magazine`): four open articles a day, chosen by
   rules and not reviewed, shown in their own tab of the library with a notice.
 - Every other learner-facing text remains review-gated: draft KCs do not enter a
   session, and only reviewed explanations appear in the library.
