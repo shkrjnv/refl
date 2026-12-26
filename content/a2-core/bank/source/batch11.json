@@ -1,0 +1,4318 @@
+[
+ {
+  "topic": "en.gram.conditional.third",
+  "group": "conditional-third",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.third.would-in-if",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": false,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.6
+    },
+    "title": {
+     "en": "Would have after if or wish",
+     "ru": "Would have после if или wish",
+     "uz": "If yoki wish dan keyin would have"
+    },
+    "micro": {
+     "en": "After *if* and *wish* we use *had*, and *would* stays in the other part.",
+     "ru": "После *if* и *wish* ставим *had*, а *would* остаётся в другой части.",
+     "uz": "*If* va *wish* dan keyin *had* keladi, *would* esa boshqa qismda qoladi."
+    },
+    "affects": [
+     "en.gram.conditional.third",
+     "en.gram.conditional.mixed",
+     "en.gram.conditional.wish-past"
+    ]
+   },
+   {
+    "id": "en.mis.third.present-unreal",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "The form for now instead of the past",
+     "ru": "Форма для настоящего вместо прошлого",
+     "uz": "Oʻtmish oʻrnida hozirgi shakl"
+    },
+    "micro": {
+     "en": "It is about the past, so *would **have** done*, not *would do*.",
+     "ru": "Речь о прошлом, поэтому *would **have** done*, а не *would do*.",
+     "uz": "Gap oʻtmish haqida, shuning uchun *would do* emas, *would **have** done*."
+    },
+    "affects": [
+     "en.gram.conditional.third",
+     "en.gram.conditional.mixed"
+    ]
+   },
+   {
+    "id": "en.mis.third.same-as-fact",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "The fact isn't turned round",
+     "ru": "Факт не перевёрнут",
+     "uz": "Haqiqat teskari qilinmagan"
+    },
+    "micro": {
+     "en": "The sentence imagines the opposite of what happened.",
+     "ru": "Фраза представляет обратное тому, что случилось.",
+     "uz": "Gap boʻlgan narsaning teskarisini tasavvur qiladi."
+    },
+    "affects": [
+     "en.gram.conditional.third",
+     "en.gram.conditional.wish-past",
+     "en.gram.conditional.mixed"
+    ]
+   },
+   {
+    "id": "en.mis.perfect-modal.base-after-have",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "The first form after have",
+     "ru": "Первая форма после have",
+     "uz": "Have dan keyin birinchi shakl"
+    },
+    "micro": {
+     "en": "After *have* comes the third form: *would have **gone***.",
+     "ru": "После *have* идёт третья форма: *would have **gone***.",
+     "uz": "*Have* dan keyin uchinchi shakl keladi: *would have **gone***."
+    },
+    "affects": [
+     "en.gram.conditional.third",
+     "en.gram.conditional.wish-past",
+     "en.gram.modal.should-have",
+     "en.gram.modal.must-cant-have"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "conditional-third.if",
+    "difficulty": 1,
+    "stimulus": "We got lost because we had no map. If we ___ a map, we wouldn't have got lost.",
+    "answer": "had taken",
+    "options": [
+     {
+      "text": "would have taken",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "text": "hadn't taken",
+      "misconception": "en.mis.third.same-as-fact"
+     },
+     {
+      "text": "had take",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "What really happened? Turn it round and step back once more.",
+     "ru": "Что было на самом деле? Переверните это и сделайте ещё шаг назад во времени.",
+     "uz": "Aslida nima boʻldi? Uni teskari qiling va zamonda yana bir qadam orqaga qayting."
+    },
+    "why": {
+     "en": "An imagined past after if takes had and the third form: If we had taken a map, we wouldn't have got lost.",
+     "ru": "Воображаемое прошлое после *if* — это *had* и третья форма: *If we had taken a map, we wouldn't have got lost.*",
+     "uz": "*If* dan keyin tasavvurdagi oʻtmish — *had* va uchinchi shakl: *If we had taken a map, we wouldn't have got lost.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "conditional-third.then",
+    "difficulty": 1,
+    "stimulus": "You didn't tell me about the concert! I ___ with you.",
+    "answer": "would have gone",
+    "options": [
+     {
+      "text": "would go",
+      "misconception": "en.mis.third.present-unreal"
+     },
+     {
+      "text": "wouldn't have gone",
+      "misconception": "en.mis.third.same-as-fact"
+     },
+     {
+      "text": "would have go",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "Can it still happen, or is it too late?",
+     "ru": "Это ещё может случиться или уже поздно?",
+     "uz": "Bu hali boʻlishi mumkinmi yoki kech boʻldimi?"
+    },
+    "why": {
+     "en": "It is too late, so would have and the third form: I would have gone with you.",
+     "ru": "Уже поздно, поэтому *would have* и третья форма: *I would have gone with you.*",
+     "uz": "Endi kech, shuning uchun *would have* va uchinchi shakl: *I would have gone with you.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "conditional-third.if",
+    "difficulty": 1,
+    "stimulus": "The soup was cold. If you ___ home on time, it would have been hot.",
+    "answer": "had come",
+    "options": [
+     {
+      "text": "would have come",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "text": "hadn't come",
+      "misconception": "en.mis.third.same-as-fact"
+     },
+     {
+      "text": "had came",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "What really happened? Turn it round and step back once more.",
+     "ru": "Что было на самом деле? Переверните это и сделайте ещё шаг назад во времени.",
+     "uz": "Aslida nima boʻldi? Uni teskari qiling va zamonda yana bir qadam orqaga qayting."
+    },
+    "why": {
+     "en": "An imagined past after if takes had and the third form: If you had come home on time, it would have been hot.",
+     "ru": "Воображаемое прошлое после *if* — это *had* и третья форма: *If you had come home on time, it would have been hot.*",
+     "uz": "*If* dan keyin tasavvurdagi oʻtmish — *had* va uchinchi shakl: *If you had come home on time, it would have been hot.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "conditional-third.then",
+    "difficulty": 2,
+    "stimulus": "Nodir was driving slowly. If he had been driving fast, he ___ the dog.",
+    "answer": "would have hit",
+    "options": [
+     {
+      "text": "would hit",
+      "misconception": "en.mis.third.present-unreal"
+     },
+     {
+      "text": "wouldn't have hit",
+      "misconception": "en.mis.third.same-as-fact"
+     },
+     {
+      "text": "will have hit",
+      "misconception": null
+     }
+    ],
+    "hint": {
+     "en": "Can it still happen, or is it too late?",
+     "ru": "Это ещё может случиться или уже поздно?",
+     "uz": "Bu hali boʻlishi mumkinmi yoki kech boʻldimi?"
+    },
+    "why": {
+     "en": "It is too late, so would have and the third form: If he had been driving fast, he would have hit the dog.",
+     "ru": "Уже поздно, поэтому *would have* и третья форма: *If he had been driving fast, he would have hit the dog.*",
+     "uz": "Endi kech, shuning uchun *would have* va uchinchi shakl: *If he had been driving fast, he would have hit the dog.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "conditional-third.if",
+    "difficulty": 2,
+    "stimulus": "I only passed the exam because you helped me. I would have failed if you ___ me.",
+    "answer": "hadn't helped",
+    "options": [
+     {
+      "text": "wouldn't have helped",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "text": "had helped",
+      "misconception": "en.mis.third.same-as-fact"
+     },
+     {
+      "text": "hadn't help",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "What really happened? Turn it round and step back once more.",
+     "ru": "Что было на самом деле? Переверните это и сделайте ещё шаг назад во времени.",
+     "uz": "Aslida nima boʻldi? Uni teskari qiling va zamonda yana bir qadam orqaga qayting."
+    },
+    "why": {
+     "en": "An imagined past after if takes had and the third form: I would have failed if you hadn't helped me.",
+     "ru": "Воображаемое прошлое после *if* — это *had* и третья форма: *I would have failed if you hadn't helped me.*",
+     "uz": "*If* dan keyin tasavvurdagi oʻtmish — *had* va uchinchi shakl: *I would have failed if you hadn't helped me.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "conditional-third.then",
+    "difficulty": 2,
+    "stimulus": "We left early, so we saw the start. If we had left at six, we ___ it.",
+    "answer": "would have missed",
+    "options": [
+     {
+      "text": "would miss",
+      "misconception": "en.mis.third.present-unreal"
+     },
+     {
+      "text": "wouldn't have missed",
+      "misconception": "en.mis.third.same-as-fact"
+     },
+     {
+      "text": "would have miss",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "Can it still happen, or is it too late?",
+     "ru": "Это ещё может случиться или уже поздно?",
+     "uz": "Bu hali boʻlishi mumkinmi yoki kech boʻldimi?"
+    },
+    "why": {
+     "en": "It is too late, so would have and the third form: If we had left at six, we would have missed it.",
+     "ru": "Уже поздно, поэтому *would have* и третья форма: *If we had left at six, we would have missed it.*",
+     "uz": "Endi kech, shuning uchun *would have* va uchinchi shakl: *If we had left at six, we would have missed it.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "conditional-third.if",
+    "difficulty": 1,
+    "stimulus": "If you had ask me yesterday, I would have helped.",
+    "answer": "had ask",
+    "options": [
+     {
+      "text": "me yesterday",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     },
+     {
+      "text": "I would have helped",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "What really happened? Turn it round and step back once more.",
+     "ru": "Что было на самом деле? Переверните это и сделайте ещё шаг назад во времени.",
+     "uz": "Aslida nima boʻldi? Uni teskari qiling va zamonda yana bir qadam orqaga qayting."
+    },
+    "why": {
+     "en": "An imagined past after if takes had and the third form: If you had asked me yesterday, I would have helped.",
+     "ru": "Воображаемое прошлое после *if* — это *had* и третья форма: *If you had asked me yesterday, I would have helped.*",
+     "uz": "*If* dan keyin tasavvurdagi oʻtmish — *had* va uchinchi shakl: *If you had asked me yesterday, I would have helped.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "conditional-third.then",
+    "difficulty": 1,
+    "stimulus": "If the shop had been open last night, I would buy some bread.",
+    "answer": "would buy",
+    "options": [
+     {
+      "text": "the shop",
+      "misconception": "en.mis.third.present-unreal"
+     },
+     {
+      "text": "last night",
+      "misconception": "en.mis.third.present-unreal"
+     },
+     {
+      "text": "some bread",
+      "misconception": "en.mis.third.present-unreal"
+     }
+    ],
+    "hint": {
+     "en": "Can it still happen, or is it too late?",
+     "ru": "Это ещё может случиться или уже поздно?",
+     "uz": "Bu hali boʻlishi mumkinmi yoki kech boʻldimi?"
+    },
+    "why": {
+     "en": "It is too late, so would have and the third form: If the shop had been open last night, I would have bought some bread.",
+     "ru": "Уже поздно, поэтому *would have* и третья форма: *If the shop had been open last night, I would have bought some bread.*",
+     "uz": "Endi kech, shuning uchun *would have* va uchinchi shakl: *If the shop had been open last night, I would have bought some bread.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "conditional-third.if",
+    "difficulty": 2,
+    "stimulus": "I wouldn't have been so tired yesterday if I would slept better.",
+    "answer": "would slept",
+    "options": [
+     {
+      "text": "so tired yesterday",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "text": "better",
+      "misconception": "en.mis.third.would-in-if"
+     }
+    ],
+    "hint": {
+     "en": "What really happened? Turn it round and step back once more.",
+     "ru": "Что было на самом деле? Переверните это и сделайте ещё шаг назад во времени.",
+     "uz": "Aslida nima boʻldi? Uni teskari qiling va zamonda yana bir qadam orqaga qayting."
+    },
+    "why": {
+     "en": "An imagined past after if takes had and the third form: I wouldn't have been so tired yesterday if I had slept better.",
+     "ru": "Воображаемое прошлое после *if* — это *had* и третья форма: *I wouldn't have been so tired yesterday if I had slept better.*",
+     "uz": "*If* dan keyin tasavvurdagi oʻtmish — *had* va uchinchi shakl: *I wouldn't have been so tired yesterday if I had slept better.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "conditional-third.then",
+    "difficulty": 2,
+    "stimulus": "She would have call you last week if she hadn't lost her phone.",
+    "answer": "have call",
+    "options": [
+     {
+      "text": "last week",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     },
+     {
+      "text": "lost her phone",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "Can it still happen, or is it too late?",
+     "ru": "Это ещё может случиться или уже поздно?",
+     "uz": "Bu hali boʻlishi mumkinmi yoki kech boʻldimi?"
+    },
+    "why": {
+     "en": "It is too late, so would have and the third form: She would have called you last week if she hadn't lost her phone.",
+     "ru": "Уже поздно, поэтому *would have* и третья форма: *She would have called you last week if she hadn't lost her phone.*",
+     "uz": "Endi kech, shuning uchun *would have* va uchinchi shakl: *She would have called you last week if she hadn't lost her phone.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-third.if",
+    "difficulty": 1,
+    "stimulus": "Were you on that train too? If I ___ (see) you, we could have sat together.",
+    "answer": "had seen",
+    "accepted": [
+     "had seen",
+     "'d seen"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "would have seen",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "pattern": "hadn't seen",
+      "misconception": "en.mis.third.same-as-fact"
+     },
+     {
+      "pattern": "had saw",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "What really happened? Turn it round and step back once more.",
+     "ru": "Что было на самом деле? Переверните это и сделайте ещё шаг назад во времени.",
+     "uz": "Aslida nima boʻldi? Uni teskari qiling va zamonda yana bir qadam orqaga qayting."
+    },
+    "why": {
+     "en": "An imagined past after if takes had and the third form: If I had seen you, we could have sat together.",
+     "ru": "Воображаемое прошлое после *if* — это *had* и третья форма: *If I had seen you, we could have sat together.*",
+     "uz": "*If* dan keyin tasavvurdagi oʻtmish — *had* va uchinchi shakl: *If I had seen you, we could have sat together.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-third.if",
+    "difficulty": 1,
+    "stimulus": "It rained all day on Sunday. If it ___ (not / rain), we would have gone to the park.",
+    "answer": "hadn't rained",
+    "accepted": [
+     "hadn't rained",
+     "had not rained"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "wouldn't have rained",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "pattern": "had rained",
+      "misconception": "en.mis.third.same-as-fact"
+     },
+     {
+      "pattern": "hadn't rain",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "What really happened? Turn it round and step back once more.",
+     "ru": "Что было на самом деле? Переверните это и сделайте ещё шаг назад во времени.",
+     "uz": "Aslida nima boʻldi? Uni teskari qiling va zamonda yana bir qadam orqaga qayting."
+    },
+    "why": {
+     "en": "An imagined past after if takes had and the third form: If it hadn't rained, we would have gone to the park.",
+     "ru": "Воображаемое прошлое после *if* — это *had* и третья форма: *If it hadn't rained, we would have gone to the park.*",
+     "uz": "*If* dan keyin tasavvurdagi oʻtmish — *had* va uchinchi shakl: *If it hadn't rained, we would have gone to the park.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-third.if",
+    "difficulty": 2,
+    "stimulus": "They lost the match, but it was close. If they ___ (score) one more goal, they would have won.",
+    "answer": "had scored",
+    "accepted": [
+     "had scored",
+     "'d scored"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "would have scored",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "pattern": "hadn't scored",
+      "misconception": "en.mis.third.same-as-fact"
+     },
+     {
+      "pattern": "had score",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "What really happened? Turn it round and step back once more.",
+     "ru": "Что было на самом деле? Переверните это и сделайте ещё шаг назад во времени.",
+     "uz": "Aslida nima boʻldi? Uni teskari qiling va zamonda yana bir qadam orqaga qayting."
+    },
+    "why": {
+     "en": "An imagined past after if takes had and the third form: If they had scored one more goal, they would have won.",
+     "ru": "Воображаемое прошлое после *if* — это *had* и третья форма: *If they had scored one more goal, they would have won.*",
+     "uz": "*If* dan keyin tasavvurdagi oʻtmish — *had* va uchinchi shakl: *If they had scored one more goal, they would have won.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-third.if",
+    "difficulty": 2,
+    "stimulus": "Luckily Malika was wearing a helmet. If she ___ (not / wear) one, she would have hurt her head.",
+    "answer": "hadn't worn",
+    "accepted": [
+     "hadn't worn",
+     "had not worn",
+     "hadn't been wearing",
+     "had not been wearing"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "wouldn't have worn",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "pattern": "had worn",
+      "misconception": "en.mis.third.same-as-fact"
+     },
+     {
+      "pattern": "hadn't wear",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "What really happened? Turn it round and step back once more.",
+     "ru": "Что было на самом деле? Переверните это и сделайте ещё шаг назад во времени.",
+     "uz": "Aslida nima boʻldi? Uni teskari qiling va zamonda yana bir qadam orqaga qayting."
+    },
+    "why": {
+     "en": "An imagined past after if takes had and the third form: If she hadn't worn one, she would have hurt her head.",
+     "ru": "Воображаемое прошлое после *if* — это *had* и третья форма: *If she hadn't worn one, she would have hurt her head.*",
+     "uz": "*If* dan keyin tasavvurdagi oʻtmish — *had* va uchinchi shakl: *If she hadn't worn one, she would have hurt her head.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-third.if",
+    "difficulty": 2,
+    "stimulus": "We were late because the bus broke down. We would have arrived at nine if it ___ (not / break) down.",
+    "answer": "hadn't broken",
+    "accepted": [
+     "hadn't broken",
+     "had not broken"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "wouldn't have broken",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "pattern": "had broken",
+      "misconception": "en.mis.third.same-as-fact"
+     },
+     {
+      "pattern": "hadn't broke",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "What really happened? Turn it round and step back once more.",
+     "ru": "Что было на самом деле? Переверните это и сделайте ещё шаг назад во времени.",
+     "uz": "Aslida nima boʻldi? Uni teskari qiling va zamonda yana bir qadam orqaga qayting."
+    },
+    "why": {
+     "en": "An imagined past after if takes had and the third form: We would have arrived at nine if it hadn't broken down.",
+     "ru": "Воображаемое прошлое после *if* — это *had* и третья форма: *We would have arrived at nine if it hadn't broken down.*",
+     "uz": "*If* dan keyin tasavvurdagi oʻtmish — *had* va uchinchi shakl: *We would have arrived at nine if it hadn't broken down.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-third.then",
+    "difficulty": 1,
+    "stimulus": "The cake was too sweet. If you had used less sugar, it ___ (be) perfect.",
+    "answer": "would have been",
+    "accepted": [
+     "would have been",
+     "'d have been"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "would be",
+      "misconception": "en.mis.third.present-unreal"
+     },
+     {
+      "pattern": "wouldn't have been",
+      "misconception": "en.mis.third.same-as-fact"
+     },
+     {
+      "pattern": "would have be",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "Can it still happen, or is it too late?",
+     "ru": "Это ещё может случиться или уже поздно?",
+     "uz": "Bu hali boʻlishi mumkinmi yoki kech boʻldimi?"
+    },
+    "why": {
+     "en": "It is too late, so would have and the third form: If you had used less sugar, it would have been perfect.",
+     "ru": "Уже поздно, поэтому *would have* и третья форма: *If you had used less sugar, it would have been perfect.*",
+     "uz": "Endi kech, shuning uchun *would have* va uchinchi shakl: *If you had used less sugar, it would have been perfect.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-third.then",
+    "difficulty": 1,
+    "stimulus": "I didn't know it was your birthday. If I had known, I ___ (buy) you a present.",
+    "answer": "would have bought",
+    "accepted": [
+     "would have bought",
+     "'d have bought"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "would buy",
+      "misconception": "en.mis.third.present-unreal"
+     },
+     {
+      "pattern": "wouldn't have bought",
+      "misconception": "en.mis.third.same-as-fact"
+     },
+     {
+      "pattern": "would have buy",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "Can it still happen, or is it too late?",
+     "ru": "Это ещё может случиться или уже поздно?",
+     "uz": "Bu hali boʻlishi mumkinmi yoki kech boʻldimi?"
+    },
+    "why": {
+     "en": "It is too late, so would have and the third form: If I had known, I would have bought you a present.",
+     "ru": "Уже поздно, поэтому *would have* и третья форма: *If I had known, I would have bought you a present.*",
+     "uz": "Endi kech, shuning uchun *would have* va uchinchi shakl: *If I had known, I would have bought you a present.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-third.then",
+    "difficulty": 2,
+    "stimulus": "We took a taxi. If we had walked, we ___ (not / catch) the train.",
+    "answer": "wouldn't have caught",
+    "accepted": [
+     "wouldn't have caught",
+     "would not have caught"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "wouldn't catch",
+      "misconception": "en.mis.third.present-unreal"
+     },
+     {
+      "pattern": "would have caught",
+      "misconception": "en.mis.third.same-as-fact"
+     },
+     {
+      "pattern": "wouldn't have catch",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "Can it still happen, or is it too late?",
+     "ru": "Это ещё может случиться или уже поздно?",
+     "uz": "Bu hali boʻlishi mumkinmi yoki kech boʻldimi?"
+    },
+    "why": {
+     "en": "It is too late, so would have and the third form: If we had walked, we wouldn't have caught the train.",
+     "ru": "Уже поздно, поэтому *would have* и третья форма: *If we had walked, we wouldn't have caught the train.*",
+     "uz": "Endi kech, shuning uchun *would have* va uchinchi shakl: *If we had walked, we wouldn't have caught the train.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-third.then",
+    "difficulty": 2,
+    "stimulus": "Aziz ate the fish and was ill all night. If he had eaten the chicken, he ___ (not / be) ill.",
+    "answer": "wouldn't have been",
+    "accepted": [
+     "wouldn't have been",
+     "would not have been"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "wouldn't be",
+      "misconception": "en.mis.third.present-unreal"
+     },
+     {
+      "pattern": "would have been",
+      "misconception": "en.mis.third.same-as-fact"
+     },
+     {
+      "pattern": "wouldn't have be",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "Can it still happen, or is it too late?",
+     "ru": "Это ещё может случиться или уже поздно?",
+     "uz": "Bu hali boʻlishi mumkinmi yoki kech boʻldimi?"
+    },
+    "why": {
+     "en": "It is too late, so would have and the third form: If he had eaten the chicken, he wouldn't have been ill.",
+     "ru": "Уже поздно, поэтому *would have* и третья форма: *If he had eaten the chicken, he wouldn't have been ill.*",
+     "uz": "Endi kech, shuning uchun *would have* va uchinchi shakl: *If he had eaten the chicken, he wouldn't have been ill.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-third.then",
+    "difficulty": 2,
+    "stimulus": "They bought the house in 2010. Ten years later it ___ (cost) them twice as much.",
+    "answer": "would have cost",
+    "accepted": [
+     "would have cost",
+     "'d have cost"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "would cost",
+      "misconception": "en.mis.third.present-unreal"
+     },
+     {
+      "pattern": "wouldn't have cost",
+      "misconception": "en.mis.third.same-as-fact"
+     }
+    ],
+    "hint": {
+     "en": "Can it still happen, or is it too late?",
+     "ru": "Это ещё может случиться или уже поздно?",
+     "uz": "Bu hali boʻlishi mumkinmi yoki kech boʻldimi?"
+    },
+    "why": {
+     "en": "It is too late, so would have and the third form: Ten years later it would have cost them twice as much.",
+     "ru": "Уже поздно, поэтому *would have* и третья форма: *Ten years later it would have cost them twice as much.*",
+     "uz": "Endi kech, shuning uchun *would have* va uchinchi shakl: *Ten years later it would have cost them twice as much.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.conditional.mixed",
+  "group": "conditional-mixed",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.mixed.have-for-now",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "Would have about now",
+     "ru": "Would have о настоящем",
+     "uz": "Hozir haqida would have"
+    },
+    "micro": {
+     "en": "The result is here now, so *would be*, without *have*.",
+     "ru": "Результат сейчас, поэтому *would be*, без *have*.",
+     "uz": "Natija hozir, shuning uchun *have* siz *would be*."
+    },
+    "affects": [
+     "en.gram.conditional.mixed"
+    ]
+   },
+   {
+    "id": "en.mis.mixed.past-simple-cause",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "One step back for a past cause",
+     "ru": "Один шаг назад для причины в прошлом",
+     "uz": "Oʻtmishdagi sabab uchun bir qadam"
+    },
+    "micro": {
+     "en": "The cause is in the past, so *had* and the third form.",
+     "ru": "Причина в прошлом, поэтому *had* и третья форма.",
+     "uz": "Sabab oʻtmishda, shuning uchun *had* va uchinchi shakl."
+    },
+    "affects": [
+     "en.gram.conditional.mixed"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "conditional-mixed.result",
+    "difficulty": 1,
+    "stimulus": "I spent all my money yesterday. If I hadn't spent it, I ___ rich now.",
+    "answer": "would be",
+    "options": [
+     {
+      "text": "would have been",
+      "misconception": "en.mis.mixed.have-for-now"
+     },
+     {
+      "text": "wouldn't be",
+      "misconception": "en.mis.third.same-as-fact"
+     },
+     {
+      "text": "will be",
+      "misconception": null
+     }
+    ],
+    "hint": {
+     "en": "When is the result: now or then?",
+     "ru": "Когда результат: сейчас или тогда?",
+     "uz": "Natija qachon: hozirmi yoki oʻshandami?"
+    },
+    "why": {
+     "en": "The result is about now, so would without have: If I hadn't spent it, I would be rich now.",
+     "ru": "Результат сейчас, поэтому *would* без *have*: *If I hadn't spent it, I would be rich now.*",
+     "uz": "Natija hozir, shuning uchun *have* siz *would*: *If I hadn't spent it, I would be rich now.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "conditional-mixed.cause",
+    "difficulty": 1,
+    "stimulus": "The museum bores you because you know nothing about it. It would be more interesting now if you ___ the guidebook this morning.",
+    "answer": "had read",
+    "options": [
+     {
+      "text": "would have read",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "text": "hadn't read",
+      "misconception": "en.mis.third.same-as-fact"
+     },
+     {
+      "text": "have read",
+      "misconception": "en.mis.mixed.past-simple-cause"
+     }
+    ],
+    "hint": {
+     "en": "When did the cause happen: now or then?",
+     "ru": "Когда была причина: сейчас или тогда?",
+     "uz": "Sabab qachon boʻlgan: hozirmi yoki oʻshandami?"
+    },
+    "why": {
+     "en": "The cause is in the past, so had and the third form: It would be more interesting now if you had read the guidebook this morning.",
+     "ru": "Причина в прошлом, поэтому *had* и третья форма: *It would be more interesting now if you had read the guidebook this morning.*",
+     "uz": "Sabab oʻtmishda, shuning uchun *had* va uchinchi shakl: *It would be more interesting now if you had read the guidebook this morning.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "conditional-mixed.result",
+    "difficulty": 1,
+    "stimulus": "If we had turned left at the bridge, we ___ at home now.",
+    "answer": "would be",
+    "options": [
+     {
+      "text": "would have been",
+      "misconception": "en.mis.mixed.have-for-now"
+     },
+     {
+      "text": "wouldn't be",
+      "misconception": "en.mis.third.same-as-fact"
+     },
+     {
+      "text": "are",
+      "misconception": null
+     }
+    ],
+    "hint": {
+     "en": "When is the result: now or then?",
+     "ru": "Когда результат: сейчас или тогда?",
+     "uz": "Natija qachon: hozirmi yoki oʻshandami?"
+    },
+    "why": {
+     "en": "The result is about now, so would without have: If we had turned left at the bridge, we would be at home now.",
+     "ru": "Результат сейчас, поэтому *would* без *have*: *If we had turned left at the bridge, we would be at home now.*",
+     "uz": "Natija hozir, shuning uchun *have* siz *would*: *If we had turned left at the bridge, we would be at home now.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "conditional-mixed.time",
+    "difficulty": 2,
+    "stimulus": "If I had gone to bed earlier, I ___ late for school this morning.",
+    "answer": "wouldn't have been",
+    "options": [
+     {
+      "text": "wouldn't be",
+      "misconception": "en.mis.third.present-unreal"
+     },
+     {
+      "text": "would have been",
+      "misconception": "en.mis.third.same-as-fact"
+     },
+     {
+      "text": "won't be",
+      "misconception": null
+     }
+    ],
+    "hint": {
+     "en": "Find the time word in this part.",
+     "ru": "Найдите слово времени в этой части.",
+     "uz": "Shu qismdagi vaqt soʻzini toping."
+    },
+    "why": {
+     "en": "This part is about a finished time, so would have: If I had gone to bed earlier, I wouldn't have been late for school this morning.",
+     "ru": "Эта часть о законченном времени, поэтому *would have*: *If I had gone to bed earlier, I wouldn't have been late for school this morning.*",
+     "uz": "Bu qism tugagan vaqt haqida, shuning uchun *would have*: *If I had gone to bed earlier, I wouldn't have been late for school this morning.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "conditional-mixed.cause",
+    "difficulty": 2,
+    "stimulus": "If my grandparents ___ to Tashkent in 1960, I would live in a village today.",
+    "answer": "hadn't moved",
+    "options": [
+     {
+      "text": "didn't move",
+      "misconception": "en.mis.mixed.past-simple-cause"
+     },
+     {
+      "text": "wouldn't have moved",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "text": "had moved",
+      "misconception": "en.mis.third.same-as-fact"
+     }
+    ],
+    "hint": {
+     "en": "When did the cause happen: now or then?",
+     "ru": "Когда была причина: сейчас или тогда?",
+     "uz": "Sabab qachon boʻlgan: hozirmi yoki oʻshandami?"
+    },
+    "why": {
+     "en": "The cause is in the past, so had and the third form: If my grandparents hadn't moved to Tashkent in 1960, I would live in a village today.",
+     "ru": "Причина в прошлом, поэтому *had* и третья форма: *If my grandparents hadn't moved to Tashkent in 1960, I would live in a village today.*",
+     "uz": "Sabab oʻtmishda, shuning uchun *had* va uchinchi shakl: *If my grandparents hadn't moved to Tashkent in 1960, I would live in a village today.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "conditional-mixed.result",
+    "difficulty": 2,
+    "stimulus": "She learned Korean at school. If she had learned Chinese, she ___ in Beijing now.",
+    "answer": "would work",
+    "options": [
+     {
+      "text": "would have worked",
+      "misconception": "en.mis.mixed.have-for-now"
+     },
+     {
+      "text": "worked",
+      "misconception": null
+     },
+     {
+      "text": "wouldn't work",
+      "misconception": "en.mis.third.same-as-fact"
+     }
+    ],
+    "hint": {
+     "en": "When is the result: now or then?",
+     "ru": "Когда результат: сейчас или тогда?",
+     "uz": "Natija qachon: hozirmi yoki oʻshandami?"
+    },
+    "why": {
+     "en": "The result is about now, so would without have: If she had learned Chinese, she would work in Beijing now.",
+     "ru": "Результат сейчас, поэтому *would* без *have*: *If she had learned Chinese, she would work in Beijing now.*",
+     "uz": "Natija hozir, shuning uchun *have* siz *would*: *If she had learned Chinese, she would work in Beijing now.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "conditional-mixed.result",
+    "difficulty": 1,
+    "stimulus": "If you had taken your medicine yesterday, you would have felt better now.",
+    "answer": "would have felt",
+    "options": [
+     {
+      "text": "your medicine yesterday",
+      "misconception": "en.mis.mixed.have-for-now"
+     },
+     {
+      "text": "better now",
+      "misconception": "en.mis.mixed.have-for-now"
+     }
+    ],
+    "hint": {
+     "en": "When is the result: now or then?",
+     "ru": "Когда результат: сейчас или тогда?",
+     "uz": "Natija qachon: hozirmi yoki oʻshandami?"
+    },
+    "why": {
+     "en": "The result is about now, so would without have: If you had taken your medicine yesterday, you would feel better now.",
+     "ru": "Результат сейчас, поэтому *would* без *have*: *If you had taken your medicine yesterday, you would feel better now.*",
+     "uz": "Natija hozir, shuning uchun *have* siz *would*: *If you had taken your medicine yesterday, you would feel better now.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "conditional-mixed.cause",
+    "difficulty": 2,
+    "stimulus": "I wouldn't be so cold now if I would have brought my jacket.",
+    "answer": "would have brought",
+    "options": [
+     {
+      "text": "so cold now",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "text": "my jacket",
+      "misconception": "en.mis.third.would-in-if"
+     }
+    ],
+    "hint": {
+     "en": "When did the cause happen: now or then?",
+     "ru": "Когда была причина: сейчас или тогда?",
+     "uz": "Sabab qachon boʻlgan: hozirmi yoki oʻshandami?"
+    },
+    "why": {
+     "en": "The cause is in the past, so had and the third form: I wouldn't be so cold now if I had brought my jacket.",
+     "ru": "Причина в прошлом, поэтому *had* и третья форма: *I wouldn't be so cold now if I had brought my jacket.*",
+     "uz": "Sabab oʻtmishda, shuning uchun *had* va uchinchi shakl: *I wouldn't be so cold now if I had brought my jacket.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "conditional-mixed.time",
+    "difficulty": 2,
+    "stimulus": "If he had left at seven this morning, he would catch the first bus.",
+    "answer": "would catch",
+    "options": [
+     {
+      "text": "this morning",
+      "misconception": "en.mis.third.present-unreal"
+     },
+     {
+      "text": "the first bus",
+      "misconception": "en.mis.third.present-unreal"
+     }
+    ],
+    "hint": {
+     "en": "Find the time word in this part.",
+     "ru": "Найдите слово времени в этой части.",
+     "uz": "Shu qismdagi vaqt soʻzini toping."
+    },
+    "why": {
+     "en": "This part is about a finished time, so would have: If he had left at seven this morning, he would have caught the first bus.",
+     "ru": "Эта часть о законченном времени, поэтому *would have*: *If he had left at seven this morning, he would have caught the first bus.*",
+     "uz": "Bu qism tugagan vaqt haqida, shuning uchun *would have*: *If he had left at seven this morning, he would have caught the first bus.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "conditional-mixed.result",
+    "difficulty": 2,
+    "stimulus": "If they hadn't cut down that tree, we would have had some shade today.",
+    "answer": "would have had",
+    "options": [
+     {
+      "text": "that tree",
+      "misconception": "en.mis.mixed.have-for-now"
+     },
+     {
+      "text": "shade today",
+      "misconception": "en.mis.mixed.have-for-now"
+     }
+    ],
+    "hint": {
+     "en": "When is the result: now or then?",
+     "ru": "Когда результат: сейчас или тогда?",
+     "uz": "Natija qachon: hozirmi yoki oʻshandami?"
+    },
+    "why": {
+     "en": "The result is about now, so would without have: If they hadn't cut down that tree, we would have some shade today.",
+     "ru": "Результат сейчас, поэтому *would* без *have*: *If they hadn't cut down that tree, we would have some shade today.*",
+     "uz": "Natija hozir, shuning uchun *have* siz *would*: *If they hadn't cut down that tree, we would have some shade today.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-mixed.result",
+    "difficulty": 1,
+    "stimulus": "We forgot the tent. If we had packed it, we ___ (not / sit) in the rain now.",
+    "answer": "wouldn't be sitting",
+    "accepted": [
+     "wouldn't be sitting",
+     "would not be sitting",
+     "wouldn't sit"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "wouldn't have sat",
+      "misconception": "en.mis.mixed.have-for-now"
+     },
+     {
+      "pattern": "would be sitting",
+      "misconception": "en.mis.third.same-as-fact"
+     }
+    ],
+    "hint": {
+     "en": "When is the result: now or then?",
+     "ru": "Когда результат: сейчас или тогда?",
+     "uz": "Natija qachon: hozirmi yoki oʻshandami?"
+    },
+    "why": {
+     "en": "The result is about now, so would without have: If we had packed it, we wouldn't be sitting in the rain now.",
+     "ru": "Результат сейчас, поэтому *would* без *have*: *If we had packed it, we wouldn't be sitting in the rain now.*",
+     "uz": "Natija hozir, shuning uchun *have* siz *would*: *If we had packed it, we wouldn't be sitting in the rain now.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-mixed.result",
+    "difficulty": 1,
+    "stimulus": "You broke your phone last week. If you hadn't dropped it, it ___ (work) now.",
+    "answer": "would work",
+    "accepted": [
+     "would work",
+     "would be working",
+     "'d work",
+     "'d be working"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "would have worked",
+      "misconception": "en.mis.mixed.have-for-now"
+     },
+     {
+      "pattern": "wouldn't work",
+      "misconception": "en.mis.third.same-as-fact"
+     }
+    ],
+    "hint": {
+     "en": "When is the result: now or then?",
+     "ru": "Когда результат: сейчас или тогда?",
+     "uz": "Natija qachon: hozirmi yoki oʻshandami?"
+    },
+    "why": {
+     "en": "The result is about now, so would without have: If you hadn't dropped it, it would work now.",
+     "ru": "Результат сейчас, поэтому *would* без *have*: *If you hadn't dropped it, it would work now.*",
+     "uz": "Natija hozir, shuning uchun *have* siz *would*: *If you hadn't dropped it, it would work now.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-mixed.result",
+    "difficulty": 2,
+    "stimulus": "If I hadn't lost my keys this morning, I ___ (be) in my warm bed now.",
+    "answer": "would be",
+    "accepted": [
+     "would be",
+     "'d be"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "would have been",
+      "misconception": "en.mis.mixed.have-for-now"
+     },
+     {
+      "pattern": "wouldn't be",
+      "misconception": "en.mis.third.same-as-fact"
+     }
+    ],
+    "hint": {
+     "en": "When is the result: now or then?",
+     "ru": "Когда результат: сейчас или тогда?",
+     "uz": "Natija qachon: hozirmi yoki oʻshandami?"
+    },
+    "why": {
+     "en": "The result is about now, so would without have: If I hadn't lost my keys this morning, I would be in my warm bed now.",
+     "ru": "Результат сейчас, поэтому *would* без *have*: *If I hadn't lost my keys this morning, I would be in my warm bed now.*",
+     "uz": "Natija hozir, shuning uchun *have* siz *would*: *If I hadn't lost my keys this morning, I would be in my warm bed now.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-mixed.result",
+    "difficulty": 2,
+    "stimulus": "My brother didn't finish college. If he had finished it, he ___ (have) a better job today.",
+    "answer": "would have",
+    "accepted": [
+     "would have",
+     "'d have"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "would have had",
+      "misconception": "en.mis.mixed.have-for-now"
+     },
+     {
+      "pattern": "wouldn't have",
+      "misconception": "en.mis.third.same-as-fact"
+     }
+    ],
+    "hint": {
+     "en": "When is the result: now or then?",
+     "ru": "Когда результат: сейчас или тогда?",
+     "uz": "Natija qachon: hozirmi yoki oʻshandami?"
+    },
+    "why": {
+     "en": "The result is about now, so would without have: If he had finished it, he would have a better job today.",
+     "ru": "Результат сейчас, поэтому *would* без *have*: *If he had finished it, he would have a better job today.*",
+     "uz": "Natija hozir, shuning uchun *have* siz *would*: *If he had finished it, he would have a better job today.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-mixed.cause",
+    "difficulty": 1,
+    "stimulus": "You know the answer because you did your homework. You wouldn't know it now if you ___ (not / do) it.",
+    "answer": "hadn't done",
+    "accepted": [
+     "hadn't done",
+     "had not done"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "didn't do",
+      "misconception": "en.mis.mixed.past-simple-cause"
+     },
+     {
+      "pattern": "wouldn't have done",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "pattern": "had done",
+      "misconception": "en.mis.third.same-as-fact"
+     }
+    ],
+    "hint": {
+     "en": "When did the cause happen: now or then?",
+     "ru": "Когда была причина: сейчас или тогда?",
+     "uz": "Sabab qachon boʻlgan: hozirmi yoki oʻshandami?"
+    },
+    "why": {
+     "en": "The cause is in the past, so had and the third form: You wouldn't know it now if you hadn't done it.",
+     "ru": "Причина в прошлом, поэтому *had* и третья форма: *You wouldn't know it now if you hadn't done it.*",
+     "uz": "Sabab oʻtmishda, shuning uchun *had* va uchinchi shakl: *You wouldn't know it now if you hadn't done it.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-mixed.cause",
+    "difficulty": 1,
+    "stimulus": "The plants are dead. They would be alive now if you ___ (water) them last month.",
+    "answer": "had watered",
+    "accepted": [
+     "had watered",
+     "'d watered"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "watered",
+      "misconception": "en.mis.mixed.past-simple-cause"
+     },
+     {
+      "pattern": "would have watered",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "pattern": "hadn't watered",
+      "misconception": "en.mis.third.same-as-fact"
+     }
+    ],
+    "hint": {
+     "en": "When did the cause happen: now or then?",
+     "ru": "Когда была причина: сейчас или тогда?",
+     "uz": "Sabab qachon boʻlgan: hozirmi yoki oʻshandami?"
+    },
+    "why": {
+     "en": "The cause is in the past, so had and the third form: They would be alive now if you had watered them last month.",
+     "ru": "Причина в прошлом, поэтому *had* и третья форма: *They would be alive now if you had watered them last month.*",
+     "uz": "Sabab oʻtmishda, shuning uchun *had* va uchinchi shakl: *They would be alive now if you had watered them last month.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-mixed.cause",
+    "difficulty": 2,
+    "stimulus": "If Laylo ___ (accept) that job last year, she would be in London now.",
+    "answer": "had accepted",
+    "accepted": [
+     "had accepted",
+     "'d accepted"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "accepted",
+      "misconception": "en.mis.mixed.past-simple-cause"
+     },
+     {
+      "pattern": "would have accepted",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "pattern": "hadn't accepted",
+      "misconception": "en.mis.third.same-as-fact"
+     }
+    ],
+    "hint": {
+     "en": "When did the cause happen: now or then?",
+     "ru": "Когда была причина: сейчас или тогда?",
+     "uz": "Sabab qachon boʻlgan: hozirmi yoki oʻshandami?"
+    },
+    "why": {
+     "en": "The cause is in the past, so had and the third form: If Laylo had accepted that job last year, she would be in London now.",
+     "ru": "Причина в прошлом, поэтому *had* и третья форма: *If Laylo had accepted that job last year, she would be in London now.*",
+     "uz": "Sabab oʻtmishda, shuning uchun *had* va uchinchi shakl: *If Laylo had accepted that job last year, she would be in London now.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-mixed.cause",
+    "difficulty": 2,
+    "stimulus": "If we ___ (book) a table yesterday, we wouldn't be standing in this queue now.",
+    "answer": "had booked",
+    "accepted": [
+     "had booked",
+     "'d booked"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "booked",
+      "misconception": "en.mis.mixed.past-simple-cause"
+     },
+     {
+      "pattern": "would have booked",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "pattern": "hadn't booked",
+      "misconception": "en.mis.third.same-as-fact"
+     }
+    ],
+    "hint": {
+     "en": "When did the cause happen: now or then?",
+     "ru": "Когда была причина: сейчас или тогда?",
+     "uz": "Sabab qachon boʻlgan: hozirmi yoki oʻshandami?"
+    },
+    "why": {
+     "en": "The cause is in the past, so had and the third form: If we had booked a table yesterday, we wouldn't be standing in this queue now.",
+     "ru": "Причина в прошлом, поэтому *had* и третья форма: *If we had booked a table yesterday, we wouldn't be standing in this queue now.*",
+     "uz": "Sabab oʻtmishda, shuning uchun *had* va uchinchi shakl: *If we had booked a table yesterday, we wouldn't be standing in this queue now.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-mixed.time",
+    "difficulty": 1,
+    "stimulus": "If I had seen your message, I ___ (call) you last night.",
+    "answer": "would have called",
+    "accepted": [
+     "would have called",
+     "'d have called"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "would call",
+      "misconception": "en.mis.third.present-unreal"
+     },
+     {
+      "pattern": "wouldn't have called",
+      "misconception": "en.mis.third.same-as-fact"
+     }
+    ],
+    "hint": {
+     "en": "Find the time word in this part.",
+     "ru": "Найдите слово времени в этой части.",
+     "uz": "Shu qismdagi vaqt soʻzini toping."
+    },
+    "why": {
+     "en": "This part is about a finished time, so would have: If I had seen your message, I would have called you last night.",
+     "ru": "Эта часть о законченном времени, поэтому *would have*: *If I had seen your message, I would have called you last night.*",
+     "uz": "Bu qism tugagan vaqt haqida, shuning uchun *would have*: *If I had seen your message, I would have called you last night.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-mixed.time",
+    "difficulty": 2,
+    "stimulus": "If the road hadn't been closed this morning, we ___ (arrive) three hours ago.",
+    "answer": "would have arrived",
+    "accepted": [
+     "would have arrived",
+     "'d have arrived"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "would arrive",
+      "misconception": "en.mis.third.present-unreal"
+     },
+     {
+      "pattern": "wouldn't have arrived",
+      "misconception": "en.mis.third.same-as-fact"
+     }
+    ],
+    "hint": {
+     "en": "Find the time word in this part.",
+     "ru": "Найдите слово времени в этой части.",
+     "uz": "Shu qismdagi vaqt soʻzini toping."
+    },
+    "why": {
+     "en": "This part is about a finished time, so would have: If the road hadn't been closed this morning, we would have arrived three hours ago.",
+     "ru": "Эта часть о законченном времени, поэтому *would have*: *If the road hadn't been closed this morning, we would have arrived three hours ago.*",
+     "uz": "Bu qism tugagan vaqt haqida, shuning uchun *would have*: *If the road hadn't been closed this morning, we would have arrived three hours ago.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.conditional.wish-past",
+  "group": "conditional-wish-past",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.wish-past.past-simple",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "I wish I did about the past",
+     "ru": "I wish I did о прошлом",
+     "uz": "Oʻtmish haqida I wish I did"
+    },
+    "micro": {
+     "en": "One step back is about now. For the past use *had* and the third form.",
+     "ru": "Один шаг назад — о настоящем. Для прошлого нужны *had* и третья форма.",
+     "uz": "Bir qadam orqaga hozir haqida. Oʻtmish uchun *had* va uchinchi shakl kerak."
+    },
+    "affects": [
+     "en.gram.conditional.wish-past"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "conditional-wish-past.did",
+    "difficulty": 1,
+    "stimulus": "My hair looks terrible. I wish I ___ it myself.",
+    "answer": "hadn't cut",
+    "options": [
+     {
+      "text": "didn't cut",
+      "misconception": "en.mis.wish-past.past-simple"
+     },
+     {
+      "text": "wouldn't have cut",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "text": "had cut",
+      "misconception": "en.mis.third.same-as-fact"
+     }
+    ],
+    "hint": {
+     "en": "You did it, and you are sorry. What is the opposite?",
+     "ru": "Вы это сделали и жалеете. Что было бы обратным?",
+     "uz": "Buni qildingiz va afsusdasiz. Teskarisi nima boʻlardi?"
+    },
+    "why": {
+     "en": "It happened, so the wish is hadn't and the third form: I wish I hadn't cut it myself.",
+     "ru": "Это случилось, поэтому желание — *hadn't* и третья форма: *I wish I hadn't cut it myself.*",
+     "uz": "Bu boʻlgan, shuning uchun istak — *hadn't* va uchinchi shakl: *I wish I hadn't cut it myself.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "conditional-wish-past.not",
+    "difficulty": 1,
+    "stimulus": "We danced until two o'clock last night. I wish you ___ there.",
+    "answer": "had been",
+    "options": [
+     {
+      "text": "were",
+      "misconception": "en.mis.wish-past.past-simple"
+     },
+     {
+      "text": "would have been",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "text": "hadn't been",
+      "misconception": "en.mis.third.same-as-fact"
+     }
+    ],
+    "hint": {
+     "en": "It didn't happen, and you are sorry. What is the opposite?",
+     "ru": "Этого не случилось, и вы жалеете. Что было бы обратным?",
+     "uz": "Bu boʻlmadi va siz afsusdasiz. Teskarisi nima boʻlardi?"
+    },
+    "why": {
+     "en": "It didn't happen, so the wish is had and the third form: I wish you had been there.",
+     "ru": "Этого не случилось, поэтому желание — *had* и третья форма: *I wish you had been there.*",
+     "uz": "Bu boʻlmagan, shuning uchun istak — *had* va uchinchi shakl: *I wish you had been there.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "conditional-wish-past.not",
+    "difficulty": 2,
+    "stimulus": "We stood for three hours on the train. If only we ___ seats!",
+    "answer": "had booked",
+    "options": [
+     {
+      "text": "booked",
+      "misconception": "en.mis.wish-past.past-simple"
+     },
+     {
+      "text": "would have booked",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "text": "hadn't booked",
+      "misconception": "en.mis.third.same-as-fact"
+     }
+    ],
+    "hint": {
+     "en": "It didn't happen, and you are sorry. What is the opposite?",
+     "ru": "Этого не случилось, и вы жалеете. Что было бы обратным?",
+     "uz": "Bu boʻlmadi va siz afsusdasiz. Teskarisi nima boʻlardi?"
+    },
+    "why": {
+     "en": "It didn't happen, so the wish is had and the third form: If only we had booked seats!",
+     "ru": "Этого не случилось, поэтому желание — *had* и третья форма: *If only we had booked seats!*",
+     "uz": "Bu boʻlmagan, shuning uchun istak — *had* va uchinchi shakl: *If only we had booked seats!*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "conditional-wish-past.did",
+    "difficulty": 2,
+    "stimulus": "Now everybody knows my secret. I wish I ___ Sardor.",
+    "answer": "hadn't told",
+    "options": [
+     {
+      "text": "didn't tell",
+      "misconception": "en.mis.wish-past.past-simple"
+     },
+     {
+      "text": "wouldn't have told",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "text": "had told",
+      "misconception": "en.mis.third.same-as-fact"
+     }
+    ],
+    "hint": {
+     "en": "You did it, and you are sorry. What is the opposite?",
+     "ru": "Вы это сделали и жалеете. Что было бы обратным?",
+     "uz": "Buni qildingiz va afsusdasiz. Teskarisi nima boʻlardi?"
+    },
+    "why": {
+     "en": "It happened, so the wish is hadn't and the third form: I wish I hadn't told Sardor.",
+     "ru": "Это случилось, поэтому желание — *hadn't* и третья форма: *I wish I hadn't told Sardor.*",
+     "uz": "Bu boʻlgan, shuning uchun istak — *hadn't* va uchinchi shakl: *I wish I hadn't told Sardor.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "conditional-wish-past.not",
+    "difficulty": 1,
+    "stimulus": "The film was so good. I wish I ___ it at the cinema and not on my phone.",
+    "answer": "had seen",
+    "options": [
+     {
+      "text": "saw",
+      "misconception": "en.mis.wish-past.past-simple"
+     },
+     {
+      "text": "would have seen",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "text": "had saw",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "It didn't happen, and you are sorry. What is the opposite?",
+     "ru": "Этого не случилось, и вы жалеете. Что было бы обратным?",
+     "uz": "Bu boʻlmadi va siz afsusdasiz. Teskarisi nima boʻlardi?"
+    },
+    "why": {
+     "en": "It didn't happen, so the wish is had and the third form: I wish I had seen it at the cinema and not on my phone.",
+     "ru": "Этого не случилось, поэтому желание — *had* и третья форма: *I wish I had seen it at the cinema and not on my phone.*",
+     "uz": "Bu boʻlmagan, shuning uchun istak — *had* va uchinchi shakl: *I wish I had seen it at the cinema and not on my phone.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "conditional-wish-past.did",
+    "difficulty": 2,
+    "stimulus": "This phone broke after a week. My father wishes he ___ it.",
+    "answer": "hadn't bought",
+    "options": [
+     {
+      "text": "didn't buy",
+      "misconception": "en.mis.wish-past.past-simple"
+     },
+     {
+      "text": "wouldn't have bought",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "text": "hadn't buy",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "You did it, and you are sorry. What is the opposite?",
+     "ru": "Вы это сделали и жалеете. Что было бы обратным?",
+     "uz": "Buni qildingiz va afsusdasiz. Teskarisi nima boʻlardi?"
+    },
+    "why": {
+     "en": "It happened, so the wish is hadn't and the third form: My father wishes he hadn't bought it.",
+     "ru": "Это случилось, поэтому желание — *hadn't* и третья форма: *My father wishes he hadn't bought it.*",
+     "uz": "Bu boʻlgan, shuning uchun istak — *hadn't* va uchinchi shakl: *My father wishes he hadn't bought it.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "conditional-wish-past.did",
+    "difficulty": 1,
+    "stimulus": "I wish I didn't shout at him yesterday.",
+    "answer": "didn't shout",
+    "options": [
+     {
+      "text": "I wish",
+      "misconception": "en.mis.wish-past.past-simple"
+     },
+     {
+      "text": "him yesterday",
+      "misconception": "en.mis.wish-past.past-simple"
+     }
+    ],
+    "hint": {
+     "en": "You did it, and you are sorry. What is the opposite?",
+     "ru": "Вы это сделали и жалеете. Что было бы обратным?",
+     "uz": "Buni qildingiz va afsusdasiz. Teskarisi nima boʻlardi?"
+    },
+    "why": {
+     "en": "It happened, so the wish is hadn't and the third form: I wish I hadn't shouted at him yesterday.",
+     "ru": "Это случилось, поэтому желание — *hadn't* и третья форма: *I wish I hadn't shouted at him yesterday.*",
+     "uz": "Bu boʻlgan, shuning uchun istak — *hadn't* va uchinchi shakl: *I wish I hadn't shouted at him yesterday.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "conditional-wish-past.not",
+    "difficulty": 1,
+    "stimulus": "I wish you would have told me about the exam last week.",
+    "answer": "would have told",
+    "options": [
+     {
+      "text": "I wish",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "text": "about the exam",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "text": "last week",
+      "misconception": "en.mis.third.would-in-if"
+     }
+    ],
+    "hint": {
+     "en": "It didn't happen, and you are sorry. What is the opposite?",
+     "ru": "Этого не случилось, и вы жалеете. Что было бы обратным?",
+     "uz": "Bu boʻlmadi va siz afsusdasiz. Teskarisi nima boʻlardi?"
+    },
+    "why": {
+     "en": "It didn't happen, so the wish is had and the third form: I wish you had told me about the exam last week.",
+     "ru": "Этого не случилось, поэтому желание — *had* и третья форма: *I wish you had told me about the exam last week.*",
+     "uz": "Bu boʻlmagan, shuning uchun istak — *had* va uchinchi shakl: *I wish you had told me about the exam last week.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "conditional-wish-past.not",
+    "difficulty": 2,
+    "stimulus": "If only I had listen to my teacher when I was at school!",
+    "answer": "had listen",
+    "options": [
+     {
+      "text": "If only",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     },
+     {
+      "text": "my teacher",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     },
+     {
+      "text": "at school",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "It didn't happen, and you are sorry. What is the opposite?",
+     "ru": "Этого не случилось, и вы жалеете. Что было бы обратным?",
+     "uz": "Bu boʻlmadi va siz afsusdasiz. Teskarisi nima boʻlardi?"
+    },
+    "why": {
+     "en": "It didn't happen, so the wish is had and the third form: If only I had listened to my teacher when I was at school!",
+     "ru": "Этого не случилось, поэтому желание — *had* и третья форма: *If only I had listened to my teacher when I was at school!*",
+     "uz": "Bu boʻlmagan, shuning uchun istak — *had* va uchinchi shakl: *If only I had listened to my teacher when I was at school!*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "conditional-wish-past.did",
+    "difficulty": 2,
+    "stimulus": "He wishes he wouldn't have left his job last year.",
+    "answer": "wouldn't have left",
+    "options": [
+     {
+      "text": "He wishes",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "text": "last year",
+      "misconception": "en.mis.third.would-in-if"
+     }
+    ],
+    "hint": {
+     "en": "You did it, and you are sorry. What is the opposite?",
+     "ru": "Вы это сделали и жалеете. Что было бы обратным?",
+     "uz": "Buni qildingiz va afsusdasiz. Teskarisi nima boʻlardi?"
+    },
+    "why": {
+     "en": "It happened, so the wish is hadn't and the third form: He wishes he hadn't left his job last year.",
+     "ru": "Это случилось, поэтому желание — *hadn't* и третья форма: *He wishes he hadn't left his job last year.*",
+     "uz": "Bu boʻlgan, shuning uchun istak — *hadn't* va uchinchi shakl: *He wishes he hadn't left his job last year.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-wish-past.did",
+    "difficulty": 1,
+    "stimulus": "I feel sick. I wish I ___ (not / eat) so much ice cream.",
+    "answer": "hadn't eaten",
+    "accepted": [
+     "hadn't eaten",
+     "had not eaten"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "didn't eat",
+      "misconception": "en.mis.wish-past.past-simple"
+     },
+     {
+      "pattern": "wouldn't have eaten",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "pattern": "had eaten",
+      "misconception": "en.mis.third.same-as-fact"
+     }
+    ],
+    "hint": {
+     "en": "You did it, and you are sorry. What is the opposite?",
+     "ru": "Вы это сделали и жалеете. Что было бы обратным?",
+     "uz": "Buni qildingiz va afsusdasiz. Teskarisi nima boʻlardi?"
+    },
+    "why": {
+     "en": "It happened, so the wish is hadn't and the third form: I wish I hadn't eaten so much ice cream.",
+     "ru": "Это случилось, поэтому желание — *hadn't* и третья форма: *I wish I hadn't eaten so much ice cream.*",
+     "uz": "Bu boʻlgan, shuning uchun istak — *hadn't* va uchinchi shakl: *I wish I hadn't eaten so much ice cream.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-wish-past.did",
+    "difficulty": 1,
+    "stimulus": "It's raining, and my clothes are outside. I wish I ___ (not / wash) them this morning.",
+    "answer": "hadn't washed",
+    "accepted": [
+     "hadn't washed",
+     "had not washed"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "didn't wash",
+      "misconception": "en.mis.wish-past.past-simple"
+     },
+     {
+      "pattern": "wouldn't have washed",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "pattern": "had washed",
+      "misconception": "en.mis.third.same-as-fact"
+     }
+    ],
+    "hint": {
+     "en": "You did it, and you are sorry. What is the opposite?",
+     "ru": "Вы это сделали и жалеете. Что было бы обратным?",
+     "uz": "Buni qildingiz va afsusdasiz. Teskarisi nima boʻlardi?"
+    },
+    "why": {
+     "en": "It happened, so the wish is hadn't and the third form: I wish I hadn't washed them this morning.",
+     "ru": "Это случилось, поэтому желание — *hadn't* и третья форма: *I wish I hadn't washed them this morning.*",
+     "uz": "Bu boʻlgan, shuning uchun istak — *hadn't* va uchinchi shakl: *I wish I hadn't washed them this morning.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-wish-past.did",
+    "difficulty": 2,
+    "stimulus": "We were bored all evening. I wish we ___ (not / go) there.",
+    "answer": "hadn't gone",
+    "accepted": [
+     "hadn't gone",
+     "had not gone"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "didn't go",
+      "misconception": "en.mis.wish-past.past-simple"
+     },
+     {
+      "pattern": "wouldn't have gone",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "pattern": "hadn't went",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "You did it, and you are sorry. What is the opposite?",
+     "ru": "Вы это сделали и жалеете. Что было бы обратным?",
+     "uz": "Buni qildingiz va afsusdasiz. Teskarisi nima boʻlardi?"
+    },
+    "why": {
+     "en": "It happened, so the wish is hadn't and the third form: I wish we hadn't gone there.",
+     "ru": "Это случилось, поэтому желание — *hadn't* и третья форма: *I wish we hadn't gone there.*",
+     "uz": "Bu boʻlgan, shuning uchun istak — *hadn't* va uchinchi shakl: *I wish we hadn't gone there.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-wish-past.did",
+    "difficulty": 2,
+    "stimulus": "She still loves that old house. She wishes her parents ___ (not / sell) it.",
+    "answer": "hadn't sold",
+    "accepted": [
+     "hadn't sold",
+     "had not sold"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "didn't sell",
+      "misconception": "en.mis.wish-past.past-simple"
+     },
+     {
+      "pattern": "wouldn't have sold",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "pattern": "had sold",
+      "misconception": "en.mis.third.same-as-fact"
+     }
+    ],
+    "hint": {
+     "en": "You did it, and you are sorry. What is the opposite?",
+     "ru": "Вы это сделали и жалеете. Что было бы обратным?",
+     "uz": "Buni qildingiz va afsusdasiz. Teskarisi nima boʻlardi?"
+    },
+    "why": {
+     "en": "It happened, so the wish is hadn't and the third form: She wishes her parents hadn't sold it.",
+     "ru": "Это случилось, поэтому желание — *hadn't* и третья форма: *She wishes her parents hadn't sold it.*",
+     "uz": "Bu boʻlgan, shuning uchun istak — *hadn't* va uchinchi shakl: *She wishes her parents hadn't sold it.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-wish-past.did",
+    "difficulty": 2,
+    "stimulus": "You were right about that road. If only I ___ (not / take) it!",
+    "answer": "hadn't taken",
+    "accepted": [
+     "hadn't taken",
+     "had not taken"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "didn't take",
+      "misconception": "en.mis.wish-past.past-simple"
+     },
+     {
+      "pattern": "wouldn't have taken",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "pattern": "hadn't took",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "You did it, and you are sorry. What is the opposite?",
+     "ru": "Вы это сделали и жалеете. Что было бы обратным?",
+     "uz": "Buni qildingiz va afsusdasiz. Teskarisi nima boʻlardi?"
+    },
+    "why": {
+     "en": "It happened, so the wish is hadn't and the third form: If only I hadn't taken it!",
+     "ru": "Это случилось, поэтому желание — *hadn't* и третья форма: *If only I hadn't taken it!*",
+     "uz": "Bu boʻlgan, shuning uchun istak — *hadn't* va uchinchi shakl: *If only I hadn't taken it!*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-wish-past.not",
+    "difficulty": 1,
+    "stimulus": "The sunset was beautiful, but I had no camera. I wish I ___ (bring) it.",
+    "answer": "had brought",
+    "accepted": [
+     "had brought",
+     "'d brought"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "brought",
+      "misconception": "en.mis.wish-past.past-simple"
+     },
+     {
+      "pattern": "would have brought",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "pattern": "hadn't brought",
+      "misconception": "en.mis.third.same-as-fact"
+     }
+    ],
+    "hint": {
+     "en": "It didn't happen, and you are sorry. What is the opposite?",
+     "ru": "Этого не случилось, и вы жалеете. Что было бы обратным?",
+     "uz": "Bu boʻlmadi va siz afsusdasiz. Teskarisi nima boʻlardi?"
+    },
+    "why": {
+     "en": "It didn't happen, so the wish is had and the third form: I wish I had brought it.",
+     "ru": "Этого не случилось, поэтому желание — *had* и третья форма: *I wish I had brought it.*",
+     "uz": "Bu boʻlmagan, shuning uchun istak — *had* va uchinchi shakl: *I wish I had brought it.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-wish-past.not",
+    "difficulty": 1,
+    "stimulus": "My grandfather knew so many stories. I wish I ___ (write) them down.",
+    "answer": "had written",
+    "accepted": [
+     "had written",
+     "'d written"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "wrote",
+      "misconception": "en.mis.wish-past.past-simple"
+     },
+     {
+      "pattern": "would have written",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "pattern": "had wrote",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "It didn't happen, and you are sorry. What is the opposite?",
+     "ru": "Этого не случилось, и вы жалеете. Что было бы обратным?",
+     "uz": "Bu boʻlmadi va siz afsusdasiz. Teskarisi nima boʻlardi?"
+    },
+    "why": {
+     "en": "It didn't happen, so the wish is had and the third form: I wish I had written them down.",
+     "ru": "Этого не случилось, поэтому желание — *had* и третья форма: *I wish I had written them down.*",
+     "uz": "Bu boʻlmagan, shuning uchun istak — *had* va uchinchi shakl: *I wish I had written them down.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-wish-past.not",
+    "difficulty": 2,
+    "stimulus": "I couldn't answer a single question in the test. If only I ___ (study) harder!",
+    "answer": "had studied",
+    "accepted": [
+     "had studied",
+     "'d studied"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "studied",
+      "misconception": "en.mis.wish-past.past-simple"
+     },
+     {
+      "pattern": "would have studied",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "pattern": "hadn't studied",
+      "misconception": "en.mis.third.same-as-fact"
+     }
+    ],
+    "hint": {
+     "en": "It didn't happen, and you are sorry. What is the opposite?",
+     "ru": "Этого не случилось, и вы жалеете. Что было бы обратным?",
+     "uz": "Bu boʻlmadi va siz afsusdasiz. Teskarisi nima boʻlardi?"
+    },
+    "why": {
+     "en": "It didn't happen, so the wish is had and the third form: If only I had studied harder!",
+     "ru": "Этого не случилось, поэтому желание — *had* и третья форма: *If only I had studied harder!*",
+     "uz": "Bu boʻlmagan, shuning uchun istak — *had* va uchinchi shakl: *If only I had studied harder!*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-wish-past.not",
+    "difficulty": 2,
+    "stimulus": "I never met my great-grandmother. I wish I ___ (know) her.",
+    "answer": "had known",
+    "accepted": [
+     "had known",
+     "'d known"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "knew",
+      "misconception": "en.mis.wish-past.past-simple"
+     },
+     {
+      "pattern": "would have known",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "pattern": "had knew",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "It didn't happen, and you are sorry. What is the opposite?",
+     "ru": "Этого не случилось, и вы жалеете. Что было бы обратным?",
+     "uz": "Bu boʻlmadi va siz afsusdasiz. Teskarisi nima boʻlardi?"
+    },
+    "why": {
+     "en": "It didn't happen, so the wish is had and the third form: I wish I had known her.",
+     "ru": "Этого не случилось, поэтому желание — *had* и третья форма: *I wish I had known her.*",
+     "uz": "Bu boʻlmagan, shuning uchun istak — *had* va uchinchi shakl: *I wish I had known her.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "conditional-wish-past.not",
+    "difficulty": 2,
+    "stimulus": "He was a very good dancer when he was ten. He wishes he ___ (not / stop).",
+    "answer": "hadn't stopped",
+    "accepted": [
+     "hadn't stopped",
+     "had not stopped"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "didn't stop",
+      "misconception": "en.mis.wish-past.past-simple"
+     },
+     {
+      "pattern": "wouldn't have stopped",
+      "misconception": "en.mis.third.would-in-if"
+     },
+     {
+      "pattern": "had stopped",
+      "misconception": "en.mis.third.same-as-fact"
+     }
+    ],
+    "hint": {
+     "en": "It didn't happen, and you are sorry. What is the opposite?",
+     "ru": "Этого не случилось, и вы жалеете. Что было бы обратным?",
+     "uz": "Bu boʻlmadi va siz afsusdasiz. Teskarisi nima boʻlardi?"
+    },
+    "why": {
+     "en": "It didn't happen, so the wish is had and the third form: He wishes he hadn't stopped.",
+     "ru": "Этого не случилось, поэтому желание — *had* и третья форма: *He wishes he hadn't stopped.*",
+     "uz": "Bu boʻlmagan, shuning uchun istak — *had* va uchinchi shakl: *He wishes he hadn't stopped.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.modal.should-have",
+  "group": "modal-should-have",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.should-have.no-have",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.45
+    },
+    "title": {
+     "en": "Should do about the past",
+     "ru": "Should do о прошлом",
+     "uz": "Oʻtmish haqida should do"
+    },
+    "micro": {
+     "en": "It is over, so *should **have*** and the third form.",
+     "ru": "Это уже прошло, поэтому *should **have*** и третья форма.",
+     "uz": "Bu oʻtib ketgan, shuning uchun *should **have*** va uchinchi shakl."
+    },
+    "affects": [
+     "en.gram.modal.should-have"
+    ]
+   },
+   {
+    "id": "en.mis.should-have.wrong-sign",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.25,
+     "ru": 0.25
+    },
+    "title": {
+     "en": "Should have and shouldn't have mixed up",
+     "ru": "Should have и shouldn't have перепутаны",
+     "uz": "Should have va shouldn't have almashgan"
+    },
+    "micro": {
+     "en": "*Should have*: it didn't happen. *Shouldn't have*: it happened.",
+     "ru": "*Should have*: этого не было. *Shouldn't have*: это было.",
+     "uz": "*Should have*: bu boʻlmagan. *Shouldn't have*: bu boʻlgan."
+    },
+    "affects": [
+     "en.gram.modal.should-have"
+    ]
+   },
+   {
+    "id": "en.mis.should-have.had-to",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "Had to instead of should have",
+     "ru": "Had to вместо should have",
+     "uz": "Should have oʻrnida had to"
+    },
+    "micro": {
+     "en": "*I had to go* means that I went. Here it didn't happen.",
+     "ru": "*I had to go* значит, что я пошёл. А здесь этого не было.",
+     "uz": "*I had to go* — men bordim degani. Bu yerda esa boʻlmagan."
+    },
+    "affects": [
+     "en.gram.modal.should-have"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "modal-should-have.should",
+    "difficulty": 1,
+    "stimulus": "You missed a great concert. You ___ with us!",
+    "answer": "should have come",
+    "options": [
+     {
+      "text": "should come",
+      "misconception": "en.mis.should-have.no-have"
+     },
+     {
+      "text": "shouldn't have come",
+      "misconception": "en.mis.should-have.wrong-sign"
+     },
+     {
+      "text": "should have came",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "It was right, but did it happen?",
+     "ru": "Так было бы правильно, но случилось ли это?",
+     "uz": "Shunday qilish toʻgʻri edi, lekin bu boʻldimi?"
+    },
+    "why": {
+     "en": "It didn't happen, and that was a mistake: You should have come with us!",
+     "ru": "Этого не сделали, а надо было: *You should have come with us!*",
+     "uz": "Bu qilinmadi, qilish kerak edi: *You should have come with us!*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "modal-should-have.shouldnt",
+    "difficulty": 1,
+    "stimulus": "My stomach hurts. I ___ that old fish.",
+    "answer": "shouldn't have eaten",
+    "options": [
+     {
+      "text": "shouldn't eat",
+      "misconception": "en.mis.should-have.no-have"
+     },
+     {
+      "text": "should have eaten",
+      "misconception": "en.mis.should-have.wrong-sign"
+     },
+     {
+      "text": "shouldn't have ate",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "It happened. Was it a good idea?",
+     "ru": "Это случилось. Хорошо ли это было?",
+     "uz": "Bu boʻldi. Yaxshi ish boʻldimi?"
+    },
+    "why": {
+     "en": "It happened, and it was a mistake: I shouldn't have eaten that old fish.",
+     "ru": "Это сделали, и зря: *I shouldn't have eaten that old fish.*",
+     "uz": "Bu qilindi, qilmaslik kerak edi: *I shouldn't have eaten that old fish.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "modal-should-have.time",
+    "difficulty": 1,
+    "stimulus": "You have a high fever! You ___ to the doctor now.",
+    "answer": "should go",
+    "options": [
+     {
+      "text": "shouldn't go",
+      "misconception": "en.mis.should-have.wrong-sign"
+     },
+     {
+      "text": "had to go",
+      "misconception": "en.mis.should-have.had-to"
+     },
+     {
+      "text": "should have gone",
+      "misconception": null
+     }
+    ],
+    "hint": {
+     "en": "Is it about now or about something that is over?",
+     "ru": "Речь о настоящем или о том, что прошло?",
+     "uz": "Gap hozir haqidami yoki oʻtgan narsa haqidami?"
+    },
+    "why": {
+     "en": "Advice for now goes without have, words about the past need it: You should go to the doctor now.",
+     "ru": "Совет на сейчас — без *have*, а о прошлом — с ним: *You should go to the doctor now.*",
+     "uz": "Hozirgi maslahat *have* siz, oʻtmish haqida esa u bilan: *You should go to the doctor now.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "modal-should-have.should",
+    "difficulty": 2,
+    "stimulus": "There are no tickets left. We ___ them last week.",
+    "answer": "should have bought",
+    "options": [
+     {
+      "text": "should buy",
+      "misconception": "en.mis.should-have.no-have"
+     },
+     {
+      "text": "had to buy",
+      "misconception": "en.mis.should-have.had-to"
+     },
+     {
+      "text": "shouldn't have bought",
+      "misconception": "en.mis.should-have.wrong-sign"
+     }
+    ],
+    "hint": {
+     "en": "It was right, but did it happen?",
+     "ru": "Так было бы правильно, но случилось ли это?",
+     "uz": "Shunday qilish toʻgʻri edi, lekin bu boʻldimi?"
+    },
+    "why": {
+     "en": "It didn't happen, and that was a mistake: We should have bought them last week.",
+     "ru": "Этого не сделали, а надо было: *We should have bought them last week.*",
+     "uz": "Bu qilinmadi, qilish kerak edi: *We should have bought them last week.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "modal-should-have.shouldnt",
+    "difficulty": 2,
+    "stimulus": "Why did you open that letter? You ___ it: it was for me.",
+    "answer": "shouldn't have opened",
+    "options": [
+     {
+      "text": "shouldn't open",
+      "misconception": "en.mis.should-have.no-have"
+     },
+     {
+      "text": "didn't have to open",
+      "misconception": null
+     },
+     {
+      "text": "should have opened",
+      "misconception": "en.mis.should-have.wrong-sign"
+     }
+    ],
+    "hint": {
+     "en": "It happened. Was it a good idea?",
+     "ru": "Это случилось. Хорошо ли это было?",
+     "uz": "Bu boʻldi. Yaxshi ish boʻldimi?"
+    },
+    "why": {
+     "en": "It happened, and it was a mistake: You shouldn't have opened it: it was for me.",
+     "ru": "Это сделали, и зря: *You shouldn't have opened it: it was for me.*",
+     "uz": "Bu qilindi, qilmaslik kerak edi: *You shouldn't have opened it: it was for me.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "modal-should-have.time",
+    "difficulty": 2,
+    "stimulus": "It's nine o'clock. Aziz left at seven, so he ___ here an hour ago.",
+    "answer": "should have been",
+    "options": [
+     {
+      "text": "should be",
+      "misconception": "en.mis.should-have.no-have"
+     },
+     {
+      "text": "shouldn't have been",
+      "misconception": "en.mis.should-have.wrong-sign"
+     },
+     {
+      "text": "should have be",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "Is it about now or about something that is over?",
+     "ru": "Речь о настоящем или о том, что прошло?",
+     "uz": "Gap hozir haqidami yoki oʻtgan narsa haqidami?"
+    },
+    "why": {
+     "en": "Advice for now goes without have, words about the past need it: Aziz left at seven, so he should have been here an hour ago.",
+     "ru": "Совет на сейчас — без *have*, а о прошлом — с ним: *Aziz left at seven, so he should have been here an hour ago.*",
+     "uz": "Hozirgi maslahat *have* siz, oʻtmish haqida esa u bilan: *Aziz left at seven, so he should have been here an hour ago.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "modal-should-have.should",
+    "difficulty": 1,
+    "stimulus": "You should tell me about the test yesterday, not today.",
+    "answer": "should tell",
+    "options": [
+     {
+      "text": "me about the test",
+      "misconception": "en.mis.should-have.no-have"
+     },
+     {
+      "text": "not today",
+      "misconception": "en.mis.should-have.no-have"
+     }
+    ],
+    "hint": {
+     "en": "It was right, but did it happen?",
+     "ru": "Так было бы правильно, но случилось ли это?",
+     "uz": "Shunday qilish toʻgʻri edi, lekin bu boʻldimi?"
+    },
+    "why": {
+     "en": "It didn't happen, and that was a mistake: You should have told me about the test yesterday, not today.",
+     "ru": "Этого не сделали, а надо было: *You should have told me about the test yesterday, not today.*",
+     "uz": "Bu qilinmadi, qilish kerak edi: *You should have told me about the test yesterday, not today.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "modal-should-have.shouldnt",
+    "difficulty": 1,
+    "stimulus": "I shouldn't have buy these shoes: they hurt my feet.",
+    "answer": "have buy",
+    "options": [
+     {
+      "text": "these shoes",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     },
+     {
+      "text": "my feet",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "It happened. Was it a good idea?",
+     "ru": "Это случилось. Хорошо ли это было?",
+     "uz": "Bu boʻldi. Yaxshi ish boʻldimi?"
+    },
+    "why": {
+     "en": "It happened, and it was a mistake: I shouldn't have bought these shoes: they hurt my feet.",
+     "ru": "Это сделали, и зря: *I shouldn't have bought these shoes: they hurt my feet.*",
+     "uz": "Bu qilindi, qilmaslik kerak edi: *I shouldn't have bought these shoes: they hurt my feet.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "modal-should-have.should",
+    "difficulty": 2,
+    "stimulus": "We had to turn left at the bank, but we turned right, and now we're lost.",
+    "answer": "had to turn",
+    "options": [
+     {
+      "text": "at the bank",
+      "misconception": "en.mis.should-have.had-to"
+     },
+     {
+      "text": "now we're lost",
+      "misconception": "en.mis.should-have.had-to"
+     }
+    ],
+    "hint": {
+     "en": "It was right, but did it happen?",
+     "ru": "Так было бы правильно, но случилось ли это?",
+     "uz": "Shunday qilish toʻgʻri edi, lekin bu boʻldimi?"
+    },
+    "why": {
+     "en": "It didn't happen, and that was a mistake: We should have turned left at the bank, but we turned right, and now we're lost.",
+     "ru": "Этого не сделали, а надо было: *We should have turned left at the bank, but we turned right, and now we're lost.*",
+     "uz": "Bu qilinmadi, qilish kerak edi: *We should have turned left at the bank, but we turned right, and now we're lost.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "modal-should-have.shouldnt",
+    "difficulty": 2,
+    "stimulus": "She shouldn't drive so fast last night: the road was wet.",
+    "answer": "shouldn't drive",
+    "options": [
+     {
+      "text": "so fast",
+      "misconception": "en.mis.should-have.no-have"
+     },
+     {
+      "text": "last night",
+      "misconception": "en.mis.should-have.no-have"
+     },
+     {
+      "text": "wet",
+      "misconception": "en.mis.should-have.no-have"
+     }
+    ],
+    "hint": {
+     "en": "It happened. Was it a good idea?",
+     "ru": "Это случилось. Хорошо ли это было?",
+     "uz": "Bu boʻldi. Yaxshi ish boʻldimi?"
+    },
+    "why": {
+     "en": "It happened, and it was a mistake: She shouldn't have driven so fast last night: the road was wet.",
+     "ru": "Это сделали, и зря: *She shouldn't have driven so fast last night: the road was wet.*",
+     "uz": "Bu qilindi, qilmaslik kerak edi: *She shouldn't have driven so fast last night: the road was wet.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "modal-should-have.should",
+    "difficulty": 1,
+    "stimulus": "The rice is burnt. You ___ (should / put) more water in the pan.",
+    "answer": "should have put",
+    "accepted": [
+     "should have put",
+     "should've put"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "should put",
+      "misconception": "en.mis.should-have.no-have"
+     },
+     {
+      "pattern": "shouldn't have put",
+      "misconception": "en.mis.should-have.wrong-sign"
+     }
+    ],
+    "hint": {
+     "en": "It was right, but did it happen?",
+     "ru": "Так было бы правильно, но случилось ли это?",
+     "uz": "Shunday qilish toʻgʻri edi, lekin bu boʻldimi?"
+    },
+    "why": {
+     "en": "It didn't happen, and that was a mistake: You should have put more water in the pan.",
+     "ru": "Этого не сделали, а надо было: *You should have put more water in the pan.*",
+     "uz": "Bu qilinmadi, qilish kerak edi: *You should have put more water in the pan.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "modal-should-have.should",
+    "difficulty": 1,
+    "stimulus": "I failed the exam. I ___ (should / study) more.",
+    "answer": "should have studied",
+    "accepted": [
+     "should have studied",
+     "should've studied"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "should study",
+      "misconception": "en.mis.should-have.no-have"
+     },
+     {
+      "pattern": "shouldn't have studied",
+      "misconception": "en.mis.should-have.wrong-sign"
+     },
+     {
+      "pattern": "should have study",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "It was right, but did it happen?",
+     "ru": "Так было бы правильно, но случилось ли это?",
+     "uz": "Shunday qilish toʻgʻri edi, lekin bu boʻldimi?"
+    },
+    "why": {
+     "en": "It didn't happen, and that was a mistake: I should have studied more.",
+     "ru": "Этого не сделали, а надо было: *I should have studied more.*",
+     "uz": "Bu qilinmadi, qilish kerak edi: *I should have studied more.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "modal-should-have.should",
+    "difficulty": 2,
+    "stimulus": "We waited an hour for a table. Somebody ___ (should / phone) the restaurant before we left.",
+    "answer": "should have phoned",
+    "accepted": [
+     "should have phoned",
+     "should've phoned"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "should phone",
+      "misconception": "en.mis.should-have.no-have"
+     },
+     {
+      "pattern": "shouldn't have phoned",
+      "misconception": "en.mis.should-have.wrong-sign"
+     },
+     {
+      "pattern": "should have phone",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "It was right, but did it happen?",
+     "ru": "Так было бы правильно, но случилось ли это?",
+     "uz": "Shunday qilish toʻgʻri edi, lekin bu boʻldimi?"
+    },
+    "why": {
+     "en": "It didn't happen, and that was a mistake: Somebody should have phoned the restaurant before we left.",
+     "ru": "Этого не сделали, а надо было: *Somebody should have phoned the restaurant before we left.*",
+     "uz": "Bu qilinmadi, qilish kerak edi: *Somebody should have phoned the restaurant before we left.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "modal-should-have.should",
+    "difficulty": 2,
+    "stimulus": "He never said sorry, but he ___ (should / say) it at once.",
+    "answer": "should have said",
+    "accepted": [
+     "should have said",
+     "should've said"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "should say",
+      "misconception": "en.mis.should-have.no-have"
+     },
+     {
+      "pattern": "shouldn't have said",
+      "misconception": "en.mis.should-have.wrong-sign"
+     },
+     {
+      "pattern": "should have say",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "It was right, but did it happen?",
+     "ru": "Так было бы правильно, но случилось ли это?",
+     "uz": "Shunday qilish toʻgʻri edi, lekin bu boʻldimi?"
+    },
+    "why": {
+     "en": "It didn't happen, and that was a mistake: He never said sorry, but he should have said it at once.",
+     "ru": "Этого не сделали, а надо было: *He never said sorry, but he should have said it at once.*",
+     "uz": "Bu qilinmadi, qilish kerak edi: *He never said sorry, but he should have said it at once.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "modal-should-have.shouldnt",
+    "difficulty": 1,
+    "stimulus": "Now the baby is awake. You ___ (should / not / shout).",
+    "answer": "shouldn't have shouted",
+    "accepted": [
+     "shouldn't have shouted",
+     "should not have shouted"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "shouldn't shout",
+      "misconception": "en.mis.should-have.no-have"
+     },
+     {
+      "pattern": "should have shouted",
+      "misconception": "en.mis.should-have.wrong-sign"
+     },
+     {
+      "pattern": "shouldn't have shout",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "It happened. Was it a good idea?",
+     "ru": "Это случилось. Хорошо ли это было?",
+     "uz": "Bu boʻldi. Yaxshi ish boʻldimi?"
+    },
+    "why": {
+     "en": "It happened, and it was a mistake: You shouldn't have shouted.",
+     "ru": "Это сделали, и зря: *You shouldn't have shouted.*",
+     "uz": "Bu qilindi, qilmaslik kerak edi: *You shouldn't have shouted.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "modal-should-have.shouldnt",
+    "difficulty": 1,
+    "stimulus": "I'm sorry I was so angry. I ___ (should / not / say) those things.",
+    "answer": "shouldn't have said",
+    "accepted": [
+     "shouldn't have said",
+     "should not have said"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "shouldn't say",
+      "misconception": "en.mis.should-have.no-have"
+     },
+     {
+      "pattern": "should have said",
+      "misconception": "en.mis.should-have.wrong-sign"
+     },
+     {
+      "pattern": "shouldn't have say",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "It happened. Was it a good idea?",
+     "ru": "Это случилось. Хорошо ли это было?",
+     "uz": "Bu boʻldi. Yaxshi ish boʻldimi?"
+    },
+    "why": {
+     "en": "It happened, and it was a mistake: I shouldn't have said those things.",
+     "ru": "Это сделали, и зря: *I shouldn't have said those things.*",
+     "uz": "Bu qilindi, qilmaslik kerak edi: *I shouldn't have said those things.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "modal-should-have.shouldnt",
+    "difficulty": 2,
+    "stimulus": "Somebody took my bag. I ___ (should / not / leave) it on the bench.",
+    "answer": "shouldn't have left",
+    "accepted": [
+     "shouldn't have left",
+     "should not have left"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "shouldn't leave",
+      "misconception": "en.mis.should-have.no-have"
+     },
+     {
+      "pattern": "should have left",
+      "misconception": "en.mis.should-have.wrong-sign"
+     },
+     {
+      "pattern": "shouldn't have leave",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "It happened. Was it a good idea?",
+     "ru": "Это случилось. Хорошо ли это было?",
+     "uz": "Bu boʻldi. Yaxshi ish boʻldimi?"
+    },
+    "why": {
+     "en": "It happened, and it was a mistake: I shouldn't have left it on the bench.",
+     "ru": "Это сделали, и зря: *I shouldn't have left it on the bench.*",
+     "uz": "Bu qilindi, qilmaslik kerak edi: *I shouldn't have left it on the bench.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "modal-should-have.shouldnt",
+    "difficulty": 2,
+    "stimulus": "They ___ (should / not / cut) down that tree. It was two hundred years old.",
+    "answer": "shouldn't have cut",
+    "accepted": [
+     "shouldn't have cut",
+     "should not have cut"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "shouldn't cut",
+      "misconception": "en.mis.should-have.no-have"
+     },
+     {
+      "pattern": "should have cut",
+      "misconception": "en.mis.should-have.wrong-sign"
+     }
+    ],
+    "hint": {
+     "en": "It happened. Was it a good idea?",
+     "ru": "Это случилось. Хорошо ли это было?",
+     "uz": "Bu boʻldi. Yaxshi ish boʻldimi?"
+    },
+    "why": {
+     "en": "It happened, and it was a mistake: They shouldn't have cut down that tree.",
+     "ru": "Это сделали, и зря: *They shouldn't have cut down that tree.*",
+     "uz": "Bu qilindi, qilmaslik kerak edi: *They shouldn't have cut down that tree.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "modal-should-have.time",
+    "difficulty": 1,
+    "stimulus": "Your letter is still here? You ___ (should / send) it on Monday!",
+    "answer": "should have sent",
+    "accepted": [
+     "should have sent",
+     "should've sent"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "should send",
+      "misconception": "en.mis.should-have.no-have"
+     },
+     {
+      "pattern": "shouldn't have sent",
+      "misconception": "en.mis.should-have.wrong-sign"
+     },
+     {
+      "pattern": "should have send",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "Is it about now or about something that is over?",
+     "ru": "Речь о настоящем или о том, что прошло?",
+     "uz": "Gap hozir haqidami yoki oʻtgan narsa haqidami?"
+    },
+    "why": {
+     "en": "Advice for now goes without have, words about the past need it: You should have sent it on Monday!",
+     "ru": "Совет на сейчас — без *have*, а о прошлом — с ним: *You should have sent it on Monday!*",
+     "uz": "Hozirgi maslahat *have* siz, oʻtmish haqida esa u bilan: *You should have sent it on Monday!*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "modal-should-have.time",
+    "difficulty": 2,
+    "stimulus": "The parcel ___ (should / arrive) three days ago. Where is it?",
+    "answer": "should have arrived",
+    "accepted": [
+     "should have arrived",
+     "should've arrived"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "should arrive",
+      "misconception": "en.mis.should-have.no-have"
+     },
+     {
+      "pattern": "shouldn't have arrived",
+      "misconception": "en.mis.should-have.wrong-sign"
+     },
+     {
+      "pattern": "should have arrive",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "Is it about now or about something that is over?",
+     "ru": "Речь о настоящем или о том, что прошло?",
+     "uz": "Gap hozir haqidami yoki oʻtgan narsa haqidami?"
+    },
+    "why": {
+     "en": "Advice for now goes without have, words about the past need it: The parcel should have arrived three days ago.",
+     "ru": "Совет на сейчас — без *have*, а о прошлом — с ним: *The parcel should have arrived three days ago.*",
+     "uz": "Hozirgi maslahat *have* siz, oʻtmish haqida esa u bilan: *The parcel should have arrived three days ago.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.modal.must-cant-have",
+  "group": "modal-must-cant-have",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.guess-past.no-have",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "Must do about the past",
+     "ru": "Must do о прошлом",
+     "uz": "Oʻtmish haqida must do"
+    },
+    "micro": {
+     "en": "The guess is about the past, so *have* and the third form.",
+     "ru": "Догадка о прошлом, поэтому *have* и третья форма.",
+     "uz": "Taxmin oʻtmish haqida, shuning uchun *have* va uchinchi shakl."
+    },
+    "affects": [
+     "en.gram.modal.must-cant-have"
+    ]
+   },
+   {
+    "id": "en.mis.guess-past.had-to",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "Had to instead of must have",
+     "ru": "Had to вместо must have",
+     "uz": "Must have oʻrnida had to"
+    },
+    "micro": {
+     "en": "*Had to* is a duty. A guess about the past is *must have*.",
+     "ru": "*Had to* — обязанность. Догадка о прошлом — *must have*.",
+     "uz": "*Had to* — majburiyat. Oʻtmish haqidagi taxmin — *must have*."
+    },
+    "affects": [
+     "en.gram.modal.must-cant-have"
+    ]
+   },
+   {
+    "id": "en.mis.guess-past.wrong-certainty",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "Must have and can't have mixed up",
+     "ru": "Must have и can't have перепутаны",
+     "uz": "Must have va can't have almashgan"
+    },
+    "micro": {
+     "en": "Sure it happened: *must have*. Sure it didn't: *can't have*.",
+     "ru": "Уверены, что было: *must have*. Уверены, что нет: *can't have*.",
+     "uz": "Boʻlganiga ishonsangiz: *must have*. Boʻlmaganiga: *can't have*."
+    },
+    "affects": [
+     "en.gram.modal.must-cant-have"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "modal-must-cant-have.must",
+    "difficulty": 1,
+    "stimulus": "The lights are off and nobody answers. They ___ out.",
+    "answer": "must have gone",
+    "options": [
+     {
+      "text": "must go",
+      "misconception": "en.mis.guess-past.no-have"
+     },
+     {
+      "text": "had to go",
+      "misconception": "en.mis.guess-past.had-to"
+     },
+     {
+      "text": "can't have gone",
+      "misconception": "en.mis.guess-past.wrong-certainty"
+     }
+    ],
+    "hint": {
+     "en": "You didn't see it. How sure are you that it happened?",
+     "ru": "Вы этого не видели. Насколько вы уверены, что это было?",
+     "uz": "Buni koʻrmagansiz. Boʻlganiga qanchalik ishonasiz?"
+    },
+    "why": {
+     "en": "Everything shows that it happened, so must have: They must have gone out.",
+     "ru": "Всё говорит, что это было, поэтому *must have*: *They must have gone out.*",
+     "uz": "Hamma narsa bu boʻlganini koʻrsatadi, shuning uchun *must have*: *They must have gone out.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "modal-must-cant-have.cant",
+    "difficulty": 1,
+    "stimulus": "You ___ Malika at the market this morning: she's in Moscow this week.",
+    "answer": "can't have seen",
+    "options": [
+     {
+      "text": "can't see",
+      "misconception": "en.mis.guess-past.no-have"
+     },
+     {
+      "text": "must have seen",
+      "misconception": "en.mis.guess-past.wrong-certainty"
+     },
+     {
+      "text": "can't have saw",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "Is it possible at all? What do you know about it?",
+     "ru": "Возможно ли это вообще? Что вы об этом знаете?",
+     "uz": "Bu umuman mumkinmi? Bu haqda nima bilasiz?"
+    },
+    "why": {
+     "en": "It isn't possible, so can't have: You can't have seen Malika at the market this morning: she's in Moscow this week.",
+     "ru": "Такого быть не могло, поэтому *can't have*: *You can't have seen Malika at the market this morning: she's in Moscow this week.*",
+     "uz": "Bunday boʻlishi mumkin emas, shuning uchun *can't have*: *You can't have seen Malika at the market this morning: she's in Moscow this week.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "modal-must-cant-have.must",
+    "difficulty": 2,
+    "stimulus": "Look, there's snow on the cars! It ___ in the night.",
+    "answer": "must have snowed",
+    "options": [
+     {
+      "text": "must snow",
+      "misconception": "en.mis.guess-past.no-have"
+     },
+     {
+      "text": "had to snow",
+      "misconception": "en.mis.guess-past.had-to"
+     },
+     {
+      "text": "must have snow",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "You didn't see it. How sure are you that it happened?",
+     "ru": "Вы этого не видели. Насколько вы уверены, что это было?",
+     "uz": "Buni koʻrmagansiz. Boʻlganiga qanchalik ishonasiz?"
+    },
+    "why": {
+     "en": "Everything shows that it happened, so must have: It must have snowed in the night.",
+     "ru": "Всё говорит, что это было, поэтому *must have*: *It must have snowed in the night.*",
+     "uz": "Hamma narsa bu boʻlganini koʻrsatadi, shuning uchun *must have*: *It must have snowed in the night.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "modal-must-cant-have.cant",
+    "difficulty": 2,
+    "stimulus": "He finished the test in five minutes. He ___ all the questions.",
+    "answer": "can't have read",
+    "options": [
+     {
+      "text": "can't read",
+      "misconception": "en.mis.guess-past.no-have"
+     },
+     {
+      "text": "must have read",
+      "misconception": "en.mis.guess-past.wrong-certainty"
+     },
+     {
+      "text": "didn't have to read",
+      "misconception": "en.mis.guess-past.had-to"
+     }
+    ],
+    "hint": {
+     "en": "Is it possible at all? What do you know about it?",
+     "ru": "Возможно ли это вообще? Что вы об этом знаете?",
+     "uz": "Bu umuman mumkinmi? Bu haqda nima bilasiz?"
+    },
+    "why": {
+     "en": "It isn't possible, so can't have: He can't have read all the questions.",
+     "ru": "Такого быть не могло, поэтому *can't have*: *He can't have read all the questions.*",
+     "uz": "Bunday boʻlishi mumkin emas, shuning uchun *can't have*: *He can't have read all the questions.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "modal-must-cant-have.might",
+    "difficulty": 1,
+    "stimulus": "I don't know why Sardor didn't come. He ___ about the meeting, or perhaps he was ill.",
+    "answer": "might have forgotten",
+    "options": [
+     {
+      "text": "might forget",
+      "misconception": "en.mis.guess-past.no-have"
+     },
+     {
+      "text": "can't have forgotten",
+      "misconception": "en.mis.guess-past.wrong-certainty"
+     },
+     {
+      "text": "might have forget",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "Are you sure, or is it one of the possibilities?",
+     "ru": "Вы уверены или это одна из возможностей?",
+     "uz": "Ishonasizmi yoki bu imkoniyatlardan biri xolosmi?"
+    },
+    "why": {
+     "en": "It is only a possibility, so might have: He might have forgotten about the meeting, or perhaps he was ill.",
+     "ru": "Это только возможность, поэтому *might have*: *He might have forgotten about the meeting, or perhaps he was ill.*",
+     "uz": "Bu faqat imkoniyat, shuning uchun *might have*: *He might have forgotten about the meeting, or perhaps he was ill.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "modal-must-cant-have.might",
+    "difficulty": 2,
+    "stimulus": "Don't be angry with her yet. She ___ your message: her phone is often off.",
+    "answer": "might not have seen",
+    "options": [
+     {
+      "text": "might not see",
+      "misconception": "en.mis.guess-past.no-have"
+     },
+     {
+      "text": "must have seen",
+      "misconception": "en.mis.guess-past.wrong-certainty"
+     },
+     {
+      "text": "might not have saw",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "Are you sure, or is it one of the possibilities?",
+     "ru": "Вы уверены или это одна из возможностей?",
+     "uz": "Ishonasizmi yoki bu imkoniyatlardan biri xolosmi?"
+    },
+    "why": {
+     "en": "It is only a possibility, so might have: She might not have seen your message: her phone is often off.",
+     "ru": "Это только возможность, поэтому *might have*: *She might not have seen your message: her phone is often off.*",
+     "uz": "Bu faqat imkoniyat, shuning uchun *might have*: *She might not have seen your message: her phone is often off.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "modal-must-cant-have.must",
+    "difficulty": 1,
+    "stimulus": "You're wet! You must forget your umbrella at home this morning.",
+    "answer": "must forget",
+    "options": [
+     {
+      "text": "wet",
+      "misconception": "en.mis.guess-past.no-have"
+     },
+     {
+      "text": "your umbrella",
+      "misconception": "en.mis.guess-past.no-have"
+     },
+     {
+      "text": "this morning",
+      "misconception": "en.mis.guess-past.no-have"
+     }
+    ],
+    "hint": {
+     "en": "You didn't see it. How sure are you that it happened?",
+     "ru": "Вы этого не видели. Насколько вы уверены, что это было?",
+     "uz": "Buni koʻrmagansiz. Boʻlganiga qanchalik ishonasiz?"
+    },
+    "why": {
+     "en": "Everything shows that it happened, so must have: You must have forgotten your umbrella at home this morning.",
+     "ru": "Всё говорит, что это было, поэтому *must have*: *You must have forgotten your umbrella at home this morning.*",
+     "uz": "Hamma narsa bu boʻlganini koʻrsatadi, shuning uchun *must have*: *You must have forgotten your umbrella at home this morning.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "modal-must-cant-have.cant",
+    "difficulty": 1,
+    "stimulus": "It must have been Aziz at the door: he's in London now.",
+    "answer": "must have been",
+    "options": [
+     {
+      "text": "at the door",
+      "misconception": "en.mis.guess-past.wrong-certainty"
+     },
+     {
+      "text": "in London now",
+      "misconception": "en.mis.guess-past.wrong-certainty"
+     }
+    ],
+    "hint": {
+     "en": "Is it possible at all? What do you know about it?",
+     "ru": "Возможно ли это вообще? Что вы об этом знаете?",
+     "uz": "Bu umuman mumkinmi? Bu haqda nima bilasiz?"
+    },
+    "why": {
+     "en": "It isn't possible, so can't have: It can't have been Aziz at the door: he's in London now.",
+     "ru": "Такого быть не могло, поэтому *can't have*: *It can't have been Aziz at the door: he's in London now.*",
+     "uz": "Bunday boʻlishi mumkin emas, shuning uchun *can't have*: *It can't have been Aziz at the door: he's in London now.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "modal-must-cant-have.must",
+    "difficulty": 2,
+    "stimulus": "My keys aren't in my bag. I must have leave them on the desk.",
+    "answer": "have leave",
+    "options": [
+     {
+      "text": "in my bag",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     },
+     {
+      "text": "on the desk",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "You didn't see it. How sure are you that it happened?",
+     "ru": "Вы этого не видели. Насколько вы уверены, что это было?",
+     "uz": "Buni koʻrmagansiz. Boʻlganiga qanchalik ishonasiz?"
+    },
+    "why": {
+     "en": "Everything shows that it happened, so must have: I must have left them on the desk.",
+     "ru": "Всё говорит, что это было, поэтому *must have*: *I must have left them on the desk.*",
+     "uz": "Hamma narsa bu boʻlganini koʻrsatadi, shuning uchun *must have*: *I must have left them on the desk.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "modal-must-cant-have.might",
+    "difficulty": 2,
+    "stimulus": "The cat might eat the fish while we were out: I'm not sure.",
+    "answer": "might eat",
+    "options": [
+     {
+      "text": "The cat",
+      "misconception": "en.mis.guess-past.no-have"
+     },
+     {
+      "text": "while we were out",
+      "misconception": "en.mis.guess-past.no-have"
+     },
+     {
+      "text": "not sure",
+      "misconception": "en.mis.guess-past.no-have"
+     }
+    ],
+    "hint": {
+     "en": "Are you sure, or is it one of the possibilities?",
+     "ru": "Вы уверены или это одна из возможностей?",
+     "uz": "Ishonasizmi yoki bu imkoniyatlardan biri xolosmi?"
+    },
+    "why": {
+     "en": "It is only a possibility, so might have: The cat might have eaten the fish while we were out: I'm not sure.",
+     "ru": "Это только возможность, поэтому *might have*: *The cat might have eaten the fish while we were out: I'm not sure.*",
+     "uz": "Bu faqat imkoniyat, shuning uchun *might have*: *The cat might have eaten the fish while we were out: I'm not sure.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "modal-must-cant-have.must",
+    "difficulty": 1,
+    "stimulus": "The baby has stopped crying. She ___ (must / fall) asleep.",
+    "answer": "must have fallen",
+    "accepted": [
+     "must have fallen",
+     "must've fallen"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "must fall",
+      "misconception": "en.mis.guess-past.no-have"
+     },
+     {
+      "pattern": "had to fall",
+      "misconception": "en.mis.guess-past.had-to"
+     },
+     {
+      "pattern": "must have fell",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "You didn't see it. How sure are you that it happened?",
+     "ru": "Вы этого не видели. Насколько вы уверены, что это было?",
+     "uz": "Buni koʻrmagansiz. Boʻlganiga qanchalik ishonasiz?"
+    },
+    "why": {
+     "en": "Everything shows that it happened, so must have: She must have fallen asleep.",
+     "ru": "Всё говорит, что это было, поэтому *must have*: *She must have fallen asleep.*",
+     "uz": "Hamma narsa bu boʻlganini koʻrsatadi, shuning uchun *must have*: *She must have fallen asleep.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "modal-must-cant-have.must",
+    "difficulty": 1,
+    "stimulus": "You came from Nukus by bus? You ___ (must / be) tired when you arrived!",
+    "answer": "must have been",
+    "accepted": [
+     "must have been",
+     "must've been"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "must be",
+      "misconception": "en.mis.guess-past.no-have"
+     },
+     {
+      "pattern": "had to be",
+      "misconception": "en.mis.guess-past.had-to"
+     },
+     {
+      "pattern": "must have be",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "You didn't see it. How sure are you that it happened?",
+     "ru": "Вы этого не видели. Насколько вы уверены, что это было?",
+     "uz": "Buni koʻrmagansiz. Boʻlganiga qanchalik ishonasiz?"
+    },
+    "why": {
+     "en": "Everything shows that it happened, so must have: You must have been tired when you arrived!",
+     "ru": "Всё говорит, что это было, поэтому *must have*: *You must have been tired when you arrived!*",
+     "uz": "Hamma narsa bu boʻlganini koʻrsatadi, shuning uchun *must have*: *You must have been tired when you arrived!*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "modal-must-cant-have.must",
+    "difficulty": 2,
+    "stimulus": "There's only one cake left. Somebody ___ (must / eat) the others.",
+    "answer": "must have eaten",
+    "accepted": [
+     "must have eaten",
+     "must've eaten"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "must eat",
+      "misconception": "en.mis.guess-past.no-have"
+     },
+     {
+      "pattern": "had to eat",
+      "misconception": "en.mis.guess-past.had-to"
+     },
+     {
+      "pattern": "must have ate",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "You didn't see it. How sure are you that it happened?",
+     "ru": "Вы этого не видели. Насколько вы уверены, что это было?",
+     "uz": "Buni koʻrmagansiz. Boʻlganiga qanchalik ishonasiz?"
+    },
+    "why": {
+     "en": "Everything shows that it happened, so must have: Somebody must have eaten the others.",
+     "ru": "Всё говорит, что это было, поэтому *must have*: *Somebody must have eaten the others.*",
+     "uz": "Hamma narsa bu boʻlganini koʻrsatadi, shuning uchun *must have*: *Somebody must have eaten the others.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "modal-must-cant-have.must",
+    "difficulty": 2,
+    "stimulus": "I can't find my gloves. I ___ (must / drop) them on the bus.",
+    "answer": "must have dropped",
+    "accepted": [
+     "must have dropped",
+     "must've dropped"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "must drop",
+      "misconception": "en.mis.guess-past.no-have"
+     },
+     {
+      "pattern": "had to drop",
+      "misconception": "en.mis.guess-past.had-to"
+     },
+     {
+      "pattern": "must have drop",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "You didn't see it. How sure are you that it happened?",
+     "ru": "Вы этого не видели. Насколько вы уверены, что это было?",
+     "uz": "Buni koʻrmagansiz. Boʻlganiga qanchalik ishonasiz?"
+    },
+    "why": {
+     "en": "Everything shows that it happened, so must have: I must have dropped them on the bus.",
+     "ru": "Всё говорит, что это было, поэтому *must have*: *I must have dropped them on the bus.*",
+     "uz": "Hamma narsa bu boʻlganini koʻrsatadi, shuning uchun *must have*: *I must have dropped them on the bus.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "modal-must-cant-have.cant",
+    "difficulty": 1,
+    "stimulus": "Nodira ___ (can / not / write) this letter. It isn't her handwriting.",
+    "answer": "can't have written",
+    "accepted": [
+     "can't have written",
+     "cannot have written",
+     "couldn't have written",
+     "could not have written"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "can't write",
+      "misconception": "en.mis.guess-past.no-have"
+     },
+     {
+      "pattern": "must have written",
+      "misconception": "en.mis.guess-past.wrong-certainty"
+     },
+     {
+      "pattern": "can't have wrote",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "Is it possible at all? What do you know about it?",
+     "ru": "Возможно ли это вообще? Что вы об этом знаете?",
+     "uz": "Bu umuman mumkinmi? Bu haqda nima bilasiz?"
+    },
+    "why": {
+     "en": "It isn't possible, so can't have: Nodira can't have written this letter.",
+     "ru": "Такого быть не могло, поэтому *can't have*: *Nodira can't have written this letter.*",
+     "uz": "Bunday boʻlishi mumkin emas, shuning uchun *can't have*: *Nodira can't have written this letter.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "modal-must-cant-have.cant",
+    "difficulty": 1,
+    "stimulus": "They ___ (can / not / arrive) already: they left only ten minutes ago.",
+    "answer": "can't have arrived",
+    "accepted": [
+     "can't have arrived",
+     "cannot have arrived",
+     "couldn't have arrived",
+     "could not have arrived"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "can't arrive",
+      "misconception": "en.mis.guess-past.no-have"
+     },
+     {
+      "pattern": "must have arrived",
+      "misconception": "en.mis.guess-past.wrong-certainty"
+     },
+     {
+      "pattern": "can't have arrive",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "Is it possible at all? What do you know about it?",
+     "ru": "Возможно ли это вообще? Что вы об этом знаете?",
+     "uz": "Bu umuman mumkinmi? Bu haqda nima bilasiz?"
+    },
+    "why": {
+     "en": "It isn't possible, so can't have: They can't have arrived already: they left only ten minutes ago.",
+     "ru": "Такого быть не могло, поэтому *can't have*: *They can't have arrived already: they left only ten minutes ago.*",
+     "uz": "Bunday boʻlishi mumkin emas, shuning uchun *can't have*: *They can't have arrived already: they left only ten minutes ago.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "modal-must-cant-have.cant",
+    "difficulty": 2,
+    "stimulus": "He ___ (can / not / pay) for the car himself. He was still a student then.",
+    "answer": "can't have paid",
+    "accepted": [
+     "can't have paid",
+     "cannot have paid",
+     "couldn't have paid",
+     "could not have paid"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "can't pay",
+      "misconception": "en.mis.guess-past.no-have"
+     },
+     {
+      "pattern": "must have paid",
+      "misconception": "en.mis.guess-past.wrong-certainty"
+     },
+     {
+      "pattern": "can't have pay",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     }
+    ],
+    "hint": {
+     "en": "Is it possible at all? What do you know about it?",
+     "ru": "Возможно ли это вообще? Что вы об этом знаете?",
+     "uz": "Bu umuman mumkinmi? Bu haqda nima bilasiz?"
+    },
+    "why": {
+     "en": "It isn't possible, so can't have: He can't have paid for the car himself.",
+     "ru": "Такого быть не могло, поэтому *can't have*: *He can't have paid for the car himself.*",
+     "uz": "Bunday boʻlishi mumkin emas, shuning uchun *can't have*: *He can't have paid for the car himself.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "modal-must-cant-have.might",
+    "difficulty": 1,
+    "stimulus": "«Where's my phone?» — «I'm not sure. You ___ (might / leave) it at the café.»",
+    "answer": "might have left",
+    "accepted": [
+     "might have left",
+     "might've left",
+     "may have left"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "might leave",
+      "misconception": "en.mis.guess-past.no-have"
+     },
+     {
+      "pattern": "might have leave",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     },
+     {
+      "pattern": "can't have left",
+      "misconception": "en.mis.guess-past.wrong-certainty"
+     }
+    ],
+    "hint": {
+     "en": "Are you sure, or is it one of the possibilities?",
+     "ru": "Вы уверены или это одна из возможностей?",
+     "uz": "Ishonasizmi yoki bu imkoniyatlardan biri xolosmi?"
+    },
+    "why": {
+     "en": "It is only a possibility, so might have: You might have left it at the café.»",
+     "ru": "Это только возможность, поэтому *might have*: *You might have left it at the café.»*",
+     "uz": "Bu faqat imkoniyat, shuning uchun *might have*: *You might have left it at the café.»*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "modal-must-cant-have.might",
+    "difficulty": 2,
+    "stimulus": "Try the door again. They ___ (might / not / hear) us the first time.",
+    "answer": "might not have heard",
+    "accepted": [
+     "might not have heard",
+     "may not have heard",
+     "mightn't have heard"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "might not hear",
+      "misconception": "en.mis.guess-past.no-have"
+     },
+     {
+      "pattern": "might not have hear",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     },
+     {
+      "pattern": "must have heard",
+      "misconception": "en.mis.guess-past.wrong-certainty"
+     }
+    ],
+    "hint": {
+     "en": "Are you sure, or is it one of the possibilities?",
+     "ru": "Вы уверены или это одна из возможностей?",
+     "uz": "Ishonasizmi yoki bu imkoniyatlardan biri xolosmi?"
+    },
+    "why": {
+     "en": "It is only a possibility, so might have: They might not have heard us the first time.",
+     "ru": "Это только возможность, поэтому *might have*: *They might not have heard us the first time.*",
+     "uz": "Bu faqat imkoniyat, shuning uchun *might have*: *They might not have heard us the first time.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "modal-must-cant-have.might",
+    "difficulty": 2,
+    "stimulus": "I'm not sure who took the picture. It ___ (might / be) my uncle.",
+    "answer": "might have been",
+    "accepted": [
+     "might have been",
+     "might've been",
+     "may have been"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "might have be",
+      "misconception": "en.mis.perfect-modal.base-after-have"
+     },
+     {
+      "pattern": "can't have been",
+      "misconception": "en.mis.guess-past.wrong-certainty"
+     }
+    ],
+    "hint": {
+     "en": "Are you sure, or is it one of the possibilities?",
+     "ru": "Вы уверены или это одна из возможностей?",
+     "uz": "Ishonasizmi yoki bu imkoniyatlardan biri xolosmi?"
+    },
+    "why": {
+     "en": "It is only a possibility, so might have: It might have been my uncle.",
+     "ru": "Это только возможность, поэтому *might have*: *It might have been my uncle.*",
+     "uz": "Bu faqat imkoniyat, shuning uchun *might have*: *It might have been my uncle.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.passive.have-something-done",
+  "group": "passive-have-done",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.have-done.did-it-myself",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": false,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.6
+    },
+    "title": {
+     "en": "I repaired it, but somebody else did it",
+     "ru": "I repaired it, хотя сделал другой",
+     "uz": "I repaired it, aslida boshqa odam qilgan"
+    },
+    "micro": {
+     "en": "Somebody else did the work, so *have it done*.",
+     "ru": "Работу сделал другой, поэтому *have it done*.",
+     "uz": "Ishni boshqa odam qilgan, shuning uchun *have it done*."
+    },
+    "affects": [
+     "en.gram.passive.have-something-done"
+    ]
+   },
+   {
+    "id": "en.mis.have-done.order",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "The third form before the thing",
+     "ru": "Третья форма перед предметом",
+     "uz": "Uchinchi shakl narsadan oldin"
+    },
+    "micro": {
+     "en": "First the thing, then the third form: *had **my hair cut***.",
+     "ru": "Сначала предмет, потом третья форма: *had **my hair cut***.",
+     "uz": "Avval narsa, keyin uchinchi shakl: *had **my hair cut***."
+    },
+    "affects": [
+     "en.gram.passive.have-something-done"
+    ]
+   },
+   {
+    "id": "en.mis.have-done.active-form",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "The first form or -ing instead of the third",
+     "ru": "Первая форма или -ing вместо третьей",
+     "uz": "Uchinchi shakl oʻrnida birinchi yoki -ing"
+    },
+    "micro": {
+     "en": "The thing doesn't act, the action is done to it: the third form.",
+     "ru": "Предмет сам не действует, действие делают с ним: третья форма.",
+     "uz": "Narsa oʻzi harakat qilmaydi, harakat u bilan qilinadi: uchinchi shakl."
+    },
+    "affects": [
+     "en.gram.passive.have-something-done"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "passive-have-done.service",
+    "difficulty": 1,
+    "stimulus": "I never cut my hair myself. I ___ at the barber's near my house.",
+    "answer": "have it cut",
+    "options": [
+     {
+      "text": "have cut it",
+      "misconception": "en.mis.have-done.order"
+     },
+     {
+      "text": "cut it",
+      "misconception": "en.mis.have-done.did-it-myself"
+     },
+     {
+      "text": "have it cutting",
+      "misconception": "en.mis.have-done.active-form"
+     }
+    ],
+    "hint": {
+     "en": "Who does the work? Where does the thing stand?",
+     "ru": "Кто делает работу? Где стоит предмет?",
+     "uz": "Ishni kim qiladi? Narsa qayerda turadi?"
+    },
+    "why": {
+     "en": "Somebody else does it: have, the thing, the third form: I have it cut at the barber's near my house.",
+     "ru": "Это делает другой: *have*, предмет, третья форма: *I have it cut at the barber's near my house.*",
+     "uz": "Buni boshqa odam qiladi: *have*, narsa, uchinchi shakl: *I have it cut at the barber's near my house.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "passive-have-done.tense",
+    "difficulty": 1,
+    "stimulus": "You can't use the kitchen today. We ___ by two workmen.",
+    "answer": "are having it painted",
+    "options": [
+     {
+      "text": "are painting it",
+      "misconception": "en.mis.have-done.did-it-myself"
+     },
+     {
+      "text": "are having painted it",
+      "misconception": "en.mis.have-done.order"
+     },
+     {
+      "text": "are having it painting",
+      "misconception": "en.mis.have-done.active-form"
+     }
+    ],
+    "hint": {
+     "en": "Somebody else does it. Which word shows the time?",
+     "ru": "Это делает другой. Какое слово показывает время?",
+     "uz": "Buni boshqa odam qiladi. Vaqtni qaysi soʻz koʻrsatadi?"
+    },
+    "why": {
+     "en": "Have shows the time, the third form stays the same: We are having it painted by two workmen.",
+     "ru": "Время показывает *have*, а третья форма не меняется: *We are having it painted by two workmen.*",
+     "uz": "Vaqtni *have* koʻrsatadi, uchinchi shakl oʻzgarmaydi: *We are having it painted by two workmen.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "passive-have-done.service",
+    "difficulty": 2,
+    "stimulus": "This photo isn't a selfie. We ___ by a photographer.",
+    "answer": "had it taken",
+    "options": [
+     {
+      "text": "took it",
+      "misconception": "en.mis.have-done.did-it-myself"
+     },
+     {
+      "text": "had taken it",
+      "misconception": "en.mis.have-done.order"
+     },
+     {
+      "text": "had it take",
+      "misconception": "en.mis.have-done.active-form"
+     }
+    ],
+    "hint": {
+     "en": "Who does the work? Where does the thing stand?",
+     "ru": "Кто делает работу? Где стоит предмет?",
+     "uz": "Ishni kim qiladi? Narsa qayerda turadi?"
+    },
+    "why": {
+     "en": "Somebody else does it: have, the thing, the third form: We had it taken by a photographer.",
+     "ru": "Это делает другой: *have*, предмет, третья форма: *We had it taken by a photographer.*",
+     "uz": "Buni boshqa odam qiladi: *have*, narsa, uchinchi shakl: *We had it taken by a photographer.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "passive-have-done.bad",
+    "difficulty": 1,
+    "stimulus": "Poor Timur ___ on the bus yesterday.",
+    "answer": "had his phone stolen",
+    "options": [
+     {
+      "text": "had stolen his phone",
+      "misconception": "en.mis.have-done.order"
+     },
+     {
+      "text": "stole his phone",
+      "misconception": "en.mis.have-done.did-it-myself"
+     },
+     {
+      "text": "had his phone steal",
+      "misconception": "en.mis.have-done.active-form"
+     }
+    ],
+    "hint": {
+     "en": "Nobody ordered this. What happened to the person's things?",
+     "ru": "Этого никто не заказывал. Что случилось с вещами человека?",
+     "uz": "Buni hech kim buyurmagan. Odamning narsasiga nima boʻldi?"
+    },
+    "why": {
+     "en": "It happened to the person's things: had, the thing, the third form: Poor Timur had his phone stolen on the bus yesterday.",
+     "ru": "Это случилось с вещами человека: *had*, предмет, третья форма: *Poor Timur had his phone stolen on the bus yesterday.*",
+     "uz": "Bu odamning narsasi bilan boʻldi: *had*, narsa, uchinchi shakl: *Poor Timur had his phone stolen on the bus yesterday.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "passive-have-done.tense",
+    "difficulty": 2,
+    "stimulus": "My grandfather can't see well. He should ___.",
+    "answer": "have his eyes tested",
+    "options": [
+     {
+      "text": "have tested his eyes",
+      "misconception": "en.mis.have-done.order"
+     },
+     {
+      "text": "test his eyes",
+      "misconception": "en.mis.have-done.did-it-myself"
+     },
+     {
+      "text": "have his eyes test",
+      "misconception": "en.mis.have-done.active-form"
+     }
+    ],
+    "hint": {
+     "en": "Somebody else does it. Which word shows the time?",
+     "ru": "Это делает другой. Какое слово показывает время?",
+     "uz": "Buni boshqa odam qiladi. Vaqtni qaysi soʻz koʻrsatadi?"
+    },
+    "why": {
+     "en": "Have shows the time, the third form stays the same: He should have his eyes tested.",
+     "ru": "Время показывает *have*, а третья форма не меняется: *He should have his eyes tested.*",
+     "uz": "Vaqtni *have* koʻrsatadi, uchinchi shakl oʻzgarmaydi: *He should have his eyes tested.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "passive-have-done.service",
+    "difficulty": 2,
+    "stimulus": "I can't repair watches. Where can I ___?",
+    "answer": "have mine repaired",
+    "options": [
+     {
+      "text": "have repaired mine",
+      "misconception": "en.mis.have-done.order"
+     },
+     {
+      "text": "repair mine",
+      "misconception": "en.mis.have-done.did-it-myself"
+     },
+     {
+      "text": "have mine repairing",
+      "misconception": "en.mis.have-done.active-form"
+     }
+    ],
+    "hint": {
+     "en": "Who does the work? Where does the thing stand?",
+     "ru": "Кто делает работу? Где стоит предмет?",
+     "uz": "Ishni kim qiladi? Narsa qayerda turadi?"
+    },
+    "why": {
+     "en": "Somebody else does it: have, the thing, the third form: Where can I have mine repaired?",
+     "ru": "Это делает другой: *have*, предмет, третья форма: *Where can I have mine repaired?*",
+     "uz": "Buni boshqa odam qiladi: *have*, narsa, uchinchi shakl: *Where can I have mine repaired?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "passive-have-done.service",
+    "difficulty": 1,
+    "stimulus": "My mother has made her dresses by a woman in our street.",
+    "answer": "has made her dresses",
+    "options": [
+     {
+      "text": "My mother",
+      "misconception": "en.mis.have-done.order"
+     },
+     {
+      "text": "a woman",
+      "misconception": "en.mis.have-done.order"
+     },
+     {
+      "text": "our street",
+      "misconception": "en.mis.have-done.order"
+     }
+    ],
+    "hint": {
+     "en": "Who does the work? Where does the thing stand?",
+     "ru": "Кто делает работу? Где стоит предмет?",
+     "uz": "Ishni kim qiladi? Narsa qayerda turadi?"
+    },
+    "why": {
+     "en": "Somebody else does it: have, the thing, the third form: My mother has her dresses made by a woman in our street.",
+     "ru": "Это делает другой: *have*, предмет, третья форма: *My mother has her dresses made by a woman in our street.*",
+     "uz": "Buni boshqa odam qiladi: *have*, narsa, uchinchi shakl: *My mother has her dresses made by a woman in our street.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "passive-have-done.service",
+    "difficulty": 1,
+    "stimulus": "We had the piano move by four strong men.",
+    "answer": "move",
+    "options": [
+     {
+      "text": "We had",
+      "misconception": "en.mis.have-done.active-form"
+     },
+     {
+      "text": "four strong men",
+      "misconception": "en.mis.have-done.active-form"
+     }
+    ],
+    "hint": {
+     "en": "Who does the work? Where does the thing stand?",
+     "ru": "Кто делает работу? Где стоит предмет?",
+     "uz": "Ishni kim qiladi? Narsa qayerda turadi?"
+    },
+    "why": {
+     "en": "Somebody else does it: have, the thing, the third form: We had the piano moved by four strong men.",
+     "ru": "Это делает другой: *have*, предмет, третья форма: *We had the piano moved by four strong men.*",
+     "uz": "Buni boshqa odam qiladi: *have*, narsa, uchinchi shakl: *We had the piano moved by four strong men.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "passive-have-done.tense",
+    "difficulty": 2,
+    "stimulus": "I'm going to repair my car at the garage tomorrow: they're very good.",
+    "answer": "repair my car",
+    "options": [
+     {
+      "text": "at the garage",
+      "misconception": "en.mis.have-done.did-it-myself"
+     },
+     {
+      "text": "tomorrow",
+      "misconception": "en.mis.have-done.did-it-myself"
+     },
+     {
+      "text": "very good",
+      "misconception": "en.mis.have-done.did-it-myself"
+     }
+    ],
+    "hint": {
+     "en": "Somebody else does it. Which word shows the time?",
+     "ru": "Это делает другой. Какое слово показывает время?",
+     "uz": "Buni boshqa odam qiladi. Vaqtni qaysi soʻz koʻrsatadi?"
+    },
+    "why": {
+     "en": "Have shows the time, the third form stays the same: I'm going to have my car repaired at the garage tomorrow: they're very good.",
+     "ru": "Время показывает *have*, а третья форма не меняется: *I'm going to have my car repaired at the garage tomorrow: they're very good.*",
+     "uz": "Vaqtni *have* koʻrsatadi, uchinchi shakl oʻzgarmaydi: *I'm going to have my car repaired at the garage tomorrow: they're very good.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "passive-have-done.bad",
+    "difficulty": 2,
+    "stimulus": "My uncle had broken his nose by a football.",
+    "answer": "broken his nose",
+    "options": [
+     {
+      "text": "My uncle",
+      "misconception": "en.mis.have-done.order"
+     },
+     {
+      "text": "a football",
+      "misconception": "en.mis.have-done.order"
+     }
+    ],
+    "hint": {
+     "en": "Nobody ordered this. What happened to the person's things?",
+     "ru": "Этого никто не заказывал. Что случилось с вещами человека?",
+     "uz": "Buni hech kim buyurmagan. Odamning narsasiga nima boʻldi?"
+    },
+    "why": {
+     "en": "It happened to the person's things: had, the thing, the third form: My uncle had his nose broken by a football.",
+     "ru": "Это случилось с вещами человека: *had*, предмет, третья форма: *My uncle had his nose broken by a football.*",
+     "uz": "Bu odamning narsasi bilan boʻldi: *had*, narsa, uchinchi shakl: *My uncle had his nose broken by a football.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-have-done.service",
+    "difficulty": 1,
+    "stimulus": "The roof was old, so we ___ (have / it / repair) by a builder.",
+    "answer": "had it repaired",
+    "accepted": [
+     "had it repaired"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "had repaired it",
+      "misconception": "en.mis.have-done.order"
+     },
+     {
+      "pattern": "repaired it",
+      "misconception": "en.mis.have-done.did-it-myself"
+     },
+     {
+      "pattern": "had it repair",
+      "misconception": "en.mis.have-done.active-form"
+     }
+    ],
+    "hint": {
+     "en": "Who does the work? Where does the thing stand?",
+     "ru": "Кто делает работу? Где стоит предмет?",
+     "uz": "Ishni kim qiladi? Narsa qayerda turadi?"
+    },
+    "why": {
+     "en": "Somebody else does it: have, the thing, the third form: The roof was old, so we had it repaired by a builder.",
+     "ru": "Это делает другой: *have*, предмет, третья форма: *The roof was old, so we had it repaired by a builder.*",
+     "uz": "Buni boshqa odam qiladi: *have*, narsa, uchinchi shakl: *The roof was old, so we had it repaired by a builder.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-have-done.service",
+    "difficulty": 1,
+    "stimulus": "Do you clean this carpet yourself? — No, I ___ (have / it / clean) every spring.",
+    "answer": "have it cleaned",
+    "accepted": [
+     "have it cleaned"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have cleaned it",
+      "misconception": "en.mis.have-done.order"
+     },
+     {
+      "pattern": "clean it",
+      "misconception": "en.mis.have-done.did-it-myself"
+     },
+     {
+      "pattern": "have it clean",
+      "misconception": "en.mis.have-done.active-form"
+     }
+    ],
+    "hint": {
+     "en": "Who does the work? Where does the thing stand?",
+     "ru": "Кто делает работу? Где стоит предмет?",
+     "uz": "Ishni kim qiladi? Narsa qayerda turadi?"
+    },
+    "why": {
+     "en": "Somebody else does it: have, the thing, the third form: No, I have it cleaned every spring.",
+     "ru": "Это делает другой: *have*, предмет, третья форма: *No, I have it cleaned every spring.*",
+     "uz": "Buni boshqa odam qiladi: *have*, narsa, uchinchi shakl: *No, I have it cleaned every spring.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-have-done.service",
+    "difficulty": 2,
+    "stimulus": "We don't go out for pizza. We always ___ (have / it / bring) to the house.",
+    "answer": "have it brought",
+    "accepted": [
+     "have it brought"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have brought it",
+      "misconception": "en.mis.have-done.order"
+     },
+     {
+      "pattern": "bring it",
+      "misconception": "en.mis.have-done.did-it-myself"
+     },
+     {
+      "pattern": "have it bring",
+      "misconception": "en.mis.have-done.active-form"
+     }
+    ],
+    "hint": {
+     "en": "Who does the work? Where does the thing stand?",
+     "ru": "Кто делает работу? Где стоит предмет?",
+     "uz": "Ishni kim qiladi? Narsa qayerda turadi?"
+    },
+    "why": {
+     "en": "Somebody else does it: have, the thing, the third form: We always have it brought to the house.",
+     "ru": "Это делает другой: *have*, предмет, третья форма: *We always have it brought to the house.*",
+     "uz": "Buni boshqa odam qiladi: *have*, narsa, uchinchi shakl: *We always have it brought to the house.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-have-done.service",
+    "difficulty": 2,
+    "stimulus": "She didn't make the wedding cake. She ___ (have / it / make) at the baker's.",
+    "answer": "had it made",
+    "accepted": [
+     "had it made"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "had made it",
+      "misconception": "en.mis.have-done.order"
+     },
+     {
+      "pattern": "made it",
+      "misconception": "en.mis.have-done.did-it-myself"
+     },
+     {
+      "pattern": "had it make",
+      "misconception": "en.mis.have-done.active-form"
+     }
+    ],
+    "hint": {
+     "en": "Who does the work? Where does the thing stand?",
+     "ru": "Кто делает работу? Где стоит предмет?",
+     "uz": "Ishni kim qiladi? Narsa qayerda turadi?"
+    },
+    "why": {
+     "en": "Somebody else does it: have, the thing, the third form: She had it made at the baker's.",
+     "ru": "Это делает другой: *have*, предмет, третья форма: *She had it made at the baker's.*",
+     "uz": "Buni boshqa odam qiladi: *have*, narsa, uchinchi shakl: *She had it made at the baker's.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-have-done.tense",
+    "difficulty": 1,
+    "stimulus": "My laptop is at the shop. I'm ___ (have / it / check).",
+    "answer": "having it checked",
+    "accepted": [
+     "having it checked"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "having checked it",
+      "misconception": "en.mis.have-done.order"
+     },
+     {
+      "pattern": "checking it",
+      "misconception": "en.mis.have-done.did-it-myself"
+     },
+     {
+      "pattern": "having it check",
+      "misconception": "en.mis.have-done.active-form"
+     }
+    ],
+    "hint": {
+     "en": "Somebody else does it. Which word shows the time?",
+     "ru": "Это делает другой. Какое слово показывает время?",
+     "uz": "Buni boshqa odam qiladi. Vaqtni qaysi soʻz koʻrsatadi?"
+    },
+    "why": {
+     "en": "Have shows the time, the third form stays the same: I'm having it checked.",
+     "ru": "Время показывает *have*, а третья форма не меняется: *I'm having it checked.*",
+     "uz": "Vaqtni *have* koʻrsatadi, uchinchi shakl oʻzgarmaydi: *I'm having it checked.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-have-done.tense",
+    "difficulty": 1,
+    "stimulus": "That tooth looks bad. You must ___ (have / it / take) out.",
+    "answer": "have it taken",
+    "accepted": [
+     "have it taken"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have taken it",
+      "misconception": "en.mis.have-done.order"
+     },
+     {
+      "pattern": "take it",
+      "misconception": "en.mis.have-done.did-it-myself"
+     },
+     {
+      "pattern": "have it take",
+      "misconception": "en.mis.have-done.active-form"
+     }
+    ],
+    "hint": {
+     "en": "Somebody else does it. Which word shows the time?",
+     "ru": "Это делает другой. Какое слово показывает время?",
+     "uz": "Buni boshqa odam qiladi. Vaqtni qaysi soʻz koʻrsatadi?"
+    },
+    "why": {
+     "en": "Have shows the time, the third form stays the same: You must have it taken out.",
+     "ru": "Время показывает *have*, а третья форма не меняется: *You must have it taken out.*",
+     "uz": "Vaqtni *have* koʻrsatadi, uchinchi shakl oʻzgarmaydi: *You must have it taken out.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-have-done.tense",
+    "difficulty": 2,
+    "stimulus": "Our street door is broken. We'll ___ (have / it / change) next week.",
+    "answer": "have it changed",
+    "accepted": [
+     "have it changed"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have changed it",
+      "misconception": "en.mis.have-done.order"
+     },
+     {
+      "pattern": "change it",
+      "misconception": "en.mis.have-done.did-it-myself"
+     },
+     {
+      "pattern": "have it change",
+      "misconception": "en.mis.have-done.active-form"
+     }
+    ],
+    "hint": {
+     "en": "Somebody else does it. Which word shows the time?",
+     "ru": "Это делает другой. Какое слово показывает время?",
+     "uz": "Buni boshqa odam qiladi. Vaqtni qaysi soʻz koʻrsatadi?"
+    },
+    "why": {
+     "en": "Have shows the time, the third form stays the same: We'll have it changed next week.",
+     "ru": "Время показывает *have*, а третья форма не меняется: *We'll have it changed next week.*",
+     "uz": "Vaqtni *have* koʻrsatadi, uchinchi shakl oʻzgarmaydi: *We'll have it changed next week.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-have-done.tense",
+    "difficulty": 2,
+    "stimulus": "Your coat looks new! — I've just ___ (have / it / clean).",
+    "answer": "had it cleaned",
+    "accepted": [
+     "had it cleaned"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "had cleaned it",
+      "misconception": "en.mis.have-done.order"
+     },
+     {
+      "pattern": "cleaned it",
+      "misconception": "en.mis.have-done.did-it-myself"
+     },
+     {
+      "pattern": "had it clean",
+      "misconception": "en.mis.have-done.active-form"
+     }
+    ],
+    "hint": {
+     "en": "Somebody else does it. Which word shows the time?",
+     "ru": "Это делает другой. Какое слово показывает время?",
+     "uz": "Buni boshqa odam qiladi. Vaqtni qaysi soʻz koʻrsatadi?"
+    },
+    "why": {
+     "en": "Have shows the time, the third form stays the same: I've just had it cleaned.",
+     "ru": "Время показывает *have*, а третья форма не меняется: *I've just had it cleaned.*",
+     "uz": "Vaqtni *have* koʻrsatadi, uchinchi shakl oʻzgarmaydi: *I've just had it cleaned.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-have-done.bad",
+    "difficulty": 1,
+    "stimulus": "He left his bike outside the shop and ___ (have / it / steal).",
+    "answer": "had it stolen",
+    "accepted": [
+     "had it stolen"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "had stolen it",
+      "misconception": "en.mis.have-done.order"
+     },
+     {
+      "pattern": "stole it",
+      "misconception": "en.mis.have-done.did-it-myself"
+     },
+     {
+      "pattern": "had it steal",
+      "misconception": "en.mis.have-done.active-form"
+     }
+    ],
+    "hint": {
+     "en": "Nobody ordered this. What happened to the person's things?",
+     "ru": "Этого никто не заказывал. Что случилось с вещами человека?",
+     "uz": "Buni hech kim buyurmagan. Odamning narsasiga nima boʻldi?"
+    },
+    "why": {
+     "en": "It happened to the person's things: had, the thing, the third form: He left his bike outside the shop and had it stolen.",
+     "ru": "Это случилось с вещами человека: *had*, предмет, третья форма: *He left his bike outside the shop and had it stolen.*",
+     "uz": "Bu odamning narsasi bilan boʻldi: *had*, narsa, uchinchi shakl: *He left his bike outside the shop and had it stolen.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "passive-have-done.bad",
+    "difficulty": 2,
+    "stimulus": "They live by the sea. Last winter they ___ (have / all their windows / break) in a storm.",
+    "answer": "had all their windows broken",
+    "accepted": [
+     "had all their windows broken"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "had broken all their windows",
+      "misconception": "en.mis.have-done.order"
+     },
+     {
+      "pattern": "broke all their windows",
+      "misconception": "en.mis.have-done.did-it-myself"
+     },
+     {
+      "pattern": "had all their windows break",
+      "misconception": "en.mis.have-done.active-form"
+     }
+    ],
+    "hint": {
+     "en": "Nobody ordered this. What happened to the person's things?",
+     "ru": "Этого никто не заказывал. Что случилось с вещами человека?",
+     "uz": "Buni hech kim buyurmagan. Odamning narsasiga nima boʻldi?"
+    },
+    "why": {
+     "en": "It happened to the person's things: had, the thing, the third form: Last winter they had all their windows broken in a storm.",
+     "ru": "Это случилось с вещами человека: *had*, предмет, третья форма: *Last winter they had all their windows broken in a storm.*",
+     "uz": "Bu odamning narsasi bilan boʻldi: *had*, narsa, uchinchi shakl: *Last winter they had all their windows broken in a storm.*"
+    }
+   }
+  ]
+ }
+]

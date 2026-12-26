@@ -1,0 +1,90 @@
+# CEFR A2 core, batch 11: the unreal past and guesses about it (docs/17, «Партия 11»).
+let s = import "../lib/schema.ncl" in
+{
+  kcs = [
+    {
+      id = "en.gram.conditional.third",
+      subject = "en",
+      domain = "grammar",
+      title = {
+        uz = "if I had known, I would have come",
+        ru = "if I had known, I would have come",
+        en = "if I had known, I would have come",
+      },
+      level = "B2",
+      importance = 0.80,
+      rule = "The past that didn't happen: if + had + third form, would have + third form. No would after if. could have = would be able to, might have = perhaps.",
+      tags = ["a2-core", "l1-hard-uz", "l1-hard-ru"],
+    },
+    {
+      id = "en.gram.conditional.mixed",
+      subject = "en",
+      domain = "grammar",
+      title = {
+        uz = "if I had slept, I wouldn't be tired now",
+        ru = "if I had slept, I wouldn't be tired now",
+        en = "if I had slept, I wouldn't be tired now",
+      },
+      level = "B2",
+      importance = 0.55,
+      rule = "The two parts can belong to different times. Past cause, present result: if + had done, would do now. Look at the time of each part separately.",
+      tags = ["a2-core", "l1-hard-uz", "l1-hard-ru"],
+    },
+    {
+      id = "en.gram.conditional.wish-past",
+      subject = "en",
+      domain = "grammar",
+      title = {
+        uz = "I wish I had listened",
+        ru = "I wish I had listened",
+        en = "I wish I had listened",
+      },
+      level = "B2",
+      importance = 0.65,
+      rule = "Regret about the past: I wish / if only + had + third form. Not would have. The wish is the opposite of the fact. I wish + past is about now.",
+      tags = ["a2-core", "l1-hard-uz", "l1-hard-ru"],
+    },
+    {
+      id = "en.gram.modal.should-have",
+      subject = "en",
+      domain = "grammar",
+      title = {
+        uz = "should have done",
+        ru = "should have done",
+        en = "should have done",
+      },
+      level = "B2",
+      importance = 0.75,
+      rule = "should have + third form: it was right, but it didn't happen. shouldn't have + third form: it happened, but it was wrong.",
+      tags = ["a2-core", "l1-hard-uz", "l1-hard-ru"],
+    },
+    {
+      id = "en.gram.modal.must-cant-have",
+      subject = "en",
+      domain = "grammar",
+      title = {
+        uz = "must have, can't have, might have done",
+        ru = "must have, can't have, might have done",
+        en = "must have, can't have, might have done",
+      },
+      level = "B2",
+      importance = 0.70,
+      rule = "A guess about the past: must have + third form = I'm sure it happened, can't have = I'm sure it didn't, might have / may have = perhaps. Not mustn't have.",
+      tags = ["a2-core", "l1-hard-uz", "l1-hard-ru"],
+    },
+    {
+      id = "en.gram.passive.have-something-done",
+      subject = "en",
+      domain = "grammar",
+      title = {
+        uz = "have something done",
+        ru = "have something done",
+        en = "have something done",
+      },
+      level = "B2",
+      importance = 0.65,
+      rule = "have + thing + third form: somebody else does it for you. The tense is in have. I cut my hair = myself; I had my hair cut = at the barber's. get is informal. Also for bad events: have your bag stolen.",
+      tags = ["a2-core", "l1-hard-uz", "l1-hard-ru"],
+    },
+  ],
+} | s.File

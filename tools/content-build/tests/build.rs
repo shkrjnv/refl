@@ -684,8 +684,8 @@ fn a1_core_graph_is_compiled() {
     }
     assert_eq!(
         ids.len(),
-        103,
-        "37 learning KCs, 65 of A2 and B1, the spelling KC"
+        109,
+        "37 learning KCs, 65 of A2 and B1, 6 of B2, the spelling KC"
     );
     // Thirteen English titles once came out in Russian.
     for kc in &bundle.content.kcs {
