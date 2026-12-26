@@ -98,6 +98,19 @@ describe("a set", () => {
     ]);
   });
 
+  it("teaches the words the learner added first, whatever their level", () => {
+    const words = [
+      word("common", { rank: 10 }),
+      word("later", { level: "C1", rank: 900, saved: true }),
+      word("easy", { level: "A1", rank: 700, saved: true }),
+    ];
+    expect(buildSet(words, "B1", NOW).map((item) => item.word.lemma)).toEqual([
+      "easy",
+      "later",
+      "common",
+    ]);
+  });
+
   it("gives no new words while the reviews do not fit", () => {
     const due = many(DUE_PER_SET + 1, { recognize: card(NOW - DAY, 1) });
     const fresh = many(30).map((item) => ({ ...item, id: `${item.id}.new` }));
