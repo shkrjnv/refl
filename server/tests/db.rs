@@ -705,14 +705,14 @@ async fn content_bundle_imports_idempotently(c: &Cluster) {
     let content = &bundle.content;
     assert_eq!(count("content_kcs").await, n(content.kcs.len()));
     assert_eq!(count("content_subjects").await, n(content.subjects.len()));
-    // Every KC carries its level as a rank: A1 is 1, A2 is 2 and B1 is 3 on
+    // Every KC carries its level as a rank: A1 is 1, A2 is 2, B1 is 3 and B2 is 4 on
     // the English scale.
     let ranks: Vec<Option<i32>> =
         sqlx::query_scalar("SELECT DISTINCT level_rank FROM content_kcs ORDER BY 1")
             .fetch_all(&db)
             .await
             .unwrap();
-    assert_eq!(ranks, [Some(1), Some(2), Some(3)]);
+    assert_eq!(ranks, [Some(1), Some(2), Some(3), Some(4)]);
     assert_eq!(count("content_items").await, n(content.items.len()));
     // Every published version's projection is there, not only the current ones.
     assert_eq!(
