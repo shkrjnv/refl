@@ -4,20 +4,27 @@ import type { ChapterQuestion } from "../generated/core/ChapterQuestion";
 import { useTranslation } from "../i18n";
 import { seededOrder } from "../prototype/wordSession";
 
+/** A written question, or one that the text itself gives, with its passage. */
+export interface ShownQuestion extends ChapterQuestion {
+  passage?: string;
+}
+
 export interface ChapterQuestionsProps {
   chapterId: string;
-  questions: ChapterQuestion[];
+  questions: ShownQuestion[];
+  /** Another set about the same text, offered when this one is done. */
+  onMore?: () => void;
 }
 
 /** Questions after a text (docs/16, «Вопросы к тексту»). The answers stay on
  * the screen: they are neither logged nor read by the learner model. */
-export function ChapterQuestions({ chapterId, questions }: ChapterQuestionsProps) {
+export function ChapterQuestions({ chapterId, questions, onMore }: ChapterQuestionsProps) {
   const { t } = useTranslation();
   const [chosen, setChosen] = useState<Record<number, string>>({});
   const options = useMemo(
     () =>
       questions.map((question) =>
-        seededOrder([question.answer, ...question.wrong], `${chapterId}:${question.prompt}`),
+        seededOrder([question.answer, ...question.wrong], `${chapterId}:${question.passage ?? ""}:${question.prompt}`),
       ),
     [chapterId, questions],
   );
@@ -32,14 +39,23 @@ export function ChapterQuestions({ chapterId, questions }: ChapterQuestionsProps
         {questions.map((question, index) => {
           const pick = chosen[index];
           return (
-            <li key={question.prompt}>
-              <p id={`question-${index}`} lang="en">
+            <li key={`${index}:${question.passage ?? question.prompt}`}>
+              <p id={`question-${index}`} lang={question.passage ? undefined : "en"}>
                 {question.prompt}
               </p>
+              {question.passage ? (
+                <blockquote id={`passage-${index}`} lang="en">
+                  {question.passage}
+                </blockquote>
+              ) : null}
               <div
                 className="choice-list"
                 role="group"
-                aria-labelledby={`question-${index}`}
+                aria-labelledby={
+                  question.passage
+                    ? `question-${index} passage-${index}`
+                    : `question-${index}`
+                }
               >
                 {(options[index] ?? []).map((option) => {
                   const mark =
@@ -76,9 +92,16 @@ export function ChapterQuestions({ chapterId, questions }: ChapterQuestionsProps
         })}
       </ol>
       {answered === questions.length ? (
-        <p role="status">
-          {t("reader-questions-result", { right, total: questions.length })}
-        </p>
+        <>
+          <p role="status">
+            {t("reader-questions-result", { right, total: questions.length })}
+          </p>
+          {onMore ? (
+            <button type="button" className="ui-button" onClick={onMore}>
+              {t("reader-questions-more")}
+            </button>
+          ) : null}
+        </>
       ) : null}
     </div>
   );
