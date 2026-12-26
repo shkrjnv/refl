@@ -1,0 +1,4094 @@
+[
+ {
+  "topic": "en.gram.relative.who-which-that",
+  "group": "relative-who-which",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.relative.which-for-people",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "Which about people",
+     "ru": "Which о людях",
+     "uz": "Odamlar haqida which"
+    },
+    "micro": {
+     "en": "About people we say *who* or *that*.",
+     "ru": "О людях говорим *who* или *that*.",
+     "uz": "Odamlar haqida *who* yoki *that* deymiz."
+    },
+    "affects": [
+     "en.gram.relative.who-which-that"
+    ]
+   },
+   {
+    "id": "en.mis.relative.who-for-things",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.25,
+     "ru": 0.25
+    },
+    "title": {
+     "en": "Who about things",
+     "ru": "Who о предметах",
+     "uz": "Narsalar haqida who"
+    },
+    "micro": {
+     "en": "About things we say *which* or *that*.",
+     "ru": "О предметах говорим *which* или *that*.",
+     "uz": "Narsalar haqida *which* yoki *that* deymiz."
+    },
+    "affects": [
+     "en.gram.relative.who-which-that"
+    ]
+   },
+   {
+    "id": "en.mis.relative.what",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": false,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.25,
+     "ru": 0.45
+    },
+    "title": {
+     "en": "What instead of that",
+     "ru": "What вместо that",
+     "uz": "That oʻrnida what"
+    },
+    "micro": {
+     "en": "After a noun or *everything* comes *that*, not *what*.",
+     "ru": "После существительного или *everything* идёт *that*, а не *what*.",
+     "uz": "Ot yoki *everything* dan keyin *what* emas, *that* keladi."
+    },
+    "affects": [
+     "en.gram.relative.who-which-that"
+    ]
+   },
+   {
+    "id": "en.mis.relative.extra-pronoun",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "An extra he, it, them",
+     "ru": "Лишнее he, it, them",
+     "uz": "Ortiqcha he, it, them"
+    },
+    "micro": {
+     "en": "*Who, which, that* already stand for the person or the thing: *the man who **lives*** , without *he*.",
+     "ru": "*Who, which, that* уже заменяют человека или предмет: *the man who **lives***, без *he*.",
+     "uz": "*Who, which, that* odam yoki narsa oʻrnida turibdi: *the man who **lives***, *he* siz."
+    },
+    "affects": [
+     "en.gram.relative.who-which-that",
+     "en.gram.relative.omission"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "relative-who-which.who",
+    "difficulty": 1,
+    "stimulus": "The man ___ at number ten has eight cats.",
+    "answer": "who lives",
+    "options": [
+     {
+      "text": "which lives",
+      "misconception": "en.mis.relative.which-for-people"
+     },
+     {
+      "text": "who he lives",
+      "misconception": "en.mis.relative.extra-pronoun"
+     },
+     {
+      "text": "what lives",
+      "misconception": "en.mis.relative.what"
+     }
+    ],
+    "hint": {
+     "en": "Is it about a person or a thing? Do we still need he or she?",
+     "ru": "Речь о человеке или о предмете? Нужны ли ещё *he* или *she*?",
+     "uz": "Gap odam haqidami yoki narsa haqidami? *He* yoki *she* yana kerakmi?"
+    },
+    "why": {
+     "en": "It is about people, so who or that: The man who lives at number ten has eight cats.",
+     "ru": "Речь о людях, поэтому *who* или *that*: *The man who lives at number ten has eight cats.*",
+     "uz": "Gap odamlar haqida, shuning uchun *who* yoki *that*: *The man who lives at number ten has eight cats.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "relative-who-which.thing",
+    "difficulty": 1,
+    "stimulus": "Where's the cheese ___ on this plate a minute ago?",
+    "answer": "that was",
+    "options": [
+     {
+      "text": "who was",
+      "misconception": "en.mis.relative.who-for-things"
+     },
+     {
+      "text": "that it was",
+      "misconception": "en.mis.relative.extra-pronoun"
+     },
+     {
+      "text": "what was",
+      "misconception": "en.mis.relative.what"
+     }
+    ],
+    "hint": {
+     "en": "Is it about a person or a thing? Do we still need it or they?",
+     "ru": "Речь о человеке или о предмете? Нужны ли ещё *it* или *they*?",
+     "uz": "Gap odam haqidami yoki narsa haqidami? *It* yoki *they* yana kerakmi?"
+    },
+    "why": {
+     "en": "It is about a thing, so which or that: Where's the cheese that was on this plate a minute ago?",
+     "ru": "Речь о предмете, поэтому *which* или *that*: *Where's the cheese that was on this plate a minute ago?*",
+     "uz": "Gap narsa haqida, shuning uchun *which* yoki *that*: *Where's the cheese that was on this plate a minute ago?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "relative-who-which.thing",
+    "difficulty": 1,
+    "stimulus": "I don't like stories ___ sad endings.",
+    "answer": "that have",
+    "options": [
+     {
+      "text": "who have",
+      "misconception": "en.mis.relative.who-for-things"
+     },
+     {
+      "text": "what have",
+      "misconception": "en.mis.relative.what"
+     },
+     {
+      "text": "that they have",
+      "misconception": "en.mis.relative.extra-pronoun"
+     }
+    ],
+    "hint": {
+     "en": "Is it about a person or a thing? Do we still need it or they?",
+     "ru": "Речь о человеке или о предмете? Нужны ли ещё *it* или *they*?",
+     "uz": "Gap odam haqidami yoki narsa haqidami? *It* yoki *they* yana kerakmi?"
+    },
+    "why": {
+     "en": "It is about a thing, so which or that: I don't like stories that have sad endings.",
+     "ru": "Речь о предмете, поэтому *which* или *that*: *I don't like stories that have sad endings.*",
+     "uz": "Gap narsa haqida, shuning uchun *which* yoki *that*: *I don't like stories that have sad endings.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "relative-who-which.who",
+    "difficulty": 2,
+    "stimulus": "People ___ too fast often have accidents.",
+    "answer": "who drive",
+    "options": [
+     {
+      "text": "which drive",
+      "misconception": "en.mis.relative.which-for-people"
+     },
+     {
+      "text": "who they drive",
+      "misconception": "en.mis.relative.extra-pronoun"
+     }
+    ],
+    "hint": {
+     "en": "Is it about a person or a thing? Do we still need he or she?",
+     "ru": "Речь о человеке или о предмете? Нужны ли ещё *he* или *she*?",
+     "uz": "Gap odam haqidami yoki narsa haqidami? *He* yoki *she* yana kerakmi?"
+    },
+    "why": {
+     "en": "It is about people, so who or that: People who drive too fast often have accidents.",
+     "ru": "Речь о людях, поэтому *who* или *that*: *People who drive too fast often have accidents.*",
+     "uz": "Gap odamlar haqida, shuning uchun *who* yoki *that*: *People who drive too fast often have accidents.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "relative-who-which.thing",
+    "difficulty": 2,
+    "stimulus": "Everything ___ in this shop is made by hand.",
+    "answer": "that is sold",
+    "options": [
+     {
+      "text": "what is sold",
+      "misconception": "en.mis.relative.what"
+     },
+     {
+      "text": "who is sold",
+      "misconception": "en.mis.relative.who-for-things"
+     },
+     {
+      "text": "that it is sold",
+      "misconception": "en.mis.relative.extra-pronoun"
+     }
+    ],
+    "hint": {
+     "en": "Is it about a person or a thing? Do we still need it or they?",
+     "ru": "Речь о человеке или о предмете? Нужны ли ещё *it* или *they*?",
+     "uz": "Gap odam haqidami yoki narsa haqidami? *It* yoki *they* yana kerakmi?"
+    },
+    "why": {
+     "en": "It is about a thing, so which or that: Everything that is sold in this shop is made by hand.",
+     "ru": "Речь о предмете, поэтому *which* или *that*: *Everything that is sold in this shop is made by hand.*",
+     "uz": "Gap narsa haqida, shuning uchun *which* yoki *that*: *Everything that is sold in this shop is made by hand.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "relative-who-which.who",
+    "difficulty": 2,
+    "stimulus": "Do you know anybody ___ repair a piano?",
+    "answer": "who can",
+    "options": [
+     {
+      "text": "which can",
+      "misconception": "en.mis.relative.which-for-people"
+     },
+     {
+      "text": "who he can",
+      "misconception": "en.mis.relative.extra-pronoun"
+     },
+     {
+      "text": "what can",
+      "misconception": "en.mis.relative.what"
+     }
+    ],
+    "hint": {
+     "en": "Is it about a person or a thing? Do we still need he or she?",
+     "ru": "Речь о человеке или о предмете? Нужны ли ещё *he* или *she*?",
+     "uz": "Gap odam haqidami yoki narsa haqidami? *He* yoki *she* yana kerakmi?"
+    },
+    "why": {
+     "en": "It is about people, so who or that: Do you know anybody who can repair a piano?",
+     "ru": "Речь о людях, поэтому *who* или *that*: *Do you know anybody who can repair a piano?*",
+     "uz": "Gap odamlar haqida, shuning uchun *who* yoki *that*: *Do you know anybody who can repair a piano?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "relative-who-which.who",
+    "difficulty": 1,
+    "stimulus": "The nurse which helped me was very kind.",
+    "answer": "which",
+    "options": [
+     {
+      "text": "The nurse",
+      "misconception": "en.mis.relative.which-for-people"
+     },
+     {
+      "text": "very kind",
+      "misconception": "en.mis.relative.which-for-people"
+     }
+    ],
+    "hint": {
+     "en": "Is it about a person or a thing? Do we still need he or she?",
+     "ru": "Речь о человеке или о предмете? Нужны ли ещё *he* или *she*?",
+     "uz": "Gap odam haqidami yoki narsa haqidami? *He* yoki *she* yana kerakmi?"
+    },
+    "why": {
+     "en": "It is about people, so who or that: The nurse who helped me was very kind.",
+     "ru": "Речь о людях, поэтому *who* или *that*: *The nurse who helped me was very kind.*",
+     "uz": "Gap odamlar haqida, shuning uchun *who* yoki *that*: *The nurse who helped me was very kind.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "relative-who-which.thing",
+    "difficulty": 1,
+    "stimulus": "We stayed in a hotel who had no windows!",
+    "answer": "who",
+    "options": [
+     {
+      "text": "We stayed",
+      "misconception": "en.mis.relative.who-for-things"
+     },
+     {
+      "text": "a hotel",
+      "misconception": "en.mis.relative.who-for-things"
+     },
+     {
+      "text": "no windows",
+      "misconception": "en.mis.relative.who-for-things"
+     }
+    ],
+    "hint": {
+     "en": "Is it about a person or a thing? Do we still need it or they?",
+     "ru": "Речь о человеке или о предмете? Нужны ли ещё *it* или *they*?",
+     "uz": "Gap odam haqidami yoki narsa haqidami? *It* yoki *they* yana kerakmi?"
+    },
+    "why": {
+     "en": "It is about a thing, so which or that: We stayed in a hotel that had no windows!",
+     "ru": "Речь о предмете, поэтому *which* или *that*: *We stayed in a hotel that had no windows!*",
+     "uz": "Gap narsa haqida, shuning uchun *which* yoki *that*: *We stayed in a hotel that had no windows!*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "relative-who-which.thing",
+    "difficulty": 2,
+    "stimulus": "I'll tell you all what I know about him.",
+    "answer": "what",
+    "options": [
+     {
+      "text": "I'll tell you",
+      "misconception": "en.mis.relative.what"
+     },
+     {
+      "text": "about him",
+      "misconception": "en.mis.relative.what"
+     }
+    ],
+    "hint": {
+     "en": "Is it about a person or a thing? Do we still need it or they?",
+     "ru": "Речь о человеке или о предмете? Нужны ли ещё *it* или *they*?",
+     "uz": "Gap odam haqidami yoki narsa haqidami? *It* yoki *they* yana kerakmi?"
+    },
+    "why": {
+     "en": "It is about a thing, so which or that: I'll tell you all that I know about him.",
+     "ru": "Речь о предмете, поэтому *which* или *that*: *I'll tell you all that I know about him.*",
+     "uz": "Gap narsa haqida, shuning uchun *which* yoki *that*: *I'll tell you all that I know about him.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "relative-who-which.who",
+    "difficulty": 2,
+    "stimulus": "I have a friend who she plays the drums.",
+    "answer": "who she plays",
+    "options": [
+     {
+      "text": "I have a friend",
+      "misconception": "en.mis.relative.extra-pronoun"
+     },
+     {
+      "text": "the drums",
+      "misconception": "en.mis.relative.extra-pronoun"
+     }
+    ],
+    "hint": {
+     "en": "Is it about a person or a thing? Do we still need he or she?",
+     "ru": "Речь о человеке или о предмете? Нужны ли ещё *he* или *she*?",
+     "uz": "Gap odam haqidami yoki narsa haqidami? *He* yoki *she* yana kerakmi?"
+    },
+    "why": {
+     "en": "It is about people, so who or that: I have a friend who plays the drums.",
+     "ru": "Речь о людях, поэтому *who* или *that*: *I have a friend who plays the drums.*",
+     "uz": "Gap odamlar haqida, shuning uchun *who* yoki *that*: *I have a friend who plays the drums.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-who-which.who",
+    "difficulty": 1,
+    "stimulus": "I know a boy ___ can walk on his hands.",
+    "answer": "who",
+    "accepted": [
+     "who",
+     "that"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "which",
+      "misconception": "en.mis.relative.which-for-people"
+     },
+     {
+      "pattern": "who he",
+      "misconception": "en.mis.relative.extra-pronoun"
+     },
+     {
+      "pattern": "what",
+      "misconception": "en.mis.relative.what"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it about a person or a thing? Do we still need he or she?",
+     "ru": "Речь о человеке или о предмете? Нужны ли ещё *he* или *she*?",
+     "uz": "Gap odam haqidami yoki narsa haqidami? *He* yoki *she* yana kerakmi?"
+    },
+    "why": {
+     "en": "It is about people, so who or that: I know a boy who can walk on his hands.",
+     "ru": "Речь о людях, поэтому *who* или *that*: *I know a boy who can walk on his hands.*",
+     "uz": "Gap odamlar haqida, shuning uchun *who* yoki *that*: *I know a boy who can walk on his hands.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-who-which.who",
+    "difficulty": 1,
+    "stimulus": "The people ___ work in this office start at seven.",
+    "answer": "who",
+    "accepted": [
+     "who",
+     "that"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "which",
+      "misconception": "en.mis.relative.which-for-people"
+     },
+     {
+      "pattern": "who they",
+      "misconception": "en.mis.relative.extra-pronoun"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it about a person or a thing? Do we still need he or she?",
+     "ru": "Речь о человеке или о предмете? Нужны ли ещё *he* или *she*?",
+     "uz": "Gap odam haqidami yoki narsa haqidami? *He* yoki *she* yana kerakmi?"
+    },
+    "why": {
+     "en": "It is about people, so who or that: The people who work in this office start at seven.",
+     "ru": "Речь о людях, поэтому *who* или *that*: *The people who work in this office start at seven.*",
+     "uz": "Gap odamlar haqida, shuning uchun *who* yoki *that*: *The people who work in this office start at seven.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-who-which.who",
+    "difficulty": 2,
+    "stimulus": "A butcher is a person ___ sells meat.",
+    "answer": "who",
+    "accepted": [
+     "who",
+     "that"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "which",
+      "misconception": "en.mis.relative.which-for-people"
+     },
+     {
+      "pattern": "what",
+      "misconception": "en.mis.relative.what"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it about a person or a thing? Do we still need he or she?",
+     "ru": "Речь о человеке или о предмете? Нужны ли ещё *he* или *she*?",
+     "uz": "Gap odam haqidami yoki narsa haqidami? *He* yoki *she* yana kerakmi?"
+    },
+    "why": {
+     "en": "It is about people, so who or that: A butcher is a person who sells meat.",
+     "ru": "Речь о людях, поэтому *who* или *that*: *A butcher is a person who sells meat.*",
+     "uz": "Gap odamlar haqida, shuning uchun *who* yoki *that*: *A butcher is a person who sells meat.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-who-which.who",
+    "difficulty": 2,
+    "stimulus": "Was it you ___ phoned me at midnight?",
+    "answer": "who",
+    "accepted": [
+     "who",
+     "that"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "which",
+      "misconception": "en.mis.relative.which-for-people"
+     },
+     {
+      "pattern": "what",
+      "misconception": "en.mis.relative.what"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it about a person or a thing? Do we still need he or she?",
+     "ru": "Речь о человеке или о предмете? Нужны ли ещё *he* или *she*?",
+     "uz": "Gap odam haqidami yoki narsa haqidami? *He* yoki *she* yana kerakmi?"
+    },
+    "why": {
+     "en": "It is about people, so who or that: Was it you who phoned me at midnight?",
+     "ru": "Речь о людях, поэтому *who* или *that*: *Was it you who phoned me at midnight?*",
+     "uz": "Gap odamlar haqida, shuning uchun *who* yoki *that*: *Was it you who phoned me at midnight?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-who-which.who",
+    "difficulty": 2,
+    "stimulus": "The girl ___ won the race is only nine.",
+    "answer": "who",
+    "accepted": [
+     "who",
+     "that"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "which",
+      "misconception": "en.mis.relative.which-for-people"
+     },
+     {
+      "pattern": "who she",
+      "misconception": "en.mis.relative.extra-pronoun"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it about a person or a thing? Do we still need he or she?",
+     "ru": "Речь о человеке или о предмете? Нужны ли ещё *he* или *she*?",
+     "uz": "Gap odam haqidami yoki narsa haqidami? *He* yoki *she* yana kerakmi?"
+    },
+    "why": {
+     "en": "It is about people, so who or that: The girl who won the race is only nine.",
+     "ru": "Речь о людях, поэтому *who* или *that*: *The girl who won the race is only nine.*",
+     "uz": "Gap odamlar haqida, shuning uchun *who* yoki *that*: *The girl who won the race is only nine.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-who-which.thing",
+    "difficulty": 1,
+    "stimulus": "A kettle is a thing ___ boils water.",
+    "answer": "that",
+    "accepted": [
+     "that",
+     "which"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "who",
+      "misconception": "en.mis.relative.who-for-things"
+     },
+     {
+      "pattern": "what",
+      "misconception": "en.mis.relative.what"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it about a person or a thing? Do we still need it or they?",
+     "ru": "Речь о человеке или о предмете? Нужны ли ещё *it* или *they*?",
+     "uz": "Gap odam haqidami yoki narsa haqidami? *It* yoki *they* yana kerakmi?"
+    },
+    "why": {
+     "en": "It is about a thing, so which or that: A kettle is a thing that boils water.",
+     "ru": "Речь о предмете, поэтому *which* или *that*: *A kettle is a thing that boils water.*",
+     "uz": "Gap narsa haqida, shuning uchun *which* yoki *that*: *A kettle is a thing that boils water.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-who-which.thing",
+    "difficulty": 1,
+    "stimulus": "We need a bigger car, one ___ has seven seats.",
+    "answer": "that",
+    "accepted": [
+     "that",
+     "which"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "who",
+      "misconception": "en.mis.relative.who-for-things"
+     },
+     {
+      "pattern": "what",
+      "misconception": "en.mis.relative.what"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it about a person or a thing? Do we still need it or they?",
+     "ru": "Речь о человеке или о предмете? Нужны ли ещё *it* или *they*?",
+     "uz": "Gap odam haqidami yoki narsa haqidami? *It* yoki *they* yana kerakmi?"
+    },
+    "why": {
+     "en": "It is about a thing, so which or that: We need a bigger car, one that has seven seats.",
+     "ru": "Речь о предмете, поэтому *which* или *that*: *We need a bigger car, one that has seven seats.*",
+     "uz": "Gap narsa haqida, shuning uchun *which* yoki *that*: *We need a bigger car, one that has seven seats.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-who-which.thing",
+    "difficulty": 1,
+    "stimulus": "The bus ___ goes to the airport leaves every hour.",
+    "answer": "that",
+    "accepted": [
+     "that",
+     "which"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "who",
+      "misconception": "en.mis.relative.who-for-things"
+     },
+     {
+      "pattern": "that it",
+      "misconception": "en.mis.relative.extra-pronoun"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it about a person or a thing? Do we still need it or they?",
+     "ru": "Речь о человеке или о предмете? Нужны ли ещё *it* или *they*?",
+     "uz": "Gap odam haqidami yoki narsa haqidami? *It* yoki *they* yana kerakmi?"
+    },
+    "why": {
+     "en": "It is about a thing, so which or that: The bus that goes to the airport leaves every hour.",
+     "ru": "Речь о предмете, поэтому *which* или *that*: *The bus that goes to the airport leaves every hour.*",
+     "uz": "Gap narsa haqida, shuning uchun *which* yoki *that*: *The bus that goes to the airport leaves every hour.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-who-which.thing",
+    "difficulty": 2,
+    "stimulus": "Did you see the letter ___ came this morning?",
+    "answer": "that",
+    "accepted": [
+     "that",
+     "which"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "who",
+      "misconception": "en.mis.relative.who-for-things"
+     },
+     {
+      "pattern": "what",
+      "misconception": "en.mis.relative.what"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it about a person or a thing? Do we still need it or they?",
+     "ru": "Речь о человеке или о предмете? Нужны ли ещё *it* или *they*?",
+     "uz": "Gap odam haqidami yoki narsa haqidami? *It* yoki *they* yana kerakmi?"
+    },
+    "why": {
+     "en": "It is about a thing, so which or that: Did you see the letter that came this morning?",
+     "ru": "Речь о предмете, поэтому *which* или *that*: *Did you see the letter that came this morning?*",
+     "uz": "Gap narsa haqida, shuning uchun *which* yoki *that*: *Did you see the letter that came this morning?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-who-which.thing",
+    "difficulty": 2,
+    "stimulus": "There's nothing in this room ___ belongs to me.",
+    "answer": "that",
+    "accepted": [
+     "that",
+     "which"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "who",
+      "misconception": "en.mis.relative.who-for-things"
+     },
+     {
+      "pattern": "what",
+      "misconception": "en.mis.relative.what"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it about a person or a thing? Do we still need it or they?",
+     "ru": "Речь о человеке или о предмете? Нужны ли ещё *it* или *they*?",
+     "uz": "Gap odam haqidami yoki narsa haqidami? *It* yoki *they* yana kerakmi?"
+    },
+    "why": {
+     "en": "It is about a thing, so which or that: There's nothing in this room that belongs to me.",
+     "ru": "Речь о предмете, поэтому *which* или *that*: *There's nothing in this room that belongs to me.*",
+     "uz": "Gap narsa haqida, shuning uchun *which* yoki *that*: *There's nothing in this room that belongs to me.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.relative.omission",
+  "group": "relative-omission",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.relative.missing-subject",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "Who or that is missing before a verb",
+     "ru": "Нет who или that перед глаголом",
+     "uz": "Feʼl oldida who yoki that yoʻq"
+    },
+    "micro": {
+     "en": "If the verb comes at once, *who* or *that* must stay.",
+     "ru": "Если сразу идёт глагол, *who* или *that* нужны.",
+     "uz": "Darrov feʼl kelsa, *who* yoki *that* kerak."
+    },
+    "affects": [
+     "en.gram.relative.omission"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "relative-omission.object",
+    "difficulty": 1,
+    "stimulus": "The soup ___ was too salty.",
+    "answer": "my brother made",
+    "options": [
+     {
+      "text": "my brother made it",
+      "misconception": "en.mis.relative.extra-pronoun"
+     },
+     {
+      "text": "made my brother",
+      "misconception": null
+     },
+     {
+      "text": "what my brother made",
+      "misconception": "en.mis.relative.what"
+     }
+    ],
+    "hint": {
+     "en": "The thing is already named. Do we need it once more?",
+     "ru": "Предмет уже назван. Нужен ли он ещё раз?",
+     "uz": "Narsa allaqachon aytilgan. U yana kerakmi?"
+    },
+    "why": {
+     "en": "The thing is named at the start, so there is no it or him after the verb: The soup my brother made was too salty.",
+     "ru": "Предмет назван в начале, поэтому после глагола нет *it* или *him*: *The soup my brother made was too salty.*",
+     "uz": "Narsa boshida aytilgan, shuning uchun feʼldan keyin *it* yoki *him* yoʻq: *The soup my brother made was too salty.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "relative-omission.subject",
+    "difficulty": 1,
+    "stimulus": "The boy ___ my window wants to say sorry.",
+    "answer": "who broke",
+    "options": [
+     {
+      "text": "broke",
+      "misconception": "en.mis.relative.missing-subject"
+     },
+     {
+      "text": "who he broke",
+      "misconception": "en.mis.relative.extra-pronoun"
+     },
+     {
+      "text": "which broke",
+      "misconception": "en.mis.relative.which-for-people"
+     }
+    ],
+    "hint": {
+     "en": "What comes next, a person or a verb? Can who go away here?",
+     "ru": "Что идёт дальше, человек или глагол? Можно ли здесь убрать *who*?",
+     "uz": "Keyin nima keladi, odammi yoki feʼlmi? Bu yerda *who* ni olib tashlasa boʻladimi?"
+    },
+    "why": {
+     "en": "A verb comes at once, so who or that must stay: The boy who broke my window wants to say sorry.",
+     "ru": "Сразу идёт глагол, поэтому *who* или *that* остаётся: *The boy who broke my window wants to say sorry.*",
+     "uz": "Darrov feʼl keladi, shuning uchun *who* yoki *that* qoladi: *The boy who broke my window wants to say sorry.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "relative-omission.object",
+    "difficulty": 1,
+    "stimulus": "Are these the shoes ___?",
+    "answer": "you wanted",
+    "options": [
+     {
+      "text": "you wanted them",
+      "misconception": "en.mis.relative.extra-pronoun"
+     },
+     {
+      "text": "what you wanted",
+      "misconception": "en.mis.relative.what"
+     }
+    ],
+    "hint": {
+     "en": "The thing is already named. Do we need it once more?",
+     "ru": "Предмет уже назван. Нужен ли он ещё раз?",
+     "uz": "Narsa allaqachon aytilgan. U yana kerakmi?"
+    },
+    "why": {
+     "en": "The thing is named at the start, so there is no it or him after the verb: Are these the shoes you wanted?",
+     "ru": "Предмет назван в начале, поэтому после глагола нет *it* или *him*: *Are these the shoes you wanted?*",
+     "uz": "Narsa boshida aytilgan, shuning uchun feʼldan keyin *it* yoki *him* yoʻq: *Are these the shoes you wanted?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "relative-omission.subject",
+    "difficulty": 2,
+    "stimulus": "The shop ___ these shoes is closed today.",
+    "answer": "that sells",
+    "options": [
+     {
+      "text": "sells",
+      "misconception": "en.mis.relative.missing-subject"
+     },
+     {
+      "text": "that it sells",
+      "misconception": "en.mis.relative.extra-pronoun"
+     },
+     {
+      "text": "what sells",
+      "misconception": "en.mis.relative.what"
+     }
+    ],
+    "hint": {
+     "en": "What comes next, a person or a verb? Can who go away here?",
+     "ru": "Что идёт дальше, человек или глагол? Можно ли здесь убрать *who*?",
+     "uz": "Keyin nima keladi, odammi yoki feʼlmi? Bu yerda *who* ni olib tashlasa boʻladimi?"
+    },
+    "why": {
+     "en": "A verb comes at once, so who or that must stay: The shop that sells these shoes is closed today.",
+     "ru": "Сразу идёт глагол, поэтому *who* или *that* остаётся: *The shop that sells these shoes is closed today.*",
+     "uz": "Darrov feʼl keladi, shuning uchun *who* yoki *that* qoladi: *The shop that sells these shoes is closed today.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "relative-omission.object",
+    "difficulty": 2,
+    "stimulus": "The woman ___ on the train was a famous singer.",
+    "answer": "I met",
+    "options": [
+     {
+      "text": "I met her",
+      "misconception": "en.mis.relative.extra-pronoun"
+     },
+     {
+      "text": "which I met",
+      "misconception": "en.mis.relative.which-for-people"
+     }
+    ],
+    "hint": {
+     "en": "The thing is already named. Do we need it once more?",
+     "ru": "Предмет уже назван. Нужен ли он ещё раз?",
+     "uz": "Narsa allaqachon aytilgan. U yana kerakmi?"
+    },
+    "why": {
+     "en": "The thing is named at the start, so there is no it or him after the verb: The woman I met on the train was a famous singer.",
+     "ru": "Предмет назван в начале, поэтому после глагола нет *it* или *him*: *The woman I met on the train was a famous singer.*",
+     "uz": "Narsa boshida aytilgan, shuning uchun feʼldan keyin *it* yoki *him* yoʻq: *The woman I met on the train was a famous singer.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "relative-omission.object",
+    "difficulty": 2,
+    "stimulus": "This is the friend ___.",
+    "answer": "I told you about",
+    "options": [
+     {
+      "text": "I told you about him",
+      "misconception": "en.mis.relative.extra-pronoun"
+     },
+     {
+      "text": "which I told you about",
+      "misconception": "en.mis.relative.which-for-people"
+     }
+    ],
+    "hint": {
+     "en": "The thing is already named. Do we need it once more?",
+     "ru": "Предмет уже назван. Нужен ли он ещё раз?",
+     "uz": "Narsa allaqachon aytilgan. U yana kerakmi?"
+    },
+    "why": {
+     "en": "The thing is named at the start, so there is no it or him after the verb: This is the friend I told you about.",
+     "ru": "Предмет назван в начале, поэтому после глагола нет *it* или *him*: *This is the friend I told you about.*",
+     "uz": "Narsa boshida aytilgan, shuning uchun feʼldan keyin *it* yoki *him* yoʻq: *This is the friend I told you about.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "relative-omission.object",
+    "difficulty": 1,
+    "stimulus": "The photos you took them are beautiful.",
+    "answer": "took them",
+    "options": [
+     {
+      "text": "The photos",
+      "misconception": "en.mis.relative.extra-pronoun"
+     },
+     {
+      "text": "beautiful",
+      "misconception": "en.mis.relative.extra-pronoun"
+     }
+    ],
+    "hint": {
+     "en": "The thing is already named. Do we need it once more?",
+     "ru": "Предмет уже назван. Нужен ли он ещё раз?",
+     "uz": "Narsa allaqachon aytilgan. U yana kerakmi?"
+    },
+    "why": {
+     "en": "The thing is named at the start, so there is no it or him after the verb: The photos you took are beautiful.",
+     "ru": "Предмет назван в начале, поэтому после глагола нет *it* или *him*: *The photos you took are beautiful.*",
+     "uz": "Narsa boshida aytilgan, shuning uchun feʼldan keyin *it* yoki *him* yoʻq: *The photos you took are beautiful.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "relative-omission.subject",
+    "difficulty": 1,
+    "stimulus": "The dog lives next door barks all night.",
+    "answer": "lives",
+    "options": [
+     {
+      "text": "The dog",
+      "misconception": "en.mis.relative.missing-subject"
+     },
+     {
+      "text": "all night",
+      "misconception": "en.mis.relative.missing-subject"
+     }
+    ],
+    "hint": {
+     "en": "What comes next, a person or a verb? Can who go away here?",
+     "ru": "Что идёт дальше, человек или глагол? Можно ли здесь убрать *who*?",
+     "uz": "Keyin nima keladi, odammi yoki feʼlmi? Bu yerda *who* ni olib tashlasa boʻladimi?"
+    },
+    "why": {
+     "en": "A verb comes at once, so who or that must stay: The dog that lives next door barks all night.",
+     "ru": "Сразу идёт глагол, поэтому *who* или *that* остаётся: *The dog that lives next door barks all night.*",
+     "uz": "Darrov feʼl keladi, shuning uchun *who* yoki *that* qoladi: *The dog that lives next door barks all night.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "relative-omission.object",
+    "difficulty": 2,
+    "stimulus": "The chair you're sitting on it is broken.",
+    "answer": "on it",
+    "options": [
+     {
+      "text": "The chair",
+      "misconception": "en.mis.relative.extra-pronoun"
+     },
+     {
+      "text": "sitting",
+      "misconception": "en.mis.relative.extra-pronoun"
+     },
+     {
+      "text": "broken",
+      "misconception": "en.mis.relative.extra-pronoun"
+     }
+    ],
+    "hint": {
+     "en": "The thing is already named. Do we need it once more?",
+     "ru": "Предмет уже назван. Нужен ли он ещё раз?",
+     "uz": "Narsa allaqachon aytilgan. U yana kerakmi?"
+    },
+    "why": {
+     "en": "The thing is named at the start, so there is no it or him after the verb: The chair you're sitting on is broken.",
+     "ru": "Предмет назван в начале, поэтому после глагола нет *it* или *him*: *The chair you're sitting on is broken.*",
+     "uz": "Narsa boshida aytilgan, shuning uchun feʼldan keyin *it* yoki *him* yoʻq: *The chair you're sitting on is broken.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "relative-omission.subject",
+    "difficulty": 2,
+    "stimulus": "I don't like people talk with their mouths full.",
+    "answer": "talk",
+    "options": [
+     {
+      "text": "I don't like people",
+      "misconception": "en.mis.relative.missing-subject"
+     },
+     {
+      "text": "their mouths full",
+      "misconception": "en.mis.relative.missing-subject"
+     }
+    ],
+    "hint": {
+     "en": "What comes next, a person or a verb? Can who go away here?",
+     "ru": "Что идёт дальше, человек или глагол? Можно ли здесь убрать *who*?",
+     "uz": "Keyin nima keladi, odammi yoki feʼlmi? Bu yerda *who* ni olib tashlasa boʻladimi?"
+    },
+    "why": {
+     "en": "A verb comes at once, so who or that must stay: I don't like people who talk with their mouths full.",
+     "ru": "Сразу идёт глагол, поэтому *who* или *that* остаётся: *I don't like people who talk with their mouths full.*",
+     "uz": "Darrov feʼl keladi, shuning uchun *who* yoki *that* qoladi: *I don't like people who talk with their mouths full.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-omission.object",
+    "difficulty": 1,
+    "stimulus": "The film ___ (we / see) last night was very long.",
+    "answer": "we saw",
+    "accepted": [
+     "we saw",
+     "that we saw",
+     "which we saw"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "we saw it",
+      "misconception": "en.mis.relative.extra-pronoun"
+     },
+     {
+      "pattern": "what we saw",
+      "misconception": "en.mis.relative.what"
+     }
+    ],
+    "hint": {
+     "en": "The thing is already named. Do we need it once more?",
+     "ru": "Предмет уже назван. Нужен ли он ещё раз?",
+     "uz": "Narsa allaqachon aytilgan. U yana kerakmi?"
+    },
+    "why": {
+     "en": "The thing is named at the start, so there is no it or him after the verb: The film we saw last night was very long.",
+     "ru": "Предмет назван в начале, поэтому после глагола нет *it* или *him*: *The film we saw last night was very long.*",
+     "uz": "Narsa boshida aytilgan, shuning uchun feʼldan keyin *it* yoki *him* yoʻq: *The film we saw last night was very long.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-omission.object",
+    "difficulty": 1,
+    "stimulus": "I can't find the book ___ (you / give) me for my birthday.",
+    "answer": "you gave",
+    "accepted": [
+     "you gave",
+     "that you gave",
+     "which you gave"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "you gave it",
+      "misconception": "en.mis.relative.extra-pronoun"
+     },
+     {
+      "pattern": "what you gave",
+      "misconception": "en.mis.relative.what"
+     }
+    ],
+    "hint": {
+     "en": "The thing is already named. Do we need it once more?",
+     "ru": "Предмет уже назван. Нужен ли он ещё раз?",
+     "uz": "Narsa allaqachon aytilgan. U yana kerakmi?"
+    },
+    "why": {
+     "en": "The thing is named at the start, so there is no it or him after the verb: I can't find the book you gave me for my birthday.",
+     "ru": "Предмет назван в начале, поэтому после глагола нет *it* или *him*: *I can't find the book you gave me for my birthday.*",
+     "uz": "Narsa boshida aytilgan, shuning uchun feʼldan keyin *it* yoki *him* yoʻq: *I can't find the book you gave me for my birthday.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-omission.object",
+    "difficulty": 1,
+    "stimulus": "Is this the bus ___ (we / need)?",
+    "answer": "we need",
+    "accepted": [
+     "we need",
+     "that we need",
+     "which we need"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "we need it",
+      "misconception": "en.mis.relative.extra-pronoun"
+     },
+     {
+      "pattern": "what we need",
+      "misconception": "en.mis.relative.what"
+     }
+    ],
+    "hint": {
+     "en": "The thing is already named. Do we need it once more?",
+     "ru": "Предмет уже назван. Нужен ли он ещё раз?",
+     "uz": "Narsa allaqachon aytilgan. U yana kerakmi?"
+    },
+    "why": {
+     "en": "The thing is named at the start, so there is no it or him after the verb: Is this the bus we need?",
+     "ru": "Предмет назван в начале, поэтому после глагола нет *it* или *him*: *Is this the bus we need?*",
+     "uz": "Narsa boshida aytilgan, shuning uchun feʼldan keyin *it* yoki *him* yoʻq: *Is this the bus we need?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-omission.object",
+    "difficulty": 2,
+    "stimulus": "The people ___ (Aziz / work) with are very friendly.",
+    "answer": "Aziz works",
+    "accepted": [
+     "Aziz works",
+     "who Aziz works",
+     "that Aziz works"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "which Aziz works",
+      "misconception": "en.mis.relative.which-for-people"
+     },
+     {
+      "pattern": "what Aziz works",
+      "misconception": "en.mis.relative.what"
+     }
+    ],
+    "hint": {
+     "en": "The thing is already named. Do we need it once more?",
+     "ru": "Предмет уже назван. Нужен ли он ещё раз?",
+     "uz": "Narsa allaqachon aytilgan. U yana kerakmi?"
+    },
+    "why": {
+     "en": "The thing is named at the start, so there is no it or him after the verb: The people Aziz works with are very friendly.",
+     "ru": "Предмет назван в начале, поэтому после глагола нет *it* или *him*: *The people Aziz works with are very friendly.*",
+     "uz": "Narsa boshida aytilgan, shuning uchun feʼldan keyin *it* yoki *him* yoʻq: *The people Aziz works with are very friendly.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-omission.object",
+    "difficulty": 2,
+    "stimulus": "Nothing ___ (he / say) yesterday was true.",
+    "answer": "he said",
+    "accepted": [
+     "he said",
+     "that he said"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "what he said",
+      "misconception": "en.mis.relative.what"
+     },
+     {
+      "pattern": "he said it",
+      "misconception": "en.mis.relative.extra-pronoun"
+     }
+    ],
+    "hint": {
+     "en": "The thing is already named. Do we need it once more?",
+     "ru": "Предмет уже назван. Нужен ли он ещё раз?",
+     "uz": "Narsa allaqachon aytilgan. U yana kerakmi?"
+    },
+    "why": {
+     "en": "The thing is named at the start, so there is no it or him after the verb: Nothing he said yesterday was true.",
+     "ru": "Предмет назван в начале, поэтому после глагола нет *it* или *him*: *Nothing he said yesterday was true.*",
+     "uz": "Narsa boshida aytilgan, shuning uchun feʼldan keyin *it* yoki *him* yoʻq: *Nothing he said yesterday was true.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-omission.subject",
+    "difficulty": 1,
+    "stimulus": "Do you know the girl ___ (sing) now?",
+    "answer": "who is singing",
+    "accepted": [
+     "who is singing",
+     "that is singing"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "is singing",
+      "misconception": "en.mis.relative.missing-subject"
+     },
+     {
+      "pattern": "which is singing",
+      "misconception": "en.mis.relative.which-for-people"
+     }
+    ],
+    "hint": {
+     "en": "What comes next, a person or a verb? Can who go away here?",
+     "ru": "Что идёт дальше, человек или глагол? Можно ли здесь убрать *who*?",
+     "uz": "Keyin nima keladi, odammi yoki feʼlmi? Bu yerda *who* ni olib tashlasa boʻladimi?"
+    },
+    "why": {
+     "en": "A verb comes at once, so who or that must stay: Do you know the girl who is singing now?",
+     "ru": "Сразу идёт глагол, поэтому *who* или *that* остаётся: *Do you know the girl who is singing now?*",
+     "uz": "Darrov feʼl keladi, shuning uchun *who* yoki *that* qoladi: *Do you know the girl who is singing now?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-omission.subject",
+    "difficulty": 1,
+    "stimulus": "The key ___ (open) this door is on the table.",
+    "answer": "that opens",
+    "accepted": [
+     "that opens",
+     "which opens"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "opens",
+      "misconception": "en.mis.relative.missing-subject"
+     },
+     {
+      "pattern": "what opens",
+      "misconception": "en.mis.relative.what"
+     }
+    ],
+    "hint": {
+     "en": "What comes next, a person or a verb? Can who go away here?",
+     "ru": "Что идёт дальше, человек или глагол? Можно ли здесь убрать *who*?",
+     "uz": "Keyin nima keladi, odammi yoki feʼlmi? Bu yerda *who* ni olib tashlasa boʻladimi?"
+    },
+    "why": {
+     "en": "A verb comes at once, so who or that must stay: The key that opens this door is on the table.",
+     "ru": "Сразу идёт глагол, поэтому *who* или *that* остаётся: *The key that opens this door is on the table.*",
+     "uz": "Darrov feʼl keladi, shuning uchun *who* yoki *that* qoladi: *The key that opens this door is on the table.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-omission.subject",
+    "difficulty": 2,
+    "stimulus": "Everybody ___ (come) to the party last night had a great time.",
+    "answer": "who came",
+    "accepted": [
+     "who came",
+     "that came"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "came",
+      "misconception": "en.mis.relative.missing-subject"
+     },
+     {
+      "pattern": "which came",
+      "misconception": "en.mis.relative.which-for-people"
+     }
+    ],
+    "hint": {
+     "en": "What comes next, a person or a verb? Can who go away here?",
+     "ru": "Что идёт дальше, человек или глагол? Можно ли здесь убрать *who*?",
+     "uz": "Keyin nima keladi, odammi yoki feʼlmi? Bu yerda *who* ni olib tashlasa boʻladimi?"
+    },
+    "why": {
+     "en": "A verb comes at once, so who or that must stay: Everybody who came to the party last night had a great time.",
+     "ru": "Сразу идёт глагол, поэтому *who* или *that* остаётся: *Everybody who came to the party last night had a great time.*",
+     "uz": "Darrov feʼl keladi, shuning uchun *who* yoki *that* qoladi: *Everybody who came to the party last night had a great time.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-omission.subject",
+    "difficulty": 2,
+    "stimulus": "The bridge ___ (fall) down last year was very old.",
+    "answer": "that fell",
+    "accepted": [
+     "that fell",
+     "which fell"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "fell",
+      "misconception": "en.mis.relative.missing-subject"
+     },
+     {
+      "pattern": "what fell",
+      "misconception": "en.mis.relative.what"
+     }
+    ],
+    "hint": {
+     "en": "What comes next, a person or a verb? Can who go away here?",
+     "ru": "Что идёт дальше, человек или глагол? Можно ли здесь убрать *who*?",
+     "uz": "Keyin nima keladi, odammi yoki feʼlmi? Bu yerda *who* ni olib tashlasa boʻladimi?"
+    },
+    "why": {
+     "en": "A verb comes at once, so who or that must stay: The bridge that fell down last year was very old.",
+     "ru": "Сразу идёт глагол, поэтому *who* или *that* остаётся: *The bridge that fell down last year was very old.*",
+     "uz": "Darrov feʼl keladi, shuning uchun *who* yoki *that* qoladi: *The bridge that fell down last year was very old.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-omission.subject",
+    "difficulty": 2,
+    "stimulus": "I need a phone ___ (have) a good camera.",
+    "answer": "that has",
+    "accepted": [
+     "that has",
+     "which has"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "has",
+      "misconception": "en.mis.relative.missing-subject"
+     },
+     {
+      "pattern": "what has",
+      "misconception": "en.mis.relative.what"
+     }
+    ],
+    "hint": {
+     "en": "What comes next, a person or a verb? Can who go away here?",
+     "ru": "Что идёт дальше, человек или глагол? Можно ли здесь убрать *who*?",
+     "uz": "Keyin nima keladi, odammi yoki feʼlmi? Bu yerda *who* ni olib tashlasa boʻladimi?"
+    },
+    "why": {
+     "en": "A verb comes at once, so who or that must stay: I need a phone that has a good camera.",
+     "ru": "Сразу идёт глагол, поэтому *who* или *that* остаётся: *I need a phone that has a good camera.*",
+     "uz": "Darrov feʼl keladi, shuning uchun *who* yoki *that* qoladi: *I need a phone that has a good camera.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.relative.where-whose",
+  "group": "relative-where-whose",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.relative.which-for-where",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "Which or that instead of where",
+     "ru": "Which или that вместо where",
+     "uz": "Where oʻrnida which yoki that"
+    },
+    "micro": {
+     "en": "Something happens **there**, so *where*, or *which … in*.",
+     "ru": "Что-то происходит **там**, поэтому *where* или *which … in*.",
+     "uz": "Nimadir **oʻsha yerda** boʻladi, shuning uchun *where* yoki *which … in*."
+    },
+    "affects": [
+     "en.gram.relative.where-whose"
+    ]
+   },
+   {
+    "id": "en.mis.relative.where-with-preposition",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "Where together with in or there",
+     "ru": "Where вместе с in или there",
+     "uz": "Where bilan birga in yoki there"
+    },
+    "micro": {
+     "en": "*Where* already means *in which*, so no *in* or *there*.",
+     "ru": "*Where* уже значит *in which*, поэтому без *in* и *there*.",
+     "uz": "*Where* ning oʻzi *in which* degani, *in* yoki *there* kerak emas."
+    },
+    "affects": [
+     "en.gram.relative.where-whose"
+    ]
+   },
+   {
+    "id": "en.mis.relative.who-for-whose",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "Who or who his instead of whose",
+     "ru": "Who или who his вместо whose",
+     "uz": "Whose oʻrnida who yoki who his"
+    },
+    "micro": {
+     "en": "It belongs to the person, so *whose*.",
+     "ru": "Это принадлежит человеку, поэтому *whose*.",
+     "uz": "Bu odamga tegishli, shuning uchun *whose*."
+    },
+    "affects": [
+     "en.gram.relative.where-whose"
+    ]
+   },
+   {
+    "id": "en.mis.relative.where-for-thing",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.25,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "Where instead of that",
+     "ru": "Where вместо that",
+     "uz": "That oʻrnida where"
+    },
+    "micro": {
+     "en": "Here the place is *it*, not *there*, so *that*.",
+     "ru": "Здесь место — это *it*, а не *there*, поэтому *that*.",
+     "uz": "Bu yerda joy *there* emas, *it*, shuning uchun *that*."
+    },
+    "affects": [
+     "en.gram.relative.where-whose"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "relative-where-whose.where",
+    "difficulty": 1,
+    "stimulus": "This is the park ___ every Sunday.",
+    "answer": "where we play football",
+    "options": [
+     {
+      "text": "which we play football",
+      "misconception": "en.mis.relative.which-for-where"
+     },
+     {
+      "text": "where we play football in it",
+      "misconception": "en.mis.relative.where-with-preposition"
+     }
+    ],
+    "hint": {
+     "en": "In a separate sentence, would you say there or it?",
+     "ru": "В отдельной фразе вы сказали бы *there* или *it*?",
+     "uz": "Alohida gapda *there* derdingizmi yoki *it*?"
+    },
+    "why": {
+     "en": "Something happens there, so where: This is the park where we play football every Sunday.",
+     "ru": "Что-то происходит там, поэтому *where*: *This is the park where we play football every Sunday.*",
+     "uz": "Nimadir oʻsha yerda boʻladi, shuning uchun *where*: *This is the park where we play football every Sunday.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "relative-where-whose.whose",
+    "difficulty": 1,
+    "stimulus": "I have a friend ___ a police officer.",
+    "answer": "whose mother is",
+    "options": [
+     {
+      "text": "who mother is",
+      "misconception": "en.mis.relative.who-for-whose"
+     },
+     {
+      "text": "who his mother is",
+      "misconception": "en.mis.relative.who-for-whose"
+     },
+     {
+      "text": "whose the mother is",
+      "misconception": null
+     }
+    ],
+    "hint": {
+     "en": "Whose thing or person is it? Which word takes the place of his, her, their?",
+     "ru": "Чьё это? Какое слово встаёт на место *his, her, their*?",
+     "uz": "Bu kimniki? *His, her, their* oʻrniga qaysi soʻz turadi?"
+    },
+    "why": {
+     "en": "It belongs to that person, so whose and the noun: I have a friend whose mother is a police officer.",
+     "ru": "Это принадлежит тому человеку, поэтому *whose* и существительное: *I have a friend whose mother is a police officer.*",
+     "uz": "Bu oʻsha odamga tegishli, shuning uchun *whose* va ot: *I have a friend whose mother is a police officer.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "relative-where-whose.where",
+    "difficulty": 2,
+    "stimulus": "The village ___ has no school.",
+    "answer": "where my aunt lives",
+    "options": [
+     {
+      "text": "which my aunt lives",
+      "misconception": "en.mis.relative.which-for-where"
+     },
+     {
+      "text": "where my aunt lives in",
+      "misconception": "en.mis.relative.where-with-preposition"
+     }
+    ],
+    "hint": {
+     "en": "In a separate sentence, would you say there or it?",
+     "ru": "В отдельной фразе вы сказали бы *there* или *it*?",
+     "uz": "Alohida gapda *there* derdingizmi yoki *it*?"
+    },
+    "why": {
+     "en": "Something happens there, so where: The village where my aunt lives has no school.",
+     "ru": "Что-то происходит там, поэтому *where*: *The village where my aunt lives has no school.*",
+     "uz": "Nimadir oʻsha yerda boʻladi, shuning uchun *where*: *The village where my aunt lives has no school.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "relative-where-whose.which",
+    "difficulty": 2,
+    "stimulus": "The museum ___ last week was closed.",
+    "answer": "that we wanted to visit",
+    "options": [
+     {
+      "text": "where we wanted to visit",
+      "misconception": "en.mis.relative.where-for-thing"
+     },
+     {
+      "text": "whose we wanted to visit",
+      "misconception": null
+     },
+     {
+      "text": "where we wanted to visit it",
+      "misconception": "en.mis.relative.where-for-thing"
+     }
+    ],
+    "hint": {
+     "en": "Put it into two sentences. Is it there, it, or his?",
+     "ru": "Разбейте на две фразы. Там будет *there*, *it* или *his*?",
+     "uz": "Ikki gapga ajrating. *There* boʻladimi, *it* mi yoki *his* mi?"
+    },
+    "why": {
+     "en": "There becomes where, it becomes that, his becomes whose: The museum that we wanted to visit last week was closed.",
+     "ru": "*There* превращается в *where*, *it* — в *that*, *his* — в *whose*: *The museum that we wanted to visit last week was closed.*",
+     "uz": "*There* — *where*, *it* — *that*, *his* — *whose* boʻladi: *The museum that we wanted to visit last week was closed.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "relative-where-whose.whose",
+    "difficulty": 2,
+    "stimulus": "What's the name of the girl ___?",
+    "answer": "whose phone you found",
+    "options": [
+     {
+      "text": "who phone you found",
+      "misconception": "en.mis.relative.who-for-whose"
+     },
+     {
+      "text": "who her phone you found",
+      "misconception": "en.mis.relative.who-for-whose"
+     }
+    ],
+    "hint": {
+     "en": "Whose thing or person is it? Which word takes the place of his, her, their?",
+     "ru": "Чьё это? Какое слово встаёт на место *his, her, their*?",
+     "uz": "Bu kimniki? *His, her, their* oʻrniga qaysi soʻz turadi?"
+    },
+    "why": {
+     "en": "It belongs to that person, so whose and the noun: What's the name of the girl whose phone you found?",
+     "ru": "Это принадлежит тому человеку, поэтому *whose* и существительное: *What's the name of the girl whose phone you found?*",
+     "uz": "Bu oʻsha odamga tegishli, shuning uchun *whose* va ot: *What's the name of the girl whose phone you found?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "relative-where-whose.which",
+    "difficulty": 2,
+    "stimulus": "We couldn't find a café ___ open.",
+    "answer": "that was",
+    "options": [
+     {
+      "text": "where was",
+      "misconception": "en.mis.relative.where-for-thing"
+     },
+     {
+      "text": "where it was",
+      "misconception": "en.mis.relative.where-for-thing"
+     }
+    ],
+    "hint": {
+     "en": "Put it into two sentences. Is it there, it, or his?",
+     "ru": "Разбейте на две фразы. Там будет *there*, *it* или *his*?",
+     "uz": "Ikki gapga ajrating. *There* boʻladimi, *it* mi yoki *his* mi?"
+    },
+    "why": {
+     "en": "There becomes where, it becomes that, his becomes whose: We couldn't find a café that was open.",
+     "ru": "*There* превращается в *where*, *it* — в *that*, *his* — в *whose*: *We couldn't find a café that was open.*",
+     "uz": "*There* — *where*, *it* — *that*, *his* — *whose* boʻladi: *We couldn't find a café that was open.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "relative-where-whose.where",
+    "difficulty": 1,
+    "stimulus": "The room which we have our lessons is very cold.",
+    "answer": "which",
+    "options": [
+     {
+      "text": "The room",
+      "misconception": "en.mis.relative.which-for-where"
+     },
+     {
+      "text": "very cold",
+      "misconception": "en.mis.relative.which-for-where"
+     }
+    ],
+    "hint": {
+     "en": "In a separate sentence, would you say there or it?",
+     "ru": "В отдельной фразе вы сказали бы *there* или *it*?",
+     "uz": "Alohida gapda *there* derdingizmi yoki *it*?"
+    },
+    "why": {
+     "en": "Something happens there, so where: The room where we have our lessons is very cold.",
+     "ru": "Что-то происходит там, поэтому *where*: *The room where we have our lessons is very cold.*",
+     "uz": "Nimadir oʻsha yerda boʻladi, shuning uchun *where*: *The room where we have our lessons is very cold.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "relative-where-whose.whose",
+    "difficulty": 1,
+    "stimulus": "That's the man who his car was stolen.",
+    "answer": "who his",
+    "options": [
+     {
+      "text": "That's the man",
+      "misconception": "en.mis.relative.who-for-whose"
+     },
+     {
+      "text": "car was stolen",
+      "misconception": "en.mis.relative.who-for-whose"
+     }
+    ],
+    "hint": {
+     "en": "Whose thing or person is it? Which word takes the place of his, her, their?",
+     "ru": "Чьё это? Какое слово встаёт на место *his, her, their*?",
+     "uz": "Bu kimniki? *His, her, their* oʻrniga qaysi soʻz turadi?"
+    },
+    "why": {
+     "en": "It belongs to that person, so whose and the noun: That's the man whose car was stolen.",
+     "ru": "Это принадлежит тому человеку, поэтому *whose* и существительное: *That's the man whose car was stolen.*",
+     "uz": "Bu oʻsha odamga tegishli, shuning uchun *whose* va ot: *That's the man whose car was stolen.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "relative-where-whose.where",
+    "difficulty": 2,
+    "stimulus": "The street where I live in is very quiet.",
+    "answer": "live in",
+    "options": [
+     {
+      "text": "The street",
+      "misconception": "en.mis.relative.where-with-preposition"
+     },
+     {
+      "text": "very quiet",
+      "misconception": "en.mis.relative.where-with-preposition"
+     }
+    ],
+    "hint": {
+     "en": "In a separate sentence, would you say there or it?",
+     "ru": "В отдельной фразе вы сказали бы *there* или *it*?",
+     "uz": "Alohida gapda *there* derdingizmi yoki *it*?"
+    },
+    "why": {
+     "en": "Something happens there, so where: The street where I live is very quiet.",
+     "ru": "Что-то происходит там, поэтому *where*: *The street where I live is very quiet.*",
+     "uz": "Nimadir oʻsha yerda boʻladi, shuning uchun *where*: *The street where I live is very quiet.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "relative-where-whose.which",
+    "difficulty": 2,
+    "stimulus": "Samarkand is a city where I'd love to see.",
+    "answer": "where",
+    "options": [
+     {
+      "text": "Samarkand",
+      "misconception": "en.mis.relative.where-for-thing"
+     },
+     {
+      "text": "love to see",
+      "misconception": "en.mis.relative.where-for-thing"
+     }
+    ],
+    "hint": {
+     "en": "Put it into two sentences. Is it there, it, or his?",
+     "ru": "Разбейте на две фразы. Там будет *there*, *it* или *his*?",
+     "uz": "Ikki gapga ajrating. *There* boʻladimi, *it* mi yoki *his* mi?"
+    },
+    "why": {
+     "en": "There becomes where, it becomes that, his becomes whose: Samarkand is a city that I'd love to see.",
+     "ru": "*There* превращается в *where*, *it* — в *that*, *his* — в *whose*: *Samarkand is a city that I'd love to see.*",
+     "uz": "*There* — *where*, *it* — *that*, *his* — *whose* boʻladi: *Samarkand is a city that I'd love to see.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-where-whose.which",
+    "difficulty": 1,
+    "stimulus": "I'd like to live in a country ___ (where / that / whose) it never rains.",
+    "answer": "where",
+    "accepted": [
+     "where"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "that",
+      "misconception": "en.mis.relative.which-for-where"
+     },
+     {
+      "pattern": "where in",
+      "misconception": "en.mis.relative.where-with-preposition"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Put it into two sentences. Is it there, it, or his?",
+     "ru": "Разбейте на две фразы. Там будет *there*, *it* или *his*?",
+     "uz": "Ikki gapga ajrating. *There* boʻladimi, *it* mi yoki *his* mi?"
+    },
+    "why": {
+     "en": "There becomes where, it becomes that, his becomes whose: I'd like to live in a country where it never rains.",
+     "ru": "*There* превращается в *where*, *it* — в *that*, *his* — в *whose*: *I'd like to live in a country where it never rains.*",
+     "uz": "*There* — *where*, *it* — *that*, *his* — *whose* boʻladi: *I'd like to live in a country where it never rains.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-where-whose.which",
+    "difficulty": 1,
+    "stimulus": "The doctor ___ (where / that / whose) name I've forgotten was very helpful.",
+    "answer": "whose",
+    "accepted": [
+     "whose"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "that",
+      "misconception": "en.mis.relative.who-for-whose"
+     },
+     {
+      "pattern": "who",
+      "misconception": "en.mis.relative.who-for-whose"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Put it into two sentences. Is it there, it, or his?",
+     "ru": "Разбейте на две фразы. Там будет *there*, *it* или *his*?",
+     "uz": "Ikki gapga ajrating. *There* boʻladimi, *it* mi yoki *his* mi?"
+    },
+    "why": {
+     "en": "There becomes where, it becomes that, his becomes whose: The doctor whose name I've forgotten was very helpful.",
+     "ru": "*There* превращается в *where*, *it* — в *that*, *his* — в *whose*: *The doctor whose name I've forgotten was very helpful.*",
+     "uz": "*There* — *where*, *it* — *that*, *his* — *whose* boʻladi: *The doctor whose name I've forgotten was very helpful.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-where-whose.which",
+    "difficulty": 1,
+    "stimulus": "Is there a shop near here ___ (where / that / whose) I can buy stamps?",
+    "answer": "where",
+    "accepted": [
+     "where"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "that",
+      "misconception": "en.mis.relative.which-for-where"
+     },
+     {
+      "pattern": "where there",
+      "misconception": "en.mis.relative.where-with-preposition"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Put it into two sentences. Is it there, it, or his?",
+     "ru": "Разбейте на две фразы. Там будет *there*, *it* или *his*?",
+     "uz": "Ikki gapga ajrating. *There* boʻladimi, *it* mi yoki *his* mi?"
+    },
+    "why": {
+     "en": "There becomes where, it becomes that, his becomes whose: Is there a shop near here where I can buy stamps?",
+     "ru": "*There* превращается в *where*, *it* — в *that*, *his* — в *whose*: *Is there a shop near here where I can buy stamps?*",
+     "uz": "*There* — *where*, *it* — *that*, *his* — *whose* boʻladi: *Is there a shop near here where I can buy stamps?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-where-whose.which",
+    "difficulty": 2,
+    "stimulus": "I sit next to a girl ___ (where / that / whose) father is an astronaut.",
+    "answer": "whose",
+    "accepted": [
+     "whose"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "that",
+      "misconception": "en.mis.relative.who-for-whose"
+     },
+     {
+      "pattern": "who",
+      "misconception": "en.mis.relative.who-for-whose"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Put it into two sentences. Is it there, it, or his?",
+     "ru": "Разбейте на две фразы. Там будет *there*, *it* или *his*?",
+     "uz": "Ikki gapga ajrating. *There* boʻladimi, *it* mi yoki *his* mi?"
+    },
+    "why": {
+     "en": "There becomes where, it becomes that, his becomes whose: I sit next to a girl whose father is an astronaut.",
+     "ru": "*There* превращается в *where*, *it* — в *that*, *his* — в *whose*: *I sit next to a girl whose father is an astronaut.*",
+     "uz": "*There* — *where*, *it* — *that*, *his* — *whose* boʻladi: *I sit next to a girl whose father is an astronaut.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-where-whose.which",
+    "difficulty": 2,
+    "stimulus": "We went to the beach ___ (where / that / whose) you told us about.",
+    "answer": "that",
+    "accepted": [
+     "that",
+     "which"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "where",
+      "misconception": "en.mis.relative.where-for-thing"
+     },
+     {
+      "pattern": "where that",
+      "misconception": "en.mis.relative.where-for-thing"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Put it into two sentences. Is it there, it, or his?",
+     "ru": "Разбейте на две фразы. Там будет *there*, *it* или *his*?",
+     "uz": "Ikki gapga ajrating. *There* boʻladimi, *it* mi yoki *his* mi?"
+    },
+    "why": {
+     "en": "There becomes where, it becomes that, his becomes whose: We went to the beach that you told us about.",
+     "ru": "*There* превращается в *where*, *it* — в *that*, *his* — в *whose*: *We went to the beach that you told us about.*",
+     "uz": "*There* — *where*, *it* — *that*, *his* — *whose* boʻladi: *We went to the beach that you told us about.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-where-whose.which",
+    "difficulty": 2,
+    "stimulus": "The hotel ___ (where / that / whose) we stayed had a swimming pool.",
+    "answer": "where",
+    "accepted": [
+     "where"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "that",
+      "misconception": "en.mis.relative.which-for-where"
+     },
+     {
+      "pattern": "where in",
+      "misconception": "en.mis.relative.where-with-preposition"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Put it into two sentences. Is it there, it, or his?",
+     "ru": "Разбейте на две фразы. Там будет *there*, *it* или *his*?",
+     "uz": "Ikki gapga ajrating. *There* boʻladimi, *it* mi yoki *his* mi?"
+    },
+    "why": {
+     "en": "There becomes where, it becomes that, his becomes whose: The hotel where we stayed had a swimming pool.",
+     "ru": "*There* превращается в *where*, *it* — в *that*, *his* — в *whose*: *The hotel where we stayed had a swimming pool.*",
+     "uz": "*There* — *where*, *it* — *that*, *his* — *whose* boʻladi: *The hotel where we stayed had a swimming pool.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-where-whose.which",
+    "difficulty": 2,
+    "stimulus": "I know a boy ___ (where / that / whose) parents are both clowns.",
+    "answer": "whose",
+    "accepted": [
+     "whose"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "that",
+      "misconception": "en.mis.relative.who-for-whose"
+     },
+     {
+      "pattern": "who",
+      "misconception": "en.mis.relative.who-for-whose"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Put it into two sentences. Is it there, it, or his?",
+     "ru": "Разбейте на две фразы. Там будет *there*, *it* или *his*?",
+     "uz": "Ikki gapga ajrating. *There* boʻladimi, *it* mi yoki *his* mi?"
+    },
+    "why": {
+     "en": "There becomes where, it becomes that, his becomes whose: I know a boy whose parents are both clowns.",
+     "ru": "*There* превращается в *where*, *it* — в *that*, *his* — в *whose*: *I know a boy whose parents are both clowns.*",
+     "uz": "*There* — *where*, *it* — *that*, *his* — *whose* boʻladi: *I know a boy whose parents are both clowns.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-where-whose.which",
+    "difficulty": 2,
+    "stimulus": "The town ___ (where / that / whose) I was born is on the river.",
+    "answer": "where",
+    "accepted": [
+     "where"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "that",
+      "misconception": "en.mis.relative.which-for-where"
+     },
+     {
+      "pattern": "where in",
+      "misconception": "en.mis.relative.where-with-preposition"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Put it into two sentences. Is it there, it, or his?",
+     "ru": "Разбейте на две фразы. Там будет *there*, *it* или *his*?",
+     "uz": "Ikki gapga ajrating. *There* boʻladimi, *it* mi yoki *his* mi?"
+    },
+    "why": {
+     "en": "There becomes where, it becomes that, his becomes whose: The town where I was born is on the river.",
+     "ru": "*There* превращается в *where*, *it* — в *that*, *his* — в *whose*: *The town where I was born is on the river.*",
+     "uz": "*There* — *where*, *it* — *that*, *his* — *whose* boʻladi: *The town where I was born is on the river.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-where-whose.whose",
+    "difficulty": 1,
+    "stimulus": "He's the writer ___ books are read all over the world.",
+    "answer": "whose",
+    "accepted": [
+     "whose"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "who",
+      "misconception": "en.mis.relative.who-for-whose"
+     },
+     {
+      "pattern": "who his",
+      "misconception": "en.mis.relative.who-for-whose"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Whose thing or person is it? Which word takes the place of his, her, their?",
+     "ru": "Чьё это? Какое слово встаёт на место *his, her, their*?",
+     "uz": "Bu kimniki? *His, her, their* oʻrniga qaysi soʻz turadi?"
+    },
+    "why": {
+     "en": "It belongs to that person, so whose and the noun: He's the writer whose books are read all over the world.",
+     "ru": "Это принадлежит тому человеку, поэтому *whose* и существительное: *He's the writer whose books are read all over the world.*",
+     "uz": "Bu oʻsha odamga tegishli, shuning uchun *whose* va ot: *He's the writer whose books are read all over the world.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "relative-where-whose.whose",
+    "difficulty": 2,
+    "stimulus": "I got a letter from a man ___ dog I once found.",
+    "answer": "whose",
+    "accepted": [
+     "whose"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "who",
+      "misconception": "en.mis.relative.who-for-whose"
+     },
+     {
+      "pattern": "who his",
+      "misconception": "en.mis.relative.who-for-whose"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Whose thing or person is it? Which word takes the place of his, her, their?",
+     "ru": "Чьё это? Какое слово встаёт на место *his, her, their*?",
+     "uz": "Bu kimniki? *His, her, their* oʻrniga qaysi soʻz turadi?"
+    },
+    "why": {
+     "en": "It belongs to that person, so whose and the noun: I got a letter from a man whose dog I once found.",
+     "ru": "Это принадлежит тому человеку, поэтому *whose* и существительное: *I got a letter from a man whose dog I once found.*",
+     "uz": "Bu oʻsha odamga tegishli, shuning uchun *whose* va ot: *I got a letter from a man whose dog I once found.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.linking.although-because-so",
+  "group": "although-because-so",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.linking.double",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.45
+    },
+    "title": {
+     "en": "Although … but, because … so",
+     "ru": "Although … but, because … so",
+     "uz": "Although … but, because … so"
+    },
+    "micro": {
+     "en": "One link word is enough for two parts.",
+     "ru": "На две части хватает одного союза.",
+     "uz": "Ikki qismga bitta bogʻlovchi yetadi."
+    },
+    "affects": [
+     "en.gram.linking.although-because-so"
+    ]
+   },
+   {
+    "id": "en.mis.linking.wrong-relation",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "The wrong connection",
+     "ru": "Не та связь",
+     "uz": "Notoʻgʻri bogʻlanish"
+    },
+    "micro": {
+     "en": "*Because*: reason. *So*: result. *Although*: the opposite of what we expect.",
+     "ru": "*Because* — причина, *so* — результат, *although* — обратное ожидаемому.",
+     "uz": "*Because* — sabab, *so* — natija, *although* — kutilganning teskarisi."
+    },
+    "affects": [
+     "en.gram.linking.although-because-so"
+    ]
+   },
+   {
+    "id": "en.mis.linking.despite-clause",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "Despite + a whole sentence, despite of",
+     "ru": "Despite + целая фраза, despite of",
+     "uz": "Despite + butun gap, despite of"
+    },
+    "micro": {
+     "en": "*Despite* and *in spite of* take a noun or *-ing*; *despite* has no *of*.",
+     "ru": "*Despite* и *in spite of* берут существительное или *-ing*; у *despite* нет *of*.",
+     "uz": "*Despite* va *in spite of* ot yoki *-ing* oladi; *despite* da *of* yoʻq."
+    },
+    "affects": [
+     "en.gram.linking.although-because-so"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "although-because-so.one",
+    "difficulty": 1,
+    "stimulus": "Although she's only five, ___ read and write.",
+    "answer": "she can",
+    "options": [
+     {
+      "text": "but she can",
+      "misconception": "en.mis.linking.double"
+     },
+     {
+      "text": "so she can",
+      "misconception": "en.mis.linking.double"
+     }
+    ],
+    "hint": {
+     "en": "Is there a link word already?",
+     "ru": "Есть ли уже союз во фразе?",
+     "uz": "Gapda bogʻlovchi bormi?"
+    },
+    "why": {
+     "en": "One link word is enough: Although she's only five, she can read and write.",
+     "ru": "Хватает одного союза: *Although she's only five, she can read and write.*",
+     "uz": "Bitta bogʻlovchi yetadi: *Although she's only five, she can read and write.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "although-because-so.which",
+    "difficulty": 1,
+    "stimulus": "We couldn't sleep ___ the neighbours were having a party.",
+    "answer": "because",
+    "options": [
+     {
+      "text": "although",
+      "misconception": "en.mis.linking.wrong-relation"
+     },
+     {
+      "text": "so",
+      "misconception": "en.mis.linking.wrong-relation"
+     }
+    ],
+    "hint": {
+     "en": "Is the second part the reason, the result, or a surprise?",
+     "ru": "Вторая часть — причина, результат или неожиданность?",
+     "uz": "Ikkinchi qism sababmi, natijami yoki kutilmagan narsami?"
+    },
+    "why": {
+     "en": "Because gives the reason, so the result, although a surprise: We couldn't sleep because the neighbours were having a party.",
+     "ru": "*Because* — причина, *so* — результат, *although* — неожиданность: *We couldn't sleep because the neighbours were having a party.*",
+     "uz": "*Because* — sabab, *so* — natija, *although* — kutilmagan narsa: *We couldn't sleep because the neighbours were having a party.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "although-because-so.which",
+    "difficulty": 1,
+    "stimulus": "The lift was broken, ___ we took the stairs.",
+    "answer": "so",
+    "options": [
+     {
+      "text": "because",
+      "misconception": "en.mis.linking.wrong-relation"
+     },
+     {
+      "text": "although",
+      "misconception": "en.mis.linking.wrong-relation"
+     }
+    ],
+    "hint": {
+     "en": "Is the second part the reason, the result, or a surprise?",
+     "ru": "Вторая часть — причина, результат или неожиданность?",
+     "uz": "Ikkinchi qism sababmi, natijami yoki kutilmagan narsami?"
+    },
+    "why": {
+     "en": "Because gives the reason, so the result, although a surprise: The lift was broken, so we took the stairs.",
+     "ru": "*Because* — причина, *so* — результат, *although* — неожиданность: *The lift was broken, so we took the stairs.*",
+     "uz": "*Because* — sabab, *so* — natija, *although* — kutilmagan narsa: *The lift was broken, so we took the stairs.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "although-because-so.despite",
+    "difficulty": 2,
+    "stimulus": "___, we had a great holiday.",
+    "answer": "Despite the bad weather",
+    "options": [
+     {
+      "text": "Despite the weather was bad",
+      "misconception": "en.mis.linking.despite-clause"
+     },
+     {
+      "text": "Despite of the bad weather",
+      "misconception": "en.mis.linking.despite-clause"
+     }
+    ],
+    "hint": {
+     "en": "What follows: a noun, or a person with a verb?",
+     "ru": "Что идёт дальше: существительное или человек с глаголом?",
+     "uz": "Keyin nima keladi: otmi yoki feʼlli egami?"
+    },
+    "why": {
+     "en": "Although takes a whole sentence, despite takes a noun or -ing: Despite the bad weather, we had a great holiday.",
+     "ru": "*Although* берёт целую фразу, *despite* — существительное или *-ing*: *Despite the bad weather, we had a great holiday.*",
+     "uz": "*Although* butun gapni, *despite* esa ot yoki *-ing* oladi: *Despite the bad weather, we had a great holiday.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "although-because-so.which",
+    "difficulty": 2,
+    "stimulus": "He got the job ___ he had no experience.",
+    "answer": "although",
+    "options": [
+     {
+      "text": "because",
+      "misconception": "en.mis.linking.wrong-relation"
+     },
+     {
+      "text": "so",
+      "misconception": "en.mis.linking.wrong-relation"
+     },
+     {
+      "text": "despite",
+      "misconception": "en.mis.linking.despite-clause"
+     }
+    ],
+    "hint": {
+     "en": "Is the second part the reason, the result, or a surprise?",
+     "ru": "Вторая часть — причина, результат или неожиданность?",
+     "uz": "Ikkinchi qism sababmi, natijami yoki kutilmagan narsami?"
+    },
+    "why": {
+     "en": "Because gives the reason, so the result, although a surprise: He got the job although he had no experience.",
+     "ru": "*Because* — причина, *so* — результат, *although* — неожиданность: *He got the job although he had no experience.*",
+     "uz": "*Because* — sabab, *so* — natija, *although* — kutilmagan narsa: *He got the job although he had no experience.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "although-because-so.one",
+    "difficulty": 2,
+    "stimulus": "Because the road was closed, ___ two hours late.",
+    "answer": "we arrived",
+    "options": [
+     {
+      "text": "so we arrived",
+      "misconception": "en.mis.linking.double"
+     },
+     {
+      "text": "but we arrived",
+      "misconception": "en.mis.linking.double"
+     }
+    ],
+    "hint": {
+     "en": "Is there a link word already?",
+     "ru": "Есть ли уже союз во фразе?",
+     "uz": "Gapda bogʻlovchi bormi?"
+    },
+    "why": {
+     "en": "One link word is enough: Because the road was closed, we arrived two hours late.",
+     "ru": "Хватает одного союза: *Because the road was closed, we arrived two hours late.*",
+     "uz": "Bitta bogʻlovchi yetadi: *Because the road was closed, we arrived two hours late.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "although-because-so.one",
+    "difficulty": 1,
+    "stimulus": "Although it was cold, but he wasn't wearing a coat.",
+    "answer": "but he",
+    "options": [
+     {
+      "text": "Although it",
+      "misconception": "en.mis.linking.double"
+     },
+     {
+      "text": "cold",
+      "misconception": "en.mis.linking.double"
+     },
+     {
+      "text": "a coat",
+      "misconception": "en.mis.linking.double"
+     }
+    ],
+    "hint": {
+     "en": "Is there a link word already?",
+     "ru": "Есть ли уже союз во фразе?",
+     "uz": "Gapda bogʻlovchi bormi?"
+    },
+    "why": {
+     "en": "One link word is enough: Although it was cold, he wasn't wearing a coat.",
+     "ru": "Хватает одного союза: *Although it was cold, he wasn't wearing a coat.*",
+     "uz": "Bitta bogʻlovchi yetadi: *Although it was cold, he wasn't wearing a coat.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "although-because-so.despite",
+    "difficulty": 1,
+    "stimulus": "Despite of her age, my grandmother still drives.",
+    "answer": "Despite of",
+    "options": [
+     {
+      "text": "her age",
+      "misconception": "en.mis.linking.despite-clause"
+     },
+     {
+      "text": "still drives",
+      "misconception": "en.mis.linking.despite-clause"
+     }
+    ],
+    "hint": {
+     "en": "What follows: a noun, or a person with a verb?",
+     "ru": "Что идёт дальше: существительное или человек с глаголом?",
+     "uz": "Keyin nima keladi: otmi yoki feʼlli egami?"
+    },
+    "why": {
+     "en": "Although takes a whole sentence, despite takes a noun or -ing: Despite her age, my grandmother still drives.",
+     "ru": "*Although* берёт целую фразу, *despite* — существительное или *-ing*: *Despite her age, my grandmother still drives.*",
+     "uz": "*Although* butun gapni, *despite* esa ot yoki *-ing* oladi: *Despite her age, my grandmother still drives.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "although-because-so.which",
+    "difficulty": 2,
+    "stimulus": "I was very hungry although I hadn't eaten all day.",
+    "answer": "although",
+    "options": [
+     {
+      "text": "very hungry",
+      "misconception": "en.mis.linking.wrong-relation"
+     },
+     {
+      "text": "eaten all day",
+      "misconception": "en.mis.linking.wrong-relation"
+     }
+    ],
+    "hint": {
+     "en": "Is the second part the reason, the result, or a surprise?",
+     "ru": "Вторая часть — причина, результат или неожиданность?",
+     "uz": "Ikkinchi qism sababmi, natijami yoki kutilmagan narsami?"
+    },
+    "why": {
+     "en": "Because gives the reason, so the result, although a surprise: I was very hungry because I hadn't eaten all day.",
+     "ru": "*Because* — причина, *so* — результат, *although* — неожиданность: *I was very hungry because I hadn't eaten all day.*",
+     "uz": "*Because* — sabab, *so* — natija, *although* — kutilmagan narsa: *I was very hungry because I hadn't eaten all day.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "although-because-so.despite",
+    "difficulty": 2,
+    "stimulus": "In spite of he was ill, Sardor went to work.",
+    "answer": "In spite of",
+    "options": [
+     {
+      "text": "he was ill",
+      "misconception": "en.mis.linking.despite-clause"
+     },
+     {
+      "text": "went to work",
+      "misconception": "en.mis.linking.despite-clause"
+     }
+    ],
+    "hint": {
+     "en": "What follows: a noun, or a person with a verb?",
+     "ru": "Что идёт дальше: существительное или человек с глаголом?",
+     "uz": "Keyin nima keladi: otmi yoki feʼlli egami?"
+    },
+    "why": {
+     "en": "Although takes a whole sentence, despite takes a noun or -ing: Although he was ill, Sardor went to work.",
+     "ru": "*Although* берёт целую фразу, *despite* — существительное или *-ing*: *Although he was ill, Sardor went to work.*",
+     "uz": "*Although* butun gapni, *despite* esa ot yoki *-ing* oladi: *Although he was ill, Sardor went to work.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "although-because-so.which",
+    "difficulty": 1,
+    "stimulus": "He sat in the front row ___ (because / although / so) he can't hear very well.",
+    "answer": "because",
+    "accepted": [
+     "because"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "although",
+      "misconception": "en.mis.linking.wrong-relation"
+     },
+     {
+      "pattern": "so",
+      "misconception": "en.mis.linking.wrong-relation"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is the second part the reason, the result, or a surprise?",
+     "ru": "Вторая часть — причина, результат или неожиданность?",
+     "uz": "Ikkinchi qism sababmi, natijami yoki kutilmagan narsami?"
+    },
+    "why": {
+     "en": "Because gives the reason, so the result, although a surprise: He sat in the front row because he can't hear very well.",
+     "ru": "*Because* — причина, *so* — результат, *although* — неожиданность: *He sat in the front row because he can't hear very well.*",
+     "uz": "*Because* — sabab, *so* — natija, *although* — kutilmagan narsa: *He sat in the front row because he can't hear very well.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "although-because-so.which",
+    "difficulty": 1,
+    "stimulus": "It was a cheap restaurant, ___ (because / although / so) the food was excellent!",
+    "answer": "although",
+    "accepted": [
+     "although"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "because",
+      "misconception": "en.mis.linking.wrong-relation"
+     },
+     {
+      "pattern": "so",
+      "misconception": "en.mis.linking.wrong-relation"
+     },
+     {
+      "pattern": "despite",
+      "misconception": "en.mis.linking.despite-clause"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is the second part the reason, the result, or a surprise?",
+     "ru": "Вторая часть — причина, результат или неожиданность?",
+     "uz": "Ikkinchi qism sababmi, natijami yoki kutilmagan narsami?"
+    },
+    "why": {
+     "en": "Because gives the reason, so the result, although a surprise: It was a cheap restaurant, although the food was excellent!",
+     "ru": "*Because* — причина, *so* — результат, *although* — неожиданность: *It was a cheap restaurant, although the food was excellent!*",
+     "uz": "*Because* — sabab, *so* — natija, *although* — kutilmagan narsa: *It was a cheap restaurant, although the food was excellent!*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "although-because-so.which",
+    "difficulty": 1,
+    "stimulus": "My phone was dead, ___ (because / although / so) I couldn't call you.",
+    "answer": "so",
+    "accepted": [
+     "so"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "because",
+      "misconception": "en.mis.linking.wrong-relation"
+     },
+     {
+      "pattern": "although",
+      "misconception": "en.mis.linking.wrong-relation"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is the second part the reason, the result, or a surprise?",
+     "ru": "Вторая часть — причина, результат или неожиданность?",
+     "uz": "Ikkinchi qism sababmi, natijami yoki kutilmagan narsami?"
+    },
+    "why": {
+     "en": "Because gives the reason, so the result, although a surprise: My phone was dead, so I couldn't call you.",
+     "ru": "*Because* — причина, *so* — результат, *although* — неожиданность: *My phone was dead, so I couldn't call you.*",
+     "uz": "*Because* — sabab, *so* — natija, *although* — kutilmagan narsa: *My phone was dead, so I couldn't call you.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "although-because-so.which",
+    "difficulty": 2,
+    "stimulus": "___ (Because / Although / So) he's very rich, he lives in a small old flat.",
+    "answer": "Although",
+    "accepted": [
+     "Although"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Because",
+      "misconception": "en.mis.linking.wrong-relation"
+     },
+     {
+      "pattern": "So",
+      "misconception": "en.mis.linking.wrong-relation"
+     },
+     {
+      "pattern": "Despite",
+      "misconception": "en.mis.linking.despite-clause"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is the second part the reason, the result, or a surprise?",
+     "ru": "Вторая часть — причина, результат или неожиданность?",
+     "uz": "Ikkinchi qism sababmi, natijami yoki kutilmagan narsami?"
+    },
+    "why": {
+     "en": "Because gives the reason, so the result, although a surprise: Although he's very rich, he lives in a small old flat.",
+     "ru": "*Because* — причина, *so* — результат, *although* — неожиданность: *Although he's very rich, he lives in a small old flat.*",
+     "uz": "*Because* — sabab, *so* — natija, *although* — kutilmagan narsa: *Although he's very rich, he lives in a small old flat.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "although-because-so.which",
+    "difficulty": 2,
+    "stimulus": "___ (Because / Although / So) there was no snow, we couldn't go skiing.",
+    "answer": "Because",
+    "accepted": [
+     "Because"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Although",
+      "misconception": "en.mis.linking.wrong-relation"
+     },
+     {
+      "pattern": "So",
+      "misconception": "en.mis.linking.wrong-relation"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is the second part the reason, the result, or a surprise?",
+     "ru": "Вторая часть — причина, результат или неожиданность?",
+     "uz": "Ikkinchi qism sababmi, natijami yoki kutilmagan narsami?"
+    },
+    "why": {
+     "en": "Because gives the reason, so the result, although a surprise: Because there was no snow, we couldn't go skiing.",
+     "ru": "*Because* — причина, *so* — результат, *although* — неожиданность: *Because there was no snow, we couldn't go skiing.*",
+     "uz": "*Because* — sabab, *so* — natija, *although* — kutilmagan narsa: *Because there was no snow, we couldn't go skiing.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "although-because-so.which",
+    "difficulty": 2,
+    "stimulus": "She won the race ___ (because / although / so) she had a broken toe.",
+    "answer": "although",
+    "accepted": [
+     "although"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "because",
+      "misconception": "en.mis.linking.wrong-relation"
+     },
+     {
+      "pattern": "so",
+      "misconception": "en.mis.linking.wrong-relation"
+     },
+     {
+      "pattern": "despite",
+      "misconception": "en.mis.linking.despite-clause"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is the second part the reason, the result, or a surprise?",
+     "ru": "Вторая часть — причина, результат или неожиданность?",
+     "uz": "Ikkinchi qism sababmi, natijami yoki kutilmagan narsami?"
+    },
+    "why": {
+     "en": "Because gives the reason, so the result, although a surprise: She won the race although she had a broken toe.",
+     "ru": "*Because* — причина, *so* — результат, *although* — неожиданность: *She won the race although she had a broken toe.*",
+     "uz": "*Because* — sabab, *so* — natija, *although* — kutilmagan narsa: *She won the race although she had a broken toe.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "although-because-so.despite",
+    "difficulty": 1,
+    "stimulus": "___ (Although / Despite) the noise, the baby was fast asleep.",
+    "answer": "Despite",
+    "accepted": [
+     "Despite"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Although",
+      "misconception": "en.mis.linking.despite-clause"
+     },
+     {
+      "pattern": "Despite of",
+      "misconception": "en.mis.linking.despite-clause"
+     }
+    ],
+    "hint": {
+     "en": "What follows: a noun, or a person with a verb?",
+     "ru": "Что идёт дальше: существительное или человек с глаголом?",
+     "uz": "Keyin nima keladi: otmi yoki feʼlli egami?"
+    },
+    "why": {
+     "en": "Although takes a whole sentence, despite takes a noun or -ing: Despite the noise, the baby was fast asleep.",
+     "ru": "*Although* берёт целую фразу, *despite* — существительное или *-ing*: *Despite the noise, the baby was fast asleep.*",
+     "uz": "*Although* butun gapni, *despite* esa ot yoki *-ing* oladi: *Despite the noise, the baby was fast asleep.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "although-because-so.despite",
+    "difficulty": 1,
+    "stimulus": "___ (Although / Despite) it was noisy, the baby was fast asleep.",
+    "answer": "Although",
+    "accepted": [
+     "Although"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Despite",
+      "misconception": "en.mis.linking.despite-clause"
+     },
+     {
+      "pattern": "Despite of",
+      "misconception": "en.mis.linking.despite-clause"
+     }
+    ],
+    "hint": {
+     "en": "What follows: a noun, or a person with a verb?",
+     "ru": "Что идёт дальше: существительное или человек с глаголом?",
+     "uz": "Keyin nima keladi: otmi yoki feʼlli egami?"
+    },
+    "why": {
+     "en": "Although takes a whole sentence, despite takes a noun or -ing: Although it was noisy, the baby was fast asleep.",
+     "ru": "*Although* берёт целую фразу, *despite* — существительное или *-ing*: *Although it was noisy, the baby was fast asleep.*",
+     "uz": "*Although* butun gapni, *despite* esa ot yoki *-ing* oladi: *Although it was noisy, the baby was fast asleep.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "although-because-so.despite",
+    "difficulty": 2,
+    "stimulus": "We enjoyed the walk ___ (although / despite) the rain.",
+    "answer": "despite",
+    "accepted": [
+     "despite"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "although",
+      "misconception": "en.mis.linking.despite-clause"
+     },
+     {
+      "pattern": "despite of",
+      "misconception": "en.mis.linking.despite-clause"
+     }
+    ],
+    "hint": {
+     "en": "What follows: a noun, or a person with a verb?",
+     "ru": "Что идёт дальше: существительное или человек с глаголом?",
+     "uz": "Keyin nima keladi: otmi yoki feʼlli egami?"
+    },
+    "why": {
+     "en": "Although takes a whole sentence, despite takes a noun or -ing: We enjoyed the walk despite the rain.",
+     "ru": "*Although* берёт целую фразу, *despite* — существительное или *-ing*: *We enjoyed the walk despite the rain.*",
+     "uz": "*Although* butun gapni, *despite* esa ot yoki *-ing* oladi: *We enjoyed the walk despite the rain.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "although-because-so.despite",
+    "difficulty": 2,
+    "stimulus": "___ (Although / Despite) feeling ill, she sang beautifully.",
+    "answer": "Despite",
+    "accepted": [
+     "Despite"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Despite of",
+      "misconception": "en.mis.linking.despite-clause"
+     },
+     {
+      "pattern": "Because",
+      "misconception": "en.mis.linking.wrong-relation"
+     }
+    ],
+    "hint": {
+     "en": "What follows: a noun, or a person with a verb?",
+     "ru": "Что идёт дальше: существительное или человек с глаголом?",
+     "uz": "Keyin nima keladi: otmi yoki feʼlli egami?"
+    },
+    "why": {
+     "en": "Although takes a whole sentence, despite takes a noun or -ing: Despite feeling ill, she sang beautifully.",
+     "ru": "*Although* берёт целую фразу, *despite* — существительное или *-ing*: *Despite feeling ill, she sang beautifully.*",
+     "uz": "*Although* butun gapni, *despite* esa ot yoki *-ing* oladi: *Despite feeling ill, she sang beautifully.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.linking.so-such",
+  "group": "so-such",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.so-such.so-with-noun",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.45
+    },
+    "title": {
+     "en": "So before adjective and noun",
+     "ru": "So перед прилагательным и существительным",
+     "uz": "Sifat va ot oldida so"
+    },
+    "micro": {
+     "en": "A noun follows, so *such*: *such nice people*.",
+     "ru": "Дальше существительное, поэтому *such*: *such nice people*.",
+     "uz": "Keyin ot keladi, shuning uchun *such*: *such nice people*."
+    },
+    "affects": [
+     "en.gram.linking.so-such"
+    ]
+   },
+   {
+    "id": "en.mis.so-such.such-without-noun",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "Such without a noun",
+     "ru": "Such без существительного",
+     "uz": "Otsiz such"
+    },
+    "micro": {
+     "en": "There is no noun, so *so*: *it's so nice*.",
+     "ru": "Существительного нет, поэтому *so*: *it's so nice*.",
+     "uz": "Ot yoʻq, shuning uchun *so*: *it's so nice*."
+    },
+    "affects": [
+     "en.gram.linking.so-such"
+    ]
+   },
+   {
+    "id": "en.mis.so-such.article",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "A is missing or in the wrong place",
+     "ru": "A пропущено или не на месте",
+     "uz": "A tushib qolgan yoki joyida emas"
+    },
+    "micro": {
+     "en": "One thing: *such **a** good idea*, with *a* after *such*.",
+     "ru": "Один предмет: *such **a** good idea*, *a* после *such*.",
+     "uz": "Bitta narsa: *such **a** good idea*, *a* *such* dan keyin."
+    },
+    "affects": [
+     "en.gram.linking.so-such"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "so-such.which",
+    "difficulty": 1,
+    "stimulus": "Your baby is ___! What's her name?",
+    "answer": "so cute",
+    "options": [
+     {
+      "text": "such cute",
+      "misconception": "en.mis.so-such.such-without-noun"
+     },
+     {
+      "text": "such a cute",
+      "misconception": "en.mis.so-such.such-without-noun"
+     }
+    ],
+    "hint": {
+     "en": "Is there a noun after the adjective?",
+     "ru": "Есть ли после прилагательного существительное?",
+     "uz": "Sifatdan keyin ot bormi?"
+    },
+    "why": {
+     "en": "So goes with an adjective alone, such goes with a noun: Your baby is so cute!",
+     "ru": "*So* — только с прилагательным, *such* — с существительным: *Your baby is so cute!*",
+     "uz": "*So* faqat sifat bilan, *such* ot bilan: *Your baby is so cute!*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "so-such.article",
+    "difficulty": 1,
+    "stimulus": "We had ___ time at the party.",
+    "answer": "such a good",
+    "options": [
+     {
+      "text": "so good",
+      "misconception": "en.mis.so-such.so-with-noun"
+     },
+     {
+      "text": "such good",
+      "misconception": "en.mis.so-such.article"
+     },
+     {
+      "text": "a such good",
+      "misconception": "en.mis.so-such.article"
+     }
+    ],
+    "hint": {
+     "en": "Is it one thing that we can count? Where does a stand?",
+     "ru": "Это один предмет, который можно посчитать? Где стоит *a*?",
+     "uz": "Bu sanasa boʻladigan bitta narsami? *A* qayerda turadi?"
+    },
+    "why": {
+     "en": "One thing takes such a, more things or something we don't count take such: We had such a good time at the party.",
+     "ru": "Один предмет — *such a*, несколько или неисчисляемое — *such*: *We had such a good time at the party.*",
+     "uz": "Bitta narsa — *such a*, koʻp yoki sanalmaydigan narsa — *such*: *We had such a good time at the party.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "so-such.article",
+    "difficulty": 2,
+    "stimulus": "I've never seen ___ weather in May.",
+    "answer": "such cold",
+    "options": [
+     {
+      "text": "so cold",
+      "misconception": "en.mis.so-such.so-with-noun"
+     },
+     {
+      "text": "such a cold",
+      "misconception": "en.mis.so-such.article"
+     }
+    ],
+    "hint": {
+     "en": "Is it one thing that we can count? Where does a stand?",
+     "ru": "Это один предмет, который можно посчитать? Где стоит *a*?",
+     "uz": "Bu sanasa boʻladigan bitta narsami? *A* qayerda turadi?"
+    },
+    "why": {
+     "en": "One thing takes such a, more things or something we don't count take such: I've never seen such cold weather in May.",
+     "ru": "Один предмет — *such a*, несколько или неисчисляемое — *such*: *I've never seen such cold weather in May.*",
+     "uz": "Bitta narsa — *such a*, koʻp yoki sanalmaydigan narsa — *such*: *I've never seen such cold weather in May.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "so-such.which",
+    "difficulty": 2,
+    "stimulus": "He speaks ___ that nobody understands him.",
+    "answer": "so fast",
+    "options": [
+     {
+      "text": "such fast",
+      "misconception": "en.mis.so-such.such-without-noun"
+     },
+     {
+      "text": "such a fast",
+      "misconception": "en.mis.so-such.such-without-noun"
+     }
+    ],
+    "hint": {
+     "en": "Is there a noun after the adjective?",
+     "ru": "Есть ли после прилагательного существительное?",
+     "uz": "Sifatdan keyin ot bormi?"
+    },
+    "why": {
+     "en": "So goes with an adjective alone, such goes with a noun: He speaks so fast that nobody understands him.",
+     "ru": "*So* — только с прилагательным, *such* — с существительным: *He speaks so fast that nobody understands him.*",
+     "uz": "*So* faqat sifat bilan, *such* ot bilan: *He speaks so fast that nobody understands him.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "so-such.article",
+    "difficulty": 2,
+    "stimulus": "They're ___ people that everybody loves them.",
+    "answer": "such nice",
+    "options": [
+     {
+      "text": "so nice",
+      "misconception": "en.mis.so-such.so-with-noun"
+     },
+     {
+      "text": "such a nice",
+      "misconception": "en.mis.so-such.article"
+     }
+    ],
+    "hint": {
+     "en": "Is it one thing that we can count? Where does a stand?",
+     "ru": "Это один предмет, который можно посчитать? Где стоит *a*?",
+     "uz": "Bu sanasa boʻladigan bitta narsami? *A* qayerda turadi?"
+    },
+    "why": {
+     "en": "One thing takes such a, more things or something we don't count take such: They're such nice people that everybody loves them.",
+     "ru": "Один предмет — *such a*, несколько или неисчисляемое — *such*: *They're such nice people that everybody loves them.*",
+     "uz": "Bitta narsa — *such a*, koʻp yoki sanalmaydigan narsa — *such*: *They're such nice people that everybody loves them.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "so-such.which",
+    "difficulty": 2,
+    "stimulus": "The exam was ___ that half the class failed.",
+    "answer": "so difficult",
+    "options": [
+     {
+      "text": "such difficult",
+      "misconception": "en.mis.so-such.such-without-noun"
+     },
+     {
+      "text": "such a difficult",
+      "misconception": "en.mis.so-such.such-without-noun"
+     }
+    ],
+    "hint": {
+     "en": "Is there a noun after the adjective?",
+     "ru": "Есть ли после прилагательного существительное?",
+     "uz": "Sifatdan keyin ot bormi?"
+    },
+    "why": {
+     "en": "So goes with an adjective alone, such goes with a noun: The exam was so difficult that half the class failed.",
+     "ru": "*So* — только с прилагательным, *such* — с существительным: *The exam was so difficult that half the class failed.*",
+     "uz": "*So* faqat sifat bilan, *such* ot bilan: *The exam was so difficult that half the class failed.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "so-such.article",
+    "difficulty": 1,
+    "stimulus": "It's so beautiful day! Let's go out.",
+    "answer": "so beautiful",
+    "options": [
+     {
+      "text": "It's",
+      "misconception": "en.mis.so-such.so-with-noun"
+     },
+     {
+      "text": "day",
+      "misconception": "en.mis.so-such.so-with-noun"
+     },
+     {
+      "text": "Let's go out",
+      "misconception": "en.mis.so-such.so-with-noun"
+     }
+    ],
+    "hint": {
+     "en": "Is it one thing that we can count? Where does a stand?",
+     "ru": "Это один предмет, который можно посчитать? Где стоит *a*?",
+     "uz": "Bu sanasa boʻladigan bitta narsami? *A* qayerda turadi?"
+    },
+    "why": {
+     "en": "One thing takes such a, more things or something we don't count take such: It's such a beautiful day!",
+     "ru": "Один предмет — *such a*, несколько или неисчисляемое — *such*: *It's such a beautiful day!*",
+     "uz": "Bitta narsa — *such a*, koʻp yoki sanalmaydigan narsa — *such*: *It's such a beautiful day!*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "so-such.article",
+    "difficulty": 2,
+    "stimulus": "That was a such stupid mistake!",
+    "answer": "a such",
+    "options": [
+     {
+      "text": "That was",
+      "misconception": "en.mis.so-such.article"
+     },
+     {
+      "text": "stupid mistake",
+      "misconception": "en.mis.so-such.article"
+     }
+    ],
+    "hint": {
+     "en": "Is it one thing that we can count? Where does a stand?",
+     "ru": "Это один предмет, который можно посчитать? Где стоит *a*?",
+     "uz": "Bu sanasa boʻladigan bitta narsami? *A* qayerda turadi?"
+    },
+    "why": {
+     "en": "One thing takes such a, more things or something we don't count take such: That was such a stupid mistake!",
+     "ru": "Один предмет — *such a*, несколько или неисчисляемое — *such*: *That was such a stupid mistake!*",
+     "uz": "Bitta narsa — *such a*, koʻp yoki sanalmaydigan narsa — *such*: *That was such a stupid mistake!*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "so-such.which",
+    "difficulty": 1,
+    "stimulus": "Why are you such angry with me?",
+    "answer": "such",
+    "options": [
+     {
+      "text": "Why are you",
+      "misconception": "en.mis.so-such.such-without-noun"
+     },
+     {
+      "text": "angry with me",
+      "misconception": "en.mis.so-such.such-without-noun"
+     }
+    ],
+    "hint": {
+     "en": "Is there a noun after the adjective?",
+     "ru": "Есть ли после прилагательного существительное?",
+     "uz": "Sifatdan keyin ot bormi?"
+    },
+    "why": {
+     "en": "So goes with an adjective alone, such goes with a noun: Why are you so angry with me?",
+     "ru": "*So* — только с прилагательным, *such* — с существительным: *Why are you so angry with me?*",
+     "uz": "*So* faqat sifat bilan, *such* ot bilan: *Why are you so angry with me?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "so-such.article",
+    "difficulty": 2,
+    "stimulus": "My uncle tells so funny stories that we cry.",
+    "answer": "so funny",
+    "options": [
+     {
+      "text": "My uncle",
+      "misconception": "en.mis.so-such.so-with-noun"
+     },
+     {
+      "text": "stories",
+      "misconception": "en.mis.so-such.so-with-noun"
+     },
+     {
+      "text": "we cry",
+      "misconception": "en.mis.so-such.so-with-noun"
+     }
+    ],
+    "hint": {
+     "en": "Is it one thing that we can count? Where does a stand?",
+     "ru": "Это один предмет, который можно посчитать? Где стоит *a*?",
+     "uz": "Bu sanasa boʻladigan bitta narsami? *A* qayerda turadi?"
+    },
+    "why": {
+     "en": "One thing takes such a, more things or something we don't count take such: My uncle tells such funny stories that we cry.",
+     "ru": "Один предмет — *such a*, несколько или неисчисляемое — *such*: *My uncle tells such funny stories that we cry.*",
+     "uz": "Bitta narsa — *such a*, koʻp yoki sanalmaydigan narsa — *such*: *My uncle tells such funny stories that we cry.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "so-such.which",
+    "difficulty": 1,
+    "stimulus": "I'm ___ (so / such) happy that you're here!",
+    "answer": "so",
+    "accepted": [
+     "so"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "such",
+      "misconception": "en.mis.so-such.such-without-noun"
+     },
+     {
+      "pattern": "such a",
+      "misconception": "en.mis.so-such.such-without-noun"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there a noun after the adjective?",
+     "ru": "Есть ли после прилагательного существительное?",
+     "uz": "Sifatdan keyin ot bormi?"
+    },
+    "why": {
+     "en": "So goes with an adjective alone, such goes with a noun: I'm so happy that you're here!",
+     "ru": "*So* — только с прилагательным, *such* — с существительным: *I'm so happy that you're here!*",
+     "uz": "*So* faqat sifat bilan, *such* ot bilan: *I'm so happy that you're here!*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "so-such.which",
+    "difficulty": 1,
+    "stimulus": "They live in ___ (so / such) a big house that they need a map!",
+    "answer": "such",
+    "accepted": [
+     "such"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "so",
+      "misconception": "en.mis.so-such.so-with-noun"
+     },
+     {
+      "pattern": "a such",
+      "misconception": "en.mis.so-such.article"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there a noun after the adjective?",
+     "ru": "Есть ли после прилагательного существительное?",
+     "uz": "Sifatdan keyin ot bormi?"
+    },
+    "why": {
+     "en": "So goes with an adjective alone, such goes with a noun: They live in such a big house that they need a map!",
+     "ru": "*So* — только с прилагательным, *such* — с существительным: *They live in such a big house that they need a map!*",
+     "uz": "*So* faqat sifat bilan, *such* ot bilan: *They live in such a big house that they need a map!*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "so-such.which",
+    "difficulty": 1,
+    "stimulus": "Don't drive ___ (so / such) fast, please.",
+    "answer": "so",
+    "accepted": [
+     "so"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "such",
+      "misconception": "en.mis.so-such.such-without-noun"
+     },
+     {
+      "pattern": "such a",
+      "misconception": "en.mis.so-such.such-without-noun"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there a noun after the adjective?",
+     "ru": "Есть ли после прилагательного существительное?",
+     "uz": "Sifatdan keyin ot bormi?"
+    },
+    "why": {
+     "en": "So goes with an adjective alone, such goes with a noun: Don't drive so fast, please.",
+     "ru": "*So* — только с прилагательным, *such* — с существительным: *Don't drive so fast, please.*",
+     "uz": "*So* faqat sifat bilan, *such* ot bilan: *Don't drive so fast, please.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "so-such.which",
+    "difficulty": 2,
+    "stimulus": "Where did you buy ___ (so / such) lovely flowers?",
+    "answer": "such",
+    "accepted": [
+     "such"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "so",
+      "misconception": "en.mis.so-such.so-with-noun"
+     },
+     {
+      "pattern": "such a",
+      "misconception": "en.mis.so-such.article"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there a noun after the adjective?",
+     "ru": "Есть ли после прилагательного существительное?",
+     "uz": "Sifatdan keyin ot bormi?"
+    },
+    "why": {
+     "en": "So goes with an adjective alone, such goes with a noun: Where did you buy such lovely flowers?",
+     "ru": "*So* — только с прилагательным, *such* — с существительным: *Where did you buy such lovely flowers?*",
+     "uz": "*So* faqat sifat bilan, *such* ot bilan: *Where did you buy such lovely flowers?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "so-such.which",
+    "difficulty": 2,
+    "stimulus": "The box was ___ (so / such) heavy that three men couldn't lift it.",
+    "answer": "so",
+    "accepted": [
+     "so"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "such",
+      "misconception": "en.mis.so-such.such-without-noun"
+     },
+     {
+      "pattern": "such a",
+      "misconception": "en.mis.so-such.such-without-noun"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there a noun after the adjective?",
+     "ru": "Есть ли после прилагательного существительное?",
+     "uz": "Sifatdan keyin ot bormi?"
+    },
+    "why": {
+     "en": "So goes with an adjective alone, such goes with a noun: The box was so heavy that three men couldn't lift it.",
+     "ru": "*So* — только с прилагательным, *such* — с существительным: *The box was so heavy that three men couldn't lift it.*",
+     "uz": "*So* faqat sifat bilan, *such* ot bilan: *The box was so heavy that three men couldn't lift it.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "so-such.which",
+    "difficulty": 2,
+    "stimulus": "It was ___ (so / such) terrible news that nobody could speak.",
+    "answer": "such",
+    "accepted": [
+     "such"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "so",
+      "misconception": "en.mis.so-such.so-with-noun"
+     },
+     {
+      "pattern": "such a",
+      "misconception": "en.mis.so-such.article"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there a noun after the adjective?",
+     "ru": "Есть ли после прилагательного существительное?",
+     "uz": "Sifatdan keyin ot bormi?"
+    },
+    "why": {
+     "en": "So goes with an adjective alone, such goes with a noun: It was such terrible news that nobody could speak.",
+     "ru": "*So* — только с прилагательным, *such* — с существительным: *It was such terrible news that nobody could speak.*",
+     "uz": "*So* faqat sifat bilan, *such* ot bilan: *It was such terrible news that nobody could speak.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "so-such.article",
+    "difficulty": 1,
+    "stimulus": "Aziz is ___ (such / good) cook that he should open a restaurant.",
+    "answer": "such a good",
+    "accepted": [
+     "such a good"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "such good",
+      "misconception": "en.mis.so-such.article"
+     },
+     {
+      "pattern": "so good",
+      "misconception": "en.mis.so-such.so-with-noun"
+     },
+     {
+      "pattern": "a such good",
+      "misconception": "en.mis.so-such.article"
+     }
+    ],
+    "hint": {
+     "en": "Is it one thing that we can count? Where does a stand?",
+     "ru": "Это один предмет, который можно посчитать? Где стоит *a*?",
+     "uz": "Bu sanasa boʻladigan bitta narsami? *A* qayerda turadi?"
+    },
+    "why": {
+     "en": "One thing takes such a, more things or something we don't count take such: Aziz is such a good cook that he should open a restaurant.",
+     "ru": "Один предмет — *such a*, несколько или неисчисляемое — *such*: *Aziz is such a good cook that he should open a restaurant.*",
+     "uz": "Bitta narsa — *such a*, koʻp yoki sanalmaydigan narsa — *such*: *Aziz is such a good cook that he should open a restaurant.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "so-such.article",
+    "difficulty": 1,
+    "stimulus": "We had ___ (such / long) journey that we slept for two days.",
+    "answer": "such a long",
+    "accepted": [
+     "such a long"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "such long",
+      "misconception": "en.mis.so-such.article"
+     },
+     {
+      "pattern": "so long",
+      "misconception": "en.mis.so-such.so-with-noun"
+     },
+     {
+      "pattern": "a such long",
+      "misconception": "en.mis.so-such.article"
+     }
+    ],
+    "hint": {
+     "en": "Is it one thing that we can count? Where does a stand?",
+     "ru": "Это один предмет, который можно посчитать? Где стоит *a*?",
+     "uz": "Bu sanasa boʻladigan bitta narsami? *A* qayerda turadi?"
+    },
+    "why": {
+     "en": "One thing takes such a, more things or something we don't count take such: We had such a long journey that we slept for two days.",
+     "ru": "Один предмет — *such a*, несколько или неисчисляемое — *such*: *We had such a long journey that we slept for two days.*",
+     "uz": "Bitta narsa — *such a*, koʻp yoki sanalmaydigan narsa — *such*: *We had such a long journey that we slept for two days.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "so-such.article",
+    "difficulty": 2,
+    "stimulus": "It's ___ (such / old) car that you can't buy parts for it.",
+    "answer": "such an old",
+    "accepted": [
+     "such an old"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "such old",
+      "misconception": "en.mis.so-such.article"
+     },
+     {
+      "pattern": "so old",
+      "misconception": "en.mis.so-such.so-with-noun"
+     },
+     {
+      "pattern": "such a old",
+      "misconception": "en.mis.so-such.article"
+     }
+    ],
+    "hint": {
+     "en": "Is it one thing that we can count? Where does a stand?",
+     "ru": "Это один предмет, который можно посчитать? Где стоит *a*?",
+     "uz": "Bu sanasa boʻladigan bitta narsami? *A* qayerda turadi?"
+    },
+    "why": {
+     "en": "One thing takes such a, more things or something we don't count take such: It's such an old car that you can't buy parts for it.",
+     "ru": "Один предмет — *such a*, несколько или неисчисляемое — *such*: *It's such an old car that you can't buy parts for it.*",
+     "uz": "Bitta narsa — *such a*, koʻp yoki sanalmaydigan narsa — *such*: *It's such an old car that you can't buy parts for it.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "so-such.article",
+    "difficulty": 2,
+    "stimulus": "You have ___ (such / beautiful) eyes!",
+    "answer": "such beautiful",
+    "accepted": [
+     "such beautiful"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "such a beautiful",
+      "misconception": "en.mis.so-such.article"
+     },
+     {
+      "pattern": "so beautiful",
+      "misconception": "en.mis.so-such.so-with-noun"
+     }
+    ],
+    "hint": {
+     "en": "Is it one thing that we can count? Where does a stand?",
+     "ru": "Это один предмет, который можно посчитать? Где стоит *a*?",
+     "uz": "Bu sanasa boʻladigan bitta narsami? *A* qayerda turadi?"
+    },
+    "why": {
+     "en": "One thing takes such a, more things or something we don't count take such: You have such beautiful eyes!",
+     "ru": "Один предмет — *such a*, несколько или неисчисляемое — *such*: *You have such beautiful eyes!*",
+     "uz": "Bitta narsa — *such a*, koʻp yoki sanalmaydigan narsa — *such*: *You have such beautiful eyes!*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.question.tags",
+  "group": "question-tags",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.tag.universal",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.5,
+     "ru": 0.5
+    },
+    "title": {
+     "en": "Isn't it for everything",
+     "ru": "Isn't it на все случаи",
+     "uz": "Hamma narsaga isn't it"
+    },
+    "micro": {
+     "en": "The tag repeats the verb and the person of the sentence.",
+     "ru": "Хвостик повторяет глагол и лицо фразы.",
+     "uz": "Qisqa savol gapning feʼli va shaxsini takrorlaydi."
+    },
+    "affects": [
+     "en.gram.question.tags"
+    ]
+   },
+   {
+    "id": "en.mis.tag.wrong-verb",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "The wrong verb in the tag",
+     "ru": "Не тот глагол в хвостике",
+     "uz": "Qisqa savolda notoʻgʻri feʼl"
+    },
+    "micro": {
+     "en": "*Be, have, can, will* repeat themselves; an ordinary verb takes *do, does, did*.",
+     "ru": "*Be, have, can, will* повторяются, обычный глагол берёт *do, does, did*.",
+     "uz": "*Be, have, can, will* takrorlanadi, oddiy feʼl *do, does, did* oladi."
+    },
+    "affects": [
+     "en.gram.question.tags"
+    ]
+   },
+   {
+    "id": "en.mis.tag.two-negatives",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "Not in both parts",
+     "ru": "Not в обеих частях",
+     "uz": "Ikkala qismda ham not"
+    },
+    "micro": {
+     "en": "After a sentence with *not* the tag has no *not*.",
+     "ru": "После фразы с *not* хвостик без *not*.",
+     "uz": "*Not* li gapdan keyin qisqa savolda *not* boʻlmaydi."
+    },
+    "affects": [
+     "en.gram.question.tags"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "question-tags.yes",
+    "difficulty": 1,
+    "stimulus": "Your parents live in Bukhara, ___?",
+    "answer": "don't they",
+    "options": [
+     {
+      "text": "isn't it",
+      "misconception": "en.mis.tag.universal"
+     },
+     {
+      "text": "aren't they",
+      "misconception": "en.mis.tag.wrong-verb"
+     }
+    ],
+    "hint": {
+     "en": "Which verb comes first in the sentence? Who is it about?",
+     "ru": "Какой глагол во фразе первый? О ком она?",
+     "uz": "Gapda birinchi feʼl qaysi? Gap kim haqida?"
+    },
+    "why": {
+     "en": "The sentence is positive, so the tag has not: Your parents live in Bukhara, don't they?",
+     "ru": "Фраза без *not*, поэтому хвостик с *not*: *Your parents live in Bukhara, don't they?*",
+     "uz": "Gap *not* siz, shuning uchun qisqa savol *not* bilan: *Your parents live in Bukhara, don't they?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "question-tags.yes",
+    "difficulty": 1,
+    "stimulus": "It was a great concert, ___?",
+    "answer": "wasn't it",
+    "options": [
+     {
+      "text": "didn't it",
+      "misconception": "en.mis.tag.wrong-verb"
+     },
+     {
+      "text": "isn't it",
+      "misconception": "en.mis.tag.universal"
+     }
+    ],
+    "hint": {
+     "en": "Which verb comes first in the sentence? Who is it about?",
+     "ru": "Какой глагол во фразе первый? О ком она?",
+     "uz": "Gapda birinchi feʼl qaysi? Gap kim haqida?"
+    },
+    "why": {
+     "en": "The sentence is positive, so the tag has not: It was a great concert, wasn't it?",
+     "ru": "Фраза без *not*, поэтому хвостик с *not*: *It was a great concert, wasn't it?*",
+     "uz": "Gap *not* siz, shuning uchun qisqa savol *not* bilan: *It was a great concert, wasn't it?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "question-tags.no",
+    "difficulty": 1,
+    "stimulus": "You haven't seen my glasses, ___?",
+    "answer": "have you",
+    "options": [
+     {
+      "text": "haven't you",
+      "misconception": "en.mis.tag.two-negatives"
+     },
+     {
+      "text": "did you",
+      "misconception": "en.mis.tag.wrong-verb"
+     },
+     {
+      "text": "isn't it",
+      "misconception": "en.mis.tag.universal"
+     }
+    ],
+    "hint": {
+     "en": "Is there not or never in the sentence? What happens in the tag?",
+     "ru": "Есть ли во фразе *not* или *never*? Что тогда в хвостике?",
+     "uz": "Gapda *not* yoki *never* bormi? Unda qisqa savol qanday boʻladi?"
+    },
+    "why": {
+     "en": "The sentence is negative, so the tag is without not: You haven't seen my glasses, have you?",
+     "ru": "Фраза отрицательная, поэтому хвостик без *not*: *You haven't seen my glasses, have you?*",
+     "uz": "Gap inkor, shuning uchun qisqa savol *not* siz: *You haven't seen my glasses, have you?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "question-tags.yes",
+    "difficulty": 2,
+    "stimulus": "Timur can drive, ___?",
+    "answer": "can't he",
+    "options": [
+     {
+      "text": "doesn't he",
+      "misconception": "en.mis.tag.wrong-verb"
+     },
+     {
+      "text": "isn't it",
+      "misconception": "en.mis.tag.universal"
+     }
+    ],
+    "hint": {
+     "en": "Which verb comes first in the sentence? Who is it about?",
+     "ru": "Какой глагол во фразе первый? О ком она?",
+     "uz": "Gapda birinchi feʼl qaysi? Gap kim haqida?"
+    },
+    "why": {
+     "en": "The sentence is positive, so the tag has not: Timur can drive, can't he?",
+     "ru": "Фраза без *not*, поэтому хвостик с *not*: *Timur can drive, can't he?*",
+     "uz": "Gap *not* siz, shuning uchun qisqa savol *not* bilan: *Timur can drive, can't he?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "question-tags.no",
+    "difficulty": 2,
+    "stimulus": "Nodira doesn't like coffee, ___?",
+    "answer": "does she",
+    "options": [
+     {
+      "text": "doesn't she",
+      "misconception": "en.mis.tag.two-negatives"
+     },
+     {
+      "text": "is she",
+      "misconception": "en.mis.tag.wrong-verb"
+     },
+     {
+      "text": "isn't it",
+      "misconception": "en.mis.tag.universal"
+     }
+    ],
+    "hint": {
+     "en": "Is there not or never in the sentence? What happens in the tag?",
+     "ru": "Есть ли во фразе *not* или *never*? Что тогда в хвостике?",
+     "uz": "Gapda *not* yoki *never* bormi? Unda qisqa savol qanday boʻladi?"
+    },
+    "why": {
+     "en": "The sentence is negative, so the tag is without not: Nodira doesn't like coffee, does she?",
+     "ru": "Фраза отрицательная, поэтому хвостик без *not*: *Nodira doesn't like coffee, does she?*",
+     "uz": "Gap inkor, shuning uchun qisqa savol *not* siz: *Nodira doesn't like coffee, does she?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "question-tags.yes",
+    "difficulty": 2,
+    "stimulus": "You went to school with my brother, ___?",
+    "answer": "didn't you",
+    "options": [
+     {
+      "text": "weren't you",
+      "misconception": "en.mis.tag.wrong-verb"
+     },
+     {
+      "text": "isn't it",
+      "misconception": "en.mis.tag.universal"
+     },
+     {
+      "text": "don't you",
+      "misconception": "en.mis.tag.wrong-verb"
+     }
+    ],
+    "hint": {
+     "en": "Which verb comes first in the sentence? Who is it about?",
+     "ru": "Какой глагол во фразе первый? О ком она?",
+     "uz": "Gapda birinchi feʼl qaysi? Gap kim haqida?"
+    },
+    "why": {
+     "en": "The sentence is positive, so the tag has not: You went to school with my brother, didn't you?",
+     "ru": "Фраза без *not*, поэтому хвостик с *not*: *You went to school with my brother, didn't you?*",
+     "uz": "Gap *not* siz, shuning uchun qisqa savol *not* bilan: *You went to school with my brother, didn't you?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "question-tags.yes",
+    "difficulty": 1,
+    "stimulus": "You speak French, isn't it?",
+    "answer": "isn't it",
+    "options": [
+     {
+      "text": "You",
+      "misconception": "en.mis.tag.universal"
+     },
+     {
+      "text": "speak French",
+      "misconception": "en.mis.tag.universal"
+     }
+    ],
+    "hint": {
+     "en": "Which verb comes first in the sentence? Who is it about?",
+     "ru": "Какой глагол во фразе первый? О ком она?",
+     "uz": "Gapda birinchi feʼl qaysi? Gap kim haqida?"
+    },
+    "why": {
+     "en": "The sentence is positive, so the tag has not: You speak French, don't you?",
+     "ru": "Фраза без *not*, поэтому хвостик с *not*: *You speak French, don't you?*",
+     "uz": "Gap *not* siz, shuning uchun qisqa savol *not* bilan: *You speak French, don't you?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "question-tags.yes",
+    "difficulty": 1,
+    "stimulus": "Laylo plays the violin, isn't she?",
+    "answer": "isn't she",
+    "options": [
+     {
+      "text": "Laylo",
+      "misconception": "en.mis.tag.wrong-verb"
+     },
+     {
+      "text": "plays the violin",
+      "misconception": "en.mis.tag.wrong-verb"
+     }
+    ],
+    "hint": {
+     "en": "Which verb comes first in the sentence? Who is it about?",
+     "ru": "Какой глагол во фразе первый? О ком она?",
+     "uz": "Gapda birinchi feʼl qaysi? Gap kim haqida?"
+    },
+    "why": {
+     "en": "The sentence is positive, so the tag has not: Laylo plays the violin, doesn't she?",
+     "ru": "Фраза без *not*, поэтому хвостик с *not*: *Laylo plays the violin, doesn't she?*",
+     "uz": "Gap *not* siz, shuning uchun qisqa savol *not* bilan: *Laylo plays the violin, doesn't she?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "question-tags.no",
+    "difficulty": 1,
+    "stimulus": "Aziz never eats meat, doesn't he?",
+    "answer": "doesn't he",
+    "options": [
+     {
+      "text": "Aziz never",
+      "misconception": "en.mis.tag.two-negatives"
+     },
+     {
+      "text": "eats meat",
+      "misconception": "en.mis.tag.two-negatives"
+     }
+    ],
+    "hint": {
+     "en": "Is there not or never in the sentence? What happens in the tag?",
+     "ru": "Есть ли во фразе *not* или *never*? Что тогда в хвостике?",
+     "uz": "Gapda *not* yoki *never* bormi? Unda qisqa savol qanday boʻladi?"
+    },
+    "why": {
+     "en": "The sentence is negative, so the tag is without not: Aziz never eats meat, does he?",
+     "ru": "Фраза отрицательная, поэтому хвостик без *not*: *Aziz never eats meat, does he?*",
+     "uz": "Gap inkor, shuning uchun qisqa savol *not* siz: *Aziz never eats meat, does he?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "question-tags.no",
+    "difficulty": 2,
+    "stimulus": "Your cat has never been outside, hasn't it?",
+    "answer": "hasn't it",
+    "options": [
+     {
+      "text": "Your cat",
+      "misconception": "en.mis.tag.two-negatives"
+     },
+     {
+      "text": "been outside",
+      "misconception": "en.mis.tag.two-negatives"
+     }
+    ],
+    "hint": {
+     "en": "Is there not or never in the sentence? What happens in the tag?",
+     "ru": "Есть ли во фразе *not* или *never*? Что тогда в хвостике?",
+     "uz": "Gapda *not* yoki *never* bormi? Unda qisqa savol qanday boʻladi?"
+    },
+    "why": {
+     "en": "The sentence is negative, so the tag is without not: Your cat has never been outside, has it?",
+     "ru": "Фраза отрицательная, поэтому хвостик без *not*: *Your cat has never been outside, has it?*",
+     "uz": "Gap inkor, shuning uchun qisqa savol *not* siz: *Your cat has never been outside, has it?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "question-tags.yes",
+    "difficulty": 1,
+    "stimulus": "It's very hot today, ___ (not / be)?",
+    "answer": "isn't it",
+    "accepted": [
+     "isn't it"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "doesn't it",
+      "misconception": "en.mis.tag.wrong-verb"
+     },
+     {
+      "pattern": "aren't it",
+      "misconception": "en.mis.tag.wrong-verb"
+     }
+    ],
+    "hint": {
+     "en": "Which verb comes first in the sentence? Who is it about?",
+     "ru": "Какой глагол во фразе первый? О ком она?",
+     "uz": "Gapda birinchi feʼl qaysi? Gap kim haqida?"
+    },
+    "why": {
+     "en": "The sentence is positive, so the tag has not: It's very hot today, isn't it?",
+     "ru": "Фраза без *not*, поэтому хвостик с *not*: *It's very hot today, isn't it?*",
+     "uz": "Gap *not* siz, shuning uchun qisqa savol *not* bilan: *It's very hot today, isn't it?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "question-tags.yes",
+    "difficulty": 1,
+    "stimulus": "Jasur works at the airport, ___ (not / do)?",
+    "answer": "doesn't he",
+    "accepted": [
+     "doesn't he"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "isn't he",
+      "misconception": "en.mis.tag.wrong-verb"
+     },
+     {
+      "pattern": "don't he",
+      "misconception": "en.mis.tag.wrong-verb"
+     },
+     {
+      "pattern": "isn't it",
+      "misconception": "en.mis.tag.universal"
+     }
+    ],
+    "hint": {
+     "en": "Which verb comes first in the sentence? Who is it about?",
+     "ru": "Какой глагол во фразе первый? О ком она?",
+     "uz": "Gapda birinchi feʼl qaysi? Gap kim haqida?"
+    },
+    "why": {
+     "en": "The sentence is positive, so the tag has not: Jasur works at the airport, doesn't he?",
+     "ru": "Фраза без *not*, поэтому хвостик с *not*: *Jasur works at the airport, doesn't he?*",
+     "uz": "Gap *not* siz, shuning uchun qisqa savol *not* bilan: *Jasur works at the airport, doesn't he?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "question-tags.yes",
+    "difficulty": 1,
+    "stimulus": "You're Malika's brother, ___ (not / be)?",
+    "answer": "aren't you",
+    "accepted": [
+     "aren't you"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "isn't it",
+      "misconception": "en.mis.tag.universal"
+     },
+     {
+      "pattern": "don't you",
+      "misconception": "en.mis.tag.wrong-verb"
+     }
+    ],
+    "hint": {
+     "en": "Which verb comes first in the sentence? Who is it about?",
+     "ru": "Какой глагол во фразе первый? О ком она?",
+     "uz": "Gapda birinchi feʼl qaysi? Gap kim haqida?"
+    },
+    "why": {
+     "en": "The sentence is positive, so the tag has not: You're Malika's brother, aren't you?",
+     "ru": "Фраза без *not*, поэтому хвостик с *not*: *You're Malika's brother, aren't you?*",
+     "uz": "Gap *not* siz, shuning uchun qisqa savol *not* bilan: *You're Malika's brother, aren't you?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "question-tags.yes",
+    "difficulty": 2,
+    "stimulus": "They'll be here soon, ___ (not / will)?",
+    "answer": "won't they",
+    "accepted": [
+     "won't they"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "aren't they",
+      "misconception": "en.mis.tag.wrong-verb"
+     },
+     {
+      "pattern": "isn't it",
+      "misconception": "en.mis.tag.universal"
+     }
+    ],
+    "hint": {
+     "en": "Which verb comes first in the sentence? Who is it about?",
+     "ru": "Какой глагол во фразе первый? О ком она?",
+     "uz": "Gapda birinchi feʼl qaysi? Gap kim haqida?"
+    },
+    "why": {
+     "en": "The sentence is positive, so the tag has not: They'll be here soon, won't they?",
+     "ru": "Фраза без *not*, поэтому хвостик с *not*: *They'll be here soon, won't they?*",
+     "uz": "Gap *not* siz, shuning uchun qisqa savol *not* bilan: *They'll be here soon, won't they?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "question-tags.yes",
+    "difficulty": 2,
+    "stimulus": "You've been to Khiva, ___ (not / have)?",
+    "answer": "haven't you",
+    "accepted": [
+     "haven't you"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "didn't you",
+      "misconception": "en.mis.tag.wrong-verb"
+     },
+     {
+      "pattern": "isn't it",
+      "misconception": "en.mis.tag.universal"
+     }
+    ],
+    "hint": {
+     "en": "Which verb comes first in the sentence? Who is it about?",
+     "ru": "Какой глагол во фразе первый? О ком она?",
+     "uz": "Gapda birinchi feʼl qaysi? Gap kim haqida?"
+    },
+    "why": {
+     "en": "The sentence is positive, so the tag has not: You've been to Khiva, haven't you?",
+     "ru": "Фраза без *not*, поэтому хвостик с *not*: *You've been to Khiva, haven't you?*",
+     "uz": "Gap *not* siz, shuning uchun qisqa savol *not* bilan: *You've been to Khiva, haven't you?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "question-tags.yes",
+    "difficulty": 2,
+    "stimulus": "The children broke the window, ___ (not / do)?",
+    "answer": "didn't they",
+    "accepted": [
+     "didn't they"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "don't they",
+      "misconception": "en.mis.tag.wrong-verb"
+     },
+     {
+      "pattern": "isn't it",
+      "misconception": "en.mis.tag.universal"
+     }
+    ],
+    "hint": {
+     "en": "Which verb comes first in the sentence? Who is it about?",
+     "ru": "Какой глагол во фразе первый? О ком она?",
+     "uz": "Gapda birinchi feʼl qaysi? Gap kim haqida?"
+    },
+    "why": {
+     "en": "The sentence is positive, so the tag has not: The children broke the window, didn't they?",
+     "ru": "Фраза без *not*, поэтому хвостик с *not*: *The children broke the window, didn't they?*",
+     "uz": "Gap *not* siz, shuning uchun qisqa savol *not* bilan: *The children broke the window, didn't they?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "question-tags.no",
+    "difficulty": 1,
+    "stimulus": "You don't eat meat, ___?",
+    "answer": "do you",
+    "accepted": [
+     "do you"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "don't you",
+      "misconception": "en.mis.tag.two-negatives"
+     },
+     {
+      "pattern": "are you",
+      "misconception": "en.mis.tag.wrong-verb"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there not or never in the sentence? What happens in the tag?",
+     "ru": "Есть ли во фразе *not* или *never*? Что тогда в хвостике?",
+     "uz": "Gapda *not* yoki *never* bormi? Unda qisqa savol qanday boʻladi?"
+    },
+    "why": {
+     "en": "The sentence is negative, so the tag is without not: You don't eat meat, do you?",
+     "ru": "Фраза отрицательная, поэтому хвостик без *not*: *You don't eat meat, do you?*",
+     "uz": "Gap inkor, shuning uchun qisqa savol *not* siz: *You don't eat meat, do you?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "question-tags.no",
+    "difficulty": 1,
+    "stimulus": "Aziz wasn't at school yesterday, ___?",
+    "answer": "was he",
+    "accepted": [
+     "was he"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "wasn't he",
+      "misconception": "en.mis.tag.two-negatives"
+     },
+     {
+      "pattern": "did he",
+      "misconception": "en.mis.tag.wrong-verb"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there not or never in the sentence? What happens in the tag?",
+     "ru": "Есть ли во фразе *not* или *never*? Что тогда в хвостике?",
+     "uz": "Gapda *not* yoki *never* bormi? Unda qisqa savol qanday boʻladi?"
+    },
+    "why": {
+     "en": "The sentence is negative, so the tag is without not: Aziz wasn't at school yesterday, was he?",
+     "ru": "Фраза отрицательная, поэтому хвостик без *not*: *Aziz wasn't at school yesterday, was he?*",
+     "uz": "Gap inkor, shuning uchun qisqa savol *not* siz: *Aziz wasn't at school yesterday, was he?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "question-tags.no",
+    "difficulty": 2,
+    "stimulus": "Your sister can't swim, ___?",
+    "answer": "can she",
+    "accepted": [
+     "can she"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "can't she",
+      "misconception": "en.mis.tag.two-negatives"
+     },
+     {
+      "pattern": "does she",
+      "misconception": "en.mis.tag.wrong-verb"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there not or never in the sentence? What happens in the tag?",
+     "ru": "Есть ли во фразе *not* или *never*? Что тогда в хвостике?",
+     "uz": "Gapda *not* yoki *never* bormi? Unda qisqa savol qanday boʻladi?"
+    },
+    "why": {
+     "en": "The sentence is negative, so the tag is without not: Your sister can't swim, can she?",
+     "ru": "Фраза отрицательная, поэтому хвостик без *not*: *Your sister can't swim, can she?*",
+     "uz": "Gap inkor, shuning uchun qisqa savol *not* siz: *Your sister can't swim, can she?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "question-tags.no",
+    "difficulty": 2,
+    "stimulus": "You won't tell anyone, ___?",
+    "answer": "will you",
+    "accepted": [
+     "will you"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "won't you",
+      "misconception": "en.mis.tag.two-negatives"
+     },
+     {
+      "pattern": "do you",
+      "misconception": "en.mis.tag.wrong-verb"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is there not or never in the sentence? What happens in the tag?",
+     "ru": "Есть ли во фразе *not* или *never*? Что тогда в хвостике?",
+     "uz": "Gapda *not* yoki *never* bormi? Unda qisqa savol qanday boʻladi?"
+    },
+    "why": {
+     "en": "The sentence is negative, so the tag is without not: You won't tell anyone, will you?",
+     "ru": "Фраза отрицательная, поэтому хвостик без *not*: *You won't tell anyone, will you?*",
+     "uz": "Gap inkor, shuning uchun qisqa savol *not* siz: *You won't tell anyone, will you?*"
+    }
+   }
+  ]
+ }
+]

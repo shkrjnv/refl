@@ -684,9 +684,14 @@ fn a1_core_graph_is_compiled() {
     }
     assert_eq!(
         ids.len(),
-        82,
-        "37 learning KCs, 44 of A2 and B1, the spelling KC"
+        103,
+        "37 learning KCs, 65 of A2 and B1, the spelling KC"
     );
+    // Thirteen English titles once came out in Russian.
+    for kc in &bundle.content.kcs {
+        let title = kc.kc.title.en.as_deref().unwrap_or_default();
+        assert!(!title.chars().any(|c| ('а'..='я').contains(&c)), "{title}");
+    }
     // A2 waits for a person's review, so nothing of it reaches a learner.
     for kc in &bundle.content.kcs {
         if kc.kc.tags.iter().any(|tag| tag.as_str() == "a2-core") {

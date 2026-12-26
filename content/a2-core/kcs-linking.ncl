@@ -1,0 +1,90 @@
+# CEFR A2 core, batch 10: joining sentences (docs/17, «Партия 9»).
+let s = import "../lib/schema.ncl" in
+{
+  kcs = [
+    {
+      id = "en.gram.relative.who-which-that",
+      subject = "en",
+      domain = "grammar",
+      title = {
+        uz = "the man who, the book that",
+        ru = "the man who, the book that",
+        en = "the man who, the book that",
+      },
+      level = "B1",
+      importance = 0.95,
+      rule = "who / that for people, which / that for things. It replaces he, she, it, so no extra pronoun. Not what.",
+      tags = ["a2-core", "l1-hard-uz", "l1-hard-ru"],
+    },
+    {
+      id = "en.gram.relative.omission",
+      subject = "en",
+      domain = "grammar",
+      title = {
+        uz = "the film (that) we saw",
+        ru = "the film (that) we saw",
+        en = "the film (that) we saw",
+      },
+      level = "B1",
+      importance = 0.80,
+      rule = "who / that can be left out when another person does the action: the film (that) we saw. It must stay when it does the action itself. No it or him after the verb.",
+      tags = ["a2-core", "l1-hard-uz", "l1-hard-ru"],
+    },
+    {
+      id = "en.gram.relative.where-whose",
+      subject = "en",
+      domain = "grammar",
+      title = {
+        uz = "the house where, the man whose",
+        ru = "the house where, the man whose",
+        en = "the house where, the man whose",
+      },
+      level = "B1",
+      importance = 0.70,
+      rule = "where = in / at which, for places. whose = his, her, their, for owners. No in after where, no the after whose.",
+      tags = ["a2-core", "l1-hard-uz", "l1-hard-ru"],
+    },
+    {
+      id = "en.gram.linking.although-because-so",
+      subject = "en",
+      domain = "grammar",
+      title = {
+        uz = "because, so, although",
+        ru = "because, so, although",
+        en = "because, so, although",
+      },
+      level = "B1",
+      importance = 0.90,
+      rule = "because = the reason, so = the result, although = in spite of it. One link word is enough: no although ... but, no because ... so. despite / in spite of + noun or -ing.",
+      tags = ["a2-core", "l1-hard-uz", "l1-hard-ru"],
+    },
+    {
+      id = "en.gram.linking.so-such",
+      subject = "en",
+      domain = "grammar",
+      title = {
+        uz = "so good, such a good book",
+        ru = "so good, such a good book",
+        en = "so good, such a good book",
+      },
+      level = "B1",
+      importance = 0.75,
+      rule = "so + adjective or adverb; such (a / an) + adjective + noun. Both can go on with (that): so tired that I fell asleep.",
+      tags = ["a2-core", "l1-hard-uz", "l1-hard-ru"],
+    },
+    {
+      id = "en.gram.question.tags",
+      subject = "en",
+      domain = "grammar",
+      title = {
+        uz = "it's cold, isn't it?",
+        ru = "it's cold, isn't it?",
+        en = "it's cold, isn't it?",
+      },
+      level = "B1",
+      importance = 0.75,
+      rule = "The tag repeats be, have, can, will or uses do / does / did, with a pronoun. Positive sentence, negative tag; negative sentence, positive tag.",
+      tags = ["a2-core", "l1-hard-uz", "l1-hard-ru"],
+    },
+  ],
+} | s.File

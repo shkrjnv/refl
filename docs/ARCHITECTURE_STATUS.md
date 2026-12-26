@@ -142,10 +142,11 @@ unless `just book-relock` is run explicitly.
 
 ## 6. Content (`content/`)
 
-- 37 grammar KCs (5 Articles, 32 A1), all live in ru and en, and 44 drafts of
+- 37 grammar KCs (5 Articles, 32 A1), all live in ru and en, and 65 drafts of
   A2 (`content/a2-core/`): seven about the past, 114 tasks, five about the
   future, 100 tasks, eight about comparison and quantity, 160 tasks, seven about modal verbs, seven about the
-  perfect, 280 tasks, and ten
+  perfect, 280 tasks, 21 about verb patterns, conditions, the passive, reported
+  speech and joining sentences, 420 tasks, and ten
   that A1 missed, 200 tasks; hidden until reviewed;
   888 new A1 tasks (`content/a1-core/bank/practice-*.ncl`), 24 for each of the
   37 topics, wait for review next to the old ones and will replace them;

@@ -65,7 +65,7 @@ in
       "Notoʻgʻri feʼllar tartibsiz koʻrinadi, lekin ular oila-oila. *Sing – sang – **sung**, drink – drank – **drunk**, swim – swam – **swum***: unli i, a, u boʻlib boradi. *Break – broke – **broken**, speak – spoke – **spoken**, choose – chose – **chosen***: uchinchisi ikkinchisiga *-n* qoʻshilgani. *Cut, put, cost* umuman oʻzgarmaydi. Alifbo boʻyicha roʻyxatni emas, oilani birga oʻrganing. Uchinchi shakl mehnatga arziydi: u *have done* uchun, keyin esa majhul nisbat uchun ham kerak: *it was **written***."
       []
       {},
-    # present perfect: опыт, ever и never
+    # present perfect: experience, ever and never
     expl
       "en.gram.perfect.experience"
       "perfect-experience"
@@ -114,7 +114,7 @@ in
       "Hayotni sumka deb tasavvur qiling. *I **have been** to Bukhara* — bu safar hozir sumkamda turibdi degani. Shuning uchun feʼl *have*, hozirgi zamon soʻzi: tajriba bugun men bilan. *When?* deb soʻrashsa, sumkani ochib hikoya qilamiz, hikoya esa oʻtgan zamonda: *I **went** there in 2022.* *Been* va *gone* ham farq qiladi. *She has **been** to Istanbul*: borib qaytgan. *She has **gone** to Istanbul*: hozir oʻsha yerda."
       []
       {},
-    # just, already, yet: результат сейчас
+    # just, already, yet: the result now
     expl
       "en.gram.perfect.result"
       "perfect-result"
@@ -163,7 +163,7 @@ in
       "*I **lost** my key* — oʻtmish haqida hikoya: balki bir soatdan keyin topgandirman. *I **have lost** my key* — hozir haqida: eshik oldida turibman, kira olmayapman. Harakat tugagan, natijasi esa shu yerda. *Already* — siz oʻylagandan oldinroq. *Yet* — buni hali kutishyapti. Amerikada bu soʻzlar bilan koʻpincha oʻtgan zamon ishlatiladi: *I already ate. Did you eat yet?* Buni filmlarda eshitasiz, u yerda bu xato emas."
       []
       {},
-    # for и since: сколько уже длится
+    # for and since: how long
     expl
       "en.gram.perfect.for-since"
       "for-since"
@@ -212,7 +212,7 @@ in
       "Oʻtmishdan bugungacha chizilgan chiziqni tasavvur qiling. *Since* chiziq boshlangan nuqtaga barmoq qoʻyadi. *For* uning uzunligini oʻlchaydi. Ingliz tili chiziq oʻtmishga tegishini koʻradi, shuning uchun oddiy hozirgi zamon yetmaydi: *I live here* oʻtmish haqida hech narsa demaydi. Lekin chiziq bugungacha yetadi, demak, oʻtgan zamon ham toʻgʻri kelmaydi: *I **lived** there for ten years* — endi u yerda yashamayman. *How long* ham shu chiziq haqida soʻraydi: *How long **have** you **known** her?* *For* ni tushirib qoldirsa boʻladi: *I've been here two hours.*"
       []
       {},
-    # present perfect или past simple
+    # present perfect or past simple
     expl
       "en.gram.perfect.or-past"
       "perfect-or-past"
@@ -261,7 +261,7 @@ in
       "*Have seen* — hozirgi zamon, garchi boʻlib oʻtgan narsa haqida gapirsa ham. U bugundan qaraydi: hozir menda nima bor? *Yesterday* esa yopilgan kunga qaraydi. Yonma-yon qoʻysangiz, gap birdaniga ikki tomonga qaraydi: shuning uchun *I have seen him yesterday* notoʻgʻri eshitiladi. *Today* va *this week* hali ochiq, ular bilan ikkalasi ham boʻladi: *I've drunk three coffees today*, kun tugamagan. Suhbat koʻpincha *present perfect* bilan boshlanib, keyin oʻtgan zamonda davom etadi: *I've broken my arm. — How **did** you **do** it? — I **fell** off my bike.*"
       []
       {},
-    # have been doing: сколько уже делаю
+    # have been doing: how long
     expl
       "en.gram.perfect.continuous"
       "perfect-continuous"
@@ -310,7 +310,7 @@ in
       "Uch qismning uchta ishi bor. *Have* oʻtmishni bugun bilan bogʻlaydi, *been* — *be* ning uchinchi shakli, *-ing* esa davom etayotgan harakatni koʻrsatadi. Shuning uchun bu shakl natijaga emas, harakatning oʻziga qaraydi: *I've **been painting** the kitchen*, qoʻllarim shuning uchun koʻk. *I've **painted** the kitchen*: tayyor, kelib koʻring. «Qancha vaqt» birinchisi bilan, «nechta» ikkinchisi bilan keladi: *I've been writing letters all morning. I've written six letters.* *Know, own, like, believe* harakat emas, ular oddiy shaklda qoladi: *I've **known** her for years.*"
       []
       {},
-    # past perfect: раньше другого прошлого
+    # past perfect: before another past
     expl
       "en.gram.perfect.past-perfect"
       "past-perfect"
