@@ -251,7 +251,7 @@ in
       accepted = ["her"],
       expected_wrong = [{ pattern = "she", misconception = "en.mis.pronoun.subject-as-object" }, { pattern = "hers", misconception = "en.mis.pronoun.possessive-as-object" }, { pattern = "him", misconception = "en.mis.pronoun.wrong-gender-number" }],
       hint = { en = "The word comes after a small word like to, for, with. Which form is it?", ru = "Слово стоит после предлога: *to, for, with*. Какая это форма?", uz = "Soʻz *to, for, with* kabi predlogdan keyin turibdi. Bu qaysi shakl?" },
-      why = { en = "After to, for, with, at the form is me, him, her, it, us, them: Your mother is here.", ru = "После *to, for, with, at* стоят *me, him, her, it, us, them*: *Your mother is here.*", uz = "*to, for, with, at* dan keyin *me, him, her, it, us, them* keladi: *Your mother is here.*" },
+      why = { en = "After to, for, with, at the form is me, him, her, it, us, them: Give this bag to her.", ru = "После *to, for, with, at* стоят *me, him, her, it, us, them*: *Give this bag to her.*", uz = "*to, for, with, at* dan keyin *me, him, her, it, us, them* keladi: *Give this bag to her.*" },
     },
     b.bank_task "gap_fill" {
       group = "practice-pronoun-object",

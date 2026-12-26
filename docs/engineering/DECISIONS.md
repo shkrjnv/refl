@@ -482,3 +482,5 @@
 - **Reference books stay out of git, even for a while.** The repository is public and a deleted file stays in its history. They live in `refs/` (ignored); docs/18 says what to take from them and `just refs-check` finds phrases that repeat them.
 - **"will or going to" has no task about predictions.** Murphy and Swan call *it will rain* wrong under black clouds, Azar treats both as the same. Tasks only test when the decision was made.
 - **The magazine lives in its own branch.** Issues are data that changes every day; a commit to `main` would rebuild everything. An issue is a compiled book, so the reader, the credit and the word lookup are the same code (docs/16, «Журнал»).
+- **A task shows its own tense.** A textbook exercise sits under a unit title; ours arrives alone, mixed with other topics. The first Gemini report found gaps that took the past just as well, so about 100 A1 gaps got a sentence or a word that leaves one tense, and *can* moved into the brackets (docs/18).
+- **"Always is" stays a mistake in neutral sentences.** Swan allows it with a stressed verb and as American usage, so the tasks avoid exclamations where the stress would be natural.

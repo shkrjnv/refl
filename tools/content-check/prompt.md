@@ -24,6 +24,14 @@ A form is wrong only if Murphy (English Grammar in Use), Azar (Fundamentals of E
 
 One real doubt about the key is enough for ASK. Do not soften and do not praise.
 
+If a gap can take another tense, count it only when the sentence as a whole allows that tense. The topic in the heading is not shown to the learner, so "the topic is the present simple" is no excuse.
+
+The name in square brackets says what the learner got wrong. No name means that the mistake is not one we track; that is fine. "a/an by the letter" stands for every wrong an, *an dog* too; do not report it.
+
+Always, usually, often and never before am, is, are count as wrong in a neutral sentence. Swan allows them there only with a stressed verb or as American usage.
+
+If one finding fits many tasks, write it once and list the tasks.
+
 Do not report: taste, "could be more interesting", another good wording, British or American choice, a form that is already accepted, short and full forms (I'm = I am, both are accepted everywhere), an apostrophe at the end of a word (boys = boys', a known limit).
 
 A group without findings is a normal result. Do not invent findings.

@@ -328,7 +328,7 @@ in
       accepted = ["there"],
       expected_wrong = [{ pattern = "it", misconception = "en.mis.short-answer.wrong-pronoun" }, { pattern = "they", misconception = "en.mis.short-answer.wrong-pronoun" }],
       hint = { en = "Who is the question about? Which pronoun do you need in the answer?", ru = "О ком вопрос? Какое местоимение нужно в ответе?", uz = "Savol kim haqida? Javobda qaysi olmosh kerak?" },
-      why = { en = "In the answer a pronoun stands for the person or thing: Is there any milk?", ru = "В ответе вместо человека или вещи стоит местоимение: *Is there any milk?*", uz = "Javobda odam yoki narsa oʻrnida olmosh turadi: *Is there any milk?*" },
+      why = { en = "In the answer a pronoun stands for the person or thing: Yes, there is.", ru = "В ответе вместо человека или вещи стоит местоимение: *Yes, there is.*", uz = "Javobda odam yoki narsa oʻrnida olmosh turadi: *Yes, there is.*" },
     },
   ],
 }

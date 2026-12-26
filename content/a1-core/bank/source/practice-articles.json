@@ -812,7 +812,7 @@
     "type": "choice",
     "family": "practice.a-an-sound.tricky",
     "difficulty": 2,
-    "stimulus": "My sister studies at ___ university in Tashkent.",
+    "stimulus": "There's ___ university next to our house.",
     "answer": "a",
     "options": [
      {
@@ -830,10 +830,11 @@
      "uz": "Harfga qaramang, birinchi tovushni eshiting."
     },
     "why": {
-     "en": "The first sound decides, not the letter: My sister studies at a university in Tashkent.",
-     "ru": "Решает первый звук, а не буква: *My sister studies at a university in Tashkent.*",
-     "uz": "Harf emas, birinchi tovush hal qiladi: *My sister studies at a university in Tashkent.*"
-    }
+     "en": "The first sound decides, not the letter: There's a university next to our house.",
+     "ru": "Решает первый звук, а не буква: *There's a university next to our house.*",
+     "uz": "Harf emas, birinchi tovush hal qiladi: *There's a university next to our house.*"
+    },
+    "version": 2
    },
    {
     "type": "choice",
@@ -884,9 +885,9 @@
      "uz": "Artikldan keyin qaysi soʻz turibdi?"
     },
     "why": {
-     "en": "The article looks at the very next word, here the adjective: We live in an old house.",
-     "ru": "Артикль смотрит на ближайшее слово, здесь это прилагательное: *We live in an old house.*",
-     "uz": "Artikl eng yaqin soʻzga qaraydi, bu yerda u sifat: *We live in an old house.*"
+     "en": "The word right after the article decides, here the adjective: We live in an old house.",
+     "ru": "Решает слово сразу после артикля, здесь это прилагательное: *We live in an old house.*",
+     "uz": "Artikldan keyingi birinchi soʻz hal qiladi, bu yerda u sifat: *We live in an old house.*"
     }
    },
    {
@@ -911,9 +912,9 @@
      "uz": "Artikldan keyin qaysi soʻz turibdi?"
     },
     "why": {
-     "en": "The article looks at the very next word, here the adjective: He bought a new umbrella.",
-     "ru": "Артикль смотрит на ближайшее слово, здесь это прилагательное: *He bought a new umbrella.*",
-     "uz": "Artikl eng yaqin soʻzga qaraydi, bu yerda u sifat: *He bought a new umbrella.*"
+     "en": "The word right after the article decides, here the adjective: He bought a new umbrella.",
+     "ru": "Решает слово сразу после артикля, здесь это прилагательное: *He bought a new umbrella.*",
+     "uz": "Artikldan keyingi birinchi soʻz hal qiladi, bu yerda u sifat: *He bought a new umbrella.*"
     }
    },
    {
@@ -1019,9 +1020,9 @@
      "uz": "Artikldan keyin qaysi soʻz turibdi?"
     },
     "why": {
-     "en": "The article looks at the very next word, here the adjective: It was an easy question, and everybody answered it.",
-     "ru": "Артикль смотрит на ближайшее слово, здесь это прилагательное: *It was an easy question, and everybody answered it.*",
-     "uz": "Artikl eng yaqin soʻzga qaraydi, bu yerda u sifat: *It was an easy question, and everybody answered it.*"
+     "en": "The word right after the article decides, here the adjective: It was an easy question, and everybody answered it.",
+     "ru": "Решает слово сразу после артикля, здесь это прилагательное: *It was an easy question, and everybody answered it.*",
+     "uz": "Artikldan keyingi birinchi soʻz hal qiladi, bu yerda u sifat: *It was an easy question, and everybody answered it.*"
     }
    },
    {
@@ -1298,9 +1299,9 @@
      "uz": "Artikldan keyin qaysi soʻz turibdi?"
     },
     "why": {
-     "en": "The article looks at the very next word, here the adjective: It's an interesting book.",
-     "ru": "Артикль смотрит на ближайшее слово, здесь это прилагательное: *It's an interesting book.*",
-     "uz": "Artikl eng yaqin soʻzga qaraydi, bu yerda u sifat: *It's an interesting book.*"
+     "en": "The word right after the article decides, here the adjective: It's an interesting book.",
+     "ru": "Решает слово сразу после артикля, здесь это прилагательное: *It's an interesting book.*",
+     "uz": "Artikldan keyingi birinchi soʻz hal qiladi, bu yerda u sifat: *It's an interesting book.*"
     }
    },
    {
@@ -1329,9 +1330,9 @@
      "uz": "Artikldan keyin qaysi soʻz turibdi?"
     },
     "why": {
-     "en": "The article looks at the very next word, here the adjective: That's a good idea.",
-     "ru": "Артикль смотрит на ближайшее слово, здесь это прилагательное: *That's a good idea.*",
-     "uz": "Artikl eng yaqin soʻzga qaraydi, bu yerda u sifat: *That's a good idea.*"
+     "en": "The word right after the article decides, here the adjective: That's a good idea.",
+     "ru": "Решает слово сразу после артикля, здесь это прилагательное: *That's a good idea.*",
+     "uz": "Artikldan keyingi birinchi soʻz hal qiladi, bu yerda u sifat: *That's a good idea.*"
     }
    },
    {
@@ -1360,27 +1361,27 @@
      "uz": "Artikldan keyin qaysi soʻz turibdi?"
     },
     "why": {
-     "en": "The article looks at the very next word, here the adjective: My grandfather drives an old car.",
-     "ru": "Артикль смотрит на ближайшее слово, здесь это прилагательное: *My grandfather drives an old car.*",
-     "uz": "Artikl eng yaqin soʻzga qaraydi, bu yerda u sifat: *My grandfather drives an old car.*"
+     "en": "The word right after the article decides, here the adjective: My grandfather drives an old car.",
+     "ru": "Решает слово сразу после артикля, здесь это прилагательное: *My grandfather drives an old car.*",
+     "uz": "Artikldan keyingi birinchi soʻz hal qiladi, bu yerda u sifat: *My grandfather drives an old car.*"
     }
    },
    {
     "type": "gap_fill",
     "family": "practice.a-an-sound.next",
     "difficulty": 3,
-    "stimulus": "She's ___ (honest person). You can trust her.",
-    "answer": "an honest person",
+    "stimulus": "She's ___ (old friend). We were at school together.",
+    "answer": "an old friend",
     "accepted": [
-     "an honest person"
+     "an old friend"
     ],
     "expected_wrong": [
      {
-      "pattern": "a honest person",
-      "misconception": "en.mis.article.an-by-letter"
+      "pattern": "a old friend",
+      "misconception": "en.mis.article.a-always"
      },
      {
-      "pattern": "honest person",
+      "pattern": "old friend",
       "misconception": "en.mis.article.omission-l1"
      }
     ],
@@ -1391,10 +1392,11 @@
      "uz": "Artikldan keyin qaysi soʻz turibdi?"
     },
     "why": {
-     "en": "The article looks at the very next word, here the adjective: She's an honest person.",
-     "ru": "Артикль смотрит на ближайшее слово, здесь это прилагательное: *She's an honest person.*",
-     "uz": "Artikl eng yaqin soʻzga qaraydi, bu yerda u sifat: *She's an honest person.*"
-    }
+     "en": "The word right after the article decides, here the adjective: She's an old friend.",
+     "ru": "Решает слово сразу после артикля, здесь это прилагательное: *She's an old friend.*",
+     "uz": "Artikldan keyingi birinchi soʻz hal qiladi, bu yerda u sifat: *She's an old friend.*"
+    },
+    "version": 2
    }
   ]
  },
@@ -2029,7 +2031,7 @@
     "type": "gap_fill",
     "family": "practice.first-mention.any",
     "difficulty": 2,
-    "stimulus": "We're looking for ___ (hotel) near the beach. Can you help us?",
+    "stimulus": "We need ___ (hotel) for two nights. Can you help us?",
     "answer": "a hotel",
     "accepted": [
      "a hotel"
@@ -2052,10 +2054,11 @@
      "uz": "Gapiruvchiga aniq bir narsa kerakmi yoki istalgani boʻladimi?"
     },
     "why": {
-     "en": "Any one will do, so a hotel: We're looking for a hotel near the beach.",
-     "ru": "Подойдёт любой, поэтому *a hotel*: *We're looking for a hotel near the beach.*",
-     "uz": "Istalgani boʻladi, shuning uchun *a hotel*: *We're looking for a hotel near the beach.*"
-    }
+     "en": "Any one will do, so a hotel: We need a hotel for two nights.",
+     "ru": "Подойдёт любой, поэтому *a hotel*: *We need a hotel for two nights.*",
+     "uz": "Istalgani boʻladi, shuning uchun *a hotel*: *We need a hotel for two nights.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
