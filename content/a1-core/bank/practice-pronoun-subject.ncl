@@ -251,7 +251,7 @@ in
       accepted = ["You"],
       expected_wrong = [{ pattern = "They", misconception = "en.mis.pronoun.wrong-gender-number" }, { pattern = "Your", misconception = "en.mis.pronoun.possessive-as-subject" }],
       hint = { en = "Who or what is it: one person, one thing, or many?", ru = "Кто это или что: один человек, одна вещь или много?", uz = "Bu kim yoki nima: bir kishi, bitta narsa yoki koʻpchilikmi?" },
-      why = { en = "We say You about you and Sardor: You and Sardor are late.", ru = "О *you and Sardor* говорим *You*: *You and Sardor are late.*", uz = "*you and Sardor* haqida *You* deymiz: *You and Sardor are late.*" },
+      why = { en = "We say You about you and Sardor: You are always late!", ru = "О *you and Sardor* говорим *You*: *You are always late!*", uz = "*you and Sardor* haqida *You* deymiz: *You are always late!*" },
     },
     b.bank_task "gap_fill" {
       group = "practice-pronoun-subject",

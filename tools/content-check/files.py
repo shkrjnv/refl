@@ -18,8 +18,10 @@ LANGS = ("en", "ru", "uz")
 IN_ONE = 3
 
 
-def task_lines(name: str, kind: str, text: str, options: list[str]) -> str:
+def task_lines(name: str, kind: str, text: str, options: list[str], instruction: str = "") -> str:
     line = f"{name} ({kind.replace('_', ' ')}): {text}"
+    if instruction:
+        line += f"\n  {instruction}"
     if options:
         shuffled = sorted(options)
         random.Random(name).shuffle(shuffled)
@@ -40,6 +42,7 @@ def groups_of(content: dict) -> list[tuple[str, list[dict]]]:
 
 def write_groups(content: dict, folder: Path) -> int:
     titles = {k["kc"]["id"]: k["kc"]["title"]["en"] for k in content["kcs"]}
+    instructions = {i["id"]: i["text"]["en"] for i in content["instructions"]}
     mistakes = {m["id"]: m["title"]["en"] for m in content["misconceptions"]}
     groups = groups_of(content)
     for number, start in enumerate(range(0, len(groups), IN_ONE), 1):
@@ -53,7 +56,9 @@ def write_groups(content: dict, folder: Path) -> int:
                 slot = item["slots"][0]
                 named = lambda c: f" [{mistakes[c]}]" if c else ""
                 options = [slot["answer"]] + [o["text"] for o in slot["options"]] if slot["options"] else []
-                tasks.append(task_lines(str(n), item["type"], item["stimulus"]["text"], options))
+                # Choices need no instruction; what to write in a gap does.
+                instruction = "" if options else instructions[item["instruction"]]
+                tasks.append(task_lines(str(n), item["type"], item["stimulus"]["text"], options, instruction))
                 # In "find the mistake" the other parts are right English.
                 wrong = [
                     o["text"] + named(o.get("misconception"))

@@ -581,9 +581,9 @@
      "uz": "Bu kim yoki nima: bir kishi, bitta narsa yoki koʻpchilikmi?"
     },
     "why": {
-     "en": "We say You about you and Sardor: You and Sardor are late.",
-     "ru": "О *you and Sardor* говорим *You*: *You and Sardor are late.*",
-     "uz": "*you and Sardor* haqida *You* deymiz: *You and Sardor are late.*"
+     "en": "We say You about you and Sardor: You are always late!",
+     "ru": "О *you and Sardor* говорим *You*: *You are always late!*",
+     "uz": "*you and Sardor* haqida *You* deymiz: *You are always late!*"
     }
    },
    {
@@ -1177,7 +1177,7 @@
     "type": "gap_fill",
     "family": "practice.be-affirmative.person",
     "difficulty": 1,
-    "stimulus": "I ___ (be) in the kitchen.",
+    "stimulus": "Come here! I ___ (be) in the kitchen.",
     "answer": "am",
     "accepted": [
      "am"
@@ -1201,13 +1201,14 @@
      "en": "With I the form is am: I am in the kitchen.",
      "ru": "С *I* нужна форма *am*: *I am in the kitchen.*",
      "uz": "*I* bilan *am* keladi: *I am in the kitchen.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.be-affirmative.person",
     "difficulty": 1,
-    "stimulus": "They ___ (be) my cousins.",
+    "stimulus": "Do you see those girls? They ___ (be) my cousins.",
     "answer": "are",
     "accepted": [
      "are"
@@ -1231,13 +1232,14 @@
      "en": "With they the form is are: They are my cousins.",
      "ru": "С *they* нужна форма *are*: *They are my cousins.*",
      "uz": "*they* bilan *are* keladi: *They are my cousins.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.be-affirmative.person",
     "difficulty": 2,
-    "stimulus": "This book ___ (be) very interesting.",
+    "stimulus": "Take this book. It ___ (be) very interesting.",
     "answer": "is",
     "accepted": [
      "is"
@@ -1258,16 +1260,17 @@
      "uz": "Gap kim yoki nima haqida: *I* mi, bittami yoki bittadan koʻpmi?"
     },
     "why": {
-     "en": "With this book the form is is: This book is very interesting.",
-     "ru": "С *this book* нужна форма *is*: *This book is very interesting.*",
-     "uz": "*this book* bilan *is* keladi: *This book is very interesting.*"
-    }
+     "en": "With this book the form is is: It is very interesting.",
+     "ru": "С *this book* нужна форма *is*: *It is very interesting.*",
+     "uz": "*this book* bilan *is* keladi: *It is very interesting.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.be-affirmative.person",
     "difficulty": 2,
-    "stimulus": "My hands ___ (be) cold.",
+    "stimulus": "Where are my gloves? My hands ___ (be) cold.",
     "answer": "are",
     "accepted": [
      "are"
@@ -1291,13 +1294,14 @@
      "en": "With my hands the form is are: My hands are cold.",
      "ru": "С *my hands* нужна форма *are*: *My hands are cold.*",
      "uz": "*my hands* bilan *are* keladi: *My hands are cold.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.be-affirmative.person",
     "difficulty": 2,
-    "stimulus": "Laylo's house ___ (be) near the school.",
+    "stimulus": "Laylo's house ___ (be) near the school. We can walk there.",
     "answer": "is",
     "accepted": [
      "is"
@@ -1321,13 +1325,14 @@
      "en": "With Laylo's house the form is is: Laylo's house is near the school.",
      "ru": "С *Laylo's house* нужна форма *is*: *Laylo's house is near the school.*",
      "uz": "*Laylo's house* bilan *is* keladi: *Laylo's house is near the school.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.be-affirmative.person",
     "difficulty": 3,
-    "stimulus": "The people in this town ___ (be) very friendly.",
+    "stimulus": "I love this town. The people here ___ (be) very friendly.",
     "answer": "are",
     "accepted": [
      "are"
@@ -1348,16 +1353,17 @@
      "uz": "Gap kim yoki nima haqida: *I* mi, bittami yoki bittadan koʻpmi?"
     },
     "why": {
-     "en": "With the people the form is are: The people in this town are very friendly.",
-     "ru": "С *the people* нужна форма *are*: *The people in this town are very friendly.*",
-     "uz": "*the people* bilan *are* keladi: *The people in this town are very friendly.*"
-    }
+     "en": "With the people the form is are: The people here are very friendly.",
+     "ru": "С *the people* нужна форма *are*: *The people here are very friendly.*",
+     "uz": "*the people* bilan *are* keladi: *The people here are very friendly.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.be-affirmative.person",
     "difficulty": 3,
-    "stimulus": "One of my friends ___ (be) from Kazakhstan.",
+    "stimulus": "One of my friends ___ (be) from Kazakhstan. She speaks Kazakh and Russian.",
     "answer": "is",
     "accepted": [
      "is"
@@ -1381,7 +1387,8 @@
      "en": "With one of my friends the form is is: One of my friends is from Kazakhstan.",
      "ru": "С *one of my friends* нужна форма *is*: *One of my friends is from Kazakhstan.*",
      "uz": "*one of my friends* bilan *is* keladi: *One of my friends is from Kazakhstan.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -1417,7 +1424,7 @@
     "type": "gap_fill",
     "family": "practice.be-affirmative.link",
     "difficulty": 2,
-    "stimulus": "My grandmother ___ (be) eighty years old.",
+    "stimulus": "My grandmother ___ (be) eighty years old today.",
     "answer": "is",
     "accepted": [
      "is"
@@ -1438,10 +1445,11 @@
      "uz": "Kimligi, yoshi, oʻzini qanday his qilishi: qaysi feʼl kerak?"
     },
     "why": {
-     "en": "A sentence about who, where, how old or how somebody feels needs be: My grandmother is eighty years old.",
-     "ru": "Во фразе о том, кто это, где, сколько лет и как себя чувствует, нужен глагол *be*: *My grandmother is eighty years old.*",
-     "uz": "Kimligi, qayerdaligi, yoshi va ahvoli haqidagi gapda *be* feʼli kerak: *My grandmother is eighty years old.*"
-    }
+     "en": "A sentence about who, where, how old or how somebody feels needs be: My grandmother is eighty years old today.",
+     "ru": "Во фразе о том, кто это, где, сколько лет и как себя чувствует, нужен глагол *be*: *My grandmother is eighty years old today.*",
+     "uz": "Kimligi, qayerdaligi, yoshi va ahvoli haqidagi gapda *be* feʼli kerak: *My grandmother is eighty years old today.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -2731,7 +2739,7 @@
     "type": "gap_fill",
     "family": "practice.be-negative.form",
     "difficulty": 2,
-    "stimulus": "These apples ___ (not / be) sweet.",
+    "stimulus": "Don't buy these apples. They ___ (not / be) sweet.",
     "answer": "aren't",
     "accepted": [
      "aren't"
@@ -2760,16 +2768,17 @@
      "uz": "*Be* inkorni oʻzi yasaydi. Bu egaga qaysi shakl mos?"
     },
     "why": {
-     "en": "With these apples the negative is aren't: These apples aren't sweet.",
-     "ru": "С *these apples* отрицание — *aren't*: *These apples aren't sweet.*",
-     "uz": "*these apples* bilan inkor *aren't* boʻladi: *These apples aren't sweet.*"
-    }
+     "en": "With these apples the negative is aren't: They aren't sweet.",
+     "ru": "С *these apples* отрицание — *aren't*: *They aren't sweet.*",
+     "uz": "*these apples* bilan inkor *aren't* boʻladi: *They aren't sweet.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.be-negative.form",
     "difficulty": 2,
-    "stimulus": "The museum ___ (not / be) open on Mondays.",
+    "stimulus": "The museum ___ (not / be) open on Mondays. Come on Tuesday.",
     "answer": "isn't",
     "accepted": [
      "isn't"
@@ -2801,13 +2810,14 @@
      "en": "With the museum the negative is isn't: The museum isn't open on Mondays.",
      "ru": "С *the museum* отрицание — *isn't*: *The museum isn't open on Mondays.*",
      "uz": "*the museum* bilan inkor *isn't* boʻladi: *The museum isn't open on Mondays.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.be-negative.form",
     "difficulty": 2,
-    "stimulus": "My parents ___ (not / be) at home this evening.",
+    "stimulus": "Come back later. My parents ___ (not / be) at home now.",
     "answer": "aren't",
     "accepted": [
      "aren't"
@@ -2836,10 +2846,11 @@
      "uz": "*Be* inkorni oʻzi yasaydi. Bu egaga qaysi shakl mos?"
     },
     "why": {
-     "en": "With my parents the negative is aren't: My parents aren't at home this evening.",
-     "ru": "С *my parents* отрицание — *aren't*: *My parents aren't at home this evening.*",
-     "uz": "*my parents* bilan inkor *aren't* boʻladi: *My parents aren't at home this evening.*"
-    }
+     "en": "With my parents the negative is aren't: My parents aren't at home now.",
+     "ru": "С *my parents* отрицание — *aren't*: *My parents aren't at home now.*",
+     "uz": "*my parents* bilan inkor *aren't* boʻladi: *My parents aren't at home now.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -2921,7 +2932,7 @@
     "type": "gap_fill",
     "family": "practice.be-negative.nodo",
     "difficulty": 2,
-    "stimulus": "I ___ (not / be) angry with you.",
+    "stimulus": "Don't worry. I ___ (not / be) angry with you.",
     "answer": "am not",
     "accepted": [
      "am not"
@@ -2953,7 +2964,8 @@
      "en": "There is no other verb, so no don't or doesn't: I am not angry with you.",
      "ru": "Другого глагола нет, поэтому *don't* и *doesn't* не нужны: *I am not angry with you.*",
      "uz": "Boshqa feʼl yoʻq, shuning uchun *don't* va *doesn't* kerak emas: *I am not angry with you.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -2997,7 +3009,7 @@
     "type": "gap_fill",
     "family": "practice.be-negative.nodo",
     "difficulty": 3,
-    "stimulus": "The people next door ___ (not / be) very quiet.",
+    "stimulus": "Can you hear that music? The people next door ___ (not / be) very quiet.",
     "answer": "aren't",
     "accepted": [
      "aren't"
@@ -3029,7 +3041,8 @@
      "en": "There is no other verb, so no don't or doesn't: The people next door aren't very quiet.",
      "ru": "Другого глагола нет, поэтому *don't* и *doesn't* не нужны: *The people next door aren't very quiet.*",
      "uz": "Boshqa feʼl yoʻq, shuning uchun *don't* va *doesn't* kerak emas: *The people next door aren't very quiet.*"
-    }
+    },
+    "version": 2
    }
   ]
  },
@@ -3534,7 +3547,7 @@
     "type": "gap_fill",
     "family": "practice.be-questions.form",
     "difficulty": 2,
-    "stimulus": "When ___ (be) your birthday? — In March.",
+    "stimulus": "When ___ (be) your birthday? — Next week.",
     "answer": "is",
     "accepted": [
      "is"
@@ -3562,7 +3575,8 @@
      "en": "In a question is goes before the subject, without do: When is your birthday?",
      "ru": "В вопросе *is* стоит перед подлежащим, без *do*: *When is your birthday?*",
      "uz": "Savolda *is* egadan oldin turadi, *do*siz: *When is your birthday?*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -3738,7 +3752,7 @@
     "type": "gap_fill",
     "family": "practice.be-questions.order",
     "difficulty": 3,
-    "stimulus": "What time ___ (the lesson / be)? — At ten.",
+    "stimulus": "What time ___ (the lesson / be) today? — At ten. We have five minutes.",
     "answer": "is the lesson",
     "accepted": [
      "is the lesson"
@@ -3763,10 +3777,11 @@
      "uz": "Savolda nima oldin keladi: odammi yoki *be* mi?"
     },
     "why": {
-     "en": "The subject and be change places: What time is the lesson?",
-     "ru": "Подлежащее и *be* меняются местами: *What time is the lesson?*",
-     "uz": "Ega bilan *be* oʻrin almashadi: *What time is the lesson?*"
-    }
+     "en": "The subject and be change places: What time is the lesson today?",
+     "ru": "Подлежащее и *be* меняются местами: *What time is the lesson today?*",
+     "uz": "Ega bilan *be* oʻrin almashadi: *What time is the lesson today?*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -4976,7 +4991,7 @@
     "type": "gap_fill",
     "family": "practice.present-affirmative.habit",
     "difficulty": 1,
-    "stimulus": "They ___ (watch) TV every evening.",
+    "stimulus": "They ___ (watch) TV every evening. They love it.",
     "answer": "watch",
     "accepted": [
      "watch"
@@ -5004,13 +5019,14 @@
      "en": "It happens regularly, and with I, you, we, they the verb has no ending: They watch TV every evening.",
      "ru": "Это бывает регулярно, а с *I, you, we, they* глагол без окончания: *They watch TV every evening.*",
      "uz": "Bu muntazam boʻladi, *I, you, we, they* bilan feʼl qoʻshimchasiz keladi: *They watch TV every evening.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.present-affirmative.habit",
     "difficulty": 1,
-    "stimulus": "We usually ___ (eat) fish on Fridays.",
+    "stimulus": "What's for dinner? — Fish. We usually ___ (eat) it on Fridays.",
     "answer": "eat",
     "accepted": [
      "eat"
@@ -5035,16 +5051,17 @@
      "uz": "Bu muntazam boʻladimi? Kim qiladi?"
     },
     "why": {
-     "en": "It happens regularly, and with I, you, we, they the verb has no ending: We usually eat fish on Fridays.",
-     "ru": "Это бывает регулярно, а с *I, you, we, they* глагол без окончания: *We usually eat fish on Fridays.*",
-     "uz": "Bu muntazam boʻladi, *I, you, we, they* bilan feʼl qoʻshimchasiz keladi: *We usually eat fish on Fridays.*"
-    }
+     "en": "It happens regularly, and with I, you, we, they the verb has no ending: We usually eat it on Fridays.",
+     "ru": "Это бывает регулярно, а с *I, you, we, they* глагол без окончания: *We usually eat it on Fridays.*",
+     "uz": "Bu muntazam boʻladi, *I, you, we, they* bilan feʼl qoʻshimchasiz keladi: *We usually eat it on Fridays.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.present-affirmative.habit",
     "difficulty": 2,
-    "stimulus": "You always ___ (forget) your keys!",
+    "stimulus": "Here are your keys. You always ___ (forget) them!",
     "answer": "forget",
     "accepted": [
      "forget"
@@ -5069,10 +5086,11 @@
      "uz": "Bu muntazam boʻladimi? Kim qiladi?"
     },
     "why": {
-     "en": "It happens regularly, and with I, you, we, they the verb has no ending: You always forget your keys!",
-     "ru": "Это бывает регулярно, а с *I, you, we, they* глагол без окончания: *You always forget your keys!*",
-     "uz": "Bu muntazam boʻladi, *I, you, we, they* bilan feʼl qoʻshimchasiz keladi: *You always forget your keys!*"
-    }
+     "en": "It happens regularly, and with I, you, we, they the verb has no ending: You always forget them!",
+     "ru": "Это бывает регулярно, а с *I, you, we, they* глагол без окончания: *You always forget them!*",
+     "uz": "Bu muntazam boʻladi, *I, you, we, they* bilan feʼl qoʻshimchasiz keladi: *You always forget them!*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -5112,7 +5130,7 @@
     "type": "gap_fill",
     "family": "practice.present-affirmative.habit",
     "difficulty": 2,
-    "stimulus": "My sisters ___ (help) my mother in the garden.",
+    "stimulus": "My sisters ___ (help) my mother in the garden every weekend. They like it.",
     "answer": "help",
     "accepted": [
      "help"
@@ -5137,16 +5155,17 @@
      "uz": "Bu muntazam boʻladimi? Kim qiladi?"
     },
     "why": {
-     "en": "It happens regularly, and with I, you, we, they the verb has no ending: My sisters help my mother in the garden.",
-     "ru": "Это бывает регулярно, а с *I, you, we, they* глагол без окончания: *My sisters help my mother in the garden.*",
-     "uz": "Bu muntazam boʻladi, *I, you, we, they* bilan feʼl qoʻshimchasiz keladi: *My sisters help my mother in the garden.*"
-    }
+     "en": "It happens regularly, and with I, you, we, they the verb has no ending: My sisters help my mother in the garden every weekend.",
+     "ru": "Это бывает регулярно, а с *I, you, we, they* глагол без окончания: *My sisters help my mother in the garden every weekend.*",
+     "uz": "Bu muntazam boʻladi, *I, you, we, they* bilan feʼl qoʻshimchasiz keladi: *My sisters help my mother in the garden every weekend.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.present-affirmative.habit",
     "difficulty": 3,
-    "stimulus": "Laylo and I ___ (study) together before exams.",
+    "stimulus": "Laylo and I always ___ (study) together. We have an exam next week.",
     "answer": "study",
     "accepted": [
      "study"
@@ -5157,7 +5176,7 @@
       "misconception": "en.mis.present.overuse-third-person-s"
      },
      {
-      "pattern": "am study",
+      "pattern": "are study",
       "misconception": "en.mis.be.am-agree"
      },
      {
@@ -5171,10 +5190,11 @@
      "uz": "Bu muntazam boʻladimi? Kim qiladi?"
     },
     "why": {
-     "en": "It happens regularly, and with I, you, we, they the verb has no ending: Laylo and I study together before exams.",
-     "ru": "Это бывает регулярно, а с *I, you, we, they* глагол без окончания: *Laylo and I study together before exams.*",
-     "uz": "Bu muntazam boʻladi, *I, you, we, they* bilan feʼl qoʻshimchasiz keladi: *Laylo and I study together before exams.*"
-    }
+     "en": "It happens regularly, and with I, you, we, they the verb has no ending: Laylo and I always study together.",
+     "ru": "Это бывает регулярно, а с *I, you, we, they* глагол без окончания: *Laylo and I always study together.*",
+     "uz": "Bu muntazam boʻladi, *I, you, we, they* bilan feʼl qoʻshimchasiz keladi: *Laylo and I always study together.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -5214,7 +5234,7 @@
     "type": "gap_fill",
     "family": "practice.present-affirmative.fact",
     "difficulty": 1,
-    "stimulus": "I ___ (like) your new haircut.",
+    "stimulus": "I ___ (like) your new haircut. It looks great.",
     "answer": "like",
     "accepted": [
      "like"
@@ -5242,13 +5262,14 @@
      "en": "It is true in general, and more than one takes the verb without an ending: I like your new haircut.",
      "ru": "Это верно вообще, а с множественным числом глагол без окончания: *I like your new haircut.*",
      "uz": "Bu umuman toʻgʻri, koʻplik bilan feʼl qoʻshimchasiz keladi: *I like your new haircut.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.present-affirmative.fact",
     "difficulty": 2,
-    "stimulus": "Most people here ___ (speak) two languages.",
+    "stimulus": "Today most people here ___ (speak) two languages.",
     "answer": "speak",
     "accepted": [
      "speak"
@@ -5273,10 +5294,11 @@
      "uz": "Bu umuman toʻgʻrimi? Kim yoki nima haqida?"
     },
     "why": {
-     "en": "It is true in general, and more than one takes the verb without an ending: Most people here speak two languages.",
-     "ru": "Это верно вообще, а с множественным числом глагол без окончания: *Most people here speak two languages.*",
-     "uz": "Bu umuman toʻgʻri, koʻplik bilan feʼl qoʻshimchasiz keladi: *Most people here speak two languages.*"
-    }
+     "en": "It is true in general, and more than one takes the verb without an ending: Today most people here speak two languages.",
+     "ru": "Это верно вообще, а с множественным числом глагол без окончания: *Today most people here speak two languages.*",
+     "uz": "Bu umuman toʻgʻri, koʻplik bilan feʼl qoʻshimchasiz keladi: *Today most people here speak two languages.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -5316,7 +5338,7 @@
     "type": "gap_fill",
     "family": "practice.present-affirmative.fact",
     "difficulty": 3,
-    "stimulus": "Banks usually ___ (close) at five.",
+    "stimulus": "Hurry up! Banks usually ___ (close) at five.",
     "answer": "close",
     "accepted": [
      "close"
@@ -5344,7 +5366,8 @@
      "en": "It is true in general, and more than one takes the verb without an ending: Banks usually close at five.",
      "ru": "Это верно вообще, а с множественным числом глагол без окончания: *Banks usually close at five.*",
      "uz": "Bu umuman toʻgʻri, koʻplik bilan feʼl qoʻshimchasiz keladi: *Banks usually close at five.*"
-    }
+    },
+    "version": 2
    }
   ]
  },
@@ -5713,7 +5736,7 @@
     "type": "gap_fill",
     "family": "practice.present-third-person.s",
     "difficulty": 1,
-    "stimulus": "She ___ (like) cold weather.",
+    "stimulus": "She ___ (like) cold weather. Winter is her favourite season.",
     "answer": "likes",
     "accepted": [
      "likes"
@@ -5741,13 +5764,14 @@
      "en": "With he, she, it the verb takes -s: like → likes. She likes cold weather.",
      "ru": "С *he, she, it* глагол получает *-s*: *like → likes*. *She likes cold weather.*",
      "uz": "*he, she, it* bilan feʼlga *-s* qoʻshiladi: *like → likes*. *She likes cold weather.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.present-third-person.s",
     "difficulty": 1,
-    "stimulus": "My mother ___ (cook) every day.",
+    "stimulus": "My mother ___ (cook) every day, and we wash the dishes.",
     "answer": "cooks",
     "accepted": [
      "cooks"
@@ -5772,16 +5796,17 @@
      "uz": "Gap kim haqida? *he, she* yoki *it* desa boʻladimi?"
     },
     "why": {
-     "en": "With he, she, it the verb takes -s: cook → cooks. My mother cooks every day.",
-     "ru": "С *he, she, it* глагол получает *-s*: *cook → cooks*. *My mother cooks every day.*",
-     "uz": "*he, she, it* bilan feʼlga *-s* qoʻshiladi: *cook → cooks*. *My mother cooks every day.*"
-    }
+     "en": "With he, she, it the verb takes -s: cook → cooks. My mother cooks every day, and we wash the dishes.",
+     "ru": "С *he, she, it* глагол получает *-s*: *cook → cooks*. *My mother cooks every day, and we wash the dishes.*",
+     "uz": "*he, she, it* bilan feʼlga *-s* qoʻshiladi: *cook → cooks*. *My mother cooks every day, and we wash the dishes.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.present-third-person.s",
     "difficulty": 1,
-    "stimulus": "Jasur ___ (speak) three languages.",
+    "stimulus": "Ask Jasur to help you. He ___ (speak) three languages.",
     "answer": "speaks",
     "accepted": [
      "speaks"
@@ -5806,16 +5831,17 @@
      "uz": "Gap kim haqida? *he, she* yoki *it* desa boʻladimi?"
     },
     "why": {
-     "en": "With he, she, it the verb takes -s: speak → speaks. Jasur speaks three languages.",
-     "ru": "С *he, she, it* глагол получает *-s*: *speak → speaks*. *Jasur speaks three languages.*",
-     "uz": "*he, she, it* bilan feʼlga *-s* qoʻshiladi: *speak → speaks*. *Jasur speaks three languages.*"
-    }
+     "en": "With he, she, it the verb takes -s: speak → speaks. He speaks three languages.",
+     "ru": "С *he, she, it* глагол получает *-s*: *speak → speaks*. *He speaks three languages.*",
+     "uz": "*he, she, it* bilan feʼlga *-s* qoʻshiladi: *speak → speaks*. *He speaks three languages.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.present-third-person.s",
     "difficulty": 2,
-    "stimulus": "The shop ___ (open) at eight.",
+    "stimulus": "The shop ___ (open) at eight every morning. It's only seven now.",
     "answer": "opens",
     "accepted": [
      "opens"
@@ -5840,10 +5866,11 @@
      "uz": "Gap kim haqida? *he, she* yoki *it* desa boʻladimi?"
     },
     "why": {
-     "en": "With he, she, it the verb takes -s: open → opens. The shop opens at eight.",
-     "ru": "С *he, she, it* глагол получает *-s*: *open → opens*. *The shop opens at eight.*",
-     "uz": "*he, she, it* bilan feʼlga *-s* qoʻshiladi: *open → opens*. *The shop opens at eight.*"
-    }
+     "en": "With he, she, it the verb takes -s: open → opens. The shop opens at eight every morning.",
+     "ru": "С *he, she, it* глагол получает *-s*: *open → opens*. *The shop opens at eight every morning.*",
+     "uz": "*he, she, it* bilan feʼlga *-s* qoʻshiladi: *open → opens*. *The shop opens at eight every morning.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -5883,7 +5910,7 @@
     "type": "gap_fill",
     "family": "practice.present-third-person.s",
     "difficulty": 3,
-    "stimulus": "My sister ___ (have) long hair.",
+    "stimulus": "My sister ___ (have) long hair, but my hair is short.",
     "answer": "has",
     "accepted": [
      "has"
@@ -5912,16 +5939,17 @@
      "uz": "Gap kim haqida? *he, she* yoki *it* desa boʻladimi?"
     },
     "why": {
-     "en": "With he, she, it the verb takes -s: have → has. My sister has long hair.",
-     "ru": "С *he, she, it* глагол получает *-s*: *have → has*. *My sister has long hair.*",
-     "uz": "*he, she, it* bilan feʼlga *-s* qoʻshiladi: *have → has*. *My sister has long hair.*"
-    }
+     "en": "With he, she, it the verb takes -s: have → has. My sister has long hair, but my hair is short.",
+     "ru": "С *he, she, it* глагол получает *-s*: *have → has*. *My sister has long hair, but my hair is short.*",
+     "uz": "*he, she, it* bilan feʼlga *-s* qoʻshiladi: *have → has*. *My sister has long hair, but my hair is short.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.present-third-person.es",
     "difficulty": 1,
-    "stimulus": "Aziz ___ (go) to bed at eleven.",
+    "stimulus": "Aziz always ___ (go) to bed at eleven. He gets up at seven.",
     "answer": "goes",
     "accepted": [
      "goes"
@@ -5950,16 +5978,17 @@
      "uz": "Feʼlning oxiriga qarang: *-s, -sh, -ch, -x* yoki *-o* mi?"
     },
     "why": {
-     "en": "After -s, -sh, -ch, -x and -o we add -es: go → goes. Aziz goes to bed at eleven.",
-     "ru": "После *-s, -sh, -ch, -x* и *-o* добавляем *-es*: *go → goes*. *Aziz goes to bed at eleven.*",
-     "uz": "*-s, -sh, -ch, -x* va *-o* dan keyin *-es* qoʻshamiz: *go → goes*. *Aziz goes to bed at eleven.*"
-    }
+     "en": "After -s, -sh, -ch, -x and -o we add -es: go → goes. Aziz always goes to bed at eleven.",
+     "ru": "После *-s, -sh, -ch, -x* и *-o* добавляем *-es*: *go → goes*. *Aziz always goes to bed at eleven.*",
+     "uz": "*-s, -sh, -ch, -x* va *-o* dan keyin *-es* qoʻshamiz: *go → goes*. *Aziz always goes to bed at eleven.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.present-third-person.es",
     "difficulty": 2,
-    "stimulus": "She ___ (wash) her car every Sunday.",
+    "stimulus": "Her car is always clean. She ___ (wash) it every Sunday.",
     "answer": "washes",
     "accepted": [
      "washes"
@@ -5988,16 +6017,17 @@
      "uz": "Feʼlning oxiriga qarang: *-s, -sh, -ch, -x* yoki *-o* mi?"
     },
     "why": {
-     "en": "After -s, -sh, -ch, -x and -o we add -es: wash → washes. She washes her car every Sunday.",
-     "ru": "После *-s, -sh, -ch, -x* и *-o* добавляем *-es*: *wash → washes*. *She washes her car every Sunday.*",
-     "uz": "*-s, -sh, -ch, -x* va *-o* dan keyin *-es* qoʻshamiz: *wash → washes*. *She washes her car every Sunday.*"
-    }
+     "en": "After -s, -sh, -ch, -x and -o we add -es: wash → washes. She washes it every Sunday.",
+     "ru": "После *-s, -sh, -ch, -x* и *-o* добавляем *-es*: *wash → washes*. *She washes it every Sunday.*",
+     "uz": "*-s, -sh, -ch, -x* va *-o* dan keyin *-es* qoʻshamiz: *wash → washes*. *She washes it every Sunday.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.present-third-person.es",
     "difficulty": 2,
-    "stimulus": "My grandmother ___ (catch) the first bus to the market.",
+    "stimulus": "My grandmother gets up at five and ___ (catch) the first bus to the market.",
     "answer": "catches",
     "accepted": [
      "catches"
@@ -6026,16 +6056,17 @@
      "uz": "Feʼlning oxiriga qarang: *-s, -sh, -ch, -x* yoki *-o* mi?"
     },
     "why": {
-     "en": "After -s, -sh, -ch, -x and -o we add -es: catch → catches. My grandmother catches the first bus to the market.",
-     "ru": "После *-s, -sh, -ch, -x* и *-o* добавляем *-es*: *catch → catches*. *My grandmother catches the first bus to the market.*",
-     "uz": "*-s, -sh, -ch, -x* va *-o* dan keyin *-es* qoʻshamiz: *catch → catches*. *My grandmother catches the first bus to the market.*"
-    }
+     "en": "After -s, -sh, -ch, -x and -o we add -es: catch → catches. My grandmother gets up at five and catches the first bus to the market.",
+     "ru": "После *-s, -sh, -ch, -x* и *-o* добавляем *-es*: *catch → catches*. *My grandmother gets up at five and catches the first bus to the market.*",
+     "uz": "*-s, -sh, -ch, -x* va *-o* dan keyin *-es* qoʻshamiz: *catch → catches*. *My grandmother gets up at five and catches the first bus to the market.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.present-third-person.y",
     "difficulty": 1,
-    "stimulus": "He ___ (try) to eat less sugar.",
+    "stimulus": "He always ___ (try) to help people. Everybody likes him.",
     "answer": "tries",
     "accepted": [
      "tries"
@@ -6064,16 +6095,17 @@
      "uz": "*y* dan oldingi harfga qarang: undoshmi yoki unlimi?"
     },
     "why": {
-     "en": "Consonant + y gives -ies, vowel + y gives -ys: try → tries. He tries to eat less sugar.",
-     "ru": "Согласная + *y* даёт *-ies*, гласная + *y* — *-ys*: *try → tries*. *He tries to eat less sugar.*",
-     "uz": "Undosh + *y* → *-ies*, unli + *y* → *-ys*: *try → tries*. *He tries to eat less sugar.*"
-    }
+     "en": "Consonant + y gives -ies, vowel + y gives -ys: try → tries. He always tries to help people.",
+     "ru": "Согласная + *y* даёт *-ies*, гласная + *y* — *-ys*: *try → tries*. *He always tries to help people.*",
+     "uz": "Undosh + *y* → *-ies*, unli + *y* → *-ys*: *try → tries*. *He always tries to help people.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.present-third-person.y",
     "difficulty": 2,
-    "stimulus": "The plane ___ (fly) to Istanbul twice a week.",
+    "stimulus": "This plane ___ (fly) to Istanbul twice a week. The next flight is tomorrow.",
     "answer": "flies",
     "accepted": [
      "flies"
@@ -6102,16 +6134,17 @@
      "uz": "*y* dan oldingi harfga qarang: undoshmi yoki unlimi?"
     },
     "why": {
-     "en": "Consonant + y gives -ies, vowel + y gives -ys: fly → flies. The plane flies to Istanbul twice a week.",
-     "ru": "Согласная + *y* даёт *-ies*, гласная + *y* — *-ys*: *fly → flies*. *The plane flies to Istanbul twice a week.*",
-     "uz": "Undosh + *y* → *-ies*, unli + *y* → *-ys*: *fly → flies*. *The plane flies to Istanbul twice a week.*"
-    }
+     "en": "Consonant + y gives -ies, vowel + y gives -ys: fly → flies. This plane flies to Istanbul twice a week.",
+     "ru": "Согласная + *y* даёт *-ies*, гласная + *y* — *-ys*: *fly → flies*. *This plane flies to Istanbul twice a week.*",
+     "uz": "Undosh + *y* → *-ies*, unli + *y* → *-ys*: *fly → flies*. *This plane flies to Istanbul twice a week.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.present-third-person.y",
     "difficulty": 3,
-    "stimulus": "My uncle ___ (buy) a newspaper every morning.",
+    "stimulus": "My uncle ___ (buy) a newspaper every morning and reads it on the bus.",
     "answer": "buys",
     "accepted": [
      "buys"
@@ -6140,10 +6173,11 @@
      "uz": "*y* dan oldingi harfga qarang: undoshmi yoki unlimi?"
     },
     "why": {
-     "en": "Consonant + y gives -ies, vowel + y gives -ys: buy → buys. My uncle buys a newspaper every morning.",
-     "ru": "Согласная + *y* даёт *-ies*, гласная + *y* — *-ys*: *buy → buys*. *My uncle buys a newspaper every morning.*",
-     "uz": "Undosh + *y* → *-ies*, unli + *y* → *-ys*: *buy → buys*. *My uncle buys a newspaper every morning.*"
-    }
+     "en": "Consonant + y gives -ies, vowel + y gives -ys: buy → buys. My uncle buys a newspaper every morning and reads it on the bus.",
+     "ru": "Согласная + *y* даёт *-ies*, гласная + *y* — *-ys*: *buy → buys*. *My uncle buys a newspaper every morning and reads it on the bus.*",
+     "uz": "Undosh + *y* → *-ies*, unli + *y* → *-ys*: *buy → buys*. *My uncle buys a newspaper every morning and reads it on the bus.*"
+    },
+    "version": 2
    }
   ]
  },
@@ -6512,7 +6546,7 @@
     "type": "gap_fill",
     "family": "practice.present-negative.who",
     "difficulty": 1,
-    "stimulus": "I ___ (not / know) the answer.",
+    "stimulus": "Don't ask me. I ___ (not / know) the answer.",
     "answer": "don't know",
     "accepted": [
      "don't know",
@@ -6541,13 +6575,14 @@
      "en": "With he, she, it we use doesn't, with everybody else don't: I don't know the answer.",
      "ru": "С *he, she, it* нужен *doesn't*, с остальными *don't*: *I don't know the answer.*",
      "uz": "*he, she, it* bilan *doesn't*, qolganlari bilan *don't* keladi: *I don't know the answer.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.present-negative.who",
     "difficulty": 1,
-    "stimulus": "We ___ (not / go) to school on Sundays.",
+    "stimulus": "Tomorrow is Sunday. We ___ (not / go) to school on Sundays.",
     "answer": "don't go",
     "accepted": [
      "don't go",
@@ -6576,33 +6611,34 @@
      "en": "With he, she, it we use doesn't, with everybody else don't: We don't go to school on Sundays.",
      "ru": "С *he, she, it* нужен *doesn't*, с остальными *don't*: *We don't go to school on Sundays.*",
      "uz": "*he, she, it* bilan *doesn't*, qolganlari bilan *don't* keladi: *We don't go to school on Sundays.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.present-negative.who",
     "difficulty": 1,
-    "stimulus": "My father ___ (not / smoke).",
-    "answer": "doesn't smoke",
+    "stimulus": "My father ___ (not / drive). He goes to work by bus.",
+    "answer": "doesn't drive",
     "accepted": [
-     "doesn't smoke",
-     "does not smoke"
+     "doesn't drive",
+     "does not drive"
     ],
     "expected_wrong": [
      {
-      "pattern": "doesn't smokes",
+      "pattern": "doesn't drives",
       "misconception": "en.mis.present.s-after-doesnt"
      },
      {
-      "pattern": "don't smoke",
+      "pattern": "don't drive",
       "misconception": "en.mis.present.dont-doesnt-person"
      },
      {
-      "pattern": "isn't smoke",
+      "pattern": "isn't drive",
       "misconception": "en.mis.present.be-in-do-negative"
      },
      {
-      "pattern": "not smoke",
+      "pattern": "not drive",
       "misconception": "en.mis.present.no-do"
      }
     ],
@@ -6612,16 +6648,17 @@
      "uz": "*Don't* mi yoki *doesn't* mi? Gap kim haqida?"
     },
     "why": {
-     "en": "With he, she, it we use doesn't, with everybody else don't: My father doesn't smoke.",
-     "ru": "С *he, she, it* нужен *doesn't*, с остальными *don't*: *My father doesn't smoke.*",
-     "uz": "*he, she, it* bilan *doesn't*, qolganlari bilan *don't* keladi: *My father doesn't smoke.*"
-    }
+     "en": "With he, she, it we use doesn't, with everybody else don't: My father doesn't drive.",
+     "ru": "С *he, she, it* нужен *doesn't*, с остальными *don't*: *My father doesn't drive.*",
+     "uz": "*he, she, it* bilan *doesn't*, qolganlari bilan *don't* keladi: *My father doesn't drive.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.present-negative.who",
     "difficulty": 2,
-    "stimulus": "The buses ___ (not / run) at night.",
+    "stimulus": "The buses ___ (not / run) at night. Take a taxi.",
     "answer": "don't run",
     "accepted": [
      "don't run",
@@ -6650,7 +6687,8 @@
      "en": "With he, she, it we use doesn't, with everybody else don't: The buses don't run at night.",
      "ru": "С *he, she, it* нужен *doesn't*, с остальными *don't*: *The buses don't run at night.*",
      "uz": "*he, she, it* bilan *doesn't*, qolganlari bilan *don't* keladi: *The buses don't run at night.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -6695,27 +6733,27 @@
     "type": "gap_fill",
     "family": "practice.present-negative.verb",
     "difficulty": 2,
-    "stimulus": "My phone ___ (not / work). Can I use yours?",
-    "answer": "doesn't work",
+    "stimulus": "My phone ___ (not / have) a good camera. Can I use yours?",
+    "answer": "doesn't have",
     "accepted": [
-     "doesn't work",
-     "does not work"
+     "doesn't have",
+     "does not have"
     ],
     "expected_wrong": [
      {
-      "pattern": "doesn't works",
+      "pattern": "doesn't has",
       "misconception": "en.mis.present.s-after-doesnt"
      },
      {
-      "pattern": "don't work",
+      "pattern": "don't have",
       "misconception": "en.mis.present.dont-doesnt-person"
      },
      {
-      "pattern": "isn't work",
+      "pattern": "isn't have",
       "misconception": "en.mis.present.be-in-do-negative"
      },
      {
-      "pattern": "not work",
+      "pattern": "not have",
       "misconception": "en.mis.present.no-do"
      }
     ],
@@ -6725,10 +6763,11 @@
      "uz": "*don't* va *doesn't* dan keyin feʼl qaysi shaklda boʻladi?"
     },
     "why": {
-     "en": "Doesn't already has the -s, so the verb stays in its first form: My phone doesn't work.",
-     "ru": "*-s* уже есть в *doesn't*, поэтому глагол в первой форме: *My phone doesn't work.*",
-     "uz": "*-s* *doesn't* ning ichida bor, shuning uchun feʼl birinchi shaklda: *My phone doesn't work.*"
-    }
+     "en": "Doesn't already has the -s, so the verb stays in its first form: My phone doesn't have a good camera.",
+     "ru": "*-s* уже есть в *doesn't*, поэтому глагол в первой форме: *My phone doesn't have a good camera.*",
+     "uz": "*-s* *doesn't* ning ichida bor, shuning uchun feʼl birinchi shaklda: *My phone doesn't have a good camera.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -7455,7 +7494,7 @@
     "type": "gap_fill",
     "family": "practice.present-questions.order",
     "difficulty": 1,
-    "stimulus": "When ___ (you / get) up? — At seven.",
+    "stimulus": "When ___ (you / get) up on Sundays? — Usually at ten.",
     "answer": "do you get",
     "accepted": [
      "do you get"
@@ -7480,31 +7519,32 @@
      "uz": "*do* yoki *does* ni egadan oldin qoʻying. Feʼl qaysi shaklda?"
     },
     "why": {
-     "en": "Do or does, then the person, then the first form of the verb: When do you get up?",
-     "ru": "Сначала *do* или *does*, потом подлежащее, потом первая форма глагола: *When do you get up?*",
-     "uz": "Avval *do* yoki *does*, keyin ega, keyin feʼlning birinchi shakli: *When do you get up?*"
-    }
+     "en": "Do or does, then the person, then the first form of the verb: When do you get up on Sundays?",
+     "ru": "Сначала *do* или *does*, потом подлежащее, потом первая форма глагола: *When do you get up on Sundays?*",
+     "uz": "Avval *do* yoki *does*, keyin ega, keyin feʼlning birinchi shakli: *When do you get up on Sundays?*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.present-questions.order",
     "difficulty": 2,
-    "stimulus": "How much ___ (this jacket / cost)? — Five hundred thousand soums.",
-    "answer": "does this jacket cost",
+    "stimulus": "I like this jacket. How much ___ (it / cost)? — Five hundred thousand soums.",
+    "answer": "does it cost",
     "accepted": [
-     "does this jacket cost"
+     "does it cost"
     ],
     "expected_wrong": [
      {
-      "pattern": "this jacket costs",
+      "pattern": "it costs",
       "misconception": "en.mis.present.no-do"
      },
      {
-      "pattern": "do this jacket cost",
+      "pattern": "do it cost",
       "misconception": "en.mis.present.do-does-person"
      },
      {
-      "pattern": "does this jacket costs",
+      "pattern": "does it costs",
       "misconception": "en.mis.present.s-after-does"
      }
     ],
@@ -7514,10 +7554,11 @@
      "uz": "*do* yoki *does* ni egadan oldin qoʻying. Feʼl qaysi shaklda?"
     },
     "why": {
-     "en": "Do or does, then the person, then the first form of the verb: How much does this jacket cost?",
-     "ru": "Сначала *do* или *does*, потом подлежащее, потом первая форма глагола: *How much does this jacket cost?*",
-     "uz": "Avval *do* yoki *does*, keyin ega, keyin feʼlning birinchi shakli: *How much does this jacket cost?*"
-    }
+     "en": "Do or does, then the person, then the first form of the verb: How much does it cost?",
+     "ru": "Сначала *do* или *does*, потом подлежащее, потом первая форма глагола: *How much does it cost?*",
+     "uz": "Avval *do* yoki *does*, keyin ega, keyin feʼlning birinchi shakli: *How much does it cost?*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -7557,7 +7598,7 @@
     "type": "gap_fill",
     "family": "practice.present-questions.order",
     "difficulty": 3,
-    "stimulus": "Why ___ (your teacher / give) so much homework? — Because we have an exam.",
+    "stimulus": "Why ___ (your teacher / give) so much homework every week? — Because we have a lot of exams.",
     "answer": "does your teacher give",
     "accepted": [
      "does your teacher give"
@@ -7582,31 +7623,32 @@
      "uz": "*do* yoki *does* ni egadan oldin qoʻying. Feʼl qaysi shaklda?"
     },
     "why": {
-     "en": "Do or does, then the person, then the first form of the verb: Why does your teacher give so much homework?",
-     "ru": "Сначала *do* или *does*, потом подлежащее, потом первая форма глагола: *Why does your teacher give so much homework?*",
-     "uz": "Avval *do* yoki *does*, keyin ega, keyin feʼlning birinchi shakli: *Why does your teacher give so much homework?*"
-    }
+     "en": "Do or does, then the person, then the first form of the verb: Why does your teacher give so much homework every week?",
+     "ru": "Сначала *do* или *does*, потом подлежащее, потом первая форма глагола: *Why does your teacher give so much homework every week?*",
+     "uz": "Avval *do* yoki *does*, keyin ega, keyin feʼlning birinchi shakli: *Why does your teacher give so much homework every week?*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.present-questions.answer",
     "difficulty": 2,
-    "stimulus": "Where ___ (Aziz / study)? — At the medical institute.",
-    "answer": "does Aziz study",
+    "stimulus": "What time ___ (Aziz / finish) work every day? — At six.",
+    "answer": "does Aziz finish",
     "accepted": [
-     "does Aziz study"
+     "does Aziz finish"
     ],
     "expected_wrong": [
      {
-      "pattern": "Aziz studies",
+      "pattern": "Aziz finishes",
       "misconception": "en.mis.present.no-do"
      },
      {
-      "pattern": "do Aziz study",
+      "pattern": "do Aziz finish",
       "misconception": "en.mis.present.do-does-person"
      },
      {
-      "pattern": "does Aziz studies",
+      "pattern": "does Aziz finishes",
       "misconception": "en.mis.present.s-after-does"
      }
     ],
@@ -7616,10 +7658,11 @@
      "uz": "Javobni oʻqing. Savol qanday edi?"
     },
     "why": {
-     "en": "The answer shows what we ask about; the order is do or does, person, verb: Where does Aziz study?",
-     "ru": "Ответ показывает, о чём спросили; порядок: *do* или *does*, подлежащее, глагол: *Where does Aziz study?*",
-     "uz": "Javob nima soʻralganini koʻrsatadi; tartib: *do* yoki *does*, ega, feʼl: *Where does Aziz study?*"
-    }
+     "en": "The answer shows what we ask about; the order is do or does, person, verb: What time does Aziz finish work every day?",
+     "ru": "Ответ показывает, о чём спросили; порядок: *do* или *does*, подлежащее, глагол: *What time does Aziz finish work every day?*",
+     "uz": "Javob nima soʻralganini koʻrsatadi; tartib: *do* yoki *does*, ega, feʼl: *What time does Aziz finish work every day?*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -7659,22 +7702,22 @@
     "type": "gap_fill",
     "family": "practice.present-questions.answer",
     "difficulty": 3,
-    "stimulus": "Who ___ (they / live) with? — With their aunt.",
-    "answer": "do they live",
+    "stimulus": "What ___ (cats / eat)? — Fish and meat.",
+    "answer": "do cats eat",
     "accepted": [
-     "do they live"
+     "do cats eat"
     ],
     "expected_wrong": [
      {
-      "pattern": "they live",
+      "pattern": "cats eat",
       "misconception": "en.mis.present.no-do"
      },
      {
-      "pattern": "does they live",
+      "pattern": "does cats eat",
       "misconception": "en.mis.present.do-does-person"
      },
      {
-      "pattern": "are they live",
+      "pattern": "are cats eat",
       "misconception": "en.mis.present.be-in-do-question"
      }
     ],
@@ -7684,10 +7727,11 @@
      "uz": "Javobni oʻqing. Savol qanday edi?"
     },
     "why": {
-     "en": "The answer shows what we ask about; the order is do or does, person, verb: Who do they live with?",
-     "ru": "Ответ показывает, о чём спросили; порядок: *do* или *does*, подлежащее, глагол: *Who do they live with?*",
-     "uz": "Javob nima soʻralganini koʻrsatadi; tartib: *do* yoki *does*, ega, feʼl: *Who do they live with?*"
-    }
+     "en": "The answer shows what we ask about; the order is do or does, person, verb: What do cats eat?",
+     "ru": "Ответ показывает, о чём спросили; порядок: *do* или *does*, подлежащее, глагол: *What do cats eat?*",
+     "uz": "Javob nima soʻralganini koʻrsatadi; tartib: *do* yoki *does*, ega, feʼl: *What do cats eat?*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -8208,7 +8252,7 @@
     "type": "gap_fill",
     "family": "practice.continuous-affirmative.form",
     "difficulty": 2,
-    "stimulus": "The children ___ (do) their homework in their room.",
+    "stimulus": "Be quiet, please. The children ___ (do) their homework.",
     "answer": "are doing",
     "accepted": [
      "are doing"
@@ -8237,35 +8281,40 @@
      "uz": "Bu hozir boʻlyapti. Shakl qaysi ikki qismdan iborat?"
     },
     "why": {
-     "en": "It is happening now: am, is or are and the verb with -ing. The children are doing their homework in their room.",
-     "ru": "Это происходит сейчас: *am, is* или *are* и глагол с *-ing*. *The children are doing their homework in their room.*",
-     "uz": "Bu hozir boʻlyapti: *am, is* yoki *are* va *-ing* li feʼl. *The children are doing their homework in their room.*"
-    }
+     "en": "It is happening now: am, is or are and the verb with -ing. The children are doing their homework.",
+     "ru": "Это происходит сейчас: *am, is* или *are* и глагол с *-ing*. *The children are doing their homework.*",
+     "uz": "Bu hozir boʻlyapti: *am, is* yoki *are* va *-ing* li feʼl. *The children are doing their homework.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.continuous-affirmative.form",
     "difficulty": 2,
-    "stimulus": "Why is it so cold? — Because Aziz ___ (open) all the windows.",
-    "answer": "is opening",
+    "stimulus": "Why is it so noisy? — Because Aziz ___ (move) the furniture.",
+    "answer": "is moving",
     "accepted": [
-     "is opening"
+     "is moving"
     ],
     "expected_wrong": [
      {
-      "pattern": "is open",
+      "pattern": "is move",
       "misconception": "en.mis.continuous.missing-ing"
      },
      {
-      "pattern": "opening",
+      "pattern": "moving",
       "misconception": "en.mis.present.bare-ing-without-be"
      },
      {
-      "pattern": "are opening",
+      "pattern": "are moving",
       "misconception": "en.mis.be.wrong-person"
      },
      {
-      "pattern": "opens",
+      "pattern": "is moveing",
+      "misconception": "en.mis.continuous.ing-spelling"
+     },
+     {
+      "pattern": "moves",
       "misconception": "en.mis.continuous.simple-for-now"
      }
     ],
@@ -8275,10 +8324,11 @@
      "uz": "Bu hozir boʻlyapti. Shakl qaysi ikki qismdan iborat?"
     },
     "why": {
-     "en": "It is happening now: am, is or are and the verb with -ing. Because Aziz is opening all the windows.",
-     "ru": "Это происходит сейчас: *am, is* или *are* и глагол с *-ing*. *Because Aziz is opening all the windows.*",
-     "uz": "Bu hozir boʻlyapti: *am, is* yoki *are* va *-ing* li feʼl. *Because Aziz is opening all the windows.*"
-    }
+     "en": "It is happening now: am, is or are and the verb with -ing. Because Aziz is moving the furniture.",
+     "ru": "Это происходит сейчас: *am, is* или *are* и глагол с *-ing*. *Because Aziz is moving the furniture.*",
+     "uz": "Bu hozir boʻlyapti: *am, is* yoki *are* va *-ing* li feʼl. *Because Aziz is moving the furniture.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -8897,26 +8947,26 @@
     "type": "gap_fill",
     "family": "practice.continuous-questions.be",
     "difficulty": 1,
-    "stimulus": "___ (you / use) this chair? — No, take it.",
-    "answer": "Are you using",
+    "stimulus": "Excuse me, ___ (you / use) this chair? — No, take it.",
+    "answer": "are you using",
     "accepted": [
-     "Are you using"
+     "are you using"
     ],
     "expected_wrong": [
      {
-      "pattern": "You are using",
+      "pattern": "you are using",
       "misconception": "en.mis.question.word-order"
      },
      {
-      "pattern": "Are you use",
+      "pattern": "are you use",
       "misconception": "en.mis.continuous.missing-ing"
      },
      {
-      "pattern": "Do you using",
+      "pattern": "do you using",
       "misconception": "en.mis.be.do-support-question"
      },
      {
-      "pattern": "Is you using",
+      "pattern": "is you using",
       "misconception": "en.mis.be.wrong-person"
      }
     ],
@@ -8926,10 +8976,11 @@
      "uz": "Feʼl *-ing* bilan tugagan. Unga qaysi yordamchi kerak, *do* mi yoki *be* mi?"
     },
     "why": {
-     "en": "With -ing the question is made with am, is or are: Are you using this chair?",
-     "ru": "С *-ing* вопрос строят *am, is* или *are*: *Are you using this chair?*",
-     "uz": "*-ing* bilan savolni *am, is* yoki *are* yasaydi: *Are you using this chair?*"
-    }
+     "en": "With -ing the question is made with am, is or are: Excuse me, are you using this chair?",
+     "ru": "С *-ing* вопрос строят *am, is* или *are*: *Excuse me, are you using this chair?*",
+     "uz": "*-ing* bilan savolni *am, is* yoki *are* yasaydi: *Excuse me, are you using this chair?*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -8973,26 +9024,26 @@
     "type": "gap_fill",
     "family": "practice.continuous-questions.be",
     "difficulty": 2,
-    "stimulus": "___ (I / speak) too fast? — No, I understand you.",
-    "answer": "Am I speaking",
+    "stimulus": "___ (I / sit) in your seat? — No, that one is mine.",
+    "answer": "Am I sitting",
     "accepted": [
-     "Am I speaking"
+     "Am I sitting"
     ],
     "expected_wrong": [
      {
-      "pattern": "I am speaking",
+      "pattern": "I am sitting",
       "misconception": "en.mis.question.word-order"
      },
      {
-      "pattern": "Am I speak",
+      "pattern": "Am I sit",
       "misconception": "en.mis.continuous.missing-ing"
      },
      {
-      "pattern": "Do I speaking",
+      "pattern": "Do I sitting",
       "misconception": "en.mis.be.do-support-question"
      },
      {
-      "pattern": "Is I speaking",
+      "pattern": "Is I sitting",
       "misconception": "en.mis.be.wrong-person"
      }
     ],
@@ -9002,16 +9053,17 @@
      "uz": "Feʼl *-ing* bilan tugagan. Unga qaysi yordamchi kerak, *do* mi yoki *be* mi?"
     },
     "why": {
-     "en": "With -ing the question is made with am, is or are: Am I speaking too fast?",
-     "ru": "С *-ing* вопрос строят *am, is* или *are*: *Am I speaking too fast?*",
-     "uz": "*-ing* bilan savolni *am, is* yoki *are* yasaydi: *Am I speaking too fast?*"
-    }
+     "en": "With -ing the question is made with am, is or are: Am I sitting in your seat?",
+     "ru": "С *-ing* вопрос строят *am, is* или *are*: *Am I sitting in your seat?*",
+     "uz": "*-ing* bilan savolni *am, is* yoki *are* yasaydi: *Am I sitting in your seat?*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.continuous-questions.order",
     "difficulty": 1,
-    "stimulus": "What ___ (you / look) for? — My keys.",
+    "stimulus": "What ___ (you / look) for? — My keys. I can't find them.",
     "answer": "are you looking",
     "accepted": [
      "are you looking"
@@ -9043,32 +9095,33 @@
      "en": "First am, is or are, then the person, then the verb with -ing: What are you looking for?",
      "ru": "Сначала *am, is* или *are*, потом подлежащее, потом глагол с *-ing*: *What are you looking for?*",
      "uz": "Avval *am, is* yoki *are*, keyin ega, keyin *-ing* li feʼl: *What are you looking for?*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.continuous-questions.order",
     "difficulty": 2,
-    "stimulus": "Where ___ (that bus / go)? — To the airport.",
-    "answer": "is that bus going",
+    "stimulus": "Where ___ (you / go)? — To the shop. Do you need anything?",
+    "answer": "are you going",
     "accepted": [
-     "is that bus going"
+     "are you going"
     ],
     "expected_wrong": [
      {
-      "pattern": "that bus is going",
+      "pattern": "you are going",
       "misconception": "en.mis.question.word-order"
      },
      {
-      "pattern": "is that bus go",
+      "pattern": "are you go",
       "misconception": "en.mis.continuous.missing-ing"
      },
      {
-      "pattern": "does that bus going",
+      "pattern": "do you going",
       "misconception": "en.mis.be.do-support-question"
      },
      {
-      "pattern": "are that bus going",
+      "pattern": "is you going",
       "misconception": "en.mis.be.wrong-person"
      }
     ],
@@ -9078,16 +9131,17 @@
      "uz": "*Am, is* yoki *are* egadan oldin turadi. Feʼl nima bilan tugaydi?"
     },
     "why": {
-     "en": "First am, is or are, then the person, then the verb with -ing: Where is that bus going?",
-     "ru": "Сначала *am, is* или *are*, потом подлежащее, потом глагол с *-ing*: *Where is that bus going?*",
-     "uz": "Avval *am, is* yoki *are*, keyin ega, keyin *-ing* li feʼl: *Where is that bus going?*"
-    }
+     "en": "First am, is or are, then the person, then the verb with -ing: Where are you going?",
+     "ru": "Сначала *am, is* или *are*, потом подлежащее, потом глагол с *-ing*: *Where are you going?*",
+     "uz": "Avval *am, is* yoki *are*, keyin ega, keyin *-ing* li feʼl: *Where are you going?*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.continuous-questions.order",
     "difficulty": 2,
-    "stimulus": "Why ___ (Timur / wear) a suit? — He has an interview.",
+    "stimulus": "Why ___ (Timur / wear) a suit today? — He has an interview.",
     "answer": "is Timur wearing",
     "accepted": [
      "is Timur wearing"
@@ -9116,16 +9170,17 @@
      "uz": "*Am, is* yoki *are* egadan oldin turadi. Feʼl nima bilan tugaydi?"
     },
     "why": {
-     "en": "First am, is or are, then the person, then the verb with -ing: Why is Timur wearing a suit?",
-     "ru": "Сначала *am, is* или *are*, потом подлежащее, потом глагол с *-ing*: *Why is Timur wearing a suit?*",
-     "uz": "Avval *am, is* yoki *are*, keyin ega, keyin *-ing* li feʼl: *Why is Timur wearing a suit?*"
-    }
+     "en": "First am, is or are, then the person, then the verb with -ing: Why is Timur wearing a suit today?",
+     "ru": "Сначала *am, is* или *are*, потом подлежащее, потом глагол с *-ing*: *Why is Timur wearing a suit today?*",
+     "uz": "Avval *am, is* yoki *are*, keyin ega, keyin *-ing* li feʼl: *Why is Timur wearing a suit today?*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.continuous-questions.order",
     "difficulty": 2,
-    "stimulus": "What ___ (they / build) here? — A new school.",
+    "stimulus": "What ___ (they / build) over there? — A new school. It isn't ready yet.",
     "answer": "are they building",
     "accepted": [
      "are they building"
@@ -9154,16 +9209,17 @@
      "uz": "*Am, is* yoki *are* egadan oldin turadi. Feʼl nima bilan tugaydi?"
     },
     "why": {
-     "en": "First am, is or are, then the person, then the verb with -ing: What are they building here?",
-     "ru": "Сначала *am, is* или *are*, потом подлежащее, потом глагол с *-ing*: *What are they building here?*",
-     "uz": "Avval *am, is* yoki *are*, keyin ega, keyin *-ing* li feʼl: *What are they building here?*"
-    }
+     "en": "First am, is or are, then the person, then the verb with -ing: What are they building over there?",
+     "ru": "Сначала *am, is* или *are*, потом подлежащее, потом глагол с *-ing*: *What are they building over there?*",
+     "uz": "Avval *am, is* yoki *are*, keyin ega, keyin *-ing* li feʼl: *What are they building over there?*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.continuous-questions.order",
     "difficulty": 3,
-    "stimulus": "___ (your sister / sit) next to the window? — No, that's my cousin.",
+    "stimulus": "Look! ___ (your sister / sit) next to the window? — No, that's my cousin.",
     "answer": "Is your sister sitting",
     "accepted": [
      "Is your sister sitting"
@@ -9195,13 +9251,14 @@
      "en": "First am, is or are, then the person, then the verb with -ing: Is your sister sitting next to the window?",
      "ru": "Сначала *am, is* или *are*, потом подлежащее, потом глагол с *-ing*: *Is your sister sitting next to the window?*",
      "uz": "Avval *am, is* yoki *are*, keyin ega, keyin *-ing* li feʼl: *Is your sister sitting next to the window?*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.continuous-questions.answer",
     "difficulty": 1,
-    "stimulus": "What ___ (he / cook)? — Soup.",
+    "stimulus": "What ___ (he / cook) now? — Soup.",
     "answer": "is he cooking",
     "accepted": [
      "is he cooking"
@@ -9230,16 +9287,17 @@
      "uz": "Javobni oʻqing. Hozir nima boʻlyapti?"
     },
     "why": {
-     "en": "The answer is about now, so the question has am, is or are and -ing: What is he cooking?",
-     "ru": "Ответ о том, что сейчас, поэтому в вопросе *am, is* или *are* и *-ing*: *What is he cooking?*",
-     "uz": "Javob hozir haqida, shuning uchun savolda *am, is* yoki *are* va *-ing* bor: *What is he cooking?*"
-    }
+     "en": "The answer is about now, so the question has am, is or are and -ing: What is he cooking now?",
+     "ru": "Ответ о том, что сейчас, поэтому в вопросе *am, is* или *are* и *-ing*: *What is he cooking now?*",
+     "uz": "Javob hozir haqida, shuning uchun savolda *am, is* yoki *are* va *-ing* bor: *What is he cooking now?*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.continuous-questions.answer",
     "difficulty": 2,
-    "stimulus": "Who ___ (you / wait) for? — For Malika.",
+    "stimulus": "Who ___ (you / wait) for? — For Malika. She's late again.",
     "answer": "are you waiting",
     "accepted": [
      "are you waiting"
@@ -9271,13 +9329,14 @@
      "en": "The answer is about now, so the question has am, is or are and -ing: Who are you waiting for?",
      "ru": "Ответ о том, что сейчас, поэтому в вопросе *am, is* или *are* и *-ing*: *Who are you waiting for?*",
      "uz": "Javob hozir haqida, shuning uchun savolda *am, is* yoki *are* va *-ing* bor: *Who are you waiting for?*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.continuous-questions.answer",
     "difficulty": 2,
-    "stimulus": "What ___ (the girls / laugh) at? — A video.",
+    "stimulus": "Listen! What ___ (the girls / laugh) at? — A video.",
     "answer": "are the girls laughing",
     "accepted": [
      "are the girls laughing"
@@ -9309,32 +9368,33 @@
      "en": "The answer is about now, so the question has am, is or are and -ing: What are the girls laughing at?",
      "ru": "Ответ о том, что сейчас, поэтому в вопросе *am, is* или *are* и *-ing*: *What are the girls laughing at?*",
      "uz": "Javob hozir haqida, shuning uchun savolda *am, is* yoki *are* va *-ing* bor: *What are the girls laughing at?*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.continuous-questions.answer",
     "difficulty": 3,
-    "stimulus": "How ___ (your son / feel) today? — Much better, thank you.",
-    "answer": "is your son feeling",
+    "stimulus": "What ___ (your son / do) at the moment? — His homework.",
+    "answer": "is your son doing",
     "accepted": [
-     "is your son feeling"
+     "is your son doing"
     ],
     "expected_wrong": [
      {
-      "pattern": "your son is feeling",
+      "pattern": "your son is doing",
       "misconception": "en.mis.question.word-order"
      },
      {
-      "pattern": "is your son feel",
+      "pattern": "is your son do",
       "misconception": "en.mis.continuous.missing-ing"
      },
      {
-      "pattern": "does your son feeling",
+      "pattern": "does your son doing",
       "misconception": "en.mis.be.do-support-question"
      },
      {
-      "pattern": "are your son feeling",
+      "pattern": "are your son doing",
       "misconception": "en.mis.be.wrong-person"
      }
     ],
@@ -9344,10 +9404,11 @@
      "uz": "Javobni oʻqing. Hozir nima boʻlyapti?"
     },
     "why": {
-     "en": "The answer is about now, so the question has am, is or are and -ing: How is your son feeling today?",
-     "ru": "Ответ о том, что сейчас, поэтому в вопросе *am, is* или *are* и *-ing*: *How is your son feeling today?*",
-     "uz": "Javob hozir haqida, shuning uchun savolda *am, is* yoki *are* va *-ing* bor: *How is your son feeling today?*"
-    }
+     "en": "The answer is about now, so the question has am, is or are and -ing: What is your son doing at the moment?",
+     "ru": "Ответ о том, что сейчас, поэтому в вопросе *am, is* или *are* и *-ing*: *What is your son doing at the moment?*",
+     "uz": "Javob hozir haqida, shuning uchun savolda *am, is* yoki *are* va *-ing* bor: *What is your son doing at the moment?*"
+    },
+    "version": 2
    }
   ]
  },
@@ -9823,7 +9884,7 @@
     "type": "gap_fill",
     "family": "practice.can-ability.form",
     "difficulty": 2,
-    "stimulus": "My little brother ___ (can / count) to a hundred.",
+    "stimulus": "My little brother is only four, but he ___ (can / count) to a hundred.",
     "answer": "can count",
     "accepted": [
      "can count"
@@ -9848,10 +9909,11 @@
      "uz": "*can* dan keyin feʼl qaysi shaklda? *he* va *she* bilan *can* oʻzgaradimi?"
     },
     "why": {
-     "en": "Can is the same for everybody, and the verb after it has no to and no -s: My little brother can count to a hundred.",
-     "ru": "*Can* одинаков для всех, а глагол после него без *to* и без *-s*: *My little brother can count to a hundred.*",
-     "uz": "*Can* hamma uchun bir xil, undan keyingi feʼl *to* va *-s* siz keladi: *My little brother can count to a hundred.*"
-    }
+     "en": "Can is the same for everybody, and the verb after it has no to and no -s: My little brother is only four, but he can count to a hundred.",
+     "ru": "*Can* одинаков для всех, а глагол после него без *to* и без *-s*: *My little brother is only four, but he can count to a hundred.*",
+     "uz": "*Can* hamma uchun bir xil, undan keyingi feʼl *to* va *-s* siz keladi: *My little brother is only four, but he can count to a hundred.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -9896,7 +9958,7 @@
     "type": "gap_fill",
     "family": "practice.can-ability.meaning",
     "difficulty": 2,
-    "stimulus": "Speak louder, please. I ___ (hear) you.",
+    "stimulus": "Speak louder, please. I ___ (can / hear) you.",
     "answer": "can't hear",
     "accepted": [
      "can't hear",
@@ -9925,29 +9987,30 @@
      "en": "The rest of the sentence shows whether it is possible, so can't hear: I can't hear you.",
      "ru": "Остальная фраза показывает, возможно ли это, поэтому *can't hear*: *I can't hear you.*",
      "uz": "Gapning qolgan qismi bu mumkinligini koʻrsatadi, shuning uchun *can't hear*: *I can't hear you.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.can-ability.meaning",
     "difficulty": 2,
-    "stimulus": "The restaurant is full. We ___ (find) a table.",
-    "answer": "can't find",
+    "stimulus": "The restaurant is full. We ___ (can / sit) here.",
+    "answer": "can't sit",
     "accepted": [
-     "can't find",
-     "cannot find"
+     "can't sit",
+     "cannot sit"
     ],
     "expected_wrong": [
      {
-      "pattern": "can't to find",
+      "pattern": "can't to sit",
       "misconception": "en.mis.can.to-infinitive"
      },
      {
-      "pattern": "don't can find",
+      "pattern": "don't can sit",
       "misconception": "en.mis.can.do-support"
      },
      {
-      "pattern": "not can find",
+      "pattern": "not can sit",
       "misconception": "en.mis.can.not-before-can"
      }
     ],
@@ -9957,16 +10020,17 @@
      "uz": "Bu mumkinmi yoki yoʻqmi? Oxirigacha oʻqing."
     },
     "why": {
-     "en": "The rest of the sentence shows whether it is possible, so can't find: We can't find a table.",
-     "ru": "Остальная фраза показывает, возможно ли это, поэтому *can't find*: *We can't find a table.*",
-     "uz": "Gapning qolgan qismi bu mumkinligini koʻrsatadi, shuning uchun *can't find*: *We can't find a table.*"
-    }
+     "en": "The rest of the sentence shows whether it is possible, so can't sit: We can't sit here.",
+     "ru": "Остальная фраза показывает, возможно ли это, поэтому *can't sit*: *We can't sit here.*",
+     "uz": "Gapning qolgan qismi bu mumkinligini koʻrsatadi, shuning uchun *can't sit*: *We can't sit here.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.can-ability.meaning",
     "difficulty": 3,
-    "stimulus": "You don't need a taxi. You ___ (walk) there in five minutes.",
+    "stimulus": "You don't need a taxi. You ___ (can / walk) there in five minutes.",
     "answer": "can walk",
     "accepted": [
      "can walk"
@@ -9994,13 +10058,14 @@
      "en": "The rest of the sentence shows whether it is possible, so can walk: You can walk there in five minutes.",
      "ru": "Остальная фраза показывает, возможно ли это, поэтому *can walk*: *You can walk there in five minutes.*",
      "uz": "Gapning qolgan qismi bu mumkinligini koʻrsatadi, shuning uchun *can walk*: *You can walk there in five minutes.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.can-ability.question",
     "difficulty": 1,
-    "stimulus": "___ (you / ride) a horse? — No, I'm afraid of horses.",
+    "stimulus": "___ (you / can / ride) a horse? — No, I'm afraid of horses.",
     "answer": "Can you ride",
     "accepted": [
      "Can you ride"
@@ -10028,13 +10093,14 @@
      "en": "In a question can goes before the person, without do: Can you ride a horse?",
      "ru": "В вопросе *can* стоит перед подлежащим, без *do*: *Can you ride a horse?*",
      "uz": "Savolda *can* egadan oldin turadi, *do*siz: *Can you ride a horse?*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.can-ability.question",
     "difficulty": 2,
-    "stimulus": "___ (your parents / speak) English? — My mother can.",
+    "stimulus": "___ (your parents / can / speak) English? — My mother can.",
     "answer": "Can your parents speak",
     "accepted": [
      "Can your parents speak"
@@ -10062,13 +10128,14 @@
      "en": "In a question can goes before the person, without do: Can your parents speak English?",
      "ru": "В вопросе *can* стоит перед подлежащим, без *do*: *Can your parents speak English?*",
      "uz": "Savolda *can* egadan oldin turadi, *do*siz: *Can your parents speak English?*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.can-ability.question",
     "difficulty": 2,
-    "stimulus": "How many languages ___ (she / speak)? — Two.",
+    "stimulus": "How many languages ___ (she / can / speak)? — Two.",
     "answer": "can she speak",
     "accepted": [
      "can she speak"
@@ -10096,13 +10163,14 @@
      "en": "In a question can goes before the person, without do: How many languages can she speak?",
      "ru": "В вопросе *can* стоит перед подлежащим, без *do*: *How many languages can she speak?*",
      "uz": "Savolda *can* egadan oldin turadi, *do*siz: *How many languages can she speak?*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.can-ability.question",
     "difficulty": 3,
-    "stimulus": "How far ___ (you / swim)? — About a kilometre.",
+    "stimulus": "How far ___ (you / can / swim)? — About a kilometre.",
     "answer": "can you swim",
     "accepted": [
      "can you swim"
@@ -10130,7 +10198,8 @@
      "en": "In a question can goes before the person, without do: How far can you swim?",
      "ru": "В вопросе *can* стоит перед подлежащим, без *do*: *How far can you swim?*",
      "uz": "Savolda *can* egadan oldin turadi, *do*siz: *How far can you swim?*"
-    }
+    },
+    "version": 2
    }
   ]
  },
@@ -10499,7 +10568,7 @@
     "type": "gap_fill",
     "family": "practice.can-requests.ask",
     "difficulty": 1,
-    "stimulus": "___ (you / help) me with this bag? It's heavy.",
+    "stimulus": "___ (you / can / help) me with this bag? It's heavy.",
     "answer": "Can you help",
     "accepted": [
      "Can you help"
@@ -10531,13 +10600,14 @@
      "en": "Can I…? asks for permission, Can you…? asks for help: Can you help me with this bag?",
      "ru": "*Can I…?* — просим разрешения, *Can you…?* — просим помочь: *Can you help me with this bag?*",
      "uz": "*Can I…?* — ruxsat soʻraymiz, *Can you…?* — yordam soʻraymiz: *Can you help me with this bag?*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.can-requests.ask",
     "difficulty": 1,
-    "stimulus": "___ (I / ask) you a question?",
+    "stimulus": "___ (I / can / ask) you a question?",
     "answer": "Can I ask",
     "accepted": [
      "Can I ask"
@@ -10569,13 +10639,14 @@
      "en": "Can I…? asks for permission, Can you…? asks for help: Can I ask you a question?",
      "ru": "*Can I…?* — просим разрешения, *Can you…?* — просим помочь: *Can I ask you a question?*",
      "uz": "*Can I…?* — ruxsat soʻraymiz, *Can you…?* — yordam soʻraymiz: *Can I ask you a question?*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.can-requests.ask",
     "difficulty": 1,
-    "stimulus": "___ (you / say) that again, please?",
+    "stimulus": "___ (you / can / say) that again, please?",
     "answer": "Can you say",
     "accepted": [
      "Can you say"
@@ -10607,13 +10678,14 @@
      "en": "Can I…? asks for permission, Can you…? asks for help: Can you say that again, please?",
      "ru": "*Can I…?* — просим разрешения, *Can you…?* — просим помочь: *Can you say that again, please?*",
      "uz": "*Can I…?* — ruxsat soʻraymiz, *Can you…?* — yordam soʻraymiz: *Can you say that again, please?*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.can-requests.ask",
     "difficulty": 2,
-    "stimulus": "___ (we / watch) TV now? We've done our homework.",
+    "stimulus": "___ (we / can / watch) TV now? We've done our homework.",
     "answer": "Can we watch",
     "accepted": [
      "Can we watch"
@@ -10645,13 +10717,14 @@
      "en": "Can I…? asks for permission, Can you…? asks for help: Can we watch TV now?",
      "ru": "*Can I…?* — просим разрешения, *Can you…?* — просим помочь: *Can we watch TV now?*",
      "uz": "*Can I…?* — ruxsat soʻraymiz, *Can you…?* — yordam soʻraymiz: *Can we watch TV now?*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.can-requests.ask",
     "difficulty": 2,
-    "stimulus": "___ (I / leave) my coat here? — Yes, of course.",
+    "stimulus": "___ (I / can / leave) my coat here? — Yes, of course.",
     "answer": "Can I leave",
     "accepted": [
      "Can I leave"
@@ -10683,13 +10756,14 @@
      "en": "Can I…? asks for permission, Can you…? asks for help: Can I leave my coat here?",
      "ru": "*Can I…?* — просим разрешения, *Can you…?* — просим помочь: *Can I leave my coat here?*",
      "uz": "*Can I…?* — ruxsat soʻraymiz, *Can you…?* — yordam soʻraymiz: *Can I leave my coat here?*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.can-requests.ask",
     "difficulty": 3,
-    "stimulus": "It's a beautiful dog. ___ (I / touch) him?",
+    "stimulus": "It's a beautiful dog. ___ (I / can / touch) him?",
     "answer": "Can I touch",
     "accepted": [
      "Can I touch"
@@ -10721,7 +10795,8 @@
      "en": "Can I…? asks for permission, Can you…? asks for help: Can I touch him?",
      "ru": "*Can I…?* — просим разрешения, *Can you…?* — просим помочь: *Can I touch him?*",
      "uz": "*Can I…?* — ruxsat soʻraymiz, *Can you…?* — yordam soʻraymiz: *Can I touch him?*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -12324,9 +12399,9 @@
      "uz": "Soʻz *to, for, with* kabi predlogdan keyin turibdi. Bu qaysi shakl?"
     },
     "why": {
-     "en": "After to, for, with, at the form is me, him, her, it, us, them: Your mother is here.",
-     "ru": "После *to, for, with, at* стоят *me, him, her, it, us, them*: *Your mother is here.*",
-     "uz": "*to, for, with, at* dan keyin *me, him, her, it, us, them* keladi: *Your mother is here.*"
+     "en": "After to, for, with, at the form is me, him, her, it, us, them: Give this bag to her.",
+     "ru": "После *to, for, with, at* стоят *me, him, her, it, us, them*: *Give this bag to her.*",
+     "uz": "*to, for, with, at* dan keyin *me, him, her, it, us, them* keladi: *Give this bag to her.*"
     }
    },
    {
@@ -14700,7 +14775,7 @@
     "type": "gap_fill",
     "family": "practice.plural-irregular.verb",
     "difficulty": 2,
-    "stimulus": "These people ___ (be) from Japan.",
+    "stimulus": "These people ___ (be) from Japan. They don't speak English.",
     "answer": "are",
     "accepted": [
      "are"
@@ -14724,13 +14799,14 @@
      "en": "People, children, men are plural, so the verb is plural too: These people are from Japan.",
      "ru": "*People, children, men* — множественное число, и глагол тоже: *These people are from Japan.*",
      "uz": "*People, children, men* — koʻplik, feʼl ham koʻplikda: *These people are from Japan.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.plural-irregular.verb",
     "difficulty": 3,
-    "stimulus": "The men in this photo ___ (be) my uncles.",
+    "stimulus": "The men in this photo ___ (be) my uncles. They live in Samarkand.",
     "answer": "are",
     "accepted": [
      "are"
@@ -14754,7 +14830,8 @@
      "en": "People, children, men are plural, so the verb is plural too: The men in this photo are my uncles.",
      "ru": "*People, children, men* — множественное число, и глагол тоже: *The men in this photo are my uncles.*",
      "uz": "*People, children, men* — koʻplik, feʼl ham koʻplikda: *The men in this photo are my uncles.*"
-    }
+    },
+    "version": 2
    }
   ]
  },
@@ -15557,9 +15634,9 @@
      }
     ],
     "hint": {
-     "en": "Where does the adjective go, before the noun or after it?",
-     "ru": "Где стоит прилагательное, перед существительным или после?",
-     "uz": "Sifat otdan oldin turadimi yoki keyinmi?"
+     "en": "Where does the adjective go, and does it change when there are two or more?",
+     "ru": "Где стоит прилагательное и меняется ли оно во множественном числе?",
+     "uz": "Sifat qayerda turadi va koʻplikda oʻzgaradimi?"
     },
     "why": {
      "en": "The adjective goes before the noun and never takes -s: We live in a small flat.",
@@ -15584,19 +15661,20 @@
      },
      {
       "text": "green eye",
-      "misconception": "en.mis.noun.singular-after-number"
+      "misconception": null
      }
     ],
     "hint": {
-     "en": "Where does the adjective go, before the noun or after it?",
-     "ru": "Где стоит прилагательное, перед существительным или после?",
-     "uz": "Sifat otdan oldin turadimi yoki keyinmi?"
+     "en": "Where does the adjective go, and does it change when there are two or more?",
+     "ru": "Где стоит прилагательное и меняется ли оно во множественном числе?",
+     "uz": "Sifat qayerda turadi va koʻplikda oʻzgaradimi?"
     },
     "why": {
      "en": "The adjective goes before the noun and never takes -s: She has green eyes.",
      "ru": "Прилагательное стоит перед существительным и не получает *-s*: *She has green eyes.*",
      "uz": "Sifat otdan oldin turadi va *-s* olmaydi: *She has green eyes.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "choice",
@@ -15619,9 +15697,9 @@
      }
     ],
     "hint": {
-     "en": "Where does the adjective go, before the noun or after it?",
-     "ru": "Где стоит прилагательное, перед существительным или после?",
-     "uz": "Sifat otdan oldin turadimi yoki keyinmi?"
+     "en": "Where does the adjective go, and does it change when there are two or more?",
+     "ru": "Где стоит прилагательное и меняется ли оно во множественном числе?",
+     "uz": "Sifat qayerda turadi va koʻplikda oʻzgaradimi?"
     },
     "why": {
      "en": "The adjective goes before the noun and never takes -s: It was a very long day.",
@@ -15634,31 +15712,32 @@
     "family": "practice.adjective-position.before",
     "difficulty": 2,
     "stimulus": "I like ___.",
-    "answer": "old films",
+    "answer": "old songs",
     "options": [
      {
-      "text": "films old",
+      "text": "songs old",
       "misconception": "en.mis.adjective.after-noun"
      },
      {
-      "text": "olds films",
+      "text": "olds songs",
       "misconception": "en.mis.adjective.plural-s"
      },
      {
-      "text": "old film",
-      "misconception": "en.mis.noun.singular-after-number"
+      "text": "old song",
+      "misconception": null
      }
     ],
     "hint": {
-     "en": "Where does the adjective go, before the noun or after it?",
-     "ru": "Где стоит прилагательное, перед существительным или после?",
-     "uz": "Sifat otdan oldin turadimi yoki keyinmi?"
+     "en": "Where does the adjective go, and does it change when there are two or more?",
+     "ru": "Где стоит прилагательное и меняется ли оно во множественном числе?",
+     "uz": "Sifat qayerda turadi va koʻplikda oʻzgaradimi?"
     },
     "why": {
-     "en": "The adjective goes before the noun and never takes -s: I like old films.",
-     "ru": "Прилагательное стоит перед существительным и не получает *-s*: *I like old films.*",
-     "uz": "Sifat otdan oldin turadi va *-s* olmaydi: *I like old films.*"
-    }
+     "en": "The adjective goes before the noun and never takes -s: I like old songs.",
+     "ru": "Прилагательное стоит перед существительным и не получает *-s*: *I like old songs.*",
+     "uz": "Sifat otdan oldin turadi va *-s* olmaydi: *I like old songs.*"
+    },
+    "version": 2
    },
    {
     "type": "choice",
@@ -15686,9 +15765,9 @@
      "uz": "Sifatdan keyin ot yoʻq. Uni ega bilan nima bogʻlaydi?"
     },
     "why": {
-     "en": "Without a noun the adjective comes after be: Your hands are cold.",
-     "ru": "Без существительного прилагательное стоит после *be*: *Your hands are cold.*",
-     "uz": "Ot boʻlmasa, sifat *be* dan keyin turadi: *Your hands are cold.*"
+     "en": "With no noun after it, the adjective follows be: Your hands are cold.",
+     "ru": "Если после прилагательного нет существительного, оно стоит после *be*: *Your hands are cold.*",
+     "uz": "Sifatdan keyin ot kelmasa, sifat *be* dan keyin turadi: *Your hands are cold.*"
     }
    },
    {
@@ -15717,9 +15796,9 @@
      "uz": "Sifatdan keyin ot yoʻq. Uni ega bilan nima bogʻlaydi?"
     },
     "why": {
-     "en": "Without a noun the adjective comes after be: The questions in the test were difficult.",
-     "ru": "Без существительного прилагательное стоит после *be*: *The questions in the test were difficult.*",
-     "uz": "Ot boʻlmasa, sifat *be* dan keyin turadi: *The questions in the test were difficult.*"
+     "en": "With no noun after it, the adjective follows be: The questions in the test were difficult.",
+     "ru": "Если после прилагательного нет существительного, оно стоит после *be*: *The questions in the test were difficult.*",
+     "uz": "Sifatdan keyin ot kelmasa, sifat *be* dan keyin turadi: *The questions in the test were difficult.*"
     }
    },
    {
@@ -15743,9 +15822,9 @@
      }
     ],
     "hint": {
-     "en": "Where does the adjective go, before the noun or after it?",
-     "ru": "Где стоит прилагательное, перед существительным или после?",
-     "uz": "Sifat otdan oldin turadimi yoki keyinmi?"
+     "en": "Where does the adjective go, and does it change when there are two or more?",
+     "ru": "Где стоит прилагательное и меняется ли оно во множественном числе?",
+     "uz": "Sifat qayerda turadi va koʻplikda oʻzgaradimi?"
     },
     "why": {
      "en": "The adjective goes before the noun and never takes -s: Can I have a clean glass, please?",
@@ -15757,32 +15836,33 @@
     "type": "choice",
     "family": "practice.adjective-position.before",
     "difficulty": 3,
-    "stimulus": "They're selling ___ in this shop.",
-    "answer": "cheap winter coats",
+    "stimulus": "We need ___ for the children.",
+    "answer": "warm winter coats",
     "options": [
      {
-      "text": "winter coats cheap",
+      "text": "winter coats warm",
       "misconception": "en.mis.adjective.after-noun"
      },
      {
-      "text": "cheaps winter coats",
+      "text": "warms winter coats",
       "misconception": "en.mis.adjective.plural-s"
      },
      {
-      "text": "cheap winter coat",
-      "misconception": "en.mis.noun.singular-after-number"
+      "text": "warm winter coat",
+      "misconception": null
      }
     ],
     "hint": {
-     "en": "Where does the adjective go, before the noun or after it?",
-     "ru": "Где стоит прилагательное, перед существительным или после?",
-     "uz": "Sifat otdan oldin turadimi yoki keyinmi?"
+     "en": "Where does the adjective go, and does it change when there are two or more?",
+     "ru": "Где стоит прилагательное и меняется ли оно во множественном числе?",
+     "uz": "Sifat qayerda turadi va koʻplikda oʻzgaradimi?"
     },
     "why": {
-     "en": "The adjective goes before the noun and never takes -s: They're selling cheap winter coats in this shop.",
-     "ru": "Прилагательное стоит перед существительным и не получает *-s*: *They're selling cheap winter coats in this shop.*",
-     "uz": "Sifat otdan oldin turadi va *-s* olmaydi: *They're selling cheap winter coats in this shop.*"
-    }
+     "en": "The adjective goes before the noun and never takes -s: We need warm winter coats for the children.",
+     "ru": "Прилагательное стоит перед существительным и не получает *-s*: *We need warm winter coats for the children.*",
+     "uz": "Sifat otdan oldin turadi va *-s* olmaydi: *We need warm winter coats for the children.*"
+    },
+    "version": 2
    },
    {
     "type": "find_error",
@@ -15801,9 +15881,9 @@
      }
     ],
     "hint": {
-     "en": "Where does the adjective go, before the noun or after it?",
-     "ru": "Где стоит прилагательное, перед существительным или после?",
-     "uz": "Sifat otdan oldin turadimi yoki keyinmi?"
+     "en": "Where does the adjective go, and does it change when there are two or more?",
+     "ru": "Где стоит прилагательное и меняется ли оно во множественном числе?",
+     "uz": "Sifat qayerda turadi va koʻplikda oʻzgaradimi?"
     },
     "why": {
      "en": "The adjective goes before the noun and never takes -s: My uncle has a red car.",
@@ -15828,9 +15908,9 @@
      }
     ],
     "hint": {
-     "en": "Where does the adjective go, before the noun or after it?",
-     "ru": "Где стоит прилагательное, перед существительным или после?",
-     "uz": "Sifat otdan oldin turadimi yoki keyinmi?"
+     "en": "Where does the adjective go, and does it change when there are two or more?",
+     "ru": "Где стоит прилагательное и меняется ли оно во множественном числе?",
+     "uz": "Sifat qayerda turadi va koʻplikda oʻzgaradimi?"
     },
     "why": {
      "en": "The adjective goes before the noun and never takes -s: There are two big parks in our town.",
@@ -15860,17 +15940,17 @@
      "uz": "Sifatdan keyin ot yoʻq. Uni ega bilan nima bogʻlaydi?"
     },
     "why": {
-     "en": "Without a noun the adjective comes after be: My grandparents are very old, but they walk every day.",
-     "ru": "Без существительного прилагательное стоит после *be*: *My grandparents are very old, but they walk every day.*",
-     "uz": "Ot boʻlmasa, sifat *be* dan keyin turadi: *My grandparents are very old, but they walk every day.*"
+     "en": "With no noun after it, the adjective follows be: My grandparents are very old, but they walk every day.",
+     "ru": "Если после прилагательного нет существительного, оно стоит после *be*: *My grandparents are very old, but they walk every day.*",
+     "uz": "Sifatdan keyin ot kelmasa, sifat *be* dan keyin turadi: *My grandparents are very old, but they walk every day.*"
     }
    },
    {
     "type": "find_error",
     "family": "practice.adjective-position.before",
     "difficulty": 2,
-    "stimulus": "I'm reading a book interesting about animals.",
-    "answer": "book interesting",
+    "stimulus": "I'm reading a book funny about animals.",
+    "answer": "book funny",
     "options": [
      {
       "text": "reading",
@@ -15882,15 +15962,16 @@
      }
     ],
     "hint": {
-     "en": "Where does the adjective go, before the noun or after it?",
-     "ru": "Где стоит прилагательное, перед существительным или после?",
-     "uz": "Sifat otdan oldin turadimi yoki keyinmi?"
+     "en": "Where does the adjective go, and does it change when there are two or more?",
+     "ru": "Где стоит прилагательное и меняется ли оно во множественном числе?",
+     "uz": "Sifat qayerda turadi va koʻplikda oʻzgaradimi?"
     },
     "why": {
-     "en": "The adjective goes before the noun and never takes -s: I'm reading a interesting book about animals.",
-     "ru": "Прилагательное стоит перед существительным и не получает *-s*: *I'm reading a interesting book about animals.*",
-     "uz": "Sifat otdan oldin turadi va *-s* olmaydi: *I'm reading a interesting book about animals.*"
-    }
+     "en": "The adjective goes before the noun and never takes -s: I'm reading a funny book about animals.",
+     "ru": "Прилагательное стоит перед существительным и не получает *-s*: *I'm reading a funny book about animals.*",
+     "uz": "Sifat otdan oldin turadi va *-s* olmaydi: *I'm reading a funny book about animals.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -15912,9 +15993,9 @@
      }
     ],
     "hint": {
-     "en": "Where does the adjective go, before the noun or after it?",
-     "ru": "Где стоит прилагательное, перед существительным или после?",
-     "uz": "Sifat otdan oldin turadimi yoki keyinmi?"
+     "en": "Where does the adjective go, and does it change when there are two or more?",
+     "ru": "Где стоит прилагательное и меняется ли оно во множественном числе?",
+     "uz": "Sifat qayerda turadi va koʻplikda oʻzgaradimi?"
     },
     "why": {
      "en": "The adjective goes before the noun and never takes -s: He's wearing a white shirt.",
@@ -15942,9 +16023,9 @@
      }
     ],
     "hint": {
-     "en": "Where does the adjective go, before the noun or after it?",
-     "ru": "Где стоит прилагательное, перед существительным или после?",
-     "uz": "Sifat otdan oldin turadimi yoki keyinmi?"
+     "en": "Where does the adjective go, and does it change when there are two or more?",
+     "ru": "Где стоит прилагательное и меняется ли оно во множественном числе?",
+     "uz": "Sifat qayerda turadi va koʻplikda oʻzgaradimi?"
     },
     "why": {
      "en": "The adjective goes before the noun and never takes -s: We had a wonderful holiday.",
@@ -15972,9 +16053,9 @@
      }
     ],
     "hint": {
-     "en": "Where does the adjective go, before the noun or after it?",
-     "ru": "Где стоит прилагательное, перед существительным или после?",
-     "uz": "Sifat otdan oldin turadimi yoki keyinmi?"
+     "en": "Where does the adjective go, and does it change when there are two or more?",
+     "ru": "Где стоит прилагательное и меняется ли оно во множественном числе?",
+     "uz": "Sifat qayerda turadi va koʻplikda oʻzgaradimi?"
     },
     "why": {
      "en": "The adjective goes before the noun and never takes -s: They have three small children.",
@@ -15986,31 +16067,32 @@
     "type": "gap_fill",
     "family": "practice.adjective-position.before",
     "difficulty": 2,
-    "stimulus": "I don't drink ___ (coffee / cold).",
-    "answer": "cold coffee",
+    "stimulus": "There's some ___ (milk / cold) in the fridge.",
+    "answer": "cold milk",
     "accepted": [
-     "cold coffee"
+     "cold milk"
     ],
     "expected_wrong": [
      {
-      "pattern": "coffee cold",
+      "pattern": "milk cold",
       "misconception": "en.mis.adjective.after-noun"
      },
      {
-      "pattern": "colds coffee",
+      "pattern": "colds milk",
       "misconception": "en.mis.adjective.plural-s"
      }
     ],
     "hint": {
-     "en": "Where does the adjective go, before the noun or after it?",
-     "ru": "Где стоит прилагательное, перед существительным или после?",
-     "uz": "Sifat otdan oldin turadimi yoki keyinmi?"
+     "en": "Where does the adjective go, and does it change when there are two or more?",
+     "ru": "Где стоит прилагательное и меняется ли оно во множественном числе?",
+     "uz": "Sifat qayerda turadi va koʻplikda oʻzgaradimi?"
     },
     "why": {
-     "en": "The adjective goes before the noun and never takes -s: I don't drink cold coffee.",
-     "ru": "Прилагательное стоит перед существительным и не получает *-s*: *I don't drink cold coffee.*",
-     "uz": "Sifat otdan oldin turadi va *-s* olmaydi: *I don't drink cold coffee.*"
-    }
+     "en": "The adjective goes before the noun and never takes -s: There's some cold milk in the fridge.",
+     "ru": "Прилагательное стоит перед существительным и не получает *-s*: *There's some cold milk in the fridge.*",
+     "uz": "Sifat otdan oldin turadi va *-s* olmaydi: *There's some cold milk in the fridge.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -16032,9 +16114,9 @@
      }
     ],
     "hint": {
-     "en": "Where does the adjective go, before the noun or after it?",
-     "ru": "Где стоит прилагательное, перед существительным или после?",
-     "uz": "Sifat otdan oldin turadimi yoki keyinmi?"
+     "en": "Where does the adjective go, and does it change when there are two or more?",
+     "ru": "Где стоит прилагательное и меняется ли оно во множественном числе?",
+     "uz": "Sifat qayerda turadi va koʻplikda oʻzgaradimi?"
     },
     "why": {
      "en": "The adjective goes before the noun and never takes -s: My sister makes delicious cakes.",
@@ -16062,9 +16144,9 @@
      }
     ],
     "hint": {
-     "en": "Where does the adjective go, before the noun or after it?",
-     "ru": "Где стоит прилагательное, перед существительным или после?",
-     "uz": "Sifat otdan oldin turadimi yoki keyinmi?"
+     "en": "Where does the adjective go, and does it change when there are two or more?",
+     "ru": "Где стоит прилагательное и меняется ли оно во множественном числе?",
+     "uz": "Sifat qayerda turadi va koʻplikda oʻzgaradimi?"
     },
     "why": {
      "en": "The adjective goes before the noun and never takes -s: It's an important question.",
@@ -16076,7 +16158,7 @@
     "type": "gap_fill",
     "family": "practice.adjective-position.before",
     "difficulty": 3,
-    "stimulus": "There are some ___ (new / shops) in our street.",
+    "stimulus": "There are some ___ (shops / new) in our street.",
     "answer": "new shops",
     "accepted": [
      "new shops"
@@ -16089,22 +16171,19 @@
      {
       "pattern": "news shops",
       "misconception": "en.mis.adjective.plural-s"
-     },
-     {
-      "pattern": "new shop",
-      "misconception": "en.mis.noun.singular-after-number"
      }
     ],
     "hint": {
-     "en": "Where does the adjective go, before the noun or after it?",
-     "ru": "Где стоит прилагательное, перед существительным или после?",
-     "uz": "Sifat otdan oldin turadimi yoki keyinmi?"
+     "en": "Where does the adjective go, and does it change when there are two or more?",
+     "ru": "Где стоит прилагательное и меняется ли оно во множественном числе?",
+     "uz": "Sifat qayerda turadi va koʻplikda oʻzgaradimi?"
     },
     "why": {
      "en": "The adjective goes before the noun and never takes -s: There are some new shops in our street.",
      "ru": "Прилагательное стоит перед существительным и не получает *-s*: *There are some new shops in our street.*",
      "uz": "Sifat otdan oldin turadi va *-s* olmaydi: *There are some new shops in our street.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -16131,9 +16210,9 @@
      "uz": "Sifatdan keyin ot yoʻq. Uni ega bilan nima bogʻlaydi?"
     },
     "why": {
-     "en": "Without a noun the adjective comes after be: The soup is hot.",
-     "ru": "Без существительного прилагательное стоит после *be*: *The soup is hot.*",
-     "uz": "Ot boʻlmasa, sifat *be* dan keyin turadi: *The soup is hot.*"
+     "en": "With no noun after it, the adjective follows be: The soup is hot.",
+     "ru": "Если после прилагательного нет существительного, оно стоит после *be*: *The soup is hot.*",
+     "uz": "Sifatdan keyin ot kelmasa, sifat *be* dan keyin turadi: *The soup is hot.*"
     }
    },
    {
@@ -16161,16 +16240,16 @@
      "uz": "Sifatdan keyin ot yoʻq. Uni ega bilan nima bogʻlaydi?"
     },
     "why": {
-     "en": "Without a noun the adjective comes after be: I am thirsty.",
-     "ru": "Без существительного прилагательное стоит после *be*: *I am thirsty.*",
-     "uz": "Ot boʻlmasa, sifat *be* dan keyin turadi: *I am thirsty.*"
+     "en": "With no noun after it, the adjective follows be: I am thirsty.",
+     "ru": "Если после прилагательного нет существительного, оно стоит после *be*: *I am thirsty.*",
+     "uz": "Sifatdan keyin ot kelmasa, sifat *be* dan keyin turadi: *I am thirsty.*"
     }
    },
    {
     "type": "gap_fill",
     "family": "practice.adjective-position.be",
     "difficulty": 2,
-    "stimulus": "These chairs ___ (be / comfortable).",
+    "stimulus": "Sit here. These chairs ___ (be / comfortable).",
     "answer": "are comfortable",
     "accepted": [
      "are comfortable"
@@ -16191,16 +16270,17 @@
      "uz": "Sifatdan keyin ot yoʻq. Uni ega bilan nima bogʻlaydi?"
     },
     "why": {
-     "en": "Without a noun the adjective comes after be: These chairs are comfortable.",
-     "ru": "Без существительного прилагательное стоит после *be*: *These chairs are comfortable.*",
-     "uz": "Ot boʻlmasa, sifat *be* dan keyin turadi: *These chairs are comfortable.*"
-    }
+     "en": "With no noun after it, the adjective follows be: These chairs are comfortable.",
+     "ru": "Если после прилагательного нет существительного, оно стоит после *be*: *These chairs are comfortable.*",
+     "uz": "Sifatdan keyin ot kelmasa, sifat *be* dan keyin turadi: *These chairs are comfortable.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.adjective-position.be",
     "difficulty": 2,
-    "stimulus": "The streets ___ (be / empty) at night.",
+    "stimulus": "It's late now, and the streets ___ (be / empty).",
     "answer": "are empty",
     "accepted": [
      "are empty"
@@ -16221,16 +16301,17 @@
      "uz": "Sifatdan keyin ot yoʻq. Uni ega bilan nima bogʻlaydi?"
     },
     "why": {
-     "en": "Without a noun the adjective comes after be: The streets are empty at night.",
-     "ru": "Без существительного прилагательное стоит после *be*: *The streets are empty at night.*",
-     "uz": "Ot boʻlmasa, sifat *be* dan keyin turadi: *The streets are empty at night.*"
-    }
+     "en": "With no noun after it, the adjective follows be: It's late now, and the streets are empty.",
+     "ru": "Если после прилагательного нет существительного, оно стоит после *be*: *It's late now, and the streets are empty.*",
+     "uz": "Sifatdan keyin ot kelmasa, sifat *be* dan keyin turadi: *It's late now, and the streets are empty.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.adjective-position.be",
     "difficulty": 3,
-    "stimulus": "My brother ___ (be / afraid) of dogs.",
+    "stimulus": "My brother ___ (be / afraid) of dogs. He never touches them.",
     "answer": "is afraid",
     "accepted": [
      "is afraid"
@@ -16251,10 +16332,11 @@
      "uz": "Sifatdan keyin ot yoʻq. Uni ega bilan nima bogʻlaydi?"
     },
     "why": {
-     "en": "Without a noun the adjective comes after be: My brother is afraid of dogs.",
-     "ru": "Без существительного прилагательное стоит после *be*: *My brother is afraid of dogs.*",
-     "uz": "Ot boʻlmasa, sifat *be* dan keyin turadi: *My brother is afraid of dogs.*"
-    }
+     "en": "With no noun after it, the adjective follows be: My brother is afraid of dogs.",
+     "ru": "Если после прилагательного нет существительного, оно стоит после *be*: *My brother is afraid of dogs.*",
+     "uz": "Sifatdan keyin ot kelmasa, sifat *be* dan keyin turadi: *My brother is afraid of dogs.*"
+    },
+    "version": 2
    }
   ]
  },
@@ -17750,14 +17832,14 @@
      }
     ],
     "hint": {
-     "en": "Where do always, often, never go: before the verb or after it?",
-     "ru": "Где стоят *always, often, never*: перед глаголом или после?",
-     "uz": "*always, often, never* feʼldan oldin turadimi yoki keyinmi?"
+     "en": "Where do always, often, never go: before the main verb or after it?",
+     "ru": "Где стоят *always, often, never*: перед основным глаголом или после?",
+     "uz": "*always, often, never* asosiy feʼldan oldin turadimi yoki keyinmi?"
     },
     "why": {
-     "en": "Always, usually, often, sometimes, never go before the verb: I usually have breakfast at seven.",
-     "ru": "*Always, usually, often, sometimes, never* стоят перед глаголом: *I usually have breakfast at seven.*",
-     "uz": "*Always, usually, often, sometimes, never* feʼldan oldin turadi: *I usually have breakfast at seven.*"
+     "en": "Always, usually, often, sometimes, never go before the main verb: I usually have breakfast at seven.",
+     "ru": "*Always, usually, often, sometimes, never* стоят перед основным глаголом: *I usually have breakfast at seven.*",
+     "uz": "*Always, usually, often, sometimes, never* asosiy feʼldan oldin turadi: *I usually have breakfast at seven.*"
     }
    },
    {
@@ -17777,48 +17859,49 @@
      }
     ],
     "hint": {
-     "en": "Where do always, often, never go: before the verb or after it?",
-     "ru": "Где стоят *always, often, never*: перед глаголом или после?",
-     "uz": "*always, often, never* feʼldan oldin turadimi yoki keyinmi?"
+     "en": "Where do always, often, never go: before the main verb or after it?",
+     "ru": "Где стоят *always, often, never*: перед основным глаголом или после?",
+     "uz": "*always, often, never* asosiy feʼldan oldin turadimi yoki keyinmi?"
     },
     "why": {
-     "en": "Always, usually, often, sometimes, never go before the verb: My father often reads the newspaper after lunch.",
-     "ru": "*Always, usually, often, sometimes, never* стоят перед глаголом: *My father often reads the newspaper after lunch.*",
-     "uz": "*Always, usually, often, sometimes, never* feʼldan oldin turadi: *My father often reads the newspaper after lunch.*"
+     "en": "Always, usually, often, sometimes, never go before the main verb: My father often reads the newspaper after lunch.",
+     "ru": "*Always, usually, often, sometimes, never* стоят перед основным глаголом: *My father often reads the newspaper after lunch.*",
+     "uz": "*Always, usually, often, sometimes, never* asosiy feʼldan oldin turadi: *My father often reads the newspaper after lunch.*"
     }
    },
    {
     "type": "choice",
     "family": "practice.adverb-frequency.verb",
     "difficulty": 2,
-    "stimulus": "We ___ to the cinema, about once a month.",
-    "answer": "sometimes go",
+    "stimulus": "We ___ a film in the evening, about once a week.",
+    "answer": "sometimes watch",
     "options": [
      {
-      "text": "go sometimes",
+      "text": "watch sometimes",
       "misconception": "en.mis.adverb.frequency-wrong-verb-position"
      },
      {
-      "text": "sometimes goes",
+      "text": "sometimes watches",
       "misconception": "en.mis.present.overuse-third-person-s"
      }
     ],
     "hint": {
-     "en": "Where do always, often, never go: before the verb or after it?",
-     "ru": "Где стоят *always, often, never*: перед глаголом или после?",
-     "uz": "*always, often, never* feʼldan oldin turadimi yoki keyinmi?"
+     "en": "Where do always, often, never go: before the main verb or after it?",
+     "ru": "Где стоят *always, often, never*: перед основным глаголом или после?",
+     "uz": "*always, often, never* asosiy feʼldan oldin turadimi yoki keyinmi?"
     },
     "why": {
-     "en": "Always, usually, often, sometimes, never go before the verb: We sometimes go to the cinema, about once a month.",
-     "ru": "*Always, usually, often, sometimes, never* стоят перед глаголом: *We sometimes go to the cinema, about once a month.*",
-     "uz": "*Always, usually, often, sometimes, never* feʼldan oldin turadi: *We sometimes go to the cinema, about once a month.*"
-    }
+     "en": "Always, usually, often, sometimes, never go before the main verb: We sometimes watch a film in the evening, about once a week.",
+     "ru": "*Always, usually, often, sometimes, never* стоят перед основным глаголом: *We sometimes watch a film in the evening, about once a week.*",
+     "uz": "*Always, usually, often, sometimes, never* asosiy feʼldan oldin turadi: *We sometimes watch a film in the evening, about once a week.*"
+    },
+    "version": 2
    },
    {
     "type": "choice",
     "family": "practice.adverb-frequency.be",
     "difficulty": 1,
-    "stimulus": "Laylo ___ late. I can't understand it!",
+    "stimulus": "Laylo ___ late, so we don't wait for her.",
     "answer": "is always",
     "options": [
      {
@@ -17831,15 +17914,16 @@
      }
     ],
     "hint": {
-     "en": "The verb is am, is or are. Where does the word go now?",
-     "ru": "Глагол здесь *am, is* или *are*. Где теперь стоит слово?",
-     "uz": "Bu yerda feʼl *am, is* yoki *are*. Endi soʻz qayerda turadi?"
+     "en": "The verb is am, is or are. Does the word go before it or after it?",
+     "ru": "Глагол здесь *am, is* или *are*. Слово стоит перед ним или после?",
+     "uz": "Bu yerda feʼl *am, is* yoki *are*. Soʻz undan oldin turadimi yoki keyinmi?"
     },
     "why": {
-     "en": "With am, is, are the word goes after the verb: Laylo is always late.",
-     "ru": "С *am, is, are* это слово стоит после глагола: *Laylo is always late.*",
-     "uz": "*am, is, are* bilan bu soʻz feʼldan keyin turadi: *Laylo is always late.*"
-    }
+     "en": "With am, is, are the word goes after the verb: Laylo is always late, so we don't wait for her.",
+     "ru": "С *am, is, are* это слово стоит после глагола: *Laylo is always late, so we don't wait for her.*",
+     "uz": "*am, is, are* bilan bu soʻz feʼldan keyin turadi: *Laylo is always late, so we don't wait for her.*"
+    },
+    "version": 2
    },
    {
     "type": "choice",
@@ -17858,9 +17942,9 @@
      }
     ],
     "hint": {
-     "en": "The verb is am, is or are. Where does the word go now?",
-     "ru": "Глагол здесь *am, is* или *are*. Где теперь стоит слово?",
-     "uz": "Bu yerda feʼl *am, is* yoki *are*. Endi soʻz qayerda turadi?"
+     "en": "The verb is am, is or are. Does the word go before it or after it?",
+     "ru": "Глагол здесь *am, is* или *are*. Слово стоит перед ним или после?",
+     "uz": "Bu yerda feʼl *am, is* yoki *are*. Soʻz undan oldin turadimi yoki keyinmi?"
     },
     "why": {
      "en": "With am, is, are the word goes after the verb: The bus is usually full in the morning.",
@@ -17889,9 +17973,9 @@
      }
     ],
     "hint": {
-     "en": "Never already means no. Do we need don't?",
-     "ru": "*Never* уже значит «нет». Нужен ли *don't*?",
-     "uz": "*Never* oʻzi inkor. *don't* kerakmi?"
+     "en": "Never is already negative. Do we need don't or doesn't?",
+     "ru": "*Never* уже отрицание. Нужны ли *don't* или *doesn't*?",
+     "uz": "*Never* oʻzi inkor. *don't* yoki *doesn't* kerakmi?"
     },
     "why": {
      "en": "Never is already negative, so there is no don't or doesn't: I never put sugar in my tea.",
@@ -17920,9 +18004,9 @@
      }
     ],
     "hint": {
-     "en": "Never already means no. Do we need don't?",
-     "ru": "*Never* уже значит «нет». Нужен ли *don't*?",
-     "uz": "*Never* oʻzi inkor. *don't* kerakmi?"
+     "en": "Never is already negative. Do we need don't or doesn't?",
+     "ru": "*Never* уже отрицание. Нужны ли *don't* или *doesn't*?",
+     "uz": "*Never* oʻzi inkor. *don't* yoki *doesn't* kerakmi?"
     },
     "why": {
      "en": "Never is already negative, so there is no don't or doesn't: It never rains in this desert.",
@@ -17943,7 +18027,7 @@
      },
      {
       "text": "aren't never",
-      "misconception": "en.mis.adverb.double-negative-with-never"
+      "misconception": null
      },
      {
       "text": "never",
@@ -17951,15 +18035,16 @@
      }
     ],
     "hint": {
-     "en": "The verb is am, is or are. Where does the word go now?",
-     "ru": "Глагол здесь *am, is* или *are*. Где теперь стоит слово?",
-     "uz": "Bu yerda feʼl *am, is* yoki *are*. Endi soʻz qayerda turadi?"
+     "en": "The verb is am, is or are. Does the word go before it or after it?",
+     "ru": "Глагол здесь *am, is* или *are*. Слово стоит перед ним или после?",
+     "uz": "Bu yerda feʼl *am, is* yoki *are*. Soʻz undan oldin turadimi yoki keyinmi?"
     },
     "why": {
      "en": "With am, is, are the word goes after the verb: Our winters are never very cold.",
      "ru": "С *am, is, are* это слово стоит после глагола: *Our winters are never very cold.*",
      "uz": "*am, is, are* bilan bu soʻz feʼldan keyin turadi: *Our winters are never very cold.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "find_error",
@@ -17978,42 +18063,43 @@
      }
     ],
     "hint": {
-     "en": "Where do always, often, never go: before the verb or after it?",
-     "ru": "Где стоят *always, often, never*: перед глаголом или после?",
-     "uz": "*always, often, never* feʼldan oldin turadimi yoki keyinmi?"
+     "en": "Where do always, often, never go: before the main verb or after it?",
+     "ru": "Где стоят *always, often, never*: перед основным глаголом или после?",
+     "uz": "*always, often, never* asosiy feʼldan oldin turadimi yoki keyinmi?"
     },
     "why": {
-     "en": "Always, usually, often, sometimes, never go before the verb: Sardor often plays computer games.",
-     "ru": "*Always, usually, often, sometimes, never* стоят перед глаголом: *Sardor often plays computer games.*",
-     "uz": "*Always, usually, often, sometimes, never* feʼldan oldin turadi: *Sardor often plays computer games.*"
+     "en": "Always, usually, often, sometimes, never go before the main verb: Sardor often plays computer games.",
+     "ru": "*Always, usually, often, sometimes, never* стоят перед основным глаголом: *Sardor often plays computer games.*",
+     "uz": "*Always, usually, often, sometimes, never* asosiy feʼldan oldin turadi: *Sardor often plays computer games.*"
     }
    },
    {
     "type": "find_error",
     "family": "practice.adverb-frequency.be",
     "difficulty": 1,
-    "stimulus": "My room always is clean.",
+    "stimulus": "Our street always is quiet in the morning.",
     "answer": "always is",
     "options": [
      {
-      "text": "My room",
+      "text": "Our street",
       "misconception": "en.mis.adverb.frequency-before-be"
      },
      {
-      "text": "clean",
+      "text": "quiet",
       "misconception": "en.mis.adverb.frequency-before-be"
      }
     ],
     "hint": {
-     "en": "The verb is am, is or are. Where does the word go now?",
-     "ru": "Глагол здесь *am, is* или *are*. Где теперь стоит слово?",
-     "uz": "Bu yerda feʼl *am, is* yoki *are*. Endi soʻz qayerda turadi?"
+     "en": "The verb is am, is or are. Does the word go before it or after it?",
+     "ru": "Глагол здесь *am, is* или *are*. Слово стоит перед ним или после?",
+     "uz": "Bu yerda feʼl *am, is* yoki *are*. Soʻz undan oldin turadimi yoki keyinmi?"
     },
     "why": {
-     "en": "With am, is, are the word goes after the verb: My room is always clean.",
-     "ru": "С *am, is, are* это слово стоит после глагола: *My room is always clean.*",
-     "uz": "*am, is, are* bilan bu soʻz feʼldan keyin turadi: *My room is always clean.*"
-    }
+     "en": "With am, is, are the word goes after the verb: Our street is always quiet in the morning.",
+     "ru": "С *am, is, are* это слово стоит после глагола: *Our street is always quiet in the morning.*",
+     "uz": "*am, is, are* bilan bu soʻz feʼldan keyin turadi: *Our street is always quiet in the morning.*"
+    },
+    "version": 2
    },
    {
     "type": "find_error",
@@ -18032,9 +18118,9 @@
      }
     ],
     "hint": {
-     "en": "Never already means no. Do we need don't?",
-     "ru": "*Never* уже значит «нет». Нужен ли *don't*?",
-     "uz": "*Never* oʻzi inkor. *don't* kerakmi?"
+     "en": "Never is already negative. Do we need don't or doesn't?",
+     "ru": "*Never* уже отрицание. Нужны ли *don't* или *doesn't*?",
+     "uz": "*Never* oʻzi inkor. *don't* yoki *doesn't* kerakmi?"
     },
     "why": {
      "en": "Never is already negative, so there is no don't or doesn't: They never eat fish.",
@@ -18046,34 +18132,35 @@
     "type": "find_error",
     "family": "practice.adverb-frequency.verb",
     "difficulty": 2,
-    "stimulus": "Do you go usually to school by bus?",
-    "answer": "go usually",
+    "stimulus": "Do you have usually lunch at school?",
+    "answer": "have usually",
     "options": [
      {
-      "text": "to school",
+      "text": "lunch",
       "misconception": "en.mis.adverb.frequency-wrong-verb-position"
      },
      {
-      "text": "by bus",
+      "text": "at school",
       "misconception": "en.mis.adverb.frequency-wrong-verb-position"
      }
     ],
     "hint": {
-     "en": "Where do always, often, never go: before the verb or after it?",
-     "ru": "Где стоят *always, often, never*: перед глаголом или после?",
-     "uz": "*always, often, never* feʼldan oldin turadimi yoki keyinmi?"
+     "en": "Where do always, often, never go: before the main verb or after it?",
+     "ru": "Где стоят *always, often, never*: перед основным глаголом или после?",
+     "uz": "*always, often, never* asosiy feʼldan oldin turadimi yoki keyinmi?"
     },
     "why": {
-     "en": "Always, usually, often, sometimes, never go before the verb: Do you usually go to school by bus?",
-     "ru": "*Always, usually, often, sometimes, never* стоят перед глаголом: *Do you usually go to school by bus?*",
-     "uz": "*Always, usually, often, sometimes, never* feʼldan oldin turadi: *Do you usually go to school by bus?*"
-    }
+     "en": "Always, usually, often, sometimes, never go before the main verb: Do you usually have lunch at school?",
+     "ru": "*Always, usually, often, sometimes, never* стоят перед основным глаголом: *Do you usually have lunch at school?*",
+     "uz": "*Always, usually, often, sometimes, never* asosiy feʼldan oldin turadi: *Do you usually have lunch at school?*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.adverb-frequency.verb",
     "difficulty": 1,
-    "stimulus": "I ___ (always / do) my homework after dinner.",
+    "stimulus": "I ___ (always / do) my homework after dinner. Before dinner I play football.",
     "answer": "always do",
     "accepted": [
      "always do"
@@ -18089,21 +18176,22 @@
      }
     ],
     "hint": {
-     "en": "Where do always, often, never go: before the verb or after it?",
-     "ru": "Где стоят *always, often, never*: перед глаголом или после?",
-     "uz": "*always, often, never* feʼldan oldin turadimi yoki keyinmi?"
+     "en": "Where do always, often, never go: before the main verb or after it?",
+     "ru": "Где стоят *always, often, never*: перед основным глаголом или после?",
+     "uz": "*always, often, never* asosiy feʼldan oldin turadimi yoki keyinmi?"
     },
     "why": {
-     "en": "Always, usually, often, sometimes, never go before the verb: I always do my homework after dinner.",
-     "ru": "*Always, usually, often, sometimes, never* стоят перед глаголом: *I always do my homework after dinner.*",
-     "uz": "*Always, usually, often, sometimes, never* feʼldan oldin turadi: *I always do my homework after dinner.*"
-    }
+     "en": "Always, usually, often, sometimes, never go before the main verb: I always do my homework after dinner.",
+     "ru": "*Always, usually, often, sometimes, never* стоят перед основным глаголом: *I always do my homework after dinner.*",
+     "uz": "*Always, usually, often, sometimes, never* asosiy feʼldan oldin turadi: *I always do my homework after dinner.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.adverb-frequency.verb",
     "difficulty": 1,
-    "stimulus": "She ___ (often / call) me at night.",
+    "stimulus": "She ___ (often / call) me at night. I don't like it.",
     "answer": "often calls",
     "accepted": [
      "often calls"
@@ -18119,21 +18207,22 @@
      }
     ],
     "hint": {
-     "en": "Where do always, often, never go: before the verb or after it?",
-     "ru": "Где стоят *always, often, never*: перед глаголом или после?",
-     "uz": "*always, often, never* feʼldan oldin turadimi yoki keyinmi?"
+     "en": "Where do always, often, never go: before the main verb or after it?",
+     "ru": "Где стоят *always, often, never*: перед основным глаголом или после?",
+     "uz": "*always, often, never* asosiy feʼldan oldin turadimi yoki keyinmi?"
     },
     "why": {
-     "en": "Always, usually, often, sometimes, never go before the verb: She often calls me at night.",
-     "ru": "*Always, usually, often, sometimes, never* стоят перед глаголом: *She often calls me at night.*",
-     "uz": "*Always, usually, often, sometimes, never* feʼldan oldin turadi: *She often calls me at night.*"
-    }
+     "en": "Always, usually, often, sometimes, never go before the main verb: She often calls me at night.",
+     "ru": "*Always, usually, often, sometimes, never* стоят перед основным глаголом: *She often calls me at night.*",
+     "uz": "*Always, usually, often, sometimes, never* asosiy feʼldan oldin turadi: *She often calls me at night.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.adverb-frequency.verb",
     "difficulty": 2,
-    "stimulus": "My parents ___ (usually / drink) tea without milk.",
+    "stimulus": "My parents ___ (usually / drink) tea without milk, but I like it with milk.",
     "answer": "usually drink",
     "accepted": [
      "usually drink"
@@ -18149,21 +18238,22 @@
      }
     ],
     "hint": {
-     "en": "Where do always, often, never go: before the verb or after it?",
-     "ru": "Где стоят *always, often, never*: перед глаголом или после?",
-     "uz": "*always, often, never* feʼldan oldin turadimi yoki keyinmi?"
+     "en": "Where do always, often, never go: before the main verb or after it?",
+     "ru": "Где стоят *always, often, never*: перед основным глаголом или после?",
+     "uz": "*always, often, never* asosiy feʼldan oldin turadimi yoki keyinmi?"
     },
     "why": {
-     "en": "Always, usually, often, sometimes, never go before the verb: My parents usually drink tea without milk.",
-     "ru": "*Always, usually, often, sometimes, never* стоят перед глаголом: *My parents usually drink tea without milk.*",
-     "uz": "*Always, usually, often, sometimes, never* feʼldan oldin turadi: *My parents usually drink tea without milk.*"
-    }
+     "en": "Always, usually, often, sometimes, never go before the main verb: My parents usually drink tea without milk, but I like it with milk.",
+     "ru": "*Always, usually, often, sometimes, never* стоят перед основным глаголом: *My parents usually drink tea without milk, but I like it with milk.*",
+     "uz": "*Always, usually, often, sometimes, never* asosiy feʼldan oldin turadi: *My parents usually drink tea without milk, but I like it with milk.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.adverb-frequency.verb",
     "difficulty": 2,
-    "stimulus": "Timur ___ (sometimes / forget) people's names.",
+    "stimulus": "Timur ___ (sometimes / forget) people's names, so he writes them down.",
     "answer": "sometimes forgets",
     "accepted": [
      "sometimes forgets"
@@ -18179,51 +18269,53 @@
      }
     ],
     "hint": {
-     "en": "Where do always, often, never go: before the verb or after it?",
-     "ru": "Где стоят *always, often, never*: перед глаголом или после?",
-     "uz": "*always, often, never* feʼldan oldin turadimi yoki keyinmi?"
+     "en": "Where do always, often, never go: before the main verb or after it?",
+     "ru": "Где стоят *always, often, never*: перед основным глаголом или после?",
+     "uz": "*always, often, never* asosiy feʼldan oldin turadimi yoki keyinmi?"
     },
     "why": {
-     "en": "Always, usually, often, sometimes, never go before the verb: Timur sometimes forgets people's names.",
-     "ru": "*Always, usually, often, sometimes, never* стоят перед глаголом: *Timur sometimes forgets people's names.*",
-     "uz": "*Always, usually, often, sometimes, never* feʼldan oldin turadi: *Timur sometimes forgets people's names.*"
-    }
+     "en": "Always, usually, often, sometimes, never go before the main verb: Timur sometimes forgets people's names, so he writes them down.",
+     "ru": "*Always, usually, often, sometimes, never* стоят перед основным глаголом: *Timur sometimes forgets people's names, so he writes them down.*",
+     "uz": "*Always, usually, often, sometimes, never* asosiy feʼldan oldin turadi: *Timur sometimes forgets people's names, so he writes them down.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.adverb-frequency.verb",
     "difficulty": 3,
-    "stimulus": "It ___ (often / snow) here in January.",
-    "answer": "often snows",
+    "stimulus": "Winters are long here, and we ___ (often / have) snow in April.",
+    "answer": "often have",
     "accepted": [
-     "often snows"
+     "often have"
     ],
     "expected_wrong": [
      {
-      "pattern": "snows often",
+      "pattern": "have often",
       "misconception": "en.mis.adverb.frequency-wrong-verb-position"
      },
      {
-      "pattern": "often snow",
-      "misconception": "en.mis.present.third-person-s"
+      "pattern": "often has",
+      "misconception": "en.mis.present.overuse-third-person-s"
      }
     ],
     "hint": {
-     "en": "Where do always, often, never go: before the verb or after it?",
-     "ru": "Где стоят *always, often, never*: перед глаголом или после?",
-     "uz": "*always, often, never* feʼldan oldin turadimi yoki keyinmi?"
+     "en": "Where do always, often, never go: before the main verb or after it?",
+     "ru": "Где стоят *always, often, never*: перед основным глаголом или после?",
+     "uz": "*always, often, never* asosiy feʼldan oldin turadimi yoki keyinmi?"
     },
     "why": {
-     "en": "Always, usually, often, sometimes, never go before the verb: It often snows here in January.",
-     "ru": "*Always, usually, often, sometimes, never* стоят перед глаголом: *It often snows here in January.*",
-     "uz": "*Always, usually, often, sometimes, never* feʼldan oldin turadi: *It often snows here in January.*"
-    }
+     "en": "Always, usually, often, sometimes, never go before the main verb: Winters are long here, and we often have snow in April.",
+     "ru": "*Always, usually, often, sometimes, never* стоят перед основным глаголом: *Winters are long here, and we often have snow in April.*",
+     "uz": "*Always, usually, often, sometimes, never* asosiy feʼldan oldin turadi: *Winters are long here, and we often have snow in April.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.adverb-frequency.be",
     "difficulty": 1,
-    "stimulus": "You ___ (be / always) busy!",
+    "stimulus": "When do you rest? You ___ (be / always) busy.",
     "answer": "are always",
     "accepted": [
      "are always"
@@ -18239,21 +18331,22 @@
      }
     ],
     "hint": {
-     "en": "The verb is am, is or are. Where does the word go now?",
-     "ru": "Глагол здесь *am, is* или *are*. Где теперь стоит слово?",
-     "uz": "Bu yerda feʼl *am, is* yoki *are*. Endi soʻz qayerda turadi?"
+     "en": "The verb is am, is or are. Does the word go before it or after it?",
+     "ru": "Глагол здесь *am, is* или *are*. Слово стоит перед ним или после?",
+     "uz": "Bu yerda feʼl *am, is* yoki *are*. Soʻz undan oldin turadimi yoki keyinmi?"
     },
     "why": {
-     "en": "With am, is, are the word goes after the verb: You are always busy!",
-     "ru": "С *am, is, are* это слово стоит после глагола: *You are always busy!*",
-     "uz": "*am, is, are* bilan bu soʻz feʼldan keyin turadi: *You are always busy!*"
-    }
+     "en": "With am, is, are the word goes after the verb: You are always busy.",
+     "ru": "С *am, is, are* это слово стоит после глагола: *You are always busy.*",
+     "uz": "*am, is, are* bilan bu soʻz feʼldan keyin turadi: *You are always busy.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.adverb-frequency.be",
     "difficulty": 1,
-    "stimulus": "He ___ (be / often) at the library after school.",
+    "stimulus": "He ___ (be / often) at the library after school. Look for him there.",
     "answer": "is often",
     "accepted": [
      "is often"
@@ -18269,21 +18362,22 @@
      }
     ],
     "hint": {
-     "en": "The verb is am, is or are. Where does the word go now?",
-     "ru": "Глагол здесь *am, is* или *are*. Где теперь стоит слово?",
-     "uz": "Bu yerda feʼl *am, is* yoki *are*. Endi soʻz qayerda turadi?"
+     "en": "The verb is am, is or are. Does the word go before it or after it?",
+     "ru": "Глагол здесь *am, is* или *are*. Слово стоит перед ним или после?",
+     "uz": "Bu yerda feʼl *am, is* yoki *are*. Soʻz undan oldin turadimi yoki keyinmi?"
     },
     "why": {
      "en": "With am, is, are the word goes after the verb: He is often at the library after school.",
      "ru": "С *am, is, are* это слово стоит после глагола: *He is often at the library after school.*",
      "uz": "*am, is, are* bilan bu soʻz feʼldan keyin turadi: *He is often at the library after school.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.adverb-frequency.be",
     "difficulty": 2,
-    "stimulus": "I ___ (be / usually) tired on Mondays.",
+    "stimulus": "I ___ (be / usually) tired on Mondays, so I go to bed early.",
     "answer": "am usually",
     "accepted": [
      "am usually"
@@ -18299,21 +18393,22 @@
      }
     ],
     "hint": {
-     "en": "The verb is am, is or are. Where does the word go now?",
-     "ru": "Глагол здесь *am, is* или *are*. Где теперь стоит слово?",
-     "uz": "Bu yerda feʼl *am, is* yoki *are*. Endi soʻz qayerda turadi?"
+     "en": "The verb is am, is or are. Does the word go before it or after it?",
+     "ru": "Глагол здесь *am, is* или *are*. Слово стоит перед ним или после?",
+     "uz": "Bu yerda feʼl *am, is* yoki *are*. Soʻz undan oldin turadimi yoki keyinmi?"
     },
     "why": {
-     "en": "With am, is, are the word goes after the verb: I am usually tired on Mondays.",
-     "ru": "С *am, is, are* это слово стоит после глагола: *I am usually tired on Mondays.*",
-     "uz": "*am, is, are* bilan bu soʻz feʼldan keyin turadi: *I am usually tired on Mondays.*"
-    }
+     "en": "With am, is, are the word goes after the verb: I am usually tired on Mondays, so I go to bed early.",
+     "ru": "С *am, is, are* это слово стоит после глагола: *I am usually tired on Mondays, so I go to bed early.*",
+     "uz": "*am, is, are* bilan bu soʻz feʼldan keyin turadi: *I am usually tired on Mondays, so I go to bed early.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.adverb-frequency.be",
     "difficulty": 2,
-    "stimulus": "These buses ___ (be / sometimes) late.",
+    "stimulus": "These buses ___ (be / sometimes) late, so leave early.",
     "answer": "are sometimes",
     "accepted": [
      "are sometimes"
@@ -18329,21 +18424,22 @@
      }
     ],
     "hint": {
-     "en": "The verb is am, is or are. Where does the word go now?",
-     "ru": "Глагол здесь *am, is* или *are*. Где теперь стоит слово?",
-     "uz": "Bu yerda feʼl *am, is* yoki *are*. Endi soʻz qayerda turadi?"
+     "en": "The verb is am, is or are. Does the word go before it or after it?",
+     "ru": "Глагол здесь *am, is* или *are*. Слово стоит перед ним или после?",
+     "uz": "Bu yerda feʼl *am, is* yoki *are*. Soʻz undan oldin turadimi yoki keyinmi?"
     },
     "why": {
-     "en": "With am, is, are the word goes after the verb: These buses are sometimes late.",
-     "ru": "С *am, is, are* это слово стоит после глагола: *These buses are sometimes late.*",
-     "uz": "*am, is, are* bilan bu soʻz feʼldan keyin turadi: *These buses are sometimes late.*"
-    }
+     "en": "With am, is, are the word goes after the verb: These buses are sometimes late, so leave early.",
+     "ru": "С *am, is, are* это слово стоит после глагола: *These buses are sometimes late, so leave early.*",
+     "uz": "*am, is, are* bilan bu soʻz feʼldan keyin turadi: *These buses are sometimes late, so leave early.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.adverb-frequency.never",
     "difficulty": 1,
-    "stimulus": "My brother ___ (never / wash) the dishes.",
+    "stimulus": "My brother ___ (never / wash) the dishes. He doesn't like it.",
     "answer": "never washes",
     "accepted": [
      "never washes"
@@ -18363,21 +18459,22 @@
      }
     ],
     "hint": {
-     "en": "Never already means no. Do we need don't?",
-     "ru": "*Never* уже значит «нет». Нужен ли *don't*?",
-     "uz": "*Never* oʻzi inkor. *don't* kerakmi?"
+     "en": "Never is already negative. Do we need don't or doesn't?",
+     "ru": "*Never* уже отрицание. Нужны ли *don't* или *doesn't*?",
+     "uz": "*Never* oʻzi inkor. *don't* yoki *doesn't* kerakmi?"
     },
     "why": {
      "en": "Never is already negative, so there is no don't or doesn't: My brother never washes the dishes.",
      "ru": "*Never* уже отрицание, поэтому *don't* и *doesn't* не нужны: *My brother never washes the dishes.*",
      "uz": "*Never* oʻzi inkor, shuning uchun *don't* va *doesn't* kerak emas: *My brother never washes the dishes.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.adverb-frequency.never",
     "difficulty": 1,
-    "stimulus": "We ___ (never / watch) TV in the morning.",
+    "stimulus": "We ___ (never / watch) TV in the morning. We don't have time.",
     "answer": "never watch",
     "accepted": [
      "never watch"
@@ -18397,20 +18494,21 @@
      }
     ],
     "hint": {
-     "en": "Never already means no. Do we need don't?",
-     "ru": "*Never* уже значит «нет». Нужен ли *don't*?",
-     "uz": "*Never* oʻzi inkor. *don't* kerakmi?"
+     "en": "Never is already negative. Do we need don't or doesn't?",
+     "ru": "*Never* уже отрицание. Нужны ли *don't* или *doesn't*?",
+     "uz": "*Never* oʻzi inkor. *don't* yoki *doesn't* kerakmi?"
     },
     "why": {
      "en": "Never is already negative, so there is no don't or doesn't: We never watch TV in the morning.",
      "ru": "*Never* уже отрицание, поэтому *don't* и *doesn't* не нужны: *We never watch TV in the morning.*",
      "uz": "*Never* oʻzi inkor, shuning uchun *don't* va *doesn't* kerak emas: *We never watch TV in the morning.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
-    "family": "practice.adverb-frequency.never",
-    "difficulty": 2,
+    "family": "practice.adverb-frequency.be",
+    "difficulty": 3,
     "stimulus": "The shop ___ (be / never) closed. You can buy bread there at any time.",
     "answer": "is never",
     "accepted": [
@@ -18422,23 +18520,19 @@
       "misconception": "en.mis.adverb.frequency-before-be"
      },
      {
-      "pattern": "isn't never",
-      "misconception": "en.mis.adverb.double-negative-with-never"
-     },
-     {
       "pattern": "never",
       "misconception": "en.mis.be.drop-copula"
      }
     ],
     "hint": {
-     "en": "Never already means no. Do we need don't?",
-     "ru": "*Never* уже значит «нет». Нужен ли *don't*?",
-     "uz": "*Never* oʻzi inkor. *don't* kerakmi?"
+     "en": "The verb is am, is or are. Does the word go before it or after it?",
+     "ru": "Глагол здесь *am, is* или *are*. Слово стоит перед ним или после?",
+     "uz": "Bu yerda feʼl *am, is* yoki *are*. Soʻz undan oldin turadimi yoki keyinmi?"
     },
     "why": {
-     "en": "Never is already negative, so there is no don't or doesn't: The shop is never closed.",
-     "ru": "*Never* уже отрицание, поэтому *don't* и *doesn't* не нужны: *The shop is never closed.*",
-     "uz": "*Never* oʻzi inkor, shuning uchun *don't* va *doesn't* kerak emas: *The shop is never closed.*"
+     "en": "With am, is, are the word goes after the verb: The shop is never closed.",
+     "ru": "С *am, is, are* это слово стоит после глагола: *The shop is never closed.*",
+     "uz": "*am, is, are* bilan bu soʻz feʼldan keyin turadi: *The shop is never closed.*"
     }
    }
   ]
@@ -20431,7 +20525,7 @@
     "type": "gap_fill",
     "family": "practice.question-words.answer",
     "difficulty": 2,
-    "stimulus": "___ are you talking to? — My brother.",
+    "stimulus": "___ is that man? — He's my uncle.",
     "answer": "Who",
     "accepted": [
      "Who"
@@ -20457,10 +20551,11 @@
      "uz": "Javobni oʻqing. U odam, joy, vaqt, sabab yoki usul haqidami?"
     },
     "why": {
-     "en": "The answer shows the question word, Who: Who are you talking to?",
-     "ru": "Вопросительное слово видно по ответу, *Who*: *Who are you talking to?*",
-     "uz": "Soʻroq soʻzni javob koʻrsatadi, *Who*: *Who are you talking to?*"
-    }
+     "en": "The answer shows the question word, Who: Who is that man?",
+     "ru": "Вопросительное слово видно по ответу, *Who*: *Who is that man?*",
+     "uz": "Soʻroq soʻzni javob koʻrsatadi, *Who*: *Who is that man?*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -20672,18 +20767,18 @@
     "type": "gap_fill",
     "family": "practice.question-words.order",
     "difficulty": 2,
-    "stimulus": "What ___ (Malika / like)? — Music and dancing.",
-    "answer": "does Malika like",
+    "stimulus": "I want to buy Malika a present. What ___ (she / like)? — Music and dancing.",
+    "answer": "does she like",
     "accepted": [
-     "does Malika like"
+     "does she like"
     ],
     "expected_wrong": [
      {
-      "pattern": "Malika likes",
+      "pattern": "she likes",
       "misconception": "en.mis.question.word-order"
      },
      {
-      "pattern": "Malika does like",
+      "pattern": "she does like",
       "misconception": "en.mis.question.word-order"
      }
     ],
@@ -20693,10 +20788,11 @@
      "uz": "Soʻroq soʻzdan keyin nima keladi: yordamchimi yoki egami?"
     },
     "why": {
-     "en": "Question word, then do, does, is or can, then the person: What does Malika like?",
-     "ru": "Вопросительное слово, потом *do, does, is* или *can*, потом подлежащее: *What does Malika like?*",
-     "uz": "Soʻroq soʻz, keyin *do, does, is* yoki *can*, keyin ega: *What does Malika like?*"
-    }
+     "en": "Question word, then do, does, is or can, then the person: What does she like?",
+     "ru": "Вопросительное слово, потом *do, does, is* или *can*, потом подлежащее: *What does she like?*",
+     "uz": "Soʻroq soʻz, keyin *do, does, is* yoki *can*, keyin ega: *What does she like?*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -21095,7 +21191,7 @@
     "type": "gap_fill",
     "family": "practice.have-has.who",
     "difficulty": 1,
-    "stimulus": "I ___ (have) a headache.",
+    "stimulus": "Be quiet, please. I ___ (have) a headache.",
     "answer": "have",
     "accepted": [
      "have"
@@ -21123,7 +21219,8 @@
      "en": "He, she, it take has, everybody else have: I have a headache.",
      "ru": "С *he, she, it* — *has*, с остальными — *have*: *I have a headache.*",
      "uz": "*he, she, it* bilan — *has*, qolganlari bilan — *have*: *I have a headache.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -21163,7 +21260,7 @@
     "type": "gap_fill",
     "family": "practice.have-has.who",
     "difficulty": 1,
-    "stimulus": "They ___ (have) a shop in the centre.",
+    "stimulus": "They ___ (have) a shop in the centre. It's open every day.",
     "answer": "have",
     "accepted": [
      "have"
@@ -21191,13 +21288,14 @@
      "en": "He, she, it take has, everybody else have: They have a shop in the centre.",
      "ru": "С *he, she, it* — *has*, с остальными — *have*: *They have a shop in the centre.*",
      "uz": "*he, she, it* bilan — *has*, qolganlari bilan — *have*: *They have a shop in the centre.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.have-has.who",
     "difficulty": 2,
-    "stimulus": "Every room in the hotel ___ (have) a balcony.",
+    "stimulus": "It's a good hotel. Every room ___ (have) a balcony.",
     "answer": "has",
     "accepted": [
      "has"
@@ -21222,10 +21320,11 @@
      "uz": "*Have* mi yoki *has* mi? Gap kim haqida?"
     },
     "why": {
-     "en": "He, she, it take has, everybody else have: Every room in the hotel has a balcony.",
-     "ru": "С *he, she, it* — *has*, с остальными — *have*: *Every room in the hotel has a balcony.*",
-     "uz": "*he, she, it* bilan — *has*, qolganlari bilan — *have*: *Every room in the hotel has a balcony.*"
-    }
+     "en": "He, she, it take has, everybody else have: Every room has a balcony.",
+     "ru": "С *he, she, it* — *has*, с остальными — *have*: *Every room has a balcony.*",
+     "uz": "*he, she, it* bilan — *has*, qolganlari bilan — *have*: *Every room has a balcony.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -21265,7 +21364,7 @@
     "type": "gap_fill",
     "family": "practice.have-has.who",
     "difficulty": 3,
-    "stimulus": "One of my friends ___ (have) a horse.",
+    "stimulus": "One of my friends ___ (have) a horse. She rides it every day.",
     "answer": "has",
     "accepted": [
      "has"
@@ -21293,13 +21392,14 @@
      "en": "He, she, it take has, everybody else have: One of my friends has a horse.",
      "ru": "С *he, she, it* — *has*, с остальными — *have*: *One of my friends has a horse.*",
      "uz": "*he, she, it* bilan — *has*, qolganlari bilan — *have*: *One of my friends has a horse.*"
-    }
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
     "family": "practice.have-has.do",
     "difficulty": 1,
-    "stimulus": "We ___ (not / have) any homework today.",
+    "stimulus": "We ___ (not / have) any homework today, so let's go to the park.",
     "answer": "don't have",
     "accepted": [
      "don't have",
@@ -21321,10 +21421,11 @@
      "uz": "Savol va inkorda *do* va *does* yordam beradi. *have* qaysi shaklda?"
     },
     "why": {
-     "en": "After do, does, don't, doesn't it is always have: We don't have any homework today.",
-     "ru": "После *do, does, don't, doesn't* всегда *have*: *We don't have any homework today.*",
-     "uz": "*do, does, don't, doesn't* dan keyin doim *have*: *We don't have any homework today.*"
-    }
+     "en": "After do, does, don't, doesn't it is always have: We don't have any homework today, so let's go to the park.",
+     "ru": "После *do, does, don't, doesn't* всегда *have*: *We don't have any homework today, so let's go to the park.*",
+     "uz": "*do, does, don't, doesn't* dan keyin doim *have*: *We don't have any homework today, so let's go to the park.*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -21429,7 +21530,7 @@
     "type": "gap_fill",
     "family": "practice.have-has.do",
     "difficulty": 2,
-    "stimulus": "How many lessons ___ (you / have) on Monday?",
+    "stimulus": "How many lessons ___ (you / have) on Mondays?",
     "answer": "do you have",
     "accepted": [
      "do you have"
@@ -21450,10 +21551,11 @@
      "uz": "Savol va inkorda *do* va *does* yordam beradi. *have* qaysi shaklda?"
     },
     "why": {
-     "en": "After do, does, don't, doesn't it is always have: How many lessons do you have on Monday?",
-     "ru": "После *do, does, don't, doesn't* всегда *have*: *How many lessons do you have on Monday?*",
-     "uz": "*do, does, don't, doesn't* dan keyin doim *have*: *How many lessons do you have on Monday?*"
-    }
+     "en": "After do, does, don't, doesn't it is always have: How many lessons do you have on Mondays?",
+     "ru": "После *do, does, don't, doesn't* всегда *have*: *How many lessons do you have on Mondays?*",
+     "uz": "*do, does, don't, doesn't* dan keyin doim *have*: *How many lessons do you have on Mondays?*"
+    },
+    "version": 2
    },
    {
     "type": "gap_fill",
@@ -22232,9 +22334,9 @@
      "uz": "Savol kim haqida? Javobda qaysi olmosh kerak?"
     },
     "why": {
-     "en": "In the answer a pronoun stands for the person or thing: Is there any milk?",
-     "ru": "В ответе вместо человека или вещи стоит местоимение: *Is there any milk?*",
-     "uz": "Javobda odam yoki narsa oʻrnida olmosh turadi: *Is there any milk?*"
+     "en": "In the answer a pronoun stands for the person or thing: Yes, there is.",
+     "ru": "В ответе вместо человека или вещи стоит местоимение: *Yes, there is.*",
+     "uz": "Javobda odam yoki narsa oʻrnida olmosh turadi: *Yes, there is.*"
     }
    }
   ]
