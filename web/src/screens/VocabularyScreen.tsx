@@ -153,6 +153,7 @@ export function VocabularyScreen({
           glossUz: custom?.gloss_uz || sense.gloss_uz,
           glossRu: custom?.gloss_ru || sense.gloss_ru,
           examples: allExamples(
+            custom?.context?.text ? [custom.context.text] : [],
             custom?.examples ?? [],
             sense.examples.map((example) => example.text),
             sense.sentences ?? [],
@@ -182,7 +183,10 @@ export function VocabularyScreen({
         definition: record.definition_en,
         glossUz: record.gloss_uz,
         glossRu: record.gloss_ru,
-        examples: allExamples(record.examples),
+        examples: allExamples(
+          record.context?.text ? [record.context.text] : [],
+          record.examples,
+        ),
         forms: [record.lemma],
         collocations: record.collocations,
         ipa: record.ipa ?? "",
@@ -251,6 +255,7 @@ export function VocabularyScreen({
         pos: word.pos,
         level: word.level,
         rank: word.rank,
+        saved: word.custom !== null,
         definition: word.definition,
         gloss: gloss(word, locale),
         examples: word.examples,

@@ -28,6 +28,8 @@ export interface StudyWord {
   /** Empty for a personal word. */
   level: string;
   rank: number;
+  /** The learner added it, for example from an article. */
+  saved?: boolean;
   definition: string;
   /** In the language of the interface; empty in English. */
   gloss: string;
@@ -96,14 +98,17 @@ function levelIndex(level: string): number {
   return (WORD_LEVELS as readonly string[]).indexOf(level);
 }
 
-/** Words never asked, of `level` and then of the levels above it, the most
- * frequent first. */
+/** Words never asked: first those the learner added, of any level, then those
+ * of `level` and of the levels above it, the most frequent first. */
 export function newWords(words: StudyWord[], level: WordLevel): StudyWord[] {
   const from = levelIndex(level);
   return words
-    .filter((word) => !word.recognize && levelIndex(word.level) >= from)
+    .filter(
+      (word) => !word.recognize && (word.saved || levelIndex(word.level) >= from),
+    )
     .sort(
       (a, b) =>
+        Number(b.saved ?? false) - Number(a.saved ?? false) ||
         levelIndex(a.level) - levelIndex(b.level) ||
         a.rank - b.rank ||
         a.id.localeCompare(b.id),
