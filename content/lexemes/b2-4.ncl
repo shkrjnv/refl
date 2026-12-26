@@ -389,7 +389,7 @@ in
           en = "ten years",
           uz = "oʻn yillik",
           ru = "десятилетие",
-          examples = ["The town has changed a lot in the last decade."],
+          examples = ["Two decades ago this was a village."],
           with = ["the past decade", "for decades"],
           us = "ˈdek.eɪd",
         },

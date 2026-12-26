@@ -2119,7 +2119,7 @@ in
           en = "to touch somebody or something hard",
           uz = "urmoq",
           ru = "ударять",
-          examples = ["The ball hit him on the head."],
+          examples = ["The ball hit the window."],
           with = ["hit a ball", "hit somebody"],
           us = "hɪt",
         },
