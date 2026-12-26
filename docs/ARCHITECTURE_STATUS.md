@@ -142,9 +142,10 @@ unless `just book-relock` is run explicitly.
 
 ## 6. Content (`content/`)
 
-- 37 grammar KCs (5 Articles, 32 A1), all live in ru and en, and 30 drafts of
+- 37 grammar KCs (5 Articles, 32 A1), all live in ru and en, and 44 drafts of
   A2 (`content/a2-core/`): seven about the past, 114 tasks, five about the
-  future, 100 tasks, eight about comparison and quantity, 160 tasks, and ten
+  future, 100 tasks, eight about comparison and quantity, 160 tasks, seven about modal verbs, seven about the
+  perfect, 280 tasks, and ten
   that A1 missed, 200 tasks; hidden until reviewed;
   888 new A1 tasks (`content/a1-core/bank/practice-*.ncl`), 24 for each of the
   37 topics, wait for review next to the old ones and will replace them;
@@ -152,8 +153,8 @@ unless `just book-relock` is run explicitly.
   (`explanations-why.ncl`), also hidden until reviewed;
   content-build checks the explanation markup
   (`english-outside-markup`, `markup-unbalanced`).
-- 445 lexemes (A1 58, A2 93, B1 276, B2 18), and 84 more of B1 that wait for
-  review (`b1-3`), with senses, definitions,
+- 445 lexemes (A1 58, A2 93, B1 276, B2 18), and 201 more of B1 and B2 that wait
+  for review (`b1-3`, `b1-4`, `b2-2`), with senses, definitions,
   glosses, examples, collocations and IPA: the words the A1 tasks use most,
   frequent B1 words, and the words of the built-in texts. All are reviewed by
   Claude at the author's request, not yet by a person (docs/02, «Вычитка и

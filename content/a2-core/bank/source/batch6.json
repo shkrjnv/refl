@@ -1,0 +1,4837 @@
+[
+ {
+  "topic": "en.gram.perfect.participle",
+  "group": "perfect-participle",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.perfect.past-for-participle",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.45
+    },
+    "title": {
+     "en": "Second form instead of the third",
+     "ru": "Вторая форма вместо третьей",
+     "uz": "Uchinchi shakl oʻrnida ikkinchi"
+    },
+    "micro": {
+     "en": "After *have, has, had* comes the third form: *gone*, not *went*.",
+     "ru": "После *have, has, had* нужна третья форма: *gone*, а не *went*.",
+     "uz": "*Have, has, had* dan keyin uchinchi shakl kerak: *went* emas, *gone*."
+    },
+    "affects": [
+     "en.gram.perfect.participle",
+     "en.gram.perfect.experience",
+     "en.gram.perfect.result",
+     "en.gram.perfect.for-since",
+     "en.gram.perfect.or-past",
+     "en.gram.perfect.past-perfect"
+    ]
+   },
+   {
+    "id": "en.mis.perfect.base-for-participle",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.25
+    },
+    "title": {
+     "en": "First form instead of the third",
+     "ru": "Первая форма вместо третьей",
+     "uz": "Uchinchi shakl oʻrnida birinchi"
+    },
+    "micro": {
+     "en": "After *have, has, had* the first form is not enough: *have **seen***, *have **finished***.",
+     "ru": "После *have, has, had* первой формы мало: *have **seen***, *have **finished***.",
+     "uz": "*Have, has, had* dan keyin birinchi shakl yetmaydi: *have **seen***, *have **finished***."
+    },
+    "affects": [
+     "en.gram.perfect.participle",
+     "en.gram.perfect.experience",
+     "en.gram.perfect.result",
+     "en.gram.perfect.for-since",
+     "en.gram.perfect.or-past",
+     "en.gram.perfect.past-perfect"
+    ]
+   },
+   {
+    "id": "en.mis.perfect.regular-ending",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "The -ed ending on an irregular verb",
+     "ru": "Окончание -ed у неправильного глагола",
+     "uz": "Notoʻgʻri feʼlda -ed"
+    },
+    "micro": {
+     "en": "This verb has its own third form, without *-ed*.",
+     "ru": "У этого глагола своя третья форма, без *-ed*.",
+     "uz": "Bu feʼlning oʻz uchinchi shakli bor, *-ed* siz."
+    },
+    "affects": [
+     "en.gram.perfect.participle"
+    ]
+   },
+   {
+    "id": "en.mis.perfect.no-have",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "The third form without have",
+     "ru": "Третья форма без have",
+     "uz": "Have siz uchinchi shakl"
+    },
+    "micro": {
+     "en": "The third form can't stand alone: *I **have** seen*.",
+     "ru": "Третья форма не стоит одна: *I **have** seen*.",
+     "uz": "Uchinchi shakl yolgʻiz turmaydi: *I **have** seen*."
+    },
+    "affects": [
+     "en.gram.perfect.participle",
+     "en.gram.perfect.experience",
+     "en.gram.perfect.result",
+     "en.gram.perfect.for-since",
+     "en.gram.perfect.or-past",
+     "en.gram.perfect.past-perfect",
+     "en.gram.perfect.continuous"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "perfect-participle.own",
+    "difficulty": 1,
+    "stimulus": "Somebody has ___ my chocolate! The box is empty.",
+    "answer": "eaten",
+    "options": [
+     {
+      "text": "ate",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "text": "eat",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "text": "eated",
+      "misconception": "en.mis.perfect.regular-ending"
+     }
+    ],
+    "hint": {
+     "en": "This verb has its own third form. What does the series sound like: first, second, third?",
+     "ru": "У этого глагола своя третья форма. Как звучит весь ряд: первая, вторая, третья?",
+     "uz": "Bu feʼlning oʻz uchinchi shakli bor. Qatorni ayting: birinchi, ikkinchi, uchinchi."
+    },
+    "why": {
+     "en": "After have and has comes the third form: eat – ate – eaten. Somebody has eaten my chocolate!",
+     "ru": "После *have* и *has* идёт третья форма: *eat – ate – eaten*. *Somebody has eaten my chocolate!*",
+     "uz": "*Have* va *has* dan keyin uchinchi shakl keladi: *eat – ate – eaten*. *Somebody has eaten my chocolate!*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-participle.own",
+    "difficulty": 1,
+    "stimulus": "I've ___ this film three times.",
+    "answer": "seen",
+    "options": [
+     {
+      "text": "saw",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "text": "see",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "text": "seed",
+      "misconception": "en.mis.perfect.regular-ending"
+     }
+    ],
+    "hint": {
+     "en": "This verb has its own third form. What does the series sound like: first, second, third?",
+     "ru": "У этого глагола своя третья форма. Как звучит весь ряд: первая, вторая, третья?",
+     "uz": "Bu feʼlning oʻz uchinchi shakli bor. Qatorni ayting: birinchi, ikkinchi, uchinchi."
+    },
+    "why": {
+     "en": "After have and has comes the third form: see – saw – seen. I've seen this film three times.",
+     "ru": "После *have* и *has* идёт третья форма: *see – saw – seen*. *I've seen this film three times.*",
+     "uz": "*Have* va *has* dan keyin uchinchi shakl keladi: *see – saw – seen*. *I've seen this film three times.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-participle.own",
+    "difficulty": 2,
+    "stimulus": "Have you ___ to your parents about it?",
+    "answer": "spoken",
+    "options": [
+     {
+      "text": "spoke",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "text": "speak",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "text": "speaked",
+      "misconception": "en.mis.perfect.regular-ending"
+     }
+    ],
+    "hint": {
+     "en": "This verb has its own third form. What does the series sound like: first, second, third?",
+     "ru": "У этого глагола своя третья форма. Как звучит весь ряд: первая, вторая, третья?",
+     "uz": "Bu feʼlning oʻz uchinchi shakli bor. Qatorni ayting: birinchi, ikkinchi, uchinchi."
+    },
+    "why": {
+     "en": "After have and has comes the third form: speak – spoke – spoken. Have you spoken to your parents about it?",
+     "ru": "После *have* и *has* идёт третья форма: *speak – spoke – spoken*. *Have you spoken to your parents about it?*",
+     "uz": "*Have* va *has* dan keyin uchinchi shakl keladi: *speak – spoke – spoken*. *Have you spoken to your parents about it?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-participle.same",
+    "difficulty": 1,
+    "stimulus": "We have ___ a new sofa.",
+    "answer": "bought",
+    "options": [
+     {
+      "text": "buy",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "text": "buyed",
+      "misconception": "en.mis.perfect.regular-ending"
+     }
+    ],
+    "hint": {
+     "en": "Is the third form here the same as the second?",
+     "ru": "Совпадает ли здесь третья форма со второй?",
+     "uz": "Bu yerda uchinchi shakl ikkinchisi bilan bir xilmi?"
+    },
+    "why": {
+     "en": "Here the second and the third form are the same: buy – bought – bought. We have bought a new sofa.",
+     "ru": "Здесь вторая и третья формы совпадают: *buy – bought – bought*. *We have bought a new sofa.*",
+     "uz": "Bu yerda ikkinchi va uchinchi shakl bir xil: *buy – bought – bought*. *We have bought a new sofa.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-participle.same",
+    "difficulty": 2,
+    "stimulus": "Laylo has ___ the answer.",
+    "answer": "found",
+    "options": [
+     {
+      "text": "find",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "text": "finded",
+      "misconception": "en.mis.perfect.regular-ending"
+     }
+    ],
+    "hint": {
+     "en": "Is the third form here the same as the second?",
+     "ru": "Совпадает ли здесь третья форма со второй?",
+     "uz": "Bu yerda uchinchi shakl ikkinchisi bilan bir xilmi?"
+    },
+    "why": {
+     "en": "Here the second and the third form are the same: find – found – found. Laylo has found the answer.",
+     "ru": "Здесь вторая и третья формы совпадают: *find – found – found*. *Laylo has found the answer.*",
+     "uz": "Bu yerda ikkinchi va uchinchi shakl bir xil: *find – found – found*. *Laylo has found the answer.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-participle.own",
+    "difficulty": 2,
+    "stimulus": "The bus has already ___.",
+    "answer": "gone",
+    "options": [
+     {
+      "text": "went",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "text": "go",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "text": "goed",
+      "misconception": "en.mis.perfect.regular-ending"
+     }
+    ],
+    "hint": {
+     "en": "This verb has its own third form. What does the series sound like: first, second, third?",
+     "ru": "У этого глагола своя третья форма. Как звучит весь ряд: первая, вторая, третья?",
+     "uz": "Bu feʼlning oʻz uchinchi shakli bor. Qatorni ayting: birinchi, ikkinchi, uchinchi."
+    },
+    "why": {
+     "en": "After have and has comes the third form: go – went – gone. The bus has already gone.",
+     "ru": "После *have* и *has* идёт третья форма: *go – went – gone*. *The bus has already gone.*",
+     "uz": "*Have* va *has* dan keyin uchinchi shakl keladi: *go – went – gone*. *The bus has already gone.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "perfect-participle.own",
+    "difficulty": 1,
+    "stimulus": "Timur has broke his arm.",
+    "answer": "broke",
+    "options": [
+     {
+      "text": "Timur",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "text": "his arm",
+      "misconception": "en.mis.perfect.past-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "This verb has its own third form. What does the series sound like: first, second, third?",
+     "ru": "У этого глагола своя третья форма. Как звучит весь ряд: первая, вторая, третья?",
+     "uz": "Bu feʼlning oʻz uchinchi shakli bor. Qatorni ayting: birinchi, ikkinchi, uchinchi."
+    },
+    "why": {
+     "en": "After have and has comes the third form: break – broke – broken. Timur has broken his arm.",
+     "ru": "После *have* и *has* идёт третья форма: *break – broke – broken*. *Timur has broken his arm.*",
+     "uz": "*Have* va *has* dan keyin uchinchi shakl keladi: *break – broke – broken*. *Timur has broken his arm.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "perfect-participle.own",
+    "difficulty": 2,
+    "stimulus": "Who has took my umbrella?",
+    "answer": "took",
+    "options": [
+     {
+      "text": "Who",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "text": "my umbrella",
+      "misconception": "en.mis.perfect.past-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "This verb has its own third form. What does the series sound like: first, second, third?",
+     "ru": "У этого глагола своя третья форма. Как звучит весь ряд: первая, вторая, третья?",
+     "uz": "Bu feʼlning oʻz uchinchi shakli bor. Qatorni ayting: birinchi, ikkinchi, uchinchi."
+    },
+    "why": {
+     "en": "After have and has comes the third form: take – took – taken. Who has taken my umbrella?",
+     "ru": "После *have* и *has* идёт третья форма: *take – took – taken*. *Who has taken my umbrella?*",
+     "uz": "*Have* va *has* dan keyin uchinchi shakl keladi: *take – took – taken*. *Who has taken my umbrella?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "perfect-participle.same",
+    "difficulty": 1,
+    "stimulus": "I have finish my homework.",
+    "answer": "finish",
+    "options": [
+     {
+      "text": "I have",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "text": "my homework",
+      "misconception": "en.mis.perfect.base-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Is the third form here the same as the second?",
+     "ru": "Совпадает ли здесь третья форма со второй?",
+     "uz": "Bu yerda uchinchi shakl ikkinchisi bilan bir xilmi?"
+    },
+    "why": {
+     "en": "Here the second and the third form are the same: finish – finished – finished. I have finished my homework.",
+     "ru": "Здесь вторая и третья формы совпадают: *finish – finished – finished*. *I have finished my homework.*",
+     "uz": "Bu yerda ikkinchi va uchinchi shakl bir xil: *finish – finished – finished*. *I have finished my homework.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "perfect-participle.own",
+    "difficulty": 2,
+    "stimulus": "My cousin has writed two books for children.",
+    "answer": "writed",
+    "options": [
+     {
+      "text": "My cousin",
+      "misconception": "en.mis.perfect.regular-ending"
+     },
+     {
+      "text": "for children",
+      "misconception": "en.mis.perfect.regular-ending"
+     }
+    ],
+    "hint": {
+     "en": "This verb has its own third form. What does the series sound like: first, second, third?",
+     "ru": "У этого глагола своя третья форма. Как звучит весь ряд: первая, вторая, третья?",
+     "uz": "Bu feʼlning oʻz uchinchi shakli bor. Qatorni ayting: birinchi, ikkinchi, uchinchi."
+    },
+    "why": {
+     "en": "After have and has comes the third form: write – wrote – written. My cousin has written two books for children.",
+     "ru": "После *have* и *has* идёт третья форма: *write – wrote – written*. *My cousin has written two books for children.*",
+     "uz": "*Have* va *has* dan keyin uchinchi shakl keladi: *write – wrote – written*. *My cousin has written two books for children.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-participle.own",
+    "difficulty": 1,
+    "stimulus": "I've ___ (write) her a long letter.",
+    "answer": "written",
+    "accepted": [
+     "written"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "wrote",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "pattern": "write",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "pattern": "writed",
+      "misconception": "en.mis.perfect.regular-ending"
+     }
+    ],
+    "hint": {
+     "en": "This verb has its own third form. What does the series sound like: first, second, third?",
+     "ru": "У этого глагола своя третья форма. Как звучит весь ряд: первая, вторая, третья?",
+     "uz": "Bu feʼlning oʻz uchinchi shakli bor. Qatorni ayting: birinchi, ikkinchi, uchinchi."
+    },
+    "why": {
+     "en": "After have and has comes the third form: write – wrote – written. I've written her a long letter.",
+     "ru": "После *have* и *has* идёт третья форма: *write – wrote – written*. *I've written her a long letter.*",
+     "uz": "*Have* va *has* dan keyin uchinchi shakl keladi: *write – wrote – written*. *I've written her a long letter.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-participle.own",
+    "difficulty": 1,
+    "stimulus": "He has ___ (give) me some very good advice.",
+    "answer": "given",
+    "accepted": [
+     "given"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "gave",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "pattern": "give",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "pattern": "gived",
+      "misconception": "en.mis.perfect.regular-ending"
+     }
+    ],
+    "hint": {
+     "en": "This verb has its own third form. What does the series sound like: first, second, third?",
+     "ru": "У этого глагола своя третья форма. Как звучит весь ряд: первая, вторая, третья?",
+     "uz": "Bu feʼlning oʻz uchinchi shakli bor. Qatorni ayting: birinchi, ikkinchi, uchinchi."
+    },
+    "why": {
+     "en": "After have and has comes the third form: give – gave – given. He has given me some very good advice.",
+     "ru": "После *have* и *has* идёт третья форма: *give – gave – given*. *He has given me some very good advice.*",
+     "uz": "*Have* va *has* dan keyin uchinchi shakl keladi: *give – gave – given*. *He has given me some very good advice.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-participle.own",
+    "difficulty": 2,
+    "stimulus": "Your little brother has ___ (grow) a lot!",
+    "answer": "grown",
+    "accepted": [
+     "grown"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "grew",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "pattern": "grow",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "pattern": "growed",
+      "misconception": "en.mis.perfect.regular-ending"
+     }
+    ],
+    "hint": {
+     "en": "This verb has its own third form. What does the series sound like: first, second, third?",
+     "ru": "У этого глагола своя третья форма. Как звучит весь ряд: первая, вторая, третья?",
+     "uz": "Bu feʼlning oʻz uchinchi shakli bor. Qatorni ayting: birinchi, ikkinchi, uchinchi."
+    },
+    "why": {
+     "en": "After have and has comes the third form: grow – grew – grown. Your little brother has grown a lot!",
+     "ru": "После *have* и *has* идёт третья форма: *grow – grew – grown*. *Your little brother has grown a lot!*",
+     "uz": "*Have* va *has* dan keyin uchinchi shakl keladi: *grow – grew – grown*. *Your little brother has grown a lot!*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-participle.own",
+    "difficulty": 2,
+    "stimulus": "I've ___ (forget) my password again.",
+    "answer": "forgotten",
+    "accepted": [
+     "forgotten"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "forget",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "pattern": "forgeted",
+      "misconception": "en.mis.perfect.regular-ending"
+     }
+    ],
+    "hint": {
+     "en": "This verb has its own third form. What does the series sound like: first, second, third?",
+     "ru": "У этого глагола своя третья форма. Как звучит весь ряд: первая, вторая, третья?",
+     "uz": "Bu feʼlning oʻz uchinchi shakli bor. Qatorni ayting: birinchi, ikkinchi, uchinchi."
+    },
+    "why": {
+     "en": "After have and has comes the third form: forget – forgot – forgotten. I've forgotten my password again.",
+     "ru": "После *have* и *has* идёт третья форма: *forget – forgot – forgotten*. *I've forgotten my password again.*",
+     "uz": "*Have* va *has* dan keyin uchinchi shakl keladi: *forget – forgot – forgotten*. *I've forgotten my password again.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-participle.own",
+    "difficulty": 2,
+    "stimulus": "Somebody has ___ (drink) all the milk.",
+    "answer": "drunk",
+    "accepted": [
+     "drunk"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "drank",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "pattern": "drink",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "pattern": "drinked",
+      "misconception": "en.mis.perfect.regular-ending"
+     }
+    ],
+    "hint": {
+     "en": "This verb has its own third form. What does the series sound like: first, second, third?",
+     "ru": "У этого глагола своя третья форма. Как звучит весь ряд: первая, вторая, третья?",
+     "uz": "Bu feʼlning oʻz uchinchi shakli bor. Qatorni ayting: birinchi, ikkinchi, uchinchi."
+    },
+    "why": {
+     "en": "After have and has comes the third form: drink – drank – drunk. Somebody has drunk all the milk.",
+     "ru": "После *have* и *has* идёт третья форма: *drink – drank – drunk*. *Somebody has drunk all the milk.*",
+     "uz": "*Have* va *has* dan keyin uchinchi shakl keladi: *drink – drank – drunk*. *Somebody has drunk all the milk.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-participle.own",
+    "difficulty": 3,
+    "stimulus": "She has ___ (choose) a blue dress for the wedding.",
+    "answer": "chosen",
+    "accepted": [
+     "chosen"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "chose",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "pattern": "choose",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "pattern": "choosed",
+      "misconception": "en.mis.perfect.regular-ending"
+     }
+    ],
+    "hint": {
+     "en": "This verb has its own third form. What does the series sound like: first, second, third?",
+     "ru": "У этого глагола своя третья форма. Как звучит весь ряд: первая, вторая, третья?",
+     "uz": "Bu feʼlning oʻz uchinchi shakli bor. Qatorni ayting: birinchi, ikkinchi, uchinchi."
+    },
+    "why": {
+     "en": "After have and has comes the third form: choose – chose – chosen. She has chosen a blue dress for the wedding.",
+     "ru": "После *have* и *has* идёт третья форма: *choose – chose – chosen*. *She has chosen a blue dress for the wedding.*",
+     "uz": "*Have* va *has* dan keyin uchinchi shakl keladi: *choose – chose – chosen*. *She has chosen a blue dress for the wedding.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-participle.same",
+    "difficulty": 1,
+    "stimulus": "We've ___ (sell) our old car.",
+    "answer": "sold",
+    "accepted": [
+     "sold"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "sell",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "pattern": "selled",
+      "misconception": "en.mis.perfect.regular-ending"
+     }
+    ],
+    "hint": {
+     "en": "Is the third form here the same as the second?",
+     "ru": "Совпадает ли здесь третья форма со второй?",
+     "uz": "Bu yerda uchinchi shakl ikkinchisi bilan bir xilmi?"
+    },
+    "why": {
+     "en": "Here the second and the third form are the same: sell – sold – sold. We've sold our old car.",
+     "ru": "Здесь вторая и третья формы совпадают: *sell – sold – sold*. *We've sold our old car.*",
+     "uz": "Bu yerda ikkinchi va uchinchi shakl bir xil: *sell – sold – sold*. *We've sold our old car.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-participle.same",
+    "difficulty": 1,
+    "stimulus": "Have you ___ (wash) your hands?",
+    "answer": "washed",
+    "accepted": [
+     "washed"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "wash",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "pattern": "washd",
+      "misconception": "en.mis.perfect.regular-ending"
+     }
+    ],
+    "hint": {
+     "en": "Is the third form here the same as the second?",
+     "ru": "Совпадает ли здесь третья форма со второй?",
+     "uz": "Bu yerda uchinchi shakl ikkinchisi bilan bir xilmi?"
+    },
+    "why": {
+     "en": "Here the second and the third form are the same: wash – washed – washed. Have you washed your hands?",
+     "ru": "Здесь вторая и третья формы совпадают: *wash – washed – washed*. *Have you washed your hands?*",
+     "uz": "Bu yerda ikkinchi va uchinchi shakl bir xil: *wash – washed – washed*. *Have you washed your hands?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-participle.same",
+    "difficulty": 2,
+    "stimulus": "Aziz has ___ (lose) his wallet.",
+    "answer": "lost",
+    "accepted": [
+     "lost"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "lose",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "pattern": "losed",
+      "misconception": "en.mis.perfect.regular-ending"
+     }
+    ],
+    "hint": {
+     "en": "Is the third form here the same as the second?",
+     "ru": "Совпадает ли здесь третья форма со второй?",
+     "uz": "Bu yerda uchinchi shakl ikkinchisi bilan bir xilmi?"
+    },
+    "why": {
+     "en": "Here the second and the third form are the same: lose – lost – lost. Aziz has lost his wallet.",
+     "ru": "Здесь вторая и третья формы совпадают: *lose – lost – lost*. *Aziz has lost his wallet.*",
+     "uz": "Bu yerda ikkinchi va uchinchi shakl bir xil: *lose – lost – lost*. *Aziz has lost his wallet.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-participle.same",
+    "difficulty": 2,
+    "stimulus": "They've ___ (build) a new bridge over the river.",
+    "answer": "built",
+    "accepted": [
+     "built"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "build",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "pattern": "builded",
+      "misconception": "en.mis.perfect.regular-ending"
+     }
+    ],
+    "hint": {
+     "en": "Is the third form here the same as the second?",
+     "ru": "Совпадает ли здесь третья форма со второй?",
+     "uz": "Bu yerda uchinchi shakl ikkinchisi bilan bir xilmi?"
+    },
+    "why": {
+     "en": "Here the second and the third form are the same: build – built – built. They've built a new bridge over the river.",
+     "ru": "Здесь вторая и третья формы совпадают: *build – built – built*. *They've built a new bridge over the river.*",
+     "uz": "Bu yerda ikkinchi va uchinchi shakl bir xil: *build – built – built*. *They've built a new bridge over the river.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.perfect.experience",
+  "group": "perfect-experience",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.perfect.never-with-not",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "Never together with not",
+     "ru": "Never вместе с not",
+     "uz": "Never bilan birga not"
+    },
+    "micro": {
+     "en": "*Never* is already negative: *I have never seen*, without *not*.",
+     "ru": "*Never* уже отрицание: *I have never seen*, без *not*.",
+     "uz": "*Never* oʻzi inkor: *I have never seen*, *not* siz."
+    },
+    "affects": [
+     "en.gram.perfect.experience"
+    ]
+   },
+   {
+    "id": "en.mis.perfect.do-question",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "Do with the third form",
+     "ru": "Do с третьей формой",
+     "uz": "Uchinchi shakl bilan do"
+    },
+    "micro": {
+     "en": "The question starts with *have* or *has*: *Have you ever seen?*",
+     "ru": "Вопрос начинается с *have* или *has*: *Have you ever seen?*",
+     "uz": "Savol *have* yoki *has* bilan boshlanadi: *Have you ever seen?*"
+    },
+    "affects": [
+     "en.gram.perfect.experience"
+    ]
+   },
+   {
+    "id": "en.mis.perfect.gone-for-been",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "Gone instead of been",
+     "ru": "Gone вместо been",
+     "uz": "Been oʻrnida gone"
+    },
+    "micro": {
+     "en": "*Been to*: went and came back. *Gone to*: is still there.",
+     "ru": "*Been to* — съездил и вернулся, *gone to* — ещё там.",
+     "uz": "*Been to* — borib qaytgan, *gone to* — hali oʻsha yerda."
+    },
+    "affects": [
+     "en.gram.perfect.experience"
+    ]
+   },
+   {
+    "id": "en.mis.perfect.have-has",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.25,
+     "ru": 0.25
+    },
+    "title": {
+     "en": "Have and has mixed up",
+     "ru": "Перепутаны have и has",
+     "uz": "Have va has almashgan"
+    },
+    "micro": {
+     "en": "*He, she, it* take *has*, everybody else takes *have*.",
+     "ru": "С *he, she, it* — *has*, с остальными — *have*.",
+     "uz": "*He, she, it* bilan *has*, qolganlari bilan *have*."
+    },
+    "affects": [
+     "en.gram.perfect.participle",
+     "en.gram.perfect.experience",
+     "en.gram.perfect.result",
+     "en.gram.perfect.for-since",
+     "en.gram.perfect.or-past",
+     "en.gram.perfect.past-perfect",
+     "en.gram.perfect.continuous"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "perfect-experience.ever",
+    "difficulty": 1,
+    "stimulus": "___ a horse? — Yes, many times. My uncle has two.",
+    "answer": "Have you ever ridden",
+    "options": [
+     {
+      "text": "Do you ever ridden",
+      "misconception": "en.mis.perfect.do-question"
+     },
+     {
+      "text": "Have you ever rode",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "text": "You ever ridden",
+      "misconception": "en.mis.perfect.no-have"
+     }
+    ],
+    "hint": {
+     "en": "The question is about a whole life. Which word opens it?",
+     "ru": "Вопрос обо всей жизни. Какое слово его открывает?",
+     "uz": "Savol butun hayot haqida. Uni qaysi soʻz ochadi?"
+    },
+    "why": {
+     "en": "Have or has, the person, ever and the third form: Have you ever ridden a horse?",
+     "ru": "*Have* или *has*, подлежащее, *ever* и третья форма: *Have you ever ridden a horse?*",
+     "uz": "*Have* yoki *has*, ega, *ever* va uchinchi shakl: *Have you ever ridden a horse?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-experience.never",
+    "difficulty": 1,
+    "stimulus": "I ___ snow. It never snows in my country.",
+    "answer": "have never seen",
+    "options": [
+     {
+      "text": "haven't never seen",
+      "misconception": "en.mis.perfect.never-with-not"
+     },
+     {
+      "text": "never seen",
+      "misconception": "en.mis.perfect.no-have"
+     },
+     {
+      "text": "have never saw",
+      "misconception": "en.mis.perfect.past-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Not once in a life. How many negatives do we need?",
+     "ru": "Ни разу в жизни. Сколько отрицаний нужно?",
+     "uz": "Umrida bir marta ham. Nechta inkor kerak?"
+    },
+    "why": {
+     "en": "Never stands between have and the third form, without not: I have never seen snow.",
+     "ru": "*Never* стоит между *have* и третьей формой, без *not*: *I have never seen snow.*",
+     "uz": "*Never* *have* bilan uchinchi shakl orasida turadi, *not* siz: *I have never seen snow.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-experience.never",
+    "difficulty": 2,
+    "stimulus": "She ___ by plane. She always takes the train.",
+    "answer": "has never travelled",
+    "options": [
+     {
+      "text": "hasn't never travelled",
+      "misconception": "en.mis.perfect.never-with-not"
+     },
+     {
+      "text": "have never travelled",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "Not once in a life. How many negatives do we need?",
+     "ru": "Ни разу в жизни. Сколько отрицаний нужно?",
+     "uz": "Umrida bir marta ham. Nechta inkor kerak?"
+    },
+    "why": {
+     "en": "Never stands between have and the third form, without not: She has never travelled by plane.",
+     "ru": "*Never* стоит между *have* и третьей формой, без *not*: *She has never travelled by plane.*",
+     "uz": "*Never* *have* bilan uchinchi shakl orasida turadi, *not* siz: *She has never travelled by plane.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-experience.been",
+    "difficulty": 1,
+    "stimulus": "You know London very well. How many times have you ___ there?",
+    "answer": "been",
+    "options": [
+     {
+      "text": "gone",
+      "misconception": "en.mis.perfect.gone-for-been"
+     },
+     {
+      "text": "went",
+      "misconception": "en.mis.perfect.past-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Is the person back, or still there?",
+     "ru": "Человек уже вернулся или ещё там?",
+     "uz": "Odam qaytib kelganmi yoki hali oʻsha yerdami?"
+    },
+    "why": {
+     "en": "Been to: went and came back. Gone to: is still there. How many times have you been there?",
+     "ru": "*Been to* — съездил и вернулся, *gone to* — ещё там. *How many times have you been there?*",
+     "uz": "*Been to* — borib qaytgan, *gone to* — hali oʻsha yerda. *How many times have you been there?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-experience.been",
+    "difficulty": 2,
+    "stimulus": "Timur isn't here this week. He has ___ to Fergana to see his aunt.",
+    "answer": "gone",
+    "options": [
+     {
+      "text": "been",
+      "misconception": "en.mis.perfect.gone-for-been"
+     },
+     {
+      "text": "went",
+      "misconception": "en.mis.perfect.past-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Is the person back, or still there?",
+     "ru": "Человек уже вернулся или ещё там?",
+     "uz": "Odam qaytib kelganmi yoki hali oʻsha yerdami?"
+    },
+    "why": {
+     "en": "Been to: went and came back. Gone to: is still there. He has gone to Fergana to see his aunt.",
+     "ru": "*Been to* — съездил и вернулся, *gone to* — ещё там. *He has gone to Fergana to see his aunt.*",
+     "uz": "*Been to* — borib qaytgan, *gone to* — hali oʻsha yerda. *He has gone to Fergana to see his aunt.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-experience.ever",
+    "difficulty": 2,
+    "stimulus": "___ in a restaurant? — Yes, I was a waiter for a year.",
+    "answer": "Has your brother ever worked",
+    "options": [
+     {
+      "text": "Does your brother ever worked",
+      "misconception": "en.mis.perfect.do-question"
+     },
+     {
+      "text": "Have your brother ever worked",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "The question is about a whole life. Which word opens it?",
+     "ru": "Вопрос обо всей жизни. Какое слово его открывает?",
+     "uz": "Savol butun hayot haqida. Uni qaysi soʻz ochadi?"
+    },
+    "why": {
+     "en": "Have or has, the person, ever and the third form: Has your brother ever worked in a restaurant?",
+     "ru": "*Have* или *has*, подлежащее, *ever* и третья форма: *Has your brother ever worked in a restaurant?*",
+     "uz": "*Have* yoki *has*, ega, *ever* va uchinchi shakl: *Has your brother ever worked in a restaurant?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "perfect-experience.ever",
+    "difficulty": 1,
+    "stimulus": "Did you ever been to the mountains in winter?",
+    "answer": "Did",
+    "options": [
+     {
+      "text": "ever",
+      "misconception": "en.mis.perfect.do-question"
+     },
+     {
+      "text": "the mountains",
+      "misconception": "en.mis.perfect.do-question"
+     },
+     {
+      "text": "in winter",
+      "misconception": "en.mis.perfect.do-question"
+     }
+    ],
+    "hint": {
+     "en": "The question is about a whole life. Which word opens it?",
+     "ru": "Вопрос обо всей жизни. Какое слово его открывает?",
+     "uz": "Savol butun hayot haqida. Uni qaysi soʻz ochadi?"
+    },
+    "why": {
+     "en": "Have or has, the person, ever and the third form: Have you ever been to the mountains in winter?",
+     "ru": "*Have* или *has*, подлежащее, *ever* и третья форма: *Have you ever been to the mountains in winter?*",
+     "uz": "*Have* yoki *has*, ega, *ever* va uchinchi shakl: *Have you ever been to the mountains in winter?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "perfect-experience.never",
+    "difficulty": 1,
+    "stimulus": "My grandmother hasn't never used a computer.",
+    "answer": "hasn't never",
+    "options": [
+     {
+      "text": "My grandmother",
+      "misconception": "en.mis.perfect.never-with-not"
+     },
+     {
+      "text": "a computer",
+      "misconception": "en.mis.perfect.never-with-not"
+     }
+    ],
+    "hint": {
+     "en": "Not once in a life. How many negatives do we need?",
+     "ru": "Ни разу в жизни. Сколько отрицаний нужно?",
+     "uz": "Umrida bir marta ham. Nechta inkor kerak?"
+    },
+    "why": {
+     "en": "Never stands between have and the third form, without not: My grandmother has never used a computer.",
+     "ru": "*Never* стоит между *have* и третьей формой, без *not*: *My grandmother has never used a computer.*",
+     "uz": "*Never* *have* bilan uchinchi shakl orasida turadi, *not* siz: *My grandmother has never used a computer.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "perfect-experience.never",
+    "difficulty": 2,
+    "stimulus": "We never been so happy in our lives!",
+    "answer": "never been",
+    "options": [
+     {
+      "text": "so happy",
+      "misconception": "en.mis.perfect.no-have"
+     },
+     {
+      "text": "in our lives",
+      "misconception": "en.mis.perfect.no-have"
+     }
+    ],
+    "hint": {
+     "en": "Not once in a life. How many negatives do we need?",
+     "ru": "Ни разу в жизни. Сколько отрицаний нужно?",
+     "uz": "Umrida bir marta ham. Nechta inkor kerak?"
+    },
+    "why": {
+     "en": "Never stands between have and the third form, without not: We have never been so happy in our lives!",
+     "ru": "*Never* стоит между *have* и третьей формой, без *not*: *We have never been so happy in our lives!*",
+     "uz": "*Never* *have* bilan uchinchi shakl orasida turadi, *not* siz: *We have never been so happy in our lives!*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "perfect-experience.been",
+    "difficulty": 2,
+    "stimulus": "I've gone to Turkey twice, and now I'm planning my third trip.",
+    "answer": "gone",
+    "options": [
+     {
+      "text": "twice",
+      "misconception": "en.mis.perfect.gone-for-been"
+     },
+     {
+      "text": "my third trip",
+      "misconception": "en.mis.perfect.gone-for-been"
+     }
+    ],
+    "hint": {
+     "en": "Is the person back, or still there?",
+     "ru": "Человек уже вернулся или ещё там?",
+     "uz": "Odam qaytib kelganmi yoki hali oʻsha yerdami?"
+    },
+    "why": {
+     "en": "Been to: went and came back. Gone to: is still there. I've been to Turkey twice, and now I'm planning my third trip.",
+     "ru": "*Been to* — съездил и вернулся, *gone to* — ещё там. *I've been to Turkey twice, and now I'm planning my third trip.*",
+     "uz": "*Been to* — borib qaytgan, *gone to* — hali oʻsha yerda. *I've been to Turkey twice, and now I'm planning my third trip.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-experience.ever",
+    "difficulty": 1,
+    "stimulus": "___ (you / ever / eat) snails? — No, and I don't want to!",
+    "answer": "Have you ever eaten",
+    "accepted": [
+     "Have you ever eaten",
+     "Did you ever eat"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Do you ever eaten",
+      "misconception": "en.mis.perfect.do-question"
+     },
+     {
+      "pattern": "Have you ever ate",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "pattern": "You ever eaten",
+      "misconception": "en.mis.perfect.no-have"
+     }
+    ],
+    "hint": {
+     "en": "The question is about a whole life. Which word opens it?",
+     "ru": "Вопрос обо всей жизни. Какое слово его открывает?",
+     "uz": "Savol butun hayot haqida. Uni qaysi soʻz ochadi?"
+    },
+    "why": {
+     "en": "Have or has, the person, ever and the third form: Have you ever eaten snails?",
+     "ru": "*Have* или *has*, подлежащее, *ever* и третья форма: *Have you ever eaten snails?*",
+     "uz": "*Have* yoki *has*, ega, *ever* va uchinchi shakl: *Have you ever eaten snails?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-experience.ever",
+    "difficulty": 2,
+    "stimulus": "___ (your parents / ever / be) abroad? — Yes, they've been to China.",
+    "answer": "Have your parents ever been",
+    "accepted": [
+     "Have your parents ever been"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Did your parents ever been",
+      "misconception": "en.mis.perfect.do-question"
+     },
+     {
+      "pattern": "Has your parents ever been",
+      "misconception": "en.mis.perfect.have-has"
+     },
+     {
+      "pattern": "Your parents ever been",
+      "misconception": "en.mis.perfect.no-have"
+     }
+    ],
+    "hint": {
+     "en": "The question is about a whole life. Which word opens it?",
+     "ru": "Вопрос обо всей жизни. Какое слово его открывает?",
+     "uz": "Savol butun hayot haqida. Uni qaysi soʻz ochadi?"
+    },
+    "why": {
+     "en": "Have or has, the person, ever and the third form: Have your parents ever been abroad?",
+     "ru": "*Have* или *has*, подлежащее, *ever* и третья форма: *Have your parents ever been abroad?*",
+     "uz": "*Have* yoki *has*, ega, *ever* va uchinchi shakl: *Have your parents ever been abroad?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-experience.ever",
+    "difficulty": 2,
+    "stimulus": "It's the best cake that I ___ (have / ever / eat).",
+    "answer": "have ever eaten",
+    "accepted": [
+     "have ever eaten",
+     "'ve ever eaten"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have ever ate",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "pattern": "ever eaten",
+      "misconception": "en.mis.perfect.no-have"
+     },
+     {
+      "pattern": "has ever eaten",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "The question is about a whole life. Which word opens it?",
+     "ru": "Вопрос обо всей жизни. Какое слово его открывает?",
+     "uz": "Savol butun hayot haqida. Uni qaysi soʻz ochadi?"
+    },
+    "why": {
+     "en": "Have or has, the person, ever and the third form: It's the best cake that I have ever eaten.",
+     "ru": "*Have* или *has*, подлежащее, *ever* и третья форма: *It's the best cake that I have ever eaten.*",
+     "uz": "*Have* yoki *has*, ega, *ever* va uchinchi shakl: *It's the best cake that I have ever eaten.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-experience.never",
+    "difficulty": 1,
+    "stimulus": "I ___ (have / never / drive) a lorry. Is it difficult?",
+    "answer": "have never driven",
+    "accepted": [
+     "have never driven",
+     "'ve never driven"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have never drove",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "pattern": "haven't never driven",
+      "misconception": "en.mis.perfect.never-with-not"
+     },
+     {
+      "pattern": "never driven",
+      "misconception": "en.mis.perfect.no-have"
+     }
+    ],
+    "hint": {
+     "en": "Not once in a life. How many negatives do we need?",
+     "ru": "Ни разу в жизни. Сколько отрицаний нужно?",
+     "uz": "Umrida bir marta ham. Nechta inkor kerak?"
+    },
+    "why": {
+     "en": "Never stands between have and the third form, without not: I have never driven a lorry.",
+     "ru": "*Never* стоит между *have* и третьей формой, без *not*: *I have never driven a lorry.*",
+     "uz": "*Never* *have* bilan uchinchi shakl orasida turadi, *not* siz: *I have never driven a lorry.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-experience.never",
+    "difficulty": 1,
+    "stimulus": "Malika is nervous. She ___ (have / never / speak) in front of so many people.",
+    "answer": "has never spoken",
+    "accepted": [
+     "has never spoken",
+     "'s never spoken"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "has never spoke",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "pattern": "have never spoken",
+      "misconception": "en.mis.perfect.have-has"
+     },
+     {
+      "pattern": "hasn't never spoken",
+      "misconception": "en.mis.perfect.never-with-not"
+     }
+    ],
+    "hint": {
+     "en": "Not once in a life. How many negatives do we need?",
+     "ru": "Ни разу в жизни. Сколько отрицаний нужно?",
+     "uz": "Umrida bir marta ham. Nechta inkor kerak?"
+    },
+    "why": {
+     "en": "Never stands between have and the third form, without not: She has never spoken in front of so many people.",
+     "ru": "*Never* стоит между *have* и третьей формой, без *not*: *She has never spoken in front of so many people.*",
+     "uz": "*Never* *have* bilan uchinchi shakl orasida turadi, *not* siz: *She has never spoken in front of so many people.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-experience.never",
+    "difficulty": 2,
+    "stimulus": "We ___ (have / never / hear) this song before. Who is singing?",
+    "answer": "have never heard",
+    "accepted": [
+     "have never heard",
+     "'ve never heard"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have never hear",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "pattern": "haven't never heard",
+      "misconception": "en.mis.perfect.never-with-not"
+     }
+    ],
+    "hint": {
+     "en": "Not once in a life. How many negatives do we need?",
+     "ru": "Ни разу в жизни. Сколько отрицаний нужно?",
+     "uz": "Umrida bir marta ham. Nechta inkor kerak?"
+    },
+    "why": {
+     "en": "Never stands between have and the third form, without not: We have never heard this song before.",
+     "ru": "*Never* стоит между *have* и третьей формой, без *not*: *We have never heard this song before.*",
+     "uz": "*Never* *have* bilan uchinchi shakl orasida turadi, *not* siz: *We have never heard this song before.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-experience.been",
+    "difficulty": 1,
+    "stimulus": "Have you ever ___ (been / gone) to the circus?",
+    "answer": "been",
+    "accepted": [
+     "been"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "gone",
+      "misconception": "en.mis.perfect.gone-for-been"
+     },
+     {
+      "pattern": "went",
+      "misconception": "en.mis.perfect.past-for-participle"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is the person back, or still there?",
+     "ru": "Человек уже вернулся или ещё там?",
+     "uz": "Odam qaytib kelganmi yoki hali oʻsha yerdami?"
+    },
+    "why": {
+     "en": "Been to: went and came back. Gone to: is still there. Have you ever been to the circus?",
+     "ru": "*Been to* — съездил и вернулся, *gone to* — ещё там. *Have you ever been to the circus?*",
+     "uz": "*Been to* — borib qaytgan, *gone to* — hali oʻsha yerda. *Have you ever been to the circus?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-experience.been",
+    "difficulty": 1,
+    "stimulus": "Where's Nodira? — She's ___ (been / gone) to the bank. She'll be back soon.",
+    "answer": "gone",
+    "accepted": [
+     "gone"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "been",
+      "misconception": "en.mis.perfect.gone-for-been"
+     },
+     {
+      "pattern": "went",
+      "misconception": "en.mis.perfect.past-for-participle"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is the person back, or still there?",
+     "ru": "Человек уже вернулся или ещё там?",
+     "uz": "Odam qaytib kelganmi yoki hali oʻsha yerdami?"
+    },
+    "why": {
+     "en": "Been to: went and came back. Gone to: is still there. She's gone to the bank.",
+     "ru": "*Been to* — съездил и вернулся, *gone to* — ещё там. *She's gone to the bank.*",
+     "uz": "*Been to* — borib qaytgan, *gone to* — hali oʻsha yerda. *She's gone to the bank.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-experience.been",
+    "difficulty": 2,
+    "stimulus": "You're very brown! Have you ___ (been / gone) on holiday?",
+    "answer": "been",
+    "accepted": [
+     "been"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "gone",
+      "misconception": "en.mis.perfect.gone-for-been"
+     },
+     {
+      "pattern": "went",
+      "misconception": "en.mis.perfect.past-for-participle"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is the person back, or still there?",
+     "ru": "Человек уже вернулся или ещё там?",
+     "uz": "Odam qaytib kelganmi yoki hali oʻsha yerdami?"
+    },
+    "why": {
+     "en": "Been to: went and came back. Gone to: is still there. Have you been on holiday?",
+     "ru": "*Been to* — съездил и вернулся, *gone to* — ещё там. *Have you been on holiday?*",
+     "uz": "*Been to* — borib qaytgan, *gone to* — hali oʻsha yerda. *Have you been on holiday?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-experience.been",
+    "difficulty": 2,
+    "stimulus": "The house is empty. They've all ___ (been / gone) to the wedding.",
+    "answer": "gone",
+    "accepted": [
+     "gone"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "been",
+      "misconception": "en.mis.perfect.gone-for-been"
+     },
+     {
+      "pattern": "went",
+      "misconception": "en.mis.perfect.past-for-participle"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is the person back, or still there?",
+     "ru": "Человек уже вернулся или ещё там?",
+     "uz": "Odam qaytib kelganmi yoki hali oʻsha yerdami?"
+    },
+    "why": {
+     "en": "Been to: went and came back. Gone to: is still there. They've all gone to the wedding.",
+     "ru": "*Been to* — съездил и вернулся, *gone to* — ещё там. *They've all gone to the wedding.*",
+     "uz": "*Been to* — borib qaytgan, *gone to* — hali oʻsha yerda. *They've all gone to the wedding.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.perfect.result",
+  "group": "perfect-result",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.perfect.yet-already",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "Yet and already mixed up",
+     "ru": "Перепутаны yet и already",
+     "uz": "Yet va already almashgan"
+    },
+    "micro": {
+     "en": "*Already*: it is done. *Not … yet*: it isn't done, but we expect it.",
+     "ru": "*Already* — уже сделано. *Not … yet* — ещё нет, но этого ждут.",
+     "uz": "*Already* — allaqachon bajarilgan. *Not … yet* — hali yoʻq, lekin kutilyapti."
+    },
+    "affects": [
+     "en.gram.perfect.result"
+    ]
+   },
+   {
+    "id": "en.mis.perfect.adverb-place",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "Just, already or yet in the wrong place",
+     "ru": "Just, already или yet не на месте",
+     "uz": "Just, already yoki yet oʻz joyida emas"
+    },
+    "micro": {
+     "en": "*Just* and *already* stand after *have*, *yet* stands at the end.",
+     "ru": "*Just* и *already* стоят после *have*, *yet* — в конце.",
+     "uz": "*Just* va *already* *have* dan keyin, *yet* esa oxirida turadi."
+    },
+    "affects": [
+     "en.gram.perfect.result"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "perfect-result.place",
+    "difficulty": 1,
+    "stimulus": "Are you hungry? — No, I ___ lunch.",
+    "answer": "have just had",
+    "options": [
+     {
+      "text": "have had just",
+      "misconception": "en.mis.perfect.adverb-place"
+     },
+     {
+      "text": "have just have",
+      "misconception": "en.mis.perfect.base-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Where does the little word stand: after have or at the end?",
+     "ru": "Где стоит маленькое слово: после *have* или в конце?",
+     "uz": "Kichik soʻz qayerda turadi: *have* dan keyinmi yoki oxiridami?"
+    },
+    "why": {
+     "en": "Just and already stand between have and the third form: No, I have just had lunch.",
+     "ru": "*Just* и *already* стоят между *have* и третьей формой: *No, I have just had lunch.*",
+     "uz": "*Just* va *already* *have* bilan uchinchi shakl orasida turadi: *No, I have just had lunch.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-result.yet",
+    "difficulty": 1,
+    "stimulus": "The guests haven't arrived ___.",
+    "answer": "yet",
+    "options": [
+     {
+      "text": "already",
+      "misconception": "en.mis.perfect.yet-already"
+     },
+     {
+      "text": "just",
+      "misconception": "en.mis.perfect.adverb-place"
+     }
+    ],
+    "hint": {
+     "en": "Is it done, or are we still waiting for it?",
+     "ru": "Это уже сделано или этого ещё ждут?",
+     "uz": "Bu bajarilganmi yoki hali kutilyaptimi?"
+    },
+    "why": {
+     "en": "Already: it is done. Not … yet: it is still to come. The guests haven't arrived yet.",
+     "ru": "*Already* — уже сделано, *not … yet* — ещё предстоит. *The guests haven't arrived yet.*",
+     "uz": "*Already* — bajarilgan, *not … yet* — hali oldinda. *The guests haven't arrived yet.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-result.yet",
+    "difficulty": 1,
+    "stimulus": "Don't buy bread. I've ___ bought some.",
+    "answer": "already",
+    "options": [
+     {
+      "text": "yet",
+      "misconception": "en.mis.perfect.yet-already"
+     },
+     {
+      "text": "ever",
+      "misconception": null
+     },
+     {
+      "text": "still",
+      "misconception": "en.mis.perfect.yet-already"
+     }
+    ],
+    "hint": {
+     "en": "Is it done, or are we still waiting for it?",
+     "ru": "Это уже сделано или этого ещё ждут?",
+     "uz": "Bu bajarilganmi yoki hali kutilyaptimi?"
+    },
+    "why": {
+     "en": "Already: it is done. Not … yet: it is still to come. I've already bought some.",
+     "ru": "*Already* — уже сделано, *not … yet* — ещё предстоит. *I've already bought some.*",
+     "uz": "*Already* — bajarilgan, *not … yet* — hali oldinda. *I've already bought some.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-result.place",
+    "difficulty": 2,
+    "stimulus": "Be careful! I ___ the floor, and it's wet.",
+    "answer": "have just washed",
+    "options": [
+     {
+      "text": "have washed just",
+      "misconception": "en.mis.perfect.adverb-place"
+     },
+     {
+      "text": "have just wash",
+      "misconception": "en.mis.perfect.base-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Where does the little word stand: after have or at the end?",
+     "ru": "Где стоит маленькое слово: после *have* или в конце?",
+     "uz": "Kichik soʻz qayerda turadi: *have* dan keyinmi yoki oxiridami?"
+    },
+    "why": {
+     "en": "Just and already stand between have and the third form: I have just washed the floor, and it's wet.",
+     "ru": "*Just* и *already* стоят между *have* и третьей формой: *I have just washed the floor, and it's wet.*",
+     "uz": "*Just* va *already* *have* bilan uchinchi shakl orasida turadi: *I have just washed the floor, and it's wet.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-result.form",
+    "difficulty": 1,
+    "stimulus": "I can't get into the flat. I ___ my keys.",
+    "answer": "have lost",
+    "options": [
+     {
+      "text": "have lose",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "text": "has lost",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "What is the result now? How do we build have and the third form?",
+     "ru": "Какой сейчас результат? Как строится *have* с третьей формой?",
+     "uz": "Hozir natija qanday? *Have* va uchinchi shakl qanday tuziladi?"
+    },
+    "why": {
+     "en": "The result is here now, so have or has and the third form: I have lost my keys.",
+     "ru": "Результат есть сейчас, поэтому *have* или *has* и третья форма: *I have lost my keys.*",
+     "uz": "Natija hozir bor, shuning uchun *have* yoki *has* va uchinchi shakl: *I have lost my keys.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-result.form",
+    "difficulty": 2,
+    "stimulus": "Where's Aziz? — He ___ out. He'll be back at five.",
+    "answer": "has gone",
+    "options": [
+     {
+      "text": "has went",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "text": "have gone",
+      "misconception": "en.mis.perfect.have-has"
+     },
+     {
+      "text": "gone",
+      "misconception": "en.mis.perfect.no-have"
+     }
+    ],
+    "hint": {
+     "en": "What is the result now? How do we build have and the third form?",
+     "ru": "Какой сейчас результат? Как строится *have* с третьей формой?",
+     "uz": "Hozir natija qanday? *Have* va uchinchi shakl qanday tuziladi?"
+    },
+    "why": {
+     "en": "The result is here now, so have or has and the third form: He has gone out.",
+     "ru": "Результат есть сейчас, поэтому *have* или *has* и третья форма: *He has gone out.*",
+     "uz": "Natija hozir bor, shuning uchun *have* yoki *has* va uchinchi shakl: *He has gone out.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "perfect-result.yet",
+    "difficulty": 1,
+    "stimulus": "It's ten o'clock, and Sardor hasn't got up already!",
+    "answer": "already",
+    "options": [
+     {
+      "text": "ten o'clock",
+      "misconception": "en.mis.perfect.yet-already"
+     },
+     {
+      "text": "got up",
+      "misconception": "en.mis.perfect.yet-already"
+     }
+    ],
+    "hint": {
+     "en": "Is it done, or are we still waiting for it?",
+     "ru": "Это уже сделано или этого ещё ждут?",
+     "uz": "Bu bajarilganmi yoki hali kutilyaptimi?"
+    },
+    "why": {
+     "en": "Already: it is done. Not … yet: it is still to come. It's ten o'clock, and Sardor hasn't got up yet!",
+     "ru": "*Already* — уже сделано, *not … yet* — ещё предстоит. *It's ten o'clock, and Sardor hasn't got up yet!*",
+     "uz": "*Already* — bajarilgan, *not … yet* — hali oldinda. *It's ten o'clock, and Sardor hasn't got up yet!*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "perfect-result.place",
+    "difficulty": 1,
+    "stimulus": "Dinner is ready. I have cooked just the rice and the meat.",
+    "answer": "have cooked just",
+    "options": [
+     {
+      "text": "Dinner",
+      "misconception": "en.mis.perfect.adverb-place"
+     },
+     {
+      "text": "the meat",
+      "misconception": "en.mis.perfect.adverb-place"
+     }
+    ],
+    "hint": {
+     "en": "Where does the little word stand: after have or at the end?",
+     "ru": "Где стоит маленькое слово: после *have* или в конце?",
+     "uz": "Kichik soʻz qayerda turadi: *have* dan keyinmi yoki oxiridami?"
+    },
+    "why": {
+     "en": "Just and already stand between have and the third form: I have just cooked the rice and the meat.",
+     "ru": "*Just* и *already* стоят между *have* и третьей формой: *I have just cooked the rice and the meat.*",
+     "uz": "*Just* va *already* *have* bilan uchinchi shakl orasida turadi: *I have just cooked the rice and the meat.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "perfect-result.place",
+    "difficulty": 2,
+    "stimulus": "They haven't yet the letter opened.",
+    "answer": "yet the letter opened",
+    "options": [
+     {
+      "text": "They",
+      "misconception": "en.mis.perfect.adverb-place"
+     },
+     {
+      "text": "haven't",
+      "misconception": "en.mis.perfect.adverb-place"
+     }
+    ],
+    "hint": {
+     "en": "Where does the little word stand: after have or at the end?",
+     "ru": "Где стоит маленькое слово: после *have* или в конце?",
+     "uz": "Kichik soʻz qayerda turadi: *have* dan keyinmi yoki oxiridami?"
+    },
+    "why": {
+     "en": "Just and already stand between have and the third form: They haven't opened the letter yet.",
+     "ru": "*Just* и *already* стоят между *have* и третьей формой: *They haven't opened the letter yet.*",
+     "uz": "*Just* va *already* *have* bilan uchinchi shakl orasida turadi: *They haven't opened the letter yet.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "perfect-result.form",
+    "difficulty": 2,
+    "stimulus": "Look! Somebody has broke the window.",
+    "answer": "has broke",
+    "options": [
+     {
+      "text": "Look",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "text": "the window",
+      "misconception": "en.mis.perfect.past-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "What is the result now? How do we build have and the third form?",
+     "ru": "Какой сейчас результат? Как строится *have* с третьей формой?",
+     "uz": "Hozir natija qanday? *Have* va uchinchi shakl qanday tuziladi?"
+    },
+    "why": {
+     "en": "The result is here now, so have or has and the third form: Somebody has broken the window.",
+     "ru": "Результат есть сейчас, поэтому *have* или *has* и третья форма: *Somebody has broken the window.*",
+     "uz": "Natija hozir bor, shuning uchun *have* yoki *has* va uchinchi shakl: *Somebody has broken the window.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-result.place",
+    "difficulty": 1,
+    "stimulus": "Don't tell me the end! I ___ (have / just / start) this book.",
+    "answer": "have just started",
+    "accepted": [
+     "have just started",
+     "'ve just started"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have just start",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "pattern": "have started just",
+      "misconception": "en.mis.perfect.adverb-place"
+     },
+     {
+      "pattern": "has just started",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "Where does the little word stand: after have or at the end?",
+     "ru": "Где стоит маленькое слово: после *have* или в конце?",
+     "uz": "Kichik soʻz qayerda turadi: *have* dan keyinmi yoki oxiridami?"
+    },
+    "why": {
+     "en": "Just and already stand between have and the third form: I have just started this book.",
+     "ru": "*Just* и *already* стоят между *have* и третьей формой: *I have just started this book.*",
+     "uz": "*Just* va *already* *have* bilan uchinchi shakl orasida turadi: *I have just started this book.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-result.place",
+    "difficulty": 1,
+    "stimulus": "Is Laylo still at the station? — No, her train ___ (have / just / leave).",
+    "answer": "has just left",
+    "accepted": [
+     "has just left",
+     "'s just left"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "has just leave",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "pattern": "have just left",
+      "misconception": "en.mis.perfect.have-has"
+     },
+     {
+      "pattern": "has left just",
+      "misconception": "en.mis.perfect.adverb-place"
+     }
+    ],
+    "hint": {
+     "en": "Where does the little word stand: after have or at the end?",
+     "ru": "Где стоит маленькое слово: после *have* или в конце?",
+     "uz": "Kichik soʻz qayerda turadi: *have* dan keyinmi yoki oxiridami?"
+    },
+    "why": {
+     "en": "Just and already stand between have and the third form: No, her train has just left.",
+     "ru": "*Just* и *already* стоят между *have* и третьей формой: *No, her train has just left.*",
+     "uz": "*Just* va *already* *have* bilan uchinchi shakl orasida turadi: *No, her train has just left.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-result.place",
+    "difficulty": 1,
+    "stimulus": "You don't need to phone them. I ___ (have / already / do) it.",
+    "answer": "have already done",
+    "accepted": [
+     "have already done",
+     "'ve already done"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have already did",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "pattern": "have already do",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "pattern": "already done",
+      "misconception": "en.mis.perfect.no-have"
+     }
+    ],
+    "hint": {
+     "en": "Where does the little word stand: after have or at the end?",
+     "ru": "Где стоит маленькое слово: после *have* или в конце?",
+     "uz": "Kichik soʻz qayerda turadi: *have* dan keyinmi yoki oxiridami?"
+    },
+    "why": {
+     "en": "Just and already stand between have and the third form: I have already done it.",
+     "ru": "*Just* и *already* стоят между *have* и третьей формой: *I have already done it.*",
+     "uz": "*Just* va *already* *have* bilan uchinchi shakl orasida turadi: *I have already done it.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-result.place",
+    "difficulty": 2,
+    "stimulus": "My son is only three, but he ___ (have / already / learn) all the letters.",
+    "answer": "has already learned",
+    "accepted": [
+     "has already learned",
+     "has already learnt",
+     "'s already learned",
+     "'s already learnt"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have already learned",
+      "misconception": "en.mis.perfect.have-has"
+     },
+     {
+      "pattern": "has already learn",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "pattern": "already has learn",
+      "misconception": "en.mis.perfect.base-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Where does the little word stand: after have or at the end?",
+     "ru": "Где стоит маленькое слово: после *have* или в конце?",
+     "uz": "Kichik soʻz qayerda turadi: *have* dan keyinmi yoki oxiridami?"
+    },
+    "why": {
+     "en": "Just and already stand between have and the third form: My son is only three, but he has already learned all the letters.",
+     "ru": "*Just* и *already* стоят между *have* и третьей формой: *My son is only three, but he has already learned all the letters.*",
+     "uz": "*Just* va *already* *have* bilan uchinchi shakl orasida turadi: *My son is only three, but he has already learned all the letters.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-result.yet",
+    "difficulty": 1,
+    "stimulus": "I've written the email, but I haven't sent it ___ (yet / already).",
+    "answer": "yet",
+    "accepted": [
+     "yet"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "already",
+      "misconception": "en.mis.perfect.yet-already"
+     },
+     {
+      "pattern": "still",
+      "misconception": "en.mis.perfect.yet-already"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it done, or are we still waiting for it?",
+     "ru": "Это уже сделано или этого ещё ждут?",
+     "uz": "Bu bajarilganmi yoki hali kutilyaptimi?"
+    },
+    "why": {
+     "en": "Already: it is done. Not … yet: it is still to come. I've written the email, but I haven't sent it yet.",
+     "ru": "*Already* — уже сделано, *not … yet* — ещё предстоит. *I've written the email, but I haven't sent it yet.*",
+     "uz": "*Already* — bajarilgan, *not … yet* — hali oldinda. *I've written the email, but I haven't sent it yet.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-result.yet",
+    "difficulty": 1,
+    "stimulus": "Is it only nine? I've ___ (yet / already) done everything!",
+    "answer": "already",
+    "accepted": [
+     "already"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "yet",
+      "misconception": "en.mis.perfect.yet-already"
+     },
+     {
+      "pattern": "still",
+      "misconception": "en.mis.perfect.yet-already"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it done, or are we still waiting for it?",
+     "ru": "Это уже сделано или этого ещё ждут?",
+     "uz": "Bu bajarilganmi yoki hali kutilyaptimi?"
+    },
+    "why": {
+     "en": "Already: it is done. Not … yet: it is still to come. I've already done everything!",
+     "ru": "*Already* — уже сделано, *not … yet* — ещё предстоит. *I've already done everything!*",
+     "uz": "*Already* — bajarilgan, *not … yet* — hali oldinda. *I've already done everything!*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-result.yet",
+    "difficulty": 2,
+    "stimulus": "The shop is new. It hasn't opened ___ (yet / already).",
+    "answer": "yet",
+    "accepted": [
+     "yet"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "already",
+      "misconception": "en.mis.perfect.yet-already"
+     },
+     {
+      "pattern": "still",
+      "misconception": "en.mis.perfect.yet-already"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it done, or are we still waiting for it?",
+     "ru": "Это уже сделано или этого ещё ждут?",
+     "uz": "Bu bajarilganmi yoki hali kutilyaptimi?"
+    },
+    "why": {
+     "en": "Already: it is done. Not … yet: it is still to come. It hasn't opened yet.",
+     "ru": "*Already* — уже сделано, *not … yet* — ещё предстоит. *It hasn't opened yet.*",
+     "uz": "*Already* — bajarilgan, *not … yet* — hali oldinda. *It hasn't opened yet.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-result.form",
+    "difficulty": 1,
+    "stimulus": "I can't walk fast. I ___ (have / hurt) my foot.",
+    "answer": "have hurt",
+    "accepted": [
+     "have hurt",
+     "'ve hurt"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "has hurt",
+      "misconception": "en.mis.perfect.have-has"
+     },
+     {
+      "pattern": "have hurted",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "pattern": "hurted",
+      "misconception": "en.mis.perfect.no-have"
+     }
+    ],
+    "hint": {
+     "en": "What is the result now? How do we build have and the third form?",
+     "ru": "Какой сейчас результат? Как строится *have* с третьей формой?",
+     "uz": "Hozir natija qanday? *Have* va uchinchi shakl qanday tuziladi?"
+    },
+    "why": {
+     "en": "The result is here now, so have or has and the third form: I have hurt my foot.",
+     "ru": "Результат есть сейчас, поэтому *have* или *has* и третья форма: *I have hurt my foot.*",
+     "uz": "Natija hozir bor, shuning uchun *have* yoki *has* va uchinchi shakl: *I have hurt my foot.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-result.form",
+    "difficulty": 2,
+    "stimulus": "Your room looks great! ___ (you / have / paint) it?",
+    "answer": "Have you painted",
+    "accepted": [
+     "Have you painted"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Have you paint",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "pattern": "Has you painted",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "What is the result now? How do we build have and the third form?",
+     "ru": "Какой сейчас результат? Как строится *have* с третьей формой?",
+     "uz": "Hozir natija qanday? *Have* va uchinchi shakl qanday tuziladi?"
+    },
+    "why": {
+     "en": "The result is here now, so have or has and the third form: Have you painted it?",
+     "ru": "Результат есть сейчас, поэтому *have* или *has* и третья форма: *Have you painted it?*",
+     "uz": "Natija hozir bor, shuning uchun *have* yoki *has* va uchinchi shakl: *Have you painted it?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-result.form",
+    "difficulty": 2,
+    "stimulus": "We ___ (have / not / see) the new neighbours yet.",
+    "answer": "haven't seen",
+    "accepted": [
+     "haven't seen",
+     "have not seen"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "haven't saw",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "pattern": "haven't see",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "pattern": "hasn't seen",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "What is the result now? How do we build have and the third form?",
+     "ru": "Какой сейчас результат? Как строится *have* с третьей формой?",
+     "uz": "Hozir natija qanday? *Have* va uchinchi shakl qanday tuziladi?"
+    },
+    "why": {
+     "en": "The result is here now, so have or has and the third form: We haven't seen the new neighbours yet.",
+     "ru": "Результат есть сейчас, поэтому *have* или *has* и третья форма: *We haven't seen the new neighbours yet.*",
+     "uz": "Natija hozir bor, shuning uchun *have* yoki *has* va uchinchi shakl: *We haven't seen the new neighbours yet.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.perfect.for-since",
+  "group": "for-since",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.perfect.for-since-swap",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.5,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "For and since mixed up",
+     "ru": "Перепутаны for и since",
+     "uz": "For va since almashgan"
+    },
+    "micro": {
+     "en": "*For* + how long, *since* + when it started.",
+     "ru": "*For* + сколько длится, *since* + когда началось.",
+     "uz": "*For* + qancha vaqt, *since* + qachon boshlangan."
+    },
+    "affects": [
+     "en.gram.perfect.for-since"
+    ]
+   },
+   {
+    "id": "en.mis.perfect.present-for-duration",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.6,
+     "ru": 0.6
+    },
+    "title": {
+     "en": "The present with for or since",
+     "ru": "Настоящее время с for или since",
+     "uz": "For yoki since bilan hozirgi zamon"
+    },
+    "micro": {
+     "en": "It started in the past and is still true, so *have* and the third form.",
+     "ru": "Началось в прошлом и длится до сих пор, поэтому *have* и третья форма.",
+     "uz": "Oʻtmishda boshlangan va hozir ham davom etyapti, shuning uchun *have* va uchinchi shakl."
+    },
+    "affects": [
+     "en.gram.perfect.for-since"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "for-since.word",
+    "difficulty": 1,
+    "stimulus": "We've been married ___.",
+    "answer": "for twenty years",
+    "options": [
+     {
+      "text": "since twenty years",
+      "misconception": "en.mis.perfect.for-since-swap"
+     },
+     {
+      "text": "for 2005",
+      "misconception": "en.mis.perfect.for-since-swap"
+     }
+    ],
+    "hint": {
+     "en": "Is it a length of time or the moment when it started?",
+     "ru": "Это длительность или момент, когда всё началось?",
+     "uz": "Bu davomiylikmi yoki boshlangan paytmi?"
+    },
+    "why": {
+     "en": "For counts how long, since shows the start: We've been married for twenty years.",
+     "ru": "*For* считает длительность, *since* показывает начало: *We've been married for twenty years.*",
+     "uz": "*For* davomiylikni sanaydi, *since* boshlanishini koʻrsatadi: *We've been married for twenty years.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "for-since.word",
+    "difficulty": 1,
+    "stimulus": "He's been ill ___.",
+    "answer": "since Monday",
+    "options": [
+     {
+      "text": "for Monday",
+      "misconception": "en.mis.perfect.for-since-swap"
+     },
+     {
+      "text": "since three days",
+      "misconception": "en.mis.perfect.for-since-swap"
+     }
+    ],
+    "hint": {
+     "en": "Is it a length of time or the moment when it started?",
+     "ru": "Это длительность или момент, когда всё началось?",
+     "uz": "Bu davomiylikmi yoki boshlangan paytmi?"
+    },
+    "why": {
+     "en": "For counts how long, since shows the start: He's been ill since Monday.",
+     "ru": "*For* считает длительность, *since* показывает начало: *He's been ill since Monday.*",
+     "uz": "*For* davomiylikni sanaydi, *since* boshlanishini koʻrsatadi: *He's been ill since Monday.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "for-since.verb",
+    "difficulty": 1,
+    "stimulus": "I ___ Laylo since we were at school.",
+    "answer": "have known",
+    "options": [
+     {
+      "text": "know",
+      "misconception": "en.mis.perfect.present-for-duration"
+     },
+     {
+      "text": "have knew",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "text": "has known",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "It began in the past. Is it still true now?",
+     "ru": "Это началось в прошлом. Верно ли это и сейчас?",
+     "uz": "Bu oʻtmishda boshlangan. Hozir ham shundaymi?"
+    },
+    "why": {
+     "en": "It began in the past and is still true, so have known: I have known Laylo since we were at school.",
+     "ru": "Началось в прошлом и верно до сих пор, поэтому *have known*: *I have known Laylo since we were at school.*",
+     "uz": "Oʻtmishda boshlangan va hozir ham shunday, shuning uchun *have known*: *I have known Laylo since we were at school.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "for-since.verb",
+    "difficulty": 2,
+    "stimulus": "My father ___ this car for fifteen years, and it still works well.",
+    "answer": "has had",
+    "options": [
+     {
+      "text": "has",
+      "misconception": "en.mis.perfect.present-for-duration"
+     },
+     {
+      "text": "have had",
+      "misconception": "en.mis.perfect.have-has"
+     },
+     {
+      "text": "is having",
+      "misconception": "en.mis.perfect.present-for-duration"
+     }
+    ],
+    "hint": {
+     "en": "It began in the past. Is it still true now?",
+     "ru": "Это началось в прошлом. Верно ли это и сейчас?",
+     "uz": "Bu oʻtmishda boshlangan. Hozir ham shundaymi?"
+    },
+    "why": {
+     "en": "It began in the past and is still true, so has had: My father has had this car for fifteen years, and it still works well.",
+     "ru": "Началось в прошлом и верно до сих пор, поэтому *has had*: *My father has had this car for fifteen years, and it still works well.*",
+     "uz": "Oʻtmishda boshlangan va hozir ham shunday, shuning uchun *has had*: *My father has had this car for fifteen years, and it still works well.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "for-since.verb",
+    "difficulty": 2,
+    "stimulus": "How long ___ a teacher? — Since 2015.",
+    "answer": "have you been",
+    "options": [
+     {
+      "text": "are you",
+      "misconception": "en.mis.perfect.present-for-duration"
+     },
+     {
+      "text": "has you been",
+      "misconception": "en.mis.perfect.have-has"
+     },
+     {
+      "text": "have you be",
+      "misconception": "en.mis.perfect.base-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "It began in the past. Is it still true now?",
+     "ru": "Это началось в прошлом. Верно ли это и сейчас?",
+     "uz": "Bu oʻtmishda boshlangan. Hozir ham shundaymi?"
+    },
+    "why": {
+     "en": "It began in the past and is still true, so have you been: How long have you been a teacher?",
+     "ru": "Началось в прошлом и верно до сих пор, поэтому *have you been*: *How long have you been a teacher?*",
+     "uz": "Oʻtmishda boshlangan va hozir ham shunday, shuning uchun *have you been*: *How long have you been a teacher?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "for-since.word",
+    "difficulty": 2,
+    "stimulus": "She hasn't written to me ___.",
+    "answer": "since she moved to Moscow",
+    "options": [
+     {
+      "text": "for she moved to Moscow",
+      "misconception": "en.mis.perfect.for-since-swap"
+     },
+     {
+      "text": "since two months",
+      "misconception": "en.mis.perfect.for-since-swap"
+     }
+    ],
+    "hint": {
+     "en": "Is it a length of time or the moment when it started?",
+     "ru": "Это длительность или момент, когда всё началось?",
+     "uz": "Bu davomiylikmi yoki boshlangan paytmi?"
+    },
+    "why": {
+     "en": "For counts how long, since shows the start: She hasn't written to me since she moved to Moscow.",
+     "ru": "*For* считает длительность, *since* показывает начало: *She hasn't written to me since she moved to Moscow.*",
+     "uz": "*For* davomiylikni sanaydi, *since* boshlanishini koʻrsatadi: *She hasn't written to me since she moved to Moscow.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "for-since.verb",
+    "difficulty": 1,
+    "stimulus": "I am here since eight o'clock this morning.",
+    "answer": "am",
+    "options": [
+     {
+      "text": "since",
+      "misconception": "en.mis.perfect.present-for-duration"
+     },
+     {
+      "text": "this morning",
+      "misconception": "en.mis.perfect.present-for-duration"
+     }
+    ],
+    "hint": {
+     "en": "It began in the past. Is it still true now?",
+     "ru": "Это началось в прошлом. Верно ли это и сейчас?",
+     "uz": "Bu oʻtmishda boshlangan. Hozir ham shundaymi?"
+    },
+    "why": {
+     "en": "It began in the past and is still true, so have been: I have been here since eight o'clock this morning.",
+     "ru": "Началось в прошлом и верно до сих пор, поэтому *have been*: *I have been here since eight o'clock this morning.*",
+     "uz": "Oʻtmishda boshlangan va hozir ham shunday, shuning uchun *have been*: *I have been here since eight o'clock this morning.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "for-since.word",
+    "difficulty": 1,
+    "stimulus": "They've had their shop since six months.",
+    "answer": "since",
+    "options": [
+     {
+      "text": "their shop",
+      "misconception": "en.mis.perfect.for-since-swap"
+     },
+     {
+      "text": "six months",
+      "misconception": "en.mis.perfect.for-since-swap"
+     }
+    ],
+    "hint": {
+     "en": "Is it a length of time or the moment when it started?",
+     "ru": "Это длительность или момент, когда всё началось?",
+     "uz": "Bu davomiylikmi yoki boshlangan paytmi?"
+    },
+    "why": {
+     "en": "For counts how long, since shows the start: They've had their shop for six months.",
+     "ru": "*For* считает длительность, *since* показывает начало: *They've had their shop for six months.*",
+     "uz": "*For* davomiylikni sanaydi, *since* boshlanishini koʻrsatadi: *They've had their shop for six months.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "for-since.word",
+    "difficulty": 2,
+    "stimulus": "It hasn't rained here for April.",
+    "answer": "for",
+    "options": [
+     {
+      "text": "rained here",
+      "misconception": "en.mis.perfect.for-since-swap"
+     },
+     {
+      "text": "April",
+      "misconception": "en.mis.perfect.for-since-swap"
+     }
+    ],
+    "hint": {
+     "en": "Is it a length of time or the moment when it started?",
+     "ru": "Это длительность или момент, когда всё началось?",
+     "uz": "Bu davomiylikmi yoki boshlangan paytmi?"
+    },
+    "why": {
+     "en": "For counts how long, since shows the start: It hasn't rained here since April.",
+     "ru": "*For* считает длительность, *since* показывает начало: *It hasn't rained here since April.*",
+     "uz": "*For* davomiylikni sanaydi, *since* boshlanishini koʻrsatadi: *It hasn't rained here since April.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "for-since.verb",
+    "difficulty": 2,
+    "stimulus": "How long do you have your bike? — Only for a week.",
+    "answer": "do you have",
+    "options": [
+     {
+      "text": "How long",
+      "misconception": "en.mis.perfect.present-for-duration"
+     },
+     {
+      "text": "for a week",
+      "misconception": "en.mis.perfect.present-for-duration"
+     }
+    ],
+    "hint": {
+     "en": "It began in the past. Is it still true now?",
+     "ru": "Это началось в прошлом. Верно ли это и сейчас?",
+     "uz": "Bu oʻtmishda boshlangan. Hozir ham shundaymi?"
+    },
+    "why": {
+     "en": "It began in the past and is still true, so have you had: How long have you had your bike?",
+     "ru": "Началось в прошлом и верно до сих пор, поэтому *have you had*: *How long have you had your bike?*",
+     "uz": "Oʻtmishda boshlangan va hozir ham shunday, shuning uchun *have you had*: *How long have you had your bike?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "for-since.word",
+    "difficulty": 1,
+    "stimulus": "I've had this phone ___ (for / since) three years.",
+    "answer": "for",
+    "accepted": [
+     "for"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "since",
+      "misconception": "en.mis.perfect.for-since-swap"
+     },
+     {
+      "pattern": "during",
+      "misconception": "en.mis.perfect.for-since-swap"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it a length of time or the moment when it started?",
+     "ru": "Это длительность или момент, когда всё началось?",
+     "uz": "Bu davomiylikmi yoki boshlangan paytmi?"
+    },
+    "why": {
+     "en": "For counts how long, since shows the start: I've had this phone for three years.",
+     "ru": "*For* считает длительность, *since* показывает начало: *I've had this phone for three years.*",
+     "uz": "*For* davomiylikni sanaydi, *since* boshlanishini koʻrsatadi: *I've had this phone for three years.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "for-since.word",
+    "difficulty": 1,
+    "stimulus": "The museum has been closed ___ (for / since) last summer.",
+    "answer": "since",
+    "accepted": [
+     "since"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "for",
+      "misconception": "en.mis.perfect.for-since-swap"
+     },
+     {
+      "pattern": "from",
+      "misconception": "en.mis.perfect.for-since-swap"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it a length of time or the moment when it started?",
+     "ru": "Это длительность или момент, когда всё началось?",
+     "uz": "Bu davomiylikmi yoki boshlangan paytmi?"
+    },
+    "why": {
+     "en": "For counts how long, since shows the start: The museum has been closed since last summer.",
+     "ru": "*For* считает длительность, *since* показывает начало: *The museum has been closed since last summer.*",
+     "uz": "*For* davomiylikni sanaydi, *since* boshlanishini koʻrsatadi: *The museum has been closed since last summer.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "for-since.word",
+    "difficulty": 2,
+    "stimulus": "Nobody has lived in that house ___ (for / since) a long time.",
+    "answer": "for",
+    "accepted": [
+     "for"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "since",
+      "misconception": "en.mis.perfect.for-since-swap"
+     },
+     {
+      "pattern": "during",
+      "misconception": "en.mis.perfect.for-since-swap"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it a length of time or the moment when it started?",
+     "ru": "Это длительность или момент, когда всё началось?",
+     "uz": "Bu davomiylikmi yoki boshlangan paytmi?"
+    },
+    "why": {
+     "en": "For counts how long, since shows the start: Nobody has lived in that house for a long time.",
+     "ru": "*For* считает длительность, *since* показывает начало: *Nobody has lived in that house for a long time.*",
+     "uz": "*For* davomiylikni sanaydi, *since* boshlanishini koʻrsatadi: *Nobody has lived in that house for a long time.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "for-since.word",
+    "difficulty": 2,
+    "stimulus": "I haven't eaten anything ___ (for / since) breakfast.",
+    "answer": "since",
+    "accepted": [
+     "since"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "for",
+      "misconception": "en.mis.perfect.for-since-swap"
+     },
+     {
+      "pattern": "from",
+      "misconception": "en.mis.perfect.for-since-swap"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it a length of time or the moment when it started?",
+     "ru": "Это длительность или момент, когда всё началось?",
+     "uz": "Bu davomiylikmi yoki boshlangan paytmi?"
+    },
+    "why": {
+     "en": "For counts how long, since shows the start: I haven't eaten anything since breakfast.",
+     "ru": "*For* считает длительность, *since* показывает начало: *I haven't eaten anything since breakfast.*",
+     "uz": "*For* davomiylikni sanaydi, *since* boshlanishini koʻrsatadi: *I haven't eaten anything since breakfast.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "for-since.word",
+    "difficulty": 2,
+    "stimulus": "Timur has loved football ___ (for / since) he was a little boy.",
+    "answer": "since",
+    "accepted": [
+     "since"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "for",
+      "misconception": "en.mis.perfect.for-since-swap"
+     },
+     {
+      "pattern": "from",
+      "misconception": "en.mis.perfect.for-since-swap"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it a length of time or the moment when it started?",
+     "ru": "Это длительность или момент, когда всё началось?",
+     "uz": "Bu davomiylikmi yoki boshlangan paytmi?"
+    },
+    "why": {
+     "en": "For counts how long, since shows the start: Timur has loved football since he was a little boy.",
+     "ru": "*For* считает длительность, *since* показывает начало: *Timur has loved football since he was a little boy.*",
+     "uz": "*For* davomiylikni sanaydi, *since* boshlanishini koʻrsatadi: *Timur has loved football since he was a little boy.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "for-since.verb",
+    "difficulty": 1,
+    "stimulus": "We ___ (be) friends since 2018, and we still talk every day.",
+    "answer": "have been",
+    "accepted": [
+     "have been",
+     "'ve been"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "are",
+      "misconception": "en.mis.perfect.present-for-duration"
+     },
+     {
+      "pattern": "has been",
+      "misconception": "en.mis.perfect.have-has"
+     },
+     {
+      "pattern": "have be",
+      "misconception": "en.mis.perfect.base-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "It began in the past. Is it still true now?",
+     "ru": "Это началось в прошлом. Верно ли это и сейчас?",
+     "uz": "Bu oʻtmishda boshlangan. Hozir ham shundaymi?"
+    },
+    "why": {
+     "en": "It began in the past and is still true, so have been: We have been friends since 2018, and we still talk every day.",
+     "ru": "Началось в прошлом и верно до сих пор, поэтому *have been*: *We have been friends since 2018, and we still talk every day.*",
+     "uz": "Oʻtmishda boshlangan va hozir ham shunday, shuning uchun *have been*: *We have been friends since 2018, and we still talk every day.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "for-since.verb",
+    "difficulty": 1,
+    "stimulus": "My aunt ___ (know) our doctor since they were children.",
+    "answer": "has known",
+    "accepted": [
+     "has known",
+     "'s known"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "knows",
+      "misconception": "en.mis.perfect.present-for-duration"
+     },
+     {
+      "pattern": "has knew",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "pattern": "have known",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "It began in the past. Is it still true now?",
+     "ru": "Это началось в прошлом. Верно ли это и сейчас?",
+     "uz": "Bu oʻtmishda boshlangan. Hozir ham shundaymi?"
+    },
+    "why": {
+     "en": "It began in the past and is still true, so has known: My aunt has known our doctor since they were children.",
+     "ru": "Началось в прошлом и верно до сих пор, поэтому *has known*: *My aunt has known our doctor since they were children.*",
+     "uz": "Oʻtmishda boshlangan va hozir ham shunday, shuning uchun *has known*: *My aunt has known our doctor since they were children.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "for-since.verb",
+    "difficulty": 2,
+    "stimulus": "I ___ (not / see) Jasur since Friday. Is he all right?",
+    "answer": "haven't seen",
+    "accepted": [
+     "haven't seen",
+     "have not seen"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "don't see",
+      "misconception": "en.mis.perfect.present-for-duration"
+     },
+     {
+      "pattern": "haven't saw",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "pattern": "hasn't seen",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "It began in the past. Is it still true now?",
+     "ru": "Это началось в прошлом. Верно ли это и сейчас?",
+     "uz": "Bu oʻtmishda boshlangan. Hozir ham shundaymi?"
+    },
+    "why": {
+     "en": "It began in the past and is still true, so haven't seen: I haven't seen Jasur since Friday.",
+     "ru": "Началось в прошлом и верно до сих пор, поэтому *haven't seen*: *I haven't seen Jasur since Friday.*",
+     "uz": "Oʻtmishda boshlangan va hozir ham shunday, shuning uchun *haven't seen*: *I haven't seen Jasur since Friday.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "for-since.verb",
+    "difficulty": 2,
+    "stimulus": "How long ___ (you / have) this problem? — For about a month.",
+    "answer": "have you had",
+    "accepted": [
+     "have you had"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "do you have",
+      "misconception": "en.mis.perfect.present-for-duration"
+     },
+     {
+      "pattern": "have you have",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "pattern": "has you had",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "It began in the past. Is it still true now?",
+     "ru": "Это началось в прошлом. Верно ли это и сейчас?",
+     "uz": "Bu oʻtmishda boshlangan. Hozir ham shundaymi?"
+    },
+    "why": {
+     "en": "It began in the past and is still true, so have you had: How long have you had this problem?",
+     "ru": "Началось в прошлом и верно до сих пор, поэтому *have you had*: *How long have you had this problem?*",
+     "uz": "Oʻtmishda boshlangan va hozir ham shunday, shuning uchun *have you had*: *How long have you had this problem?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "for-since.verb",
+    "difficulty": 2,
+    "stimulus": "She ___ (want) to be a doctor since she was six. Next year she'll start university.",
+    "answer": "has wanted",
+    "accepted": [
+     "has wanted",
+     "'s wanted"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "wants",
+      "misconception": "en.mis.perfect.present-for-duration"
+     },
+     {
+      "pattern": "has want",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "pattern": "have wanted",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "It began in the past. Is it still true now?",
+     "ru": "Это началось в прошлом. Верно ли это и сейчас?",
+     "uz": "Bu oʻtmishda boshlangan. Hozir ham shundaymi?"
+    },
+    "why": {
+     "en": "It began in the past and is still true, so has wanted: She has wanted to be a doctor since she was six.",
+     "ru": "Началось в прошлом и верно до сих пор, поэтому *has wanted*: *She has wanted to be a doctor since she was six.*",
+     "uz": "Oʻtmishda boshlangan va hozir ham shunday, shuning uchun *has wanted*: *She has wanted to be a doctor since she was six.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.perfect.or-past",
+  "group": "perfect-or-past",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.perfect.finished-time",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.5,
+     "ru": 0.45
+    },
+    "title": {
+     "en": "Present perfect with a finished time",
+     "ru": "Present perfect с закончившимся временем",
+     "uz": "Tugagan vaqt bilan present perfect"
+    },
+    "micro": {
+     "en": "*Yesterday, last year, ago, when* point at a finished time, so the past simple.",
+     "ru": "*Yesterday, last year, ago, when* указывают на закончившееся время, поэтому *past simple*.",
+     "uz": "*Yesterday, last year, ago, when* tugagan vaqtni koʻrsatadi, shuning uchun *past simple*."
+    },
+    "affects": [
+     "en.gram.perfect.or-past"
+    ]
+   },
+   {
+    "id": "en.mis.perfect.past-for-unfinished",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "Past simple about a time that goes on",
+     "ru": "Past simple о времени, которое ещё идёт",
+     "uz": "Davom etayotgan vaqt haqida past simple"
+    },
+    "micro": {
+     "en": "*Since* and *so far* lead up to now, so *have* and the third form.",
+     "ru": "*Since* и *so far* ведут к сегодняшнему дню, поэтому *have* и третья форма.",
+     "uz": "*Since* va *so far* hozirgacha olib keladi, shuning uchun *have* va uchinchi shakl."
+    },
+    "affects": [
+     "en.gram.perfect.or-past"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "perfect-or-past.closed",
+    "difficulty": 1,
+    "stimulus": "I ___ my old teacher yesterday.",
+    "answer": "met",
+    "options": [
+     {
+      "text": "have met",
+      "misconception": "en.mis.perfect.finished-time"
+     },
+     {
+      "text": "have meet",
+      "misconception": "en.mis.perfect.finished-time"
+     },
+     {
+      "text": "meet",
+      "misconception": null
+     }
+    ],
+    "hint": {
+     "en": "Is there a word that says when? Is that time over?",
+     "ru": "Есть ли слово, которое говорит когда? Это время закончилось?",
+     "uz": "Qachonligini aytadigan soʻz bormi? U vaqt tugaganmi?"
+    },
+    "why": {
+     "en": "The time is over, so the past simple: I met my old teacher yesterday.",
+     "ru": "Это время закончилось, поэтому *past simple*: *I met my old teacher yesterday.*",
+     "uz": "Bu vaqt tugagan, shuning uchun *past simple*: *I met my old teacher yesterday.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-or-past.closed",
+    "difficulty": 1,
+    "stimulus": "My grandparents ___ in 1970.",
+    "answer": "got married",
+    "options": [
+     {
+      "text": "have got married",
+      "misconception": "en.mis.perfect.finished-time"
+     },
+     {
+      "text": "have get married",
+      "misconception": "en.mis.perfect.base-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Is there a word that says when? Is that time over?",
+     "ru": "Есть ли слово, которое говорит когда? Это время закончилось?",
+     "uz": "Qachonligini aytadigan soʻz bormi? U vaqt tugaganmi?"
+    },
+    "why": {
+     "en": "The time is over, so the past simple: My grandparents got married in 1970.",
+     "ru": "Это время закончилось, поэтому *past simple*: *My grandparents got married in 1970.*",
+     "uz": "Bu vaqt tugagan, shuning uchun *past simple*: *My grandparents got married in 1970.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-or-past.open",
+    "difficulty": 1,
+    "stimulus": "She ___ three books since January.",
+    "answer": "has read",
+    "options": [
+     {
+      "text": "read",
+      "misconception": "en.mis.perfect.past-for-unfinished"
+     },
+     {
+      "text": "did read",
+      "misconception": "en.mis.perfect.past-for-unfinished"
+     }
+    ],
+    "hint": {
+     "en": "Does the time lead up to now?",
+     "ru": "Это время тянется до сегодняшнего дня?",
+     "uz": "Bu vaqt hozirgacha davom etadimi?"
+    },
+    "why": {
+     "en": "The time leads up to now, so have or has and the third form: She has read three books since January.",
+     "ru": "Время тянется до сих пор, поэтому *have* или *has* и третья форма: *She has read three books since January.*",
+     "uz": "Vaqt hozirgacha davom etadi, shuning uchun *have* yoki *has* va uchinchi shakl: *She has read three books since January.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-or-past.talk",
+    "difficulty": 1,
+    "stimulus": "I've been to Khiva. — Really? When ___ there?",
+    "answer": "did you go",
+    "options": [
+     {
+      "text": "have you gone",
+      "misconception": "en.mis.perfect.finished-time"
+     },
+     {
+      "text": "have you been",
+      "misconception": "en.mis.perfect.finished-time"
+     },
+     {
+      "text": "you gone",
+      "misconception": "en.mis.perfect.no-have"
+     }
+    ],
+    "hint": {
+     "en": "First comes the news, then the details. Which one is this?",
+     "ru": "Сначала новость, потом подробности. Что здесь?",
+     "uz": "Avval yangilik, keyin tafsilotlar. Bu yerda qaysi biri?"
+    },
+    "why": {
+     "en": "When and how it happened, that is already a story: When did you go there?",
+     "ru": "Когда и как это было — уже рассказ о прошлом: *When did you go there?*",
+     "uz": "Qachon va qanday boʻlgani — endi oʻtmish haqidagi hikoya: *When did you go there?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-or-past.open",
+    "difficulty": 2,
+    "stimulus": "We started the course in May. So far we ___ ten lessons.",
+    "answer": "have had",
+    "options": [
+     {
+      "text": "had",
+      "misconception": "en.mis.perfect.past-for-unfinished"
+     },
+     {
+      "text": "have have",
+      "misconception": "en.mis.perfect.base-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Does the time lead up to now?",
+     "ru": "Это время тянется до сегодняшнего дня?",
+     "uz": "Bu vaqt hozirgacha davom etadimi?"
+    },
+    "why": {
+     "en": "The time leads up to now, so have or has and the third form: So far we have had ten lessons.",
+     "ru": "Время тянется до сих пор, поэтому *have* или *has* и третья форма: *So far we have had ten lessons.*",
+     "uz": "Vaqt hozirgacha davom etadi, shuning uchun *have* yoki *has* va uchinchi shakl: *So far we have had ten lessons.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-or-past.talk",
+    "difficulty": 2,
+    "stimulus": "You've cut your hand! How ___ it?",
+    "answer": "did you do",
+    "options": [
+     {
+      "text": "have you done",
+      "misconception": "en.mis.perfect.finished-time"
+     },
+     {
+      "text": "have you did",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "text": "you done",
+      "misconception": "en.mis.perfect.no-have"
+     }
+    ],
+    "hint": {
+     "en": "First comes the news, then the details. Which one is this?",
+     "ru": "Сначала новость, потом подробности. Что здесь?",
+     "uz": "Avval yangilik, keyin tafsilotlar. Bu yerda qaysi biri?"
+    },
+    "why": {
+     "en": "When and how it happened, that is already a story: How did you do it?",
+     "ru": "Когда и как это было — уже рассказ о прошлом: *How did you do it?*",
+     "uz": "Qachon va qanday boʻlgani — endi oʻtmish haqidagi hikoya: *How did you do it?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "perfect-or-past.closed",
+    "difficulty": 1,
+    "stimulus": "I have finished school two years ago.",
+    "answer": "have finished",
+    "options": [
+     {
+      "text": "school",
+      "misconception": "en.mis.perfect.finished-time"
+     },
+     {
+      "text": "two years ago",
+      "misconception": "en.mis.perfect.finished-time"
+     }
+    ],
+    "hint": {
+     "en": "Is there a word that says when? Is that time over?",
+     "ru": "Есть ли слово, которое говорит когда? Это время закончилось?",
+     "uz": "Qachonligini aytadigan soʻz bormi? U vaqt tugaganmi?"
+    },
+    "why": {
+     "en": "The time is over, so the past simple: I finished school two years ago.",
+     "ru": "Это время закончилось, поэтому *past simple*: *I finished school two years ago.*",
+     "uz": "Bu vaqt tugagan, shuning uchun *past simple*: *I finished school two years ago.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "perfect-or-past.closed",
+    "difficulty": 2,
+    "stimulus": "When have you bought this lamp?",
+    "answer": "have you bought",
+    "options": [
+     {
+      "text": "When",
+      "misconception": "en.mis.perfect.finished-time"
+     },
+     {
+      "text": "this lamp",
+      "misconception": "en.mis.perfect.finished-time"
+     }
+    ],
+    "hint": {
+     "en": "Is there a word that says when? Is that time over?",
+     "ru": "Есть ли слово, которое говорит когда? Это время закончилось?",
+     "uz": "Qachonligini aytadigan soʻz bormi? U vaqt tugaganmi?"
+    },
+    "why": {
+     "en": "The time is over, so the past simple: When did you buy this lamp?",
+     "ru": "Это время закончилось, поэтому *past simple*: *When did you buy this lamp?*",
+     "uz": "Bu vaqt tugagan, shuning uchun *past simple*: *When did you buy this lamp?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "perfect-or-past.open",
+    "difficulty": 2,
+    "stimulus": "I didn't see Malika since last Tuesday.",
+    "answer": "didn't see",
+    "options": [
+     {
+      "text": "Malika",
+      "misconception": "en.mis.perfect.past-for-unfinished"
+     },
+     {
+      "text": "last Tuesday",
+      "misconception": "en.mis.perfect.past-for-unfinished"
+     }
+    ],
+    "hint": {
+     "en": "Does the time lead up to now?",
+     "ru": "Это время тянется до сегодняшнего дня?",
+     "uz": "Bu vaqt hozirgacha davom etadimi?"
+    },
+    "why": {
+     "en": "The time leads up to now, so have or has and the third form: I haven't seen Malika since last Tuesday.",
+     "ru": "Время тянется до сих пор, поэтому *have* или *has* и третья форма: *I haven't seen Malika since last Tuesday.*",
+     "uz": "Vaqt hozirgacha davom etadi, shuning uchun *have* yoki *has* va uchinchi shakl: *I haven't seen Malika since last Tuesday.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "perfect-or-past.talk",
+    "difficulty": 2,
+    "stimulus": "Aziz likes his new job. He has started last Monday.",
+    "answer": "has started",
+    "options": [
+     {
+      "text": "his new job",
+      "misconception": "en.mis.perfect.finished-time"
+     },
+     {
+      "text": "last Monday",
+      "misconception": "en.mis.perfect.finished-time"
+     }
+    ],
+    "hint": {
+     "en": "First comes the news, then the details. Which one is this?",
+     "ru": "Сначала новость, потом подробности. Что здесь?",
+     "uz": "Avval yangilik, keyin tafsilotlar. Bu yerda qaysi biri?"
+    },
+    "why": {
+     "en": "When and how it happened, that is already a story: He started last Monday.",
+     "ru": "Когда и как это было — уже рассказ о прошлом: *He started last Monday.*",
+     "uz": "Qachon va qanday boʻlgani — endi oʻtmish haqidagi hikoya: *He started last Monday.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-or-past.closed",
+    "difficulty": 1,
+    "stimulus": "We ___ (move) to this town when I was ten.",
+    "answer": "moved",
+    "accepted": [
+     "moved"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have moved",
+      "misconception": "en.mis.perfect.finished-time"
+     },
+     {
+      "pattern": "have move",
+      "misconception": "en.mis.perfect.base-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Is there a word that says when? Is that time over?",
+     "ru": "Есть ли слово, которое говорит когда? Это время закончилось?",
+     "uz": "Qachonligini aytadigan soʻz bormi? U vaqt tugaganmi?"
+    },
+    "why": {
+     "en": "The time is over, so the past simple: We moved to this town when I was ten.",
+     "ru": "Это время закончилось, поэтому *past simple*: *We moved to this town when I was ten.*",
+     "uz": "Bu vaqt tugagan, shuning uchun *past simple*: *We moved to this town when I was ten.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-or-past.closed",
+    "difficulty": 1,
+    "stimulus": "It ___ (snow) a lot last winter.",
+    "answer": "snowed",
+    "accepted": [
+     "snowed"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "has snowed",
+      "misconception": "en.mis.perfect.finished-time"
+     },
+     {
+      "pattern": "has snow",
+      "misconception": "en.mis.perfect.base-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Is there a word that says when? Is that time over?",
+     "ru": "Есть ли слово, которое говорит когда? Это время закончилось?",
+     "uz": "Qachonligini aytadigan soʻz bormi? U vaqt tugaganmi?"
+    },
+    "why": {
+     "en": "The time is over, so the past simple: It snowed a lot last winter.",
+     "ru": "Это время закончилось, поэтому *past simple*: *It snowed a lot last winter.*",
+     "uz": "Bu vaqt tugagan, shuning uchun *past simple*: *It snowed a lot last winter.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-or-past.closed",
+    "difficulty": 2,
+    "stimulus": "The first people ___ (land) on the Moon in 1969.",
+    "answer": "landed",
+    "accepted": [
+     "landed"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have landed",
+      "misconception": "en.mis.perfect.finished-time"
+     },
+     {
+      "pattern": "have land",
+      "misconception": "en.mis.perfect.base-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Is there a word that says when? Is that time over?",
+     "ru": "Есть ли слово, которое говорит когда? Это время закончилось?",
+     "uz": "Qachonligini aytadigan soʻz bormi? U vaqt tugaganmi?"
+    },
+    "why": {
+     "en": "The time is over, so the past simple: The first people landed on the Moon in 1969.",
+     "ru": "Это время закончилось, поэтому *past simple*: *The first people landed on the Moon in 1969.*",
+     "uz": "Bu vaqt tugagan, shuning uchun *past simple*: *The first people landed on the Moon in 1969.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-or-past.closed",
+    "difficulty": 2,
+    "stimulus": "Where's your bag? — I ___ (leave) it on the bus an hour ago!",
+    "answer": "left",
+    "accepted": [
+     "left"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have left",
+      "misconception": "en.mis.perfect.finished-time"
+     },
+     {
+      "pattern": "have leave",
+      "misconception": "en.mis.perfect.base-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Is there a word that says when? Is that time over?",
+     "ru": "Есть ли слово, которое говорит когда? Это время закончилось?",
+     "uz": "Qachonligini aytadigan soʻz bormi? U vaqt tugaganmi?"
+    },
+    "why": {
+     "en": "The time is over, so the past simple: I left it on the bus an hour ago!",
+     "ru": "Это время закончилось, поэтому *past simple*: *I left it on the bus an hour ago!*",
+     "uz": "Bu vaqt tugagan, shuning uchun *past simple*: *I left it on the bus an hour ago!*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-or-past.open",
+    "difficulty": 1,
+    "stimulus": "I ___ (not / speak) to Timur since our birthday party.",
+    "answer": "haven't spoken",
+    "accepted": [
+     "haven't spoken",
+     "have not spoken"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "didn't speak",
+      "misconception": "en.mis.perfect.past-for-unfinished"
+     },
+     {
+      "pattern": "haven't spoke",
+      "misconception": "en.mis.perfect.past-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Does the time lead up to now?",
+     "ru": "Это время тянется до сегодняшнего дня?",
+     "uz": "Bu vaqt hozirgacha davom etadimi?"
+    },
+    "why": {
+     "en": "The time leads up to now, so have or has and the third form: I haven't spoken to Timur since our birthday party.",
+     "ru": "Время тянется до сих пор, поэтому *have* или *has* и третья форма: *I haven't spoken to Timur since our birthday party.*",
+     "uz": "Vaqt hozirgacha davom etadi, shuning uchun *have* yoki *has* va uchinchi shakl: *I haven't spoken to Timur since our birthday party.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-or-past.open",
+    "difficulty": 2,
+    "stimulus": "Everything ___ (change) in our village since 2010.",
+    "answer": "has changed",
+    "accepted": [
+     "has changed",
+     "'s changed"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "changed",
+      "misconception": "en.mis.perfect.past-for-unfinished"
+     },
+     {
+      "pattern": "has change",
+      "misconception": "en.mis.perfect.base-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Does the time lead up to now?",
+     "ru": "Это время тянется до сегодняшнего дня?",
+     "uz": "Bu vaqt hozirgacha davom etadimi?"
+    },
+    "why": {
+     "en": "The time leads up to now, so have or has and the third form: Everything has changed in our village since 2010.",
+     "ru": "Время тянется до сих пор, поэтому *have* или *has* и третья форма: *Everything has changed in our village since 2010.*",
+     "uz": "Vaqt hozirgacha davom etadi, shuning uchun *have* yoki *has* va uchinchi shakl: *Everything has changed in our village since 2010.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-or-past.open",
+    "difficulty": 2,
+    "stimulus": "It's a new restaurant. So far only twenty people ___ (eat) there.",
+    "answer": "have eaten",
+    "accepted": [
+     "have eaten",
+     "'ve eaten"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "ate",
+      "misconception": "en.mis.perfect.past-for-unfinished"
+     },
+     {
+      "pattern": "have ate",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "pattern": "eaten",
+      "misconception": "en.mis.perfect.no-have"
+     }
+    ],
+    "hint": {
+     "en": "Does the time lead up to now?",
+     "ru": "Это время тянется до сегодняшнего дня?",
+     "uz": "Bu vaqt hozirgacha davom etadimi?"
+    },
+    "why": {
+     "en": "The time leads up to now, so have or has and the third form: So far only twenty people have eaten there.",
+     "ru": "Время тянется до сих пор, поэтому *have* или *has* и третья форма: *So far only twenty people have eaten there.*",
+     "uz": "Vaqt hozirgacha davom etadi, shuning uchun *have* yoki *has* va uchinchi shakl: *So far only twenty people have eaten there.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-or-past.talk",
+    "difficulty": 1,
+    "stimulus": "I've read that book. — Oh? When ___ (you / read) it?",
+    "answer": "did you read",
+    "accepted": [
+     "did you read"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have you read",
+      "misconception": "en.mis.perfect.finished-time"
+     },
+     {
+      "pattern": "you read",
+      "misconception": "en.mis.perfect.no-have"
+     }
+    ],
+    "hint": {
+     "en": "First comes the news, then the details. Which one is this?",
+     "ru": "Сначала новость, потом подробности. Что здесь?",
+     "uz": "Avval yangilik, keyin tafsilotlar. Bu yerda qaysi biri?"
+    },
+    "why": {
+     "en": "When and how it happened, that is already a story: When did you read it?",
+     "ru": "Когда и как это было — уже рассказ о прошлом: *When did you read it?*",
+     "uz": "Qachon va qanday boʻlgani — endi oʻtmish haqidagi hikoya: *When did you read it?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-or-past.talk",
+    "difficulty": 1,
+    "stimulus": "Nodira has passed her exam. She ___ (take) it last Thursday.",
+    "answer": "took",
+    "accepted": [
+     "took"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "has taken",
+      "misconception": "en.mis.perfect.finished-time"
+     },
+     {
+      "pattern": "has took",
+      "misconception": "en.mis.perfect.finished-time"
+     },
+     {
+      "pattern": "taken",
+      "misconception": "en.mis.perfect.no-have"
+     }
+    ],
+    "hint": {
+     "en": "First comes the news, then the details. Which one is this?",
+     "ru": "Сначала новость, потом подробности. Что здесь?",
+     "uz": "Avval yangilik, keyin tafsilotlar. Bu yerda qaysi biri?"
+    },
+    "why": {
+     "en": "When and how it happened, that is already a story: She took it last Thursday.",
+     "ru": "Когда и как это было — уже рассказ о прошлом: *She took it last Thursday.*",
+     "uz": "Qachon va qanday boʻlgani — endi oʻtmish haqidagi hikoya: *She took it last Thursday.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-or-past.talk",
+    "difficulty": 2,
+    "stimulus": "I've lost my glasses. — Where ___ (you / have) them this morning?",
+    "answer": "did you have",
+    "accepted": [
+     "did you have"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have you had",
+      "misconception": "en.mis.perfect.finished-time"
+     },
+     {
+      "pattern": "have you have",
+      "misconception": "en.mis.perfect.base-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "First comes the news, then the details. Which one is this?",
+     "ru": "Сначала новость, потом подробности. Что здесь?",
+     "uz": "Avval yangilik, keyin tafsilotlar. Bu yerda qaysi biri?"
+    },
+    "why": {
+     "en": "When and how it happened, that is already a story: Where did you have them this morning?",
+     "ru": "Когда и как это было — уже рассказ о прошлом: *Where did you have them this morning?*",
+     "uz": "Qachon va qanday boʻlgani — endi oʻtmish haqidagi hikoya: *Where did you have them this morning?*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.perfect.continuous",
+  "group": "perfect-continuous",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.perfect.present-continuous-duration",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.6,
+     "ru": 0.6
+    },
+    "title": {
+     "en": "Am waiting with for or since",
+     "ru": "Am waiting с for или since",
+     "uz": "For yoki since bilan am waiting"
+    },
+    "micro": {
+     "en": "If it began earlier and goes on, *am waiting* isn't enough: *have been waiting*.",
+     "ru": "Если началось раньше и продолжается, *am waiting* мало: *have been waiting*.",
+     "uz": "Oldin boshlanib davom etayotgan boʻlsa, *am waiting* yetmaydi: *have been waiting*."
+    },
+    "affects": [
+     "en.gram.perfect.continuous"
+    ]
+   },
+   {
+    "id": "en.mis.perfect.no-been",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "Been is missing",
+     "ru": "Пропущено been",
+     "uz": "Been tushib qolgan"
+    },
+    "micro": {
+     "en": "Between *have* and *-ing* stands *been*: *have **been** waiting*.",
+     "ru": "Между *have* и *-ing* стоит *been*: *have **been** waiting*.",
+     "uz": "*Have* bilan *-ing* orasida *been* turadi: *have **been** waiting*."
+    },
+    "affects": [
+     "en.gram.perfect.continuous"
+    ]
+   },
+   {
+    "id": "en.mis.perfect.state-continuous",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "Have been knowing",
+     "ru": "Have been knowing",
+     "uz": "Have been knowing"
+    },
+    "micro": {
+     "en": "*Know, like, believe, own* aren't actions: *I've **known** her for years*.",
+     "ru": "*Know, like, believe, own* — не действия: *I've **known** her for years*.",
+     "uz": "*Know, like, believe, own* harakat emas: *I've **known** her for years*."
+    },
+    "affects": [
+     "en.gram.perfect.continuous"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "perfect-continuous.long",
+    "difficulty": 1,
+    "stimulus": "I ___ for this bus for forty minutes!",
+    "answer": "have been waiting",
+    "options": [
+     {
+      "text": "am waiting",
+      "misconception": "en.mis.perfect.present-continuous-duration"
+     },
+     {
+      "text": "have waiting",
+      "misconception": "en.mis.perfect.no-been"
+     },
+     {
+      "text": "been waiting",
+      "misconception": "en.mis.perfect.no-have"
+     }
+    ],
+    "hint": {
+     "en": "When did it begin, and does it go on now?",
+     "ru": "Когда это началось и продолжается ли сейчас?",
+     "uz": "Bu qachon boshlangan va hozir davom etyaptimi?"
+    },
+    "why": {
+     "en": "It began earlier and goes on: have or has, been and -ing. I have been waiting for this bus for forty minutes!",
+     "ru": "Началось раньше и продолжается: *have* или *has*, *been* и *-ing*. *I have been waiting for this bus for forty minutes!*",
+     "uz": "Oldin boshlangan va davom etyapti: *have* yoki *has*, *been* va *-ing*. *I have been waiting for this bus for forty minutes!*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-continuous.long",
+    "difficulty": 1,
+    "stimulus": "Laylo ___ on the phone since lunch.",
+    "answer": "has been talking",
+    "options": [
+     {
+      "text": "is talking",
+      "misconception": "en.mis.perfect.present-continuous-duration"
+     },
+     {
+      "text": "has talking",
+      "misconception": "en.mis.perfect.no-been"
+     },
+     {
+      "text": "have been talking",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "When did it begin, and does it go on now?",
+     "ru": "Когда это началось и продолжается ли сейчас?",
+     "uz": "Bu qachon boshlangan va hozir davom etyaptimi?"
+    },
+    "why": {
+     "en": "It began earlier and goes on: have or has, been and -ing. Laylo has been talking on the phone since lunch.",
+     "ru": "Началось раньше и продолжается: *have* или *has*, *been* и *-ing*. *Laylo has been talking on the phone since lunch.*",
+     "uz": "Oldin boshlangan va davom etyapti: *have* yoki *has*, *been* va *-ing*. *Laylo has been talking on the phone since lunch.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-continuous.why",
+    "difficulty": 1,
+    "stimulus": "You look sad. ___?",
+    "answer": "Have you been crying",
+    "options": [
+     {
+      "text": "Have you crying",
+      "misconception": "en.mis.perfect.no-been"
+     },
+     {
+      "text": "You been crying",
+      "misconception": "en.mis.perfect.no-have"
+     },
+     {
+      "text": "Has you been crying",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "What was the person doing until now? We can still see it.",
+     "ru": "Чем человек занимался до этой минуты? Это ещё видно.",
+     "uz": "Odam shu paytgacha nima qilayotgan edi? Bu hali koʻrinib turibdi."
+    },
+    "why": {
+     "en": "The action has just stopped, and we can see it: Have you been crying?",
+     "ru": "Действие только что закончилось, и это заметно: *Have you been crying?*",
+     "uz": "Harakat hozirgina tugagan va bu koʻrinib turibdi: *Have you been crying?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-continuous.why",
+    "difficulty": 2,
+    "stimulus": "The children are dirty. They ___ in the garden.",
+    "answer": "have been playing",
+    "options": [
+     {
+      "text": "have playing",
+      "misconception": "en.mis.perfect.no-been"
+     },
+     {
+      "text": "been playing",
+      "misconception": "en.mis.perfect.no-have"
+     },
+     {
+      "text": "has been playing",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "What was the person doing until now? We can still see it.",
+     "ru": "Чем человек занимался до этой минуты? Это ещё видно.",
+     "uz": "Odam shu paytgacha nima qilayotgan edi? Bu hali koʻrinib turibdi."
+    },
+    "why": {
+     "en": "The action has just stopped, and we can see it: They have been playing in the garden.",
+     "ru": "Действие только что закончилось, и это заметно: *They have been playing in the garden.*",
+     "uz": "Harakat hozirgina tugagan va bu koʻrinib turibdi: *They have been playing in the garden.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-continuous.state",
+    "difficulty": 1,
+    "stimulus": "We ___ each other for years.",
+    "answer": "have known",
+    "options": [
+     {
+      "text": "have been knowing",
+      "misconception": "en.mis.perfect.state-continuous"
+     },
+     {
+      "text": "are knowing",
+      "misconception": "en.mis.perfect.present-continuous-duration"
+     },
+     {
+      "text": "has known",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "Is this verb an action or a state?",
+     "ru": "Этот глагол — действие или состояние?",
+     "uz": "Bu feʼl harakatmi yoki holatmi?"
+    },
+    "why": {
+     "en": "It is a state, not an action, so without -ing: We have known each other for years.",
+     "ru": "Это состояние, а не действие, поэтому без *-ing*: *We have known each other for years.*",
+     "uz": "Bu harakat emas, holat, shuning uchun *-ing* siz: *We have known each other for years.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "perfect-continuous.long",
+    "difficulty": 2,
+    "stimulus": "How long ___ the violin? — Since September.",
+    "answer": "has Nodira been learning",
+    "options": [
+     {
+      "text": "is Nodira learning",
+      "misconception": "en.mis.perfect.present-continuous-duration"
+     },
+     {
+      "text": "has Nodira learning",
+      "misconception": "en.mis.perfect.no-been"
+     },
+     {
+      "text": "have Nodira been learning",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "When did it begin, and does it go on now?",
+     "ru": "Когда это началось и продолжается ли сейчас?",
+     "uz": "Bu qachon boshlangan va hozir davom etyaptimi?"
+    },
+    "why": {
+     "en": "It began earlier and goes on: have or has, been and -ing. How long has Nodira been learning the violin?",
+     "ru": "Началось раньше и продолжается: *have* или *has*, *been* и *-ing*. *How long has Nodira been learning the violin?*",
+     "uz": "Oldin boshlangan va davom etyapti: *have* yoki *has*, *been* va *-ing*. *How long has Nodira been learning the violin?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "perfect-continuous.long",
+    "difficulty": 1,
+    "stimulus": "It is raining since yesterday evening.",
+    "answer": "is raining",
+    "options": [
+     {
+      "text": "since",
+      "misconception": "en.mis.perfect.present-continuous-duration"
+     },
+     {
+      "text": "yesterday evening",
+      "misconception": "en.mis.perfect.present-continuous-duration"
+     }
+    ],
+    "hint": {
+     "en": "When did it begin, and does it go on now?",
+     "ru": "Когда это началось и продолжается ли сейчас?",
+     "uz": "Bu qachon boshlangan va hozir davom etyaptimi?"
+    },
+    "why": {
+     "en": "It began earlier and goes on: have or has, been and -ing. It has been raining since yesterday evening.",
+     "ru": "Началось раньше и продолжается: *have* или *has*, *been* и *-ing*. *It has been raining since yesterday evening.*",
+     "uz": "Oldin boshlangan va davom etyapti: *have* yoki *has*, *been* va *-ing*. *It has been raining since yesterday evening.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "perfect-continuous.long",
+    "difficulty": 2,
+    "stimulus": "My brother has looking for a job for two months.",
+    "answer": "has looking",
+    "options": [
+     {
+      "text": "My brother",
+      "misconception": "en.mis.perfect.no-been"
+     },
+     {
+      "text": "two months",
+      "misconception": "en.mis.perfect.no-been"
+     }
+    ],
+    "hint": {
+     "en": "When did it begin, and does it go on now?",
+     "ru": "Когда это началось и продолжается ли сейчас?",
+     "uz": "Bu qachon boshlangan va hozir davom etyaptimi?"
+    },
+    "why": {
+     "en": "It began earlier and goes on: have or has, been and -ing. My brother has been looking for a job for two months.",
+     "ru": "Началось раньше и продолжается: *have* или *has*, *been* и *-ing*. *My brother has been looking for a job for two months.*",
+     "uz": "Oldin boshlangan va davom etyapti: *have* yoki *has*, *been* va *-ing*. *My brother has been looking for a job for two months.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "perfect-continuous.why",
+    "difficulty": 2,
+    "stimulus": "I'm tired because I been cleaning the flat all day.",
+    "answer": "been cleaning",
+    "options": [
+     {
+      "text": "I'm tired",
+      "misconception": "en.mis.perfect.no-have"
+     },
+     {
+      "text": "all day",
+      "misconception": "en.mis.perfect.no-have"
+     }
+    ],
+    "hint": {
+     "en": "What was the person doing until now? We can still see it.",
+     "ru": "Чем человек занимался до этой минуты? Это ещё видно.",
+     "uz": "Odam shu paytgacha nima qilayotgan edi? Bu hali koʻrinib turibdi."
+    },
+    "why": {
+     "en": "The action has just stopped, and we can see it: I'm tired because I have been cleaning the flat all day.",
+     "ru": "Действие только что закончилось, и это заметно: *I'm tired because I have been cleaning the flat all day.*",
+     "uz": "Harakat hozirgina tugagan va bu koʻrinib turibdi: *I'm tired because I have been cleaning the flat all day.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "perfect-continuous.state",
+    "difficulty": 2,
+    "stimulus": "I've been having this watch since I was twelve.",
+    "answer": "been having",
+    "options": [
+     {
+      "text": "this watch",
+      "misconception": "en.mis.perfect.state-continuous"
+     },
+     {
+      "text": "I was twelve",
+      "misconception": "en.mis.perfect.state-continuous"
+     }
+    ],
+    "hint": {
+     "en": "Is this verb an action or a state?",
+     "ru": "Этот глагол — действие или состояние?",
+     "uz": "Bu feʼl harakatmi yoki holatmi?"
+    },
+    "why": {
+     "en": "It is a state, not an action, so without -ing: I've had this watch since I was twelve.",
+     "ru": "Это состояние, а не действие, поэтому без *-ing*: *I've had this watch since I was twelve.*",
+     "uz": "Bu harakat emas, holat, shuning uchun *-ing* siz: *I've had this watch since I was twelve.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-continuous.long",
+    "difficulty": 1,
+    "stimulus": "You ___ (have / be / watch) TV for five hours. Turn it off!",
+    "answer": "have been watching",
+    "accepted": [
+     "have been watching",
+     "'ve been watching"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "are watching",
+      "misconception": "en.mis.perfect.present-continuous-duration"
+     },
+     {
+      "pattern": "have watching",
+      "misconception": "en.mis.perfect.no-been"
+     },
+     {
+      "pattern": "has been watching",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "When did it begin, and does it go on now?",
+     "ru": "Когда это началось и продолжается ли сейчас?",
+     "uz": "Bu qachon boshlangan va hozir davom etyaptimi?"
+    },
+    "why": {
+     "en": "It began earlier and goes on: have or has, been and -ing. You have been watching TV for five hours.",
+     "ru": "Началось раньше и продолжается: *have* или *has*, *been* и *-ing*. *You have been watching TV for five hours.*",
+     "uz": "Oldin boshlangan va davom etyapti: *have* yoki *has*, *been* va *-ing*. *You have been watching TV for five hours.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-continuous.long",
+    "difficulty": 1,
+    "stimulus": "She ___ (have / be / work) here since 2016.",
+    "answer": "has been working",
+    "accepted": [
+     "has been working",
+     "'s been working"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "is working",
+      "misconception": "en.mis.perfect.present-continuous-duration"
+     },
+     {
+      "pattern": "has working",
+      "misconception": "en.mis.perfect.no-been"
+     },
+     {
+      "pattern": "have been working",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "When did it begin, and does it go on now?",
+     "ru": "Когда это началось и продолжается ли сейчас?",
+     "uz": "Bu qachon boshlangan va hozir davom etyaptimi?"
+    },
+    "why": {
+     "en": "It began earlier and goes on: have or has, been and -ing. She has been working here since 2016.",
+     "ru": "Началось раньше и продолжается: *have* или *has*, *been* и *-ing*. *She has been working here since 2016.*",
+     "uz": "Oldin boshlangan va davom etyapti: *have* yoki *has*, *been* va *-ing*. *She has been working here since 2016.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-continuous.long",
+    "difficulty": 2,
+    "stimulus": "My parents ___ (have / be / build) this house for three years, and it still has no roof.",
+    "answer": "have been building",
+    "accepted": [
+     "have been building",
+     "'ve been building"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "are building",
+      "misconception": "en.mis.perfect.present-continuous-duration"
+     },
+     {
+      "pattern": "have building",
+      "misconception": "en.mis.perfect.no-been"
+     },
+     {
+      "pattern": "has been building",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "When did it begin, and does it go on now?",
+     "ru": "Когда это началось и продолжается ли сейчас?",
+     "uz": "Bu qachon boshlangan va hozir davom etyaptimi?"
+    },
+    "why": {
+     "en": "It began earlier and goes on: have or has, been and -ing. My parents have been building this house for three years, and it still has no roof.",
+     "ru": "Началось раньше и продолжается: *have* или *has*, *been* и *-ing*. *My parents have been building this house for three years, and it still has no roof.*",
+     "uz": "Oldin boshlangan va davom etyapti: *have* yoki *has*, *been* va *-ing*. *My parents have been building this house for three years, and it still has no roof.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-continuous.long",
+    "difficulty": 2,
+    "stimulus": "How long ___ (they / have / be / play) chess? — Since ten o'clock!",
+    "answer": "have they been playing",
+    "accepted": [
+     "have they been playing"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "are they playing",
+      "misconception": "en.mis.perfect.present-continuous-duration"
+     },
+     {
+      "pattern": "have they playing",
+      "misconception": "en.mis.perfect.no-been"
+     },
+     {
+      "pattern": "has they been playing",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "When did it begin, and does it go on now?",
+     "ru": "Когда это началось и продолжается ли сейчас?",
+     "uz": "Bu qachon boshlangan va hozir davom etyaptimi?"
+    },
+    "why": {
+     "en": "It began earlier and goes on: have or has, been and -ing. How long have they been playing chess?",
+     "ru": "Началось раньше и продолжается: *have* или *has*, *been* и *-ing*. *How long have they been playing chess?*",
+     "uz": "Oldin boshlangan va davom etyapti: *have* yoki *has*, *been* va *-ing*. *How long have they been playing chess?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-continuous.long",
+    "difficulty": 2,
+    "stimulus": "The baby ___ (have / be / sleep) for four hours. Let's wake her up.",
+    "answer": "has been sleeping",
+    "accepted": [
+     "has been sleeping",
+     "'s been sleeping"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "is sleeping",
+      "misconception": "en.mis.perfect.present-continuous-duration"
+     },
+     {
+      "pattern": "has sleeping",
+      "misconception": "en.mis.perfect.no-been"
+     },
+     {
+      "pattern": "have been sleeping",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "When did it begin, and does it go on now?",
+     "ru": "Когда это началось и продолжается ли сейчас?",
+     "uz": "Bu qachon boshlangan va hozir davom etyaptimi?"
+    },
+    "why": {
+     "en": "It began earlier and goes on: have or has, been and -ing. The baby has been sleeping for four hours.",
+     "ru": "Началось раньше и продолжается: *have* или *has*, *been* и *-ing*. *The baby has been sleeping for four hours.*",
+     "uz": "Oldin boshlangan va davom etyapti: *have* yoki *has*, *been* va *-ing*. *The baby has been sleeping for four hours.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-continuous.why",
+    "difficulty": 1,
+    "stimulus": "Why are you so hot? — I ___ (have / be / run).",
+    "answer": "have been running",
+    "accepted": [
+     "have been running",
+     "'ve been running"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have running",
+      "misconception": "en.mis.perfect.no-been"
+     },
+     {
+      "pattern": "been running",
+      "misconception": "en.mis.perfect.no-have"
+     },
+     {
+      "pattern": "has been running",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "What was the person doing until now? We can still see it.",
+     "ru": "Чем человек занимался до этой минуты? Это ещё видно.",
+     "uz": "Odam shu paytgacha nima qilayotgan edi? Bu hali koʻrinib turibdi."
+    },
+    "why": {
+     "en": "The action has just stopped, and we can see it: I have been running.",
+     "ru": "Действие только что закончилось, и это заметно: *I have been running.*",
+     "uz": "Harakat hozirgina tugagan va bu koʻrinib turibdi: *I have been running.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-continuous.why",
+    "difficulty": 1,
+    "stimulus": "There's flour on your nose. ___ (you / have / be / cook)?",
+    "answer": "Have you been cooking",
+    "accepted": [
+     "Have you been cooking"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Have you cooking",
+      "misconception": "en.mis.perfect.no-been"
+     },
+     {
+      "pattern": "You been cooking",
+      "misconception": "en.mis.perfect.no-have"
+     },
+     {
+      "pattern": "Has you been cooking",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "What was the person doing until now? We can still see it.",
+     "ru": "Чем человек занимался до этой минуты? Это ещё видно.",
+     "uz": "Odam shu paytgacha nima qilayotgan edi? Bu hali koʻrinib turibdi."
+    },
+    "why": {
+     "en": "The action has just stopped, and we can see it: Have you been cooking?",
+     "ru": "Действие только что закончилось, и это заметно: *Have you been cooking?*",
+     "uz": "Harakat hozirgina tugagan va bu koʻrinib turibdi: *Have you been cooking?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-continuous.why",
+    "difficulty": 2,
+    "stimulus": "Sardor's hands are black. He ___ (have / be / repair) his bike.",
+    "answer": "has been repairing",
+    "accepted": [
+     "has been repairing",
+     "'s been repairing"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "has repairing",
+      "misconception": "en.mis.perfect.no-been"
+     },
+     {
+      "pattern": "have been repairing",
+      "misconception": "en.mis.perfect.have-has"
+     },
+     {
+      "pattern": "been repairing",
+      "misconception": "en.mis.perfect.no-have"
+     }
+    ],
+    "hint": {
+     "en": "What was the person doing until now? We can still see it.",
+     "ru": "Чем человек занимался до этой минуты? Это ещё видно.",
+     "uz": "Odam shu paytgacha nima qilayotgan edi? Bu hali koʻrinib turibdi."
+    },
+    "why": {
+     "en": "The action has just stopped, and we can see it: He has been repairing his bike.",
+     "ru": "Действие только что закончилось, и это заметно: *He has been repairing his bike.*",
+     "uz": "Harakat hozirgina tugagan va bu koʻrinib turibdi: *He has been repairing his bike.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-continuous.state",
+    "difficulty": 1,
+    "stimulus": "I ___ (have / like) this singer since I was at school.",
+    "answer": "have liked",
+    "accepted": [
+     "have liked",
+     "'ve liked"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have been liking",
+      "misconception": "en.mis.perfect.state-continuous"
+     },
+     {
+      "pattern": "am liking",
+      "misconception": "en.mis.perfect.present-continuous-duration"
+     },
+     {
+      "pattern": "has liked",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "Is this verb an action or a state?",
+     "ru": "Этот глагол — действие или состояние?",
+     "uz": "Bu feʼl harakatmi yoki holatmi?"
+    },
+    "why": {
+     "en": "It is a state, not an action, so without -ing: I have liked this singer since I was at school.",
+     "ru": "Это состояние, а не действие, поэтому без *-ing*: *I have liked this singer since I was at school.*",
+     "uz": "Bu harakat emas, holat, shuning uchun *-ing* siz: *I have liked this singer since I was at school.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "perfect-continuous.state",
+    "difficulty": 2,
+    "stimulus": "They ___ (have / be) in the kitchen for an hour. What are they doing there?",
+    "answer": "have been",
+    "accepted": [
+     "have been",
+     "'ve been"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have been being",
+      "misconception": "en.mis.perfect.state-continuous"
+     },
+     {
+      "pattern": "are being",
+      "misconception": "en.mis.perfect.present-continuous-duration"
+     },
+     {
+      "pattern": "has been",
+      "misconception": "en.mis.perfect.have-has"
+     }
+    ],
+    "hint": {
+     "en": "Is this verb an action or a state?",
+     "ru": "Этот глагол — действие или состояние?",
+     "uz": "Bu feʼl harakatmi yoki holatmi?"
+    },
+    "why": {
+     "en": "It is a state, not an action, so without -ing: They have been in the kitchen for an hour.",
+     "ru": "Это состояние, а не действие, поэтому без *-ing*: *They have been in the kitchen for an hour.*",
+     "uz": "Bu harakat emas, holat, shuning uchun *-ing* siz: *They have been in the kitchen for an hour.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.perfect.past-perfect",
+  "group": "past-perfect",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.past-perfect.have-for-had",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "Have or has instead of had",
+     "ru": "Have или has вместо had",
+     "uz": "Had oʻrnida have yoki has"
+    },
+    "micro": {
+     "en": "The story is in the past, so *had*, the same for every person.",
+     "ru": "Рассказ о прошлом, поэтому *had*, одинаково для всех лиц.",
+     "uz": "Hikoya oʻtmishda, shuning uchun *had*, hamma shaxs uchun bir xil."
+    },
+    "affects": [
+     "en.gram.perfect.past-perfect"
+    ]
+   },
+   {
+    "id": "en.mis.past-perfect.wrong-step",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "Had on the later action",
+     "ru": "Had у более позднего действия",
+     "uz": "Keyingi harakatda had"
+    },
+    "micro": {
+     "en": "*Had* goes with what happened first, not with what came later.",
+     "ru": "*Had* стоит у того, что случилось раньше, а не позже.",
+     "uz": "*Had* keyin emas, oldin boʻlgan ishda turadi."
+    },
+    "affects": [
+     "en.gram.perfect.past-perfect"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "past-perfect.before",
+    "difficulty": 1,
+    "stimulus": "We were late for the concert. When we came in, it ___.",
+    "answer": "had already started",
+    "options": [
+     {
+      "text": "has already started",
+      "misconception": "en.mis.past-perfect.have-for-had"
+     },
+     {
+      "text": "had already start",
+      "misconception": "en.mis.perfect.base-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Which of the two things happened first?",
+     "ru": "Что из двух случилось раньше?",
+     "uz": "Ikkalasidan qaysi biri oldin boʻlgan?"
+    },
+    "why": {
+     "en": "It happened before the other moment in the past: had and the third form. When we came in, it had already started.",
+     "ru": "Это случилось раньше другого момента в прошлом: *had* и третья форма. *When we came in, it had already started.*",
+     "uz": "Bu oʻtmishdagi boshqa paytdan oldin boʻlgan: *had* va uchinchi shakl. *When we came in, it had already started.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-perfect.before",
+    "difficulty": 1,
+    "stimulus": "The classroom was empty. Everybody ___ home.",
+    "answer": "had gone",
+    "options": [
+     {
+      "text": "has gone",
+      "misconception": "en.mis.past-perfect.have-for-had"
+     },
+     {
+      "text": "had went",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "text": "gone",
+      "misconception": "en.mis.perfect.no-have"
+     }
+    ],
+    "hint": {
+     "en": "Which of the two things happened first?",
+     "ru": "Что из двух случилось раньше?",
+     "uz": "Ikkalasidan qaysi biri oldin boʻlgan?"
+    },
+    "why": {
+     "en": "It happened before the other moment in the past: had and the third form. Everybody had gone home.",
+     "ru": "Это случилось раньше другого момента в прошлом: *had* и третья форма. *Everybody had gone home.*",
+     "uz": "Bu oʻtmishdagi boshqa paytdan oldin boʻlgan: *had* va uchinchi shakl. *Everybody had gone home.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-perfect.why",
+    "difficulty": 1,
+    "stimulus": "I couldn't pay because I ___ my wallet at home.",
+    "answer": "had left",
+    "options": [
+     {
+      "text": "have left",
+      "misconception": "en.mis.past-perfect.have-for-had"
+     },
+     {
+      "text": "had leave",
+      "misconception": "en.mis.perfect.base-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Something in the past had a reason. When did the reason happen?",
+     "ru": "У чего-то в прошлом была причина. Когда случилась сама причина?",
+     "uz": "Oʻtmishdagi narsaning sababi bor. Sababning oʻzi qachon boʻlgan?"
+    },
+    "why": {
+     "en": "The reason came earlier, so had and the third form: I couldn't pay because I had left my wallet at home.",
+     "ru": "Причина была раньше, поэтому *had* и третья форма: *I couldn't pay because I had left my wallet at home.*",
+     "uz": "Sabab oldinroq boʻlgan, shuning uchun *had* va uchinchi shakl: *I couldn't pay because I had left my wallet at home.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-perfect.why",
+    "difficulty": 2,
+    "stimulus": "Malika was sad. Her best friend ___ to another city.",
+    "answer": "had moved",
+    "options": [
+     {
+      "text": "has moved",
+      "misconception": "en.mis.past-perfect.have-for-had"
+     },
+     {
+      "text": "had move",
+      "misconception": "en.mis.perfect.base-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Something in the past had a reason. When did the reason happen?",
+     "ru": "У чего-то в прошлом была причина. Когда случилась сама причина?",
+     "uz": "Oʻtmishdagi narsaning sababi bor. Sababning oʻzi qachon boʻlgan?"
+    },
+    "why": {
+     "en": "The reason came earlier, so had and the third form: Her best friend had moved to another city.",
+     "ru": "Причина была раньше, поэтому *had* и третья форма: *Her best friend had moved to another city.*",
+     "uz": "Sabab oldinroq boʻlgan, shuning uchun *had* va uchinchi shakl: *Her best friend had moved to another city.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-perfect.step",
+    "difficulty": 2,
+    "stimulus": "The bus had left when we ___ to the stop.",
+    "answer": "came",
+    "options": [
+     {
+      "text": "had come",
+      "misconception": "en.mis.past-perfect.wrong-step"
+     },
+     {
+      "text": "have come",
+      "misconception": "en.mis.past-perfect.have-for-had"
+     }
+    ],
+    "hint": {
+     "en": "Which action came later? Does it need had?",
+     "ru": "Какое действие было позже? Нужно ли ему *had*?",
+     "uz": "Qaysi harakat keyin boʻlgan? Unga *had* kerakmi?"
+    },
+    "why": {
+     "en": "The later action stays in the past simple: The bus had left when we came to the stop.",
+     "ru": "Более позднее действие остаётся в *past simple*: *The bus had left when we came to the stop.*",
+     "uz": "Keyingi harakat *past simple* da qoladi: *The bus had left when we came to the stop.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "past-perfect.before",
+    "difficulty": 2,
+    "stimulus": "I recognised her at once, because I ___ her photo.",
+    "answer": "had seen",
+    "options": [
+     {
+      "text": "have seen",
+      "misconception": "en.mis.past-perfect.have-for-had"
+     },
+     {
+      "text": "had saw",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "text": "seen",
+      "misconception": "en.mis.perfect.no-have"
+     }
+    ],
+    "hint": {
+     "en": "Which of the two things happened first?",
+     "ru": "Что из двух случилось раньше?",
+     "uz": "Ikkalasidan qaysi biri oldin boʻlgan?"
+    },
+    "why": {
+     "en": "It happened before the other moment in the past: had and the third form. I recognised her at once, because I had seen her photo.",
+     "ru": "Это случилось раньше другого момента в прошлом: *had* и третья форма. *I recognised her at once, because I had seen her photo.*",
+     "uz": "Bu oʻtmishdagi boshqa paytdan oldin boʻlgan: *had* va uchinchi shakl. *I recognised her at once, because I had seen her photo.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "past-perfect.before",
+    "difficulty": 1,
+    "stimulus": "When the police came, the thief has gone.",
+    "answer": "has gone",
+    "options": [
+     {
+      "text": "the police",
+      "misconception": "en.mis.past-perfect.have-for-had"
+     },
+     {
+      "text": "the thief",
+      "misconception": "en.mis.past-perfect.have-for-had"
+     }
+    ],
+    "hint": {
+     "en": "Which of the two things happened first?",
+     "ru": "Что из двух случилось раньше?",
+     "uz": "Ikkalasidan qaysi biri oldin boʻlgan?"
+    },
+    "why": {
+     "en": "It happened before the other moment in the past: had and the third form. When the police came, the thief had gone.",
+     "ru": "Это случилось раньше другого момента в прошлом: *had* и третья форма. *When the police came, the thief had gone.*",
+     "uz": "Bu oʻtmishdagi boshqa paytdan oldin boʻlgan: *had* va uchinchi shakl. *When the police came, the thief had gone.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "past-perfect.why",
+    "difficulty": 1,
+    "stimulus": "We were hungry because we hadn't ate all day.",
+    "answer": "hadn't ate",
+    "options": [
+     {
+      "text": "We were hungry",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "text": "all day",
+      "misconception": "en.mis.perfect.past-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Something in the past had a reason. When did the reason happen?",
+     "ru": "У чего-то в прошлом была причина. Когда случилась сама причина?",
+     "uz": "Oʻtmishdagi narsaning sababi bor. Sababning oʻzi qachon boʻlgan?"
+    },
+    "why": {
+     "en": "The reason came earlier, so had and the third form: We were hungry because we hadn't eaten all day.",
+     "ru": "Причина была раньше, поэтому *had* и третья форма: *We were hungry because we hadn't eaten all day.*",
+     "uz": "Sabab oldinroq boʻlgan, shuning uchun *had* va uchinchi shakl: *We were hungry because we hadn't eaten all day.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "past-perfect.why",
+    "difficulty": 2,
+    "stimulus": "The grass was wet. It has rained in the night.",
+    "answer": "has rained",
+    "options": [
+     {
+      "text": "The grass",
+      "misconception": "en.mis.past-perfect.have-for-had"
+     },
+     {
+      "text": "in the night",
+      "misconception": "en.mis.past-perfect.have-for-had"
+     }
+    ],
+    "hint": {
+     "en": "Something in the past had a reason. When did the reason happen?",
+     "ru": "У чего-то в прошлом была причина. Когда случилась сама причина?",
+     "uz": "Oʻtmishdagi narsaning sababi bor. Sababning oʻzi qachon boʻlgan?"
+    },
+    "why": {
+     "en": "The reason came earlier, so had and the third form: It had rained in the night.",
+     "ru": "Причина была раньше, поэтому *had* и третья форма: *It had rained in the night.*",
+     "uz": "Sabab oldinroq boʻlgan, shuning uchun *had* va uchinchi shakl: *It had rained in the night.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "past-perfect.step",
+    "difficulty": 2,
+    "stimulus": "The shops were closed when Laylo had phoned me.",
+    "answer": "had phoned",
+    "options": [
+     {
+      "text": "The shops",
+      "misconception": "en.mis.past-perfect.wrong-step"
+     },
+     {
+      "text": "Laylo",
+      "misconception": "en.mis.past-perfect.wrong-step"
+     }
+    ],
+    "hint": {
+     "en": "Which action came later? Does it need had?",
+     "ru": "Какое действие было позже? Нужно ли ему *had*?",
+     "uz": "Qaysi harakat keyin boʻlgan? Unga *had* kerakmi?"
+    },
+    "why": {
+     "en": "The later action stays in the past simple: The shops were closed when Laylo phoned me.",
+     "ru": "Более позднее действие остаётся в *past simple*: *The shops were closed when Laylo phoned me.*",
+     "uz": "Keyingi harakat *past simple* da qoladi: *The shops were closed when Laylo phoned me.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-perfect.before",
+    "difficulty": 1,
+    "stimulus": "It was my first time on a plane. I ___ (have / never / fly) before.",
+    "answer": "had never flown",
+    "accepted": [
+     "had never flown",
+     "'d never flown"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have never flown",
+      "misconception": "en.mis.past-perfect.have-for-had"
+     },
+     {
+      "pattern": "had never flew",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "pattern": "had never fly",
+      "misconception": "en.mis.perfect.base-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Which of the two things happened first?",
+     "ru": "Что из двух случилось раньше?",
+     "uz": "Ikkalasidan qaysi biri oldin boʻlgan?"
+    },
+    "why": {
+     "en": "It happened before the other moment in the past: had and the third form. I had never flown before.",
+     "ru": "Это случилось раньше другого момента в прошлом: *had* и третья форма. *I had never flown before.*",
+     "uz": "Bu oʻtmishdagi boshqa paytdan oldin boʻlgan: *had* va uchinchi shakl. *I had never flown before.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-perfect.before",
+    "difficulty": 1,
+    "stimulus": "I ran to the shop, but it ___ (have / already / close).",
+    "answer": "had already closed",
+    "accepted": [
+     "had already closed",
+     "'d already closed"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "has already closed",
+      "misconception": "en.mis.past-perfect.have-for-had"
+     },
+     {
+      "pattern": "had already close",
+      "misconception": "en.mis.perfect.base-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Which of the two things happened first?",
+     "ru": "Что из двух случилось раньше?",
+     "uz": "Ikkalasidan qaysi biri oldin boʻlgan?"
+    },
+    "why": {
+     "en": "It happened before the other moment in the past: had and the third form. I ran to the shop, but it had already closed.",
+     "ru": "Это случилось раньше другого момента в прошлом: *had* и третья форма. *I ran to the shop, but it had already closed.*",
+     "uz": "Bu oʻtmishdagi boshqa paytdan oldin boʻlgan: *had* va uchinchi shakl. *I ran to the shop, but it had already closed.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-perfect.before",
+    "difficulty": 2,
+    "stimulus": "When Timur came home, his family ___ (have / already / have) dinner.",
+    "answer": "had already had",
+    "accepted": [
+     "had already had",
+     "'d already had"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "has already had",
+      "misconception": "en.mis.past-perfect.have-for-had"
+     },
+     {
+      "pattern": "have already had",
+      "misconception": "en.mis.past-perfect.have-for-had"
+     },
+     {
+      "pattern": "had already have",
+      "misconception": "en.mis.perfect.base-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Which of the two things happened first?",
+     "ru": "Что из двух случилось раньше?",
+     "uz": "Ikkalasidan qaysi biri oldin boʻlgan?"
+    },
+    "why": {
+     "en": "It happened before the other moment in the past: had and the third form. When Timur came home, his family had already had dinner.",
+     "ru": "Это случилось раньше другого момента в прошлом: *had* и третья форма. *When Timur came home, his family had already had dinner.*",
+     "uz": "Bu oʻtmishdagi boshqa paytdan oldin boʻlgan: *had* va uchinchi shakl. *When Timur came home, his family had already had dinner.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-perfect.before",
+    "difficulty": 2,
+    "stimulus": "By the time I woke up, my brother ___ (have / eat) all the cakes.",
+    "answer": "had eaten",
+    "accepted": [
+     "had eaten",
+     "'d eaten"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "has eaten",
+      "misconception": "en.mis.past-perfect.have-for-had"
+     },
+     {
+      "pattern": "had ate",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "pattern": "had eat",
+      "misconception": "en.mis.perfect.base-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Which of the two things happened first?",
+     "ru": "Что из двух случилось раньше?",
+     "uz": "Ikkalasidan qaysi biri oldin boʻlgan?"
+    },
+    "why": {
+     "en": "It happened before the other moment in the past: had and the third form. By the time I woke up, my brother had eaten all the cakes.",
+     "ru": "Это случилось раньше другого момента в прошлом: *had* и третья форма. *By the time I woke up, my brother had eaten all the cakes.*",
+     "uz": "Bu oʻtmishdagi boshqa paytdan oldin boʻlgan: *had* va uchinchi shakl. *By the time I woke up, my brother had eaten all the cakes.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-perfect.why",
+    "difficulty": 1,
+    "stimulus": "She was angry because he ___ (have / forget) her birthday.",
+    "answer": "had forgotten",
+    "accepted": [
+     "had forgotten",
+     "'d forgotten"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "has forgotten",
+      "misconception": "en.mis.past-perfect.have-for-had"
+     },
+     {
+      "pattern": "had forget",
+      "misconception": "en.mis.perfect.base-for-participle"
+     },
+     {
+      "pattern": "forgotten",
+      "misconception": "en.mis.perfect.no-have"
+     }
+    ],
+    "hint": {
+     "en": "Something in the past had a reason. When did the reason happen?",
+     "ru": "У чего-то в прошлом была причина. Когда случилась сама причина?",
+     "uz": "Oʻtmishdagi narsaning sababi bor. Sababning oʻzi qachon boʻlgan?"
+    },
+    "why": {
+     "en": "The reason came earlier, so had and the third form: She was angry because he had forgotten her birthday.",
+     "ru": "Причина была раньше, поэтому *had* и третья форма: *She was angry because he had forgotten her birthday.*",
+     "uz": "Sabab oldinroq boʻlgan, shuning uchun *had* va uchinchi shakl: *She was angry because he had forgotten her birthday.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-perfect.why",
+    "difficulty": 1,
+    "stimulus": "The street was white. It ___ (have / snow) in the night.",
+    "answer": "had snowed",
+    "accepted": [
+     "had snowed",
+     "'d snowed"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "has snowed",
+      "misconception": "en.mis.past-perfect.have-for-had"
+     },
+     {
+      "pattern": "had snow",
+      "misconception": "en.mis.perfect.base-for-participle"
+     }
+    ],
+    "hint": {
+     "en": "Something in the past had a reason. When did the reason happen?",
+     "ru": "У чего-то в прошлом была причина. Когда случилась сама причина?",
+     "uz": "Oʻtmishdagi narsaning sababi bor. Sababning oʻzi qachon boʻlgan?"
+    },
+    "why": {
+     "en": "The reason came earlier, so had and the third form: It had snowed in the night.",
+     "ru": "Причина была раньше, поэтому *had* и третья форма: *It had snowed in the night.*",
+     "uz": "Sabab oldinroq boʻlgan, shuning uchun *had* va uchinchi shakl: *It had snowed in the night.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-perfect.why",
+    "difficulty": 2,
+    "stimulus": "Aziz didn't want to watch the film. He ___ (have / see) it before.",
+    "answer": "had seen",
+    "accepted": [
+     "had seen",
+     "'d seen"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "has seen",
+      "misconception": "en.mis.past-perfect.have-for-had"
+     },
+     {
+      "pattern": "had saw",
+      "misconception": "en.mis.perfect.past-for-participle"
+     },
+     {
+      "pattern": "seen",
+      "misconception": "en.mis.perfect.no-have"
+     }
+    ],
+    "hint": {
+     "en": "Something in the past had a reason. When did the reason happen?",
+     "ru": "У чего-то в прошлом была причина. Когда случилась сама причина?",
+     "uz": "Oʻtmishdagi narsaning sababi bor. Sababning oʻzi qachon boʻlgan?"
+    },
+    "why": {
+     "en": "The reason came earlier, so had and the third form: He had seen it before.",
+     "ru": "Причина была раньше, поэтому *had* и третья форма: *He had seen it before.*",
+     "uz": "Sabab oldinroq boʻlgan, shuning uchun *had* va uchinchi shakl: *He had seen it before.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-perfect.why",
+    "difficulty": 2,
+    "stimulus": "I didn't know the answer because I ___ (have / not / read) the text.",
+    "answer": "hadn't read",
+    "accepted": [
+     "hadn't read",
+     "had not read"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "haven't read",
+      "misconception": "en.mis.past-perfect.have-for-had"
+     },
+     {
+      "pattern": "not read",
+      "misconception": "en.mis.perfect.no-have"
+     }
+    ],
+    "hint": {
+     "en": "Something in the past had a reason. When did the reason happen?",
+     "ru": "У чего-то в прошлом была причина. Когда случилась сама причина?",
+     "uz": "Oʻtmishdagi narsaning sababi bor. Sababning oʻzi qachon boʻlgan?"
+    },
+    "why": {
+     "en": "The reason came earlier, so had and the third form: I didn't know the answer because I hadn't read the text.",
+     "ru": "Причина была раньше, поэтому *had* и третья форма: *I didn't know the answer because I hadn't read the text.*",
+     "uz": "Sabab oldinroq boʻlgan, shuning uchun *had* va uchinchi shakl: *I didn't know the answer because I hadn't read the text.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-perfect.step",
+    "difficulty": 2,
+    "stimulus": "We had walked for two hours when we ___ (see) the village.",
+    "answer": "saw",
+    "accepted": [
+     "saw"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "had seen",
+      "misconception": "en.mis.past-perfect.wrong-step"
+     },
+     {
+      "pattern": "have seen",
+      "misconception": "en.mis.past-perfect.have-for-had"
+     }
+    ],
+    "hint": {
+     "en": "Which action came later? Does it need had?",
+     "ru": "Какое действие было позже? Нужно ли ему *had*?",
+     "uz": "Qaysi harakat keyin boʻlgan? Unga *had* kerakmi?"
+    },
+    "why": {
+     "en": "The later action stays in the past simple: We had walked for two hours when we saw the village.",
+     "ru": "Более позднее действие остаётся в *past simple*: *We had walked for two hours when we saw the village.*",
+     "uz": "Keyingi harakat *past simple* da qoladi: *We had walked for two hours when we saw the village.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "past-perfect.step",
+    "difficulty": 3,
+    "stimulus": "The guests had gone, so I ___ (wash) the plates and went to bed.",
+    "answer": "washed",
+    "accepted": [
+     "washed"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "had washed",
+      "misconception": "en.mis.past-perfect.wrong-step"
+     },
+     {
+      "pattern": "have washed",
+      "misconception": "en.mis.past-perfect.have-for-had"
+     }
+    ],
+    "hint": {
+     "en": "Which action came later? Does it need had?",
+     "ru": "Какое действие было позже? Нужно ли ему *had*?",
+     "uz": "Qaysi harakat keyin boʻlgan? Unga *had* kerakmi?"
+    },
+    "why": {
+     "en": "The later action stays in the past simple: The guests had gone, so I washed the plates and went to bed.",
+     "ru": "Более позднее действие остаётся в *past simple*: *The guests had gone, so I washed the plates and went to bed.*",
+     "uz": "Keyingi harakat *past simple* da qoladi: *The guests had gone, so I washed the plates and went to bed.*"
+    }
+   }
+  ]
+ }
+]

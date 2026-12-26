@@ -1,0 +1,4732 @@
+[
+ {
+  "topic": "en.gram.modal.could-ability",
+  "group": "could-ability",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.could.can-about-past",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "Can about the past",
+     "ru": "Can о прошлом",
+     "uz": "Oʻtgan zamon haqida can"
+    },
+    "micro": {
+     "en": "About the past *can* becomes *could*.",
+     "ru": "О прошлом *can* превращается в *could*.",
+     "uz": "Oʻtgan zamonda *can* oʻrnida *could* keladi."
+    },
+    "affects": [
+     "en.gram.modal.could-ability"
+    ]
+   },
+   {
+    "id": "en.mis.modal.to-after",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": false,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "To after should, could, must",
+     "ru": "To после should, could, must",
+     "uz": "Should, could, must dan keyin to"
+    },
+    "micro": {
+     "en": "After *can, could, should, must, may, might* the verb comes without *to*.",
+     "ru": "После *can, could, should, must, may, might* глагол идёт без *to*.",
+     "uz": "*Can, could, should, must, may, might* dan keyin feʼl *to* siz keladi."
+    },
+    "affects": [
+     "en.gram.modal.could-ability",
+     "en.gram.modal.should",
+     "en.gram.modal.have-to",
+     "en.gram.modal.mustnt-dont-have-to",
+     "en.gram.modal.may-might",
+     "en.gram.modal.must-cant",
+     "en.gram.modal.polite-requests"
+    ]
+   },
+   {
+    "id": "en.mis.modal.extra-ending",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.25,
+     "ru": 0.25
+    },
+    "title": {
+     "en": "An ending after should, could, must",
+     "ru": "Окончание после should, could, must",
+     "uz": "Should, could, must dan keyin qoʻshimcha"
+    },
+    "micro": {
+     "en": "After these words the verb stays in its first form, also with *he* and *she* and about the past.",
+     "ru": "После этих слов глагол стоит в первой форме, даже с *he* и *she* и о прошлом.",
+     "uz": "Bu soʻzlardan keyin feʼl birinchi shaklda qoladi, *he*, *she* bilan ham, oʻtgan zamonda ham."
+    },
+    "affects": [
+     "en.gram.modal.could-ability",
+     "en.gram.modal.should",
+     "en.gram.modal.have-to",
+     "en.gram.modal.mustnt-dont-have-to",
+     "en.gram.modal.may-might",
+     "en.gram.modal.must-cant",
+     "en.gram.modal.polite-requests"
+    ]
+   },
+   {
+    "id": "en.mis.modal.do-support",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.25,
+     "ru": 0.25
+    },
+    "title": {
+     "en": "Do or did with should, could, must",
+     "ru": "Do или did вместе с should, could, must",
+     "uz": "Should, could, must bilan do yoki did"
+    },
+    "micro": {
+     "en": "*Can, could, should, must* build questions and negatives themselves, without *do* and *did*.",
+     "ru": "*Can, could, should, must* сами строят вопрос и отрицание, без *do* и *did*.",
+     "uz": "*Can, could, should, must* savol va inkorni oʻzi yasaydi, *do* va *did* siz."
+    },
+    "affects": [
+     "en.gram.modal.could-ability",
+     "en.gram.modal.should",
+     "en.gram.modal.have-to",
+     "en.gram.modal.mustnt-dont-have-to",
+     "en.gram.modal.may-might",
+     "en.gram.modal.must-cant",
+     "en.gram.modal.polite-requests"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "could-ability.yes",
+    "difficulty": 1,
+    "stimulus": "My sister ___ when she was only four.",
+    "answer": "could read",
+    "options": [
+     {
+      "text": "can read",
+      "misconception": "en.mis.could.can-about-past"
+     },
+     {
+      "text": "could to read",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "text": "could reads",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "Is it about now or about the past? What does can become?",
+     "ru": "Это о настоящем или о прошлом? Во что превращается *can*?",
+     "uz": "Bu hozir haqidami yoki oʻtmish haqidami? *Can* nimaga aylanadi?"
+    },
+    "why": {
+     "en": "The past of can is could, and the verb stays in its first form: My sister could read when she was only four.",
+     "ru": "Прошедшее от *can* — *could*, а глагол остаётся в первой форме: *My sister could read when she was only four.*",
+     "uz": "*Can* ning oʻtgan zamoni *could*, feʼl esa birinchi shaklda qoladi: *My sister could read when she was only four.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "could-ability.yes",
+    "difficulty": 2,
+    "stimulus": "I was very fast at school. I ___ a kilometre in three minutes.",
+    "answer": "could run",
+    "options": [
+     {
+      "text": "could ran",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "text": "can run",
+      "misconception": "en.mis.could.can-about-past"
+     },
+     {
+      "text": "could to run",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "Is it about now or about the past? What does can become?",
+     "ru": "Это о настоящем или о прошлом? Во что превращается *can*?",
+     "uz": "Bu hozir haqidami yoki oʻtmish haqidami? *Can* nimaga aylanadi?"
+    },
+    "why": {
+     "en": "The past of can is could, and the verb stays in its first form: I could run a kilometre in three minutes.",
+     "ru": "Прошедшее от *can* — *could*, а глагол остаётся в первой форме: *I could run a kilometre in three minutes.*",
+     "uz": "*Can* ning oʻtgan zamoni *could*, feʼl esa birinchi shaklda qoladi: *I could run a kilometre in three minutes.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "could-ability.no",
+    "difficulty": 1,
+    "stimulus": "It was so dark that we ___ the road.",
+    "answer": "couldn't see",
+    "options": [
+     {
+      "text": "can't see",
+      "misconception": "en.mis.could.can-about-past"
+     },
+     {
+      "text": "couldn't saw",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "text": "didn't could see",
+      "misconception": "en.mis.modal.do-support"
+     }
+    ],
+    "hint": {
+     "en": "It didn't work in the past. How do you say that with one word and a verb?",
+     "ru": "В прошлом это не получалось. Как сказать это одним словом и глаголом?",
+     "uz": "Oʻtmishda bu qoʻldan kelmagan. Buni bitta soʻz va feʼl bilan qanday aytamiz?"
+    },
+    "why": {
+     "en": "Something was impossible in the past: couldn't and the first form. It was so dark that we couldn't see the road.",
+     "ru": "В прошлом что-то не получалось: *couldn't* и первая форма. *It was so dark that we couldn't see the road.*",
+     "uz": "Oʻtmishda nimadir iloji boʻlmagan: *couldn't* va birinchi shakl. *It was so dark that we couldn't see the road.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "could-ability.no",
+    "difficulty": 2,
+    "stimulus": "They gave me the wrong key, so I ___ the door.",
+    "answer": "couldn't open",
+    "options": [
+     {
+      "text": "couldn't to open",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "text": "can't open",
+      "misconception": "en.mis.could.can-about-past"
+     },
+     {
+      "text": "didn't could open",
+      "misconception": "en.mis.modal.do-support"
+     }
+    ],
+    "hint": {
+     "en": "It didn't work in the past. How do you say that with one word and a verb?",
+     "ru": "В прошлом это не получалось. Как сказать это одним словом и глаголом?",
+     "uz": "Oʻtmishda bu qoʻldan kelmagan. Buni bitta soʻz va feʼl bilan qanday aytamiz?"
+    },
+    "why": {
+     "en": "Something was impossible in the past: couldn't and the first form. They gave me the wrong key, so I couldn't open the door.",
+     "ru": "В прошлом что-то не получалось: *couldn't* и первая форма. *They gave me the wrong key, so I couldn't open the door.*",
+     "uz": "Oʻtmishda nimadir iloji boʻlmagan: *couldn't* va birinchi shakl. *They gave me the wrong key, so I couldn't open the door.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "could-ability.ask",
+    "difficulty": 2,
+    "stimulus": "___ when you were five?",
+    "answer": "Could you swim",
+    "options": [
+     {
+      "text": "Did you could swim",
+      "misconception": "en.mis.modal.do-support"
+     },
+     {
+      "text": "Can you swim",
+      "misconception": "en.mis.could.can-about-past"
+     },
+     {
+      "text": "Could you to swim",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "Which word opens a question about past ability?",
+     "ru": "Какое слово открывает вопрос о том, что человек умел раньше?",
+     "uz": "Ilgari nima qila olgani haqidagi savol qaysi soʻz bilan boshlanadi?"
+    },
+    "why": {
+     "en": "Could opens the question by itself, without did: Could you swim when you were five?",
+     "ru": "*Could* сам открывает вопрос, без *did*: *Could you swim when you were five?*",
+     "uz": "*Could* savolni oʻzi ochadi, *did* siz: *Could you swim when you were five?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "could-ability.yes",
+    "difficulty": 2,
+    "stimulus": "We lived near the sea, and I ___ it from my window.",
+    "answer": "could see",
+    "options": [
+     {
+      "text": "could saw",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "text": "can see",
+      "misconception": "en.mis.could.can-about-past"
+     },
+     {
+      "text": "could to see",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "Is it about now or about the past? What does can become?",
+     "ru": "Это о настоящем или о прошлом? Во что превращается *can*?",
+     "uz": "Bu hozir haqidami yoki oʻtmish haqidami? *Can* nimaga aylanadi?"
+    },
+    "why": {
+     "en": "The past of can is could, and the verb stays in its first form: We lived near the sea, and I could see it from my window.",
+     "ru": "Прошедшее от *can* — *could*, а глагол остаётся в первой форме: *We lived near the sea, and I could see it from my window.*",
+     "uz": "*Can* ning oʻtgan zamoni *could*, feʼl esa birinchi shaklda qoladi: *We lived near the sea, and I could see it from my window.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "could-ability.yes",
+    "difficulty": 1,
+    "stimulus": "My grandmother could to sing beautifully when she was young.",
+    "answer": "could to sing",
+    "options": [
+     {
+      "text": "My grandmother",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "text": "when she was",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "Is it about now or about the past? What does can become?",
+     "ru": "Это о настоящем или о прошлом? Во что превращается *can*?",
+     "uz": "Bu hozir haqidami yoki oʻtmish haqidami? *Can* nimaga aylanadi?"
+    },
+    "why": {
+     "en": "The past of can is could, and the verb stays in its first form: My grandmother could sing beautifully when she was young.",
+     "ru": "Прошедшее от *can* — *could*, а глагол остаётся в первой форме: *My grandmother could sing beautifully when she was young.*",
+     "uz": "*Can* ning oʻtgan zamoni *could*, feʼl esa birinchi shaklda qoladi: *My grandmother could sing beautifully when she was young.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "could-ability.no",
+    "difficulty": 1,
+    "stimulus": "I can't sleep last night because of the noise.",
+    "answer": "can't sleep",
+    "options": [
+     {
+      "text": "last night",
+      "misconception": "en.mis.could.can-about-past"
+     },
+     {
+      "text": "because of",
+      "misconception": "en.mis.could.can-about-past"
+     }
+    ],
+    "hint": {
+     "en": "It didn't work in the past. How do you say that with one word and a verb?",
+     "ru": "В прошлом это не получалось. Как сказать это одним словом и глаголом?",
+     "uz": "Oʻtmishda bu qoʻldan kelmagan. Buni bitta soʻz va feʼl bilan qanday aytamiz?"
+    },
+    "why": {
+     "en": "Something was impossible in the past: couldn't and the first form. I couldn't sleep last night because of the noise.",
+     "ru": "В прошлом что-то не получалось: *couldn't* и первая форма. *I couldn't sleep last night because of the noise.*",
+     "uz": "Oʻtmishda nimadir iloji boʻlmagan: *couldn't* va birinchi shakl. *I couldn't sleep last night because of the noise.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "could-ability.no",
+    "difficulty": 2,
+    "stimulus": "He couldn't found his glasses this morning.",
+    "answer": "couldn't found",
+    "options": [
+     {
+      "text": "his glasses",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "text": "this morning",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "It didn't work in the past. How do you say that with one word and a verb?",
+     "ru": "В прошлом это не получалось. Как сказать это одним словом и глаголом?",
+     "uz": "Oʻtmishda bu qoʻldan kelmagan. Buni bitta soʻz va feʼl bilan qanday aytamiz?"
+    },
+    "why": {
+     "en": "Something was impossible in the past: couldn't and the first form. He couldn't find his glasses this morning.",
+     "ru": "В прошлом что-то не получалось: *couldn't* и первая форма. *He couldn't find his glasses this morning.*",
+     "uz": "Oʻtmishda nimadir iloji boʻlmagan: *couldn't* va birinchi shakl. *He couldn't find his glasses this morning.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "could-ability.ask",
+    "difficulty": 2,
+    "stimulus": "Did you could speak Russian at the age of six?",
+    "answer": "Did you could",
+    "options": [
+     {
+      "text": "speak Russian",
+      "misconception": "en.mis.modal.do-support"
+     },
+     {
+      "text": "the age",
+      "misconception": "en.mis.modal.do-support"
+     }
+    ],
+    "hint": {
+     "en": "Which word opens a question about past ability?",
+     "ru": "Какое слово открывает вопрос о том, что человек умел раньше?",
+     "uz": "Ilgari nima qila olgani haqidagi savol qaysi soʻz bilan boshlanadi?"
+    },
+    "why": {
+     "en": "Could opens the question by itself, without did: Could you speak Russian at the age of six?",
+     "ru": "*Could* сам открывает вопрос, без *did*: *Could you speak Russian at the age of six?*",
+     "uz": "*Could* savolni oʻzi ochadi, *did* siz: *Could you speak Russian at the age of six?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "could-ability.yes",
+    "difficulty": 1,
+    "stimulus": "Aziz is only ten, but he ___ (can / drive) a tractor when he was eight!",
+    "answer": "could drive",
+    "accepted": [
+     "could drive"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "can drive",
+      "misconception": "en.mis.could.can-about-past"
+     },
+     {
+      "pattern": "could to drive",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "pattern": "could drove",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "Is it about now or about the past? What does can become?",
+     "ru": "Это о настоящем или о прошлом? Во что превращается *can*?",
+     "uz": "Bu hozir haqidami yoki oʻtmish haqidami? *Can* nimaga aylanadi?"
+    },
+    "why": {
+     "en": "The past of can is could, and the verb stays in its first form: Aziz is only ten, but he could drive a tractor when he was eight!",
+     "ru": "Прошедшее от *can* — *could*, а глагол остаётся в первой форме: *Aziz is only ten, but he could drive a tractor when he was eight!*",
+     "uz": "*Can* ning oʻtgan zamoni *could*, feʼl esa birinchi shaklda qoladi: *Aziz is only ten, but he could drive a tractor when he was eight!*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "could-ability.yes",
+    "difficulty": 1,
+    "stimulus": "In those days you ___ (can / buy) a bus ticket for ten soums.",
+    "answer": "could buy",
+    "accepted": [
+     "could buy"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "can buy",
+      "misconception": "en.mis.could.can-about-past"
+     },
+     {
+      "pattern": "could to buy",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "pattern": "could bought",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "Is it about now or about the past? What does can become?",
+     "ru": "Это о настоящем или о прошлом? Во что превращается *can*?",
+     "uz": "Bu hozir haqidami yoki oʻtmish haqidami? *Can* nimaga aylanadi?"
+    },
+    "why": {
+     "en": "The past of can is could, and the verb stays in its first form: In those days you could buy a bus ticket for ten soums.",
+     "ru": "Прошедшее от *can* — *could*, а глагол остаётся в первой форме: *In those days you could buy a bus ticket for ten soums.*",
+     "uz": "*Can* ning oʻtgan zamoni *could*, feʼl esa birinchi shaklda qoladi: *In those days you could buy a bus ticket for ten soums.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "could-ability.yes",
+    "difficulty": 2,
+    "stimulus": "My aunt was a great cook. She ___ (can / make) dinner for twenty people in an hour.",
+    "answer": "could make",
+    "accepted": [
+     "could make"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "can make",
+      "misconception": "en.mis.could.can-about-past"
+     },
+     {
+      "pattern": "could made",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "Is it about now or about the past? What does can become?",
+     "ru": "Это о настоящем или о прошлом? Во что превращается *can*?",
+     "uz": "Bu hozir haqidami yoki oʻtmish haqidami? *Can* nimaga aylanadi?"
+    },
+    "why": {
+     "en": "The past of can is could, and the verb stays in its first form: She could make dinner for twenty people in an hour.",
+     "ru": "Прошедшее от *can* — *could*, а глагол остаётся в первой форме: *She could make dinner for twenty people in an hour.*",
+     "uz": "*Can* ning oʻtgan zamoni *could*, feʼl esa birinchi shaklda qoladi: *She could make dinner for twenty people in an hour.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "could-ability.yes",
+    "difficulty": 2,
+    "stimulus": "At school I ___ (can / stand) on my hands. Now I can't.",
+    "answer": "could stand",
+    "accepted": [
+     "could stand"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "can stand",
+      "misconception": "en.mis.could.can-about-past"
+     },
+     {
+      "pattern": "could stood",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "Is it about now or about the past? What does can become?",
+     "ru": "Это о настоящем или о прошлом? Во что превращается *can*?",
+     "uz": "Bu hozir haqidami yoki oʻtmish haqidami? *Can* nimaga aylanadi?"
+    },
+    "why": {
+     "en": "The past of can is could, and the verb stays in its first form: At school I could stand on my hands.",
+     "ru": "Прошедшее от *can* — *could*, а глагол остаётся в первой форме: *At school I could stand on my hands.*",
+     "uz": "*Can* ning oʻtgan zamoni *could*, feʼl esa birinchi shaklda qoladi: *At school I could stand on my hands.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "could-ability.no",
+    "difficulty": 1,
+    "stimulus": "I ___ (can / not / come) to your party yesterday because I was ill.",
+    "answer": "couldn't come",
+    "accepted": [
+     "couldn't come",
+     "could not come"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "can't come",
+      "misconception": "en.mis.could.can-about-past"
+     },
+     {
+      "pattern": "couldn't came",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "pattern": "didn't can come",
+      "misconception": "en.mis.modal.do-support"
+     }
+    ],
+    "hint": {
+     "en": "It didn't work in the past. How do you say that with one word and a verb?",
+     "ru": "В прошлом это не получалось. Как сказать это одним словом и глаголом?",
+     "uz": "Oʻtmishda bu qoʻldan kelmagan. Buni bitta soʻz va feʼl bilan qanday aytamiz?"
+    },
+    "why": {
+     "en": "Something was impossible in the past: couldn't and the first form. I couldn't come to your party yesterday because I was ill.",
+     "ru": "В прошлом что-то не получалось: *couldn't* и первая форма. *I couldn't come to your party yesterday because I was ill.*",
+     "uz": "Oʻtmishda nimadir iloji boʻlmagan: *couldn't* va birinchi shakl. *I couldn't come to your party yesterday because I was ill.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "could-ability.no",
+    "difficulty": 1,
+    "stimulus": "The box was very heavy. We ___ (can / not / lift) it.",
+    "answer": "couldn't lift",
+    "accepted": [
+     "couldn't lift",
+     "could not lift"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "can't lift",
+      "misconception": "en.mis.could.can-about-past"
+     },
+     {
+      "pattern": "couldn't to lift",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "pattern": "didn't can lift",
+      "misconception": "en.mis.modal.do-support"
+     }
+    ],
+    "hint": {
+     "en": "It didn't work in the past. How do you say that with one word and a verb?",
+     "ru": "В прошлом это не получалось. Как сказать это одним словом и глаголом?",
+     "uz": "Oʻtmishda bu qoʻldan kelmagan. Buni bitta soʻz va feʼl bilan qanday aytamiz?"
+    },
+    "why": {
+     "en": "Something was impossible in the past: couldn't and the first form. We couldn't lift it.",
+     "ru": "В прошлом что-то не получалось: *couldn't* и первая форма. *We couldn't lift it.*",
+     "uz": "Oʻtmishda nimadir iloji boʻlmagan: *couldn't* va birinchi shakl. *We couldn't lift it.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "could-ability.no",
+    "difficulty": 2,
+    "stimulus": "The music was so loud that nobody ___ (can / hear) the phone.",
+    "answer": "could hear",
+    "accepted": [
+     "could hear"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "can hear",
+      "misconception": "en.mis.could.can-about-past"
+     },
+     {
+      "pattern": "could heard",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "It didn't work in the past. How do you say that with one word and a verb?",
+     "ru": "В прошлом это не получалось. Как сказать это одним словом и глаголом?",
+     "uz": "Oʻtmishda bu qoʻldan kelmagan. Buni bitta soʻz va feʼl bilan qanday aytamiz?"
+    },
+    "why": {
+     "en": "Something was impossible in the past: couldn't and the first form. The music was so loud that nobody could hear the phone.",
+     "ru": "В прошлом что-то не получалось: *couldn't* и первая форма. *The music was so loud that nobody could hear the phone.*",
+     "uz": "Oʻtmishda nimadir iloji boʻlmagan: *couldn't* va birinchi shakl. *The music was so loud that nobody could hear the phone.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "could-ability.no",
+    "difficulty": 2,
+    "stimulus": "Malika was angry and ___ (can / not / speak) for a minute.",
+    "answer": "couldn't speak",
+    "accepted": [
+     "couldn't speak",
+     "could not speak"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "can't speak",
+      "misconception": "en.mis.could.can-about-past"
+     },
+     {
+      "pattern": "couldn't spoke",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "It didn't work in the past. How do you say that with one word and a verb?",
+     "ru": "В прошлом это не получалось. Как сказать это одним словом и глаголом?",
+     "uz": "Oʻtmishda bu qoʻldan kelmagan. Buni bitta soʻz va feʼl bilan qanday aytamiz?"
+    },
+    "why": {
+     "en": "Something was impossible in the past: couldn't and the first form. Malika was angry and couldn't speak for a minute.",
+     "ru": "В прошлом что-то не получалось: *couldn't* и первая форма. *Malika was angry and couldn't speak for a minute.*",
+     "uz": "Oʻtmishda nimadir iloji boʻlmagan: *couldn't* va birinchi shakl. *Malika was angry and couldn't speak for a minute.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "could-ability.ask",
+    "difficulty": 1,
+    "stimulus": "___ (you / can / ride) a bike when you were six? — No, I learned later.",
+    "answer": "Could you ride",
+    "accepted": [
+     "Could you ride"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Can you ride",
+      "misconception": "en.mis.could.can-about-past"
+     },
+     {
+      "pattern": "Did you can ride",
+      "misconception": "en.mis.modal.do-support"
+     },
+     {
+      "pattern": "Could you rode",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "Which word opens a question about past ability?",
+     "ru": "Какое слово открывает вопрос о том, что человек умел раньше?",
+     "uz": "Ilgari nima qila olgani haqidagi savol qaysi soʻz bilan boshlanadi?"
+    },
+    "why": {
+     "en": "Could opens the question by itself, without did: Could you ride a bike when you were six?",
+     "ru": "*Could* сам открывает вопрос, без *did*: *Could you ride a bike when you were six?*",
+     "uz": "*Could* savolni oʻzi ochadi, *did* siz: *Could you ride a bike when you were six?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "could-ability.ask",
+    "difficulty": 2,
+    "stimulus": "What languages ___ (your grandfather / can / speak)? — Uzbek, Russian and a little German.",
+    "answer": "could your grandfather speak",
+    "accepted": [
+     "could your grandfather speak"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "did your grandfather can speak",
+      "misconception": "en.mis.modal.do-support"
+     },
+     {
+      "pattern": "could your grandfather to speak",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "Which word opens a question about past ability?",
+     "ru": "Какое слово открывает вопрос о том, что человек умел раньше?",
+     "uz": "Ilgari nima qila olgani haqidagi savol qaysi soʻz bilan boshlanadi?"
+    },
+    "why": {
+     "en": "Could opens the question by itself, without did: What languages could your grandfather speak?",
+     "ru": "*Could* сам открывает вопрос, без *did*: *What languages could your grandfather speak?*",
+     "uz": "*Could* savolni oʻzi ochadi, *did* siz: *What languages could your grandfather speak?*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.modal.should",
+  "group": "should",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.should.wrong-advice",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": false,
+     "ru": false
+    },
+    "prior": {
+     "uz": 0.2,
+     "ru": 0.2
+    },
+    "title": {
+     "en": "Should and shouldn't mixed up",
+     "ru": "Перепутаны should и shouldn't",
+     "uz": "Should va shouldn't almashgan"
+    },
+    "micro": {
+     "en": "*Should*: a good idea. *Shouldn't*: a bad idea.",
+     "ru": "*Should* — стоит, *shouldn't* — не стоит.",
+     "uz": "*Should* — qilgan yaxshi, *shouldn't* — qilmagan yaxshi."
+    },
+    "affects": [
+     "en.gram.modal.should"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "should.form",
+    "difficulty": 1,
+    "stimulus": "It's a wonderful museum. You ___ it.",
+    "answer": "should visit",
+    "options": [
+     {
+      "text": "should to visit",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "text": "should visits",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "text": "do should visit",
+      "misconception": "en.mis.modal.do-support"
+     }
+    ],
+    "hint": {
+     "en": "Which form of the verb comes after should?",
+     "ru": "Какая форма глагола стоит после *should*?",
+     "uz": "*Should* dan keyin feʼl qaysi shaklda keladi?"
+    },
+    "why": {
+     "en": "After should comes the first form, without to and -s: You should visit it.",
+     "ru": "После *should* идёт первая форма, без *to* и *-s*: *You should visit it.*",
+     "uz": "*Should* dan keyin birinchi shakl, *to* va *-s* siz: *You should visit it.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "should.form",
+    "difficulty": 1,
+    "stimulus": "Timur ___ more water.",
+    "answer": "should drink",
+    "options": [
+     {
+      "text": "should drinks",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "text": "should to drink",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "text": "shoulds drink",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "Which form of the verb comes after should?",
+     "ru": "Какая форма глагола стоит после *should*?",
+     "uz": "*Should* dan keyin feʼl qaysi shaklda keladi?"
+    },
+    "why": {
+     "en": "After should comes the first form, without to and -s: Timur should drink more water.",
+     "ru": "После *should* идёт первая форма, без *to* и *-s*: *Timur should drink more water.*",
+     "uz": "*Should* dan keyin birinchi shakl, *to* va *-s* siz: *Timur should drink more water.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "should.advice",
+    "difficulty": 1,
+    "stimulus": "The baby is asleep. You ___ so loudly.",
+    "answer": "shouldn't talk",
+    "options": [
+     {
+      "text": "should talk",
+      "misconception": "en.mis.should.wrong-advice"
+     },
+     {
+      "text": "don't should talk",
+      "misconception": "en.mis.modal.do-support"
+     },
+     {
+      "text": "shouldn't to talk",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "Read the situation. Is it a good idea or a bad one?",
+     "ru": "Прочитайте ситуацию. Это хорошая мысль или плохая?",
+     "uz": "Vaziyatni oʻqing. Bu yaxshi fikrmi yoki yomon?"
+    },
+    "why": {
+     "en": "The situation tells what is better: You shouldn't talk so loudly.",
+     "ru": "Ситуация подсказывает, как лучше: *You shouldn't talk so loudly.*",
+     "uz": "Qanday yaxshiroq ekanini vaziyat aytadi: *You shouldn't talk so loudly.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "should.advice",
+    "difficulty": 2,
+    "stimulus": "Nodira's tooth hurts every night. She ___ to the dentist.",
+    "answer": "should go",
+    "options": [
+     {
+      "text": "shouldn't go",
+      "misconception": "en.mis.should.wrong-advice"
+     },
+     {
+      "text": "should goes",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "text": "should to go",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "Read the situation. Is it a good idea or a bad one?",
+     "ru": "Прочитайте ситуацию. Это хорошая мысль или плохая?",
+     "uz": "Vaziyatni oʻqing. Bu yaxshi fikrmi yoki yomon?"
+    },
+    "why": {
+     "en": "The situation tells what is better: She should go to the dentist.",
+     "ru": "Ситуация подсказывает, как лучше: *She should go to the dentist.*",
+     "uz": "Qanday yaxshiroq ekanini vaziyat aytadi: *She should go to the dentist.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "should.ask",
+    "difficulty": 1,
+    "stimulus": "What ___ to the wedding?",
+    "answer": "should I wear",
+    "options": [
+     {
+      "text": "do I should wear",
+      "misconception": "en.mis.modal.do-support"
+     },
+     {
+      "text": "should I to wear",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "Does should need do, or does it open the question itself?",
+     "ru": "Нужно ли *should* слово *do* или вопрос он открывает сам?",
+     "uz": "*Should* ga *do* kerakmi yoki savolni oʻzi ochadimi?"
+    },
+    "why": {
+     "en": "Should goes before the person, without do: What should I wear to the wedding?",
+     "ru": "*Should* встаёт перед подлежащим, без *do*: *What should I wear to the wedding?*",
+     "uz": "*Should* egadan oldin turadi, *do* siz: *What should I wear to the wedding?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "should.ask",
+    "difficulty": 2,
+    "stimulus": "I've found somebody's phone. ___ the police?",
+    "answer": "Should I call",
+    "options": [
+     {
+      "text": "Do I should call",
+      "misconception": "en.mis.modal.do-support"
+     },
+     {
+      "text": "Should I to call",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "Does should need do, or does it open the question itself?",
+     "ru": "Нужно ли *should* слово *do* или вопрос он открывает сам?",
+     "uz": "*Should* ga *do* kerakmi yoki savolni oʻzi ochadimi?"
+    },
+    "why": {
+     "en": "Should goes before the person, without do: Should I call the police?",
+     "ru": "*Should* встаёт перед подлежащим, без *do*: *Should I call the police?*",
+     "uz": "*Should* egadan oldin turadi, *do* siz: *Should I call the police?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "should.form",
+    "difficulty": 1,
+    "stimulus": "You should to clean your shoes, they're very dirty.",
+    "answer": "should to clean",
+    "options": [
+     {
+      "text": "your shoes",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "text": "very dirty",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "Which form of the verb comes after should?",
+     "ru": "Какая форма глагола стоит после *should*?",
+     "uz": "*Should* dan keyin feʼl qaysi shaklda keladi?"
+    },
+    "why": {
+     "en": "After should comes the first form, without to and -s: You should clean your shoes, they're very dirty.",
+     "ru": "После *should* идёт первая форма, без *to* и *-s*: *You should clean your shoes, they're very dirty.*",
+     "uz": "*Should* dan keyin birinchi shakl, *to* va *-s* siz: *You should clean your shoes, they're very dirty.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "should.form",
+    "difficulty": 2,
+    "stimulus": "My brother should gets a new passport before the trip.",
+    "answer": "should gets",
+    "options": [
+     {
+      "text": "My brother",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "text": "before the trip",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "Which form of the verb comes after should?",
+     "ru": "Какая форма глагола стоит после *should*?",
+     "uz": "*Should* dan keyin feʼl qaysi shaklda keladi?"
+    },
+    "why": {
+     "en": "After should comes the first form, without to and -s: My brother should get a new passport before the trip.",
+     "ru": "После *should* идёт первая форма, без *to* и *-s*: *My brother should get a new passport before the trip.*",
+     "uz": "*Should* dan keyin birinchi shakl, *to* va *-s* siz: *My brother should get a new passport before the trip.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "should.advice",
+    "difficulty": 2,
+    "stimulus": "Children don't should play near the road.",
+    "answer": "don't should",
+    "options": [
+     {
+      "text": "Children",
+      "misconception": "en.mis.modal.do-support"
+     },
+     {
+      "text": "near the road",
+      "misconception": "en.mis.modal.do-support"
+     }
+    ],
+    "hint": {
+     "en": "Read the situation. Is it a good idea or a bad one?",
+     "ru": "Прочитайте ситуацию. Это хорошая мысль или плохая?",
+     "uz": "Vaziyatni oʻqing. Bu yaxshi fikrmi yoki yomon?"
+    },
+    "why": {
+     "en": "The situation tells what is better: Children shouldn't play near the road.",
+     "ru": "Ситуация подсказывает, как лучше: *Children shouldn't play near the road.*",
+     "uz": "Qanday yaxshiroq ekanini vaziyat aytadi: *Children shouldn't play near the road.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "should.ask",
+    "difficulty": 2,
+    "stimulus": "Where do we should leave our bags?",
+    "answer": "do we should",
+    "options": [
+     {
+      "text": "Where",
+      "misconception": "en.mis.modal.do-support"
+     },
+     {
+      "text": "our bags",
+      "misconception": "en.mis.modal.do-support"
+     }
+    ],
+    "hint": {
+     "en": "Does should need do, or does it open the question itself?",
+     "ru": "Нужно ли *should* слово *do* или вопрос он открывает сам?",
+     "uz": "*Should* ga *do* kerakmi yoki savolni oʻzi ochadimi?"
+    },
+    "why": {
+     "en": "Should goes before the person, without do: Where should we leave our bags?",
+     "ru": "*Should* встаёт перед подлежащим, без *do*: *Where should we leave our bags?*",
+     "uz": "*Should* egadan oldin turadi, *do* siz: *Where should we leave our bags?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "should.form",
+    "difficulty": 1,
+    "stimulus": "You're always tired. You ___ (should / go) to bed earlier.",
+    "answer": "should go",
+    "accepted": [
+     "should go"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "should to go",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "pattern": "should goes",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "Which form of the verb comes after should?",
+     "ru": "Какая форма глагола стоит после *should*?",
+     "uz": "*Should* dan keyin feʼl qaysi shaklda keladi?"
+    },
+    "why": {
+     "en": "After should comes the first form, without to and -s: You should go to bed earlier.",
+     "ru": "После *should* идёт первая форма, без *to* и *-s*: *You should go to bed earlier.*",
+     "uz": "*Should* dan keyin birinchi shakl, *to* va *-s* siz: *You should go to bed earlier.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "should.form",
+    "difficulty": 1,
+    "stimulus": "My father ___ (should / eat) less salt. The doctor says so.",
+    "answer": "should eat",
+    "accepted": [
+     "should eat"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "should eats",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "pattern": "should to eat",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "Which form of the verb comes after should?",
+     "ru": "Какая форма глагола стоит после *should*?",
+     "uz": "*Should* dan keyin feʼl qaysi shaklda keladi?"
+    },
+    "why": {
+     "en": "After should comes the first form, without to and -s: My father should eat less salt.",
+     "ru": "После *should* идёт первая форма, без *to* и *-s*: *My father should eat less salt.*",
+     "uz": "*Should* dan keyin birinchi shakl, *to* va *-s* siz: *My father should eat less salt.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "should.form",
+    "difficulty": 2,
+    "stimulus": "We ___ (should / be) at the airport two hours before the flight.",
+    "answer": "should be",
+    "accepted": [
+     "should be"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "should to be",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "pattern": "should are",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "Which form of the verb comes after should?",
+     "ru": "Какая форма глагола стоит после *should*?",
+     "uz": "*Should* dan keyin feʼl qaysi shaklda keladi?"
+    },
+    "why": {
+     "en": "After should comes the first form, without to and -s: We should be at the airport two hours before the flight.",
+     "ru": "После *should* идёт первая форма, без *to* и *-s*: *We should be at the airport two hours before the flight.*",
+     "uz": "*Should* dan keyin birinchi shakl, *to* va *-s* siz: *We should be at the airport two hours before the flight.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "should.advice",
+    "difficulty": 1,
+    "stimulus": "It's very cold. You ___ (should / wear) a hat.",
+    "answer": "should wear",
+    "accepted": [
+     "should wear"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "shouldn't wear",
+      "misconception": "en.mis.should.wrong-advice"
+     },
+     {
+      "pattern": "should to wear",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "Read the situation. Is it a good idea or a bad one?",
+     "ru": "Прочитайте ситуацию. Это хорошая мысль или плохая?",
+     "uz": "Vaziyatni oʻqing. Bu yaxshi fikrmi yoki yomon?"
+    },
+    "why": {
+     "en": "The situation tells what is better: You should wear a hat.",
+     "ru": "Ситуация подсказывает, как лучше: *You should wear a hat.*",
+     "uz": "Qanday yaxshiroq ekanini vaziyat aytadi: *You should wear a hat.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "should.advice",
+    "difficulty": 1,
+    "stimulus": "That milk is five days old. You ___ (should / drink) it.",
+    "answer": "shouldn't drink",
+    "accepted": [
+     "shouldn't drink",
+     "should not drink"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "should drink",
+      "misconception": "en.mis.should.wrong-advice"
+     },
+     {
+      "pattern": "don't should drink",
+      "misconception": "en.mis.modal.do-support"
+     },
+     {
+      "pattern": "shouldn't to drink",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "Read the situation. Is it a good idea or a bad one?",
+     "ru": "Прочитайте ситуацию. Это хорошая мысль или плохая?",
+     "uz": "Vaziyatni oʻqing. Bu yaxshi fikrmi yoki yomon?"
+    },
+    "why": {
+     "en": "The situation tells what is better: You shouldn't drink it.",
+     "ru": "Ситуация подсказывает, как лучше: *You shouldn't drink it.*",
+     "uz": "Qanday yaxshiroq ekanini vaziyat aytadi: *You shouldn't drink it.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "should.advice",
+    "difficulty": 2,
+    "stimulus": "Sardor ___ (should / drive) at night. He can't see well in the dark.",
+    "answer": "shouldn't drive",
+    "accepted": [
+     "shouldn't drive",
+     "should not drive"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "should drive",
+      "misconception": "en.mis.should.wrong-advice"
+     },
+     {
+      "pattern": "shouldn't drives",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "pattern": "doesn't should drive",
+      "misconception": "en.mis.modal.do-support"
+     }
+    ],
+    "hint": {
+     "en": "Read the situation. Is it a good idea or a bad one?",
+     "ru": "Прочитайте ситуацию. Это хорошая мысль или плохая?",
+     "uz": "Vaziyatni oʻqing. Bu yaxshi fikrmi yoki yomon?"
+    },
+    "why": {
+     "en": "The situation tells what is better: Sardor shouldn't drive at night.",
+     "ru": "Ситуация подсказывает, как лучше: *Sardor shouldn't drive at night.*",
+     "uz": "Qanday yaxshiroq ekanini vaziyat aytadi: *Sardor shouldn't drive at night.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "should.advice",
+    "difficulty": 2,
+    "stimulus": "You ___ (should / say) sorry to Laylo. You were very rude to her.",
+    "answer": "should say",
+    "accepted": [
+     "should say"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "shouldn't say",
+      "misconception": "en.mis.should.wrong-advice"
+     },
+     {
+      "pattern": "should to say",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "Read the situation. Is it a good idea or a bad one?",
+     "ru": "Прочитайте ситуацию. Это хорошая мысль или плохая?",
+     "uz": "Vaziyatni oʻqing. Bu yaxshi fikrmi yoki yomon?"
+    },
+    "why": {
+     "en": "The situation tells what is better: You should say sorry to Laylo.",
+     "ru": "Ситуация подсказывает, как лучше: *You should say sorry to Laylo.*",
+     "uz": "Qanday yaxshiroq ekanini vaziyat aytadi: *You should say sorry to Laylo.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "should.ask",
+    "difficulty": 1,
+    "stimulus": "Is it better by bus? Or ___ (we / should / take) a taxi?",
+    "answer": "should we take",
+    "accepted": [
+     "should we take"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "do we should take",
+      "misconception": "en.mis.modal.do-support"
+     },
+     {
+      "pattern": "should we to take",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "Does should need do, or does it open the question itself?",
+     "ru": "Нужно ли *should* слово *do* или вопрос он открывает сам?",
+     "uz": "*Should* ga *do* kerakmi yoki savolni oʻzi ochadimi?"
+    },
+    "why": {
+     "en": "Should goes before the person, without do: Or should we take a taxi?",
+     "ru": "*Should* встаёт перед подлежащим, без *do*: *Or should we take a taxi?*",
+     "uz": "*Should* egadan oldin turadi, *do* siz: *Or should we take a taxi?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "should.ask",
+    "difficulty": 1,
+    "stimulus": "I don't know this word. What ___ (I / should / do)? — Look it up.",
+    "answer": "should I do",
+    "accepted": [
+     "should I do"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "do I should do",
+      "misconception": "en.mis.modal.do-support"
+     },
+     {
+      "pattern": "should I to do",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "Does should need do, or does it open the question itself?",
+     "ru": "Нужно ли *should* слово *do* или вопрос он открывает сам?",
+     "uz": "*Should* ga *do* kerakmi yoki savolni oʻzi ochadimi?"
+    },
+    "why": {
+     "en": "Should goes before the person, without do: What should I do?",
+     "ru": "*Should* встаёт перед подлежащим, без *do*: *What should I do?*",
+     "uz": "*Should* egadan oldin turadi, *do* siz: *What should I do?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "should.ask",
+    "difficulty": 2,
+    "stimulus": "What time ___ (they / should / arrive)? — At about six, before dinner.",
+    "answer": "should they arrive",
+    "accepted": [
+     "should they arrive"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "do they should arrive",
+      "misconception": "en.mis.modal.do-support"
+     },
+     {
+      "pattern": "should they to arrive",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "Does should need do, or does it open the question itself?",
+     "ru": "Нужно ли *should* слово *do* или вопрос он открывает сам?",
+     "uz": "*Should* ga *do* kerakmi yoki savolni oʻzi ochadimi?"
+    },
+    "why": {
+     "en": "Should goes before the person, without do: What time should they arrive?",
+     "ru": "*Should* встаёт перед подлежащим, без *do*: *What time should they arrive?*",
+     "uz": "*Should* egadan oldin turadi, *do* siz: *What time should they arrive?*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.modal.have-to",
+  "group": "have-to",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.have-to.no-to",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.25
+    },
+    "title": {
+     "en": "Have without to",
+     "ru": "Have без to",
+     "uz": "To siz have"
+    },
+    "micro": {
+     "en": "To say that something is necessary, *have* needs *to*: *I have **to** go*.",
+     "ru": "Чтобы сказать «нужно», после *have* ставим *to*: *I have **to** go*.",
+     "uz": "Majburiyat haqida *have* dan keyin *to* kerak: *I have **to** go*."
+    },
+    "affects": [
+     "en.gram.modal.have-to"
+    ]
+   },
+   {
+    "id": "en.mis.have-to.person",
+    "origin": "overgeneralization",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.25
+    },
+    "title": {
+     "en": "Have to and has to mixed up",
+     "ru": "Перепутаны have to и has to",
+     "uz": "Have to va has to almashgan"
+    },
+    "micro": {
+     "en": "*He, she, it* take *has to*; after *do, does, did* it is always *have to*.",
+     "ru": "С *he, she, it* — *has to*, а после *do, does, did* всегда *have to*.",
+     "uz": "*He, she, it* bilan *has to*, *do, does, did* dan keyin esa doim *have to*."
+    },
+    "affects": [
+     "en.gram.modal.have-to",
+     "en.gram.modal.mustnt-dont-have-to"
+    ]
+   },
+   {
+    "id": "en.mis.have-to.no-past",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.25,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "Must or have to about the past",
+     "ru": "Must или have to о прошлом",
+     "uz": "Oʻtgan zamon haqida must yoki have to"
+    },
+    "micro": {
+     "en": "About the past we say *had to*. *Must* has no past form.",
+     "ru": "О прошлом говорим *had to*. У *must* прошедшего нет.",
+     "uz": "Oʻtgan zamonda *had to* deymiz. *Must* ning oʻtgan shakli yoʻq."
+    },
+    "affects": [
+     "en.gram.modal.have-to"
+    ]
+   },
+   {
+    "id": "en.mis.have-to.no-do",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "No do in a question with have to",
+     "ru": "Вопрос с have to без do",
+     "uz": "Have to li savolda do yoʻq"
+    },
+    "micro": {
+     "en": "*Have to* builds questions with *do, does, did*.",
+     "ru": "*Have to* строит вопрос с *do, does, did*.",
+     "uz": "*Have to* savolni *do, does, did* bilan yasaydi."
+    },
+    "affects": [
+     "en.gram.modal.have-to"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "have-to.form",
+    "difficulty": 1,
+    "stimulus": "My uncle is a baker. He ___ at four every morning.",
+    "answer": "has to get up",
+    "options": [
+     {
+      "text": "have to get up",
+      "misconception": "en.mis.have-to.person"
+     },
+     {
+      "text": "has get up",
+      "misconception": "en.mis.have-to.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Who has to do it: I, you, we, they or he, she, it?",
+     "ru": "Кто должен: *I, you, we, they* или *he, she, it*?",
+     "uz": "Kim majbur: *I, you, we, they* mi yoki *he, she, it* mi?"
+    },
+    "why": {
+     "en": "It is necessary, so has to get up: He has to get up at four every morning.",
+     "ru": "Это необходимо, поэтому *has to get up*: *He has to get up at four every morning.*",
+     "uz": "Bu zarur, shuning uchun *has to get up*: *He has to get up at four every morning.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "have-to.form",
+    "difficulty": 1,
+    "stimulus": "We ___ a uniform at our school.",
+    "answer": "have to wear",
+    "options": [
+     {
+      "text": "have wear",
+      "misconception": "en.mis.have-to.no-to"
+     },
+     {
+      "text": "has to wear",
+      "misconception": "en.mis.have-to.person"
+     }
+    ],
+    "hint": {
+     "en": "Who has to do it: I, you, we, they or he, she, it?",
+     "ru": "Кто должен: *I, you, we, they* или *he, she, it*?",
+     "uz": "Kim majbur: *I, you, we, they* mi yoki *he, she, it* mi?"
+    },
+    "why": {
+     "en": "It is necessary, so have to wear: We have to wear a uniform at our school.",
+     "ru": "Это необходимо, поэтому *have to wear*: *We have to wear a uniform at our school.*",
+     "uz": "Bu zarur, shuning uchun *have to wear*: *We have to wear a uniform at our school.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "have-to.must",
+    "difficulty": 1,
+    "stimulus": "I ___ my grandmother. It's her birthday today.",
+    "answer": "must phone",
+    "options": [
+     {
+      "text": "must to phone",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "text": "must phoning",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "Does the verb after must need anything in front of it?",
+     "ru": "Нужно ли что-нибудь перед глаголом после *must*?",
+     "uz": "*Must* dan keyingi feʼl oldida biror narsa kerakmi?"
+    },
+    "why": {
+     "en": "After must comes the first form, without to: I must phone my grandmother.",
+     "ru": "После *must* идёт первая форма, без *to*: *I must phone my grandmother.*",
+     "uz": "*Must* dan keyin birinchi shakl, *to* siz: *I must phone my grandmother.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "have-to.past",
+    "difficulty": 1,
+    "stimulus": "The lift was broken, so we ___ up the stairs.",
+    "answer": "had to walk",
+    "options": [
+     {
+      "text": "must walk",
+      "misconception": "en.mis.have-to.no-past"
+     },
+     {
+      "text": "have to walk",
+      "misconception": "en.mis.have-to.no-past"
+     },
+     {
+      "text": "had walk",
+      "misconception": "en.mis.have-to.no-to"
+     }
+    ],
+    "hint": {
+     "en": "When was it? Does must have a past form?",
+     "ru": "Когда это было? Есть ли у *must* прошедшее?",
+     "uz": "Bu qachon boʻlgan? *Must* ning oʻtgan zamoni bormi?"
+    },
+    "why": {
+     "en": "It was necessary in the past, so had to: The lift was broken, so we had to walk up the stairs.",
+     "ru": "Это было необходимо в прошлом, поэтому *had to*: *The lift was broken, so we had to walk up the stairs.*",
+     "uz": "Bu oʻtmishda zarur boʻlgan, shuning uchun *had to*: *The lift was broken, so we had to walk up the stairs.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "have-to.ask",
+    "difficulty": 1,
+    "stimulus": "___ on Saturdays?",
+    "answer": "Do you have to work",
+    "options": [
+     {
+      "text": "Have you work",
+      "misconception": "en.mis.have-to.no-do"
+     },
+     {
+      "text": "Do you have work",
+      "misconception": "en.mis.have-to.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Have to is an ordinary verb. What does it need in a question?",
+     "ru": "*Have to* — обычный глагол. Что ему нужно в вопросе?",
+     "uz": "*Have to* oddiy feʼl. Savolda unga nima kerak?"
+    },
+    "why": {
+     "en": "The question is built with do, does, did, and then have to: Do you have to work on Saturdays?",
+     "ru": "Вопрос строят *do, does, did*, а потом *have to*: *Do you have to work on Saturdays?*",
+     "uz": "Savolni *do, does, did* yasaydi, keyin *have to* keladi: *Do you have to work on Saturdays?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "have-to.ask",
+    "difficulty": 2,
+    "stimulus": "How much ___ for the visa last year?",
+    "answer": "did you have to pay",
+    "options": [
+     {
+      "text": "did you had to pay",
+      "misconception": "en.mis.have-to.no-past"
+     },
+     {
+      "text": "had you pay",
+      "misconception": "en.mis.have-to.no-do"
+     }
+    ],
+    "hint": {
+     "en": "Have to is an ordinary verb. What does it need in a question?",
+     "ru": "*Have to* — обычный глагол. Что ему нужно в вопросе?",
+     "uz": "*Have to* oddiy feʼl. Savolda unga nima kerak?"
+    },
+    "why": {
+     "en": "The question is built with do, does, did, and then have to: How much did you have to pay for the visa last year?",
+     "ru": "Вопрос строят *do, does, did*, а потом *have to*: *How much did you have to pay for the visa last year?*",
+     "uz": "Savolni *do, does, did* yasaydi, keyin *have to* keladi: *How much did you have to pay for the visa last year?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "have-to.form",
+    "difficulty": 1,
+    "stimulus": "Laylo can't come because she have to help her mother.",
+    "answer": "have to",
+    "options": [
+     {
+      "text": "Laylo",
+      "misconception": "en.mis.have-to.person"
+     },
+     {
+      "text": "her mother",
+      "misconception": "en.mis.have-to.person"
+     }
+    ],
+    "hint": {
+     "en": "Who has to do it: I, you, we, they or he, she, it?",
+     "ru": "Кто должен: *I, you, we, they* или *he, she, it*?",
+     "uz": "Kim majbur: *I, you, we, they* mi yoki *he, she, it* mi?"
+    },
+    "why": {
+     "en": "It is necessary, so has to: Laylo can't come because she has to help her mother.",
+     "ru": "Это необходимо, поэтому *has to*: *Laylo can't come because she has to help her mother.*",
+     "uz": "Bu zarur, shuning uchun *has to*: *Laylo can't come because she has to help her mother.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "have-to.must",
+    "difficulty": 1,
+    "stimulus": "You must to show your ticket at the door.",
+    "answer": "must to show",
+    "options": [
+     {
+      "text": "your ticket",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "text": "at the door",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "Does the verb after must need anything in front of it?",
+     "ru": "Нужно ли что-нибудь перед глаголом после *must*?",
+     "uz": "*Must* dan keyingi feʼl oldida biror narsa kerakmi?"
+    },
+    "why": {
+     "en": "After must comes the first form, without to: You must show your ticket at the door.",
+     "ru": "После *must* идёт первая форма, без *to*: *You must show your ticket at the door.*",
+     "uz": "*Must* dan keyin birinchi shakl, *to* siz: *You must show your ticket at the door.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "have-to.past",
+    "difficulty": 2,
+    "stimulus": "Last winter we must buy a new heater.",
+    "answer": "must buy",
+    "options": [
+     {
+      "text": "Last winter",
+      "misconception": "en.mis.have-to.no-past"
+     },
+     {
+      "text": "a new heater",
+      "misconception": "en.mis.have-to.no-past"
+     }
+    ],
+    "hint": {
+     "en": "When was it? Does must have a past form?",
+     "ru": "Когда это было? Есть ли у *must* прошедшее?",
+     "uz": "Bu qachon boʻlgan? *Must* ning oʻtgan zamoni bormi?"
+    },
+    "why": {
+     "en": "It was necessary in the past, so had to: Last winter we had to buy a new heater.",
+     "ru": "Это было необходимо в прошлом, поэтому *had to*: *Last winter we had to buy a new heater.*",
+     "uz": "Bu oʻtmishda zarur boʻlgan, shuning uchun *had to*: *Last winter we had to buy a new heater.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "have-to.ask",
+    "difficulty": 2,
+    "stimulus": "Does your father has to travel a lot for his job?",
+    "answer": "has to",
+    "options": [
+     {
+      "text": "your father",
+      "misconception": "en.mis.have-to.person"
+     },
+     {
+      "text": "for his job",
+      "misconception": "en.mis.have-to.person"
+     }
+    ],
+    "hint": {
+     "en": "Have to is an ordinary verb. What does it need in a question?",
+     "ru": "*Have to* — обычный глагол. Что ему нужно в вопросе?",
+     "uz": "*Have to* oddiy feʼl. Savolda unga nima kerak?"
+    },
+    "why": {
+     "en": "The question is built with do, does, did, and then have to: Does your father have to travel a lot for his job?",
+     "ru": "Вопрос строят *do, does, did*, а потом *have to*: *Does your father have to travel a lot for his job?*",
+     "uz": "Savolni *do, does, did* yasaydi, keyin *have to* keladi: *Does your father have to travel a lot for his job?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "have-to.form",
+    "difficulty": 1,
+    "stimulus": "I ___ (have to / go) now. My bus leaves in five minutes.",
+    "answer": "have to go",
+    "accepted": [
+     "have to go"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have go",
+      "misconception": "en.mis.have-to.no-to"
+     },
+     {
+      "pattern": "has to go",
+      "misconception": "en.mis.have-to.person"
+     }
+    ],
+    "hint": {
+     "en": "Who has to do it: I, you, we, they or he, she, it?",
+     "ru": "Кто должен: *I, you, we, they* или *he, she, it*?",
+     "uz": "Kim majbur: *I, you, we, they* mi yoki *he, she, it* mi?"
+    },
+    "why": {
+     "en": "It is necessary, so have to go: I have to go now.",
+     "ru": "Это необходимо, поэтому *have to go*: *I have to go now.*",
+     "uz": "Bu zarur, shuning uchun *have to go*: *I have to go now.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "have-to.form",
+    "difficulty": 1,
+    "stimulus": "Every driver ___ (have to / stop) at a red light.",
+    "answer": "has to stop",
+    "accepted": [
+     "has to stop"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have to stop",
+      "misconception": "en.mis.have-to.person"
+     },
+     {
+      "pattern": "has stop",
+      "misconception": "en.mis.have-to.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Who has to do it: I, you, we, they or he, she, it?",
+     "ru": "Кто должен: *I, you, we, they* или *he, she, it*?",
+     "uz": "Kim majbur: *I, you, we, they* mi yoki *he, she, it* mi?"
+    },
+    "why": {
+     "en": "It is necessary, so has to stop: Every driver has to stop at a red light.",
+     "ru": "Это необходимо, поэтому *has to stop*: *Every driver has to stop at a red light.*",
+     "uz": "Bu zarur, shuning uchun *has to stop*: *Every driver has to stop at a red light.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "have-to.form",
+    "difficulty": 2,
+    "stimulus": "Jasur ___ (have to / take) this medicine three times a day.",
+    "answer": "has to take",
+    "accepted": [
+     "has to take"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have to take",
+      "misconception": "en.mis.have-to.person"
+     },
+     {
+      "pattern": "has take",
+      "misconception": "en.mis.have-to.no-to"
+     }
+    ],
+    "hint": {
+     "en": "Who has to do it: I, you, we, they or he, she, it?",
+     "ru": "Кто должен: *I, you, we, they* или *he, she, it*?",
+     "uz": "Kim majbur: *I, you, we, they* mi yoki *he, she, it* mi?"
+    },
+    "why": {
+     "en": "It is necessary, so has to take: Jasur has to take this medicine three times a day.",
+     "ru": "Это необходимо, поэтому *has to take*: *Jasur has to take this medicine three times a day.*",
+     "uz": "Bu zarur, shuning uchun *has to take*: *Jasur has to take this medicine three times a day.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "have-to.must",
+    "difficulty": 1,
+    "stimulus": "It's a secret. You ___ (must / promise) not to tell anyone.",
+    "answer": "must promise",
+    "accepted": [
+     "must promise"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "must to promise",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "pattern": "must promises",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "Does the verb after must need anything in front of it?",
+     "ru": "Нужно ли что-нибудь перед глаголом после *must*?",
+     "uz": "*Must* dan keyingi feʼl oldida biror narsa kerakmi?"
+    },
+    "why": {
+     "en": "After must comes the first form, without to: You must promise not to tell anyone.",
+     "ru": "После *must* идёт первая форма, без *to*: *You must promise not to tell anyone.*",
+     "uz": "*Must* dan keyin birinchi shakl, *to* siz: *You must promise not to tell anyone.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "have-to.ask",
+    "difficulty": 1,
+    "stimulus": "___ (we / have to / learn) all these words for tomorrow? — Yes, all twenty.",
+    "answer": "Do we have to learn",
+    "accepted": [
+     "Do we have to learn"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Do we have learn",
+      "misconception": "en.mis.have-to.no-to"
+     },
+     {
+      "pattern": "We have to learn",
+      "misconception": "en.mis.have-to.no-do"
+     }
+    ],
+    "hint": {
+     "en": "Have to is an ordinary verb. What does it need in a question?",
+     "ru": "*Have to* — обычный глагол. Что ему нужно в вопросе?",
+     "uz": "*Have to* oddiy feʼl. Savolda unga nima kerak?"
+    },
+    "why": {
+     "en": "The question is built with do, does, did, and then have to: Do we have to learn all these words for tomorrow?",
+     "ru": "Вопрос строят *do, does, did*, а потом *have to*: *Do we have to learn all these words for tomorrow?*",
+     "uz": "Savolni *do, does, did* yasaydi, keyin *have to* keladi: *Do we have to learn all these words for tomorrow?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "have-to.ask",
+    "difficulty": 1,
+    "stimulus": "___ (Malika / have to / be) at work at eight every day? — No, only on Mondays.",
+    "answer": "Does Malika have to be",
+    "accepted": [
+     "Does Malika have to be"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "Does Malika has to be",
+      "misconception": "en.mis.have-to.person"
+     },
+     {
+      "pattern": "Do Malika have to be",
+      "misconception": "en.mis.have-to.person"
+     },
+     {
+      "pattern": "Malika has to be",
+      "misconception": "en.mis.have-to.no-do"
+     }
+    ],
+    "hint": {
+     "en": "Have to is an ordinary verb. What does it need in a question?",
+     "ru": "*Have to* — обычный глагол. Что ему нужно в вопросе?",
+     "uz": "*Have to* oddiy feʼl. Savolda unga nima kerak?"
+    },
+    "why": {
+     "en": "The question is built with do, does, did, and then have to: Does Malika have to be at work at eight every day?",
+     "ru": "Вопрос строят *do, does, did*, а потом *have to*: *Does Malika have to be at work at eight every day?*",
+     "uz": "Savolni *do, does, did* yasaydi, keyin *have to* keladi: *Does Malika have to be at work at eight every day?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "have-to.ask",
+    "difficulty": 2,
+    "stimulus": "Why ___ (you / have to / leave) so early last night?",
+    "answer": "did you have to leave",
+    "accepted": [
+     "did you have to leave"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "did you had to leave",
+      "misconception": "en.mis.have-to.no-past"
+     },
+     {
+      "pattern": "do you have to leave",
+      "misconception": "en.mis.have-to.no-past"
+     }
+    ],
+    "hint": {
+     "en": "Have to is an ordinary verb. What does it need in a question?",
+     "ru": "*Have to* — обычный глагол. Что ему нужно в вопросе?",
+     "uz": "*Have to* oddiy feʼl. Savolda unga nima kerak?"
+    },
+    "why": {
+     "en": "The question is built with do, does, did, and then have to: Why did you have to leave so early last night?",
+     "ru": "Вопрос строят *do, does, did*, а потом *have to*: *Why did you have to leave so early last night?*",
+     "uz": "Savolni *do, does, did* yasaydi, keyin *have to* keladi: *Why did you have to leave so early last night?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "have-to.past",
+    "difficulty": 1,
+    "stimulus": "There were no buses yesterday, so I ___ (have to / walk) home.",
+    "answer": "had to walk",
+    "accepted": [
+     "had to walk"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have to walk",
+      "misconception": "en.mis.have-to.no-past"
+     },
+     {
+      "pattern": "must walk",
+      "misconception": "en.mis.have-to.no-past"
+     },
+     {
+      "pattern": "had walk",
+      "misconception": "en.mis.have-to.no-to"
+     }
+    ],
+    "hint": {
+     "en": "When was it? Does must have a past form?",
+     "ru": "Когда это было? Есть ли у *must* прошедшее?",
+     "uz": "Bu qachon boʻlgan? *Must* ning oʻtgan zamoni bormi?"
+    },
+    "why": {
+     "en": "It was necessary in the past, so had to: There were no buses yesterday, so I had to walk home.",
+     "ru": "Это было необходимо в прошлом, поэтому *had to*: *There were no buses yesterday, so I had to walk home.*",
+     "uz": "Bu oʻtmishda zarur boʻlgan, shuning uchun *had to*: *There were no buses yesterday, so I had to walk home.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "have-to.past",
+    "difficulty": 1,
+    "stimulus": "My phone died last week, and I ___ (have to / buy) a new one.",
+    "answer": "had to buy",
+    "accepted": [
+     "had to buy"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "have to buy",
+      "misconception": "en.mis.have-to.no-past"
+     },
+     {
+      "pattern": "must buy",
+      "misconception": "en.mis.have-to.no-past"
+     },
+     {
+      "pattern": "had buy",
+      "misconception": "en.mis.have-to.no-to"
+     }
+    ],
+    "hint": {
+     "en": "When was it? Does must have a past form?",
+     "ru": "Когда это было? Есть ли у *must* прошедшее?",
+     "uz": "Bu qachon boʻlgan? *Must* ning oʻtgan zamoni bormi?"
+    },
+    "why": {
+     "en": "It was necessary in the past, so had to: My phone died last week, and I had to buy a new one.",
+     "ru": "Это было необходимо в прошлом, поэтому *had to*: *My phone died last week, and I had to buy a new one.*",
+     "uz": "Bu oʻtmishda zarur boʻlgan, shuning uchun *had to*: *My phone died last week, and I had to buy a new one.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "have-to.past",
+    "difficulty": 2,
+    "stimulus": "When my father was young, he ___ (have to / work) in the fields every summer.",
+    "answer": "had to work",
+    "accepted": [
+     "had to work"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "has to work",
+      "misconception": "en.mis.have-to.no-past"
+     },
+     {
+      "pattern": "must work",
+      "misconception": "en.mis.have-to.no-past"
+     },
+     {
+      "pattern": "had work",
+      "misconception": "en.mis.have-to.no-to"
+     }
+    ],
+    "hint": {
+     "en": "When was it? Does must have a past form?",
+     "ru": "Когда это было? Есть ли у *must* прошедшее?",
+     "uz": "Bu qachon boʻlgan? *Must* ning oʻtgan zamoni bormi?"
+    },
+    "why": {
+     "en": "It was necessary in the past, so had to: When my father was young, he had to work in the fields every summer.",
+     "ru": "Это было необходимо в прошлом, поэтому *had to*: *When my father was young, he had to work in the fields every summer.*",
+     "uz": "Bu oʻtmishda zarur boʻlgan, shuning uchun *had to*: *When my father was young, he had to work in the fields every summer.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.modal.mustnt-dont-have-to",
+  "group": "mustnt-dont-have-to",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.mustnt.for-no-need",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.45,
+     "ru": 0.5
+    },
+    "title": {
+     "en": "Mustn't instead of don't have to",
+     "ru": "Mustn't вместо don't have to",
+     "uz": "Don't have to oʻrnida mustn't"
+    },
+    "micro": {
+     "en": "*Mustn't* is a ban. If there is just no need, say *don't have to*.",
+     "ru": "*Mustn't* — это запрет. Если просто нет необходимости, говорим *don't have to*.",
+     "uz": "*Mustn't* — taqiq. Shunchaki shart boʻlmasa, *don't have to* deymiz."
+    },
+    "affects": [
+     "en.gram.modal.mustnt-dont-have-to"
+    ]
+   },
+   {
+    "id": "en.mis.mustnt.no-ban",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.4,
+     "ru": 0.4
+    },
+    "title": {
+     "en": "Don't have to instead of mustn't",
+     "ru": "Don't have to вместо mustn't",
+     "uz": "Mustn't oʻrnida don't have to"
+    },
+    "micro": {
+     "en": "*Don't have to* leaves a choice. Here there is no choice, so *mustn't*.",
+     "ru": "*Don't have to* оставляет выбор. Здесь выбора нет, поэтому *mustn't*.",
+     "uz": "*Don't have to* tanlov qoldiradi. Bu yerda tanlov yoʻq, shuning uchun *mustn't*."
+    },
+    "affects": [
+     "en.gram.modal.mustnt-dont-have-to"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "mustnt-dont-have-to.ban",
+    "difficulty": 1,
+    "stimulus": "You ___ this water. It isn't clean.",
+    "answer": "mustn't drink",
+    "options": [
+     {
+      "text": "don't have to drink",
+      "misconception": "en.mis.mustnt.no-ban"
+     },
+     {
+      "text": "mustn't to drink",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "What happens if somebody does it? Is there a choice?",
+     "ru": "Что будет, если это сделать? Есть ли выбор?",
+     "uz": "Shunday qilinsa nima boʻladi? Tanlov bormi?"
+    },
+    "why": {
+     "en": "There is no choice, it is a ban: You mustn't drink this water.",
+     "ru": "Выбора нет, это запрет: *You mustn't drink this water.*",
+     "uz": "Tanlov yoʻq, bu taqiq: *You mustn't drink this water.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "mustnt-dont-have-to.ban",
+    "difficulty": 1,
+    "stimulus": "Drivers ___ while they are driving.",
+    "answer": "mustn't sleep",
+    "options": [
+     {
+      "text": "don't have to sleep",
+      "misconception": "en.mis.mustnt.no-ban"
+     },
+     {
+      "text": "mustn't to sleep",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "What happens if somebody does it? Is there a choice?",
+     "ru": "Что будет, если это сделать? Есть ли выбор?",
+     "uz": "Shunday qilinsa nima boʻladi? Tanlov bormi?"
+    },
+    "why": {
+     "en": "There is no choice, it is a ban: Drivers mustn't sleep while they are driving.",
+     "ru": "Выбора нет, это запрет: *Drivers mustn't sleep while they are driving.*",
+     "uz": "Tanlov yoʻq, bu taqiq: *Drivers mustn't sleep while they are driving.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "mustnt-dont-have-to.free",
+    "difficulty": 1,
+    "stimulus": "The museum is free on Sundays. You ___ a ticket.",
+    "answer": "don't have to buy",
+    "options": [
+     {
+      "text": "mustn't buy",
+      "misconception": "en.mis.mustnt.for-no-need"
+     },
+     {
+      "text": "doesn't have to buy",
+      "misconception": "en.mis.have-to.person"
+     }
+    ],
+    "hint": {
+     "en": "Is it a ban, or is there just no need?",
+     "ru": "Это запрет или просто нет необходимости?",
+     "uz": "Bu taqiqmi yoki shunchaki hojat yoʻqmi?"
+    },
+    "why": {
+     "en": "There is no need, but it isn't a ban: You don't have to buy a ticket.",
+     "ru": "Необходимости нет, но это и не запрет: *You don't have to buy a ticket.*",
+     "uz": "Hojat yoʻq, lekin taqiq ham emas: *You don't have to buy a ticket.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "mustnt-dont-have-to.free",
+    "difficulty": 1,
+    "stimulus": "There's a lift, so you ___ up the stairs.",
+    "answer": "don't have to walk",
+    "options": [
+     {
+      "text": "mustn't walk",
+      "misconception": "en.mis.mustnt.for-no-need"
+     },
+     {
+      "text": "doesn't have to walk",
+      "misconception": "en.mis.have-to.person"
+     }
+    ],
+    "hint": {
+     "en": "Is it a ban, or is there just no need?",
+     "ru": "Это запрет или просто нет необходимости?",
+     "uz": "Bu taqiqmi yoki shunchaki hojat yoʻqmi?"
+    },
+    "why": {
+     "en": "There is no need, but it isn't a ban: There's a lift, so you don't have to walk up the stairs.",
+     "ru": "Необходимости нет, но это и не запрет: *There's a lift, so you don't have to walk up the stairs.*",
+     "uz": "Hojat yoʻq, lekin taqiq ham emas: *There's a lift, so you don't have to walk up the stairs.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "mustnt-dont-have-to.free",
+    "difficulty": 2,
+    "stimulus": "My brother works from home. He ___ early.",
+    "answer": "doesn't have to get up",
+    "options": [
+     {
+      "text": "mustn't get up",
+      "misconception": "en.mis.mustnt.for-no-need"
+     },
+     {
+      "text": "don't have to get up",
+      "misconception": "en.mis.have-to.person"
+     }
+    ],
+    "hint": {
+     "en": "Is it a ban, or is there just no need?",
+     "ru": "Это запрет или просто нет необходимости?",
+     "uz": "Bu taqiqmi yoki shunchaki hojat yoʻqmi?"
+    },
+    "why": {
+     "en": "There is no need, but it isn't a ban: He doesn't have to get up early.",
+     "ru": "Необходимости нет, но это и не запрет: *He doesn't have to get up early.*",
+     "uz": "Hojat yoʻq, lekin taqiq ham emas: *He doesn't have to get up early.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "mustnt-dont-have-to.ban",
+    "difficulty": 2,
+    "stimulus": "This is a hospital. You ___ any noise.",
+    "answer": "mustn't make",
+    "options": [
+     {
+      "text": "don't have to make",
+      "misconception": "en.mis.mustnt.no-ban"
+     },
+     {
+      "text": "mustn't to make",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "What happens if somebody does it? Is there a choice?",
+     "ru": "Что будет, если это сделать? Есть ли выбор?",
+     "uz": "Shunday qilinsa nima boʻladi? Tanlov bormi?"
+    },
+    "why": {
+     "en": "There is no choice, it is a ban: You mustn't make any noise.",
+     "ru": "Выбора нет, это запрет: *You mustn't make any noise.*",
+     "uz": "Tanlov yoʻq, bu taqiq: *You mustn't make any noise.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "mustnt-dont-have-to.ban",
+    "difficulty": 1,
+    "stimulus": "You mustn't to open this door. It's dangerous.",
+    "answer": "mustn't to open",
+    "options": [
+     {
+      "text": "this door",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "text": "dangerous",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "What happens if somebody does it? Is there a choice?",
+     "ru": "Что будет, если это сделать? Есть ли выбор?",
+     "uz": "Shunday qilinsa nima boʻladi? Tanlov bormi?"
+    },
+    "why": {
+     "en": "There is no choice, it is a ban: You mustn't open this door.",
+     "ru": "Выбора нет, это запрет: *You mustn't open this door.*",
+     "uz": "Tanlov yoʻq, bu taqiq: *You mustn't open this door.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "mustnt-dont-have-to.ban",
+    "difficulty": 2,
+    "stimulus": "The baby is asleep. We don't have to wake her!",
+    "answer": "don't have to",
+    "options": [
+     {
+      "text": "The baby",
+      "misconception": "en.mis.mustnt.no-ban"
+     },
+     {
+      "text": "wake her",
+      "misconception": "en.mis.mustnt.no-ban"
+     }
+    ],
+    "hint": {
+     "en": "What happens if somebody does it? Is there a choice?",
+     "ru": "Что будет, если это сделать? Есть ли выбор?",
+     "uz": "Shunday qilinsa nima boʻladi? Tanlov bormi?"
+    },
+    "why": {
+     "en": "There is no choice, it is a ban: We mustn't wake her!",
+     "ru": "Выбора нет, это запрет: *We mustn't wake her!*",
+     "uz": "Tanlov yoʻq, bu taqiq: *We mustn't wake her!*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "mustnt-dont-have-to.free",
+    "difficulty": 1,
+    "stimulus": "I've done the shopping, so you mustn't go to the shop.",
+    "answer": "mustn't go",
+    "options": [
+     {
+      "text": "the shopping",
+      "misconception": "en.mis.mustnt.for-no-need"
+     },
+     {
+      "text": "to the shop",
+      "misconception": "en.mis.mustnt.for-no-need"
+     }
+    ],
+    "hint": {
+     "en": "Is it a ban, or is there just no need?",
+     "ru": "Это запрет или просто нет необходимости?",
+     "uz": "Bu taqiqmi yoki shunchaki hojat yoʻqmi?"
+    },
+    "why": {
+     "en": "There is no need, but it isn't a ban: I've done the shopping, so you don't have to go to the shop.",
+     "ru": "Необходимости нет, но это и не запрет: *I've done the shopping, so you don't have to go to the shop.*",
+     "uz": "Hojat yoʻq, lekin taqiq ham emas: *I've done the shopping, so you don't have to go to the shop.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "mustnt-dont-have-to.free",
+    "difficulty": 2,
+    "stimulus": "Tomorrow is a holiday. Nodira don't have to work.",
+    "answer": "don't have to",
+    "options": [
+     {
+      "text": "Tomorrow",
+      "misconception": "en.mis.have-to.person"
+     },
+     {
+      "text": "a holiday",
+      "misconception": "en.mis.have-to.person"
+     }
+    ],
+    "hint": {
+     "en": "Is it a ban, or is there just no need?",
+     "ru": "Это запрет или просто нет необходимости?",
+     "uz": "Bu taqiqmi yoki shunchaki hojat yoʻqmi?"
+    },
+    "why": {
+     "en": "There is no need, but it isn't a ban: Nodira doesn't have to work.",
+     "ru": "Необходимости нет, но это и не запрет: *Nodira doesn't have to work.*",
+     "uz": "Hojat yoʻq, lekin taqiq ham emas: *Nodira doesn't have to work.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "mustnt-dont-have-to.ban",
+    "difficulty": 1,
+    "stimulus": "This plate is very hot. You ___ (mustn't / don't have to) touch it.",
+    "answer": "mustn't",
+    "accepted": [
+     "mustn't",
+     "must not"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "don't have to",
+      "misconception": "en.mis.mustnt.no-ban"
+     },
+     {
+      "pattern": "mustn't to",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "What happens if somebody does it? Is there a choice?",
+     "ru": "Что будет, если это сделать? Есть ли выбор?",
+     "uz": "Shunday qilinsa nima boʻladi? Tanlov bormi?"
+    },
+    "why": {
+     "en": "There is no choice, it is a ban: You mustn't touch it.",
+     "ru": "Выбора нет, это запрет: *You mustn't touch it.*",
+     "uz": "Tanlov yoʻq, bu taqiq: *You mustn't touch it.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "mustnt-dont-have-to.ban",
+    "difficulty": 1,
+    "stimulus": "These berries are dangerous. You ___ (mustn't / don't have to) eat them.",
+    "answer": "mustn't",
+    "accepted": [
+     "mustn't",
+     "must not"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "don't have to",
+      "misconception": "en.mis.mustnt.no-ban"
+     },
+     {
+      "pattern": "mustn't to",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "What happens if somebody does it? Is there a choice?",
+     "ru": "Что будет, если это сделать? Есть ли выбор?",
+     "uz": "Shunday qilinsa nima boʻladi? Tanlov bormi?"
+    },
+    "why": {
+     "en": "There is no choice, it is a ban: You mustn't eat them.",
+     "ru": "Выбора нет, это запрет: *You mustn't eat them.*",
+     "uz": "Tanlov yoʻq, bu taqiq: *You mustn't eat them.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "mustnt-dont-have-to.ban",
+    "difficulty": 1,
+    "stimulus": "It's a surprise party. We ___ (mustn't / don't have to) tell Aziz about it.",
+    "answer": "mustn't",
+    "accepted": [
+     "mustn't",
+     "must not"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "don't have to",
+      "misconception": "en.mis.mustnt.no-ban"
+     },
+     {
+      "pattern": "mustn't to",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "What happens if somebody does it? Is there a choice?",
+     "ru": "Что будет, если это сделать? Есть ли выбор?",
+     "uz": "Shunday qilinsa nima boʻladi? Tanlov bormi?"
+    },
+    "why": {
+     "en": "There is no choice, it is a ban: We mustn't tell Aziz about it.",
+     "ru": "Выбора нет, это запрет: *We mustn't tell Aziz about it.*",
+     "uz": "Tanlov yoʻq, bu taqiq: *We mustn't tell Aziz about it.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "mustnt-dont-have-to.ban",
+    "difficulty": 2,
+    "stimulus": "The last train leaves at ten, and there's no hotel here. We ___ (mustn't / don't have to) miss it.",
+    "answer": "mustn't",
+    "accepted": [
+     "mustn't",
+     "must not"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "don't have to",
+      "misconception": "en.mis.mustnt.no-ban"
+     },
+     {
+      "pattern": "mustn't to",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "What happens if somebody does it? Is there a choice?",
+     "ru": "Что будет, если это сделать? Есть ли выбор?",
+     "uz": "Shunday qilinsa nima boʻladi? Tanlov bormi?"
+    },
+    "why": {
+     "en": "There is no choice, it is a ban: We mustn't miss it.",
+     "ru": "Выбора нет, это запрет: *We mustn't miss it.*",
+     "uz": "Tanlov yoʻq, bu taqiq: *We mustn't miss it.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "mustnt-dont-have-to.ban",
+    "difficulty": 2,
+    "stimulus": "Passengers ___ (mustn't / don't have to) open the doors while the train is moving.",
+    "answer": "mustn't",
+    "accepted": [
+     "mustn't",
+     "must not"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "don't have to",
+      "misconception": "en.mis.mustnt.no-ban"
+     },
+     {
+      "pattern": "mustn't to",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "What happens if somebody does it? Is there a choice?",
+     "ru": "Что будет, если это сделать? Есть ли выбор?",
+     "uz": "Shunday qilinsa nima boʻladi? Tanlov bormi?"
+    },
+    "why": {
+     "en": "There is no choice, it is a ban: Passengers mustn't open the doors while the train is moving.",
+     "ru": "Выбора нет, это запрет: *Passengers mustn't open the doors while the train is moving.*",
+     "uz": "Tanlov yoʻq, bu taqiq: *Passengers mustn't open the doors while the train is moving.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "mustnt-dont-have-to.free",
+    "difficulty": 1,
+    "stimulus": "We have a lot of time. We ___ (mustn't / don't have to) hurry.",
+    "answer": "don't have to",
+    "accepted": [
+     "don't have to",
+     "do not have to"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "mustn't",
+      "misconception": "en.mis.mustnt.for-no-need"
+     },
+     {
+      "pattern": "doesn't have to",
+      "misconception": "en.mis.have-to.person"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it a ban, or is there just no need?",
+     "ru": "Это запрет или просто нет необходимости?",
+     "uz": "Bu taqiqmi yoki shunchaki hojat yoʻqmi?"
+    },
+    "why": {
+     "en": "There is no need, but it isn't a ban: We don't have to hurry.",
+     "ru": "Необходимости нет, но это и не запрет: *We don't have to hurry.*",
+     "uz": "Hojat yoʻq, lekin taqiq ham emas: *We don't have to hurry.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "mustnt-dont-have-to.free",
+    "difficulty": 1,
+    "stimulus": "You ___ (mustn't / don't have to) finish the soup if you aren't hungry.",
+    "answer": "don't have to",
+    "accepted": [
+     "don't have to",
+     "do not have to"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "mustn't",
+      "misconception": "en.mis.mustnt.for-no-need"
+     },
+     {
+      "pattern": "doesn't have to",
+      "misconception": "en.mis.have-to.person"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it a ban, or is there just no need?",
+     "ru": "Это запрет или просто нет необходимости?",
+     "uz": "Bu taqiqmi yoki shunchaki hojat yoʻqmi?"
+    },
+    "why": {
+     "en": "There is no need, but it isn't a ban: You don't have to finish the soup if you aren't hungry.",
+     "ru": "Необходимости нет, но это и не запрет: *You don't have to finish the soup if you aren't hungry.*",
+     "uz": "Hojat yoʻq, lekin taqiq ham emas: *You don't have to finish the soup if you aren't hungry.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "mustnt-dont-have-to.free",
+    "difficulty": 2,
+    "stimulus": "You ___ (mustn't / don't have to) bring any food. We have enough, but you can if you like.",
+    "answer": "don't have to",
+    "accepted": [
+     "don't have to",
+     "do not have to"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "mustn't",
+      "misconception": "en.mis.mustnt.for-no-need"
+     },
+     {
+      "pattern": "doesn't have to",
+      "misconception": "en.mis.have-to.person"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it a ban, or is there just no need?",
+     "ru": "Это запрет или просто нет необходимости?",
+     "uz": "Bu taqiqmi yoki shunchaki hojat yoʻqmi?"
+    },
+    "why": {
+     "en": "There is no need, but it isn't a ban: You don't have to bring any food.",
+     "ru": "Необходимости нет, но это и не запрет: *You don't have to bring any food.*",
+     "uz": "Hojat yoʻq, lekin taqiq ham emas: *You don't have to bring any food.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "mustnt-dont-have-to.free",
+    "difficulty": 2,
+    "stimulus": "It's a very informal party. You ___ (mustn't / don't have to) wear a tie.",
+    "answer": "don't have to",
+    "accepted": [
+     "don't have to",
+     "do not have to"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "mustn't",
+      "misconception": "en.mis.mustnt.for-no-need"
+     },
+     {
+      "pattern": "doesn't have to",
+      "misconception": "en.mis.have-to.person"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it a ban, or is there just no need?",
+     "ru": "Это запрет или просто нет необходимости?",
+     "uz": "Bu taqiqmi yoki shunchaki hojat yoʻqmi?"
+    },
+    "why": {
+     "en": "There is no need, but it isn't a ban: You don't have to wear a tie.",
+     "ru": "Необходимости нет, но это и не запрет: *You don't have to wear a tie.*",
+     "uz": "Hojat yoʻq, lekin taqiq ham emas: *You don't have to wear a tie.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "mustnt-dont-have-to.free",
+    "difficulty": 2,
+    "stimulus": "I'm at home all day. You ___ (mustn't / don't have to) phone me before you come.",
+    "answer": "don't have to",
+    "accepted": [
+     "don't have to",
+     "do not have to"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "mustn't",
+      "misconception": "en.mis.mustnt.for-no-need"
+     },
+     {
+      "pattern": "doesn't have to",
+      "misconception": "en.mis.have-to.person"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Is it a ban, or is there just no need?",
+     "ru": "Это запрет или просто нет необходимости?",
+     "uz": "Bu taqiqmi yoki shunchaki hojat yoʻqmi?"
+    },
+    "why": {
+     "en": "There is no need, but it isn't a ban: You don't have to phone me before you come.",
+     "ru": "Необходимости нет, но это и не запрет: *You don't have to phone me before you come.*",
+     "uz": "Hojat yoʻq, lekin taqiq ham emas: *You don't have to phone me before you come.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.modal.may-might",
+  "group": "may-might",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.may-might.maybe",
+    "origin": "spelling-based",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.35
+    },
+    "title": {
+     "en": "Maybe instead of may be",
+     "ru": "Maybe вместо may be",
+     "uz": "May be oʻrnida maybe"
+    },
+    "micro": {
+     "en": "*Maybe* stands at the beginning. Inside the sentence we need two words: *may be*.",
+     "ru": "*Maybe* стоит в начале. Внутри фразы нужны два слова: *may be*.",
+     "uz": "*Maybe* boshida turadi. Gap ichida ikkita soʻz kerak: *may be*."
+    },
+    "affects": [
+     "en.gram.modal.may-might"
+    ]
+   },
+   {
+    "id": "en.mis.may-might.can",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.45
+    },
+    "title": {
+     "en": "Can about something that will perhaps happen",
+     "ru": "Can о том, что, возможно, случится",
+     "uz": "Balki boʻladigan narsa haqida can"
+    },
+    "micro": {
+     "en": "*Can* says what is possible in general. About one case that we are not sure of: *may, might*.",
+     "ru": "*Can* говорит, что бывает вообще. Об одном случае, в котором мы не уверены, — *may, might*.",
+     "uz": "*Can* umuman boʻlib turadigan narsa haqida. Ishonchimiz komil boʻlmagan bitta holat uchun *may, might*."
+    },
+    "affects": [
+     "en.gram.modal.may-might"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "may-might.form",
+    "difficulty": 1,
+    "stimulus": "I don't know where Malika is. She ___ in the library.",
+    "answer": "might be",
+    "options": [
+     {
+      "text": "might is",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "text": "might to be",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "text": "can be",
+      "misconception": "en.mis.may-might.can"
+     }
+    ],
+    "hint": {
+     "en": "What follows might: the first form, to or an ending?",
+     "ru": "Что идёт после *might*: первая форма, *to* или окончание?",
+     "uz": "*Might* dan keyin nima keladi: birinchi shakl, *to* yoki qoʻshimcha?"
+    },
+    "why": {
+     "en": "After may and might comes the first form: She might be in the library.",
+     "ru": "После *may* и *might* идёт первая форма: *She might be in the library.*",
+     "uz": "*May* va *might* dan keyin birinchi shakl keladi: *She might be in the library.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "may-might.form",
+    "difficulty": 2,
+    "stimulus": "We're late. They ___ for us.",
+    "answer": "might not wait",
+    "options": [
+     {
+      "text": "might not to wait",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "text": "might not waits",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "What follows might: the first form, to or an ending?",
+     "ru": "Что идёт после *might*: первая форма, *to* или окончание?",
+     "uz": "*Might* dan keyin nima keladi: birinchi shakl, *to* yoki qoʻshimcha?"
+    },
+    "why": {
+     "en": "After may and might comes the first form: They might not wait for us.",
+     "ru": "После *may* и *might* идёт первая форма: *They might not wait for us.*",
+     "uz": "*May* va *might* dan keyin birinchi shakl keladi: *They might not wait for us.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "may-might.maybe",
+    "difficulty": 1,
+    "stimulus": "I'm not sure, but this ___ Aziz's jacket.",
+    "answer": "may be",
+    "options": [
+     {
+      "text": "maybe",
+      "misconception": "en.mis.may-might.maybe"
+     },
+     {
+      "text": "may is",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "text": "can be",
+      "misconception": "en.mis.may-might.can"
+     }
+    ],
+    "hint": {
+     "en": "One word or two? Where does it stand in the sentence?",
+     "ru": "Одно слово или два? Где оно стоит во фразе?",
+     "uz": "Bitta soʻzmi yoki ikkita? Gapda qayerda turibdi?"
+    },
+    "why": {
+     "en": "Maybe opens the sentence; before the rest of it we need may be: I'm not sure, but this may be Aziz's jacket.",
+     "ru": "*Maybe* открывает фразу, а внутри неё нужно *may be*: *I'm not sure, but this may be Aziz's jacket.*",
+     "uz": "*Maybe* gapni ochadi, ichida esa *may be* kerak: *I'm not sure, but this may be Aziz's jacket.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "may-might.maybe",
+    "difficulty": 2,
+    "stimulus": "___ they are at the station already.",
+    "answer": "Maybe",
+    "options": [
+     {
+      "text": "May be",
+      "misconception": "en.mis.may-might.maybe"
+     },
+     {
+      "text": "May",
+      "misconception": null
+     },
+     {
+      "text": "Might",
+      "misconception": "en.mis.may-might.maybe"
+     }
+    ],
+    "hint": {
+     "en": "One word or two? Where does it stand in the sentence?",
+     "ru": "Одно слово или два? Где оно стоит во фразе?",
+     "uz": "Bitta soʻzmi yoki ikkita? Gapda qayerda turibdi?"
+    },
+    "why": {
+     "en": "Maybe opens the sentence; before the rest of it we need may be: Maybe they are at the station already.",
+     "ru": "*Maybe* открывает фразу, а внутри неё нужно *may be*: *Maybe they are at the station already.*",
+     "uz": "*Maybe* gapni ochadi, ichida esa *may be* kerak: *Maybe they are at the station already.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "may-might.sure",
+    "difficulty": 1,
+    "stimulus": "Look at the sky. It ___ later today.",
+    "answer": "might rain",
+    "options": [
+     {
+      "text": "can rain",
+      "misconception": "en.mis.may-might.can"
+     },
+     {
+      "text": "might to rain",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "text": "might rains",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "Does the speaker know, or only think that it's possible?",
+     "ru": "Говорящий знает или только допускает?",
+     "uz": "Gapiruvchi biladimi yoki faqat ehtimol deyaptimi?"
+    },
+    "why": {
+     "en": "The speaker isn't sure about this one case: It might rain later today.",
+     "ru": "Говорящий не уверен в этом конкретном случае: *It might rain later today.*",
+     "uz": "Gapiruvchi shu bitta holatga ishonchi komil emas: *It might rain later today.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "may-might.sure",
+    "difficulty": 2,
+    "stimulus": "Don't wait for me. I ___ late tonight, I'm not sure yet.",
+    "answer": "may be",
+    "options": [
+     {
+      "text": "can be",
+      "misconception": "en.mis.may-might.can"
+     },
+     {
+      "text": "maybe",
+      "misconception": "en.mis.may-might.maybe"
+     },
+     {
+      "text": "may to be",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "Does the speaker know, or only think that it's possible?",
+     "ru": "Говорящий знает или только допускает?",
+     "uz": "Gapiruvchi biladimi yoki faqat ehtimol deyaptimi?"
+    },
+    "why": {
+     "en": "The speaker isn't sure about this one case: I may be late tonight, I'm not sure yet.",
+     "ru": "Говорящий не уверен в этом конкретном случае: *I may be late tonight, I'm not sure yet.*",
+     "uz": "Gapiruvchi shu bitta holatga ishonchi komil emas: *I may be late tonight, I'm not sure yet.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "may-might.form",
+    "difficulty": 1,
+    "stimulus": "Take some money. You might to need it.",
+    "answer": "might to need",
+    "options": [
+     {
+      "text": "Take",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "text": "some money",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "What follows might: the first form, to or an ending?",
+     "ru": "Что идёт после *might*: первая форма, *to* или окончание?",
+     "uz": "*Might* dan keyin nima keladi: birinchi shakl, *to* yoki qoʻshimcha?"
+    },
+    "why": {
+     "en": "After may and might comes the first form: You might need it.",
+     "ru": "После *may* и *might* идёт первая форма: *You might need it.*",
+     "uz": "*May* va *might* dan keyin birinchi shakl keladi: *You might need it.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "may-might.form",
+    "difficulty": 2,
+    "stimulus": "My cousin may comes to see us next week.",
+    "answer": "may comes",
+    "options": [
+     {
+      "text": "My cousin",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "text": "next week",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "What follows might: the first form, to or an ending?",
+     "ru": "Что идёт после *might*: первая форма, *to* или окончание?",
+     "uz": "*Might* dan keyin nima keladi: birinchi shakl, *to* yoki qoʻshimcha?"
+    },
+    "why": {
+     "en": "After may and might comes the first form: My cousin may come to see us next week.",
+     "ru": "После *may* и *might* идёт первая форма: *My cousin may come to see us next week.*",
+     "uz": "*May* va *might* dan keyin birinchi shakl keladi: *My cousin may come to see us next week.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "may-might.maybe",
+    "difficulty": 2,
+    "stimulus": "Call her after six. She maybe busy now.",
+    "answer": "maybe",
+    "options": [
+     {
+      "text": "Call her",
+      "misconception": "en.mis.may-might.maybe"
+     },
+     {
+      "text": "busy now",
+      "misconception": "en.mis.may-might.maybe"
+     }
+    ],
+    "hint": {
+     "en": "One word or two? Where does it stand in the sentence?",
+     "ru": "Одно слово или два? Где оно стоит во фразе?",
+     "uz": "Bitta soʻzmi yoki ikkita? Gapda qayerda turibdi?"
+    },
+    "why": {
+     "en": "Maybe opens the sentence; before the rest of it we need may be: She may be busy now.",
+     "ru": "*Maybe* открывает фразу, а внутри неё нужно *may be*: *She may be busy now.*",
+     "uz": "*Maybe* gapni ochadi, ichida esa *may be* kerak: *She may be busy now.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "may-might.sure",
+    "difficulty": 2,
+    "stimulus": "I don't know this man. He can be our new teacher.",
+    "answer": "can be",
+    "options": [
+     {
+      "text": "this man",
+      "misconception": "en.mis.may-might.can"
+     },
+     {
+      "text": "our new teacher",
+      "misconception": "en.mis.may-might.can"
+     }
+    ],
+    "hint": {
+     "en": "Does the speaker know, or only think that it's possible?",
+     "ru": "Говорящий знает или только допускает?",
+     "uz": "Gapiruvchi biladimi yoki faqat ehtimol deyaptimi?"
+    },
+    "why": {
+     "en": "The speaker isn't sure about this one case: He may be our new teacher.",
+     "ru": "Говорящий не уверен в этом конкретном случае: *He may be our new teacher.*",
+     "uz": "Gapiruvchi shu bitta holatga ishonchi komil emas: *He may be our new teacher.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "may-might.form",
+    "difficulty": 1,
+    "stimulus": "I haven't decided yet. I ___ (might / stay) at home this summer.",
+    "answer": "might stay",
+    "accepted": [
+     "might stay",
+     "may stay"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "might to stay",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "pattern": "can stay",
+      "misconception": "en.mis.may-might.can"
+     }
+    ],
+    "hint": {
+     "en": "What follows might: the first form, to or an ending?",
+     "ru": "Что идёт после *might*: первая форма, *to* или окончание?",
+     "uz": "*Might* dan keyin nima keladi: birinchi shakl, *to* yoki qoʻshimcha?"
+    },
+    "why": {
+     "en": "After may and might comes the first form: I might stay at home this summer.",
+     "ru": "После *may* и *might* идёт первая форма: *I might stay at home this summer.*",
+     "uz": "*May* va *might* dan keyin birinchi shakl keladi: *I might stay at home this summer.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "may-might.form",
+    "difficulty": 1,
+    "stimulus": "Be careful with that dog. It ___ (might / bite).",
+    "answer": "might bite",
+    "accepted": [
+     "might bite",
+     "may bite"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "might to bite",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "pattern": "might bites",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "What follows might: the first form, to or an ending?",
+     "ru": "Что идёт после *might*: первая форма, *to* или окончание?",
+     "uz": "*Might* dan keyin nima keladi: birinchi shakl, *to* yoki qoʻshimcha?"
+    },
+    "why": {
+     "en": "After may and might comes the first form: It might bite.",
+     "ru": "После *may* и *might* идёт первая форма: *It might bite.*",
+     "uz": "*May* va *might* dan keyin birinchi shakl keladi: *It might bite.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "may-might.form",
+    "difficulty": 1,
+    "stimulus": "Laylo ___ (may / not / know) the answer. Ask Timur too.",
+    "answer": "may not know",
+    "accepted": [
+     "may not know",
+     "might not know"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "may not knows",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "pattern": "may not to know",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "What follows might: the first form, to or an ending?",
+     "ru": "Что идёт после *might*: первая форма, *to* или окончание?",
+     "uz": "*Might* dan keyin nima keladi: birinchi shakl, *to* yoki qoʻshimcha?"
+    },
+    "why": {
+     "en": "After may and might comes the first form: Laylo may not know the answer.",
+     "ru": "После *may* и *might* идёт первая форма: *Laylo may not know the answer.*",
+     "uz": "*May* va *might* dan keyin birinchi shakl keladi: *Laylo may not know the answer.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "may-might.form",
+    "difficulty": 2,
+    "stimulus": "Write down the number. You ___ (might / forget) it.",
+    "answer": "might forget",
+    "accepted": [
+     "might forget",
+     "may forget"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "might to forget",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "pattern": "can forget",
+      "misconception": "en.mis.may-might.can"
+     }
+    ],
+    "hint": {
+     "en": "What follows might: the first form, to or an ending?",
+     "ru": "Что идёт после *might*: первая форма, *to* или окончание?",
+     "uz": "*Might* dan keyin nima keladi: birinchi shakl, *to* yoki qoʻshimcha?"
+    },
+    "why": {
+     "en": "After may and might comes the first form: You might forget it.",
+     "ru": "После *may* и *might* идёт первая форма: *You might forget it.*",
+     "uz": "*May* va *might* dan keyin birinchi shakl keladi: *You might forget it.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "may-might.form",
+    "difficulty": 2,
+    "stimulus": "Sardor ___ (might / have) a map. Let's ask him.",
+    "answer": "might have",
+    "accepted": [
+     "might have",
+     "may have"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "might has",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "pattern": "might to have",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "pattern": "can have",
+      "misconception": "en.mis.may-might.can"
+     }
+    ],
+    "hint": {
+     "en": "What follows might: the first form, to or an ending?",
+     "ru": "Что идёт после *might*: первая форма, *to* или окончание?",
+     "uz": "*Might* dan keyin nima keladi: birinchi shakl, *to* yoki qoʻshimcha?"
+    },
+    "why": {
+     "en": "After may and might comes the first form: Sardor might have a map.",
+     "ru": "После *may* и *might* идёт первая форма: *Sardor might have a map.*",
+     "uz": "*May* va *might* dan keyin birinchi shakl keladi: *Sardor might have a map.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "may-might.sure",
+    "difficulty": 1,
+    "stimulus": "It's only an idea, but we ___ (might / go) to Khiva in spring.",
+    "answer": "might go",
+    "accepted": [
+     "might go",
+     "may go"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "might to go",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "pattern": "can go",
+      "misconception": "en.mis.may-might.can"
+     }
+    ],
+    "hint": {
+     "en": "Does the speaker know, or only think that it's possible?",
+     "ru": "Говорящий знает или только допускает?",
+     "uz": "Gapiruvchi biladimi yoki faqat ehtimol deyaptimi?"
+    },
+    "why": {
+     "en": "The speaker isn't sure about this one case: It's only an idea, but we might go to Khiva in spring.",
+     "ru": "Говорящий не уверен в этом конкретном случае: *It's only an idea, but we might go to Khiva in spring.*",
+     "uz": "Gapiruvchi shu bitta holatga ishonchi komil emas: *It's only an idea, but we might go to Khiva in spring.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "may-might.sure",
+    "difficulty": 2,
+    "stimulus": "Don't phone now. The baby ___ (may / be) asleep.",
+    "answer": "may be",
+    "accepted": [
+     "may be",
+     "might be"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "maybe",
+      "misconception": "en.mis.may-might.maybe"
+     },
+     {
+      "pattern": "may is",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "pattern": "can be",
+      "misconception": "en.mis.may-might.can"
+     }
+    ],
+    "hint": {
+     "en": "Does the speaker know, or only think that it's possible?",
+     "ru": "Говорящий знает или только допускает?",
+     "uz": "Gapiruvchi biladimi yoki faqat ehtimol deyaptimi?"
+    },
+    "why": {
+     "en": "The speaker isn't sure about this one case: The baby may be asleep.",
+     "ru": "Говорящий не уверен в этом конкретном случае: *The baby may be asleep.*",
+     "uz": "Gapiruvchi shu bitta holatga ishonchi komil emas: *The baby may be asleep.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "may-might.sure",
+    "difficulty": 2,
+    "stimulus": "I ___ (might / not / be) at work tomorrow. I don't feel well.",
+    "answer": "might not be",
+    "accepted": [
+     "might not be",
+     "may not be"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "might not to be",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "pattern": "can not be",
+      "misconception": "en.mis.may-might.can"
+     }
+    ],
+    "hint": {
+     "en": "Does the speaker know, or only think that it's possible?",
+     "ru": "Говорящий знает или только допускает?",
+     "uz": "Gapiruvchi biladimi yoki faqat ehtimol deyaptimi?"
+    },
+    "why": {
+     "en": "The speaker isn't sure about this one case: I might not be at work tomorrow.",
+     "ru": "Говорящий не уверен в этом конкретном случае: *I might not be at work tomorrow.*",
+     "uz": "Gapiruvchi shu bitta holatga ishonchi komil emas: *I might not be at work tomorrow.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "may-might.maybe",
+    "difficulty": 1,
+    "stimulus": "Where are my keys? — They ___ (may / be) in your coat.",
+    "answer": "may be",
+    "accepted": [
+     "may be",
+     "might be"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "maybe",
+      "misconception": "en.mis.may-might.maybe"
+     },
+     {
+      "pattern": "may are",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "pattern": "can be",
+      "misconception": "en.mis.may-might.can"
+     }
+    ],
+    "hint": {
+     "en": "One word or two? Where does it stand in the sentence?",
+     "ru": "Одно слово или два? Где оно стоит во фразе?",
+     "uz": "Bitta soʻzmi yoki ikkita? Gapda qayerda turibdi?"
+    },
+    "why": {
+     "en": "Maybe opens the sentence; before the rest of it we need may be: They may be in your coat.",
+     "ru": "*Maybe* открывает фразу, а внутри неё нужно *may be*: *They may be in your coat.*",
+     "uz": "*Maybe* gapni ochadi, ichida esa *may be* kerak: *They may be in your coat.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "may-might.maybe",
+    "difficulty": 2,
+    "stimulus": "Try this shop. It ___ (may / be) cheaper than the other one.",
+    "answer": "may be",
+    "accepted": [
+     "may be",
+     "might be"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "maybe",
+      "misconception": "en.mis.may-might.maybe"
+     },
+     {
+      "pattern": "may is",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "pattern": "can be",
+      "misconception": "en.mis.may-might.can"
+     }
+    ],
+    "hint": {
+     "en": "One word or two? Where does it stand in the sentence?",
+     "ru": "Одно слово или два? Где оно стоит во фразе?",
+     "uz": "Bitta soʻzmi yoki ikkita? Gapda qayerda turibdi?"
+    },
+    "why": {
+     "en": "Maybe opens the sentence; before the rest of it we need may be: It may be cheaper than the other one.",
+     "ru": "*Maybe* открывает фразу, а внутри неё нужно *may be*: *It may be cheaper than the other one.*",
+     "uz": "*Maybe* gapni ochadi, ichida esa *may be* kerak: *It may be cheaper than the other one.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.modal.must-cant",
+  "group": "must-cant",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.must-cant.reversed",
+    "origin": "form-confusion",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "The conclusion is the opposite",
+     "ru": "Вывод обратный",
+     "uz": "Xulosa teskari"
+    },
+    "micro": {
+     "en": "*Must be*: the facts say yes. *Can't be*: the facts say no.",
+     "ru": "*Must be* — факты говорят «да», *can't be* — факты говорят «нет».",
+     "uz": "*Must be* — dalillar «ha» deydi, *can't be* — «yoʻq» deydi."
+    },
+    "affects": [
+     "en.gram.modal.must-cant"
+    ]
+   },
+   {
+    "id": "en.mis.must-cant.no-be",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.35,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "No be after must",
+     "ru": "Нет be после must",
+     "uz": "Must dan keyin be yoʻq"
+    },
+    "micro": {
+     "en": "*Tired, at home, a doctor* need a verb: *must **be** tired*.",
+     "ru": "Словам *tired, at home, a doctor* нужен глагол: *must **be** tired*.",
+     "uz": "*Tired, at home, a doctor* ga feʼl kerak: *must **be** tired*."
+    },
+    "affects": [
+     "en.gram.modal.must-cant"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "must-cant.sure",
+    "difficulty": 1,
+    "stimulus": "Aziz speaks six languages. He ___ very clever.",
+    "answer": "must be",
+    "options": [
+     {
+      "text": "can't be",
+      "misconception": "en.mis.must-cant.reversed"
+     },
+     {
+      "text": "must",
+      "misconception": "en.mis.must-cant.no-be"
+     },
+     {
+      "text": "must to be",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "What do the facts say: surely yes or surely no?",
+     "ru": "Что говорят факты: наверняка да или наверняка нет?",
+     "uz": "Dalillar nima deydi: aniq hami yoki aniq yoʻqmi?"
+    },
+    "why": {
+     "en": "The facts lead to one conclusion: He must be very clever.",
+     "ru": "Факты ведут к одному выводу: *He must be very clever.*",
+     "uz": "Dalillar bitta xulosaga olib boradi: *He must be very clever.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "must-cant.sure",
+    "difficulty": 1,
+    "stimulus": "You've just had a big lunch. You ___ hungry!",
+    "answer": "can't be",
+    "options": [
+     {
+      "text": "must be",
+      "misconception": "en.mis.must-cant.reversed"
+     },
+     {
+      "text": "can't",
+      "misconception": "en.mis.must-cant.no-be"
+     },
+     {
+      "text": "can't to be",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "What do the facts say: surely yes or surely no?",
+     "ru": "Что говорят факты: наверняка да или наверняка нет?",
+     "uz": "Dalillar nima deydi: aniq hami yoki aniq yoʻqmi?"
+    },
+    "why": {
+     "en": "The facts lead to one conclusion: You can't be hungry!",
+     "ru": "Факты ведут к одному выводу: *You can't be hungry!*",
+     "uz": "Dalillar bitta xulosaga olib boradi: *You can't be hungry!*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "must-cant.sure",
+    "difficulty": 2,
+    "stimulus": "All their lights are off, and the car isn't there. They ___ at home.",
+    "answer": "can't be",
+    "options": [
+     {
+      "text": "must be",
+      "misconception": "en.mis.must-cant.reversed"
+     },
+     {
+      "text": "can't",
+      "misconception": "en.mis.must-cant.no-be"
+     },
+     {
+      "text": "can't are",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "What do the facts say: surely yes or surely no?",
+     "ru": "Что говорят факты: наверняка да или наверняка нет?",
+     "uz": "Dalillar nima deydi: aniq hami yoki aniq yoʻqmi?"
+    },
+    "why": {
+     "en": "The facts lead to one conclusion: They can't be at home.",
+     "ru": "Факты ведут к одному выводу: *They can't be at home.*",
+     "uz": "Dalillar bitta xulosaga olib boradi: *They can't be at home.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "must-cant.sure",
+    "difficulty": 2,
+    "stimulus": "The restaurant is always full. The food ___ good.",
+    "answer": "must be",
+    "options": [
+     {
+      "text": "can't be",
+      "misconception": "en.mis.must-cant.reversed"
+     },
+     {
+      "text": "must",
+      "misconception": "en.mis.must-cant.no-be"
+     },
+     {
+      "text": "must is",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "What do the facts say: surely yes or surely no?",
+     "ru": "Что говорят факты: наверняка да или наверняка нет?",
+     "uz": "Dalillar nima deydi: aniq hami yoki aniq yoʻqmi?"
+    },
+    "why": {
+     "en": "The facts lead to one conclusion: The food must be good.",
+     "ru": "Факты ведут к одному выводу: *The food must be good.*",
+     "uz": "Dalillar bitta xulosaga olib boradi: *The food must be good.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "must-cant.form",
+    "difficulty": 1,
+    "stimulus": "You've worked for twelve hours. You ___ tired.",
+    "answer": "must be",
+    "options": [
+     {
+      "text": "must",
+      "misconception": "en.mis.must-cant.no-be"
+     },
+     {
+      "text": "must are",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "text": "must to be",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "There is a conclusion with must or can't. Which verb form comes next, and is there a verb at all?",
+     "ru": "Это вывод с *must* или *can't*. Какая форма глагола идёт дальше, и есть ли вообще глагол?",
+     "uz": "Bu *must* yoki *can't* li xulosa. Keyin feʼlning qaysi shakli keladi va feʼl umuman bormi?"
+    },
+    "why": {
+     "en": "After must and can't there is always a verb in its first form: You must be tired.",
+     "ru": "После *must* и *can't* всегда есть глагол в первой форме: *You must be tired.*",
+     "uz": "*Must* va *can't* dan keyin doim birinchi shakldagi feʼl bor: *You must be tired.*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "must-cant.form",
+    "difficulty": 2,
+    "stimulus": "Nobody answers. I think we ___ the wrong number.",
+    "answer": "must have",
+    "options": [
+     {
+      "text": "must to have",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "text": "must has",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "There is a conclusion with must or can't. Which verb form comes next, and is there a verb at all?",
+     "ru": "Это вывод с *must* или *can't*. Какая форма глагола идёт дальше, и есть ли вообще глагол?",
+     "uz": "Bu *must* yoki *can't* li xulosa. Keyin feʼlning qaysi shakli keladi va feʼl umuman bormi?"
+    },
+    "why": {
+     "en": "After must and can't there is always a verb in its first form: I think we must have the wrong number.",
+     "ru": "После *must* и *can't* всегда есть глагол в первой форме: *I think we must have the wrong number.*",
+     "uz": "*Must* va *can't* dan keyin doim birinchi shakldagi feʼl bor: *I think we must have the wrong number.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "must-cant.form",
+    "difficulty": 1,
+    "stimulus": "That boy looks like Timur. He must his brother.",
+    "answer": "must",
+    "options": [
+     {
+      "text": "That boy",
+      "misconception": "en.mis.must-cant.no-be"
+     },
+     {
+      "text": "his brother",
+      "misconception": "en.mis.must-cant.no-be"
+     }
+    ],
+    "hint": {
+     "en": "There is a conclusion with must or can't. Which verb form comes next, and is there a verb at all?",
+     "ru": "Это вывод с *must* или *can't*. Какая форма глагола идёт дальше, и есть ли вообще глагол?",
+     "uz": "Bu *must* yoki *can't* li xulosa. Keyin feʼlning qaysi shakli keladi va feʼl umuman bormi?"
+    },
+    "why": {
+     "en": "After must and can't there is always a verb in its first form: He must be his brother.",
+     "ru": "После *must* и *can't* всегда есть глагол в первой форме: *He must be his brother.*",
+     "uz": "*Must* va *can't* dan keyin doim birinchi shakldagi feʼl bor: *He must be his brother.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "must-cant.form",
+    "difficulty": 1,
+    "stimulus": "Her hands are blue. She must to be cold.",
+    "answer": "must to be",
+    "options": [
+     {
+      "text": "Her hands",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "text": "cold",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "There is a conclusion with must or can't. Which verb form comes next, and is there a verb at all?",
+     "ru": "Это вывод с *must* или *can't*. Какая форма глагола идёт дальше, и есть ли вообще глагол?",
+     "uz": "Bu *must* yoki *can't* li xulosa. Keyin feʼlning qaysi shakli keladi va feʼl umuman bormi?"
+    },
+    "why": {
+     "en": "After must and can't there is always a verb in its first form: She must be cold.",
+     "ru": "После *must* и *can't* всегда есть глагол в первой форме: *She must be cold.*",
+     "uz": "*Must* va *can't* dan keyin doim birinchi shakldagi feʼl bor: *She must be cold.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "must-cant.form",
+    "difficulty": 2,
+    "stimulus": "Look at his five cars. He must has a lot of money.",
+    "answer": "must has",
+    "options": [
+     {
+      "text": "five cars",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "text": "a lot of money",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "There is a conclusion with must or can't. Which verb form comes next, and is there a verb at all?",
+     "ru": "Это вывод с *must* или *can't*. Какая форма глагола идёт дальше, и есть ли вообще глагол?",
+     "uz": "Bu *must* yoki *can't* li xulosa. Keyin feʼlning qaysi shakli keladi va feʼl umuman bormi?"
+    },
+    "why": {
+     "en": "After must and can't there is always a verb in its first form: He must have a lot of money.",
+     "ru": "После *must* и *can't* всегда есть глагол в первой форме: *He must have a lot of money.*",
+     "uz": "*Must* va *can't* dan keyin doim birinchi shakldagi feʼl bor: *He must have a lot of money.*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "must-cant.sure",
+    "difficulty": 2,
+    "stimulus": "Laylo is in Paris this week. That woman must be Laylo!",
+    "answer": "must be",
+    "options": [
+     {
+      "text": "in Paris",
+      "misconception": "en.mis.must-cant.reversed"
+     },
+     {
+      "text": "That woman",
+      "misconception": "en.mis.must-cant.reversed"
+     }
+    ],
+    "hint": {
+     "en": "What do the facts say: surely yes or surely no?",
+     "ru": "Что говорят факты: наверняка да или наверняка нет?",
+     "uz": "Dalillar nima deydi: aniq hami yoki aniq yoʻqmi?"
+    },
+    "why": {
+     "en": "The facts lead to one conclusion: That woman can't be Laylo!",
+     "ru": "Факты ведут к одному выводу: *That woman can't be Laylo!*",
+     "uz": "Dalillar bitta xulosaga olib boradi: *That woman can't be Laylo!*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "must-cant.sure",
+    "difficulty": 1,
+    "stimulus": "It's three in the morning! It ___ (must / can't) be the postman.",
+    "answer": "can't",
+    "accepted": [
+     "can't",
+     "cannot"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "must",
+      "misconception": "en.mis.must-cant.reversed"
+     },
+     {
+      "pattern": "can't to",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "What do the facts say: surely yes or surely no?",
+     "ru": "Что говорят факты: наверняка да или наверняка нет?",
+     "uz": "Dalillar nima deydi: aniq hami yoki aniq yoʻqmi?"
+    },
+    "why": {
+     "en": "The facts lead to one conclusion: It can't be the postman.",
+     "ru": "Факты ведут к одному выводу: *It can't be the postman.*",
+     "uz": "Dalillar bitta xulosaga olib boradi: *It can't be the postman.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "must-cant.sure",
+    "difficulty": 1,
+    "stimulus": "There's snow on the mountains. It ___ (must / can't) be cold up there.",
+    "answer": "must",
+    "accepted": [
+     "must"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "can't",
+      "misconception": "en.mis.must-cant.reversed"
+     },
+     {
+      "pattern": "must to",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "What do the facts say: surely yes or surely no?",
+     "ru": "Что говорят факты: наверняка да или наверняка нет?",
+     "uz": "Dalillar nima deydi: aniq hami yoki aniq yoʻqmi?"
+    },
+    "why": {
+     "en": "The facts lead to one conclusion: It must be cold up there.",
+     "ru": "Факты ведут к одному выводу: *It must be cold up there.*",
+     "uz": "Dalillar bitta xulosaga olib boradi: *It must be cold up there.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "must-cant.sure",
+    "difficulty": 1,
+    "stimulus": "This bag is as light as a feather. It ___ (must / can't) be full of books.",
+    "answer": "can't",
+    "accepted": [
+     "can't",
+     "cannot"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "must",
+      "misconception": "en.mis.must-cant.reversed"
+     },
+     {
+      "pattern": "can't to",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "What do the facts say: surely yes or surely no?",
+     "ru": "Что говорят факты: наверняка да или наверняка нет?",
+     "uz": "Dalillar nima deydi: aniq hami yoki aniq yoʻqmi?"
+    },
+    "why": {
+     "en": "The facts lead to one conclusion: It can't be full of books.",
+     "ru": "Факты ведут к одному выводу: *It can't be full of books.*",
+     "uz": "Dalillar bitta xulosaga olib boradi: *It can't be full of books.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "must-cant.sure",
+    "difficulty": 2,
+    "stimulus": "You've lived here for thirty years. You ___ (must / can't) know everybody.",
+    "answer": "must",
+    "accepted": [
+     "must"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "can't",
+      "misconception": "en.mis.must-cant.reversed"
+     },
+     {
+      "pattern": "must to",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "What do the facts say: surely yes or surely no?",
+     "ru": "Что говорят факты: наверняка да или наверняка нет?",
+     "uz": "Dalillar nima deydi: aniq hami yoki aniq yoʻqmi?"
+    },
+    "why": {
+     "en": "The facts lead to one conclusion: You must know everybody.",
+     "ru": "Факты ведут к одному выводу: *You must know everybody.*",
+     "uz": "Dalillar bitta xulosaga olib boradi: *You must know everybody.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "must-cant.sure",
+    "difficulty": 2,
+    "stimulus": "They met yesterday for the first time. They ___ (must / can't) be old friends.",
+    "answer": "can't",
+    "accepted": [
+     "can't",
+     "cannot"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "must",
+      "misconception": "en.mis.must-cant.reversed"
+     },
+     {
+      "pattern": "can't to",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "What do the facts say: surely yes or surely no?",
+     "ru": "Что говорят факты: наверняка да или наверняка нет?",
+     "uz": "Dalillar nima deydi: aniq hami yoki aniq yoʻqmi?"
+    },
+    "why": {
+     "en": "The facts lead to one conclusion: They can't be old friends.",
+     "ru": "Факты ведут к одному выводу: *They can't be old friends.*",
+     "uz": "Dalillar bitta xulosaga olib boradi: *They can't be old friends.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "must-cant.form",
+    "difficulty": 1,
+    "stimulus": "You've read this book five times. You ___ (must / love) it.",
+    "answer": "must love",
+    "accepted": [
+     "must love"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "must to love",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "pattern": "must loves",
+      "misconception": "en.mis.modal.extra-ending"
+     }
+    ],
+    "hint": {
+     "en": "There is a conclusion with must or can't. Which verb form comes next, and is there a verb at all?",
+     "ru": "Это вывод с *must* или *can't*. Какая форма глагола идёт дальше, и есть ли вообще глагол?",
+     "uz": "Bu *must* yoki *can't* li xulosa. Keyin feʼlning qaysi shakli keladi va feʼl umuman bormi?"
+    },
+    "why": {
+     "en": "After must and can't there is always a verb in its first form: You must love it.",
+     "ru": "После *must* и *can't* всегда есть глагол в первой форме: *You must love it.*",
+     "uz": "*Must* va *can't* dan keyin doim birinchi shakldagi feʼl bor: *You must love it.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "must-cant.form",
+    "difficulty": 1,
+    "stimulus": "She has a stethoscope. She ___ (must / be) a doctor.",
+    "answer": "must be",
+    "accepted": [
+     "must be"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "must",
+      "misconception": "en.mis.must-cant.no-be"
+     },
+     {
+      "pattern": "must is",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "pattern": "must to be",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "There is a conclusion with must or can't. Which verb form comes next, and is there a verb at all?",
+     "ru": "Это вывод с *must* или *can't*. Какая форма глагола идёт дальше, и есть ли вообще глагол?",
+     "uz": "Bu *must* yoki *can't* li xulosa. Keyin feʼlning qaysi shakli keladi va feʼl umuman bormi?"
+    },
+    "why": {
+     "en": "After must and can't there is always a verb in its first form: She must be a doctor.",
+     "ru": "После *must* и *can't* всегда есть глагол в первой форме: *She must be a doctor.*",
+     "uz": "*Must* va *can't* dan keyin doim birinchi shakldagi feʼl bor: *She must be a doctor.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "must-cant.form",
+    "difficulty": 1,
+    "stimulus": "My keys aren't in my bag, so they ___ (must / be) in the car.",
+    "answer": "must be",
+    "accepted": [
+     "must be"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "must",
+      "misconception": "en.mis.must-cant.no-be"
+     },
+     {
+      "pattern": "must are",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "pattern": "must to be",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "There is a conclusion with must or can't. Which verb form comes next, and is there a verb at all?",
+     "ru": "Это вывод с *must* или *can't*. Какая форма глагола идёт дальше, и есть ли вообще глагол?",
+     "uz": "Bu *must* yoki *can't* li xulosa. Keyin feʼlning qaysi shakli keladi va feʼl umuman bormi?"
+    },
+    "why": {
+     "en": "After must and can't there is always a verb in its first form: My keys aren't in my bag, so they must be in the car.",
+     "ru": "После *must* и *can't* всегда есть глагол в первой форме: *My keys aren't in my bag, so they must be in the car.*",
+     "uz": "*Must* va *can't* dan keyin doim birinchi shakldagi feʼl bor: *My keys aren't in my bag, so they must be in the car.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "must-cant.form",
+    "difficulty": 2,
+    "stimulus": "Sardor's face is red. He ___ (must / feel) hot.",
+    "answer": "must feel",
+    "accepted": [
+     "must feel"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "must feels",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "pattern": "must to feel",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "There is a conclusion with must or can't. Which verb form comes next, and is there a verb at all?",
+     "ru": "Это вывод с *must* или *can't*. Какая форма глагола идёт дальше, и есть ли вообще глагол?",
+     "uz": "Bu *must* yoki *can't* li xulosa. Keyin feʼlning qaysi shakli keladi va feʼl umuman bormi?"
+    },
+    "why": {
+     "en": "After must and can't there is always a verb in its first form: He must feel hot.",
+     "ru": "После *must* и *can't* всегда есть глагол в первой форме: *He must feel hot.*",
+     "uz": "*Must* va *can't* dan keyin doim birinchi shakldagi feʼl bor: *He must feel hot.*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "must-cant.form",
+    "difficulty": 2,
+    "stimulus": "A new laptop for ten dollars? That ___ (can't / be) true.",
+    "answer": "can't be",
+    "accepted": [
+     "can't be",
+     "cannot be"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "can't",
+      "misconception": "en.mis.must-cant.no-be"
+     },
+     {
+      "pattern": "can't is",
+      "misconception": "en.mis.modal.extra-ending"
+     },
+     {
+      "pattern": "can't to be",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "There is a conclusion with must or can't. Which verb form comes next, and is there a verb at all?",
+     "ru": "Это вывод с *must* или *can't*. Какая форма глагола идёт дальше, и есть ли вообще глагол?",
+     "uz": "Bu *must* yoki *can't* li xulosa. Keyin feʼlning qaysi shakli keladi va feʼl umuman bormi?"
+    },
+    "why": {
+     "en": "After must and can't there is always a verb in its first form: That can't be true.",
+     "ru": "После *must* и *can't* всегда есть глагол в первой форме: *That can't be true.*",
+     "uz": "*Must* va *can't* dan keyin doim birinchi shakldagi feʼl bor: *That can't be true.*"
+    }
+   }
+  ]
+ },
+ {
+  "topic": "en.gram.modal.polite-requests",
+  "group": "polite-requests",
+  "new_misconceptions": [
+   {
+    "id": "en.mis.polite.may-you",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.25
+    },
+    "title": {
+     "en": "May you, would I",
+     "ru": "May you, would I",
+     "uz": "May you, would I"
+    },
+    "micro": {
+     "en": "Asking somebody to do something: *could you, would you*. Asking for permission: *could I, may I*.",
+     "ru": "Просим что-то сделать: *could you, would you*. Просим разрешения: *could I, may I*.",
+     "uz": "Biror ish qilishni soʻrasak: *could you, would you*. Ruxsat soʻrasak: *could I, may I*."
+    },
+    "affects": [
+     "en.gram.modal.polite-requests"
+    ]
+   },
+   {
+    "id": "en.mis.polite.no-inversion",
+    "origin": "l1-transfer",
+    "l1": {
+     "uz": true,
+     "ru": true
+    },
+    "prior": {
+     "uz": 0.3,
+     "ru": 0.3
+    },
+    "title": {
+     "en": "Statement order in a request",
+     "ru": "Порядок слов как в утверждении",
+     "uz": "Iltimosda darak gap tartibi"
+    },
+    "micro": {
+     "en": "A request is a question, so *could* and *would* come first.",
+     "ru": "Просьба строится как вопрос, поэтому *could* и *would* стоят первыми.",
+     "uz": "Iltimos savol kabi tuziladi, shuning uchun *could* va *would* birinchi keladi."
+    },
+    "affects": [
+     "en.gram.modal.polite-requests"
+    ]
+   }
+  ],
+  "tasks": [
+   {
+    "type": "choice",
+    "family": "polite-requests.form",
+    "difficulty": 1,
+    "stimulus": "___ the door, please? My hands are full.",
+    "answer": "Could you open",
+    "options": [
+     {
+      "text": "Could you to open",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "text": "You could open",
+      "misconception": "en.mis.polite.no-inversion"
+     },
+     {
+      "text": "Do you could open",
+      "misconception": "en.mis.modal.do-support"
+     }
+    ],
+    "hint": {
+     "en": "A request is a question. What comes first, and which form has the verb?",
+     "ru": "Просьба — это вопрос. Что стоит первым и в какой форме глагол?",
+     "uz": "Iltimos — bu savol. Birinchi nima turadi va feʼl qaysi shaklda?"
+    },
+    "why": {
+     "en": "Could or would, the person, then the first form: Could you open the door, please?",
+     "ru": "*Could* или *would*, потом *you* или *I*, потом первая форма: *Could you open the door, please?*",
+     "uz": "*Could* yoki *would*, keyin *you* yoki *I*, soʻng birinchi shakl: *Could you open the door, please?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "polite-requests.form",
+    "difficulty": 1,
+    "stimulus": "It's cold in here. ___ the window, please?",
+    "answer": "Would you close",
+    "options": [
+     {
+      "text": "Would you to close",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "text": "You would close",
+      "misconception": "en.mis.polite.no-inversion"
+     },
+     {
+      "text": "Do you would close",
+      "misconception": "en.mis.modal.do-support"
+     }
+    ],
+    "hint": {
+     "en": "A request is a question. What comes first, and which form has the verb?",
+     "ru": "Просьба — это вопрос. Что стоит первым и в какой форме глагол?",
+     "uz": "Iltimos — bu savol. Birinchi nima turadi va feʼl qaysi shaklda?"
+    },
+    "why": {
+     "en": "Could or would, the person, then the first form: Would you close the window, please?",
+     "ru": "*Could* или *would*, потом *you* или *I*, потом первая форма: *Would you close the window, please?*",
+     "uz": "*Could* yoki *would*, keyin *you* yoki *I*, soʻng birinchi shakl: *Would you close the window, please?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "polite-requests.who",
+    "difficulty": 1,
+    "stimulus": "I don't have a pen. ___ yours for a minute?",
+    "answer": "Could I use",
+    "options": [
+     {
+      "text": "Would I use",
+      "misconception": "en.mis.polite.may-you"
+     },
+     {
+      "text": "Could I to use",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "Who will do it: the other person or you?",
+     "ru": "Кто это сделает: собеседник или вы сами?",
+     "uz": "Buni kim qiladi: suhbatdoshmi yoki oʻzingizmi?"
+    },
+    "why": {
+     "en": "It matters who does it, you or I: Could I use yours for a minute?",
+     "ru": "Важно, кто это делает, *you* или *I*: *Could I use yours for a minute?*",
+     "uz": "Buni kim qilishi muhim, *you* yoki *I*: *Could I use yours for a minute?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "polite-requests.who",
+    "difficulty": 1,
+    "stimulus": "These boxes are heavy. ___ me with them?",
+    "answer": "Could you help",
+    "options": [
+     {
+      "text": "May you help",
+      "misconception": "en.mis.polite.may-you"
+     },
+     {
+      "text": "Could you to help",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "Who will do it: the other person or you?",
+     "ru": "Кто это сделает: собеседник или вы сами?",
+     "uz": "Buni kim qiladi: suhbatdoshmi yoki oʻzingizmi?"
+    },
+    "why": {
+     "en": "It matters who does it, you or I: Could you help me with them?",
+     "ru": "Важно, кто это делает, *you* или *I*: *Could you help me with them?*",
+     "uz": "Buni kim qilishi muhim, *you* yoki *I*: *Could you help me with them?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "polite-requests.who",
+    "difficulty": 2,
+    "stimulus": "Good afternoon, Mr Karimov. ___? — Yes, of course. Take a seat.",
+    "answer": "May I come in",
+    "options": [
+     {
+      "text": "Would I come in",
+      "misconception": "en.mis.polite.may-you"
+     },
+     {
+      "text": "Do I may come in",
+      "misconception": "en.mis.modal.do-support"
+     }
+    ],
+    "hint": {
+     "en": "Who will do it: the other person or you?",
+     "ru": "Кто это сделает: собеседник или вы сами?",
+     "uz": "Buni kim qiladi: suhbatdoshmi yoki oʻzingizmi?"
+    },
+    "why": {
+     "en": "It matters who does it, you or I: May I come in?",
+     "ru": "Важно, кто это делает, *you* или *I*: *May I come in?*",
+     "uz": "Buni kim qilishi muhim, *you* yoki *I*: *May I come in?*"
+    }
+   },
+   {
+    "type": "choice",
+    "family": "polite-requests.form",
+    "difficulty": 2,
+    "stimulus": "It's dark in here. ___ me your torch?",
+    "answer": "Could you lend",
+    "options": [
+     {
+      "text": "You could lend",
+      "misconception": "en.mis.polite.no-inversion"
+     },
+     {
+      "text": "Could you to lend",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "text": "Do you could lend",
+      "misconception": "en.mis.modal.do-support"
+     }
+    ],
+    "hint": {
+     "en": "A request is a question. What comes first, and which form has the verb?",
+     "ru": "Просьба — это вопрос. Что стоит первым и в какой форме глагол?",
+     "uz": "Iltimos — bu savol. Birinchi nima turadi va feʼl qaysi shaklda?"
+    },
+    "why": {
+     "en": "Could or would, the person, then the first form: Could you lend me your torch?",
+     "ru": "*Could* или *would*, потом *you* или *I*, потом первая форма: *Could you lend me your torch?*",
+     "uz": "*Could* yoki *would*, keyin *you* yoki *I*, soʻng birinchi shakl: *Could you lend me your torch?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "polite-requests.form",
+    "difficulty": 1,
+    "stimulus": "Could you to speak more slowly, please?",
+    "answer": "you to speak",
+    "options": [
+     {
+      "text": "more slowly",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "text": "please",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "hint": {
+     "en": "A request is a question. What comes first, and which form has the verb?",
+     "ru": "Просьба — это вопрос. Что стоит первым и в какой форме глагол?",
+     "uz": "Iltimos — bu savol. Birinchi nima turadi va feʼl qaysi shaklda?"
+    },
+    "why": {
+     "en": "Could or would, the person, then the first form: Could you speak more slowly, please?",
+     "ru": "*Could* или *would*, потом *you* или *I*, потом первая форма: *Could you speak more slowly, please?*",
+     "uz": "*Could* yoki *would*, keyin *you* yoki *I*, soʻng birinchi shakl: *Could you speak more slowly, please?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "polite-requests.form",
+    "difficulty": 2,
+    "stimulus": "Do you could send me the address again?",
+    "answer": "Do you could",
+    "options": [
+     {
+      "text": "me the address",
+      "misconception": "en.mis.modal.do-support"
+     },
+     {
+      "text": "again",
+      "misconception": "en.mis.modal.do-support"
+     }
+    ],
+    "hint": {
+     "en": "A request is a question. What comes first, and which form has the verb?",
+     "ru": "Просьба — это вопрос. Что стоит первым и в какой форме глагол?",
+     "uz": "Iltimos — bu savol. Birinchi nima turadi va feʼl qaysi shaklda?"
+    },
+    "why": {
+     "en": "Could or would, the person, then the first form: Could you send me the address again?",
+     "ru": "*Could* или *would*, потом *you* или *I*, потом первая форма: *Could you send me the address again?*",
+     "uz": "*Could* yoki *would*, keyin *you* yoki *I*, soʻng birinchi shakl: *Could you send me the address again?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "polite-requests.who",
+    "difficulty": 1,
+    "stimulus": "May you pass me the salt, please?",
+    "answer": "May",
+    "options": [
+     {
+      "text": "the salt",
+      "misconception": "en.mis.polite.may-you"
+     },
+     {
+      "text": "pass me",
+      "misconception": "en.mis.polite.may-you"
+     }
+    ],
+    "hint": {
+     "en": "Who will do it: the other person or you?",
+     "ru": "Кто это сделает: собеседник или вы сами?",
+     "uz": "Buni kim qiladi: suhbatdoshmi yoki oʻzingizmi?"
+    },
+    "why": {
+     "en": "It matters who does it, you or I: Could you pass me the salt, please?",
+     "ru": "Важно, кто это делает, *you* или *I*: *Could you pass me the salt, please?*",
+     "uz": "Buni kim qilishi muhim, *you* yoki *I*: *Could you pass me the salt, please?*"
+    }
+   },
+   {
+    "type": "find_error",
+    "family": "polite-requests.who",
+    "difficulty": 2,
+    "stimulus": "Would I ask you a personal question?",
+    "answer": "Would",
+    "options": [
+     {
+      "text": "ask you",
+      "misconception": "en.mis.polite.may-you"
+     },
+     {
+      "text": "a personal question",
+      "misconception": "en.mis.polite.may-you"
+     }
+    ],
+    "hint": {
+     "en": "Who will do it: the other person or you?",
+     "ru": "Кто это сделает: собеседник или вы сами?",
+     "uz": "Buni kim qiladi: suhbatdoshmi yoki oʻzingizmi?"
+    },
+    "why": {
+     "en": "It matters who does it, you or I: Could I ask you a personal question?",
+     "ru": "Важно, кто это делает, *you* или *I*: *Could I ask you a personal question?*",
+     "uz": "Buni kim qilishi muhim, *you* yoki *I*: *Could I ask you a personal question?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "polite-requests.form",
+    "difficulty": 1,
+    "stimulus": "___ (you / could / say) your name again, please?",
+    "answer": "Could you say",
+    "accepted": [
+     "Could you say"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "You could say",
+      "misconception": "en.mis.polite.no-inversion"
+     },
+     {
+      "pattern": "Could you to say",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "pattern": "Do you could say",
+      "misconception": "en.mis.modal.do-support"
+     }
+    ],
+    "hint": {
+     "en": "A request is a question. What comes first, and which form has the verb?",
+     "ru": "Просьба — это вопрос. Что стоит первым и в какой форме глагол?",
+     "uz": "Iltimos — bu savol. Birinchi nima turadi va feʼl qaysi shaklda?"
+    },
+    "why": {
+     "en": "Could or would, the person, then the first form: Could you say your name again, please?",
+     "ru": "*Could* или *would*, потом *you* или *I*, потом первая форма: *Could you say your name again, please?*",
+     "uz": "*Could* yoki *would*, keyin *you* yoki *I*, soʻng birinchi shakl: *Could you say your name again, please?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "polite-requests.form",
+    "difficulty": 1,
+    "stimulus": "___ (you / would / wait) here for a moment, please?",
+    "answer": "Would you wait",
+    "accepted": [
+     "Would you wait"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "You would wait",
+      "misconception": "en.mis.polite.no-inversion"
+     },
+     {
+      "pattern": "Would you to wait",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "pattern": "Do you would wait",
+      "misconception": "en.mis.modal.do-support"
+     }
+    ],
+    "hint": {
+     "en": "A request is a question. What comes first, and which form has the verb?",
+     "ru": "Просьба — это вопрос. Что стоит первым и в какой форме глагол?",
+     "uz": "Iltimos — bu savol. Birinchi nima turadi va feʼl qaysi shaklda?"
+    },
+    "why": {
+     "en": "Could or would, the person, then the first form: Would you wait here for a moment, please?",
+     "ru": "*Could* или *would*, потом *you* или *I*, потом первая форма: *Would you wait here for a moment, please?*",
+     "uz": "*Could* yoki *would*, keyin *you* yoki *I*, soʻng birinchi shakl: *Would you wait here for a moment, please?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "polite-requests.form",
+    "difficulty": 1,
+    "stimulus": "___ (I / could / have) the menu, please?",
+    "answer": "Could I have",
+    "accepted": [
+     "Could I have"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "I could have",
+      "misconception": "en.mis.polite.no-inversion"
+     },
+     {
+      "pattern": "Could I to have",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "pattern": "Do I could have",
+      "misconception": "en.mis.modal.do-support"
+     }
+    ],
+    "hint": {
+     "en": "A request is a question. What comes first, and which form has the verb?",
+     "ru": "Просьба — это вопрос. Что стоит первым и в какой форме глагол?",
+     "uz": "Iltimos — bu savol. Birinchi nima turadi va feʼl qaysi shaklda?"
+    },
+    "why": {
+     "en": "Could or would, the person, then the first form: Could I have the menu, please?",
+     "ru": "*Could* или *would*, потом *you* или *I*, потом первая форма: *Could I have the menu, please?*",
+     "uz": "*Could* yoki *would*, keyin *you* yoki *I*, soʻng birinchi shakl: *Could I have the menu, please?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "polite-requests.form",
+    "difficulty": 2,
+    "stimulus": "I can't reach that shelf. ___ (you / could / get) me the blue cup?",
+    "answer": "Could you get",
+    "accepted": [
+     "Could you get"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "You could get",
+      "misconception": "en.mis.polite.no-inversion"
+     },
+     {
+      "pattern": "Could you to get",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "pattern": "Do you could get",
+      "misconception": "en.mis.modal.do-support"
+     }
+    ],
+    "hint": {
+     "en": "A request is a question. What comes first, and which form has the verb?",
+     "ru": "Просьба — это вопрос. Что стоит первым и в какой форме глагол?",
+     "uz": "Iltimos — bu savol. Birinchi nima turadi va feʼl qaysi shaklda?"
+    },
+    "why": {
+     "en": "Could or would, the person, then the first form: Could you get me the blue cup?",
+     "ru": "*Could* или *would*, потом *you* или *I*, потом первая форма: *Could you get me the blue cup?*",
+     "uz": "*Could* yoki *would*, keyin *you* yoki *I*, soʻng birinchi shakl: *Could you get me the blue cup?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "polite-requests.form",
+    "difficulty": 2,
+    "stimulus": "What time ___ (we / could / meet) tomorrow?",
+    "answer": "could we meet",
+    "accepted": [
+     "could we meet"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "we could meet",
+      "misconception": "en.mis.polite.no-inversion"
+     },
+     {
+      "pattern": "could we to meet",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "pattern": "do we could meet",
+      "misconception": "en.mis.modal.do-support"
+     }
+    ],
+    "hint": {
+     "en": "A request is a question. What comes first, and which form has the verb?",
+     "ru": "Просьба — это вопрос. Что стоит первым и в какой форме глагол?",
+     "uz": "Iltimos — bu savol. Birinchi nima turadi va feʼl qaysi shaklda?"
+    },
+    "why": {
+     "en": "Could or would, the person, then the first form: What time could we meet tomorrow?",
+     "ru": "*Could* или *would*, потом *you* или *I*, потом первая форма: *What time could we meet tomorrow?*",
+     "uz": "*Could* yoki *would*, keyin *you* yoki *I*, soʻng birinchi shakl: *What time could we meet tomorrow?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "polite-requests.form",
+    "difficulty": 2,
+    "stimulus": "We're lost. ___ (you / could / show) us this street on the map?",
+    "answer": "Could you show",
+    "accepted": [
+     "Could you show"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "You could show",
+      "misconception": "en.mis.polite.no-inversion"
+     },
+     {
+      "pattern": "Could you to show",
+      "misconception": "en.mis.modal.to-after"
+     },
+     {
+      "pattern": "Do you could show",
+      "misconception": "en.mis.modal.do-support"
+     }
+    ],
+    "hint": {
+     "en": "A request is a question. What comes first, and which form has the verb?",
+     "ru": "Просьба — это вопрос. Что стоит первым и в какой форме глагол?",
+     "uz": "Iltimos — bu savol. Birinchi nima turadi va feʼl qaysi shaklda?"
+    },
+    "why": {
+     "en": "Could or would, the person, then the first form: Could you show us this street on the map?",
+     "ru": "*Could* или *would*, потом *you* или *I*, потом первая форма: *Could you show us this street on the map?*",
+     "uz": "*Could* yoki *would*, keyin *you* yoki *I*, soʻng birinchi shakl: *Could you show us this street on the map?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "polite-requests.who",
+    "difficulty": 1,
+    "stimulus": "Could ___ (I / you) turn your music down, please? I'm trying to sleep.",
+    "answer": "you",
+    "accepted": [
+     "you"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "I",
+      "misconception": "en.mis.polite.may-you"
+     },
+     {
+      "pattern": "you to",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Who will do it: the other person or you?",
+     "ru": "Кто это сделает: собеседник или вы сами?",
+     "uz": "Buni kim qiladi: suhbatdoshmi yoki oʻzingizmi?"
+    },
+    "why": {
+     "en": "It matters who does it, you or I: Could you turn your music down, please?",
+     "ru": "Важно, кто это делает, *you* или *I*: *Could you turn your music down, please?*",
+     "uz": "Buni kim qilishi muhim, *you* yoki *I*: *Could you turn your music down, please?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "polite-requests.who",
+    "difficulty": 1,
+    "stimulus": "Could ___ (I / you) borrow your umbrella? I'll bring it back tomorrow.",
+    "answer": "I",
+    "accepted": [
+     "I"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "you",
+      "misconception": "en.mis.polite.may-you"
+     },
+     {
+      "pattern": "I to",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Who will do it: the other person or you?",
+     "ru": "Кто это сделает: собеседник или вы сами?",
+     "uz": "Buni kim qiladi: suhbatdoshmi yoki oʻzingizmi?"
+    },
+    "why": {
+     "en": "It matters who does it, you or I: Could I borrow your umbrella?",
+     "ru": "Важно, кто это делает, *you* или *I*: *Could I borrow your umbrella?*",
+     "uz": "Buni kim qilishi muhim, *you* yoki *I*: *Could I borrow your umbrella?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "polite-requests.who",
+    "difficulty": 2,
+    "stimulus": "Would ___ (I / you) take a photo of us, please?",
+    "answer": "you",
+    "accepted": [
+     "you"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "I",
+      "misconception": "en.mis.polite.may-you"
+     },
+     {
+      "pattern": "you to",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Who will do it: the other person or you?",
+     "ru": "Кто это сделает: собеседник или вы сами?",
+     "uz": "Buni kim qiladi: suhbatdoshmi yoki oʻzingizmi?"
+    },
+    "why": {
+     "en": "It matters who does it, you or I: Would you take a photo of us, please?",
+     "ru": "Важно, кто это делает, *you* или *I*: *Would you take a photo of us, please?*",
+     "uz": "Buni kim qilishi muhim, *you* yoki *I*: *Would you take a photo of us, please?*"
+    }
+   },
+   {
+    "type": "gap_fill",
+    "family": "polite-requests.who",
+    "difficulty": 2,
+    "stimulus": "Could ___ (I / you) sit in your chair for a minute, please? My feet hurt.",
+    "answer": "I",
+    "accepted": [
+     "I"
+    ],
+    "expected_wrong": [
+     {
+      "pattern": "you",
+      "misconception": "en.mis.polite.may-you"
+     },
+     {
+      "pattern": "I to",
+      "misconception": "en.mis.modal.to-after"
+     }
+    ],
+    "instruction": "instr.gap-fill-word",
+    "hint": {
+     "en": "Who will do it: the other person or you?",
+     "ru": "Кто это сделает: собеседник или вы сами?",
+     "uz": "Buni kim qiladi: suhbatdoshmi yoki oʻzingizmi?"
+    },
+    "why": {
+     "en": "It matters who does it, you or I: Could I sit in your chair for a minute, please?",
+     "ru": "Важно, кто это делает, *you* или *I*: *Could I sit in your chair for a minute, please?*",
+     "uz": "Buni kim qilishi muhim, *you* yoki *I*: *Could I sit in your chair for a minute, please?*"
+    }
+   }
+  ]
+ }
+]
