@@ -68,4 +68,20 @@ describe("activity heatmap", () => {
     expect(summary.todayCount).toBe(0);
     expect(summary.total).toBe(0);
   });
+
+  it("counts words, and keeps the streak until the day is over", () => {
+    const now = new Date(2026, 10, 27, 12).getTime();
+    const word = (id: string, daysAgo: number) => ({
+      event_id: id,
+      event: {
+        client_ts: now - daysAgo * 86_400_000,
+        payload: { type: "lexical_review" },
+      },
+    });
+    const yesterday = activitySummary([word("1", 1), word("2", 2)], null, now);
+    expect(yesterday).toMatchObject({ streak: 2, todayCount: 0, todayWords: 0 });
+    const today = activitySummary([word("1", 1), word("2", 2), word("3", 0)], null, now);
+    expect(today).toMatchObject({ streak: 3, todayCount: 1, todayWords: 1 });
+    expect(activitySummary([word("1", 2)], null, now).streak).toBe(0);
+  });
 });

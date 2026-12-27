@@ -37,54 +37,10 @@
   padding: 8px 0 2px;
 }
 
-.mastery-row-heading:focus-visible {
-  border-radius: 6px;
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 3px;
-}
-
-.mastery-row-state {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 6px;
-}
-
-.mastery-detail.open {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
-
-.mastery-detail-inner {
-  min-height: 0;
-  overflow: hidden;
-  color: var(--text-muted);
-  font-size: 10px;
-  line-height: 1.5;
-}
-
 /* Rubber-band overscroll and spring return. */
 .curve-range {
   touch-action: pan-y;
   transition: none;
-}
-
-/* Wipe reveals. */
-
-.mastery-row:nth-child(2) .ui-progress-fill {
-  animation-delay: 50ms;
-}
-
-.mastery-row:nth-child(3) .ui-progress-fill {
-  animation-delay: 100ms;
-}
-
-.mastery-row:nth-child(4) .ui-progress-fill {
-  animation-delay: 150ms;
-}
-
-.mastery-row:nth-child(5) .ui-progress-fill {
-  animation-delay: 200ms;
 }
 
 @keyframes reveal-wipe {
@@ -116,8 +72,6 @@
   min-height: 38px;
   padding-inline: 12px;
 }
-
-.duration-pill:active,
 .choice-option:active:not(:disabled),
 .sentence-token:active:not(:disabled),
 .nav-item:active:not(:disabled),
@@ -129,11 +83,9 @@
 @media (prefers-reduced-motion: reduce) {
   .crossfade-icon-state,
   .ui-disclosure-body,
-  .mastery-detail,
   .choice-option.snapping,
   .curve-range.snapping,
   .ui-button,
-  .duration-pill,
   .choice-option,
   .sentence-token,
   .nav-item,
@@ -141,23 +93,19 @@
   .language-option {
     transition: none;
   }
-
-  .chart-area,
-  .chart-curve,
-  .iso-body,
-  .mastery-row-bar .ui-progress-fill {
+.chart-area,
+.chart-curve,
+.iso-body {
     animation: none;
     clip-path: none;
     opacity: 1;
   }
-
-  .ui-button:active:not(:disabled),
-  .duration-pill:active,
-  .choice-option:active:not(:disabled),
-  .sentence-token:active:not(:disabled),
-  .nav-item:active:not(:disabled),
-  .mobile-nav-item:active:not(:disabled),
-  .language-option:active {
+.ui-button:active:not(:disabled),
+.choice-option:active:not(:disabled),
+.sentence-token:active:not(:disabled),
+.nav-item:active:not(:disabled),
+.mobile-nav-item:active:not(:disabled),
+.language-option:active {
     transform: none;
   }
 }

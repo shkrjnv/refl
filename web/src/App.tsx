@@ -17,7 +17,7 @@ import {
   storeSendoPreview,
   type CompanionId,
 } from "./companions/registry";
-import { useBuiltInBooks } from "./prototype/books";
+import { BOOK_CATALOG, useBuiltInBooks } from "./prototype/books";
 import { parseRecords, RecordStore } from "./prototype/records";
 import { Button, Card } from "./components/ui";
 import {
@@ -27,12 +27,13 @@ import {
 } from "./db/storage";
 import { readStoredLocale, useTranslation } from "./i18n";
 import { applyServiceWorkerUpdate } from "./pwa/serviceWorker";
-import { LessonRunner, type LessonSummary, type LessonView } from "./prototype/lesson";
+import { LessonRunner, randomSeed, type LessonSummary, type LessonView } from "./prototype/lesson";
 import {
   contentFromRecord,
   fetchActiveContentPair,
   loadPrototypeContent,
 } from "./prototype/load";
+import { previewOf, seedsFrom } from "./prototype/lessonPreview";
 import { isTourComplete, resetTour } from "./prototype/onboarding";
 import type { PrototypeContent } from "./prototype/content";
 import {
@@ -63,7 +64,6 @@ import {
   parseLearnerState,
 } from "./prototype/progress";
 import { initialStatus, type AppStatus } from "./prototype/status";
-import { noteActiveDay, readStreak } from "./prototype/streak";
 import { AuthGate } from "./screens/AuthGate";
 import { EntryScreen } from "./screens/EntryScreen";
 import { LessonScreen } from "./screens/LessonScreen";
@@ -74,6 +74,7 @@ import {
   type ResourceRoute,
 } from "./screens/ResourcesScreen";
 import { SummaryScreen } from "./screens/SummaryScreen";
+import type { LibraryTab } from "./screens/LibraryScreen";
 import { TodayScreen } from "./screens/TodayScreen";
 import {
   clearSessionOwner,
@@ -169,6 +170,11 @@ export function App({ initialTheme, initialSkin }: AppProps) {
   const [theme, setTheme] = useState<ThemeName>(initialTheme);
   const [skin, setSkin] = useState<SkinName>(initialSkin);
   const [route, setRoute] = useState<VisibleRoute>("today");
+  const [libraryStart, setLibraryStart] = useState<{
+    tab: LibraryTab;
+    bookId: string | null;
+  }>({ tab: "books", bookId: null });
+  const [wordsStart, setWordsStart] = useState(false);
   const [wordSetOpen, setWordSetOpen] = useState(false);
   const [notesTarget, setNotesTarget] = useState<string | null>(null);
   // Where "Back" leads when Notes was opened from another surface; null when
@@ -203,7 +209,6 @@ export function App({ initialTheme, initialSkin }: AppProps) {
   const [lessonView, setLessonView] = useState<LessonView | null>(null);
   const [summary, setSummary] = useState<LessonSummary | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
-  const [streak, setStreak] = useState(() => readStreak());
   const [layout, setLayout] = useState<DashboardLayout>(() => readLayout());
   const [activity, setActivity] = useState<ActivitySummary>(() =>
     activitySummary([], null),
@@ -512,7 +517,12 @@ export function App({ initialTheme, initialSkin }: AppProps) {
       openNotes(undefined, "resources");
       return;
     }
-    setRoute(next);
+    if (next === "graph") {
+      setRoute(next);
+      return;
+    }
+    setLibraryStart({ tab: next, bookId: null });
+    setRoute("library");
   };
 
   const syncNow = async (isRetry = false): Promise<boolean> => {
@@ -636,7 +646,6 @@ export function App({ initialTheme, initialSkin }: AppProps) {
         updateReady: loaded.updateReady,
       }));
       await refreshLocalState(store);
-      setStreak(noteActiveDay());
       setIntroOpen(!isTourComplete());
       void api
         .profile()
@@ -772,7 +781,29 @@ export function App({ initialTheme, initialSkin }: AppProps) {
     void refreshContentUpdate().then(() => applyServiceWorkerUpdate());
   };
 
-  const startLesson = async (minutes = 25) => {
+  const budgetOf = (minutes: number) => Math.max(1, Math.round(minutes)) * 60_000;
+
+  const previewLesson = useCallback(
+    async (minutes: number) => {
+      const core = coreRef.current;
+      if (!core || !content || !stateJson) {
+        return null;
+      }
+      const seed = randomSeed();
+      const { plan } = await core.planSession(
+        content.bundleJson,
+        stateJson,
+        clockRef.current.now(),
+        budgetOf(minutes),
+        locale,
+        seed,
+      );
+      return previewOf(plan, seed);
+    },
+    [content, stateJson, locale],
+  );
+
+  const startLesson = async (minutes = 25, seed?: number) => {
     const store = storageRef.current;
     const loaded = contentRef.current;
     const core = coreRef.current;
@@ -788,7 +819,8 @@ export function App({ initialTheme, initialSkin }: AppProps) {
         learnerId: identity.learnerId,
         locale,
         clock: clockRef.current,
-        budgetMs: Math.max(1, Math.round(minutes)) * 60_000,
+        budgetMs: budgetOf(minutes),
+        seed: seedsFrom(seed),
         gate: core.updates,
       });
       const view = await lesson.start();
@@ -866,7 +898,6 @@ export function App({ initialTheme, initialSkin }: AppProps) {
   const handleLessonComplete = (result: LessonSummary) => {
     runner?.finish();
     coreRef.current?.updates.endSession();
-    setStreak(noteActiveDay());
     setSummary(result);
     setRunner(null);
     setLessonView(null);
@@ -1085,6 +1116,7 @@ export function App({ initialTheme, initialSkin }: AppProps) {
           setNotesTarget(null);
           setNotesReturn(null);
         }
+        setWordsStart(false);
         if (next !== "lesson") {
           setRoute(next);
         }
@@ -1116,6 +1148,7 @@ export function App({ initialTheme, initialSkin }: AppProps) {
               onStateChange={handleStateChange}
               onOpenNotes={(noteId) => openNotes(noteId, "vocabulary")}
               onSetOpen={setWordSetOpen}
+              startNow={wordsStart}
             />
           ) : null
         ) : null}
@@ -1130,6 +1163,8 @@ export function App({ initialTheme, initialSkin }: AppProps) {
               onStateChange={handleStateChange}
               bookCoverage={bookCoverage}
               storage={storage}
+              initialTab={libraryStart.tab}
+              openBookId={libraryStart.bookId}
               onOpenNotes={(noteId) => openNotes(noteId, "library")}
               onBack={() => setRoute("resources")}
             />
@@ -1158,7 +1193,15 @@ export function App({ initialTheme, initialSkin }: AppProps) {
           ) : null
         ) : null}
         {route === "resources" ? (
-          <ResourcesScreen graphUnlocked={mapUnlocked} onOpen={openResource} />
+          <ResourcesScreen
+            graphUnlocked={mapUnlocked}
+            counts={{
+              books: BOOK_CATALOG.length,
+              reference: content.visibleArticles(locale).length,
+              notes: Object.keys(parseRecords(stateJson ?? "{}").notes).length,
+            }}
+            onOpen={openResource}
+          />
         ) : null}
         {route === "graph" && mapUnlocked ? (
           recordsWriter && stateJson ? (
@@ -1178,15 +1221,19 @@ export function App({ initialTheme, initialSkin }: AppProps) {
             content={content}
             stateJson={stateJson}
             learnerLabel={learnerLabel}
-            streak={streak}
             status={status}
             activity={activity}
-            onStart={(minutes) => void startLesson(minutes)}
+            preview={previewLesson}
+            onStart={(minutes, seed) => void startLesson(minutes, seed)}
+            onStudyWords={() => {
+              setWordsStart(true);
+              setRoute("vocabulary");
+            }}
+            onRead={(bookId) => {
+              setLibraryStart({ tab: "books", bookId: bookId ?? null });
+              setRoute("library");
+            }}
             onOpenStats={() => setRoute("stats")}
-            companion={companion}
-            recordsWriter={recordsWriter}
-            onStateChange={handleStateChange}
-            onOpenNotes={() => openNotes(undefined, "today")}
           />
         ) : null}
         {route === "lesson" && runner && lessonView ? (
@@ -1238,7 +1285,7 @@ export function App({ initialTheme, initialSkin }: AppProps) {
             authMethod={identity.method}
             content={content}
             stateJson={stateJson}
-            streak={streak}
+            streak={activity.streak}
             isAdmin={isAdmin}
             locale={locale}
             locales={locales}

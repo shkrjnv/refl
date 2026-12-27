@@ -1339,11 +1339,6 @@
   color: var(--reader-muted);
 }
 
-/* Long display names and translated headings wrap instead of escaping. */
-.today-identity > div {
-  min-width: 0;
-}
-
 /* A wide heading next to the form button leaves one-word lines on a phone. */
 
 /* The Sendo unlock hint is a sentence, not a chip label. */

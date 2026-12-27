@@ -16,7 +16,11 @@ export interface ActivitySummary {
   days: ActivityDay[];
   total: number;
   bestStreak: number;
+  /** Days in a row up to today; a day not started yet does not break it. */
+  streak: number;
+  /** Answers today, words among them. */
   todayCount: number;
+  todayWords: number;
 }
 
 // Sixteen full weeks keep the GitHub-style grid filling the card while each
@@ -41,6 +45,7 @@ function dayFromDate(date: Date): string {
 function countAnswerEvents(
   events: readonly ActivityEvent[],
   counts: Map<string, number>,
+  words: Map<string, number>,
   answerDays: Set<string>,
 ): void {
   const seen = new Set<string>();
@@ -56,7 +61,7 @@ function countAnswerEvents(
     const stamp = record.event["client_ts"];
     if (
       !isJsonObject(payload) ||
-      payload["type"] !== "answer" ||
+      (payload["type"] !== "answer" && payload["type"] !== "lexical_review") ||
       typeof stamp !== "number" ||
       !Number.isFinite(stamp)
     ) {
@@ -69,6 +74,9 @@ function countAnswerEvents(
       continue;
     }
     counts.set(day, (counts.get(day) ?? 0) + 1);
+    if (payload["type"] === "lexical_review") {
+      words.set(day, (words.get(day) ?? 0) + 1);
+    }
   }
 }
 
@@ -116,14 +124,29 @@ function bestStreak(days: readonly ActivityDay[]): number {
   return best;
 }
 
+function currentStreak(counts: ReadonlyMap<string, number>, now: number): number {
+  const cursor = new Date(now);
+  cursor.setHours(12, 0, 0, 0);
+  if (!counts.has(dayFromDate(cursor))) {
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  let days = 0;
+  while (counts.has(dayFromDate(cursor))) {
+    days += 1;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return days;
+}
+
 export function activitySummary(
   events: readonly ActivityEvent[],
   stateJson: string | null,
   now = Date.now(),
 ): ActivitySummary {
   const counts = new Map<string, number>();
+  const words = new Map<string, number>();
   const answerDays = new Set<string>();
-  countAnswerEvents(events, counts, answerDays);
+  countAnswerEvents(events, counts, words, answerDays);
   countStateDays(stateJson, counts, answerDays);
   const days: ActivityDay[] = [];
   const cursor = new Date(now);
@@ -144,6 +167,8 @@ export function activitySummary(
     days,
     total,
     bestStreak: bestStreak(days),
+    streak: currentStreak(counts, now),
     todayCount: counts.get(today) ?? 0,
+    todayWords: words.get(today) ?? 0,
   };
 }

@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { IellaTip } from "../components/IellaTip";
 import { NoteMarkdown } from "../components/NoteMarkdown";
 import { NotesLocalGraph } from "../components/NotesLocalGraph";
 import { StudioIcon, type StudioIconName } from "../components/StudioIcons";
@@ -1441,6 +1442,7 @@ export function NotesWorkspace({
         </main>
         {inspector}
       </div>
+      <IellaTip section="notes" />
       {explorerOpen || inspectorOpen ? (
         <button
           type="button"

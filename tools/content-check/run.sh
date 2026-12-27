@@ -19,6 +19,17 @@ if [ ! -d "$root/refs" ]; then
     exit 1
 fi
 
+# The plan's limit on use ended the last run. It is not a fault of the folder:
+# wait and do the folder again.
+limited() {
+    [ -s log.txt ] && tail -n 1 log.txt | grep -q '"api_error":"usage_limit_reached"'
+}
+
+wait_for_limit() { # wait_for_limit <run>
+    echo "$1: $(tail -n 1 log.txt | grep -oE "You've hit[^\"]*"); waiting, next try in ${CHECK_WAIT:-600} s" >&2
+    sleep "${CHECK_WAIT:-600}"
+}
+
 ask() { # ask <text> [more flags]
     local text=$1
     shift
@@ -35,10 +46,11 @@ need() { # need <run> <file>
     fi
 }
 
-for name in "$@"; do
+check() { # check <run>; 2 when the limit stopped it
+    local name=$1 session prompt ran
     if [ -s "$reports/$name.md" ]; then
         echo "$name: done before"
-        continue
+        return 0
     fi
     cd "$work/$name"
     rm -f answers.md report.md key.md log.txt
@@ -51,11 +63,13 @@ The books are in $root/refs."
     ask "$prompt
 
 Do step 1 now and stop." --session-id "$session" || true
+    if limited; then return 2; fi
     need "$name" answers.md
     cp answers.md answers.first.md
 
     cp "$work/keys/$name.md" key.md
     ask "The key is here: key.md. Do step 2 now and save report.md." --resume "$session" || true
+    if limited && [ ! -s report.md ]; then return 2; fi
     need "$name" report.md
 
     # The mark in the content names the model, so the report says which one ran.
@@ -67,4 +81,14 @@ Do step 1 now and stop." --session-id "$session" || true
         cat answers.first.md
     } >"$reports/$name.md"
     echo "$name: $(grep -cE '\| *(BLOCK|ASK|FIX) *\|' report.md || true) finding(s)"
+}
+
+for name in "$@"; do
+    while true; do
+        code=0
+        check "$name" || code=$?
+        [ "$code" = 2 ] || break
+        wait_for_limit "$name"
+    done
+    [ "$code" = 0 ] || exit "$code"
 done

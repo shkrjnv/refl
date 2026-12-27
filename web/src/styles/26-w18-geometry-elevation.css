@@ -24,10 +24,6 @@
   padding: 28px 48px 64px;
 }
 
-[data-skin="laboratory"] .today-bento {
-  gap: 18px;
-}
-
 [data-skin="laboratory"] .ui-card,
 [data-skin="laboratory"] .kc-card {
   padding: 24px;
@@ -59,11 +55,6 @@
   padding-inline: 20px;
 }
 
-[data-skin="laboratory"] .duration-pill {
-  min-height: 46px;
-  padding-inline: 16px;
-}
-
 [data-skin="laboratory"] .settings-tabs {
   gap: 6px;
   padding: 6px;
@@ -92,10 +83,6 @@
   [data-skin="laboratory"] .explanation-card,
   [data-skin="laboratory"] .feedback-card {
     padding: 22px;
-  }
-
-  [data-skin="laboratory"] .today-bento {
-    gap: 14px;
   }
 }
 

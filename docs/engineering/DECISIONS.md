@@ -493,3 +493,6 @@
 - **Sonnet 5.6 passed the trial run.** It found all ten spoiled tasks and all eight spoiled cards, and its quotes from Murphy and Swan are in the books. It also found two real faults in tasks that were meant to be right; they are fixed. The report now names the model that ran.
 - **The client shows the model's numbers and computes none.** The percent of a topic was `max(answers × 9, stability × 4, 12)`, so a learner with nothing but mistakes saw 92%. Now it is M from the core (`kc_measures`), and memory is R. A test answers everything wrong for five days and checks that M stays under 5%.
 - **"Practise this topic" is hidden.** The button started an ordinary lesson and dropped the topic. It comes back when the planner can take a topic.
+- **Today names the lesson before it starts.** The client asks the planner for a plan and starts the lesson with the same seed. The old card promised "one new rule" whatever the plan held, and an empty plan was found only after the start.
+- **The streak counts days with an answer.** It used to grow when the app was opened (`streak.ts`, now deleted), which docs/07 does not reward.
+- **Known: a device clock that was ahead.** Events stamped in the future make later ones "late", and a lesson does not start until that time passes. Seen in a test with a moved clock; not fixed.

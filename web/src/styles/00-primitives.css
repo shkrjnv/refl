@@ -223,7 +223,6 @@ input:focus-visible {
   background: var(--coral);
 }
 
-
 .ui-disclosure {
   margin-top: 14px;
   border-top: 1px solid var(--border);

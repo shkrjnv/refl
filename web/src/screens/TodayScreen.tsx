@@ -1,250 +1,517 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { HeroIllustration } from "../components/HeroIllustration";
-import { IellaTip } from "../components/IellaTip";
-import { CrossfadeIcon, StudioIcon } from "../components/StudioIcons";
-import { CompanionSprite } from "../components/CompanionSprite";
-import { NotesPanel } from "../components/NotesPanel";
-import { companionById, type CompanionId } from "../companions/registry";
-import { parseRecords, type RecordStore } from "../prototype/records";
-import { Button, Card, ProgressBar, StatusMeta } from "../components/ui";
-import type { StatusTone } from "../components/ui";
+import { StudioIcon } from "../components/StudioIcons";
+import { Button, Card, StatusMeta } from "../components/ui";
 import { useTranslation } from "../i18n";
+import { loadIssues, type MagazineIssue } from "../magazine/magazine";
 import type { ActivitySummary } from "../prototype/activity";
-import type { PrototypeContent } from "../prototype/content";
+import { BOOK_CATALOG } from "../prototype/books";
+import { localizedText, type PrototypeContent } from "../prototype/content";
+import type { LessonPreview } from "../prototype/lessonPreview";
 import { useKcProgress } from "../prototype/measures";
 import {
-  dueCount,
   levelView,
   misconceptionProgress,
   parseLearnerState,
-  totalReviews,
-  weakestKcs,
   type KcProgress,
-  type MisconceptionProgress,
 } from "../prototype/progress";
+import { lastOpened } from "../prototype/readerPlace";
+import { parseRecords } from "../prototype/records";
 import type { AppStatus } from "../prototype/status";
+import { studyWordsOf, wordViews } from "../prototype/wordBank";
+import { buildSet, defaultWordLevel, readWordLevel } from "../prototype/wordSession";
 
 export interface TodayScreenProps {
   content: PrototypeContent;
   stateJson: string | null;
   learnerLabel: string;
-  streak: number;
   status: AppStatus;
   activity: ActivitySummary;
-  onStart: (minutes: number) => void;
+  /** The next lesson of this length; null when the core is not ready. */
+  preview: (minutes: number) => Promise<LessonPreview | null>;
+  onStart: (minutes: number, seed?: number) => void;
+  onStudyWords: () => void;
+  /** Opens a book or an issue, or the library itself. */
+  onRead: (bookId?: string) => void;
   onOpenStats: () => void;
-  companion: CompanionId;
-  recordsWriter: RecordStore | null;
-  onStateChange: (stateJson: string) => void;
-  onOpenNotes?: () => void;
 }
 
 const DURATIONS = [10, 15, 25] as const;
 
-interface MasteryStatus {
-  key: string;
-  tone: "mastered" | "fading" | "learning" | "not-started";
-}
+/** Topics named under the title of the lesson; the rest is a number. */
+const NAMED = 3;
 
-function masteryStatus(kc: KcProgress): MasteryStatus {
-  if (kc.mastered) {
-    return { key: "today-status-mastered", tone: "mastered" };
-  }
+/** Topics listed under the level: those in progress, then the nearest. */
+const ROWS = 6;
+
+type TopicState = "mastered" | "due" | "learning" | "new";
+
+const TOPIC_STATES: readonly TopicState[] = ["mastered", "due", "learning", "new"];
+
+function topicState(kc: KcProgress): TopicState {
   if (kc.due) {
-    return { key: "today-status-fading", tone: "fading" };
+    return "due";
   }
-  if (kc.observations > 0) {
-    return { key: "today-status-learning", tone: "learning" };
+  if (kc.mastered) {
+    return "mastered";
   }
-  return { key: "today-status-not-started", tone: "not-started" };
-}
-
-function masteryTone(tone: MasteryStatus["tone"]): StatusTone {
-  switch (tone) {
-    case "mastered":
-      return "success";
-    case "fading":
-      return "danger";
-    case "learning":
-      return "accent";
-    default:
-      return "neutral";
-  }
+  return kc.observations > 0 ? "learning" : "new";
 }
 
 function activityLevel(count: number): number {
-  if (count <= 0) {
-    return 0;
-  }
-  if (count < 3) {
-    return 1;
-  }
-  if (count < 6) {
-    return 2;
-  }
-  if (count < 10) {
-    return 3;
-  }
-  return 4;
+  return count <= 0 ? 0 : count < 5 ? 1 : count < 15 ? 2 : count < 30 ? 3 : 4;
 }
 
-interface NoteItem {
-  key: string;
-  labelKey: string;
-  title: string;
-  detail: string;
-  tone: "focus" | "watch";
+function LessonHero({
+  content,
+  preview,
+  duration,
+  onDuration,
+  onStart,
+  onStudyWords,
+}: {
+  content: PrototypeContent;
+  preview: LessonPreview | null;
+  duration: number;
+  onDuration: (minutes: number) => void;
+  onStart: () => void;
+  onStudyWords: () => void;
+}) {
+  const { t, locale } = useTranslation();
+  const name = (id: string) => content.kcTitle(id, locale);
+  const main = preview?.fresh[0] ?? preview?.current[0] ?? null;
+  const title = !preview
+    ? t("today-lesson")
+    : preview.empty
+      ? t("today-lesson-none")
+      : main
+        ? name(main)
+        : preview.reviews.length > 0
+          ? t("today-lesson-review")
+          : t("today-lesson-check");
+  const label = preview?.fresh.length
+    ? t("today-lesson-new")
+    : main
+      ? t("today-lesson-current")
+      : null;
+  const also = [...new Set([...(preview?.fresh ?? []), ...(preview?.current ?? [])])]
+    .filter((id) => id !== main)
+    .map(name);
+  const reviews = (preview?.reviews ?? []).map(name);
+  const named = (list: string[]) =>
+    list.length > NAMED
+      ? t("today-lesson-more", {
+          topics: list.slice(0, NAMED).join(", "),
+          count: list.length - NAMED,
+        })
+      : list.join(", ");
+
+  return (
+    <section className="day-hero" aria-labelledby="day-lesson-title">
+      <HeroIllustration />
+      <div className="day-hero-scrim" aria-hidden="true" />
+      <div className="day-hero-copy" aria-busy={preview === null}>
+        {label ? <p className="day-hero-label">{label}</p> : null}
+        <h2 id="day-lesson-title">{title}</h2>
+        {preview?.empty ? <p>{t("today-lesson-none-note")}</p> : null}
+        {also.length > 0 ? <p>{t("today-lesson-also", { topics: named(also) })}</p> : null}
+        {reviews.length > 0 ? (
+          <p>
+            {main
+              ? t("today-lesson-reviews", { topics: named(reviews) })
+              : named(reviews)}
+          </p>
+        ) : null}
+      </div>
+      {preview?.empty ? (
+        <div className="day-hero-actions">
+          <Button type="button" variant="primary" size="lg" onClick={onStudyWords}>
+            {t("words-start")}
+            <StudioIcon name="arrow-right" size={17} />
+          </Button>
+        </div>
+      ) : (
+        <div className="day-hero-actions">
+          <Button
+            type="button"
+            variant="primary"
+            size="lg"
+            className="route-start"
+            onClick={onStart}
+          >
+            {t("session-start")}
+            <StudioIcon name="arrow-right" size={17} />
+          </Button>
+          <div className="day-durations" role="group" aria-label={t("today-duration-label")}>
+            {DURATIONS.map((minutes) => (
+              <button
+                key={minutes}
+                type="button"
+                aria-pressed={duration === minutes}
+                onClick={() => onDuration(minutes)}
+              >
+                {t("today-duration", { minutes })}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function WordsCard({
+  content,
+  stateJson,
+  startLevel,
+  onStudyWords,
+}: {
+  content: PrototypeContent;
+  stateJson: string | null;
+  startLevel: number | null;
+  onStudyWords: () => void;
+}) {
+  const { t, locale } = useTranslation();
+  const set = useMemo(() => {
+    const words = studyWordsOf(wordViews(content, parseRecords(stateJson ?? "{}")), locale);
+    return buildSet(words, readWordLevel() ?? defaultWordLevel(startLevel), Date.now());
+  }, [content, stateJson, startLevel, locale]);
+  const fresh = set.filter((item) => item.kind === "meet");
+  const due = set.length - fresh.length;
+  const sample = set.slice(0, 6).map((item) => item.word.lemma);
+  return (
+    <Card tone="plain" className="day-card day-words" aria-labelledby="day-words-title">
+      <h2 id="day-words-title">
+        <StudioIcon name="vocabulary" size={18} />
+        {t("vocab-title")}
+      </h2>
+      {set.length === 0 ? (
+        <p className="day-note">{t("words-plan-empty")}</p>
+      ) : (
+        <>
+          <dl className="day-counts">
+            <div>
+              <dd>{due}</dd>
+              <dt>{t("today-words-due")}</dt>
+            </div>
+            <div>
+              <dd>{fresh.length}</dd>
+              <dt>{t("today-words-new")}</dt>
+            </div>
+          </dl>
+          <p className="day-note day-words-sample" lang="en">
+            {sample.join(", ")}
+          </p>
+        </>
+      )}
+      <Button
+        type="button"
+        variant="secondary"
+        disabled={set.length === 0}
+        onClick={onStudyWords}
+      >
+        {t("words-start")}
+      </Button>
+    </Card>
+  );
+}
+
+function ReadingCard({
+  level,
+  onRead,
+}: {
+  level: string;
+  onRead: (bookId?: string) => void;
+}) {
+  const { t, locale } = useTranslation();
+  const [opened] = useState(lastOpened);
+  const [issue, setIssue] = useState<MagazineIssue | null>(null);
+  useEffect(() => {
+    if (opened) {
+      return;
+    }
+    let cancelled = false;
+    void loadIssues()
+      .then(([latest]) => {
+        if (!cancelled) {
+          setIssue(latest ?? null);
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [opened]);
+  const book =
+    BOOK_CATALOG.find((entry) => entry.level === level) ?? BOOK_CATALOG[0] ?? null;
+  const shown = opened
+    ? {
+        id: opened.id,
+        title: localizedText(opened.title, locale),
+        note: t("today-reading-chapter", {
+          chapter: opened.chapter,
+          chapters: opened.chapters,
+        }),
+      }
+    : issue
+      ? {
+          id: issue.id,
+          title: localizedText(issue.title, locale),
+          note: issue.articles
+            .slice(0, 2)
+            .map((article) => article.title)
+            .join(". "),
+        }
+      : book
+        ? {
+            id: book.id,
+            title: localizedText(book.title, locale),
+            note: t("today-reading-level", { level: book.level }),
+          }
+        : null;
+  return (
+    <Card tone="plain" className="day-card day-reading" aria-labelledby="day-reading-title">
+      <h2 id="day-reading-title">
+        <StudioIcon name="library" size={18} />
+        {t("today-reading")}
+      </h2>
+      <div className="day-reading-copy">
+        <strong>{shown?.title ?? t("nav-library")}</strong>
+        <p className="day-note">{shown?.note ?? t("resources-library-note")}</p>
+      </div>
+      {opened ? (
+        <span className="day-track" aria-hidden="true">
+          <span
+            style={{ width: `${Math.round((opened.chapter / opened.chapters) * 100)}%` }}
+          />
+        </span>
+      ) : null}
+      <Button type="button" variant="secondary" onClick={() => onRead(shown?.id)}>
+        {opened ? t("today-reading-continue") : t("today-reading-open")}
+      </Button>
+    </Card>
+  );
+}
+
+function LevelCard({
+  progress,
+  startLevel,
+  onOpenStats,
+}: {
+  progress: KcProgress[];
+  startLevel: number | null;
+  onOpenStats: () => void;
+}) {
+  const { t } = useTranslation();
+  const level = levelView(progress, startLevel);
+  // Before A1 the learner works on the topics of A1.
+  const name = level.preA1 ? level.next : level.current;
+  const topics = progress.filter((kc) => kc.level === name);
+  const order = (kc: KcProgress) => TOPIC_STATES.indexOf(topicState(kc));
+  const cells = [...topics].sort((a, b) => order(a) - order(b) || b.percent - a.percent);
+  const working = topics
+    .filter((kc) => kc.observations > 0 && !kc.mastered)
+    .sort((a, b) => (b.lastReview ?? 0) - (a.lastReview ?? 0))
+    .slice(0, ROWS);
+  const ahead = topics
+    .filter((kc) => topicState(kc) === "new")
+    .slice(0, ROWS - working.length);
+  return (
+    <Card tone="plain" className="day-card day-level" aria-labelledby="day-level-title">
+      <div className="day-card-head">
+        <h2 id="day-level-title">{t("today-level-title", { level: name })}</h2>
+        <button type="button" className="day-link" onClick={onOpenStats}>
+          {t("today-open-stats")}
+        </button>
+      </div>
+      {topics.length === 0 ? (
+        <p className="day-note">{t("today-level-empty")}</p>
+      ) : (
+        <>
+          <p className="day-level-figure">
+            <strong>{topics.filter((kc) => kc.mastered).length}</strong>
+            <span>{t("today-level-of", { total: topics.length })}</span>
+          </p>
+          <ul className="day-cells" aria-label={t("today-level-title", { level: name })}>
+            {cells.map((kc) => (
+              <li
+                key={kc.kcId}
+                className={`day-cell day-cell-${topicState(kc)}`}
+                title={`${kc.title}: ${t(`today-topic-${topicState(kc)}`)}`}
+              >
+                <span className="visually-hidden">
+                  {kc.title}: {t(`today-topic-${topicState(kc)}`)}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <ul className="day-legend" aria-hidden="true">
+            {TOPIC_STATES.map((state) => (
+              <li key={state}>
+                <i className={`day-cell day-cell-${state}`} />
+                {t(`today-topic-${state}`)}{" "}
+                {topics.filter((kc) => topicState(kc) === state).length}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {working.length + ahead.length > 0 ? (
+        <ul className="day-topics" aria-label={t("today-level-topics")}>
+          {working.map((kc) => (
+            <li key={kc.kcId}>
+              <span>{kc.title}</span>
+              <span className="day-track" aria-hidden="true">
+                <span style={{ width: `${kc.percent}%` }} />
+              </span>
+              <b>{kc.percent}%</b>
+            </li>
+          ))}
+          {ahead.map((kc) => (
+            <li key={kc.kcId} className="day-topic-ahead">
+              <span>{kc.title}</span>
+              <b>{t("today-topic-new")}</b>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </Card>
+  );
+}
+
+function ActivityCard({ activity }: { activity: ActivitySummary }) {
+  const { t, locale } = useTranslation();
+  const lessons = activity.todayCount - activity.todayWords;
+  return (
+    <Card tone="plain" className="day-card day-activity" aria-labelledby="day-activity-title">
+      <div className="day-card-head">
+        <h2 id="day-activity-title">{t("today-activity-title")}</h2>
+        {activity.bestStreak > 0 ? (
+          <span className="day-note">
+            {t("today-activity-best", { days: activity.bestStreak })}
+          </span>
+        ) : null}
+      </div>
+      <div
+        className="activity-heatmap day-heatmap"
+        role="img"
+        aria-label={t("today-activity-summary", {
+          total: activity.total,
+          best: activity.bestStreak,
+        })}
+      >
+        {activity.days.map((day) => (
+          <span
+            key={day.day}
+            className={`activity-cell activity-level-${activityLevel(day.count)}`}
+            title={t("today-activity-cell", {
+              date: new Intl.DateTimeFormat(locale, {
+                month: "short",
+                day: "numeric",
+              }).format(new Date(`${day.day}T12:00:00`)),
+              count: day.count,
+            })}
+            aria-hidden="true"
+          />
+        ))}
+      </div>
+      <p className="day-note">
+        {activity.total === 0
+          ? t("today-activity-empty")
+          : activity.todayCount === 0
+            ? t("today-activity-none")
+            : t("today-activity-today", { tasks: lessons, words: activity.todayWords })}
+      </p>
+    </Card>
+  );
 }
 
 export function TodayScreen({
   content,
   stateJson,
   learnerLabel,
-  streak,
   status,
   activity,
+  preview: ask,
   onStart,
+  onStudyWords,
+  onRead,
   onOpenStats,
-  companion,
-  recordsWriter,
-  onStateChange,
-  onOpenNotes,
 }: TodayScreenProps) {
-  const companionEntry = companionById(companion);
   const { t, locale } = useTranslation();
-  const [duration, setDuration] = useState<(typeof DURATIONS)[number]>(25);
-  const [openRule, setOpenRule] = useState<string | null>(null);
+  const [duration, setDuration] = useState<number>(25);
+  const [preview, setPreview] = useState<LessonPreview | null>(null);
   const state = useMemo(() => parseLearnerState(stateJson), [stateJson]);
   const progress = useKcProgress(content, state, locale);
-  const due = dueCount(progress);
-  const reviews = totalReviews(progress);
-  const weak = weakestKcs(progress);
   const level = levelView(progress, state.startLevel);
-  const levelName = level.preA1 ? t("level-pre-a1") : level.current;
-  const nextLevel = level.next;
-  const levelPercent = level.percent;
-  const levelMastered = level.mastered;
-  const levelTotal = level.total;
-  const overallPercent =
-    progress.length === 0
-      ? 0
-      : Math.round(
-          progress.reduce((sum, kc) => sum + kc.percent, 0) / progress.length,
-        );
   const errors = useMemo(
     () =>
       misconceptionProgress(content, state, locale)
         .filter((entry) => entry.manifested > 0 && entry.status !== "cured")
-        .slice(0, 4),
+        .sort((a, b) => b.manifested - a.manifested)
+        .slice(0, 5),
     [content, state, locale],
   );
-  const notes = useMemo<NoteItem[]>(() => {
-    const items: NoteItem[] = weak.slice(0, 2).map((kc) => ({
-      key: `focus-${kc.kcId}`,
-      labelKey: "today-notes-review",
-      title: kc.title,
-      detail: t("today-notes-review-note", { percent: kc.percent }),
-      tone: "focus",
-    }));
-    for (const error of errors.filter((entry) => entry.status === "active")) {
-      items.push({
-        key: `watch-${error.id}`,
-        labelKey: "today-notes-watch",
-        title: error.title,
-        detail: t("today-notes-watch-note", {
-          percent: Math.round(error.strength * 100),
-        }),
-        tone: "watch",
-      });
-      if (items.length >= 3) {
-        break;
-      }
-    }
-    return items.slice(0, 3);
-  }, [errors, weak, t]);
 
-  const statusCues: Array<{
-    label: string;
-    tone: "warning" | "danger";
-  }> = [];
+  useEffect(() => {
+    let cancelled = false;
+    void ask(duration)
+      .then((next) => {
+        if (!cancelled) {
+          setPreview(next);
+        }
+      })
+      // Without a preview the button still starts a lesson.
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [ask, duration]);
+
+  const cues: Array<{ label: string; tone: "warning" | "danger" }> = [];
   if (!status.online) {
-    statusCues.push({
-      label: t("sync-offline"),
-      tone: "warning",
-    });
+    cues.push({ label: t("sync-offline"), tone: "warning" });
   }
   if (status.pendingOutbox > 0) {
-    statusCues.push({
+    cues.push({
       label: t("sync-pending", { count: status.pendingOutbox }),
       tone: "warning",
     });
   }
   if (status.rejectedOutbox > 0) {
-    statusCues.push({
+    cues.push({
       label: t("sync-rejected", { count: status.rejectedOutbox }),
       tone: "danger",
     });
   }
   if (status.clockDrift) {
-    statusCues.push({
-      label: t("sync-clock-warning"),
-      tone: "warning",
-    });
+    cues.push({ label: t("sync-clock-warning"), tone: "warning" });
   }
 
-  const renderErrorRow = (error: MisconceptionProgress) => (
-    <div className="error-notebook-row" key={error.id}>
-      <span className="error-notebook-mark" aria-hidden="true">
-        ×
-      </span>
-      <span className="error-notebook-copy">
-        <strong>{error.title}</strong>
-        <span>{t(`progress-status-${error.status}`)}</span>
-      </span>
-      <span className="error-notebook-count">
-        {t("today-error-count", { count: error.manifested })}
-      </span>
-    </div>
-  );
-
   return (
-    <div className="today-screen">
-      <header className="today-masthead">
-        <div className="today-identity">
-          {learnerLabel ? (
-            <span className="today-avatar" aria-hidden="true">
-              {learnerLabel.slice(0, 1)}
-            </span>
-          ) : null}
-          <div>
-            <p className="eyebrow">{t("today-eyebrow")}</p>
-            <h1>
-              {learnerLabel
-                ? t("today-greeting", { name: learnerLabel })
-                : t("today-greeting-anonymous")}
-            </h1>
-          </div>
-        </div>
-        <div className="today-masthead-side">
+    <div className="day">
+      <header className="day-head">
+        <h1>
+          {learnerLabel
+            ? t("today-greeting", { name: learnerLabel })
+            : t("today-greeting-anonymous")}
+        </h1>
+        {activity.streak > 0 ? (
           <span className="streak-meta">
-            <StudioIcon name="streak" size={17} />
-            <span>{t("today-streak", { days: streak })}</span>
+            <StudioIcon name="streak" size={18} />
+            <span>{t("today-streak", { days: activity.streak })}</span>
           </span>
-          {statusCues.length > 0 ? (
-            <div className="today-status" role="status" aria-live="polite">
-              {statusCues.map((cue) => (
-                <StatusMeta
-                  key={cue.label}
-                  tone={cue.tone === "danger" ? "danger" : "warning"}
-                  dot
-                >
-                  {cue.label}
-                </StatusMeta>
-              ))}
-            </div>
-          ) : null}
-        </div>
+        ) : null}
+        {cues.length > 0 ? (
+          <div className="day-status" role="status" aria-live="polite">
+            {cues.map((cue) => (
+              <StatusMeta key={cue.label} tone={cue.tone} dot>
+                {cue.label}
+              </StatusMeta>
+            ))}
+          </div>
+        ) : null}
       </header>
 
       {status.updateReady ? (
@@ -254,363 +521,46 @@ export function TodayScreen({
         </div>
       ) : null}
 
-      <div className="today-bento">
-        <section
-          className="today-hero-banner"
-          aria-labelledby="today-route-title"
-        >
-          <HeroIllustration />
-          <div className="today-hero-scrim" aria-hidden="true" />
-          <div className="today-hero-content">
-            <div className="today-hero-topline">
-              <span className="today-hero-companion">
-                <CompanionSprite
-                  companion={companion}
-                  size={44}
-                  mood={companion === "sendo" ? "idle" : "perched"}
-                  className="today-hero-iella"
-                />
-                <span>{t(companionEntry.nameKey)}</span>
-                <span className="meta-separator" aria-hidden="true">
-                  ·
-                </span>
-                <span>{t(companionEntry.kickerKey)}</span>
-              </span>
-            </div>
-            <div className="today-hero-copy">
-              <span className="bento-kicker">{t("today-route-eyebrow")}</span>
-              <h2 id="today-route-title">{t("today-route-title")}</h2>
-              <p>{t("today-route-body")}</p>
-            </div>
-            <div className="today-hero-actions">
-              <div
-                className="duration-pills"
-                role="group"
-                aria-label={t("today-duration-label")}
-              >
-                {DURATIONS.map((minutes) => (
-                  <button
-                    key={minutes}
-                    type="button"
-                    className={`duration-pill${duration === minutes ? " active" : ""}`}
-                    aria-pressed={duration === minutes}
-                    onClick={() => setDuration(minutes)}
-                  >
-                    {t("today-duration", { minutes })}
-                  </button>
-                ))}
-              </div>
-              <Button
-                type="button"
-                variant="primary"
-                size="lg"
-                className="route-start"
-                onClick={() => onStart(duration)}
-              >
-                {t("session-start")}
-                <StudioIcon name="arrow-right" size={17} />
-              </Button>
-              <StatusMeta tone="neutral" dot className="today-hero-level">
-                {levelName} → {nextLevel}
-              </StatusMeta>
-            </div>
-          </div>
-        </section>
-
-        <Card
-          tone="plain"
-          className="bento-card bento-level"
-          aria-labelledby="today-level-title"
-        >
-          <div className="bento-card-heading">
-            <span className="bento-kicker" id="today-level-title">
-              {t("today-level-progress")}
-            </span>
-            <StatusMeta tone="accent" dot>
-              {levelName} → {nextLevel}
-            </StatusMeta>
-          </div>
-          <div className="level-figure">
-            <strong>
-              {levelPercent === null ? `${levelMastered} / ${levelTotal}` : `${levelPercent}%`}
-            </strong>
-          </div>
-          {levelPercent === null ? null : (
-            <ProgressBar
-              value={levelPercent}
-              tone="green"
-              label={t("today-level-progress")}
-            />
-          )}
-          <p className="bento-note">
-            {levelTotal === 0
-              ? level.preA1 && levelPercent
-                ? t("level-start-note", {
-                    percent: levelPercent,
-                    next: nextLevel,
-                  })
-                : t("today-level-empty")
-              : t("today-level-note", {
-                  mastered: levelMastered,
-                  total: levelTotal,
-                })}
-          </p>
-        </Card>
-
-        <Card
-          tone="plain"
-          className="bento-card bento-due"
-          aria-labelledby="today-due-title"
-        >
-          <div className="bento-card-heading">
-            <span className="bento-kicker">{t("today-due-kicker")}</span>
-            <StudioIcon name="sync" size={17} />
-          </div>
-          <h2 id="today-due-title">{t("today-due-title")}</h2>
-          <div className="due-metric">
-            <strong className="due-value">{due}</strong>
-            <span>{t("today-memory-due-label")}</span>
-          </div>
-          <p className="bento-note">
-            {due === 0
-              ? t("today-due-empty")
-              : t("today-due-observations", {
-                  count: reviews,
-                  rules: progress.length,
-                })}
-          </p>
-          <Button
-            type="button"
-            variant="secondary"
-            size="sm"
-            disabled={due === 0}
-            onClick={() => onStart(duration)}
-          >
-            {t("today-review-due")}
-          </Button>
-        </Card>
-
-        <Card
-          tone="plain"
-          className="bento-card bento-activity"
-          aria-labelledby="today-activity-title"
-        >
-          <div className="bento-card-heading">
-            <div>
-              <span className="bento-kicker">{t("today-activity-kicker")}</span>
-              <h2 id="today-activity-title">{t("today-activity-title")}</h2>
-            </div>
-            <span className="activity-best">
-              {t("today-activity-best", { days: activity.bestStreak })}
-            </span>
-          </div>
-          <div className="activity-calendar">
-            <div className="activity-weekday-labels" aria-hidden="true">
-              <span />
-              <span>{t("today-weekday-mon")}</span>
-              <span />
-              <span>{t("today-weekday-wed")}</span>
-              <span />
-              <span>{t("today-weekday-fri")}</span>
-              <span />
-            </div>
-            <div
-              className="activity-heatmap"
-              role="img"
-              aria-label={t("today-activity-summary", {
-                total: activity.total,
-                best: activity.bestStreak,
-              })}
-            >
-              {activity.days.map((day) => (
-                <span
-                  key={day.day}
-                  className={`activity-cell activity-level-${activityLevel(day.count)}`}
-                  title={t("today-activity-cell", {
-                    date: new Intl.DateTimeFormat(locale, {
-                      month: "short",
-                      day: "numeric",
-                    }).format(new Date(`${day.day}T12:00:00`)),
-                    count: day.count,
-                  })}
-                  aria-hidden="true"
-                />
-              ))}
-            </div>
-          </div>
-          <div className="activity-footer">
-            <p className="activity-note">
-              {activity.total === 0
-                ? t("today-activity-empty")
-                : t("today-activity-today", { count: activity.todayCount })}
-            </p>
-            <div
-              className="activity-legend"
-              aria-label={t("today-activity-legend")}
-            >
-              <span>{t("today-activity-less")}</span>
-              <i className="activity-cell activity-level-0" />
-              <i className="activity-cell activity-level-1" />
-              <i className="activity-cell activity-level-2" />
-              <i className="activity-cell activity-level-3" />
-              <i className="activity-cell activity-level-4" />
-              <span>{t("today-activity-more")}</span>
-            </div>
-          </div>
-        </Card>
-
-        <Card
-          tone="plain"
-          className="bento-card bento-mastery"
-          aria-labelledby="today-articles-title"
-        >
-          <div className="bento-card-heading">
-            <div>
-              <span className="bento-kicker">{t("today-articles-eyebrow")}</span>
-              <h2 id="today-articles-title">{t("today-articles-title")}</h2>
-            </div>
-            <span className="articles-count">
-              {t("today-articles-count", { count: progress.length })} ·{" "}
-              {overallPercent}%
-            </span>
-          </div>
-          <div className="mastery-list">
-            {progress.slice(0, 5).map((kc) => {
-              const status = masteryStatus(kc);
-              return (
-                <div className="mastery-row" key={kc.kcId}>
-                  <button
-                    type="button"
-                    className="mastery-row-heading"
-                    aria-expanded={openRule === kc.kcId}
-                    onClick={() =>
-                      setOpenRule((current) =>
-                        current === kc.kcId ? null : kc.kcId,
-                      )
-                    }
-                  >
-                    <strong>{kc.title}</strong>
-                    <span className="mastery-row-state">
-                      <StatusMeta tone={masteryTone(status.tone)} dot>
-                        {t(status.key)}
-                      </StatusMeta>
-                      <CrossfadeIcon
-                        name="chevron-down"
-                        activeName="chevron-up"
-                        active={openRule === kc.kcId}
-                        size={14}
-                      />
-                    </span>
-                  </button>
-                  <div className="mastery-row-bar">
-                    <ProgressBar
-                      value={kc.percent}
-                      tone={kc.mastered ? "green" : kc.due ? "coral" : "blue"}
-                      label={kc.title}
-                    />
-                    <span>{kc.percent}%</span>
-                  </div>
-                  <div
-                    className={`mastery-detail${openRule === kc.kcId ? " open" : ""}`}
-                    aria-hidden={openRule !== kc.kcId}
-                  >
-                    <div className="mastery-detail-inner">
-                      {kc.stabilityDays > 0
-                        ? t("today-kc-stability", {
-                            days: Math.max(1, Math.round(kc.stabilityDays)),
-                          })
-                        : t("today-kc-no-memory")}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            className="mastery-open"
-            onClick={onOpenStats}
-          >
-            {t("today-open-stats")}
-          </Button>
-        </Card>
-
-        <Card
-          tone="plain"
-          className="bento-card bento-errors"
-          aria-labelledby="today-error-title"
-        >
-          <div className="bento-card-heading">
-            <div>
-              <span className="bento-kicker">{t("today-error-kicker")}</span>
-              <h2 id="today-error-title">{t("today-error-notebook")}</h2>
-            </div>
-          </div>
-          {errors.length === 0 ? (
-            <p className="bento-empty">{t("today-error-empty")}</p>
-          ) : (
-            <div className="error-notebook-list">{errors.map(renderErrorRow)}</div>
-          )}
-          <p className="bento-note">{t("today-error-note")}</p>
-        </Card>
-
-        <Card
-          tone="plain"
-          className="bento-card bento-notes"
-          aria-labelledby="today-notes-title"
-        >
-          <div className="bento-card-heading">
-            <div>
-              <span className="bento-kicker">{t("today-notes-kicker")}</span>
-              <h2 id="today-notes-title">{t("today-notes-title")}</h2>
-            </div>
-            {onOpenNotes ? (
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                onClick={onOpenNotes}
-              >
-                {t("notes-open-workspace")}
-              </Button>
+      <div className="day-grid">
+        <LessonHero
+          content={content}
+          preview={preview}
+          duration={duration}
+          onDuration={setDuration}
+          onStart={() => onStart(duration, preview?.seed)}
+          onStudyWords={onStudyWords}
+        />
+        <WordsCard
+          content={content}
+          stateJson={stateJson}
+          startLevel={state.startLevel}
+          onStudyWords={onStudyWords}
+        />
+        <ReadingCard level={level.preA1 ? "A1" : level.current} onRead={onRead} />
+        <LevelCard
+          progress={progress}
+          startLevel={state.startLevel}
+          onOpenStats={onOpenStats}
+        />
+        <div className="day-side">
+          <ActivityCard activity={activity} />
+          <Card tone="plain" className="day-card day-errors" aria-labelledby="day-errors-title">
+            <h2 id="day-errors-title">{t("today-error-notebook")}</h2>
+            {errors.length === 0 ? (
+              <p className="day-note">{t("today-error-empty")}</p>
             ) : (
-              <StudioIcon name="practice" size={18} />
+              <ul>
+                {errors.map((error) => (
+                  <li key={error.id}>
+                    <span>{error.title}</span>
+                    <b>{t("today-error-count", { count: error.manifested })}</b>
+                  </li>
+                ))}
+              </ul>
             )}
-          </div>
-          {notes.length === 0 ? (
-            <p className="bento-empty">{t("today-notes-empty")}</p>
-          ) : (
-            <div className="notes-list">
-              {notes.map((note) => (
-                <div className={`note-row note-row-${note.tone}`} key={note.key}>
-                  <span className="note-row-label">{t(note.labelKey)}</span>
-                  <strong>{note.title}</strong>
-                  <span>{note.detail}</span>
-                </div>
-              ))}
-            </div>
-          )}
-          <details className="today-private-notes">
-            <summary>{t("today-private-notes")}</summary>
-            {recordsWriter && stateJson ? (
-              <NotesPanel
-                records={parseRecords(stateJson)}
-                anchor={{ kind: "standalone" }}
-                recordsWriter={recordsWriter}
-                stateJson={stateJson}
-                onStateChange={onStateChange}
-                title={t("today-private-notes-title")}
-                onOpenWorkspace={onOpenNotes}
-              />
-            ) : null}
-          </details>
-          <p className="bento-note">{t("today-notes-private")}</p>
-        </Card>
+          </Card>
+        </div>
       </div>
-
-      <IellaTip section="notes" />
     </div>
   );
 }

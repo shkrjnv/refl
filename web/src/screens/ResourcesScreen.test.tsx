@@ -19,12 +19,14 @@ function renderResources(graphUnlocked: boolean) {
 }
 
 describe("Resources", () => {
-  it("lists Library and Notes, each with one line, and opens them", () => {
+  it("lists the shelves, each with one line, and opens them", () => {
     const { opened, container } = renderResources(false);
     expect(screen.getByRole("heading", { name: "Ресурсы" })).toBeTruthy();
     const cards = [...container.querySelectorAll(".resources-card")];
     expect(cards.map((card) => card.getAttribute("data-resource"))).toEqual([
-      "library",
+      "books",
+      "magazine",
+      "reference",
       "notes",
     ]);
     for (const card of cards) {

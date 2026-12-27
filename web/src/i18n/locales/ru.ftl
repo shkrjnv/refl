@@ -162,23 +162,13 @@ auth-access-eyebrow = Доступ
 auth-check-status = Проверить статус
 auth-pending-check-note = Статус проверяется новым входом. Приглашение остаётся в браузере.
 
-today-eyebrow = Сегодня
 today-greeting = Рады видеть вас, { $name }
 today-greeting-anonymous = Рады видеть вас
 sync-status-label = Состояние синхронизации
-today-route-eyebrow = Маршрут на сегодня
-today-route-title = Сегодняшний маршрут
-today-route-body = Короткое повторение, одно новое правило и практика всех трёх видов заданий.
-today-level = Уровень
-today-articles-eyebrow = Правила
-today-articles-title = Правила уровня
 today-open-stats = Открыть прогресс
-today-articles-count = { $count } правил
 today-kc-mastered = Освоено
 today-kc-progress = В работе
 today-kc-new = Новое
-today-kc-stability = Память: { $days } дн.
-today-kc-no-memory = Памяти пока нет
 iella-note-title = Иелла слушает
 iella-note-body = Ответы остаются на устройстве до синхронизации. Маршрут подстраивается под то, что вы реально отвечаете.
 
@@ -389,34 +379,9 @@ profile-milestone-ten-reviews-note = Десять наблюдений по ма
 profile-account-title = Аккаунт и способы входа
 profile-route-title = Настройте студию под себя
 profile-route-note = Палитры, оформление и навигационный док находятся в настройках.
-today-edit-layout = Изменить раскладку
-today-done = Готово
-today-reset-layout = Сбросить раскладку
-today-widget-move-up = Переместить «{ $title }» вверх
-today-widget-move-down = Переместить «{ $title }» вниз
-today-widget-compact = Компактно
-today-widget-wide = Широко
-today-memory-title = Память
-today-memory-due = { $count } к повторению
 today-memory-due-label = к повторению
-today-memory-ring = { $percent }% в памяти, правил: { $count }
-today-memory-in-memory = в памяти
-today-memory-count = { $count } из { $total } правил
-today-memory-stability = Средняя устойчивость: { $days } дн.
-today-memory-empty = Память ещё не началась. Завершите сессию, чтобы запустить кольцо.
-today-review-due = Повторить
-today-focus-kicker = Активный фокус
-today-focus-title = Ошибки и фокус
-today-focus-empty = Слабых мест пока нет. Первые ответы покажут их здесь.
-today-activity-kicker = Последние недели
-today-activity-title = Активность за неделю
+today-activity-title = Активность
 today-activity-best = Лучшая серия: { $days } дн.
-today-activity-today = Сегодня: { $count } { $count ->
-    [one] ответ
-    [few] ответа
-    [many] ответов
-   *[other] ответа
-  }
 today-activity-summary = { $total } ответов за последние недели. Лучшая серия: { $best } дн.
 today-activity-empty = За последние недели активности пока нет.
 
@@ -463,21 +428,9 @@ progress-calibration-empty = Пока недостаточно прогнозн�
 progress-calibration-note = Диагональ означает идеальную калибровку. Точки сравнили бы прогноз модели с наблюдаемой точностью.
 progress-predicted = Прогноз
 progress-actual = Факт
-today-widget-drag = Перетащить «{ $title }»
-today-widget-resize = Изменить размер «{ $title }»
-today-widget-row-tall = высокий
-today-widget-row-compact = компактный
-today-widget-span = { $columns } колонки · { $row }
 progress-fsrs-badge = Интервальные повторения
-today-widget-resize-target = Цель: { $columns } колонки × { $rows } строки
 progress-iso-tooltip = { $level }: освоено { $mastered } из { $total } · { $percent }%
-today-activity-less = Меньше
-today-activity-more = Больше
-today-weekday-mon = Пн
-today-weekday-wed = Ср
-today-weekday-fri = Пт
 
-today-activity-legend = Интенсивность активности
 
 today-activity-cell = { $date }: { $count } { $count ->
     [one] ответ
@@ -490,30 +443,14 @@ today-activity-cell = { $date }: { $count } { $count ->
 
 today-duration-label = Длина сессии
 today-duration = { $minutes } мин
-today-level-progress = Прогресс уровня
-today-level-note = Освоено { $mastered } из { $total } правил на этом уровне.
 today-level-empty = Уровень начнёт расти после первой сессии.
-today-due-kicker = К повторению сегодня
-today-due-title = Повторения и наблюдения
-today-due-observations = { $count } наблюдений по { $rules } правилам.
-today-due-empty = Сейчас ничего не ждёт повторения. Начните сессию, чтобы маршрут оставался тёплым.
-today-status-mastered = Освоено
-today-status-fading = Угасает
-today-status-learning = Изучается
-today-status-not-started = Не начато
-today-error-kicker = Повторяющиеся паттерны
 today-error-notebook = Тетрадь ошибок
-today-error-count = ×{ $count }
-today-error-note = Видно только вам. Паттерны собраны из ваших ответов.
+today-error-count = { $count ->
+    [one] { $count } раз
+    [few] { $count } раза
+   *[other] { $count } раз
+}
 today-error-empty = Повторяющихся ошибок пока нет. Первые ответы появятся здесь.
-today-notes-kicker = Личные заметки
-today-notes-title = Заметки и фокус маршрута
-today-notes-review = Повторить
-today-notes-review-note = Освоено на { $percent }% · вернитесь к этому правилу.
-today-notes-watch = Следить
-today-notes-watch-note = Ещё активно, прочность { $percent }%.
-today-notes-empty = Фокуса пока нет. Первая сессия создаст заметку здесь.
-today-notes-private = Эти заметки видите только вы.
 
 # W13 — public profile preview and embedded settings.
 
@@ -645,8 +582,6 @@ notes-count = { $used } / { $limit } байт
 notes-cancel = Отмена
 notes-save = Сохранить
 notes-error-save = Заметку не удалось сохранить. Попробуйте ещё раз.
-today-private-notes = Мои личные заметки
-today-private-notes-title = Заметки на сегодня
 
 vocab-eyebrow = Слова
 vocab-title = Словарь
@@ -808,7 +743,6 @@ graph-zoom-out = Отдалить
 graph-zoom-fit = Вся карта
 graph-gesture-hint = Перетащите карту, чтобы сдвинуть её. Масштаб — щипком или Ctrl и колесом мыши.
 graph-back = Назад: { $title }
-vocab-form-eyebrow = Ваши слова
 vocab-form-note = Личное слово видно только вам, работает офлайн и получает две свои карточки повторения.
 vocab-io-label = Импорт и экспорт словаря
 # review = draft: на вычитку Hara.
@@ -1020,3 +954,38 @@ magazine-open = Читать выпуск
 magazine-unavailable = Журнал не загрузился. Проверьте связь; открытые раньше выпуски остаются на устройстве.
 magazine-empty = Выпусков пока нет. Первый появится в течение суток.
 magazine-retry = Повторить
+
+# Today and the shelves (docs/16)
+today-lesson = Занятие
+today-lesson-new = Новая тема
+today-lesson-current = Продолжаем тему
+today-lesson-review = Повторение
+today-lesson-check = Проверка пройденного
+today-lesson-also = Ещё в занятии: { $topics }
+today-lesson-reviews = Повторим: { $topics }
+today-lesson-more = { $topics } и ещё { $count }
+today-lesson-none = На сегодня занятий нет
+today-lesson-none-note = Повторять пока нечего, новых тем тоже нет. Можно поучить слова или почитать.
+today-words-due = повторить
+today-words-new = новых
+today-reading = Чтение
+today-reading-chapter = Часть { $chapter } из { $chapters }
+today-reading-level = Уровень { $level }
+today-reading-continue = Читать дальше
+today-reading-open = Открыть
+today-level-title = Уровень { $level }
+today-level-of = из { $total } тем освоено
+today-level-topics = Темы уровня
+today-topic-mastered = освоено
+today-topic-due = пора повторить
+today-topic-learning = учится
+today-topic-new = впереди
+today-activity-none = Сегодня ответов ещё не было.
+today-activity-today = Сегодня: заданий { $tasks }, слов { $words }.
+vocab-more = Показать ещё (осталось { $count })
+resources-books-title = Книги
+resources-books-note = Книги с переводом по нажатию на слово и ваши файлы.
+resources-magazine-title = Журнал
+resources-magazine-note = Свежие статьи о науке, мире и людях.
+resources-reference-title = Объяснения
+resources-reference-note = Правила с примерами, коротко и подробно.

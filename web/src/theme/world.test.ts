@@ -15,14 +15,14 @@ const locales = ["en", "ru", "uz"].map((locale) =>
 );
 
 describe("W14 visual system", () => {
-  it("restores a full-width photographic hero with a directional scrim", () => {
+  it("keeps the photograph and its scrim behind the lesson on Today", () => {
     expect(appCss).toMatch(
-      /\.today-hero-banner \{[\s\S]*?min-height: 280px[\s\S]*?grid-column: 1 \/ -1/,
+      /\.day-hero \{[\s\S]*?min-height: 340px/,
     );
     expect(appCss).toMatch(
-      /\.today-hero-banner \.hero-illustration \{[\s\S]*?object-fit: cover/,
+      /\.day-hero \.hero-illustration \{[\s\S]*?object-fit: cover/,
     );
-    expect(appCss).toMatch(/\.today-hero-scrim \{[\s\S]*?linear-gradient/);
+    expect(appCss).toMatch(/\.day-hero-scrim \{[\s\S]*?linear-gradient/);
   });
 
   it("renders the auth title as solid ink without a gradient fill", () => {

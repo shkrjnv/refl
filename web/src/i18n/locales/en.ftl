@@ -161,23 +161,13 @@ auth-access-eyebrow = Access
 auth-check-status = Check status
 auth-pending-check-note = Status is checked with a new sign-in. Your invite stays with the browser.
 
-today-eyebrow = Today
 today-greeting = Good to see you, { $name }
 today-greeting-anonymous = Good to see you
 sync-status-label = Sync status
-today-route-eyebrow = Route for today
-today-route-title = Today's route
-today-route-body = A short review, one new article rule, and practice across all three item types.
-today-level = Level
-today-articles-eyebrow = Rules
-today-articles-title = Rules at this level
 today-open-stats = Open progress
-today-articles-count = { $count } rules
 today-kc-mastered = Mastered
 today-kc-progress = In progress
 today-kc-new = New
-today-kc-stability = Memory: { $days } days
-today-kc-no-memory = No memory yet
 iella-note-title = Iella is listening
 iella-note-body = Your answers stay on this device until sync. The route adapts to what you actually answer.
 
@@ -380,32 +370,9 @@ profile-milestone-ten-reviews-note = Ten observations across the route.
 profile-account-title = Account and linked methods
 profile-route-title = Make the studio yours
 profile-route-note = Palettes, layout skins, and the navigation dock live in Settings.
-today-edit-layout = Edit layout
-today-done = Done
-today-reset-layout = Reset layout
-today-widget-move-up = Move { $title } up
-today-widget-move-down = Move { $title } down
-today-widget-compact = Compact
-today-widget-wide = Wide
-today-memory-title = Memory
-today-memory-due = { $count } due
 today-memory-due-label = due
-today-memory-ring = { $percent }% in memory, { $count } rules
-today-memory-in-memory = in memory
-today-memory-count = { $count } of { $total } rules
-today-memory-stability = Average stability: { $days } days.
-today-memory-empty = No memory has started yet. Finish a session to start the ring.
-today-review-due = Review due
-today-focus-kicker = Active focus
-today-focus-title = Misconceptions and focus
-today-focus-empty = No weak spots yet. Your first answers will surface them here.
-today-activity-kicker = Recent weeks
-today-activity-title = Weekly activity
+today-activity-title = Activity
 today-activity-best = Best: { $days } days
-today-activity-today = Today: { $count } { $count ->
-    [one] answer
-   *[other] answers
-  }
 today-activity-summary = { $total } answers in recent weeks. Best streak: { $best } days.
 today-activity-empty = No activity in recent weeks yet.
 
@@ -452,21 +419,9 @@ progress-calibration-empty = Not enough forecast answers yet for a calibrated cu
 progress-calibration-note = The diagonal is perfect calibration. Points would compare the model's predicted accuracy with observed accuracy.
 progress-predicted = Predicted
 progress-actual = Actual
-today-widget-drag = Drag { $title }
-today-widget-resize = Resize { $title }
-today-widget-row-tall = tall
-today-widget-row-compact = compact
-today-widget-span = { $columns } columns · { $row }
 progress-fsrs-badge = Spaced review
-today-widget-resize-target = Target: { $columns } columns × { $rows } rows
 progress-iso-tooltip = { $level }: { $mastered } of { $total } mastered · { $percent }%
-today-activity-less = Less
-today-activity-more = More
-today-weekday-mon = Mon
-today-weekday-wed = Wed
-today-weekday-fri = Fri
 
-today-activity-legend = Activity intensity
 
 today-activity-cell = { $date }: { $count } { $count ->
     [one] answer
@@ -477,30 +432,13 @@ today-activity-cell = { $date }: { $count } { $count ->
 
 today-duration-label = Session length
 today-duration = { $minutes } min
-today-level-progress = Level progress
-today-level-note = { $mastered } of { $total } rules mastered at this level.
 today-level-empty = Your level grows after the first session.
-today-due-kicker = Due today
-today-due-title = Reviews and observations
-today-due-observations = { $count } observations across { $rules } rules.
-today-due-empty = Nothing is due right now. Start a session to keep the route warm.
-today-status-mastered = Mastered
-today-status-fading = Fading
-today-status-learning = Learning
-today-status-not-started = Not started
-today-error-kicker = Recurring patterns
 today-error-notebook = Error notebook
-today-error-count = ×{ $count }
-today-error-note = Private to you. These patterns are read from your answers.
+today-error-count = { $count ->
+    [one] once
+   *[other] { $count } times
+}
 today-error-empty = No recurring mistakes yet. Your first answers will surface them here.
-today-notes-kicker = Private notes
-today-notes-title = Notes and route focus
-today-notes-review = Review
-today-notes-review-note = { $percent }% mastered · revisit this rule.
-today-notes-watch = Watch
-today-notes-watch-note = Still active at { $percent }% strength.
-today-notes-empty = No route focus yet. Your first session will create a note here.
-today-notes-private = Only you can see these notes.
 
 # W13 — public profile preview and embedded settings.
 
@@ -627,8 +565,6 @@ notes-count = { $used } / { $limit } bytes
 notes-cancel = Cancel
 notes-save = Save note
 notes-error-save = The note could not be saved. Try again.
-today-private-notes = My private notes
-today-private-notes-title = Notes on today
 
 vocab-eyebrow = Words
 vocab-title = Vocabulary
@@ -789,7 +725,6 @@ graph-zoom-out = Zoom out
 graph-zoom-fit = Fit
 graph-gesture-hint = Drag to move the map. Pinch or press Ctrl and scroll to zoom.
 graph-back = Back to { $title }
-vocab-form-eyebrow = Your words
 vocab-form-note = A personal word is private, works offline, and gets its own two review cards.
 vocab-io-label = Vocabulary import and export
 vocab-io-open = Import and export
@@ -997,3 +932,38 @@ magazine-open = Read the issue
 magazine-unavailable = The magazine can't be loaded. Check the connection; issues you have opened stay on the device.
 magazine-empty = No issues yet. The first one comes out within a day.
 magazine-retry = Try again
+
+# Today and the shelves (docs/16)
+today-lesson = Lesson
+today-lesson-new = New topic
+today-lesson-current = Still learning
+today-lesson-review = Review
+today-lesson-check = Check of earlier topics
+today-lesson-also = Also in this lesson: { $topics }
+today-lesson-reviews = To review: { $topics }
+today-lesson-more = { $topics } and { $count } more
+today-lesson-none = No lesson today
+today-lesson-none-note = Nothing to review and no new topic yet. You can study words or read.
+today-words-due = to review
+today-words-new = new
+today-reading = Reading
+today-reading-chapter = Part { $chapter } of { $chapters }
+today-reading-level = Level { $level }
+today-reading-continue = Continue reading
+today-reading-open = Open
+today-level-title = Level { $level }
+today-level-of = of { $total } topics mastered
+today-level-topics = Topics of the level
+today-topic-mastered = mastered
+today-topic-due = to review
+today-topic-learning = learning
+today-topic-new = ahead
+today-activity-none = No answers yet today.
+today-activity-today = Today: { $tasks } tasks, { $words } words.
+vocab-more = Show more ({ $count } left)
+resources-books-title = Books
+resources-books-note = Books where a tap explains a word, and your own files.
+resources-magazine-title = Magazine
+resources-magazine-note = New articles about science, the world and people.
+resources-reference-title = Explanations
+resources-reference-note = Rules with examples, short and in detail.
