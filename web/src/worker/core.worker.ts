@@ -125,6 +125,7 @@ function callCore(core: WasmCore, request: CoreRequest): JsonValue {
             request.budgetMs,
             request.lang,
             request.seed,
+            request.topic,
           ),
       );
     case "kcMeasures":

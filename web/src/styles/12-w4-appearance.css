@@ -86,29 +86,6 @@
   }
 }
 
-/* Today: the route is the hero, the greeting is a quiet masthead, and the
-   five article cards form a bento hierarchy instead of a repeated template. */
-.today-screen {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.today-avatar {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  flex: none;
-  place-items: center;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--sun);
-  box-shadow: var(--shadow-button);
-  color: var(--bg);
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
 /* Settings: appearance is the primary settings card; persistence diagnostics
    live only here, never in the Today header or status strip. */
 
@@ -141,26 +118,19 @@
   color: var(--text-muted);
   font-size: 13px;
 }
-
-/* Skin structure: palette is in tokens.css; these rules change geometry and
-   surface treatment without hardcoding colours outside the token file. */
 [data-skin="neo-brutalism"] .ui-card,
 [data-skin="neo-brutalism"] .kc-card,
-[data-skin="neo-brutalism"] .today-route,
 [data-skin="neo-brutalism"] .skin-option,
 [data-skin="neo-brutalism"] .ui-modal {
   border-width: 2px;
 }
-
 [data-skin="neo-brutalism"] .ui-button,
 [data-skin="neo-brutalism"] .theme-toggle,
 [data-skin="neo-brutalism"] .skin-select,
 [data-skin="neo-brutalism"] .segment,
-[data-skin="neo-brutalism"] .brand-mark,
-[data-skin="neo-brutalism"] .today-avatar {
+[data-skin="neo-brutalism"] .brand-mark {
   border: 2px solid var(--border);
 }
-
 
 [data-skin="soft-bento"] .ui-card,
 [data-skin="soft-bento"] .kc-card,
@@ -231,18 +201,12 @@
 [data-skin="laboratory"] .skin-option {
   border: 1px solid var(--border);
 }
-
 [data-skin="laboratory"] .kc-percent,
 [data-skin="laboratory"] .route-level strong,
-[data-skin="laboratory"] .articles-count,
 [data-skin="laboratory"] .metric-value,
 [data-skin="laboratory"] .stat-value {
   font-family: var(--font-mono);
   letter-spacing: -0.03em;
-}
-
-[data-skin="laboratory"] .today-route {
-  border: 1px solid var(--border);
 }
 
 [data-skin="laboratory"] .mobile-nav {
@@ -254,11 +218,6 @@
 /* Hero surfaces should stay legible on every palette. */
 
 @media (max-width: 460px) {
-
-  .today-avatar {
-    width: 38px;
-    height: 38px;
-  }
 
   .lesson-head-actions {
     width: 100%;

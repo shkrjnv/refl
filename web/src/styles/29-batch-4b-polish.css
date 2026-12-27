@@ -470,7 +470,6 @@
   background: var(--warning-surface);
 }
 
-
 @media (prefers-reduced-motion: reduce) {
   .book-cover img {
     transition: none;

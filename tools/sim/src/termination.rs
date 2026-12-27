@@ -27,6 +27,7 @@ fn learning_plan(now: Timestamp, run: usize, reviews: Vec<PlannedReview>) -> Pla
         started: now,
         seed: Seed::new(71).expect("seed"),
         history: History::default(),
+        topic: None,
         return_check: false,
         fast_pace: false,
         learn: vec![Learn {

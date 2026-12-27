@@ -39,6 +39,10 @@ struct Client {
     timed: bool,
     /// Is every answer wrong?
     wrong: bool,
+    /// The topic the learner chose for the next lessons.
+    topic: Option<String>,
+    /// The topics of the tasks given, in order.
+    given: Vec<(String, String)>,
     log: Vec<Value>,
 }
 
@@ -56,6 +60,8 @@ impl Client {
             session: 0,
             timed,
             wrong: false,
+            topic: None,
+            given: Vec::new(),
             log: Vec::new(),
         }
     }
@@ -143,6 +149,7 @@ impl Client {
             1_500_000.0,
             "ru",
             self.seed(),
+            self.topic.clone(),
         ));
         let mut plan = started["plan"].to_string();
         let mut decisions = vec![started["issued"].clone()];
@@ -168,6 +175,11 @@ impl Client {
                 }
                 "item" => {
                     self.append(std::mem::take(&mut decisions));
+                    let step = &parse(&plan)["steps"][0];
+                    self.given.push((
+                        step["kc"].as_str().unwrap().to_owned(),
+                        step["phase"].as_str().unwrap().to_owned(),
+                    ));
                     let result = self.answer(&next);
                     json!({
                         "kind": "answer",
@@ -328,7 +340,7 @@ fn a_bad_seed_or_language_is_an_error() {
     ] {
         let text = client
             .core
-            .plan_session(&client.snapshot, START, 1_500_000.0, lang, seed);
+            .plan_session(&client.snapshot, START, 1_500_000.0, lang, seed, None);
         assert!(text.contains("\"error\""), "{lang} {seed}");
     }
 }
@@ -383,4 +395,58 @@ fn a_learner_above_a_topic_is_asked_not_taught() {
     let (checks, lessons) = explained_a1(2.0);
     assert_eq!(checks, 4, "one per A1 topic of the bundle");
     assert_eq!(lessons, 0);
+}
+
+/// docs/04, «Занятие по выбранной теме»: the button once started an ordinary
+/// lesson, and a learner who chose prepositions got pronouns. Every live
+/// topic, for a learner who is new, who knows it all and who errs every time.
+#[test]
+fn a_chosen_topic_is_the_whole_lesson() {
+    let topics: Vec<String> = Client::new(true).bundle["content"]["kcs"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|e| e["status"] == json!("live"))
+        .map(|e| e["kc"]["id"].as_str().unwrap().to_owned())
+        .collect();
+    assert!(topics.len() > 3);
+    for (days, wrong) in [(0, false), (12, false), (0, true)] {
+        let mut client = Client::new(true);
+        client.days(days);
+        client.wrong = wrong;
+        for topic in &topics {
+            client.given.clear();
+            client.topic = Some(topic.clone());
+            client.now += DAY;
+            client.lesson();
+            let other: Vec<_> = client.given.iter().filter(|(kc, _)| kc != topic).collect();
+            assert!(other.is_empty(), "{topic} after {days} days: {other:?}");
+            let own = client.given.iter().filter(|(kc, _)| kc == topic).count();
+            assert!(own >= 3, "{topic} after {days} days: {own} tasks");
+        }
+        let of_topic = client
+            .of_type("plan_issued")
+            .filter(|p| p["trigger"] == json!("chosen_topic"))
+            .count();
+        assert_eq!(of_topic, topics.len());
+        for decision in client.of_type("plan_issued") {
+            assert_eq!(decision["violations"], json!([]));
+        }
+    }
+}
+
+#[test]
+fn an_unknown_topic_is_an_error() {
+    let client = Client::new(true);
+    for topic in ["en.gram.nothing.here", "not an id"] {
+        let text = client.core.plan_session(
+            &client.snapshot,
+            START,
+            900_000.0,
+            "ru",
+            1.0,
+            Some(topic.to_owned()),
+        );
+        assert!(text.contains("invalid_topic"), "{text}");
+    }
 }

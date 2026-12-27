@@ -211,6 +211,7 @@ fn stateful_plan_and_placement_methods_are_available() {
         1_500_000.0,
         "en",
         7.0,
+        None,
     ))
     .unwrap();
     let plan_json = plan["plan"].to_string();
@@ -361,6 +362,7 @@ fn plan_session_returns_a_plan_and_issued_decision() {
         1_500_000.0,
         "en",
         7.0,
+        None,
     ))
     .unwrap();
     assert_eq!(session["plan"]["budget"], json!("twenty_five"));
@@ -622,6 +624,7 @@ fn the_planner_history_and_the_fold_key_travel_with_the_snapshot() {
         900_000.0,
         "en",
         7.0,
+        None,
     ))
     .unwrap();
     assert_eq!(&plan["plan"]["history"], history);

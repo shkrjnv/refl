@@ -148,6 +148,7 @@ export interface WasmContext {
     budgetMs: number,
     lang: string,
     seed: number,
+    topic?: string | null,
   ): string;
   kcMeasures(snapshotJson: string, nowMs: number): string;
   nextItem(snapshotJson: string, planJson: string, nowMs: number, seed: number): string;
@@ -190,6 +191,7 @@ export interface WasmCore {
     budgetMs: number,
     lang: string,
     seed: number,
+    topic?: string | null,
   ): string;
   nextItem(
     bundleJson: string,

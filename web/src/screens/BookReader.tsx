@@ -491,13 +491,21 @@ export function BookReader({
       const first = [...(root?.querySelectorAll<HTMLElement>("[data-sentence-id]") ?? [])].find(
         (node) => (paged ? pageOf(node) >= page : node.getBoundingClientRect().bottom > top),
       );
-      writePlace(book.meta.id, {
-        chapter: chapter.id,
-        sentence: first?.dataset["sentenceId"] ?? null,
-      });
+      writePlace(
+        book.meta.id,
+        {
+          chapter: chapter.id,
+          sentence: first?.dataset["sentenceId"] ?? null,
+        },
+        {
+          title: book.meta.title,
+          chapter: book.book.chapters.indexOf(chapter) + 1,
+          chapters: book.book.chapters.length,
+        },
+      );
     }, 300);
     return () => window.clearTimeout(timer);
-  }, [book.meta.id, chapter, jumpSentence, paged, geometry, page, pageCount, progress]);
+  }, [book, chapter, jumpSentence, paged, geometry, page, pageCount, progress]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {

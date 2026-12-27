@@ -1011,6 +1011,7 @@ pub fn session_fsrs(
             started: track.now(),
             seed: Seed::new(0).expect("small"),
             history: History::default(),
+            topic: None,
             return_check: false,
             fast_pace: false,
             learn: Vec::new(),

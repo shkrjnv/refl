@@ -86,7 +86,8 @@ impl Planner<'_> {
         if plan
             .steps
             .iter()
-            .any(|st| st.phase.is_learning() && self.ready(s, &st.kc, now) < p.ready_min)
+            .filter(|st| st.phase.is_learning() && plan.topic.as_ref() != Some(&st.kc))
+            .any(|st| self.ready(s, &st.kc, now) < p.ready_min)
         {
             out.push(Violation::BlockedKc);
         }
@@ -105,7 +106,8 @@ impl Planner<'_> {
             out.push(Violation::NewKcs);
         }
 
-        if !block_kcs.is_empty() {
+        // A chosen topic goes before the debt: the learner asked for it.
+        if !block_kcs.is_empty() && plan.topic.is_none() {
             let reviewed: BTreeSet<&KcId> = plan
                 .done
                 .iter()
@@ -212,6 +214,9 @@ impl Planner<'_> {
     /// that the run rule is checked, not restated.
     fn alone_kc<'p>(&self, plan: &'p Plan, s: &State, now: Timestamp) -> Option<&'p KcId> {
         let p = self.params;
+        if let Some(topic) = &plan.topic {
+            return (!plan.deferred(topic)).then_some(topic);
+        }
         // Learning is over when the KC is mastered or, in course mode,
         // passed (docs/04, «Курс»).
         let mastered = |kc: &KcId| self.learned(s, kc, now);

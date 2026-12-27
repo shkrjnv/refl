@@ -69,7 +69,7 @@ describe("vocabulary screen", () => {
   it("lists bank senses and filters by meaning", () => {
     renderScreen();
     expect(
-      screen.getByRole("button", { name: "All" }).getAttribute("aria-pressed"),
+      screen.getByRole("button", { name: /^All/ }).getAttribute("aria-pressed"),
     ).toBe("true");
     expect(screen.getByRole("button", { name: /^cat/ })).toBeTruthy();
     expect(screen.getByText("a small animal with soft fur")).toBeTruthy();

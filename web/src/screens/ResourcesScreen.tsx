@@ -2,7 +2,7 @@ import type { AppRoute } from "../components/AppShell";
 import { StudioIcon, type StudioIconName } from "../components/StudioIcons";
 import { useTranslation } from "../i18n";
 
-export type ResourceRoute = "library" | "notes" | "graph";
+export type ResourceRoute = "books" | "magazine" | "reference" | "notes" | "graph";
 
 /** Below A2 the knowledge map is not offered; its route lands on Resources. */
 export function guardedRoute<Route extends AppRoute | "summary">(
@@ -15,6 +15,8 @@ export function guardedRoute<Route extends AppRoute | "summary">(
 export interface ResourcesScreenProps {
   /** The knowledge map is listed from level A2 reached (prototype/progress.ts). */
   graphUnlocked: boolean;
+  /** How much is inside, for the shelves that can be counted. */
+  counts?: Partial<Record<ResourceRoute, number>>;
   onOpen: (route: ResourceRoute) => void;
 }
 
@@ -27,10 +29,22 @@ interface ResourceCard {
 
 const CARDS: readonly ResourceCard[] = [
   {
-    route: "library",
+    route: "books",
     icon: "library",
-    titleKey: "nav-library",
-    noteKey: "resources-library-note",
+    titleKey: "resources-books-title",
+    noteKey: "resources-books-note",
+  },
+  {
+    route: "magazine",
+    icon: "globe",
+    titleKey: "resources-magazine-title",
+    noteKey: "resources-magazine-note",
+  },
+  {
+    route: "reference",
+    icon: "list",
+    titleKey: "resources-reference-title",
+    noteKey: "resources-reference-note",
   },
   {
     route: "notes",
@@ -46,8 +60,8 @@ const CARDS: readonly ResourceCard[] = [
   },
 ];
 
-/** One card per resource; each opens its screen (docs/16, "Навигация ученика"). */
-export function ResourcesScreen({ graphUnlocked, onOpen }: ResourcesScreenProps) {
+/** One card per shelf; each opens its screen (docs/16, "Навигация ученика"). */
+export function ResourcesScreen({ graphUnlocked, counts = {}, onOpen }: ResourcesScreenProps) {
   const { t } = useTranslation();
   const cards = CARDS.filter((card) => card.route !== "graph" || graphUnlocked);
   return (
@@ -71,6 +85,9 @@ export function ResourcesScreen({ graphUnlocked, onOpen }: ResourcesScreenProps)
                 <strong>{t(card.titleKey)}</strong>
                 <span>{t(card.noteKey)}</span>
               </span>
+              {counts[card.route] ? (
+                <span className="resources-card-count">{counts[card.route]}</span>
+              ) : null}
               <StudioIcon name="arrow-right" size={18} />
             </button>
           </li>

@@ -30,8 +30,8 @@ export const GAP = "_____";
 
 export const SET_SIZE = 5;
 
-/** Fewer places than this would mean the same questions on a second reading. */
-export const MIN_POOL = 2 * SET_SIZE;
+/** With fewer places every reading would ask the same. */
+export const MIN_POOL = SET_SIZE + 1;
 
 const SMALL = new Set(
   (
@@ -173,18 +173,19 @@ function nextQuestions(paragraphs: Paragraph[], seed: string): TextQuestion[] {
         .join(" ");
       if (passage.length > 420) return;
       const topic = subjects(passage);
-      // The right sentence must hold on to the passage: by a pointer such as
-      // "it" or "but" and a word, or by two words. The wrong ones begin in the
-      // same way but share nothing with the passage.
-      const points = POINTS_BACK.test(sentence.text);
-      if (shared(subjects(sentence.text), topic) < (points ? 1 : 2)) return;
+      // The right sentence points back: "it", "this", "but". So do the wrong
+      // ones, and they share as many words with the passage: the reader has to
+      // see what is pointed at. Without a pointer a sentence with the same
+      // words often fits too, and one without them is seen at a glance.
+      const own = shared(subjects(sentence.text), topic);
+      if (!POINTS_BACK.test(sentence.text) || own === 0) return;
       const wrong = shuffled(
         all.filter(
           ({ text, paragraph }) =>
             Math.abs(paragraph - at) > 1 &&
             fits(text) &&
-            POINTS_BACK.test(text) === points &&
-            shared(subjects(text), topic) === 0,
+            POINTS_BACK.test(text) &&
+            shared(subjects(text), topic) >= own,
         ),
         `${seed}:${sentence.id}`,
         ({ id }) => id,
@@ -228,12 +229,20 @@ function headingQuestions(paragraphs: Paragraph[], seed: string): TextQuestion[]
     if (passage.length < 120) continue;
     const topic = subjects(passage);
     const own = shared(subjects(heading), topic);
-    const wrong = shuffled(
-      headings.filter((other) => other !== heading && shared(subjects(other), topic) < own),
-      `${seed}:${first.id}`,
-      (text) => text,
-    ).slice(0, 2);
-    if (own === 0 || wrong.length < 2) continue;
+    const others = headings
+      .filter((other) => other !== heading)
+      .map((text) => ({ text, words: shared(subjects(text), topic) }));
+    // A heading closer to the passage than its own could be right as well.
+    // One that is as close must be there, or the shared words give the answer.
+    const close = others.filter(({ words }) => words === own);
+    if (own === 0 || close.length === 0 || others.some(({ words }) => words > own)) continue;
+    const order = (list: typeof others) =>
+      shuffled(list, `${seed}:${first.id}`, ({ text }) => text).map(({ text }) => text);
+    const wrong = [
+      ...order(close),
+      ...order(others.filter(({ words }) => words < own)),
+    ].slice(0, 2);
+    if (wrong.length < 2) continue;
     result.push({ id: `heading:${first.id}`, kind: "heading", passage, answer: heading, wrong });
   }
   return result;

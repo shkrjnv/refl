@@ -7,7 +7,7 @@
 use refl_core::book::{Book, coverage};
 use refl_core::bundle::{BUNDLE_FORMAT_VERSION, Bundle};
 use refl_core::event::{CURRENT_SCHEMA_VERSION, Decoded, EventPayload, Response, decode_event};
-use refl_core::ids::{ExplanationId, ItemRef, SubjectId};
+use refl_core::ids::{ExplanationId, ItemRef, KcId, SubjectId};
 use refl_core::kind::{CheckCtx, CheckOutcome, Compiled, ItemKind};
 use refl_core::lexicon::Lexicon;
 use refl_core::model::fold_version::{FOLD_INPUTS_FORMAT, fold_version};
@@ -604,9 +604,10 @@ fn plan(
     budget_ms: f64,
     lang: &str,
     seed: f64,
+    topic: Option<&str>,
 ) -> Result<Value, BridgeError> {
     let bundle = parse_bundle(bundle_json)?;
-    plan_with(&bundle, snapshot_json, now_ms, budget_ms, lang, seed)
+    plan_with(&bundle, snapshot_json, now_ms, budget_ms, lang, seed, topic)
 }
 
 fn plan_with(
@@ -616,6 +617,7 @@ fn plan_with(
     budget_ms: f64,
     lang: &str,
     seed: f64,
+    topic: Option<&str>,
 ) -> Result<Value, BridgeError> {
     let state = parse_state(snapshot_json)?;
     let now = timestamp(now_ms)?;
@@ -625,14 +627,16 @@ fn plan_with(
     let carried = parse_carried(snapshot_json)?;
     let reading_speed = carried.reading_speed(bundle, &params);
     let planner = Planner::new(&model, bundle, &params, &reading_speed);
-    let session = planner.build_session(
-        &state,
-        &carried.planner_history,
-        now,
-        budget,
-        parse_lang(lang)?,
-        parse_seed(seed)?,
-    );
+    let (lang, seed) = (parse_lang(lang)?, parse_seed(seed)?);
+    let history = &carried.planner_history;
+    let session = match topic {
+        None => planner.build_session(&state, history, now, budget, lang, seed),
+        Some(topic) => KcId::new(topic)
+            .and_then(|kc| {
+                planner.build_topic_session(&state, history, now, budget, lang, seed, &kc)
+            })
+            .ok_or_else(|| BridgeError::new("invalid_topic", "the topic is not open"))?,
+    };
     Ok(json!({
         "plan": to_value(&session.plan)?,
         "issued": session.issued.map(EventPayload::PlanIssued),
@@ -640,8 +644,10 @@ fn plan_with(
 }
 
 /// `lang` is the interface language; `seed` decides between equally good
-/// topics and is written into the issued decision (docs/11).
+/// topics and is written into the issued decision (docs/11). `topic` is the
+/// topic the learner chose to practise; without it the planner chooses.
 #[wasm_bindgen]
+#[allow(clippy::needless_pass_by_value)] // wasm-bindgen passes an owned string
 pub fn plan_session(
     bundle_json: &str,
     snapshot_json: &str,
@@ -649,6 +655,7 @@ pub fn plan_session(
     budget_ms: f64,
     lang: &str,
     seed: f64,
+    topic: Option<String>,
 ) -> String {
     export(plan(
         bundle_json,
@@ -657,6 +664,7 @@ pub fn plan_session(
         budget_ms,
         lang,
         seed,
+        topic.as_deref(),
     ))
 }
 
@@ -1208,6 +1216,7 @@ impl CoreContext {
     }
 
     /// Same result as [`plan_session`].
+    #[allow(clippy::needless_pass_by_value)] // wasm-bindgen passes an owned string
     pub fn plan_session(
         &self,
         snapshot_json: &str,
@@ -1215,6 +1224,7 @@ impl CoreContext {
         budget_ms: f64,
         lang: &str,
         seed: f64,
+        topic: Option<String>,
     ) -> String {
         export(plan_with(
             &self.bundle,
@@ -1223,6 +1233,7 @@ impl CoreContext {
             budget_ms,
             lang,
             seed,
+            topic.as_deref(),
         ))
     }
 

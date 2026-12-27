@@ -418,13 +418,6 @@
   background: var(--green);
 }
 
-.activity-note {
-  margin: auto 0 0;
-  color: var(--text-muted);
-  font-size: 11px;
-}
-
-
 @media (max-width: 1080px) {
   .palette-options {
     grid-template-columns: 1fr;

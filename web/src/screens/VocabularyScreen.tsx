@@ -4,7 +4,7 @@ import { IellaTip } from "../components/IellaTip";
 import { recordingOf } from "../reference/dictionary";
 import { SpeakButton } from "../components/SpeakButton";
 import { WordSentence } from "../components/WordSentence";
-import { WordSet, type SetWord } from "../components/WordSet";
+import { WordSet } from "../components/WordSet";
 import { NotesPanel } from "../components/NotesPanel";
 import { StudioIcon } from "../components/StudioIcons";
 import { Button, Card, Modal, StatusMeta } from "../components/ui";
@@ -12,7 +12,8 @@ import type { Locale } from "../i18n";
 import { useTranslation } from "../i18n";
 import type { PrototypeContent } from "../prototype/content";
 import { parseLearnerState, retrievability } from "../prototype/progress";
-import { allExamples, cardExamples } from "../prototype/wordExamples";
+import { gloss, studyWordsOf, wordViews, type WordView } from "../prototype/wordBank";
+import { cardExamples } from "../prototype/wordExamples";
 import {
   WORD_LEVELS,
   buildSet,
@@ -33,7 +34,6 @@ import {
 } from "../prototype/vocabularyIO";
 import {
   parseRecords,
-  type CustomLexemeView,
   type LexicalCardView,
   type PersonalRecords,
   type RecordStore,
@@ -48,30 +48,14 @@ export interface VocabularyScreenProps {
   onOpenNotes?: (noteId?: string) => void;
   /** A set of words takes the whole screen, like a session. */
   onSetOpen?: (open: boolean) => void;
+  /** Opened from Today: the set begins at once. */
+  startNow?: boolean;
 }
+
+/** Rows drawn at once: a list of thousands froze the phone. */
+const PAGE = 60;
 
 type Status = "all" | "new" | "learning" | "in_memory" | "due";
-
-interface WordView {
-  id: string;
-  lemma: string;
-  pos: string;
-  level: string;
-  rank: number;
-  definition: string;
-  glossUz: string;
-  glossRu: string;
-  examples: string[];
-  /** The lemma and its forms, to find the word in a sentence. */
-  forms: string[];
-  collocations: string[];
-  ipa: string;
-  audioKey: string | null;
-  card: LexicalCardView | null;
-  produce: LexicalCardView | null;
-  custom: CustomLexemeView | null;
-  bundleId: string | null;
-}
 
 function statusOf(card: LexicalCardView | null, now: number): Exclude<Status, "all"> {
   if (!card) {
@@ -90,16 +74,6 @@ const STATUS_KEYS: Record<Exclude<Status, "all">, string> = {
   in_memory: "vocab-status-memory",
   due: "vocab-status-due",
 };
-
-function gloss(word: WordView, locale: Locale): string {
-  if (locale === "uz") {
-    return word.glossUz;
-  }
-  if (locale === "ru") {
-    return word.glossRu;
-  }
-  return "";
-}
 
 interface FormState {
   id?: string;
@@ -128,6 +102,7 @@ export function VocabularyScreen({
   onStateChange,
   onOpenNotes,
   onSetOpen,
+  startNow = false,
 }: VocabularyScreenProps) {
   const { t } = useTranslation();
   const records: PersonalRecords = useMemo(
@@ -135,72 +110,9 @@ export function VocabularyScreen({
     [stateJson],
   );
   const now = Date.now();
-  const words = useMemo<WordView[]>(() => {
-    const bank: WordView[] = content.lexemes.flatMap((lexeme) =>
-      lexeme.senses.map((sense) => {
-        const custom =
-          Object.values(records.customLexemes).find(
-            (record) => !record.archived && record.bundle_lexeme_id === sense.id,
-          ) ?? null;
-        const card = records.lexicalCards[sense.id]?.recognize ?? null;
-        return {
-          id: sense.id,
-          lemma: lexeme.lemma,
-          pos: lexeme.pos,
-          level: lexeme.level,
-          rank: lexeme.frequency_rank,
-          definition: custom?.definition_en || sense.definition_en,
-          glossUz: custom?.gloss_uz || sense.gloss_uz,
-          glossRu: custom?.gloss_ru || sense.gloss_ru,
-          examples: allExamples(
-            custom?.context?.text ? [custom.context.text] : [],
-            custom?.examples ?? [],
-            sense.examples.map((example) => example.text),
-            sense.sentences ?? [],
-          ),
-          forms: [lexeme.lemma, ...lexeme.forms],
-          collocations:
-            custom && custom.collocations.length > 0
-              ? custom.collocations
-              : sense.collocations,
-          ipa: custom?.ipa || sense.ipa_us || sense.ipa_uk,
-          audioKey: sense.audio_key ?? null,
-          card,
-          produce: records.lexicalCards[sense.id]?.produce ?? null,
-          custom,
-          bundleId: sense.id,
-        };
-      }),
-    );
-    const personal: WordView[] = Object.values(records.customLexemes)
-      .filter((record) => !record.archived && !record.bundle_lexeme_id)
-      .map((record) => ({
-        id: record.custom_id,
-        lemma: record.lemma,
-        pos: record.pos ?? "",
-        level: "",
-        rank: 0,
-        definition: record.definition_en,
-        glossUz: record.gloss_uz,
-        glossRu: record.gloss_ru,
-        examples: allExamples(
-          record.context?.text ? [record.context.text] : [],
-          record.examples,
-        ),
-        forms: [record.lemma],
-        collocations: record.collocations,
-        ipa: record.ipa ?? "",
-        audioKey: record.audio_key ?? null,
-        card: records.lexicalCards[record.custom_id]?.recognize ?? null,
-        produce: records.lexicalCards[record.custom_id]?.produce ?? null,
-        custom: record,
-        bundleId: null,
-      }));
-    return [...bank, ...personal].sort((left, right) =>
-      left.lemma.localeCompare(right.lemma),
-    );
-  }, [content, records]);
+  const words = useMemo(() => wordViews(content, records), [content, records]);
   const [query, setQuery] = useState("");
+  const [shown, setShown] = useState(PAGE);
   const [status, setStatus] = useState<Status>("all");
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [formOpen, setFormOpen] = useState(false);
@@ -247,33 +159,34 @@ export function VocabularyScreen({
     }
     return status === "all" || statusOf(word.card, now) === status;
   });
-  const studyWords = useMemo<SetWord[]>(
-    () =>
-      words.map((word) => ({
-        id: word.id,
-        lemma: word.lemma,
-        pos: word.pos,
-        level: word.level,
-        rank: word.rank,
-        saved: word.custom !== null,
-        definition: word.definition,
-        gloss: gloss(word, locale),
-        examples: word.examples,
-        forms: word.forms,
-        recognize: word.card,
-        produce: word.produce,
-        ipa: word.ipa,
-        audioKey: word.audioKey,
-        collocations: word.collocations,
-      })),
-    [words, locale],
-  );
+  const studyWords = useMemo(() => studyWordsOf(words, locale), [words, locale]);
+  const counts = useMemo(() => {
+    const result: Record<Status, number> = {
+      all: words.length,
+      new: 0,
+      learning: 0,
+      in_memory: 0,
+      due: 0,
+    };
+    for (const word of words) {
+      result[statusOf(word.card, now)] += 1;
+    }
+    return result;
+    // The counts change with the words, not with the clock.
+  }, [words]);
   const dueNow = dueWords(studyWords, now).length;
   const freshAt = (at: WordLevel) =>
     studyWords.filter((word) => word.level === at && !word.recognize).length;
   const nextSet = buildSet(studyWords, level, now);
   const startSet = () =>
     setSet((old) => ({ id: (old?.id ?? 0) + 1, exercises: nextSet }));
+  const started = useRef(false);
+  useEffect(() => {
+    if (startNow && !started.current && nextSet.length > 0) {
+      started.current = true;
+      startSet();
+    }
+  });
 
   const saveCustom = async () => {
     setBusy(true);
@@ -437,7 +350,6 @@ export function VocabularyScreen({
     <section className="screen vocab-screen" aria-labelledby="vocab-title">
       <header className="screen-head">
         <div>
-          <p className="eyebrow">{t("vocab-eyebrow")}</p>
           <h1 id="vocab-title">{t("vocab-title")}</h1>
           <p className="screen-note">{t("vocab-note", { count: words.length })}</p>
         </div>
@@ -452,11 +364,14 @@ export function VocabularyScreen({
           </Button>
           <Button
             type="button"
-            variant="primary"
-            disabled={nextSet.length === 0}
-            onClick={startSet}
+            variant="secondary"
+            aria-expanded={formOpen}
+            onClick={() => {
+              setForm(EMPTY_FORM);
+              setFormOpen(true);
+            }}
           >
-            {t("words-start")}
+            {t("vocab-form-open")}
           </Button>
         </div>
       </header>
@@ -489,6 +404,14 @@ export function VocabularyScreen({
             ))}
           </select>
         </label>
+        <Button
+          type="button"
+          variant="primary"
+          disabled={nextSet.length === 0}
+          onClick={startSet}
+        >
+          {t("words-start")}
+        </Button>
       </div>
       <Modal
         open={ioOpen}
@@ -636,6 +559,106 @@ export function VocabularyScreen({
           </Card>
         ) : null}
       </Modal>
+      {formOpen ? (
+      <Card tone="plain" className="vocab-form-card">
+        <div className="vocab-form-head">
+          <div className="vocab-form-heading">
+            <h2>{form.id ? t("vocab-form-edit-title") : t("vocab-form-title")}</h2>
+            <p className="bento-note">{t("vocab-form-note")}</p>
+          </div>
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={() => {
+              setFormOpen(false);
+              setForm(EMPTY_FORM);
+            }}
+          >
+            {t("vocab-form-close")}
+          </Button>
+        </div>
+          <form
+            className="vocab-form"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void saveCustom();
+            }}
+          >
+            <label className="field">
+              <span>{t("vocab-form-lemma")}</span>
+              <input
+                className="answer-input"
+                value={form.lemma}
+                required
+                onChange={(event) =>
+                  setForm({ ...form, lemma: event.currentTarget.value })
+                }
+              />
+            </label>
+            <label className="field">
+              <span>{t("vocab-form-definition")}</span>
+              <textarea
+                className="answer-input"
+                rows={2}
+                value={form.definition}
+                required
+                onChange={(event) =>
+                  setForm({ ...form, definition: event.currentTarget.value })
+                }
+              />
+            </label>
+            <div className="vocab-form-row">
+              <label className="field">
+                <span>{t("vocab-form-gloss-uz")}</span>
+                <input
+                  className="answer-input"
+                  value={form.glossUz}
+                  onChange={(event) =>
+                    setForm({ ...form, glossUz: event.currentTarget.value })
+                  }
+                />
+              </label>
+              <label className="field">
+                <span>{t("vocab-form-gloss-ru")}</span>
+                <input
+                  className="answer-input"
+                  value={form.glossRu}
+                  onChange={(event) =>
+                    setForm({ ...form, glossRu: event.currentTarget.value })
+                  }
+                />
+              </label>
+            </div>
+            <label className="field">
+              <span>{t("vocab-form-examples")}</span>
+              <textarea
+                className="answer-input"
+                rows={2}
+                value={form.examples}
+                onChange={(event) =>
+                  setForm({ ...form, examples: event.currentTarget.value })
+                }
+              />
+            </label>
+            <label className="field">
+              <span>{t("vocab-form-collocations")}</span>
+              <input
+                className="answer-input"
+                value={form.collocations}
+                onChange={(event) =>
+                  setForm({ ...form, collocations: event.currentTarget.value })
+                }
+              />
+            </label>
+            {content.senseForForm(form.lemma) ? (
+              <p className="bento-note">{t("vocab-form-bank-match")}</p>
+            ) : null}
+            <Button type="submit" variant="primary" disabled={busy}>
+              {form.id ? t("vocab-form-save-edit") : t("vocab-form-save")}
+            </Button>
+          </form>
+      </Card>
+      ) : null}
       <div className="vocab-tools">
         <label className="field vocab-search">
           <span>{t("vocab-search-label")}</span>
@@ -644,7 +667,10 @@ export function VocabularyScreen({
             type="search"
             value={query}
             placeholder={t("vocab-search-placeholder")}
-            onChange={(event) => setQuery(event.currentTarget.value)}
+            onChange={(event) => {
+              setQuery(event.currentTarget.value);
+              setShown(PAGE);
+            }}
           />
         </label>
         <div className="vocab-filters" role="group" aria-label={t("vocab-filter-label")}>
@@ -654,9 +680,13 @@ export function VocabularyScreen({
               type="button"
               className={`vocab-filter${status === id ? " active" : ""}`}
               aria-pressed={status === id}
-              onClick={() => setStatus(id)}
+              onClick={() => {
+                setStatus(id);
+                setShown(PAGE);
+              }}
             >
-              {id === "all" ? t("vocab-filter-all") : t(STATUS_KEYS[id])}
+              {id === "all" ? t("vocab-filter-all") : t(STATUS_KEYS[id])}{" "}
+              <span className="vocab-filter-count">{counts[id]}</span>
             </button>
           ))}
         </div>
@@ -668,7 +698,7 @@ export function VocabularyScreen({
             <p>{t("vocab-empty")}</p>
           </Card>
         ) : (
-          filtered.map((word) => {
+          filtered.slice(0, shown).map((word) => {
             const wordStatus = statusOf(word.card, now);
             // The gloss in the UI language; English has none, so the English
             // definition stands in and is not repeated when the card opens.
@@ -762,6 +792,7 @@ export function VocabularyScreen({
                             collocations: (word.custom?.collocations ?? []).join(", "),
                           });
                           setFormOpen(true);
+                          window.scrollTo?.({ top: 0 });
                         }}
                       >
                         {t("vocab-edit-word")}
@@ -790,109 +821,16 @@ export function VocabularyScreen({
           })
         )}
       </div>
-      <Card tone="plain" className="vocab-form-card">
-        <div className="vocab-form-head">
-          <div className="vocab-form-heading">
-            <p className="eyebrow">{t("vocab-form-eyebrow")}</p>
-            <h2>{formOpen ? t("vocab-form-edit-title") : t("vocab-form-title")}</h2>
-            <p className="bento-note">{t("vocab-form-note")}</p>
-          </div>
-          <Button
-            type="button"
-            variant={formOpen ? "secondary" : "primary"}
-            onClick={() => {
-              setFormOpen((open) => !open);
-              if (formOpen) {
-                setForm(EMPTY_FORM);
-              }
-            }}
-          >
-            {formOpen ? t("vocab-form-close") : t("vocab-form-open")}
-          </Button>
-        </div>
-        {formOpen ? (
-          <form
-            className="vocab-form"
-            onSubmit={(event) => {
-              event.preventDefault();
-              void saveCustom();
-            }}
-          >
-            <label className="field">
-              <span>{t("vocab-form-lemma")}</span>
-              <input
-                className="answer-input"
-                value={form.lemma}
-                required
-                onChange={(event) =>
-                  setForm({ ...form, lemma: event.currentTarget.value })
-                }
-              />
-            </label>
-            <label className="field">
-              <span>{t("vocab-form-definition")}</span>
-              <textarea
-                className="answer-input"
-                rows={2}
-                value={form.definition}
-                required
-                onChange={(event) =>
-                  setForm({ ...form, definition: event.currentTarget.value })
-                }
-              />
-            </label>
-            <div className="vocab-form-row">
-              <label className="field">
-                <span>{t("vocab-form-gloss-uz")}</span>
-                <input
-                  className="answer-input"
-                  value={form.glossUz}
-                  onChange={(event) =>
-                    setForm({ ...form, glossUz: event.currentTarget.value })
-                  }
-                />
-              </label>
-              <label className="field">
-                <span>{t("vocab-form-gloss-ru")}</span>
-                <input
-                  className="answer-input"
-                  value={form.glossRu}
-                  onChange={(event) =>
-                    setForm({ ...form, glossRu: event.currentTarget.value })
-                  }
-                />
-              </label>
-            </div>
-            <label className="field">
-              <span>{t("vocab-form-examples")}</span>
-              <textarea
-                className="answer-input"
-                rows={2}
-                value={form.examples}
-                onChange={(event) =>
-                  setForm({ ...form, examples: event.currentTarget.value })
-                }
-              />
-            </label>
-            <label className="field">
-              <span>{t("vocab-form-collocations")}</span>
-              <input
-                className="answer-input"
-                value={form.collocations}
-                onChange={(event) =>
-                  setForm({ ...form, collocations: event.currentTarget.value })
-                }
-              />
-            </label>
-            {content.senseForForm(form.lemma) ? (
-              <p className="bento-note">{t("vocab-form-bank-match")}</p>
-            ) : null}
-            <Button type="submit" variant="primary" disabled={busy}>
-              {form.id ? t("vocab-form-save-edit") : t("vocab-form-save")}
-            </Button>
-          </form>
-        ) : null}
-      </Card>
+      {filtered.length > shown ? (
+        <Button
+          type="button"
+          variant="secondary"
+          className="vocab-more"
+          onClick={() => setShown((count) => count + PAGE)}
+        >
+          {t("vocab-more", { count: filtered.length - shown })}
+        </Button>
+      ) : null}
       {noteTarget ? (
         <NotesPanel
           records={records}

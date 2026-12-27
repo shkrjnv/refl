@@ -283,6 +283,7 @@ fn empty_plan(now: Timestamp, budget: Budget) -> Plan {
         started: now,
         seed: Seed::new(0).unwrap(),
         history: History::default(),
+        topic: None,
         return_check: false,
         fast_pace: false,
         learn: Vec::new(),

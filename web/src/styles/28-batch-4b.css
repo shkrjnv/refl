@@ -198,12 +198,6 @@
   color: var(--danger, var(--coral));
 }
 
-.today-private-notes summary {
-  min-height: var(--tap);
-  cursor: pointer;
-  font-weight: 600;
-}
-
 .graph-facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));

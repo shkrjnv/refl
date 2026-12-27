@@ -11,6 +11,7 @@ import type { Explanation } from "../generated/core/Explanation";
 import type { Locale } from "../i18n";
 import { useTranslation } from "../i18n";
 import { MagazineShelf } from "../magazine/MagazineShelf";
+import { loadIssue, loadIssues } from "../magazine/magazine";
 import { useBuiltInBooks, type LoadedBook } from "../prototype/books";
 import type { PrototypeContent } from "../prototype/content";
 import { localizedText } from "../prototype/content";
@@ -41,11 +42,15 @@ export interface LibraryScreenProps {
   onOpenNotes?: (noteId?: string) => void;
   /** Built-in books; loaded lazily by the screen when not passed in. */
   books?: LoadedBook[];
+  /** The shelf to show first. */
+  initialTab?: LibraryTab;
+  /** A book or an issue to open at once. */
+  openBookId?: string | null;
   /** Back to Resources, where the library is opened from. */
   onBack?: () => void;
 }
 
-type Tab = "magazine" | "reference" | "traps" | "books" | "notes";
+export type LibraryTab = "magazine" | "reference" | "traps" | "books" | "notes";
 
 function depthLabel(depth: Explanation["depth"]): string {
   return depth === "short" ? "short" : depth === "why" ? "why" : "deep";
@@ -78,6 +83,8 @@ export function LibraryScreen({
   storage = null,
   onOpenNotes,
   books,
+  initialTab = "books",
+  openBookId = null,
   onBack,
 }: LibraryScreenProps) {
   const { t } = useTranslation();
@@ -87,7 +94,7 @@ export function LibraryScreen({
     () => parseRecords(stateJson),
     [stateJson],
   );
-  const [tab, setTab] = useState<Tab>("books");
+  const [tab, setTab] = useState<LibraryTab>(initialTab);
   const [coverage, setCoverage] = useState<Record<string, number | null>>({});
   const [openBook, setOpenBook] = useState<LoadedBook | null>(null);
   const [personalBooks, setPersonalBooks] = useState<PersonalBookRecord[]>([]);
@@ -242,6 +249,35 @@ export function LibraryScreen({
       }
     }
   };
+
+  const wanted = useRef(openBookId);
+  useEffect(() => {
+    const id = wanted.current;
+    if (!id) {
+      return;
+    }
+    const found = allBooks.find((book) => book.meta.id === id);
+    if (found) {
+      wanted.current = null;
+      setOpenBook(found);
+      return;
+    }
+    if (!id.startsWith("book.magazine-")) {
+      return;
+    }
+    wanted.current = null;
+    setTab("magazine");
+    void loadIssues()
+      .then((issues) => issues.find((issue) => issue.id === id))
+      .then((issue) => (issue ? loadIssue(issue) : null))
+      .then((book) => {
+        if (book) {
+          setOpenBook(book);
+        }
+      })
+      // The shelf below says that the magazine is not available.
+      .catch(() => undefined);
+  }, [allBooks]);
 
   if (openBook) {
     return (

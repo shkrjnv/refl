@@ -415,8 +415,50 @@ impl<'a> Planner<'a> {
         lang: Lang,
         seed: Seed,
     ) -> Session {
-        let p = self.params;
         let start = self.start(s, history, now, budget, seed);
+        self.session_from(s, history, now, budget, lang, seed, start, None)
+    }
+
+    /// The plan of a session on the topic the learner chose (docs/04,
+    /// «Занятие по выбранной теме»): its explanation if not read yet, its
+    /// tasks and the final on their errors. No reviews, no other learning KC,
+    /// no checks. A blocked or a mastered topic is given all the same: the
+    /// learner asked for it. `None` when the topic is not live.
+    #[allow(clippy::too_many_arguments)] // `build_session` and the topic
+    pub fn build_topic_session(
+        &self,
+        s: &State,
+        history: &History,
+        now: Timestamp,
+        budget: Budget,
+        lang: Lang,
+        seed: Seed,
+        topic: &KcId,
+    ) -> Option<Session> {
+        if !self.is_live(topic) {
+            return None;
+        }
+        let start = Start {
+            due: Vec::new(),
+            learn: Vec::from([self.learn_value(s, topic, now, &self.unlock(s, now))]),
+            pick: Some((0, 1.0)),
+        };
+        Some(self.session_from(s, history, now, budget, lang, seed, start, Some(topic)))
+    }
+
+    #[allow(clippy::too_many_arguments, clippy::needless_pass_by_value)] // the parts of one plan
+    fn session_from(
+        &self,
+        s: &State,
+        history: &History,
+        now: Timestamp,
+        budget: Budget,
+        lang: Lang,
+        seed: Seed,
+        start: Start,
+        topic: Option<&KcId>,
+    ) -> Session {
+        let p = self.params;
         let limit = p.review_share * f64::from(budget.seconds());
         let mut reviews = Vec::new();
         let mut used = 0u32;
@@ -430,18 +472,24 @@ impl<'a> Planner<'a> {
                 seconds: r.seconds,
             });
         }
-        let learn: Vec<Learn> = start
+        let mut learn: Vec<Learn> = start
             .pick
             .map(|(i, _)| self.new_learn(s, &start.learn[i].kc, now, &reviews, lang))
             .into_iter()
             .collect();
+        if topic.is_some() {
+            for l in &mut learn {
+                l.contrasts.clear();
+            }
+        }
         let mut plan = Plan {
             budget,
             started: now,
             seed,
             history: history.clone(),
-            return_check: self.return_check_due(s, now),
-            fast_pace: self.keeps_passed(s),
+            topic: topic.cloned(),
+            return_check: topic.is_none() && self.return_check_due(s, now),
+            fast_pace: topic.is_none() && self.keeps_passed(s),
             learn,
             candidates: start.learn.iter().map(|v| v.kc.clone()).collect(),
             deferred_today: self
@@ -564,8 +612,11 @@ impl<'a> Planner<'a> {
         plan.learn
             .iter()
             .filter(|l| !plan.deferred(&l.kc))
-            .filter(|l| self.ready(s, &l.kc, now) >= self.params.ready_min)
-            .filter(|l| !self.is_mastered(s, &l.kc, now))
+            .filter(|l| {
+                plan.topic.as_ref() == Some(&l.kc)
+                    || (self.ready(s, &l.kc, now) >= self.params.ready_min
+                        && !self.is_mastered(s, &l.kc, now))
+            })
             .collect()
     }
 
@@ -674,7 +725,7 @@ impl<'a> Planner<'a> {
     /// teach; none in the session of a return check.
     fn level_check_steps(&self, s: &State, plan: &Plan, now: Timestamp) -> Vec<Step> {
         let p = self.params;
-        if !(p.course && p.level_checks) || plan.return_check {
+        if !(p.course && p.level_checks) || plan.return_check || plan.topic.is_some() {
             return Vec::new();
         }
         let done = plan
@@ -865,6 +916,9 @@ impl<'a> Planner<'a> {
     /// Mastered within `fresh_mastery_days` first (most recent first), then
     /// ascending `R · M`, then id.
     fn retrieval_pool(&self, s: &State, plan: &Plan, now: Timestamp) -> Vec<KcId> {
+        if plan.topic.is_some() {
+            return Vec::new();
+        }
         let p = self.params;
         let pending: Vec<&KcId> = plan.pending_reviews().iter().map(|r| &r.kc).collect();
         let mut pool: Vec<(bool, i64, f64, &KcId)> = self
@@ -1003,7 +1057,8 @@ impl<'a> Planner<'a> {
         let [only] = self.active_learns(s, plan, now)[..] else {
             return None;
         };
-        let may_open = plan.learn.len() < self.learn_cap(plan)
+        let may_open = plan.topic.is_none()
+            && plan.learn.len() < self.learn_cap(plan)
             && !self.second_candidates(s, plan, now).is_empty();
         (self.nothing_else(s, plan, now) && !may_open).then_some(only)
     }
@@ -1017,6 +1072,9 @@ impl<'a> Planner<'a> {
     /// partners or not, up to `learn_cap`; its seed is the next output.
     fn second_learn(&self, s: &State, plan: &Plan, now: Timestamp) -> Option<Opened> {
         let p = self.params;
+        if plan.topic.is_some() {
+            return None;
+        }
         if plan.fast_pace {
             // P2: the next course KC opens as soon as every learning KC still
             // given (not learned, deferred or blocked) has closed its block,
@@ -1279,7 +1337,11 @@ impl<'a> Planner<'a> {
         }
         let short_of_time = out.short_of_time;
         let (steps, run_limited) = out.finish();
-        let (return_steps, audit_steps) = self.probe_steps(s, plan, &steps, now);
+        let (return_steps, audit_steps) = if plan.topic.is_some() {
+            (Vec::new(), Vec::new())
+        } else {
+            self.probe_steps(s, plan, &steps, now)
+        };
         let mut combined = return_steps;
         combined.extend(checks);
         combined.extend(steps);

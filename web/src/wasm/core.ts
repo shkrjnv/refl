@@ -11,6 +11,7 @@ interface CoreContextHandle {
     budget_ms: number,
     lang: string,
     seed: number,
+    topic?: string | null,
   ): string;
   next_item(snapshot_json: string, plan_json: string, now_ms: number, seed: number): string;
   replan_session(
@@ -42,8 +43,8 @@ function wrapContext(handle: CoreContextHandle): WasmContext {
   return {
     foldState: (snapshot, events) => handle.fold_state(snapshot, events),
     kcMeasures: (snapshot, now) => handle.kc_measures(snapshot, now),
-    planSession: (snapshot, now, budget, lang, seed) =>
-      handle.plan_session(snapshot, now, budget, lang, seed),
+    planSession: (snapshot, now, budget, lang, seed, topic) =>
+      handle.plan_session(snapshot, now, budget, lang, seed, topic),
     nextItem: (snapshot, plan, now, seed) => handle.next_item(snapshot, plan, now, seed),
     replanSession: (snapshot, plan, outcome, now) =>
       handle.replan_session(snapshot, plan, outcome, now),
@@ -68,8 +69,8 @@ function statelessContext(bundleJson: string, lexiconJson: string | null): WasmC
   return {
     foldState: (snapshot, events) => wasm.fold_state(bundleJson, lexicon, snapshot, events),
     kcMeasures: (snapshot, now) => wasm.kc_measures(bundleJson, snapshot, now),
-    planSession: (snapshot, now, budget, lang, seed) =>
-      wasm.plan_session(bundleJson, snapshot, now, budget, lang, seed),
+    planSession: (snapshot, now, budget, lang, seed, topic) =>
+      wasm.plan_session(bundleJson, snapshot, now, budget, lang, seed, topic),
     nextItem: (snapshot, plan, now, seed) =>
       wasm.next_item(bundleJson, snapshot, plan, now, seed),
     replanSession: (snapshot, plan, outcome, now) =>

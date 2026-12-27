@@ -120,7 +120,9 @@ impl Planner<'_> {
         }
         if !shown.rapid && !shown.correct {
             let in_row = answers.iter().rev().take_while(|a| !a.correct).count();
-            if (last.step.phase == Phase::Prerequisite || in_row >= p.errors_in_row)
+            // Not in a session on a chosen topic: it promises that topic alone.
+            if plan.topic.is_none()
+                && (last.step.phase == Phase::Prerequisite || in_row >= p.errors_in_row)
                 && let Some(j) = self.suspect(s, plan, kc, now)
             {
                 return Some(Rule::PrerequisiteCheck { kc: j });
