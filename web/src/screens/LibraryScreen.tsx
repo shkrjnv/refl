@@ -36,7 +36,7 @@ export interface LibraryScreenProps {
     snapshotJson: string,
     nowMs: number,
   ) => Promise<BookCoverageResult>;
-  onPractice: (kcId: string) => void;
+  onPractice?: (kcId: string) => void;
   storage?: LearnerStorage | null;
   onOpenNotes?: (noteId?: string) => void;
   /** Built-in books; loaded lazily by the screen when not passed in. */
@@ -409,14 +409,16 @@ export function LibraryScreen({
                   </div>
                 )}
                 <div className="reference-actions">
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    size="sm"
-                    onClick={() => onPractice(entry.kc.id)}
-                  >
-                    {t("graph-practice")}
-                  </Button>
+                  {onPractice ? (
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => onPractice(entry.kc.id)}
+                    >
+                      {t("graph-practice")}
+                    </Button>
+                  ) : null}
                   <Button
                     type="button"
                     variant="ghost"

@@ -23,6 +23,7 @@ function kc(
     stabilityDays: 0,
     difficulty: 0,
     percent,
+    recall: null,
     lastReview: null,
     due: false,
     level,
@@ -87,16 +88,20 @@ describe("honest level view", () => {
   });
 
   it("uses a continuous placement position and the current level's rules", () => {
-    const progress = [kc("A1", 50), kc("A1", 50)];
+    const progress = Array.from({ length: 5 }, () => kc("A1", 50));
     const view = levelView(progress, 1.4);
     expect(view).toMatchObject({
       current: "A1",
       next: "A2",
       percent: 50,
       mastered: 0,
-      total: 2,
+      total: 5,
       preA1: false,
     });
+  });
+
+  it("gives no share of a level with only a few open topics", () => {
+    expect(levelView([kc("A2", 90)], 2)).toMatchObject({ percent: null, mastered: 0, total: 1 });
   });
 
   it("shows a fractional pre-A1 position when placement landed below A1", () => {
@@ -117,12 +122,12 @@ describe("honest level view", () => {
   });
 
   it("keeps the curriculum view for a learner with answers but no placement", () => {
-    const view = levelView([kc("A1", 40)], null);
+    const view = levelView(Array.from({ length: 5 }, () => kc("A1", 40)), null);
     expect(view).toMatchObject({
       current: "A1",
       next: "A2",
       percent: 40,
-      total: 1,
+      total: 5,
       preA1: false,
     });
   });

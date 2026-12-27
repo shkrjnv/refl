@@ -7,6 +7,7 @@ import type {
   CoreInfo,
   DecodedEvent,
   FoldResult,
+  KcMeasuresResult,
   NextItemResult,
   PlacementStep,
   PlanSessionResult,
@@ -174,6 +175,20 @@ export class CoreWorkerClient {
       budgetMs,
       lang,
       seed,
+    });
+  }
+
+  kcMeasures(
+    bundleJson: string,
+    snapshotJson: string,
+    nowMs: number,
+  ): Promise<KcMeasuresResult> {
+    return this.#call({
+      id: this.#id(),
+      method: "kcMeasures",
+      bundleJson,
+      snapshotJson,
+      nowMs,
     });
   }
 

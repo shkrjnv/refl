@@ -118,6 +118,11 @@ export interface BookCoverageResult {
   };
 }
 
+/** M and R of every answered topic, from the model (docs/03). */
+export interface KcMeasuresResult {
+  kcs: Record<string, { mastery: number; recall: number }>;
+}
+
 /** The covered share of a book, 0–100; null while fewer than half of its
  * words have been checked: words nobody asked about are not unknown ones. */
 export function coveragePercent({
@@ -144,6 +149,7 @@ export interface WasmContext {
     lang: string,
     seed: number,
   ): string;
+  kcMeasures(snapshotJson: string, nowMs: number): string;
   nextItem(snapshotJson: string, planJson: string, nowMs: number, seed: number): string;
   replanSession(
     snapshotJson: string,
@@ -227,6 +233,7 @@ export interface WasmCore {
     correct: boolean,
     nowMs: number,
   ): string;
+  kcMeasures(bundleJson: string, snapshotJson: string, nowMs: number): string;
   bookCoverage(
     bookJson: string,
     snapshotJson: string,

@@ -59,6 +59,13 @@ export type CoreRequest =
     }
   | {
       id: number;
+      method: "kcMeasures";
+      bundleJson?: string;
+      snapshotJson: string;
+      nowMs: number;
+    }
+  | {
+      id: number;
       method: "placementStart";
       bundleJson?: string;
       snapshotJson: string;
@@ -116,6 +123,7 @@ function optionalString(value: JsonValue | undefined): boolean {
  */
 export const CONTENT_METHODS: ReadonlySet<CoreRequest["method"]> = new Set([
   "foldState",
+  "kcMeasures",
   "planSession",
   "nextItem",
   "replanSession",
@@ -185,6 +193,12 @@ export function isCoreRequest(value: unknown): value is CoreRequest {
         isJsonValue(value["itemRef"]) &&
         isJsonValue(value["response"]) &&
         isFiniteNumber(value["elapsedMs"])
+      );
+    case "kcMeasures":
+      return (
+        optionalString(value["bundleJson"]) &&
+        typeof value["snapshotJson"] === "string" &&
+        isFiniteNumber(value["nowMs"])
       );
     case "placementStart":
       return (

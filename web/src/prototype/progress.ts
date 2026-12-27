@@ -35,7 +35,10 @@ export interface KcProgress {
   observations: number;
   stabilityDays: number;
   difficulty: number;
+  /** M, the model's chance that the topic is mastered; 0 before an answer. */
   percent: number;
+  /** R, the chance to recall it now; null before an answer. */
+  recall: number | null;
   lastReview: number | null;
   due: boolean;
   level: string;
@@ -165,6 +168,7 @@ export function kcProgress(
   content: PrototypeContent,
   state: LearnerState,
   locale: Locale,
+  measures: Readonly<Record<string, { mastery: number; recall: number }>>,
   now = Date.now(),
 ): KcProgress[] {
   return content.visibleArticles(locale).map((entry) => {
@@ -178,14 +182,7 @@ export function kcProgress(
       lastReview !== null &&
       stabilityDays > 0 &&
       now - lastReview >= stabilityDays * 86_400_000;
-    const percent = mastered
-      ? 100
-      : Math.min(
-          92,
-          Math.round(
-            Math.max(observations * 9, stabilityDays * 4, current ? 12 : 0),
-          ),
-        );
+    const measure = observations > 0 ? measures[entry.kc.id] : undefined;
     return {
       kcId: entry.kc.id,
       title: content.title(entry, locale),
@@ -193,7 +190,8 @@ export function kcProgress(
       observations,
       stabilityDays,
       difficulty,
-      percent,
+      percent: Math.round((measure?.mastery ?? 0) * 100),
+      recall: measure?.recall ?? null,
       lastReview,
       due,
       level: entry.kc.level,
@@ -210,6 +208,7 @@ export function dueCount(progress: readonly KcProgress[]): number {
   return progress.filter((kc) => kc.due).length;
 }
 
+/** For word cards; topics take R from the core. */
 export function retrievability(
   stabilityDays: number,
   lastReview: number,
@@ -222,23 +221,14 @@ export function retrievability(
   return 1 / (1 + elapsedDays / (9 * stabilityDays));
 }
 
-export function memoryRetention(
-  progress: readonly KcProgress[],
-  now = Date.now(),
-): number {
-  const cards = progress.filter(
-    (kc) => kc.stabilityDays > 0 && kc.lastReview !== null,
-  );
-  if (cards.length === 0) {
-    return 0;
-  }
-  const total = cards.reduce(
-    (sum, kc) =>
-      sum +
-      retrievability(kc.stabilityDays, kc.lastReview ?? now, now),
-    0,
-  );
-  return Math.round((total / cards.length) * 100);
+/** Mean R of the topics in memory, 0–100. */
+export function memoryRetention(progress: readonly KcProgress[]): number {
+  const recalls = progress
+    .filter((kc) => kc.stabilityDays > 0)
+    .flatMap((kc) => (kc.recall === null ? [] : [kc.recall]));
+  return recalls.length === 0
+    ? 0
+    : Math.round((recalls.reduce((sum, recall) => sum + recall, 0) / recalls.length) * 100);
 }
 
 export function weakestKcs(
@@ -332,13 +322,21 @@ export const CEFR_LABELS = [
   "C2",
 ] as const;
 
+/** A share of fewer topics says nothing about a level. */
+const MIN_LEVEL_TOPICS = 5;
+
 export interface LevelView {
   current: string;
   next: string;
-  percent: number;
+  /** Null when too few topics of the level are open. */
+  percent: number | null;
   mastered: number;
   total: number;
   preA1: boolean;
+}
+
+function levelPercent(entry: LevelBreakdown | undefined): number | null {
+  return entry && entry.total >= MIN_LEVEL_TOPICS ? entry.percent : null;
 }
 
 /**
@@ -366,7 +364,7 @@ export function levelView(
       next,
       percent:
         total > 0
-          ? (entry?.percent ?? 0)
+          ? levelPercent(entry)
           : Math.round((clamped - index) * 100),
       mastered: entry?.mastered ?? 0,
       total,
@@ -385,7 +383,7 @@ export function levelView(
   }
   const firstIncomplete = CEFR_ORDER.findIndex((level) => {
     const entry = levels.find((candidate) => candidate.level === level);
-    return entry !== undefined && entry.percent < 100;
+    return entry !== undefined && entry.mastered < entry.total;
   });
   const highestObserved = CEFR_ORDER.reduce(
     (index, level, candidate) =>
@@ -401,7 +399,7 @@ export function levelView(
   return {
     current,
     next,
-    percent: entry?.percent ?? 0,
+    percent: levelPercent(entry),
     mastered: entry?.mastered ?? 0,
     total: entry?.total ?? 0,
     preA1: false,
