@@ -73,6 +73,7 @@ fn base_plan(bundle: &Bundle, now: Timestamp, budget: Budget) -> Result<Plan, St
         started: now,
         seed: Seed::new(61).ok_or_else(|| "seed".to_string())?,
         history: History::default(),
+        topic: None,
         return_check: false,
         fast_pace: false,
         learn: vec![Learn {

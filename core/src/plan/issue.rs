@@ -7,7 +7,7 @@ use alloc::vec::Vec;
 
 use super::build::{Opened, Start};
 use super::values::{LearnValue, ReviewValue};
-use super::{Plan, Planner, Rule, SECOND_KC};
+use super::{CHOSEN_TOPIC, Plan, Planner, Rule, SECOND_KC};
 use crate::event::{PlanAction, PlanCandidate, PlanFactor, PlanIssuedEvent, PlanScope};
 use crate::model::{LearnerModel, State};
 use crate::value::{Finite, Seed, Timestamp, UnitInterval};
@@ -130,7 +130,7 @@ impl Planner<'_> {
             &start.due,
             chosen,
             (propensity, plan.seed),
-            None,
+            plan.topic.as_ref().map(|_| CHOSEN_TOPIC),
         )
     }
 

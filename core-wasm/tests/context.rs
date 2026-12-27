@@ -31,9 +31,9 @@ fn a_whole_session_is_identical_through_the_context() {
     let snapshot = parse(&free)["snapshot"].to_string();
 
     for budget in [600_000.0, 900_000.0, 1_500_000.0] {
-        let free = refl_core_wasm::plan_session(&bundle, &snapshot, NOW, budget, "ru", 7.0);
+        let free = refl_core_wasm::plan_session(&bundle, &snapshot, NOW, budget, "ru", 7.0, None);
         assert_eq!(
-            context.plan_session(&snapshot, NOW, budget, "ru", 7.0),
+            context.plan_session(&snapshot, NOW, budget, "ru", 7.0, None),
             free
         );
     }
@@ -45,6 +45,7 @@ fn a_whole_session_is_identical_through_the_context() {
         1_500_000.0,
         "ru",
         7.0,
+        None,
     ))["plan"]
         .to_string();
     let mut steps: u32 = 0;

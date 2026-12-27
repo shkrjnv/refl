@@ -27,6 +27,7 @@ export interface LessonCore {
     budgetMs: number,
     lang: Locale,
     seed: number,
+    topic?: string,
   ): Promise<PlanSessionResult>;
   nextItem(
     bundleJson: string,
@@ -112,6 +113,8 @@ export interface LessonRunnerOptions {
   sessionId?: string;
   gate?: SessionGate;
   page?: TimedPage;
+  /** The topic the learner chose; without it the planner chooses. */
+  topic?: string;
   /** Seeds of the planner's draws. */
   seed?: () => number;
 }
@@ -174,6 +177,7 @@ export class LessonRunner {
   readonly #gate: SessionGate | undefined;
   readonly #timer: AnswerTimer;
   readonly #seed: () => number;
+  readonly #topic: string | undefined;
   /** Decisions made and not yet written: they go with the next event. */
   #decisions: JsonObject[] = [];
   #hints = 0;
@@ -203,6 +207,7 @@ export class LessonRunner {
     this.#gate = options.gate;
     this.#timer = new AnswerTimer(options.page);
     this.#seed = options.seed ?? randomSeed;
+    this.#topic = options.topic;
   }
 
   view(): LessonView {
@@ -244,6 +249,7 @@ export class LessonRunner {
         this.#budgetMs,
         this.#locale,
         this.#seed(),
+        this.#topic,
       );
       this.#decisions = decisionsOf(plan.issued);
       this.#plan = plan.plan;

@@ -29,6 +29,7 @@ export type CoreRequest =
       budgetMs: number;
       lang: string;
       seed: number;
+      topic?: string;
     }
   | {
       id: number;
@@ -168,7 +169,8 @@ export function isCoreRequest(value: unknown): value is CoreRequest {
         isFiniteNumber(value["nowMs"]) &&
         isFiniteNumber(value["budgetMs"]) &&
         typeof value["lang"] === "string" &&
-        isFiniteNumber(value["seed"])
+        isFiniteNumber(value["seed"]) &&
+        optionalString(value["topic"])
       );
     case "nextItem":
       return (

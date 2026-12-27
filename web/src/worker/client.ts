@@ -165,6 +165,7 @@ export class CoreWorkerClient {
     budgetMs: number,
     lang: Locale,
     seed: number,
+    topic?: string,
   ): Promise<PlanSessionResult> {
     return this.#call({
       id: this.#id(),
@@ -175,6 +176,7 @@ export class CoreWorkerClient {
       budgetMs,
       lang,
       seed,
+      ...(topic ? { topic } : {}),
     });
   }
 

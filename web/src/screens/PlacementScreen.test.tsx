@@ -93,9 +93,10 @@ describe("placement screen", () => {
     fireEvent.click(screen.getByRole("button", { name: "Check" }));
     await waitFor(() => expect(runner.submit).toHaveBeenCalledTimes(1));
     expect(await screen.findByText("Start at A2.")).toBeTruthy();
-    expect(screen.getByText("Likely range: A1–A2.")).toBeTruthy();
+    expect(screen.getByText(/^A2 or higher/)).toBeTruthy();
+    expect(screen.queryByText(/Likely range/)).toBeNull();
     expect(
-      screen.getByText(/A2 is the top of the current content/),
+      screen.getByText(/There are no topics above A2 yet/),
     ).toBeTruthy();
   });
 });

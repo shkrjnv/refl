@@ -159,7 +159,9 @@ export function PlacementScreen({
             {t("placement-done-body", { level: start })}
           </p>
           <p className="access-note">
-            {t("placement-done-range", { range })}
+            {result.ceiling
+              ? t("placement-done-above", { level: start })
+              : t("placement-done-range", { range })}
           </p>
           {result.ceiling ? (
             <p className="access-note">

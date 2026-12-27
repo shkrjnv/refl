@@ -363,6 +363,8 @@ impl Rule {
     }
 }
 
+/// `trigger` of the `plan_issued` of a session on the topic the learner chose.
+const CHOSEN_TOPIC: &str = "chosen_topic";
 /// `trigger` of the `plan_issued` that opens a second learning KC
 /// (`docs/04-placement-planner.md`, «Адаптация», rule 6). It is decided in
 /// the replan, not by the last answer, so it is not a [`Rule`].
@@ -397,6 +399,10 @@ pub struct Plan {
     /// without another argument to `adapt`.
     #[serde(default)]
     pub history: History,
+    /// The topic the learner chose: the session is about it alone (docs/04,
+    /// «Занятие по выбранной теме»).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub topic: Option<KcId>,
     /// The session started after a break; its return check is fixed for the
     /// whole session even after the first answer moves `last_answer`.
     #[serde(default)]

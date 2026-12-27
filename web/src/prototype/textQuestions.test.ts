@@ -47,6 +47,27 @@ describe("questions that the text gives", () => {
     }
   });
 
+  // A review solved 94% of "what comes next" and 89% of the headings by taking
+  // the option with the most words of the passage.
+  it("cannot be answered by counting shared words", () => {
+    const words = (text: string) =>
+      new Set((text.toLowerCase().match(/\p{L}{4,}/gu) ?? []).map((word) => word.slice(0, 5)));
+    for (const kind of ["link", "next", "heading"]) {
+      const pool = chapters
+        .flatMap((chapter) => questionPool(chapter, "a"))
+        .filter((question) => question.kind === kind);
+      expect(pool.length).toBeGreaterThan(100);
+      const guessed = pool.reduce((sum, { passage, answer, wrong }) => {
+        const known = words(passage);
+        const score = (text: string) => [...words(text)].filter((word) => known.has(word)).length;
+        const best = Math.max(...[answer, ...wrong].map(score));
+        const top = [answer, ...wrong].filter((text) => score(text) === best);
+        return sum + (top.includes(answer) ? 1 / top.length : 0);
+      }, 0);
+      expect(guessed / pool.length, kind).toBeLessThan(0.45);
+    }
+  });
+
   it("is the same for the same seed and another for another", () => {
     const chapter = articles[0]!;
     const ids = (seed: string) =>

@@ -803,7 +803,7 @@ export function App({ initialTheme, initialSkin }: AppProps) {
     [content, stateJson, locale],
   );
 
-  const startLesson = async (minutes = 25, seed?: number) => {
+  const startLesson = async (minutes = 25, seed?: number, topic?: string) => {
     const store = storageRef.current;
     const loaded = contentRef.current;
     const core = coreRef.current;
@@ -821,6 +821,7 @@ export function App({ initialTheme, initialSkin }: AppProps) {
         clock: clockRef.current,
         budgetMs: budgetOf(minutes),
         seed: seedsFrom(seed),
+        ...(topic ? { topic } : {}),
         gate: core.updates,
       });
       const view = await lesson.start();
@@ -832,6 +833,8 @@ export function App({ initialTheme, initialSkin }: AppProps) {
       setActionError(t("lesson-start-failed"));
     }
   };
+
+  const practiceTopic = (kcId: string) => void startLesson(15, undefined, kcId);
 
   const applyStagedUpdate = async (): Promise<boolean> => {
     const store = storageRef.current;
@@ -1155,6 +1158,7 @@ export function App({ initialTheme, initialSkin }: AppProps) {
         {route === "library" ? (
           recordsWriter && stateJson ? (
             <LibraryScreen
+              onPractice={practiceTopic}
               books={books}
               content={content}
               stateJson={stateJson}
@@ -1173,6 +1177,7 @@ export function App({ initialTheme, initialSkin }: AppProps) {
         {route === "notes" ? (
           recordsWriter && stateJson ? (
             <NotesWorkspace
+              onPractice={practiceTopic}
               records={parseRecords(stateJson)}
               content={content}
               stateJson={stateJson}
@@ -1206,6 +1211,7 @@ export function App({ initialTheme, initialSkin }: AppProps) {
         {route === "graph" && mapUnlocked ? (
           recordsWriter && stateJson ? (
             <GraphScreen
+              onPractice={practiceTopic}
               content={content}
               stateJson={stateJson}
               locale={locale}

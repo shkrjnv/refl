@@ -111,10 +111,12 @@ describe("lesson runner", () => {
       events.push(record.event as JsonObject);
     };
     const runner = new LessonRunner({
+      topic: "en.gram.article.a-an-sound",
       storage: store,
       core: core({
-        planSession: async (_bundle, _state, _now, _budget, lang, seed) => {
+        planSession: async (_bundle, _state, _now, _budget, lang, seed, topic) => {
           expect(lang).toBe("ru");
+          expect(topic).toBe("en.gram.article.a-an-sound");
           seeds.push(seed);
           return { plan: {}, issued: decision("session") };
         },
