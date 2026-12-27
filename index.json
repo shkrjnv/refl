@@ -1,6 +1,65 @@
 {
  "issues": [
   {
+   "id": "book.magazine-2026-12-27",
+   "date": "2026-12-27",
+   "file": "book.magazine-2026-12-27.76e7b05bd7d4.json",
+   "version": "76e7b05bd7d49616977da1e78443e835447e6927eb504198e1e03abd410eeeb2",
+   "bytes": 429797,
+   "level": "B1",
+   "title": {
+    "uz": "Jurnal, 2026-yil 27-dekabr",
+    "ru": "Журнал, 27 декабря 2026",
+    "en": "Magazine, 27 December 2026"
+   },
+   "articles": [
+    {
+     "title": "Small Farm Is a Hit in the Big City",
+     "section": {
+      "en": "Science",
+      "ru": "Наука",
+      "uz": "Fan"
+     },
+     "source": "VOA Learning English",
+     "level": "B1",
+     "words": 434
+    },
+    {
+     "title": "How to Inspect Your Own Writing",
+     "section": {
+      "en": "Education",
+      "ru": "Учёба",
+      "uz": "Taʼlim"
+     },
+     "source": "VOA Learning English",
+     "level": "B1",
+     "words": 640
+    },
+    {
+     "title": "The Seafloor: a Hidden World Shaped by Glaciers and Sea Ice",
+     "section": {
+      "en": "Science",
+      "ru": "Наука",
+      "uz": "Fan"
+     },
+     "source": "Frontiers for Young Minds",
+     "level": "C1",
+     "words": 1584
+    },
+    {
+     "title": "How corporate control of seeds threatens farmers’ autonomy in Bolivia",
+     "section": {
+      "en": "Nature",
+      "ru": "Природа",
+      "uz": "Tabiat"
+     },
+     "source": "Global Voices",
+     "level": "B2",
+     "words": 994
+    }
+   ]
+  },
+  {
    "id": "book.magazine-2026-12-26",
    "date": "2026-12-26",
    "file": "book.magazine-2026-12-26.15884dccd3e8.json",
@@ -61,6 +120,10 @@
   }
  ],
  "seen": [
+  "https://learningenglish.voanews.com/a/small-farm-a-big-hit-in-big-city/2925811.html",
+  "https://learningenglish.voanews.com/a/how-to-inspect-your-own-writing/5668393.html",
+  "https://doi.org/10.3389/frym.2026.1793157",
+  "https://globalvoices.org/2026/12/14/how-corporate-control-of-seeds-threatens-farmers-autonomy-in-bolivia/",
   "https://learningenglish.voanews.com/a/words-and-their-stories-arm-twisting/4414858.html",
   "https://learningenglish.voanews.com/a/learning-at-the-laundromat/2766454.html",
   "https://doi.org/10.3389/frym.2026.1936104",
