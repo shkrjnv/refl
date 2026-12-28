@@ -1,6 +1,65 @@
 {
  "issues": [
   {
+   "id": "book.magazine-2026-12-28",
+   "date": "2026-12-28",
+   "file": "book.magazine-2026-12-28.3e9199c8b6f1.json",
+   "version": "3e9199c8b6f187906a093c9c1ffd83a7596698d6d262ebba625a245e140fdb4b",
+   "bytes": 467276,
+   "level": "B1",
+   "title": {
+    "uz": "Jurnal, 2026-yil 28-dekabr",
+    "ru": "Журнал, 28 декабря 2026",
+    "en": "Magazine, 28 December 2026"
+   },
+   "articles": [
+    {
+     "title": "Helping Uganda’s Disabled Children Play",
+     "section": {
+      "en": "Health",
+      "ru": "Здоровье",
+      "uz": "Salomatlik"
+     },
+     "source": "VOA Learning English",
+     "level": "B1",
+     "words": 566
+    },
+    {
+     "title": "Let the 'Doors of Opportunity' Open Wide!",
+     "section": {
+      "en": "Words",
+      "ru": "Слова",
+      "uz": "Soʻzlar"
+     },
+     "source": "VOA Learning English",
+     "level": "B1",
+     "words": 513
+    },
+    {
+     "title": "The Surprising “Bottom-Up” Way to Treat Lung Infections in Children",
+     "section": {
+      "en": "Science",
+      "ru": "Наука",
+      "uz": "Fan"
+     },
+     "source": "Frontiers for Young Minds",
+     "level": "B2",
+     "words": 1352
+    },
+    {
+     "title": "Can regenerative school gardens strengthen food security in Cameroon?",
+     "section": {
+      "en": "Nature",
+      "ru": "Природа",
+      "uz": "Tabiat"
+     },
+     "source": "Global Voices",
+     "level": "B2",
+     "words": 1541
+    }
+   ]
+  },
+  {
    "id": "book.magazine-2026-12-27",
    "date": "2026-12-27",
    "file": "book.magazine-2026-12-27.76e7b05bd7d4.json",
@@ -120,6 +179,10 @@
   }
  ],
  "seen": [
+  "https://learningenglish.voanews.com/a/helping-ugandas-diabled-children/2547221.html",
+  "https://learningenglish.voanews.com/a/let-the-doors-of-opportunity-open-wide-/6667299.html",
+  "https://doi.org/10.3389/frym.2026.1881369",
+  "https://globalvoices.org/2026/11/12/can-regenerative-school-gardens-strengthen-food-security-in-cameroon/",
   "https://learningenglish.voanews.com/a/small-farm-a-big-hit-in-big-city/2925811.html",
   "https://learningenglish.voanews.com/a/how-to-inspect-your-own-writing/5668393.html",
   "https://doi.org/10.3389/frym.2026.1793157",
