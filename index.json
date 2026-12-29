@@ -1,6 +1,65 @@
 {
  "issues": [
   {
+   "id": "book.magazine-2026-12-29",
+   "date": "2026-12-29",
+   "file": "book.magazine-2026-12-29.d58c0f16c4da.json",
+   "version": "d58c0f16c4dad19308d4a1cab219554b27212ec0dda18bc2dcbfdc56e2572c34",
+   "bytes": 381036,
+   "level": "B1",
+   "title": {
+    "uz": "Jurnal, 2026-yil 29-dekabr",
+    "ru": "Журнал, 29 декабря 2026",
+    "en": "Magazine, 29 December 2026"
+   },
+   "articles": [
+    {
+     "title": "Family Makes Friends and Memories on World Trip",
+     "section": {
+      "en": "Culture",
+      "ru": "Культура",
+      "uz": "Madaniyat"
+     },
+     "source": "VOA Learning English",
+     "level": "B1",
+     "words": 436
+    },
+    {
+     "title": "School in a Pakistani Public Park Helps Poor Children",
+     "section": {
+      "en": "World",
+      "ru": "Мир",
+      "uz": "Dunyo"
+     },
+     "source": "VOA Learning English",
+     "level": "B1",
+     "words": 443
+    },
+    {
+     "title": "When AI Becomes an Agent",
+     "section": {
+      "en": "Science",
+      "ru": "Наука",
+      "uz": "Fan"
+     },
+     "source": "Frontiers for Young Minds",
+     "level": "C1",
+     "words": 1799
+    },
+    {
+     "title": "Q&A: Meet Onyekachi Ogbu, Igbo language activist",
+     "section": {
+      "en": "Culture",
+      "ru": "Культура",
+      "uz": "Madaniyat"
+     },
+     "source": "Global Voices",
+     "level": "C1",
+     "words": 591
+    }
+   ]
+  },
+  {
    "id": "book.magazine-2026-12-28",
    "date": "2026-12-28",
    "file": "book.magazine-2026-12-28.3e9199c8b6f1.json",
@@ -179,6 +238,10 @@
   }
  ],
  "seen": [
+  "https://learningenglish.voanews.com/a/family-makes-friends-and-memories-on-world-trip/2572585.html",
+  "https://learningenglish.voanews.com/a/school-in-a-pakistani-public-park-helps-poor-children/3313051.html",
+  "https://doi.org/10.3389/frym.2026.1834411",
+  "https://globalvoices.org/2026/12/26/qa-meet-onyekachi-ogbu-igbo-language-activist/",
   "https://learningenglish.voanews.com/a/helping-ugandas-diabled-children/2547221.html",
   "https://learningenglish.voanews.com/a/let-the-doors-of-opportunity-open-wide-/6667299.html",
   "https://doi.org/10.3389/frym.2026.1881369",
