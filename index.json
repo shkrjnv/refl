@@ -1,6 +1,65 @@
 {
  "issues": [
   {
+   "id": "book.magazine-2026-12-30",
+   "date": "2026-12-30",
+   "file": "book.magazine-2026-12-30.038c5a847879.json",
+   "version": "038c5a847879fb08797e5ebd8780c104d86c1dbca7061787da0752b99fad03ab",
+   "bytes": 430484,
+   "level": "B1",
+   "title": {
+    "uz": "Jurnal, 2026-yil 30-dekabr",
+    "ru": "Журнал, 30 декабря 2026",
+    "en": "Magazine, 30 December 2026"
+   },
+   "articles": [
+    {
+     "title": "Study Shows Climate Change Is Affecting Bird Migration",
+     "section": {
+      "en": "Science",
+      "ru": "Наука",
+      "uz": "Fan"
+     },
+     "source": "VOA Learning English",
+     "level": "B1",
+     "words": 499
+    },
+    {
+     "title": "'Butterfly Effect' and Chain Reactions",
+     "section": {
+      "en": "Words",
+      "ru": "Слова",
+      "uz": "Soʻzlar"
+     },
+     "source": "VOA Learning English",
+     "level": "B1",
+     "words": 729
+    },
+    {
+     "title": "Picturing Tiny Organisms in the Frozen Arctic Ocean",
+     "section": {
+      "en": "Science",
+      "ru": "Наука",
+      "uz": "Fan"
+     },
+     "source": "Frontiers for Young Minds",
+     "level": "C1",
+     "words": 1612
+    },
+    {
+     "title": "Q&A: Meet Jemima Antwi, Twi Language Activist",
+     "section": {
+      "en": "Culture",
+      "ru": "Культура",
+      "uz": "Madaniyat"
+     },
+     "source": "Global Voices",
+     "level": "B2",
+     "words": 890
+    }
+   ]
+  },
+  {
    "id": "book.magazine-2026-12-29",
    "date": "2026-12-29",
    "file": "book.magazine-2026-12-29.d58c0f16c4da.json",
@@ -238,6 +297,10 @@
   }
  ],
  "seen": [
+  "https://learningenglish.voanews.com/a/christmas-bird-count-audubon-society/2597959.html",
+  "https://learningenglish.voanews.com/a/butterfly-effect-and-chain-reactions/4996766.html",
+  "https://doi.org/10.3389/frym.2026.1799273",
+  "https://globalvoices.org/2026/12/06/qa-meet-jemima-antwi-twi-language-activist/",
   "https://learningenglish.voanews.com/a/family-makes-friends-and-memories-on-world-trip/2572585.html",
   "https://learningenglish.voanews.com/a/school-in-a-pakistani-public-park-helps-poor-children/3313051.html",
   "https://doi.org/10.3389/frym.2026.1834411",
