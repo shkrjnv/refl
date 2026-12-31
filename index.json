@@ -1,6 +1,65 @@
 {
  "issues": [
   {
+   "id": "book.magazine-2026-12-31",
+   "date": "2026-12-31",
+   "file": "book.magazine-2026-12-31.147dbdfa366b.json",
+   "version": "147dbdfa366b4c06eb674367b3808d9d591471c52b64709c3ab4e26ec0df31a6",
+   "bytes": 435099,
+   "level": "B1",
+   "title": {
+    "uz": "Jurnal, 2026-yil 31-dekabr",
+    "ru": "Журнал, 31 декабря 2026",
+    "en": "Magazine, 31 December 2026"
+   },
+   "articles": [
+    {
+     "title": "Scientists Praise Developments in Smell Technology",
+     "section": {
+      "en": "World",
+      "ru": "Мир",
+      "uz": "Dunyo"
+     },
+     "source": "VOA Learning English",
+     "level": "B1",
+     "words": 473
+    },
+    {
+     "title": "Astronaut Scott Kelly Talks about His Year in Space",
+     "section": {
+      "en": "Science",
+      "ru": "Наука",
+      "uz": "Fan"
+     },
+     "source": "VOA Learning English",
+     "level": "B1",
+     "words": 828
+    },
+    {
+     "title": "Giant Ice Blankets: a Journey Into Arctic Ice Sheets",
+     "section": {
+      "en": "Science",
+      "ru": "Наука",
+      "uz": "Fan"
+     },
+     "source": "Frontiers for Young Minds",
+     "level": "B2",
+     "words": 1467
+    },
+    {
+     "title": "Ecuador led Latin America on food labels; now it's time for the next step",
+     "section": {
+      "en": "Food",
+      "ru": "Еда",
+      "uz": "Taom"
+     },
+     "source": "Global Voices",
+     "level": "C1",
+     "words": 978
+    }
+   ]
+  },
+  {
    "id": "book.magazine-2026-12-30",
    "date": "2026-12-30",
    "file": "book.magazine-2026-12-30.038c5a847879.json",
@@ -297,6 +356,10 @@
   }
  ],
  "seen": [
+  "https://learningenglish.voanews.com/a/developments-in-smell-technology/4052974.html",
+  "https://learningenglish.voanews.com/a/scott-kelly-about-a-year-in-space/3208316.html",
+  "https://doi.org/10.3389/frym.2026.1792620",
+  "https://globalvoices.org/2026/12/20/ecuador-led-latin-america-on-food-labels-now-its-time-for-the-next-step/",
   "https://learningenglish.voanews.com/a/christmas-bird-count-audubon-society/2597959.html",
   "https://learningenglish.voanews.com/a/butterfly-effect-and-chain-reactions/4996766.html",
   "https://doi.org/10.3389/frym.2026.1799273",
