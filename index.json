@@ -1,6 +1,65 @@
 {
  "issues": [
   {
+   "id": "book.magazine-2027-01-01",
+   "date": "2027-01-01",
+   "file": "book.magazine-2027-01-01.47187bff841a.json",
+   "version": "47187bff841ad54d7a1b7fb9e3866d72715592e1409573eeefb705e5b91912ea",
+   "bytes": 436469,
+   "level": "B1",
+   "title": {
+    "uz": "Jurnal, 2027-yil 1-yanvar",
+    "ru": "Журнал, 1 января 2027",
+    "en": "Magazine, 1 January 2027"
+   },
+   "articles": [
+    {
+     "title": "'Watch My Dust!'",
+     "section": {
+      "en": "Words",
+      "ru": "Слова",
+      "uz": "Soʻzlar"
+     },
+     "source": "VOA Learning English",
+     "level": "B1",
+     "words": 394
+    },
+    {
+     "title": "The Glacial World of Mount Rainier",
+     "section": {
+      "en": "Travel",
+      "ru": "Путешествия",
+      "uz": "Sayohat"
+     },
+     "source": "VOA Learning English",
+     "level": "B1",
+     "words": 674
+    },
+    {
+     "title": "What Can Sea Stars Tell us About the Arctic Ocean?",
+     "section": {
+      "en": "Science",
+      "ru": "Наука",
+      "uz": "Fan"
+     },
+     "source": "Frontiers for Young Minds",
+     "level": "C1",
+     "words": 1594
+    },
+    {
+     "title": "How Ecuador is fighting to keep industrial trans fats off the food shelf",
+     "section": {
+      "en": "Food",
+      "ru": "Еда",
+      "uz": "Taom"
+     },
+     "source": "Global Voices",
+     "level": "C1",
+     "words": 1112
+    }
+   ]
+  },
+  {
    "id": "book.magazine-2026-12-31",
    "date": "2026-12-31",
    "file": "book.magazine-2026-12-31.147dbdfa366b.json",
@@ -356,6 +415,10 @@
   }
  ],
  "seen": [
+  "https://learningenglish.voanews.com/a/watch-my-dust-/7107779.html",
+  "https://learningenglish.voanews.com/a/americas-national-parks-mount-rainier-national-park-washington/3297148.html",
+  "https://doi.org/10.3389/frym.2026.1799449",
+  "https://globalvoices.org/2026/10/10/how-ecuador-is-fighting-to-keep-industrial-trans-fats-off-the-food-shelf/",
   "https://learningenglish.voanews.com/a/developments-in-smell-technology/4052974.html",
   "https://learningenglish.voanews.com/a/scott-kelly-about-a-year-in-space/3208316.html",
   "https://doi.org/10.3389/frym.2026.1792620",
