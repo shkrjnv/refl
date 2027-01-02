@@ -1,6 +1,65 @@
 {
  "issues": [
   {
+   "id": "book.magazine-2027-01-02",
+   "date": "2027-01-02",
+   "file": "book.magazine-2027-01-02.fd75b7a12d5a.json",
+   "version": "fd75b7a12d5a6b2609157a65662d137392b8e53d1ef990f4ba347a701072948e",
+   "bytes": 489290,
+   "level": "B1",
+   "title": {
+    "uz": "Jurnal, 2027-yil 2-yanvar",
+    "ru": "Журнал, 2 января 2027",
+    "en": "Magazine, 2 January 2027"
+   },
+   "articles": [
+    {
+     "title": "Successful Debate for New Learners and Large Classes",
+     "section": {
+      "en": "Education",
+      "ru": "Учёба",
+      "uz": "Taʼlim"
+     },
+     "source": "VOA Learning English",
+     "level": "B1",
+     "words": 939
+    },
+    {
+     "title": "Is Email Stressing You Out?",
+     "section": {
+      "en": "Health",
+      "ru": "Здоровье",
+      "uz": "Salomatlik"
+     },
+     "source": "VOA Learning English",
+     "level": "B1",
+     "words": 617
+    },
+    {
+     "title": "Tiny Organisms in Dead Trees May Reduce How Much Methane Reaches the Air",
+     "section": {
+      "en": "Science",
+      "ru": "Наука",
+      "uz": "Fan"
+     },
+     "source": "Frontiers for Young Minds",
+     "level": "C1",
+     "words": 1434
+    },
+    {
+     "title": "El Niño speeds climate crisis and tests Latin America’s food security",
+     "section": {
+      "en": "Food",
+      "ru": "Еда",
+      "uz": "Taom"
+     },
+     "source": "Global Voices",
+     "level": "C1",
+     "words": 1185
+    }
+   ]
+  },
+  {
    "id": "book.magazine-2027-01-01",
    "date": "2027-01-01",
    "file": "book.magazine-2027-01-01.47187bff841a.json",
@@ -415,6 +474,10 @@
   }
  ],
  "seen": [
+  "https://learningenglish.voanews.com/a/successful-debate-new-learners-large-classes/2779842.html",
+  "https://learningenglish.voanews.com/a/is-email-stressing-you-out/3209644.html",
+  "https://doi.org/10.3389/frym.2026.1681775",
+  "https://globalvoices.org/2026/10/08/el-nino-speeds-climate-crisis-and-tests-latin-americas-food-security/",
   "https://learningenglish.voanews.com/a/watch-my-dust-/7107779.html",
   "https://learningenglish.voanews.com/a/americas-national-parks-mount-rainier-national-park-washington/3297148.html",
   "https://doi.org/10.3389/frym.2026.1799449",
